@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 import sys
-from run import ROOT, IDENT, check_source, git, sha
+from run import ROOT, IDENT, check_source, fetch_exact, git, sha
 
 BACKENDS = ('hosted', 'self-hosted', 'local', 'chatgpt')
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -20,8 +20,7 @@ def record(remote):
     if not row:return None,None
     commit,actual_ref=row.split('\t')
     if actual_ref!=ref() or not SHA.fullmatch(commit):raise ValueError('invalid claim ref')
-    git('fetch','--no-tags',remote,ref())
-    if git('rev-parse','FETCH_HEAD')!=commit:raise ValueError('claim changed during fetch')
+    fetch_exact(remote,ref(),commit)
     data=json.loads(git('show',commit+':claim.json'))
     if data.get('schema') not in (1,2) or data.get('request_sha256')!=sha(ROOT/'ci/experiment.json') or not isinstance(data.get('source_commit'),str) or not SHA.fullmatch(data['source_commit']) or not isinstance(data.get('run_key'),str) or not IDENT.fullmatch(data['run_key']) or data.get('backend') not in BACKENDS:
         raise ValueError('invalid claim identity')
@@ -29,6 +28,10 @@ def record(remote):
     if state not in ('active','released'):raise ValueError('invalid claim state')
     if state=='released' and (not isinstance(data.get('released_claim'),str) or not SHA.fullmatch(data['released_claim']) or git('rev-parse',commit+'^')!=data['released_claim']):
         raise ValueError('invalid release predecessor')
+    if state=='released':
+        prior=json.loads(git('show',data['released_claim']+':claim.json'))
+        if prior.get('schema') not in (1,2) or prior.get('state','active')!='active' or any(prior.get(k)!=data[k] for k in ('source_commit','request_sha256','run_key','backend')):
+            raise ValueError('release identity differs from active predecessor')
     return commit,dict(data,state=state)
 
 

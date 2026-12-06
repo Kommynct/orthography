@@ -75,6 +75,18 @@ def git(*args, root=ROOT):
     return subprocess.check_output(['git','-C',str(root),*args], text=True).strip()
 
 
+def fetch_exact(remote,ref,expected):
+    """Fetch an advertised immutable object without shared FETCH_HEAD races."""
+    if not re.fullmatch(r'[0-9a-f]{40}',expected):raise ValueError('invalid advertised object')
+    temporary='refs/orthography-fetch/'+uuid.uuid4().hex
+    try:
+        git('fetch','--no-tags','--no-write-fetch-head',remote,ref+':'+temporary)
+        if git('rev-parse',temporary)!=expected:raise ValueError('advertised ref changed during fetch')
+        return expected
+    finally:
+        git('update-ref','-d',temporary)
+
+
 def safe_rel(s):
     if not isinstance(s, str) or not s or '\\' in s or any(x in ('', '.', '..') for x in s.split('/')) or Path(s).is_absolute():
         raise ValueError('unsafe relative path')
@@ -315,6 +327,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
             prev=json.loads((old/'manifest.json').read_text())
             if any(prev.get(k)!=manifest[k] for k in ('source_commit','request_sha256','request_id','shard')) or prev.get('run_key')==run_key or prev.get('release_qualified') is not False:raise ValueError('resume provenance mismatch')
             if prev.get('status') not in ('failed','runner-error','incomplete','checkpointed') or not prev.get('steps') or prev['steps'][0].get('status') not in ('timeout','fail','running','checkpointed'):raise ValueError('only an unfinished first experiment task can resume')
+            if any(prev['steps'][0].get(k)!=steps[0][k] for k in ('script','args','evidence','timeout_seconds')):raise ValueError('resume task signature mismatch')
             if check_size(old)!=prev['files']:raise ValueError('resume inventory mismatch')
             old_cp=old/'generated'/'checkpoint.bin'
             header,_=load(old_cp,identity)

@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from run import ROOT, IDENT, git, sha, read_plan, check_size
+from run import ROOT, IDENT, fetch_exact, git, sha, read_plan, check_size
 from publish import collect
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -32,9 +32,7 @@ def refs(remote, source=None):
 
 def fetch(row, remote):
     # Fetch the immutable advertised object, not an unverified moving branch tip.
-    git('fetch', '--no-tags', remote, row['ref'])
-    if git('rev-parse', 'FETCH_HEAD') != row['result_commit']: raise ValueError('research ref changed during fetch')
-    return row['result_commit']
+    return fetch_exact(remote,row['ref'],row['result_commit'])
 
 
 def index(row, remote):

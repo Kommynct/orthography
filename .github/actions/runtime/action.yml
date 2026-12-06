@@ -27,7 +27,7 @@ runs:
       if: inputs.backend == 'hosted' && inputs.runtime == 'locked'
       shell: bash
       run: |
-        packages=(libcairo2 fontconfig fonts-dejavu-core fonts-dejavu-mono fonts-liberation fonts-noto-mono)
+        packages=(libcairo2 fontconfig)
         missing=()
         for package in "${packages[@]}"; do
           if test "$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null || true)" != installed; then missing+=("$package"); fi
@@ -36,6 +36,7 @@ runs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends "${missing[@]}"
         fi
+        python3 ci/font_runtime.py "$RUNNER_TEMP/orthography-reference-fonts"
         python -m venv "$RUNNER_TEMP/orthography-venv"
         test -f ci/hosted.lock
         "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock

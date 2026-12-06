@@ -265,6 +265,37 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):lease.release(str(remote),owner)
             lease.release(str(remote),next_claim)
 
+    def test_claim_races(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        remote=self.root/'race.git'
+        subprocess.run(['git','init','--bare','--quiet',str(remote)],check=True)
+        real=lease.append
+        for epoch in range(2):
+            barrier=Barrier(6)
+            def contested(*args):
+                barrier.wait(timeout=15)
+                return real(*args)
+            def acquire(i):
+                try:return lease.acquire(str(remote),f'race-{epoch}-{i}','chatgpt')
+                except (ValueError,subprocess.CalledProcessError):return None
+            # All clients observe the same absent or released claim before CAS.
+            with patch.object(lease,'check_source',return_value=run.git('rev-parse','HEAD')),patch.object(lease,'append',side_effect=contested):
+                with ThreadPoolExecutor(max_workers=6) as pool:
+                    winners=[x for x in pool.map(acquire,range(6)) if x]
+            self.assertEqual(len(winners),1)
+            owner=winners[0];self.assertEqual(lease.owner(str(remote)),owner)
+            barrier=Barrier(2)
+            def release(i):
+                try:return lease.release(str(remote),owner)
+                except (ValueError,subprocess.CalledProcessError):return None
+            with patch.object(lease,'append',side_effect=contested):
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    releases=[x for x in pool.map(release,range(2)) if x]
+            self.assertEqual(len(releases),1)
+            self.assertIsNone(lease.owner(str(remote)))
+        self.assertEqual(run.git('for-each-ref','--format=%(refname)','refs/orthography-fetch/'),'')
+
     def test_bundle_restore(self):
         source=self.root/'source'
         subprocess.run(['git','init','--quiet','-b','main',str(source)],check=True)

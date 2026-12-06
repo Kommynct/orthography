@@ -69,6 +69,23 @@
         "actual advance",
         "no qualification without further evidence"
       ]
+    },
+    {
+      "id": "H-infra-execution",
+      "stage": "infrastructure",
+      "status": "ready",
+      "statement": "Independent bounded infrastructure fixtures can be recovered across execution backends without recomputing completed shards.",
+      "falsification": "Duplicate active claims, altered inherited manifest bytes, missing checkpoint state, wrong published tree, or recovery different from uninterrupted fixture.",
+      "inputs": [
+        "ci/fixture_task.py",
+        "ci/protocols/acceptance-v1.json"
+      ],
+      "required_evidence": [
+        "actual artifact transport",
+        "original completed-shard hashes",
+        "independent restart result",
+        "backend and environment provenance"
+      ]
     }
   ]
 }
