@@ -1,5 +1,5 @@
 {
-  "request_id": "phase118-empirical-inspection-v1",
+  "request_id": "phase118-huang-reproduction-v1",
   "suite": "development",
   "runtime": "stdlib",
   "max_runner_minutes": 20,
@@ -7,10 +7,10 @@
   "hypothesis": "H111-positive-recognition",
   "experiments": [
     {
-      "id": "empirical-inspection",
+      "id": "huang-reproduction",
       "steps": [
         {
-          "script": "phase118/empirical_inspection.py",
+          "script": "phase118/huang_reproduction.py",
           "args": [],
           "timeout_seconds": 120
         }
