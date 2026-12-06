@@ -1,20 +1,7 @@
 {
-  "request_id": "phase111-shapecomp-reference-v1",
+  "request_id": "idle",
   "suite": "development",
   "runtime": "stdlib",
   "max_runner_minutes": 20,
-  "stage": "observer",
-  "hypothesis": "H111-positive-recognition",
-  "experiments": [
-    {
-      "id": "selective-shapecomp",
-      "steps": [
-        {
-          "script": "phase111/selective_shapecomp.py",
-          "args": [],
-          "timeout_seconds": 120
-        }
-      ]
-    }
-  ]
+  "experiments": []
 }
