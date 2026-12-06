@@ -1,0 +1,21 @@
+Collecting h5py==3.15.1 (from -r /tmp/shapecomp-reader-qdpaeje_/reader.lock (line 1))
+  Downloading h5py-3.15.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (5.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 31.6 MB/s eta 0:00:00
+Installing collected packages: h5py
+Successfully installed h5py-3.15.1
+{
+  "fresh_vs_stored": {
+    "component_mae": 0.04871675372123718,
+    "component_max": 0.8177624940872192,
+    "rmse": 0.07470028102397919,
+    "distance_pearson": 0.959516808775469,
+    "distance_spearman": 0.956605145778356,
+    "same_nearest_fraction": 0.373
+  },
+  "independent_numpy_torch_max_abs": 2.384185791015625e-07,
+  "topology": {
+    "outer_only_solid_hole_distance": 0.0,
+    "raw_raster_solid_hole_distance_out_of_domain": 0.9539961218833923,
+    "raw_hole_area_difference": 400
+  }
+}
