@@ -11,6 +11,7 @@ import numpy as np
 import shapely as S
 from scipy.optimize import milp, Bounds, LinearConstraint, linear_sum_assignment
 from scipy.sparse import coo_matrix
+from route_accel import decide as bounded_frechet
 
 
 @dataclass
@@ -151,7 +152,7 @@ class Route:
     b_length: float
 
 
-def propose(a,b,eps,max_states,max_routes,mode='all'):
+def propose(a,b,eps,max_states,max_routes,mode='all',max_cells=None):
     if mode=='unmatched':
         x,y=a.points,b.points
         if len(x) and len(y):
@@ -163,7 +164,7 @@ def propose(a,b,eps,max_states,max_routes,mode='all'):
     elif mode!='none':raise ValueError('unknown projection mode')
     al=np.array([arc(p)[-1] for _,_,p in a.paths]);bl=np.array([arc(p)[-1] for _,_,p in b.paths]);adj=[[] for _ in b.points]
     for k,(u,v,p) in enumerate(b.paths):adj[u].append((v,k,p));adj[v].append((u,k,p[::-1]))
-    candidates=[np.flatnonzero(np.linalg.norm(b.points-p,axis=1)<=eps).tolist() for p in a.points];routes=[];states=0;truncated=False;seen=set()
+    candidates=[np.flatnonzero(np.linalg.norm(b.points-p,axis=1)<=eps).tolist() for p in a.points];routes=[];states=0;truncated=False;seen=set();cells=0;ambiguous=0
     for i in np.argsort(-al,kind="stable"):
         u,v,p=a.paths[i];i=int(i)
         low,high=p.min(0)-eps,p.max(0)+eps
@@ -177,7 +178,12 @@ def propose(a,b,eps,max_states,max_routes,mode='all'):
                 if states>max_states or len(routes)>=max_routes:truncated=True;break
                 if edges and node in ends and ((closed and node==start) or (not closed and node!=start)):
                     q=np.concatenate([curves[0],*[c[1:] for c in curves[1:]]])
-                    if frechet(p,q,eps):
+                    if max_cells is None:
+                        match=frechet(p,q,eps)
+                    else:
+                        match,used,_=bounded_frechet(p,q,eps,frechet,max(0,max_cells-cells));cells+=used
+                        if match is None:ambiguous+=1
+                    if match:
                         mapping=tuple(sorted(set(((u,start),(v,node)))))
                         key=(i,mapping,tuple(sorted(edges)),tuple(sorted(vertices[1:-1])))
                         if key not in seen:
@@ -190,7 +196,7 @@ def propose(a,b,eps,max_states,max_routes,mode='all'):
                     stack.append((nxt,vertices+(nxt,),edges+(k,),curves+(q,)))
             if truncated:break
         if truncated:break
-    return a,b,al,bl,routes,states,truncated
+    return a,b,al,bl,routes,states,truncated or ambiguous>0
 
 
 def certify(routes,selected):
@@ -269,10 +275,10 @@ def point_matches(a,b,eps):
     return matches,sorted(set(ia)-{u for u,v in matches}),sorted(set(ib)-{v for u,v in matches})
 
 
-def attempt(a,b,eps,max_states,max_routes,time_limit,mode):
+def attempt(a,b,eps,max_states,max_routes,time_limit,mode,max_cells=None):
     if eps<=0:raise ValueError('use registered oracle for exact zero tolerance')
     if not a.paths or not b.paths:return {'status':'unavailable','reason':'absent path'}
-    a,b,al,bl,routes,states,truncated=propose(a,b,eps,max_states,max_routes,mode)
+    a,b,al,bl,routes,states,truncated=propose(a,b,eps,max_states,max_routes,mode,max_cells)
     selected,solver,gap=select(a,b,al,bl,routes,time_limit)
     chosen=[routes[i] for i in selected];used_a={r.source for r in chosen};used_b={k for r in chosen for k in r.target_edges}
     ma=[k for k in range(len(al)) if k not in used_a];mb=[k for k in range(len(bl)) if k not in used_b]

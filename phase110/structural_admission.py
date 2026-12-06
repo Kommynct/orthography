@@ -46,7 +46,7 @@ def witness_detail(x,y,z):
     # Explicit deterministic work bound. Graph support witnesses remain valid
     # independently of whether detailed route attribution can be completed.
     ca=sum(len(p) for _,_,p in ga.paths);cb=sum(len(p) for _,_,p in gb.paths)
-    route=route_attempt(ga,gb,float(DELTA)*min(1.,s),512,128,0.,'none') if ca*cb<=12000 and ga.paths and gb.paths else {'status':'unavailable','reason':'deterministic route complexity limit or point-only support','vertices':[ca,cb]}
+    route=route_attempt(ga,gb,float(DELTA)*min(1.,s),512,128,0.,'none',max_cells=12000) if ga.paths and gb.paths else {'status':'unavailable','reason':'point-only support','vertices':[ca,cb]}
     return {'replayed_support_interval' :[lo/min(1.,s),hi/min(1.,s)],'topology':[x.description['raw']['topology'],y.description['raw']['topology']],
             'routes':route,
             'component_ink':component_ink(pa,pb),'ink_loss':float(1-pa.intersection(pb).area/max(pa.area,pb.area))}
