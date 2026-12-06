@@ -63,7 +63,7 @@ def find_complete(remote, source):
         with tempfile.TemporaryDirectory() as d:
             incoming = export(row, remote, Path(d)/'download')
             # Ignore generated aggregate index and README; revalidate every shard.
-            for name in ('index.json','README.md','metrics.json'):
+            for name in ('index.json','README.md','metrics.json','counterexamples.json'):
                 (incoming/name).unlink(missing_ok=True)
             if (incoming/'reports').exists():
                 import shutil

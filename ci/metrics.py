@@ -18,10 +18,15 @@ FIELDS = {
 
 def validate(row):
     required = {'candidate','metric','value','unit','direction','protocol','evidence'}
-    if not isinstance(row,dict) or set(row)!=required:raise ValueError('invalid metric fields')
+    if not isinstance(row,dict) or set(row) not in (required,required|{'uncertainty'}):raise ValueError('invalid metric fields')
     if any(not isinstance(row[k],str) or not row[k] or len(row[k])>512 for k in required-{'value'}):raise ValueError('invalid metric text')
     if type(row['value']) not in (int,float) or not math.isfinite(row['value']):raise ValueError('invalid metric value')
     if row['direction'] not in ('higher','lower','diagnostic'):raise ValueError('invalid metric direction')
+    if 'uncertainty' in row:
+        u=row['uncertainty']
+        if not isinstance(u,dict) or set(u)!={'method','n','lower','upper','confidence','unit_of_analysis','scope'}:raise ValueError('invalid uncertainty schema')
+        if type(u['n']) is not int or u['n']<1 or any(not isinstance(u[k],str) or not u[k] for k in ('method','unit_of_analysis','scope')):raise ValueError('invalid uncertainty provenance')
+        if any(type(u[k]) not in (int,float) or not math.isfinite(u[k]) for k in ('lower','upper','confidence')) or not u['lower']<=u['upper'] or not 0<u['confidence']<1:raise ValueError('invalid uncertainty interval')
     return row
 
 
@@ -63,7 +68,10 @@ def comparable(rows):
 def markdown(rows):
     def escape(x):return str(x).replace('|','\\|').replace('\n',' ')
     if not rows:return ['No standardized metric records; inspect the raw evidence.']
-    lines=['| Candidate | Metric | Value | Unit | Protocol |','|---|---|---:|---|---|']
+    lines=['| Candidate | Metric | Value | Unit | Protocol | Uncertainty |','|---|---|---:|---|---|---|']
     for key,group in sorted(comparable(rows).items()):
-        for r in group:lines.append('| '+' | '.join(map(escape,(r['candidate'],r['metric'],f'{r["value"]:.8g}',r['unit'],r['protocol'])))+' |')
+        for r in group:
+            u=r.get('uncertainty')
+            interval=f"{u['confidence']:.0%} [{u['lower']:.6g}, {u['upper']:.6g}], n={u['n']} {u['unit_of_analysis']}; {u['method']}, {u['scope']}" if u else 'not reported'
+            lines.append('| '+' | '.join(map(escape,(r['candidate'],r['metric'],f'{r["value"]:.8g}',r['unit'],r['protocol'],interval)))+' |')
     return lines

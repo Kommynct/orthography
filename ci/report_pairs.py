@@ -23,8 +23,17 @@ def path_data(contours):
     return ' '.join(parts)
 
 
+def alphabet_path(candidate):
+    paths=sorted(p for p in candidate.glob('alphabet*.json') if p.is_file())
+    if not paths:return None
+    if len(paths)!=1:raise ValueError('ambiguous candidate alphabet geometry')
+    return paths[0]
+
+
 def render(candidate,destination):
-    j=json.loads((candidate/'alphabet109.json').read_text())
+    path=alphabet_path(candidate)
+    if path is None:return False
+    j=json.loads(path.read_text())
     w,h=j['layout']
     if set(j['mapping'])!=IDENTITIES or not all(isinstance(v,(int,float)) and math.isfinite(v) and 0<v<=256 for v in (w,h)):
         raise ValueError('invalid alphabet layout')

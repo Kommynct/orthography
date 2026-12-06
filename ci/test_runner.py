@@ -16,6 +16,7 @@ import transport
 import cache
 import lease
 import science
+from test_witness_contract import WitnessContract
 
 
 class Contract(unittest.TestCase):

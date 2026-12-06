@@ -57,19 +57,20 @@ def collect(source,run_key,commit,dest):
     from report_pairs import render
     reports=[];report_errors=[]
     for path in sorted(dest.rglob('independent.json')):
-        if not (path.parent/'alphabet109.json').is_file():continue
         target=dest/'reports'/path.parent.relative_to(dest)/'worst-pairs.svg'
         try:
             if render(path.parent,target):reports.append(target.relative_to(dest).as_posix())
         except (ValueError,KeyError,TypeError,OSError) as e:
             report_errors.append({'candidate':path.parent.relative_to(dest).as_posix(),'error':type(e).__name__})
+    from witnesses import index as witness_index
+    atomic_json(dest/'counterexamples.json',witness_index(dest))
     result['derived_reports']=reports
     if report_errors:result['derived_report_errors']=report_errors
     atomic_json(dest/'index.json',result)
     lines=['# Research run '+run_key,'',f'Source commit: `{commit}`; request: `{request["request_id"]}`.', '', '**'+result['status']+'**. No release qualification.', '', '| Shard | Status |', '|---|---|']
     for name,row in rows.items():
         lines.append(f'| {name} | {row["status"]} |')
-    lines += ['', '[Machine-readable index](index.json)', '', '## Metrics (protocol-specific)', '', *markdown(metric_rows), '', '## Verified evidence']
+    lines += ['', '[Machine-readable index](index.json)', '[Stored diagnostic counterexamples](counterexamples.json)', '', '## Metrics (protocol-specific)', '', *markdown(metric_rows), '', '## Verified evidence']
     for name in expected:
         if not (dest/name/'manifest.json').is_file():continue
         lines += ['', '### '+name, '', f'[Manifest]({quote(name)}/manifest.json)']
