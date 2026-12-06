@@ -230,6 +230,7 @@ def select(a,b,al,bl,routes,time_limit):
     if not routes:return [],'empty',None
     fallback,lower=greedy(a,b,al,bl,routes)
     if lower>=2-1e-12:return fallback,'capacity_bound',0.
+    if time_limit<=0:return fallback,'deterministic_greedy',None
     maps=sorted({pair for r in routes for pair in r.mapping});mi={pair:len(routes)+k for k,pair in enumerate(maps)}
     cols=[];rows=[];data=[];upper=[]
     def constraint(indices,values=None,cap=1.):
