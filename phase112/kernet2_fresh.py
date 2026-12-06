@@ -84,16 +84,40 @@ def normalize(p):
     return p/p.max()
 
 
-def preprocess(p):
+def winding_contains(p,x,y):
+    # Nonzero winding and inclusive boundary. This reproduces the documented
+    # MATLAB inpolygon pentagram result; even-odd does not.
+    a=p;b=np.roll(p,-1,axis=0)
+    delta=b-a;u=x[None,:]-a[:,0,None];v=y[None,:]-a[:,1,None]
+    cross=delta[:,0,None]*v-delta[:,1,None]*u
+    nz=np.any(delta!=0,axis=1)
+    on=(np.abs(cross)<=1e-12)&nz[:,None]&(u*(x[None,:]-b[:,0,None])+v*(y[None,:]-b[:,1,None])<=1e-12)
+    up=(a[:,1,None]<=y)&(b[:,1,None]>y)&(cross>0)
+    down=(a[:,1,None]>y)&(b[:,1,None]<=y)&(cross<0)
+    return ((up.sum(0)-down.sum(0))!=0)|on.any(0)
+
+
+def winding_oracle():
+    p=np.array([[.5,1],[.2,.1],[1,.7],[0,.7],[.8,.1],[.5,1.]])
+    x=np.array([.1,.5,.9,.2,.4,.5,.5,.9,.6,.8,.7,.2])
+    y=np.array([.4,.6,.9,.7,.3,.8,.2,.4,.4,.6,.2,.6])
+    inside=winding_contains(p,x,y)
+    if inside.sum()!=8:
+        raise ValueError('documented MATLAB pentagram count mismatch')
+    return inside.tolist()
+
+
+def preprocess(p,invalid=None,index=None):
     p=np.asarray(p,dtype=np.float64)
-    p=normalize(resample_closed(normalize(p-p.mean(axis=0)),1000))
-    # The first resampling does not itself normalize before the second.
-    # Its scalar affine transformation commutes with resampling/last normalization.
+    p=resample_closed(normalize(p-p.mean(axis=0)),1000)
     p=normalize(resample_closed(p,384))
     poly=S.Polygon(p)
     if not poly.is_valid:
-        raise ValueError('invalid source contour after resampling')
-    return S.covers(poly,POINTS).reshape(40,40)[::-1].astype(np.float32)
+        if invalid is not None:invalid.append(index)
+        mask=winding_contains(p,GX.ravel(),GY.ravel())
+    else:
+        mask=S.covers(poly,POINTS)
+    return mask.reshape(40,40)[::-1].astype(np.float32)
 
 
 def model_weights(raw,architecture,h5py):
@@ -179,7 +203,9 @@ def run(h5py):
     contours=[s.c for s in data['shapes']]
     if len(contours)!=1000 or any(c.shape!=(384,2) for c in contours) or data['kernet2'].shape!=(1000,22):
         raise ValueError('unexpected reference arrays')
-    x=np.stack([preprocess(c) for c in contours])
+    invalid=[]
+    winding_check=winding_oracle()
+    x=np.stack([preprocess(c,invalid,i) for i,c in enumerate(contours)])
     result=np.concatenate([torch_forward(x[i:i+32],weights) for i in range(0,len(x),32)])
     independent=numpy_forward(x[:8],weights)
     # Simple structural counterexample: exact equal outer boundary, different interior.
@@ -189,7 +215,7 @@ def run(h5py):
     rawhole=S.covers(hole,POINTS).reshape(40,40)[::-1].astype(np.float32)
     topo=torch_forward(np.stack([base,base,rawhole]),weights)
     diag=torch_forward(np.stack([x[0],x[0,::-1],x[0,:,::-1],1-x[0],np.rot90(x[0])]),weights)
-    return {'protocol':'phase112-kernet2-fresh-v1','inputs':metadata,'reference_sha256':sha(ref),'source_statements':source_statements,'layout':layout,'versions':{'numpy':np.__version__,'scipy':scipy.__version__,'torch':torch.__version__,'h5py':h5py.__version__,'shapely':S.__version__},'fresh_vs_stored':compare(result,data['kernet2']),'fresh_vs_full_shapecomp_distance_pearson':float(np.corrcoef(pdist(result),pdist(data['SC']))[0,1]),'independent_numpy_torch_max_abs':float(np.max(np.abs(independent-result[:8]))),'topology':{'outer_only_solid_hole_distance':float(np.linalg.norm(topo[0]-topo[1])),'raw_raster_solid_hole_distance_out_of_domain':float(np.linalg.norm(topo[0]-topo[2])),'raw_hole_area_difference':int(np.abs(rawhole-base).sum())},'transform_probe_distances':np.linalg.norm(diag-diag[0],axis=1).tolist(),'fresh_outputs':result.tolist(),'input_sha256':sha(x.tobytes())}
+    return {'protocol':'phase112-kernet2-fresh-v2','winding_pentagram':winding_check,'self_intersecting_contours':invalid,'inputs':metadata,'reference_sha256':sha(ref),'source_statements':source_statements,'layout':layout,'versions':{'numpy':np.__version__,'scipy':scipy.__version__,'torch':torch.__version__,'h5py':h5py.__version__,'shapely':S.__version__},'fresh_vs_stored':compare(result,data['kernet2']),'fresh_vs_full_shapecomp_distance_pearson':float(np.corrcoef(pdist(result),pdist(data['SC']))[0,1]),'independent_numpy_torch_max_abs':float(np.max(np.abs(independent-result[:8]))),'topology':{'outer_only_solid_hole_distance':float(np.linalg.norm(topo[0]-topo[1])),'raw_raster_solid_hole_distance_out_of_domain':float(np.linalg.norm(topo[0]-topo[2])),'raw_hole_area_difference':int(np.abs(rawhole-base).sum())},'transform_probe_distances':np.linalg.norm(diag-diag[0],axis=1).tolist(),'fresh_outputs':result.tolist(),'input_sha256':sha(x.tobytes())}
 
 
 if __name__=='__main__':
