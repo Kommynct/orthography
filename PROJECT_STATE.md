@@ -1,8 +1,10 @@
 # Current research state — start here
 
-**Phase 116 architectural audit; Phase115 full-count diagnostic rejected; no qualified alphabet. Infrastructure complete.** No observer or solver admission. Read no older handoff by default.
+**Phase 117 initial overhaul implementation; Phase115 full-count diagnostic rejected; no qualified alphabet. Infrastructure complete.** No observer or solver admission. Read no older handoff by default.
 
 ## Next action
+
+**Phase117:** read `phase117/REPORT.md` and `OVERHAUL_PROTOCOL.md` first. Exact local scaffold archived, not adopted. Retrospective model disagreements audited on all 360 comparisons of existing ten-symbol human evidence; no new observer admission. Actual joint minimax trust-region exchange now implemented and verified on algebraic controls (36 variables, 630 pair rows, 37 guards; full LP agreement and exact nonlinear guard rejection). All rows needed in test, no acceleration claim. Next acquire source-disjoint structural/identification evidence, integrate the constrained step with arbitrary free-curve/signed-region feasibility and coherent multiscale topology response, then independently validate native/export/restart and contextual recognition. No synthesis against failed scores, no gates changed.
 
 **Architecture review:** `phase116/ARCHITECTURE_REVIEW.md` recommends retaining arbitrary filled vector geometry/free cubic curves, signed topology surgery and joint 36-way design, but replacing sole physical/shape-distance objective, iid pixel-scale contrast initialization, and single-active-row gradient/lexicographic local search. First establish empirical set-conditioned human identification and structural evidence, actual calibrated physical/crowding/position predictions and model-disagreement validation; develop multi-active-constraint trust-region and topology-response proposals in parallel. Preserve natural and numeric contexts, actual advance/mapping and independent qualification. No new algorithms adopted or gates changed by this audit. Read the review for concrete sequence and stopping rules.
 
