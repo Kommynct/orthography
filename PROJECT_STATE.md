@@ -1,14 +1,12 @@
 # Current research state — start here
 
-**Phase 110 observer and arbitrary-contour solver development ongoing; no qualified alphabet. Infrastructure complete.** `ci/experiment.json` is idle, not a pending job. Read no older handoff by default.
+**Phase 111 recognizability and topology-access development; no qualified alphabet. Infrastructure complete.** `ci/experiment.json` is idle, not a pending job. Read no older handoff by default.
 
 ## Next action
 
-Read the appended continuous structural guard, thin-feature and contour solver sections of `phase110/REPORT.md`. Global support-absence certificate validated; six original/majority-state banks have 630 pairs each. Near pairs historical 133/159/137 versus conventional 14/12/14; unresolved remain distinct from near and fail closed. Bounded opening exposed and blocked a genuine thin-spur bypass in all 24 fresh families. Targeted conventional extension: 31 separated, one near, seven unresolved; not a complete new bank. All 48 equivariance checks selected identical radii.
+Phase 111: user rejected the four Phase110 test shapes (indistinct irregular masses, no clean cross-like structure). Read `phase111/REPORT.md` and `phase111/PROTOCOL.md`. Phase110 verification remains valid as implementation testing, **not recognizability**. Original nine-vertex rounded XOR contour proposal + intersection penalty obstructs junctions. Matched analytic fitting: original cross IoU .624/.613 versus Boolean composition .822/.905; T .489/.618 versus .967/.947. Boolean loops still fill in, topology/satellites fail in other controls. No representation promoted. Independent additive-noise hyperplane margin audit still favors rejected four in physical placement; centered results mixed. Do not optimize sole pixel margin or stop at EPS-feasibility.
 
-Arbitrary joint contour solver from empty native programs now passes abstract 3- and 4-block tests (4,442 and 8,482 independent conditions), active witness exchange, exact checkpoint restart, geometry-preserving growth and export checks. Full 50,653 trigram and 1,000 numeric analytic query tests passed. Compact 14 render shards reproduce all 8,482 monolithic conditions/witnesses exactly and reject missing, stale, duplicate or unresolved shards. The full 36-identity finite oracle has 3,003,250 residuals; full native 36 execution is still unverified.
-
-**Next scientific blocker:** independently review observer admission (including opening-state specificity and unresolved handling); finish joint 36-block solver development from empty native programs with complete source-bound verification, active exchange and restart; integrate remaining production uncertainty/lexical/style/case conditions. Do not repeat completed bank tests or infrastructure. Both gates remain blocked; no candidate synthesis before reviewed passes.
+Next prioritize genuinely accessible arbitrary topology (clean branches, counters, overlap/union and subtraction, no fixed stroke recipes or quotas) and a positive **robust distinguishing structure** objective. Validate fresh non-seed diagnostic families (including simple distinctive junctions versus near blobs), preserve all prior failures and use existing structural/physical/context observers. Then complete full-count native solver, independent observer/admission and uncertainty/lexical/style/case. No new alphabet synthesis before both reviewed gates pass. No repeat of Phase110 bank, position or infrastructure work. User's requested visual direction is the motivation, not a prescribed glyph catalog.
 
 ## What we already know (avoid repeating)
 
@@ -23,6 +21,7 @@ Arbitrary joint contour solver from empty native programs now passes abstract 3-
 |---|---|
 | Current gate, next hypothesis | `ci/research_state.json`, relevant record in `ci/hypotheses.json`; `python ci/status.py` for compact status |
 | Acceptance | `ci/protocols/acceptance-v1.json`; `ci/science.py` validates admission only |
+| Recognizability/topology access | `phase111/REPORT.md`, `phase111/topology_access.py`, `phase111/positive_margin.py` |
 | New graph/attachment observer | `phase110/REPORT.md`, `phase110/structural_admission.py`, `phase110/support_certificate.py`, `phase110/support_batch.py`, `phase110/route_accel.py`, `phase110/thin_feature.py` |
 | Solver/geometry | `phase110/contour_solver.py`, `phase110/native_conditions.py`, `phase110/native_shards.py`, `phase110/optical_exchange.py`, `phase110/checkpoint_io.py` |
 | Rendering/uncertainty | `phase106/polygon_coverage.py`, `phase106/envelope.py`, `phase109/audit.py`, `phase107/outline_controls.py` |

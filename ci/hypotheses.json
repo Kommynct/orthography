@@ -93,6 +93,42 @@
         "independent restart result",
         "backend and environment provenance"
       ]
+    },
+    {
+      "id": "H111-topology-access",
+      "stage": "solver",
+      "status": "ready",
+      "statement": "A topology-flexible arbitrary native representation can access clean articulated junctions and counters without fixed stroke families, contour intersection aversion or prescribed topology quotas.",
+      "falsification": "Independent target controls show inaccessible junctions or counters, fragile satellites, native/export inconsistency, or new shape family bias; no improvement in joint robust discrimination.",
+      "inputs": [
+        "phase111/REPORT.md",
+        "phase111/topology_access.py",
+        "phase110/contour_solver.py"
+      ],
+      "required_evidence": [
+        "matched topology-access controls and fresh disjoint families",
+        "native feature survival and exact export",
+        "joint optimization from empty geometry with active independent constraints"
+      ]
+    },
+    {
+      "id": "H111-positive-recognition",
+      "stage": "observer",
+      "status": "ready",
+      "statement": "A positive robust structural and physical recognition objective rewards stable distinguishing information rather than mere noncollision, arbitrary layout cues or template energy.",
+      "falsification": "Fails to detect visually near-identical structures, penalizes benign distinctive features, rewards repeated blobs or prescribed complexity, or lacks independent specificity under uncertainty.",
+      "inputs": [
+        "phase111/REPORT.md",
+        "phase111/positive_margin.py",
+        "phase110/REPORT.md",
+        "phase110/structural_admission.py"
+      ],
+      "required_evidence": [
+        "independent held-out diagnostic families including simple articulated forms and near-duplicate blobs",
+        "positive and worst-case physical and structural discrimination under feature perturbation",
+        "conventional specificity and historical sensitivity without rank fitting",
+        "independent contextual and lexical validation"
+      ]
     }
   ]
 }
