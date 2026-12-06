@@ -1,12 +1,14 @@
 # Current research state — start here
 
-**Phase 110 observer development ongoing; no qualified alphabet. Infrastructure complete.** `ci/experiment.json` is idle, not a pending job. Read no older handoff by default.
+**Phase 110 observer and arbitrary-contour solver development ongoing; no qualified alphabet. Infrastructure complete.** `ci/experiment.json` is idle, not a pending job. Read no older handoff by default.
 
 ## Next action
 
-Phase 110 near-core geometry and continuous position refinement completed. Read appended near-core section of `phase110/REPORT.md`. All six banks have complete 630-pair full/core graph matrices. At the predeclared diagnostic .05 radius, historical dominant cores exhibit 35/10/11 near-support pairs versus conventional 8/9/8. All 9,803 previously unresolved conventional 2.5% position bounds certified positive. Fresh curve/loop and attachment controls passed within their scope. Adaptive interior topology repaired 21 unavailable historical views; fragile native bridges and contact counters retained as separate evidence. No numerical acceptance threshold fitted, no gate promoted.
+Read the appended continuous structural guard, thin-feature and contour solver sections of `phase110/REPORT.md`. Global support-absence certificate validated; six original/majority-state banks have 630 pairs each. Near pairs historical 133/159/137 versus conventional 14/12/14; unresolved remain distinct from near and fail closed. Bounded opening exposed and blocked a genuine thin-spur bypass in all 24 fresh families. Targeted conventional extension: 31 separated, one near, seven unresolved; not a complete new bank. All 48 equivariance checks selected identical radii.
 
-Next validate continuous global support-absence certificate and integrate native graph/attachment and visible-state evidence into a robust observer decision; generalize independent constraint exchange to arbitrary native programs. Both gates still blocked. Do not rerun the completed matrices or position oracles. No synthesis before both gates pass.
+Arbitrary joint contour solver from empty native programs now passes abstract 3- and 4-block tests (4,442 and 8,482 independent conditions), active witness exchange, exact checkpoint restart, geometry-preserving growth and export checks. Full 50,653 trigram and 1,000 numeric analytic query tests passed. Compact 14 render shards reproduce all 8,482 monolithic conditions/witnesses exactly and reject missing, stale, duplicate or unresolved shards. The full 36-identity finite oracle has 3,003,250 residuals; full native 36 execution is still unverified.
+
+**Next scientific blocker:** independently review observer admission (including opening-state specificity and unresolved handling); finish joint 36-block solver development from empty native programs with complete source-bound verification, active exchange and restart; integrate remaining production uncertainty/lexical/style/case conditions. Do not repeat completed bank tests or infrastructure. Both gates remain blocked; no candidate synthesis before reviewed passes.
 
 ## What we already know (avoid repeating)
 
@@ -21,8 +23,8 @@ Next validate continuous global support-absence certificate and integrate native
 |---|---|
 | Current gate, next hypothesis | `ci/research_state.json`, relevant record in `ci/hypotheses.json`; `python ci/status.py` for compact status |
 | Acceptance | `ci/protocols/acceptance-v1.json`; `ci/science.py` validates admission only |
-| New graph/attachment observer | `phase110/REPORT.md`, `phase110/registered.py`, `phase110/native_backbone.py`, `phase109/attribution.py`, `phase108/coherent.py`, `phase107/native_graph.py`, `phase107/family_witness.py`, `phase108/test_correspondence.py` |
-| Solver/geometry | `phase104/restore_joint.py`, `phase104/solver_regression.py`, `phase108/scenario_solver.py`, `phase109/crisp.py` (rejected proposal only) |
+| New graph/attachment observer | `phase110/REPORT.md`, `phase110/structural_admission.py`, `phase110/support_certificate.py`, `phase110/support_batch.py`, `phase110/route_accel.py`, `phase110/thin_feature.py` |
+| Solver/geometry | `phase110/contour_solver.py`, `phase110/native_conditions.py`, `phase110/native_shards.py`, `phase110/optical_exchange.py`, `phase110/checkpoint_io.py` |
 | Rendering/uncertainty | `phase106/polygon_coverage.py`, `phase106/envelope.py`, `phase109/audit.py`, `phase107/outline_controls.py` |
 | Regression witnesses | `phase109/10900{1,2,3}/`, `phase109/attribution/`, `ci/phase109_checks.py`, `ci/fixture_contract.py` (toy graph oracle only) |
 | Optical, context, lexical | `orthography_phase85/{physical85,context85,edits85}.py`; 37^3 all-rival contexts and separate 10^3 digit contexts, natural weighted text separately |
