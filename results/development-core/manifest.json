@@ -1,0 +1,48 @@
+{
+  "schema": 2,
+  "source_commit": "e6963e7788d30fa35ec29a345d67db855bcbe7db",
+  "request_id": "phase118-huang-reproduction-v1",
+  "request_sha256": "69147e1a65b2cb7059cd5b12c95816388d2a161492edba7671fdcbd3f7bdb0bc",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47717215987-1",
+  "shard": "development-core",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "assertions-completed",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "ci/test_witness_contract.py",
+      "args": [],
+      "timeout_seconds": 30,
+      "evidence": "assertion",
+      "log": "00-test_witness_contract.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.264,
+      "cpu_user_seconds": 0.185,
+      "cpu_system_seconds": 0.012,
+      "maxrss_kib": 28012,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-test_witness_contract.log",
+      "bytes": 100,
+      "sha256": "2152060db68c8cb55c43027191b4be9ee1acac98882d0b701f7fd5748d90d472"
+    }
+  ]
+}

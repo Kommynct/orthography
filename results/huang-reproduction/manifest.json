@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "source_commit": "e6963e7788d30fa35ec29a345d67db855bcbe7db",
+  "request_id": "phase118-huang-reproduction-v1",
+  "request_sha256": "69147e1a65b2cb7059cd5b12c95816388d2a161492edba7671fdcbd3f7bdb0bc",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47717215987-1",
+  "shard": "huang-reproduction",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "completed-unqualified",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "phase118/huang_reproduction.py",
+      "args": [],
+      "timeout_seconds": 120,
+      "evidence": "experiment",
+      "log": "00-huang_reproduction.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 8.235,
+      "cpu_user_seconds": 0.652,
+      "cpu_system_seconds": 0.035,
+      "maxrss_kib": 38488,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-huang_reproduction.log",
+      "bytes": 28,
+      "sha256": "df4f6e5570ab89af69e368cf00b9b0a40457bec0322ce18823a165cdd1f81582"
+    },
+    {
+      "path": "generated/huang-reproduction.json",
+      "bytes": 59196,
+      "sha256": "fe2c0b1c07ebca8cb33f794aa4b0060ede967f53c1b6e5256ac2c07ace2a156f"
+    }
+  ]
+}
