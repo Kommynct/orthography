@@ -1,0 +1,7 @@
+# Phase111 — set-size sensitivity of published network outputs
+
+Predeclared extension to SHAPECOMP_REPRODUCTION_PROTOCOL.md, after inspecting the full-1000 stored result but before subset evaluation. Use the same frozen Fig8 stored reference and model outputs. This tests approximation of full ShapeComp similarity, not actual human multiclass recognition.
+
+For each size 36 and 10, use one independent deterministic permutation of the 1,000 shape indices from NumPy PCG64 seed 111000 + size; partition into consecutive nonoverlapping groups of exactly that size. Retain leftovers, report count, no family selection or distance-driven filtering. Within each group, compute the full 40D reference and 22D network pairwise Euclidean distances and nearest-rival rankings; do not alter or fit model. Report all identities, group membership, exact match rate, reference nearest in predicted top5, predicted nearest reference rank and reference distance ratio of selected rival versus actual nearest. Report group-level fraction range separately; no confidence intervals from repeated identities or claim of glyph transfer. Groups are diagnostics only, not synthesis seeds or palette selection.
+
+Falsification motivation: strong global correlation alone does not establish reliable near-rival ordering. Do not promote the network as a complete observer if it drops topology or if independent human-set recognition remains unvalidated. No threshold changes.
