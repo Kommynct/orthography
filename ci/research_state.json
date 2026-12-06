@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": 111,
+  "phase": 112,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
@@ -50,7 +50,7 @@
     },
     "solver": {
       "status": "blocked",
-      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass.",
+      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved.",
       "evidence": [
         "phase109/REPORT.md",
         "PHASE109_START_HERE.md",
@@ -62,7 +62,11 @@
         "phase110/sequence-full-evidence.zip",
         "phase110/native-shards-evidence.zip",
         "phase111/REPORT.md",
-        "phase111/development-evidence.zip"
+        "phase111/development-evidence.zip",
+        "phase112/REPORT.md",
+        "phase112/SIGNED_REGION_PROTOCOL.md",
+        "phase112/BLOCK_EXCHANGE_PROTOCOL.md",
+        "phase112/signed-region-evidence.zip"
       ]
     },
     "candidate": {
@@ -83,8 +87,8 @@
   },
   "next_actions": [
     {
-      "hypothesis": "H111-topology-access",
-      "reason": "Repair learnable junction/counter access and clean geometry without fixed families. Do not synthesize a bank or rerun Phase110 audits."
+      "hypothesis": "H112-region-exchange",
+      "reason": "Develop topology-correct signed surgery and adaptive boundary refitting, curved controls, exact native/export, full-set restart and independent merit. Preserve all failures; no artificial area/complexity reward or synthesis before gates."
     },
     {
       "hypothesis": "H111-positive-recognition",
@@ -100,6 +104,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase111/REPORT.md",
+  "active_report": "phase112/REPORT.md",
   "continuation": "PROJECT_STATE.md"
 }
