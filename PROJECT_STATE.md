@@ -1,8 +1,10 @@
 # Current research state — start here
 
-**Phase 113 restricted-stroke experiment rejected; resume Phase 112 arbitrary-region research; no qualified alphabet. Infrastructure complete.** Original KerNet2 fresh inference and independent human transfer completed; inadequate for glyph-like mutual discrimination. No observer or solver admission. Read no older handoff by default.
+**Phase 114 adaptive arbitrary curve regions; no qualified alphabet. Infrastructure complete.** Original KerNet2 fresh inference and independent human transfer completed; inadequate for glyph-like mutual discrimination. No observer or solver admission. Read no older handoff by default.
 
 ## Next action
+
+**New curve geometry implementation:** read `phase114/REPORT.md` and `phase114/CURVE_PROTOCOL.md`. `curve_regions.py` fits and directly moves free cubic control points with exact polygon-coverage gradient on fixed adaptive tessellation, rescoring fresh adaptive geometry. Derivative error 2.35e-9. All 16 frozen source topologies preserved after backoff/fallback; mean source IoU .99882 at .025 px fit tolerance and .99330 at .1 px, no tolerance promoted. Invalid raw fits and tiny ring collapse retained; prior failed branch is still failed. Independent CairoSVG discrepancies measured, no native/export certification. Exact evidence `phase114/curve-evidence.zip` (95ae9dd). Integrate actual free cubic motion and topology surgery into joint solver; reproduce and independently validate physical/crowding/structural observers before trusting synthesis. No new alphabet, no gate changes. Local bounded tests, no Actions.
 
 **Correction after Phase113:** read `phase113/REJECTION.md`. Fixed straight-line anchors, finite shape pool, hand-tuned structural bonuses, and per-glyph replacement were a regression outside the contract; user explicitly reaffirmed arbitrary possible geometry, including curves, with no value for handwriting. Do not reuse Phase113 algorithm or shapes. Resume Phase112 signed-region exchange from jointly empty regions; adaptive arbitrary line/cubic boundary fitting and native/export checks; all rivals, digits, actual common advance and context. Curvature is optional, not a quota. Nonqualifying full-count experiments are authorized; all production and qualification gates remain blocked. Exact rejected code/geometry retained in `phase113/rejected-phase113.zip`.
 
