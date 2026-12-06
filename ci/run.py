@@ -119,10 +119,14 @@ def read_plan(path=ROOT/'ci/experiment.json'):
     def matrix(jobs):
         return {'include':[{'id':k,'timeout_minutes':math.ceil(sum(s['timeout_seconds']+10 for s in v)/60)+POLICY['setup_cleanup_minutes']} for k,v in jobs.items()]}
     rm,em=matrix(reg),matrix(exp)
-    total=POLICY['plan_minutes']+POLICY['publish_minutes']+sum(j['timeout_minutes'] for j in rm['include']+em['include'])
+    matrix_minutes=sum(j['timeout_minutes'] for j in rm['include']+em['include'])
+    task_seconds=sum(s['timeout_seconds']+10 for steps in [*reg.values(),*exp.values()] for s in steps)
+    batch_timeout=math.ceil(task_seconds/60)+POLICY['setup_cleanup_minutes']
+    strategy='batch' if batch_timeout<=40 else 'matrix'
+    total=POLICY['plan_minutes']+POLICY['publish_minutes']+(batch_timeout if strategy=='batch' else matrix_minutes)
     if total>budget:
         raise ValueError(f'plan reserves {total} runner-minutes, above requested {budget}')
-    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'has_experiments':bool(exp)}
+    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'matrix_compute_minutes':matrix_minutes}
 
 
 def write_outputs(values):

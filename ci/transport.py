@@ -13,6 +13,16 @@ def normalize(root, key, expected):
         raise ValueError('invalid artifact directory')
     entries = list(root.iterdir())
     prefix = 'research-' + key + '-'
+    batch=root/(prefix+'__batch')
+    if batch.exists():
+        if batch.is_symlink() or not batch.is_dir() or entries!=[batch]:
+            raise ValueError('ambiguous batch artifact layout')
+        children=list(batch.iterdir())
+        if any(p.name not in expected or p.is_symlink() or not p.is_dir() for p in children):
+            raise ValueError('unexpected batch shard')
+        for entry in children:entry.rename(root/entry.name)
+        batch.rmdir()
+        return
     flat = root / 'manifest.json'
     if flat.exists():
         if flat.is_symlink() or not flat.is_file():

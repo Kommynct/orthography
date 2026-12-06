@@ -30,6 +30,8 @@ jobs:
       regressions: ${{ steps.plan.outputs.regressions }}
       experiments: ${{ steps.plan.outputs.experiments }}
       has_experiments: ${{ steps.plan.outputs.has_experiments }}
+      strategy: ${{ steps.plan.outputs.strategy }}
+      batch_timeout: ${{ steps.plan.outputs.batch_timeout_minutes }}
       backend: ${{ steps.backend.outputs.backend }}
       reuse: ${{ (steps.existing.outputs.reuse == 'true' || steps.claim.outputs.reuse_after_claim == 'true') && 'true' || 'false' }}
       lease: ${{ steps.claim.outputs.lease }}
@@ -88,9 +90,30 @@ jobs:
           args=()
           if test "$REUSE" = true; then args+=(--reuse); fi
           python3 ci/lease.py acquire "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$BACKEND" "${args[@]}"
+  batch:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.strategy) == 'batch' && needs.plan.outputs.reuse != 'true'
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.batch_timeout) }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        if: github.event_name == 'workflow_dispatch' && inputs.resume_run_key != ''
+        with:
+          ref: refs/tags/research/${{ github.sha }}/${{ inputs.resume_run_key }}
+          path: .ci-work/prior
+          persist-credentials: false
+      - uses: ./.github/actions/compute
+        with:
+          shard: __batch
+          backend: ${{ needs.plan.outputs.backend }}
+          self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
+          resume: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
   regression:
     needs: plan
-    if: needs.plan.outputs.reuse != 'true'
+    if: fromJSON(needs.plan.outputs.strategy) == 'matrix' && needs.plan.outputs.reuse != 'true'
     runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
@@ -108,7 +131,7 @@ jobs:
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
   experiment:
     needs: [plan, regression]
-    if: needs.plan.outputs.has_experiments == 'true' && needs.plan.outputs.reuse != 'true'
+    if: fromJSON(needs.plan.outputs.strategy) == 'matrix' && needs.plan.outputs.has_experiments == 'true' && needs.plan.outputs.reuse != 'true'
     runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
@@ -132,7 +155,7 @@ jobs:
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
           resume: ${{ inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
   persist:
-    needs: [plan, regression, experiment]
+    needs: [plan, batch, regression, experiment]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.reuse != 'true'
     runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 8

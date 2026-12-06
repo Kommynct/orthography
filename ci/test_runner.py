@@ -29,6 +29,9 @@ class Contract(unittest.TestCase):
     def test_plan(self):
         plan,_,_,info=run.read_plan()
         self.assertLessEqual(info['reserved_runner_minutes'],plan['max_runner_minutes'])
+        if info['strategy']=='batch':
+            self.assertLessEqual(info['batch_timeout_minutes'],info['matrix_compute_minutes'])
+        else:self.assertGreater(info['batch_timeout_minutes'],40)
         path=self.root/'request.json'
         malformed=[]
         for key,value in [('max_runner_minutes',1),('request_id','../../escape'),('suite','unknown'),('max_runner_minutes',True)]:
@@ -116,6 +119,13 @@ class Contract(unittest.TestCase):
         fixture(multiple/'research-fixture-structure','structure')
         transport.normalize(multiple,'fixture',{'core','structure'})
         self.assertEqual({p.name for p in multiple.iterdir()},{'core','structure'})
+        batch=self.root/'batch'
+        fixture(batch/'research-fixture-__batch'/'core','core')
+        fixture(batch/'research-fixture-__batch'/'structure','structure')
+        transport.normalize(batch,'fixture',{'core','structure'})
+        self.assertEqual({p.name for p in batch.iterdir()},{'core','structure'})
+        transport.normalize(batch,'fixture',{'core','structure'})
+        self.assertTrue((batch/'core'/'manifest.json').is_file())
         bad=self.root/'bad'
         fixture(bad,'core')
         (bad/'task.log').write_text('tampered')

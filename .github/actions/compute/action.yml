@@ -32,13 +32,14 @@ runs:
       run: |
         args=()
         if test -n "$RESUME"; then args+=(--resume-from "$RESUME"); fi
-        "$RESEARCH_PYTHON" ci/run.py "${args[@]}" --shard "$SHARD" --run-key "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/orthography-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/results" --scratch "$RUNNER_TEMP/orthography-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/scratch"
+        if test "$SHARD" = __batch; then args+=(--all --jobs 1); else args+=(--shard "$SHARD"); fi
+        "$RESEARCH_PYTHON" ci/run.py "${args[@]}" --run-key "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/orthography-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/results" --scratch "$RUNNER_TEMP/orthography-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/scratch"
     - name: Save shard evidence
       if: always()
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: research-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.shard }}
-        path: ${{ runner.temp }}/orthography-${{ github.run_id }}-${{ github.run_attempt }}/results/${{ inputs.shard }}/
+        path: ${{ inputs.shard == '__batch' && format('{0}/orthography-{1}-{2}/results/', runner.temp, github.run_id, github.run_attempt) || format('{0}/orthography-{1}-{2}/results/{3}/', runner.temp, github.run_id, github.run_attempt, inputs.shard) }}
         if-no-files-found: warn
         retention-days: 2
         include-hidden-files: true
