@@ -54,6 +54,17 @@ def collect(source,run_key,commit,dest):
         metric_rows=collect_metrics(dest);atomic_json(dest/'metrics.json',metric_rows)
     except (ValueError,KeyError,TypeError,OSError) as e:
         metric_rows=[];result['status']='incomplete-or-failed';result['metrics_error']=str(e)
+    from report_pairs import render
+    reports=[];report_errors=[]
+    for path in sorted(dest.rglob('independent.json')):
+        if not (path.parent/'alphabet109.json').is_file():continue
+        target=dest/'reports'/path.parent.relative_to(dest)/'worst-pairs.svg'
+        try:
+            if render(path.parent,target):reports.append(target.relative_to(dest).as_posix())
+        except (ValueError,KeyError,TypeError,OSError) as e:
+            report_errors.append({'candidate':path.parent.relative_to(dest).as_posix(),'error':type(e).__name__})
+    result['derived_reports']=reports
+    if report_errors:result['derived_report_errors']=report_errors
     atomic_json(dest/'index.json',result)
     lines=['# Research run '+run_key,'',f'Source commit: `{commit}`; request: `{request["request_id"]}`.', '', '**'+result['status']+'**. No release qualification.', '', '| Shard | Status |', '|---|---|']
     for name,row in rows.items():
@@ -66,6 +77,10 @@ def collect(source,run_key,commit,dest):
             if p.is_file() and p.suffix.lower() in ('.png','.svg','.log','.json') and p.name!='manifest.json':
                 rel=str(p.relative_to(dest));label=rel.replace(chr(91),chr(40)).replace(chr(93),chr(41));lines.append(f'- [{label}]({quote(rel)})')
                 if p.suffix.lower()=='.png' and ('alphabet' in p.name or 'specimen' in p.name) and p.stat().st_size<2*1024**2:lines.append(f'  ![{label}]({quote(rel)})')
+    if reports:
+        lines += ['', '## Worst-pair visual witnesses', '']
+        lines += [f'- [{p}]({quote(p)})' for p in reports]
+    if report_errors:lines += ['', 'Some derived pair reports failed; inspect index.json.']
     (dest/'README.md').write_text('\n'.join(lines)+'\n')
     return result
 

@@ -65,6 +65,9 @@ def find_complete(remote, source):
             # Ignore generated aggregate index and README; revalidate every shard.
             for name in ('index.json','README.md','metrics.json'):
                 (incoming/name).unlink(missing_ok=True)
+            if (incoming/'reports').exists():
+                import shutil
+                shutil.rmtree(incoming/'reports')
             verified = collect(incoming,row['run_key'],source,Path(d)/'checked')
             if verified['status']=='completed-unqualified': return row
     return None

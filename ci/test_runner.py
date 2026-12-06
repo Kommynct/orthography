@@ -55,13 +55,20 @@ class Contract(unittest.TestCase):
         self.assertEqual(collect(manifest,'tamper'),'invalid')
 
     def test_scientific_admission(self):
+        # Synthetic states avoid coupling contract tests to the active scientific phase.
+        root=self.root/'science';(root/'ci/protocols').mkdir(parents=True)
+        protocol={'id':'acceptance-v1','gates':{'observer':{},'solver':{}},'stage_prerequisites':{'observer':[],'synthesis':['observer','solver']},'production_requires':['observer','solver']}
+        state={'protocol':'acceptance-v1','qualification':'none','gates':{g:{'status':'blocked','reason':'test fixture','evidence':[]} for g in protocol['gates']}}
+        hypotheses={'hypotheses':[{'id':'develop','stage':'observer','status':'ready'},{'id':'generate','stage':'synthesis','status':'ready'}]}
+        for name,value in [('protocols/acceptance-v1.json',protocol),('research_state.json',state),('hypotheses.json',hypotheses)]:
+            run.atomic_json(root/'ci'/name,value)
         base={'request_id':'fixture','suite':'observer','max_runner_minutes':120,'experiments':[{'id':'witness','steps':[]}]}
-        science.validate_request({**base,'stage':'observer','hypothesis':'H110-graph'})
-        for stage,hypothesis in [('synthesis','H110-synthesis'),('observer','H110-synthesis'),('solver','missing')]:
+        science.validate_request({**base,'stage':'observer','hypothesis':'develop'},root)
+        for stage,hypothesis in [('synthesis','generate'),('observer','generate'),('observer','missing')]:
             with self.assertRaises(ValueError):
-                science.validate_request({**base,'stage':stage,'hypothesis':hypothesis})
-        with self.assertRaises(ValueError):science.validate_request(base)
-        self.assertEqual(science.load()[0]['qualification'],'none')
+                science.validate_request({**base,'stage':stage,'hypothesis':hypothesis},root)
+        with self.assertRaises(ValueError):science.validate_request(base,root)
+        science.load()
 
     def test_artifact_layouts(self):
         def fixture(folder, shard):

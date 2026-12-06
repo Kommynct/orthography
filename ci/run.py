@@ -279,14 +279,18 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
             cmd=[sys.executable,s['script'],*s['args']]
             row={'script':s['script'],'args':s['args'],'timeout_seconds':s['timeout_seconds'],'evidence':s['evidence'],'log':log.name,'status':'running'}
             manifest['steps'].append(row);save()
-            env=os.environ.copy()
+            allowed={'PATH','LANG','LANGUAGE','TZ','FONTCONFIG_FILE','FONTCONFIG_PATH','LD_LIBRARY_PATH','PYTHONPATH','PYTHONNOUSERSITE','OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','CUDA_VISIBLE_DEVICES','TMPDIR','PYTHONUNBUFFERED'}
+            env={k:v for k,v in os.environ.items() if k in allowed or k.startswith('LC_')}
+            home=work.parent/('home-'+shard)
+            home.mkdir(exist_ok=True)
+            env.update(HOME=str(home),XDG_CACHE_HOME=str(home/'cache'))
             # Only the declared first experiment task may load/save a resumable state.
             env.pop('ORTHOGRAPHY_CHECKPOINT',None)
             env.pop('ORTHOGRAPHY_CHECKPOINT_MIRROR',None)
             if can_resume and i==0:
                 env.update(ORTHOGRAPHY_CHECKPOINT=str(cp_path),ORTHOGRAPHY_SOURCE_COMMIT=commit,ORTHOGRAPHY_REQUEST_SHA256=manifest['request_sha256'],ORTHOGRAPHY_SHARD=shard,ORTHOGRAPHY_TASK=str(i))
-                if env.get('ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT'):
-                    env['ORTHOGRAPHY_CHECKPOINT_MIRROR']=str(Path(env['ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT']).resolve()/run_key/shard/'checkpoint.bin')
+                if os.environ.get('ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT'):
+                    env['ORTHOGRAPHY_CHECKPOINT_MIRROR']=str(Path(os.environ['ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT']).resolve()/run_key/shard/'checkpoint.bin')
             row.update(execute(cmd,work,log,s['timeout_seconds'],env=env))
             after=snapshot(work)
             changed={p for p in original.keys()|after.keys() if original.get(p)!=after.get(p)}

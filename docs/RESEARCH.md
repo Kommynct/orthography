@@ -29,7 +29,7 @@ Run `python ci/run.py --validate-only` before committing a request. A plan reser
 
 `python ci/status.py --remote origin` generates current context, next tasks and durable evidence refs. `python ci/history.py index`, `search QUERY`, and `dependencies` expose retained report sections and static import candidates without a separate index service. Earlier raw reports are incomplete; the causal ledger summarizes missing phases. Static import candidates do not resolve dynamic sys.path or runpy dependencies. Consult the actual source. `ci/corpus_provenance.json` links existing corpus digests, normalization and licensing gaps. No redistribution.
 
-`python ci/parity.py SHARD_A SHARD_B` verifies both inventories and compares independently executed same-source/request/shard nonlog files and standardized metrics by protocol; explicit numeric tolerances must be justified. Environment differences remain visible. No parity claim where outputs or metrics are absent. `python ci/profile.py RESULT_DIR ...` gives measured durations/RSS and conservative advisory estimates, not automatic timeout reductions.
+`python ci/parity.py SHARD_A SHARD_B` verifies both inventories and compares independently executed same-source/request/shard nonlog files and standardized metrics by protocol; explicit numeric tolerances must be justified. Environment differences remain visible. No parity claim where outputs or metrics are absent. `python ci/resource_report.py RESULT_DIR ...` gives measured durations/RSS and conservative advisory estimates, not automatic timeout reductions.
 
 ## Evidence registry
 

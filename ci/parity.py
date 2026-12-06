@@ -39,5 +39,5 @@ def compare(a,b,relative=0.,absolute=0.):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('first',type=Path);p.add_argument('second',type=Path);p.add_argument('--relative',type=float,default=0);p.add_argument('--absolute',type=float,default=0);a=p.parse_args()
-    result=compare(a.first,a.second,a.relative,a.absolute);print(json.dumps(result,indent=2));raise SystemExit(int(not result['exact_nonlog_parity'] and not result['metric_parity']))
+    p=argparse.ArgumentParser();p.add_argument('first',type=Path);p.add_argument('second',type=Path);p.add_argument('--relative',type=float,default=0);p.add_argument('--absolute',type=float,default=0);p.add_argument('--require',choices=('exact','metrics'),default='exact');a=p.parse_args()
+    result=compare(a.first,a.second,a.relative,a.absolute);print(json.dumps(result,indent=2));raise SystemExit(int(not result['exact_nonlog_parity' if a.require=='exact' else 'metric_parity']))

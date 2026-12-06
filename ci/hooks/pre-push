@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/results/*|refs/heads/recoveries/*|refs/tags/research/*)
+      if test "$remote_sha" != "$zero"; then
+        printf '%s\n' "Ref is immutable: $remote_ref" >&2
+        exit 1
+      fi
+      ;;
+    refs/heads/main)
+      if test "$local_sha" = "$zero"; then
+        printf '%s\n' "Refusing deletion of main" >&2
+        exit 1
+      fi
+      if test "$local_sha" != "$(git rev-parse HEAD)"; then
+        printf '%s\n' "Check out exact main push commit before validation" >&2
+        exit 1
+      fi
+      if test "$remote_sha" != "$zero"; then
+        git merge-base --is-ancestor "$remote_sha" "$local_sha"
+        python3 ci/guard.py --base "$remote_sha"
+      else
+        python3 ci/guard.py
+      fi
+      python3 ci/test_runner.py
+      ;;
+  esac
+done

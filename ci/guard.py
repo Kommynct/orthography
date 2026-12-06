@@ -15,8 +15,11 @@ def main():
         previous=git('show',a.base+':'+REFERENCE)
         if previous.strip()!=(ROOT/REFERENCE).read_text().strip():raise ValueError('immutable historical manifest changed')
         for name in git('ls-tree','-r','--name-only',a.base,'ci/protocols').splitlines():
-            if not (ROOT/name).is_file() or git('show',a.base+':'+name)!=(ROOT/name).read_text().strip():
+            if not (ROOT/name).is_file() or subprocess.check_output(['git','-C',str(ROOT),'show',a.base+':'+name])!=(ROOT/name).read_bytes():
                 raise ValueError('historical protocol is immutable: '+name)
+        from security import changed
+        flagged=changed(a.base)
+        if flagged:raise ValueError('possible credentials in changed files: '+', '.join(flagged))
         prior=json.loads(git('show',a.base+':ci/frozen.json'))
         if any(rows.get(k)!=v for k,v in prior.items()):raise ValueError('frozen manifest is not append-only')
     print('Archive integrity and request schema verified')
