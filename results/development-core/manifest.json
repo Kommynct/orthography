@@ -1,0 +1,48 @@
+{
+  "schema": 2,
+  "source_commit": "2c7db51e9eaff8b3a9a88b0e3813a460c146fbc1",
+  "request_id": "infra-slim-routing-probe-v1",
+  "request_sha256": "0fe809c9e9868a16aa314a3eb4edc78bfc9ec53909d05288d0b00b661cf5e6d7",
+  "stage": "regression-only",
+  "hypothesis": null,
+  "execution_backend": "hosted",
+  "run_key": "47678152936-1",
+  "shard": "development-core",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "assertions-completed",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "ci/test_witness_contract.py",
+      "args": [],
+      "timeout_seconds": 30,
+      "evidence": "assertion",
+      "log": "00-test_witness_contract.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.275,
+      "cpu_user_seconds": 0.189,
+      "cpu_system_seconds": 0.012,
+      "maxrss_kib": 27888,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-test_witness_contract.log",
+      "bytes": 100,
+      "sha256": "ff8936e98dffbfbb5213513daa9f49702158d9b21396fe69741207c6f3611451"
+    }
+  ]
+}
