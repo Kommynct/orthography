@@ -45,7 +45,7 @@ jobs:
       reuse: ${{ (steps.existing.outputs.reuse == 'true' || steps.claim.outputs.reuse_after_claim == 'true') && 'true' || 'false' }}
       lease: ${{ steps.claim.outputs.lease }}
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Record backend
@@ -133,7 +133,7 @@ jobs:
             git -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic $auth" fetch --unshallow --no-tags origin "$GITHUB_SHA"
           fi
           python3 ci/source_bundle.py export "$RUNNER_TEMP/orthography-source"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.dispatch.outputs.export_source == 'true'
         with:
           name: source-bundle-${{ github.sha }}
@@ -162,10 +162,10 @@ jobs:
     runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || fromJSON(needs.plan.outputs.batch_runner) == 'ubuntu-slim' && '["ubuntu-slim"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.batch_timeout) }}
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'workflow_dispatch' && inputs.resume_run_key != ''
         with:
           ref: ${{ needs.plan.outputs.resume_ref }}
@@ -189,7 +189,7 @@ jobs:
       max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.regressions) }}
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/compute
@@ -208,10 +208,10 @@ jobs:
       max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.experiments) }}
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'workflow_dispatch' && inputs.resume_run_key != ''
         with:
           ref: ${{ needs.plan.outputs.resume_ref }}
@@ -232,10 +232,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           pattern: research-${{ github.run_id }}-${{ github.run_attempt }}-*
