@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "source_commit": "8b4e40bcf18628d5a0b8f4a62d37c29771eba078",
+  "request_id": "phase111-observer-acquisition-v3",
+  "request_sha256": "e5f3e720dc5999be8588375bc8051ff30f9e129b098491cb9f064d3d75e4442b",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47706120584-1",
+  "shard": "acquire-observer-indexes",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "completed-unqualified",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "phase111/observer_acquisition.py",
+      "args": [],
+      "timeout_seconds": 120,
+      "evidence": "experiment",
+      "log": "00-observer_acquisition.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 6.318,
+      "cpu_user_seconds": 0.18,
+      "cpu_system_seconds": 0.027,
+      "maxrss_kib": 28808,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-observer_acquisition.log",
+      "bytes": 87,
+      "sha256": "f23c341d57006ee3c7316c4df53278db9675fa928ce61e10ea85c0528aea2b99"
+    },
+    {
+      "path": "generated/observer-acquisition.json",
+      "bytes": 604127,
+      "sha256": "b0cc3a0eac0f9697fabd7dd64b941cfa4443f9009488ca43e7ff2179a6aca998"
+    }
+  ]
+}
