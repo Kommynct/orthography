@@ -1,0 +1,43 @@
+name: Explicit infrastructure verification
+run-name: Infrastructure verification ${{ github.sha }}
+on:
+  push:
+    branches: [main]
+    paths: ['ci/verification-request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: explicit-infrastructure-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Archive integrity and infrastructure contracts
+        shell: bash
+        run: |
+          python3 ci/guard.py --base "$(git rev-parse HEAD^)"
+          python3 ci/test_runner.py
+          python3 -m compileall -q ci
+      - name: Retrieve official dependency hashes (metadata only)
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python3 ci/lock_wheels.py --out "$RUNNER_TEMP/hosted.lock"
+          echo 'BEGIN EXACT WHEEL LOCK'
+          cat "$RUNNER_TEMP/hosted.lock"
+          echo 'END EXACT WHEEL LOCK'
+          sha256sum "$RUNNER_TEMP/hosted.lock"
+          if test -f ci/hosted.lock; then cmp ci/hosted.lock "$RUNNER_TEMP/hosted.lock"; fi
+      - name: Record verification scope
+        if: always()
+        run: |
+          echo "Infrastructure contracts and official wheel metadata only; no scientific computation or qualification." >> "$GITHUB_STEP_SUMMARY"
