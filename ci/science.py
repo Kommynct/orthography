@@ -52,5 +52,7 @@ def validate_request(request,root=ROOT):
     missing=[g for g in protocol['stage_prerequisites'][stage] if state['gates'][g]['status']!='passed']
     if missing:
         raise ValueError('scientific prerequisites blocked: '+', '.join(missing))
+    if request.get('runtime','locked')=='stdlib' and (request.get('suite')!='development' or stage not in ('observer','solver','infrastructure','ablation')):
+        raise ValueError('stdlib development cannot advance synthesis or qualification')
     if stage=='qualification' and request['suite'] not in ('full','synthesis'):
         raise ValueError('qualification requires full independent profile')

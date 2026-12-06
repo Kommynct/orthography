@@ -17,21 +17,24 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: orthography-research
+  group: orthography-explicit-compute
   queue: max
 jobs:
   plan:
     if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted' || vars.ORTHOGRAPHY_BACKEND == 'self-hosted')
-    runs-on: ${{ fromJSON(vars.ORTHOGRAPHY_BACKEND == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ fromJSON(vars.ORTHOGRAPHY_BACKEND == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-slim"]') }}
     timeout-minutes: 5
     permissions:
       contents: write
+      actions: read
     outputs:
       regressions: ${{ steps.plan.outputs.regressions }}
       experiments: ${{ steps.plan.outputs.experiments }}
       has_experiments: ${{ steps.plan.outputs.has_experiments }}
       strategy: ${{ steps.plan.outputs.strategy }}
       batch_timeout: ${{ steps.plan.outputs.batch_timeout_minutes }}
+      batch_runner: ${{ steps.plan.outputs.batch_runner }}
+      runtime: ${{ steps.plan.outputs.runtime }}
       backend: ${{ steps.backend.outputs.backend }}
       reuse: ${{ (steps.existing.outputs.reuse == 'true' || steps.claim.outputs.reuse_after_claim == 'true') && 'true' || 'false' }}
       lease: ${{ steps.claim.outputs.lease }}
@@ -75,6 +78,12 @@ jobs:
           else
             echo 'reuse=false' >> "$GITHUB_OUTPUT"
           fi
+      - name: Enforce repository-only monthly compute allowance
+        if: steps.existing.outputs.reuse != 'true' && steps.backend.outputs.backend == 'hosted'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESERVE: ${{ steps.plan.outputs.reserved_compute_micros }}
+        run: python3 ci/budget.py --reserve-micros "$RESERVE"
       - name: Claim exact committed request (no concurrent local worker)
         id: claim
         if: steps.existing.outputs.reuse != 'true'
@@ -93,7 +102,7 @@ jobs:
   batch:
     needs: plan
     if: fromJSON(needs.plan.outputs.strategy) == 'batch' && needs.plan.outputs.reuse != 'true'
-    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || fromJSON(needs.plan.outputs.batch_runner) == 'ubuntu-slim' && '["ubuntu-slim"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.batch_timeout) }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -110,11 +119,12 @@ jobs:
           shard: __batch
           backend: ${{ needs.plan.outputs.backend }}
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
+          runtime: ${{ fromJSON(needs.plan.outputs.runtime) }}
           resume: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
   regression:
     needs: plan
     if: fromJSON(needs.plan.outputs.strategy) == 'matrix' && needs.plan.outputs.reuse != 'true'
-    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || matrix.runner == 'ubuntu-slim' && '["ubuntu-slim"]' || matrix.runner == 'ubuntu-slim' && '["ubuntu-slim"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
@@ -129,6 +139,7 @@ jobs:
           shard: ${{ matrix.id }}
           backend: ${{ needs.plan.outputs.backend }}
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
+          runtime: ${{ fromJSON(needs.plan.outputs.runtime) }}
   experiment:
     needs: [plan, regression]
     if: fromJSON(needs.plan.outputs.strategy) == 'matrix' && needs.plan.outputs.has_experiments == 'true' && needs.plan.outputs.reuse != 'true'
@@ -153,11 +164,12 @@ jobs:
           shard: ${{ matrix.id }}
           backend: ${{ needs.plan.outputs.backend }}
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
+          runtime: ${{ fromJSON(needs.plan.outputs.runtime) }}
           resume: ${{ inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
   persist:
     needs: [plan, batch, regression, experiment]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.reuse != 'true'
-    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-slim"]') }}
     timeout-minutes: 8
     permissions:
       contents: write

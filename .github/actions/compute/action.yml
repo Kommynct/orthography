@@ -10,6 +10,10 @@ inputs:
   self-python:
     required: false
     description: Preinstalled Python virtual environment for a self-hosted Linux runner
+  runtime:
+    required: false
+    description: locked scientific environment or stdlib development
+    default: locked
   resume:
     required: false
     description: Verified previous results directory; only opt-in tasks can resume
@@ -20,6 +24,7 @@ runs:
       with:
         backend: ${{ inputs.backend }}
         self-python: ${{ inputs.self-python }}
+        runtime: ${{ inputs.runtime }}
     - name: Execute shard in isolated source archive
       shell: bash
       env:
@@ -27,7 +32,7 @@ runs:
         RESUME: ${{ inputs.resume }}
         PYTHONUNBUFFERED: '1'
         OPENBLAS_NUM_THREADS: '1'
-        OMP_NUM_THREADS: '2'
+        OMP_NUM_THREADS: ${{ inputs.runtime == 'stdlib' && '1' || '2' }}
         MKL_NUM_THREADS: '1'
       run: |
         args=()

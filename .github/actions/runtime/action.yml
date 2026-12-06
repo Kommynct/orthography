@@ -4,6 +4,10 @@ inputs:
   backend:
     required: true
     description: hosted or self-hosted
+  runtime:
+    required: false
+    default: locked
+    description: locked or stdlib
   self-python:
     required: false
     description: Existing self-hosted Python interpreter
@@ -11,7 +15,7 @@ runs:
   using: composite
   steps:
     - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
-      if: inputs.backend == 'hosted'
+      if: inputs.backend == 'hosted' && inputs.runtime == 'locked'
       with:
         python-version: '3.13.5'
         cache: pip
@@ -20,7 +24,7 @@ runs:
           ci/hosted_wheels.json
           ci/hosted.lock*
     - name: Install hosted runtime
-      if: inputs.backend == 'hosted'
+      if: inputs.backend == 'hosted' && inputs.runtime == 'locked'
       shell: bash
       run: |
         packages=(libcairo2 fontconfig fonts-dejavu-core fonts-dejavu-mono fonts-liberation fonts-noto-mono)
@@ -38,7 +42,7 @@ runs:
         "$RUNNER_TEMP/orthography-venv/bin/python" -m pip check
         printf 'RESEARCH_PYTHON=%s\n' "$RUNNER_TEMP/orthography-venv/bin/python" >> "$GITHUB_ENV"
     - name: Check self-hosted runtime
-      if: inputs.backend == 'self-hosted'
+      if: inputs.backend == 'self-hosted' && inputs.runtime == 'locked'
       shell: bash
       env:
         RESEARCH_PYTHON_PATH: ${{ inputs.self-python }}
@@ -47,3 +51,9 @@ runs:
         test -x "$RESEARCH_PYTHON_PATH"
         "$RESEARCH_PYTHON_PATH" -c "import numpy, scipy, torch, skimage, shapely, PIL, cairosvg, cairocffi, fontTools"
         printf 'RESEARCH_PYTHON=%s\n' "$RESEARCH_PYTHON_PATH" >> "$GITHUB_ENV"
+    - name: Use runner Python for stdlib development only
+      if: inputs.runtime == 'stdlib'
+      shell: bash
+      run: |
+        python3 -c 'import sys; assert sys.version_info >= (3,11)'
+        printf 'RESEARCH_PYTHON=%s\n' "$(command -v python3)" >> "$GITHUB_ENV"

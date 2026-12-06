@@ -19,6 +19,7 @@ import science
 import shards
 import dashboard
 import restore
+import budget
 from test_witness_contract import WitnessContract
 
 
@@ -32,7 +33,7 @@ class Contract(unittest.TestCase):
         self.assertLessEqual(info['reserved_runner_minutes'],plan['max_runner_minutes'])
         if info['strategy']=='batch':
             self.assertLessEqual(info['batch_timeout_minutes'],info['matrix_compute_minutes'])
-        else:self.assertGreater(info['batch_timeout_minutes'],40)
+        self.assertGreater(info['reserved_compute_micros'],0)
         path=self.root/'request.json'
         malformed=[]
         for key,value in [('max_runner_minutes',1),('request_id','../../escape'),('suite','unknown'),('max_runner_minutes',True)]:
@@ -43,6 +44,30 @@ class Contract(unittest.TestCase):
         for row in malformed:
             path.write_text(json.dumps(row))
             with self.assertRaises(ValueError):run.read_plan(path)
+
+    def test_development_runner_and_budget(self):
+        from datetime import datetime,timezone
+        req,_,_,_=run.read_plan()
+        path=self.root/'development.json'
+        request={'request_id':'dev-fixture','suite':'development','runtime':'stdlib','max_runner_minutes':35,'experiments':[]}
+        path.write_text(json.dumps(request))
+        _,reg,_,plan=run.read_plan(path)
+        self.assertEqual(set(reg),{'development-core'})
+        self.assertEqual(plan['batch_runner'],'ubuntu-slim')
+        self.assertEqual(plan['strategy'],'batch')
+        self.assertEqual(plan['reserved_compute_micros'],plan['reserved_runner_minutes']*2000)
+        self.assertFalse(run.environment('stdlib')['reference_packages_match'])
+        for bad in ({**request,'runtime':'locked'},{**request,'suite':'full'},{**request,'stage':'synthesis','hypothesis':'H110-synthesis'}):
+            path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):run.read_plan(path)
+        month=datetime(2026,12,1,tzinfo=timezone.utc)
+        job={'labels':['ubuntu-slim'],'started_at':'2026-12-01T00:00:00Z','completed_at':'2026-12-01T00:01:01Z','conclusion':'success'}
+        self.assertEqual(budget.job_cost(job,month),4000)
+        self.assertEqual(budget.job_cost({**job,'conclusion':'skipped'},month),0)
+        self.assertEqual(budget.job_cost({**job,'labels':['self-hosted']},month),0)
+        with self.assertRaises(ValueError):budget.job_cost({**job,'labels':['unknown']},month)
+        self.assertTrue(budget.admission(8_900_000,100_000))
+        self.assertFalse(budget.admission(8_900_000,100_001))
 
     def test_evidence(self):
         req,reg,exp,_=run.read_plan();name,steps=next(iter(reg.items()))

@@ -16,13 +16,14 @@ on:
         default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: explicit-infrastructure-verification
-  cancel-in-progress: false
+  group: orthography-explicit-compute
+  queue: max
 jobs:
   verify:
     if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted')
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runtime && 'ubuntu-24.04' || 'ubuntu-slim' }}
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -42,8 +43,14 @@ jobs:
           runtime=request.get('runtime',False) if os.environ['EVENT']=='push' else os.environ['RUNTIME']=='true'
           integration=request.get('integration',False) if os.environ['EVENT']=='push' else os.environ['INTEGRATION']=='true'
           assert type(runtime) is bool and type(integration) is bool
+          if runtime and os.environ['EVENT']=='push':raise ValueError('full runtime verification requires manual dispatch; routine push verification uses slim')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('runtime='+str(runtime).lower()+'\n'+'integration='+str(integration or runtime).lower()+'\n')
           PY
+      - name: Check repository compute reservation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESERVE: ${{ steps.scope.outputs.runtime == 'true' && '36000' || '12000' }}
+        run: python3 ci/budget.py --reserve-micros "$RESERVE"
       - name: Archive integrity and infrastructure contracts
         run: |
           python3 ci/guard.py --base "$(git rev-parse HEAD^)"

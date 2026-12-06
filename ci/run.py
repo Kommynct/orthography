@@ -43,10 +43,11 @@ SUITES = {
                  step('phase106/test_envelope.py', 600, writes=['phase106/envelope_validation.json','phase106/rejected105_replay.npz']),
                  step('ci/phase109_checks.py', 300, ['replay'], writes=['phase109/replay.json'])],
     'resume': [step('phase104/solver_regression.py', 900, ['--native-resume'], writes=['phase104/solver_regression.json'])],
+    'development-core': [step('ci/test_witness_contract.py', 30)],
 }
 
 
-PROFILES = {'quick': ('core',), 'observer': ('core','structure'), 'solver': ('core','envelope','resume'), 'synthesis': tuple(SUITES), 'full': tuple(SUITES)}
+PROFILES = {'quick': ('core',), 'observer': ('core','structure'), 'solver': ('core','envelope','resume'), 'synthesis': ('core','structure','envelope','resume'), 'full': ('core','structure','envelope','resume'), 'development': ('development-core',)}
 
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -82,12 +83,18 @@ def safe_rel(s):
 
 def read_plan(path=ROOT/'ci/experiment.json'):
     data = json.loads(path.read_text())
-    if not isinstance(data, dict) or set(data) not in ({'request_id','suite','max_runner_minutes','experiments'}, {'request_id','suite','max_runner_minutes','experiments','stage','hypothesis'}):
+    fields={'request_id','suite','max_runner_minutes','experiments'}
+    if not isinstance(data,dict) or (set(data)-{'runtime'}) not in (fields, fields|{'stage','hypothesis'}):
         raise ValueError('invalid request fields')
     if not isinstance(data['request_id'],str) or not IDENT.fullmatch(data['request_id']):
         raise ValueError('invalid request id')
     if data['suite'] not in PROFILES:
         raise ValueError('unknown regression profile')
+    runtime=data.get('runtime','locked')
+    if runtime not in ('locked','stdlib') or (runtime=='stdlib')!=(data['suite']=='development'):
+        raise ValueError('stdlib requires development suite; all independent regression profiles require locked runtime')
+    if runtime=='stdlib' and data.get('stage') not in (None,'observer','solver','infrastructure','ablation'):
+        raise ValueError('development runtime cannot synthesize, qualify or evaluate human reading')
     budget = data['max_runner_minutes']
     if type(budget) is not int or not 1 <= budget <= POLICY['max_runner_minutes']:
         raise ValueError('invalid runner-minute budget')
@@ -116,17 +123,25 @@ def read_plan(path=ROOT/'ci/experiment.json'):
     validate_request(data)
     reg={k:SUITES[k] for k in (PROFILES[data['suite']])}
     exp={j['id']:[step(s['script'],s['timeout_seconds'],s['args'],evidence='experiment') for s in j['steps']] for j in jobs}
+    from budget import rate
+    def choose(seconds):
+        minutes=math.ceil(seconds/60)+(2 if runtime=='stdlib' else POLICY['setup_cleanup_minutes'])
+        return {'timeout_minutes':minutes,'runner':'ubuntu-slim' if runtime=='stdlib' and minutes<=14 else 'ubuntu-24.04'}
     def matrix(jobs):
-        return {'include':[{'id':k,'timeout_minutes':math.ceil(sum(s['timeout_seconds']+10 for s in v)/60)+POLICY['setup_cleanup_minutes']} for k,v in jobs.items()]}
+        return {'include':[dict(id=k,**choose(sum(s['timeout_seconds']+10 for s in v))) for k,v in jobs.items()]}
     rm,em=matrix(reg),matrix(exp)
-    matrix_minutes=sum(j['timeout_minutes'] for j in rm['include']+em['include'])
-    task_seconds=sum(s['timeout_seconds']+10 for steps in [*reg.values(),*exp.values()] for s in steps)
-    batch_timeout=math.ceil(task_seconds/60)+POLICY['setup_cleanup_minutes']
-    strategy='batch' if batch_timeout<=40 else 'matrix'
+    rows=rm['include']+em['include']
+    matrix_minutes=sum(j['timeout_minutes'] for j in rows)
+    matrix_cost=sum(j['timeout_minutes']*rate(j['runner']) for j in rows)
+    batch=choose(sum(s['timeout_seconds']+10 for steps in [*reg.values(),*exp.values()] for s in steps))
+    batch_timeout=batch['timeout_minutes']
+    batch_cost=batch_timeout*rate(batch['runner'])
+    strategy='batch' if batch_timeout<=40 and batch_cost<=matrix_cost else 'matrix'
     total=POLICY['plan_minutes']+POLICY['publish_minutes']+(batch_timeout if strategy=='batch' else matrix_minutes)
+    reserved=(POLICY['plan_minutes']+POLICY['publish_minutes'])*rate('ubuntu-slim')+(batch_cost if strategy=='batch' else matrix_cost)
     if total>budget:
         raise ValueError(f'plan reserves {total} runner-minutes, above requested {budget}')
-    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'matrix_compute_minutes':matrix_minutes}
+    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'reserved_compute_micros':reserved,'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'batch_runner':batch['runner'],'matrix_compute_minutes':matrix_minutes,'runtime':runtime}
 
 
 def write_outputs(values):
@@ -146,7 +161,9 @@ def check_source():
     return git('rev-parse','HEAD')
 
 
-def environment():
+def environment(runtime='locked'):
+    if runtime=='stdlib':
+        return {'environment_id':'stdlib-development-v1','scope':'nonqualifying stdlib development only','python':platform.python_version(),'platform':platform.platform(),'python_executable_sha256':sha(Path(sys.executable).resolve()),'cpu_count':os.cpu_count(),'available_cpus':len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else os.cpu_count(),'reference_packages_match':False,'reference_fonts_match':False}
     packages = ('numpy','scipy','torch','scikit-image','shapely','pillow','cairosvg','cairocffi','fonttools')
     fonts={}
     for name in ('DejaVu Sans Mono','Liberation Mono','Noto Sans Mono'):
@@ -281,7 +298,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
     save()
     result=2
     try:
-        manifest['environment']=environment();save()
+        manifest['environment']=environment(request.get('runtime','locked'));save()
         extract_source(commit,work)
         original=snapshot(work)
         cp_path=work/'.ci-output'/'checkpoint.bin'
