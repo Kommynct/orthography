@@ -1,0 +1,141 @@
+name: Orthography research
+run-name: Research ${{ github.sha }} (${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }})
+on:
+  push:
+    branches: [main]
+    paths: ['ci/experiment.json']
+  workflow_dispatch:
+    inputs:
+      reuse_existing:
+        description: Use previously verified evidence for this exact commit and request (not a fresh replication)
+        type: boolean
+        default: true
+      resume_run_key:
+        description: Unfinished run key to resume, same source and request only
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: orthography-research
+  queue: max
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted' || vars.ORTHOGRAPHY_BACKEND == 'self-hosted')
+    runs-on: ${{ fromJSON(vars.ORTHOGRAPHY_BACKEND == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    timeout-minutes: 5
+    outputs:
+      regressions: ${{ steps.plan.outputs.regressions }}
+      experiments: ${{ steps.plan.outputs.experiments }}
+      has_experiments: ${{ steps.plan.outputs.has_experiments }}
+      backend: ${{ steps.backend.outputs.backend }}
+      reuse: ${{ steps.existing.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Record backend
+        id: backend
+        env:
+          BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }}
+        run: printf 'backend=%s\n' "$BACKEND" >> "$GITHUB_OUTPUT"
+      - name: Validate plan and immutable historical source
+        id: plan
+        run: python3 ci/run.py --plan
+      - name: Check orchestration invariants
+        run: python3 ci/test_runner.py
+      - name: Resolve existing evidence
+        id: existing
+        env:
+          REUSE: ${{ github.event_name == 'workflow_dispatch' && inputs.reuse_existing && inputs.resume_run_key == '' }}
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ inputs.resume_run_key }}
+        shell: bash
+        run: |
+          python3 -c 'import os,re; k=os.environ["RESUME"]; assert not k or re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}",k)'
+          if test "$REUSE" = true; then
+            # Read-only authorization, scoped to this step; never present during research execution.
+            auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+            echo "::add-mask::$auth"
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+            python3 ci/registry.py find > "$RUNNER_TEMP/orthography-existing.json"
+            python3 - <<'PY2'
+          import json,os
+          from pathlib import Path
+          row=json.loads((Path(os.environ['RUNNER_TEMP'])/'orthography-existing.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('reuse='+str(bool(row)).lower()+'\n')
+          if row:
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('Existing verified evidence (no new computation): `'+row['ref']+'`\n')
+          PY2
+          else
+            echo 'reuse=false' >> "$GITHUB_OUTPUT"
+          fi
+  regression:
+    needs: plan
+    if: needs.plan.outputs.reuse != 'true'
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.regressions) }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/compute
+        with:
+          shard: ${{ matrix.id }}
+          backend: ${{ needs.plan.outputs.backend }}
+          self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
+  experiment:
+    needs: [plan, regression]
+    if: needs.plan.outputs.has_experiments == 'true' && needs.plan.outputs.reuse != 'true'
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.experiments) }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        if: inputs.resume_run_key != ''
+        with:
+          ref: refs/tags/research/${{ github.sha }}/${{ inputs.resume_run_key }}
+          path: .ci-work/prior
+          persist-credentials: false
+      - uses: ./.github/actions/compute
+        with:
+          shard: ${{ matrix.id }}
+          backend: ${{ needs.plan.outputs.backend }}
+          self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
+          resume: ${{ inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
+  persist:
+    needs: [plan, regression, experiment]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.reuse != 'true'
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        continue-on-error: true
+        with:
+          pattern: research-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/orthography-collected-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Collect, verify and publish immutable result branch
+        shell: bash
+        run: |
+          key="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          collected="$RUNNER_TEMP/orthography-collected-$key"
+          mkdir -p "$collected"
+          for entry in "$collected"/research-"$key"-*; do
+            if test -d "$entry"; then mv "$entry" "$collected/${entry##*research-$key-}"; fi
+          done
+          python3 ci/publish.py --source "$collected" --run-key "$key"
