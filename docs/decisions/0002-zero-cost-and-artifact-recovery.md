@@ -1,5 +1,7 @@
 # 0002: Zero paid GitHub usage and bootstrap evidence recovery
 
+Historical decision record. Superseded where execution routing or owner setup differs from current `docs/COMPUTE.md` and `AGENTS.md`. No owner billing setup or dedicated worker is required; temporary ChatGPT compute is the preferred fallback, with explicit hosted dispatch only.
+
 Status: policy and transport fix committed; new test execution outstanding.
 
 Owner constraint: no GitHub spending, ever. Do not rely on paid plans or account overage. Default local; hosted requires both explicit backend selection and free-only confirmation. PR hosted validation separately opt-in. Preserve direct Git as primary evidence transport when Actions quota is exhausted. The repo stays private.

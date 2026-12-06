@@ -1,6 +1,6 @@
 # Infrastructure implementation and remaining work
 
-Permanent constraints: repository stays private, zero paid GitHub usage, no paid/external compute, no synthesis until independent scientific gates pass. Owner confirmed no payment method attached; no further billing configuration required. Explicit bounded hosted requests may use the included allowance; local/direct Git is the fallback. Routine PR checks remain opt-in.
+Permanent constraints: repository stays private, zero paid GitHub usage, no paid/external compute, no synthesis until independent scientific gates pass. Owner confirmed no payment method attached; no further billing configuration required. Explicit bounded hosted requests may use the included allowance; temporary ChatGPT compute with direct Git/connector publication is the preferred fallback. Owner hardware is optional and not a scientific prerequisite. Routine PR checks remain opt-in.
 
 ## Implementation
 
@@ -9,7 +9,7 @@ Permanent constraints: repository stays private, zero paid GitHub usage, no paid
 | Dependencies | Exact 28-entry official wheel hash lock, hash-enforced hosted install and pip check verified; pinned Nixpkgs and flake; native/font/runtime fingerprints | Nix evaluation and cross-backend rendering/solver parity |
 | Recovery | Shared create-only job claims, exact-source reuse and post-claim recheck, byte-identical completed-shard inheritance, original evidence lineage, local checkpoint+manifest mirror, deliberate bounded yield, verified Git result registry | Actual multi-shard interrupted research run; real solver checkpoint serialization and parity; hard hosted cancellation before upload remains unrecoverable |
 | Efficiency | One installed runtime for short plans (combined timeout <=40 minutes); bounded matrix for larger plans; local parallel independent shards, thread allocation, content-addressed cache, resource audit deduplicates inherited runs and separates exact source/runtime/protocol | Actual batch/matrix timing, measured budget calibration, integrate cache and proven early infeasibility only for validated algorithms |
-| Worker and backup | Disabled-by-default NixOS worker, direct Git polling, encrypted bundle backup and verified restore tool; synthetic bundle restoration passed | Owner installs dedicated worker and tests encrypted backup/restore with own key and independent storage; optional owner-controlled LAN cache |
+| Worker and backup | Disabled-by-default NixOS worker, direct Git polling, encrypted bundle backup and verified restore tool; synthetic bundle restoration passed | Optional owner-authorized worker/backup and restore drill; not a research prerequisite |
 | Tests | 18 dependency-free contract tests and toy graph property/metamorphic/mutation checks; actual synthetic checkpoint/restart, Git publish/export/reuse and single-artifact roundtrip passed | True held-out observer, solver restart and numerical parity; full matrix and compact research workflow, simultaneous lease stress |
 | Research | Versioned immutable acceptance protocol, hypothesis registry, prerequisite gates, separate qualification state, prior failure ledger and next actions | Phase 110 observer and solver work; no human/production qualification |
 | Evidence | Source-indexed lineage, manifests, protocol-specific metrics/uncertainty, paired ablations, historical search, AST import map, corpus provenance/license inventory | Actual ablations and corpus licensing review; no population inference from seed replicates |
@@ -37,10 +37,10 @@ Original bootstrap artifact 15998530302, 3,835 bytes, SHA256 50a7b21ce80896c814e
 
 - Normal research: reviewed code + explicit ci/experiment.json request; no automatic expensive code-edit runs.
 - Cheap infrastructure verification: `python ci/guard.py --base HEAD^; python ci/test_runner.py`; hosted explicit workflow if included usage available.
-- Recover local incomplete result on exact source/request checkout: `python ci/local.py --recover-from OLD_RESULTS --publish` after verifying and releasing inactive old claim. Use --resume-from only for compatible unfinished first-task checkpoints.
+- Recover local incomplete result on exact source/request checkout: `python ci/local.py --backend chatgpt --recover-from OLD_RESULTS --publish` after verifying and releasing inactive old claim. Use --resume-from only for compatible unfinished first-task checkpoints.
 - Offline report: `python ci/dashboard.py EXPORT_A/results EXPORT_B/results --out evidence.html`.
 - Backup/restore: see docs/COMPUTE.md. Never commit keys or expose data.
-- On exhausted hosted allowance: direct Git/local worker on existing hardware. No purchase, public conversion or payment method attachment.
+- On exhausted hosted allowance: temporary ChatGPT compute with direct Git or authorized evidence transfer; defer if unavailable. No purchase, public conversion or payment method attachment.
 
 ## Outstanding issues
 
@@ -48,3 +48,7 @@ Original bootstrap artifact 15998530302, 3,835 bytes, SHA256 50a7b21ce80896c814e
 - [#3 Independent observer and solver validation](https://github.com/Kommynct/orthography/issues/3)
 - [#4 Optional owner-side local worker and backup setup](https://github.com/Kommynct/orthography/issues/4)
 - [#5 Real batched/matrix research recovery and performance validation](https://github.com/Kommynct/orthography/issues/5)
+
+## Policy audit after ChatGPT fallback decision
+
+The active compute control plane now separates request creation from execution. Only a matching hosted marker or deliberate manual dispatch starts hosted work. Optional owner worker ignores requests without its own matching marker. Plan/persist use Slim; both matrix paths honor selected runner; batch recovery inherits completed shards; new artifacts retained one day; planner checks repository active storage as well as rounded compute estimate. Dedicated owner setup is optional. See docs/COMPUTE.md for the single authoritative operational policy. Existing verification results above apply to the source commits actually tested; new execution-path verification is tracked separately.

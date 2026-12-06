@@ -1,5 +1,7 @@
 # 0001: Persistent backend-neutral research
 
+Historical decision record. Superseded where execution routing or owner setup differs from current `docs/COMPUTE.md` and `AGENTS.md`. No owner billing setup or dedicated worker is required; temporary ChatGPT compute is the preferred fallback, with explicit hosted dispatch only.
+
 Status: implemented locally; hosted setup unverified.
 
 Problem: chat-scoped execution forced repeated archives, short timeouts, manual reconstruction, serial jobs and missing checkpoint state. Rejected candidates sometimes received favorable proxy scores; repeated compute did not fix observer validity.

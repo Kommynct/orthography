@@ -9,7 +9,7 @@ Scientific Phase 109 remains the latest completed research phase. Read PHASE109_
 
 ## Infrastructure
 
-Private repo restored; use zero paid GitHub expenditure permanently. Owner confirmed no payment method attached; no billing configuration required. Unset backend uses hosted compute only on explicit request changes or manual dispatch. Ordinary edits do not schedule research. Routine PR tests opt-in. After allowance exhaustion, prefer temporary ChatGPT execution and direct Git publication; dedicated owner hardware is optional, not required. See docs/COMPUTE.md and docs/INFRASTRUCTURE.md.
+Private repo restored; use zero paid GitHub expenditure permanently. Owner confirmed no payment method attached; no billing configuration required. Hosted compute starts only on a matching hosted dispatch marker or explicit manual dispatch; scientific requests alone do not start Actions. Ordinary edits do not schedule research. Routine PR tests opt-in. After allowance exhaustion, prefer temporary ChatGPT execution and direct Git publication; dedicated owner hardware is optional, not required. See docs/COMPUTE.md and docs/INFRASTRUCTURE.md.
 
 Hosted bootstrap 47673828530: plan and four core tasks passed, original publication failed due to flattened single-artifact layout. Failed result ref preserved; exact 3,835-byte artifact independently hash-verified and recovered on recoveries/47673828530-1. No recomputation. Historical Python/packages matched but two reference font hashes differed.
 
@@ -21,7 +21,7 @@ Infrastructure verification:
 
 Completed-shard recovery copies verified prior manifests byte-for-byte and records original run keys; it is not replication. Explicit checkpoint yield/mirror and bounded batching conserve work; compact strategy selected when combined timeout <=40 minutes. Exact wheel lock required for hosted installs. Git bundle restoration tested against a synthetic bundle.
 
-Outstanding: actual compact research workflow execution and large matrix integration; Nix evaluation and independent encrypted backup/worker setup on owner hardware; exact native/font/solver parity, independent blinded observer validation, and scientific Phase 110. Never buy a paid GitHub plan or change privacy to obtain branch rules/attestations. Private rulesets returned 403.
+Outstanding: actual compact research workflow execution and large matrix integration; optional Nix/owner backup/worker tests (not research prerequisites); exact native/font/solver parity, independent blinded observer validation, and scientific Phase 110. Never buy a paid GitHub plan or change privacy to obtain branch rules/attestations. Private rulesets returned 403.
 
 Issues: #2 remaining environment/compute validation; #3 independent observer/solver; #4 optional owner-side local worker/backup; #5 remaining recovery and real batch verification. See docs/INFRASTRUCTURE.md for exact implementation and limitations.
 
