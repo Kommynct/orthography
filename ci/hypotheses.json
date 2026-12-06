@@ -10,7 +10,9 @@
       "inputs": [
         "phase109/REPORT.md",
         "phase109/attribution.py",
-        "history/LESSONS.md"
+        "phase108/coherent.py",
+        "phase107/native_graph.py",
+        "phase108/test_correspondence.py"
       ],
       "required_evidence": [
         "preregistered held-out family split",
@@ -26,8 +28,10 @@
       "statement": "Partial ink attenuation and positional uncertainty expose distinctions supported only by fragile marks.",
       "falsification": "Misses held-out fragile distinctions or rejects genuinely discriminable controls; bound disagrees with independently enumerated small cases.",
       "inputs": [
-        "PHASE109_START_HERE.md",
-        "phase109/REPORT.md"
+        "phase109/REPORT.md",
+        "phase106/envelope.py",
+        "phase109/audit.py",
+        "phase109/attribution.py"
       ],
       "required_evidence": [
         "directional confusion and uncertainty",
@@ -43,7 +47,10 @@
       "falsification": "Any hard constraint bypass, averaged residual concealment, initialization from old glyphs, or failed independent restart parity.",
       "inputs": [
         "phase109/REPORT.md",
-        "PHASE109_START_HERE.md"
+        "phase104/restore_joint.py",
+        "phase104/solver_regression.py",
+        "phase108/scenario_solver.py",
+        "phase109/crisp.py"
       ],
       "required_evidence": [
         "small solver counterexamples",
@@ -73,7 +80,7 @@
     {
       "id": "H-infra-execution",
       "stage": "infrastructure",
-      "status": "ready",
+      "status": "completed",
       "statement": "Independent bounded infrastructure fixtures can be recovered across execution backends without recomputing completed shards.",
       "falsification": "Duplicate active claims, altered inherited manifest bytes, missing checkpoint state, wrong published tree, or recovery different from uninterrupted fixture.",
       "inputs": [

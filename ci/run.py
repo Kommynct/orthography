@@ -156,6 +156,10 @@ def read_plan(path=ROOT/'ci/experiment.json'):
     return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'reserved_compute_micros':reserved,'reserved_artifact_bytes':len(rows)*(POLICY['max_result_bytes']+1024**2),'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'batch_runner':batch['runner'],'matrix_compute_minutes':matrix_minutes,'runtime':runtime}
 
 
+def require_active(request):
+    if request['request_id']=='idle':raise ValueError('no active request; prepare a reviewed experiment first')
+
+
 def write_outputs(values):
     if 'GITHUB_OUTPUT' in os.environ:
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -398,6 +402,7 @@ def main():
     if a.plan or a.validate_only:
         commit=check_source() if a.plan else None
         write_outputs({**plan,'request_id':request['request_id'],'source_commit':commit,'request_sha256':sha(ROOT/'ci/experiment.json')});return 0
+    require_active(request)
     if bool(a.shard)==bool(a.all):raise ValueError('select --shard or --all')
     commit=check_source();run_key=a.run_key or 'local-'+uuid.uuid4().hex
     if not IDENT.fullmatch(run_key):raise ValueError('invalid run key')

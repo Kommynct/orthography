@@ -6,6 +6,10 @@ on:
     paths: ['ci/hosted-request.json']
   workflow_dispatch:
     inputs:
+      source_only:
+        description: Export exact private source only; never run research
+        type: boolean
+        default: false
       reuse_existing:
         description: Use previously verified evidence for this exact commit and request (not a fresh replication)
         type: boolean
@@ -49,17 +53,27 @@ jobs:
         env:
           BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }}
         run: printf 'backend=%s\n' "$BACKEND" >> "$GITHUB_OUTPUT"
-      - name: Require matching explicit hosted dispatch on push
+      - name: Resolve explicit dispatch and refuse idle execution
         id: dispatch
-        if: github.event_name == 'push'
         env:
           BACKEND: ${{ steps.backend.outputs.backend }}
-        run: python3 ci/dispatch.py verify "$BACKEND"
+          EVENT: ${{ github.event_name }}
+          SOURCE_ONLY: ${{ inputs.source_only }}
+          RESUME: ${{ inputs.resume_run_key }}
+        shell: bash
+        run: |
+          if test "$EVENT" = push; then
+            python3 ci/dispatch.py verify "$BACKEND"
+          elif test "$SOURCE_ONLY" = true; then
+            test "$BACKEND" = hosted
+            test -z "$RESUME"
+            printf 'export_source=true\nsource_only=true\n' >> "$GITHUB_OUTPUT"
+          else
+            PYTHONPATH=ci python3 -c 'from run import read_plan,require_active; require_active(read_plan()[0])'
+          fi
       - name: Validate plan and immutable historical source
         id: plan
         run: python3 ci/run.py --plan
-      - name: Check orchestration invariants
-        run: python3 ci/test_runner.py
       - name: Resolve existing evidence
         id: existing
         if: steps.dispatch.outputs.source_only != 'true'

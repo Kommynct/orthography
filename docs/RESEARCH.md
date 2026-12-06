@@ -1,56 +1,45 @@
-# Research operations
+# Research interface (on demand)
 
-## Control plane
+Permanent goals and exclusions: `AGENTS.md`. Current work: `PROJECT_STATE.md`. `ci/protocols/acceptance-v1.json` is immutable; use a new version only after independent review. `ci/research_state.json` and `ci/hypotheses.json` are machine admission state. New hypotheses declare stage, falsification conditions and required evidence. Passing gate requires explicit independent review path. No successful job automatically advances a gate. Keep machine state and short handoff synchronized. Never relabel synthesis as observer or relax gates to obtain a candidate.
 
-`AGENTS.md` defines permanent scientific constraints. `PROJECT_STATE.md` is the short active pointer, not an archive. Each phase includes a report, executable source, exact commands/seeds, independent tests and decisions. Git commits are the durable source provenance. Use one logical change per commit; prefer PRs for changes to a scientific acceptance protocol, solver architecture, immutable corpus or infrastructure. Routine experiment requests may be direct commits if branch policy permits.
+## Request schema
 
-Use issues for concrete counterexamples and unresolved defects, link the exact glyphs, matrices and run refs, and close them only with an independent regression. Use labels `observer`, `solver`, `synthesis`, `regression`, `infrastructure`, `blocked`; use milestones for meaningful architectural gates rather than every phase number. A single optional GitHub Projects board (Backlog / Ready / Running / Evaluate / Done / Blocked) is enough; don't duplicate issue state in another database. PR and issue templates are included. Monthly Dependabot updates only Actions references; changes must be reviewed and tested. Do not automatically upgrade scientific dependencies, acceptance thresholds or reference fonts.
+`ci/experiment.json` (example only; replace script with actual new entry point):
 
-GitHub releases/tags mark intentionally retained milestones; only independently qualified alphabets can be called releases. Source-indexed run tags and evidence branches are evidence, not release tags. Avoid making a private project public merely to obtain free Actions. No external experiment SaaS is required.
+```json
+{
+  "request_id": "phase110-graph-witness-v1",
+  "suite": "development",
+  "runtime": "stdlib",
+  "max_runner_minutes": 20,
+  "stage": "observer",
+  "hypothesis": "H110-graph",
+  "experiments": [{"id": "graph-witness", "steps": [{"script": "phase110/test_graph.py", "args": [], "timeout_seconds": 120}]}]
+}
+```
 
-## Independent profiles
+Unique readable request ID, 1–180 reserved runner minutes, 0–8 independent shards, 1–12 ordered steps per shard, existing Python entry point under `phaseNNN/` or `ci/`, string args and bounded timeout. Optional `resume_capable: true` on a shard. Regression-only requests omit stage/hypothesis. `idle` is reserved; cannot execute. Validate draft with `python ci/run.py --validate-only`. Commit source and request, separately choose dispatch per [compute commands](COMPUTE.md). New tasks write `.ci-output/` or explicit output path; no edits to frozen files. Split only independent work (seeds/configurations/partitions), never split the joint 36-identity construction.
 
-| Profile | Scope |
-|---|---|
-| `quick` | core integrity/collision smoke, solver and path-evidence fixtures, native attribution synthetic tests |
-| `observer` | quick + structural correspondence and native geometry regressions |
-| `solver` | quick + full rendering envelope and native resume regression |
-| `synthesis` / `full` | all retained CI profiles |
+| Profile | Use |
+| --- | --- |
+| `development` + `stdlib` | Toy oracles, witnesses, cheap nonqualifying development |
+| `quick` (locked default) | Core smoke/collision/solver/path/attribution assertions |
+| `observer` | Quick + structural/native correspondence |
+| `solver` | Quick + uncertainty envelope and native resume |
+| `synthesis` / `full` | All independent profiles; required for synthesis/qualification once gates pass |
 
-These are test profiles, not evidence of human reading superiority. Targeted research should use the relevant profile plus new independent tasks. Before qualifying any production candidate, use the full profile and independent native, structural, contextual, lexical and visual tests. The active observer still lacks adequate specificity; no Phase 109 candidate qualifies.
+Full historical profiles are not human reading evidence. Use targeted tests while developing, full independent profile before advancing candidate. Never substitute a cheaper developmental result for acceptance.
 
-`ci/experiment.json` has `request_id` (unique, readable), `suite`, `max_runner_minutes` and `experiments` (independent shards). It may specify `runtime: stdlib` only with `suite: development`; this is for nonqualifying development. A request-only commit does not launch Actions; use a matching hosted dispatch marker only if needed. Each shard has `id`, `steps` (ordered Python entry points under `phaseNNN/` or `ci/`, args array, timeout seconds), optional `resume_capable: true`. Use a fresh seed per *whole alphabet*, never one seed per letter. Split independent configurations, seeds, corpus partitions and fixed-pair audits into parallel jobs; keep coupled 36-identity optimization inside one job. Avoid partitioning glyph identities into independently solved alphabets. No evolutionary search or shape bank. The old preview example is deliberately blocked by the scientific admission gate; do not execute it. New experiment requests add stage and hypothesis from ci/hypotheses.json.
+## Evidence and checkpoints
 
-Run `python ci/run.py --validate-only` before committing a request. A plan reserves setup, execution and publication time for every shard. Up to two hosted shards run concurrently, but their minutes sum. Each shard has a storage cap; keep large transient buffers in scratch and publish compact matrices, exact program geometry and checkpoint state. The full protocol and all experiment requests are read from the source commit. Never overwrite an old result branch.
+New long solvers use `ci/checkpoint.py` from committed source: `save(payload_bytes, step, format_id)`, `resume(format_id)` -> `(header,payload)` or `None`, `yield_run(...)` saves and exits 75. Full optimizer, geometry, duals, RNG, active set and schedule state; JSON/NPZ or audited serialization, no arbitrary pickle. First task only in declared resumable shard. Identity binds original source/request/shard/task and format. Compatible unfinished checkpoint only; independently verify restart equivalence and actual cross-runtime state compatibility. Completed rejected geometry is not a seed. Preserve original manifests and record inherited lineage.
 
-## Machine-readable scientific control
+Emit `.ci-output/.../metrics.json` list: `candidate`, `metric`, finite `value`, `unit`, `direction` (`higher`, `lower`, `diagnostic`), versioned `protocol`, relative `evidence` file. Unique candidate/metric/protocol/unit keys. Optional uncertainty: `method`, `n`, `lower`, `upper`, `confidence`, `unit_of_analysis`, `scope`. Compare like protocols only; missing evidence not zero. No scalar overall fitness; no human confidence claim from repeated seeds. `ci/ablation.py` matched run deltas and conditional intervals; `ci/witnesses.py`/`ci/report_pairs.py` stored diagnostic pairs, not human rates. Raw evidence, exact parameters, native chart/specimen, actual dimensions and worst identity/context always retained.
 
-`ci/protocols/acceptance-v1.json` is an immutable versioned acceptance contract; extend with a new protocol file only after review, never rewrite an old one. `ci/research_state.json` records current blocked/ready gates and evidence. `ci/hypotheses.json` records hypotheses, falsification conditions, input references and required evidence before compute. `ci/science.py` blocks synthesis/qualification requests until prerequisites are passed with an explicit independent review; it cannot certify the truth of a review or detect dishonest stage labels. A successful job never changes gate state. Observer/solver development can proceed independently. Generic human trials remain deferred until a promising candidate. Never weaken the gate to manufacture a pass.
+## Targeted retrieval
 
-`python ci/status.py --remote origin` generates current context, next tasks and durable evidence refs. `python ci/history.py index`, `search QUERY`, and `dependencies` expose retained report sections and static import candidates without a separate index service. Earlier raw reports are incomplete; the causal ledger summarizes missing phases. Static import candidates do not resolve dynamic sys.path or runpy dependencies. Consult the actual source. `ci/corpus_provenance.json` links existing corpus digests, normalization and licensing gaps. No redistribution.
+`python ci/history.py search 'QUERY'` gives ranked limited excerpts with paths/lines; `index` gives report map; `index --path phase109` headings; `dependencies phase109/attribution.py` static candidates (dynamic imports require source inspection). `python ci/status.py --full` only when details needed. Read `history/LESSONS.md` selectively, not every historical report. `ci/fixture_contract.py` exact toy graph oracle and source-disjoint split checks are test scaffolding only; new blinded families must be independently retained before fitting actual observers.
 
-`python ci/parity.py SHARD_A SHARD_B` verifies both inventories and compares independently executed same-source/request/shard nonlog files and standardized metrics by protocol; explicit numeric tolerances must be justified. Environment differences remain visible. No parity claim where outputs or metrics are absent. `python ci/resource_report.py RESULT_DIR ...` gives measured durations/RSS and conservative advisory estimates, not automatic timeout reductions.
+## Close a research step
 
-## Evidence registry
-
-`python ci/registry.py list` lists immutable source-indexed result refs. `python ci/registry.py find` finds a completed, fully reverified result for the current source commit/request. `python ci/registry.py show RUN --source SOURCE_SHA` displays its index. `python ci/registry.py export RUN DIRECTORY --source SOURCE_SHA` checks out exact evidence into a new directory. `python ci/registry.py compare SOURCE_SHA/RUN SOURCE_SHA/RUN` displays standardized metrics grouped by protocol; it does not rank candidates globally. Registry indexing is Git's content-addressed object store plus source-keyed lightweight tags or evidence branches, not a new database. Evidence refs are immutable by convention and create-only publication; enable protection where your plan allows it. Git may retain historical objects after deletion; don't commit secrets or unbounded raw arrays.
-
-`--reuse` on the local entry point or the hosted dispatch `reuse_existing` option locates complete prior evidence for the exact source commit and request; no new computation is asserted. Explicit hosted marker pushes reuse exact complete prior evidence if present, preventing accidental cross-backend duplicates. A genuinely fresh request ID is still independent. Use a fresh request or disable reuse for independent replication, dependency changes or hardware comparisons. Reuse is conservative across commits: even a documentation change creates a different commit and therefore cannot be silently reused. File hashes and Git blobs are content-addressed; no unsafe approximate deduplication.
-
-Metrics: emit `.ci-output/.../metrics.json` as a list of objects with `candidate`, `metric`, finite numeric `value`, `unit`, `direction` (`higher`, `lower`, `diagnostic`), `protocol` (versioned method including thresholds, scale and conditions), and `evidence` (relative file path next to the metric file). Use unique candidate/metric/protocol/unit keys. The publisher extracts the known Phase109 independent audit fields when present, preserves raw evidence and renders chart/specimen images inline. Different protocols remain separate; no comparison by metric name alone. Missing evidence is not zero. The publisher never qualifies a candidate. Archive-only data may be inspected but never called a fresh run.
-
-## Resume contract
-
-Long jobs must periodically save full optimizer, geometry, duals, step, RNG state and any schedule/basis/active-set data needed to reproduce their trajectory. Save before the time budget, not at final export only. Use `ci/checkpoint.py` via `sys.path` rooted at the committed archive. `save(payload_bytes, step, format_id)` atomically updates the first task's checkpoint. `resume(format_id)` validates and returns `(header, payload)` or `None`. Use explicit JSON/NPZ or another audited safe serialization; do not unpickle arbitrary remote evidence. The runner sets the checkpoint environment only for the first task of an experiment with `resume_capable: true`. Following audit tasks rerun on delivered geometry. Resume is restricted to an unfinished first task, exact source/request/shard/task and digest, not completed rejected alphabets. Changes to code or request require a fresh run; a future explicit migration protocol would need independent compatibility tests. Cross-backend resume records whether the environment matched; the solver must reject incompatible numerical state when exact reproducibility is required.
-
-For an unfinished run prefer temporary ChatGPT: `python ci/local.py --backend chatgpt --recover-from .ci-work/OLD/results --resume-from .ci-work/OLD/results --publish` on the exact committed source, if Git access exists. Omit resume when no compatible checkpoint and omit publish if offline. For hosted batch recovery dispatch the same source at `main` with `resume_run_key=OLD`, no reuse; matrix recovery uses ChatGPT/direct Git to avoid duplicate complete shards. If `main` advanced, use the original exact SHA, never revert main merely to resume. A hard cancellation, machine crash or quota cutoff before upload may lose the newest checkpoint. Use short jobs, intermediate durable checkpoints and local scratch. The archived Phase109 generator is not resume-capable; future solver implementation must use the API and prove restart parity. This infrastructure does not alter its scientific behavior.
-
-## Preserve evidence
-
-The imported `SHA256SUMS_PHASE109` is permanently fixed. `python ci/freeze.py phaseNNN/test.py phaseNNN/fixture.json ...` extends the append-only `ci/frozen.json` after a phase is reviewed. It never rewrites prior digests. Fast PR/local guards verify immutable bytes, and PR guard rejects changes to previously frozen digests. A reviewed candidate correction belongs in a new file/version; don't rewrite the negative fixtures. Preserve old tests even if a new observer replaces their role. Keep the permanent corpus/fixture set in Git as long as it stays small; for large externally licensed inputs store versioned hashes and acquisition instructions. Git LFS, GitHub Packages or a private object store can be added only when measured repository growth warrants it (separate quotas and credential complexity); current data fit ordinary Git. Never store font binaries in deliverables.
-
-## Independent test and analysis tools
-
-`python ci/test_witness_contract.py` checks 100 deterministic generated graph families with exact integer subdivision invariance and mutation counterexamples. `python ci/fixture_contract.py generate --seed SEED --count N --split development --out FILE` creates toy graph inputs; use a separately retained evaluator seed for holdout, run disjoint and then evaluate with observer predictions keyed by fixture ID. These tests are not human labels, not a new perceptual acceptance gate and never synthesis seeds. Add actual Phase 110 native graph, partial attenuation and control specificity tests before advancing the observer gate. Do not tune against a disclosed holdout.
-
-`python ci/ablation.py PLAN.json` accepts declared factor, fixed_controls, pairs with replicate, baseline_metrics, baseline_candidate, variant_metrics, variant_candidate. Reports paired deltas and conditional seed/run intervals; missing records explicit. Optional metric uncertainty object records method, n, lower, upper, confidence, unit_of_analysis and scope. No automatic scalar ranking. `python ci/witnesses.py DIRECTORY` indexes stored worst-pair diagnostics. Publisher emits counterexamples.json and same-cell SVG comparisons for supported geometry; new candidate protocols must retain labeled chart and specimen. `python ci/device_probe.py --cuda` checks optional tensor device parity, not solver parity. `python ci/audit_repo.py --remote origin` reports local Git object growth and refs. `python ci/deps_review.py` reviews pinned public dependency advisory IDs via OSV without any Actions job; changes to scientific dependencies require independent parity review.
+Add new phase report with hypothesis, falsifier, independent tests, exact commands/seeds, run/source refs, per-identity/context residuals, actual timings, decision and next action. Freeze explicit reviewed regression inputs via `python ci/freeze.py PATH ...`; `ci/guard.py --base BASE` checks history/protocol/frozen manifest. Keep `PROJECT_STATE.md` short, update machine state only with independent evidence. Use issue #3 for current research; create issues for concrete new defects, not routine steps. Do not redo generic infrastructure. Historical handoffs and decisions remain evidence, not active plans.

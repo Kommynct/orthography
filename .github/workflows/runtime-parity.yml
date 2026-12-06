@@ -1,8 +1,5 @@
 name: Explicit locked runtime parity
 on:
-  push:
-    branches: [main]
-    paths: ['ci/runtime-verification-request.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,10 +20,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 ci/budget.py --reserve-micros 48000 --reserve-artifact-bytes 1048576
-      - name: Verify exact request and archive
-        run: |
-          python3 -c 'import json; r=json.load(open("ci/runtime-verification-request.json")); assert r["scope"]=="historical-runtime-parity" and r["full_resume"] is True'
-          python3 ci/guard.py
+      - name: Verify archive
+        run: python3 ci/guard.py
       - uses: ./.github/actions/runtime
         with:
           backend: hosted

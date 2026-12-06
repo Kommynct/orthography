@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from run import ROOT, atomic_json, read_plan, sha
+from run import ROOT, atomic_json, read_plan, require_active, sha
 
 MARKERS={'hosted':'hosted-request.json','self-hosted':'hosted-request.json','local':'owner-worker-request.json'}
 
@@ -16,6 +16,7 @@ def expected(request_path, backend, export_source=False, source_only=False):
     if backend not in MARKERS:raise ValueError('invalid dispatch backend')
     request,_,_,_=read_plan(request_path)
     if type(export_source) is not bool or type(source_only) is not bool or (export_source and backend!='hosted') or (source_only and not export_source):raise ValueError('source-only requires explicit hosted export')
+    if not source_only:require_active(request)
     value={'schema':1,'backend':backend,'request_id':request['request_id'],'request_sha256':sha(request_path)}
     if export_source:value['export_source']=True
     if source_only:value['source_only']=True

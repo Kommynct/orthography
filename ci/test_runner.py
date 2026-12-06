@@ -24,6 +24,8 @@ import dispatch
 import source_bundle
 import connector_bridge
 import runtime_parity
+import history
+import status
 from test_witness_contract import WitnessContract
 
 
@@ -65,6 +67,32 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):dispatch.verify(p,marker,'local')
         run.atomic_json(p,{**request,'request_id':'new'})
         with self.assertRaises(ValueError):dispatch.verify(p,marker,'hosted')
+
+    def test_idle_and_compact_status(self):
+        request={'request_id':'idle','suite':'development','runtime':'stdlib','max_runner_minutes':20,'experiments':[]}
+        path=self.root/'idle.json';run.atomic_json(path,request)
+        _,_,_,plan=run.read_plan(path)
+        with self.assertRaises(ValueError):run.require_active(request)
+        with self.assertRaises(ValueError):dispatch.expected(path,'hosted')
+        self.assertTrue(dispatch.expected(path,'hosted',True,True)['source_only'])
+        state,_,hypotheses=science.load()
+        result=status.summary(state,hypotheses,request,plan,'fixture')
+        self.assertTrue(result['request']['idle'])
+        self.assertNotIn('plan',result)
+        self.assertNotIn('reserved_runner_minutes',result['request'])
+        self.assertIn('plan',status.summary(state,hypotheses,request,plan,'fixture',True))
+
+    def test_targeted_history(self):
+        root=self.root
+        for phase in (1,109):
+            folder=root/f'phase{phase}';folder.mkdir()
+            (folder/'REPORT.md').write_text('# Report\n\nOther text.\n\nGraph witness rejects duplicates.\n')
+        found=history.search('graph witness',1,root)
+        self.assertEqual(found[0]['path'],'phase109/REPORT.md')
+        self.assertEqual(found[0]['lines'],[5,5])
+        self.assertEqual(len(history.search('graph witness',6,root,'phase1')),1)
+        self.assertEqual(history.index(root),['phase1/REPORT.md','phase109/REPORT.md'])
+        with self.assertRaises(ValueError):history.search('graph',51,root)
 
     def test_portable_source_bundle(self):
         source=self.root/'source';subprocess.run(['git','init','--quiet','-b','main',str(source)],check=True)
