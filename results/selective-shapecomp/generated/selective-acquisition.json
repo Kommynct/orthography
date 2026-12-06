@@ -1,0 +1,526 @@
+{
+  "shapecomp-2021": {
+    "status": "acquired",
+    "url": "https://www.dropbox.com/scl/fi/gdqt4i1ugsj0qs8i1gzix/shapeComp_31_05_2021.zip?rlkey=239gmqds2kjgaynoe0ibbw8ew&dl=1",
+    "members": {
+      "ShapeComp Readme.rtf": {
+        "path": "shapeComp_31_05_2021/ShapeComp Readme.rtf",
+        "size": 3741,
+        "crc32": "568e5102",
+        "sha256": "fc35689426ed488fceabe06def4a1c5755879422bb6bb963a172bdd3af78f4b0",
+        "source_review": "{\\rtf1\\ansi\\ansicpg1252\\cocoartf1561\\cocoasubrtf610\n{\\fonttbl\\f0\\fswiss\\fcharset0 Helvetica;\\f1\\froman\\fcharset0 Times-Roman;}\n{\\colortbl;\\red255\\green255\\blue255;\\red25\\green25\\blue25;\\red255\\green255\\blue255;\\red0\\green0\\blue0;\n}\n{\\*\\expandedcolortbl;;\\cssrgb\\c12941\\c12941\\c12941;\\cssrgb\\c100000\\c100000\\c100000;\\cssrgb\\c0\\c0\\c0;\n}\n\\margl1440\\margr1440\\vieww10800\\viewh8400\\viewkind0\n\\deftab720\n\\pard\\pardeftab720\\partightenfactor0\n\n\\f0\\fs24 \\AppleTypeServices\\AppleTypeServicesF65539 \\cf2 \\cb3 \\expnd0\\expndtw0\\kerning0\nHere is our repository for ShapeComp, an image-computable model that is highly predictive of human shape similarity. The repository includes several MATLAB demos that show how to evaluate shapes on ShapeComp and arrange them in terms of similarity. One can also use the repository to create novel shapes, using a GAN trained on >25,000 animal shapes.\\\n\\\n\\pard\\tx566\\tx1133\\tx1700\\tx2267\\tx2834\\tx3401\\tx3968\\tx4535\\tx5102\\tx5669\\tx6236\\tx6803\\pardeftab720\\pardirnatural\\partightenfactor0\n\n\\b\\fs28 \\AppleTypeServices \\cf0 \\cb1 \\kerning1\\expnd0\\expndtw0 Requirements:\n\\b0\\fs24 \\\n\\\nThese demos require MATLAB\\'92s Deep Learning Toolbox, and the Keras importer add on:\\\n\\pard\\pardeftab720\\partightenfactor0\n\\cf4 https://de.mathworks.com/matlabcentral/fileexchange/64649-deep-learning-toolbox-importer-for-tensorflow-keras-models\\cf0 \\\n\\pard\\tx566\\tx1133\\tx1700\\tx2267\\tx2834\\tx3401\\tx3968\\tx4535\\tx5102\\tx5669\\tx6236\\tx6803\\pardeftab720\\pardirnatural\\partightenfactor0\n\\cf0  \\\n\n\\b\\fs28 Demos:\n\\b0\\fs24 \\\n\\\ndemo1: use GAN to create shapes with no-self intersections and use ShapeComp to arrange them based on their shape similarity \\\ndemo2a:  use ShapeComp to arrange shapes from validated circular shape data set\\\ndemo2b: loads a binary image, gets it\\'92s contour representation, and computes its ShapeComp solution\\\ndemo2c: This demo shows you how you can go about extracting a contour from a natural image.  Specifically, demo loads a natural image, and then prompts you to extract contour, and then computes its ShapeComp solution.  \\\n\\\nComing soon\\'85\\\ndemo3: create perceptually uniform shape sets of size N (over grid or radially) that (by finding highly correlated in GAN and ShapeComp) \\\n\\\n\\pard\\tx566\\tx1133\\tx1700\\tx2267\\tx2834\\tx3401\\tx3968\\tx4535\\tx5102\\tx5669\\tx6236\\tx6803\\pardeftab720\\pardirnatural\\partightenfactor0\n\n\\b\\fs28 \\cf0 Notes:\\\n\\\n\n\\b0\\fs24 if you are running the code on a linux system, you will also need to install some additional matconvnet dependencies.  See {\\field{\\*\\fldinst{HYPERLINK \"https://www.vlfeat.org/matconvnet/install/\"}}{\\fldrslt here}} for more info.\n\\fs28 \\\n\\pard\\tx566\\tx1133\\tx1700\\tx2267\\tx2834\\tx3401\\tx3968\\tx4535\\tx5102\\tx5669\\tx6236\\tx6803\\pardeftab720\\pardirnatural\\partightenfactor0\n\n\\fs24 \\cf0 \\\n\\\n\n\\b\\fs28 References:\n\\b0\\fs24 \\\nIf you use this code, please cite:\\\n\\\n\\pard\\pardeftab720\\partightenfactor0\n\\AppleTypeServices\\AppleTypeServicesF65539 \\cf2 \\cb3 \\expnd0\\expndtw0\\kerning0\nMorgenstern, Y., Hartmann, F., Schmidt, F., Tiedemann, H., Prokott, E., Maiello, G., & Fleming, R. W. (2021). An image-computable model of human visual shape similarity. \n\\i \\AppleTypeServices\\AppleTypeServicesF65539 plos computational biology\n\\i0 \\AppleTypeServices\\AppleTypeServicesF65539  \\\n\\\n\\pard\\tx566\\tx1133\\tx1700\\tx2267\\tx2834\\tx3401\\tx3968\\tx4535\\tx5102\\tx5669\\tx6236\\tx6803\\pardeftab720\\pardirnatural\\partightenfactor0\n\n\\b\\fs28 \\AppleTypeServices \\cf0 \\cb1 \\kerning1\\expnd0\\expndtw0 Questions:\n\\b0\\fs24 \\AppleTypeServices\\AppleTypeServicesF65539 \\cf2 \\cb3 \\expnd0\\expndtw0\\kerning0\n\\\n\\pard\\pardeftab720\\partightenfactor0\n\\AppleTypeServices \\cf2 \\cb1 For questions or suggestions, please contact Yaniv Morgenstern (Yaniv.Morgenstern@psychol.uni-giessen.de).\n\\f1 \\cf4 \\\n}"
+      },
+      "loadShapeComp.m": {
+        "path": "shapeComp_31_05_2021/loadShapeComp.m",
+        "size": 700,
+        "crc32": "e1306168",
+        "sha256": "1beba1ed5f899c3de8e7c9bcbcf40c03d7c4af66a08069a67c09f9881f226015",
+        "source_review": "function [MatNet, KerNet1, KerNet2] = loadShapeComp;\nfprintf('Loading ShapeComp Networks....\\n')\nwarning off\n% load networks\naddpath('ShapeComp_src')\naddpath('net');\naddpath('misc');\n\n%% ShapeComp\n\n% shape2shapecomp\n% matnet\nmodelfile = 'net/matlab/net_shape2mds_matlab.mat';\nload(modelfile,'net4');\nMatNet = net4;\n\n\n% kernet1\nweights = ['net/keras/shape2sc22a.h5'];\nmodelfile =['net/keras/shape2sc22a.json'];\nKerNet1 = importKerasNetwork(modelfile,'WeightFile',weights,'OutputLayerType','regression');\n\n\n% kernet2\nweights = 'net/keras/im2sc22d.h5';\nmodelfile ='net/keras/im2sc22d.json';\nKerNet2 = importKerasNetwork(modelfile,'WeightFile',weights,'OutputLayerType','regression');\n\nfprintf('Done!\\n')"
+      },
+      "demo2b_ShapeImage2ShapeComp.m": {
+        "path": "shapeComp_31_05_2021/demo2b_ShapeImage2ShapeComp.m",
+        "size": 1712,
+        "crc32": "f331f259",
+        "sha256": "af46cbd2b242f380a1d56fbc15f0c4b82a1d4f1379fd196889d74dea3c09b28f",
+        "source_review": "clear all; close all; clc;\r\n% this demo shows how to convert stored images of shapes into \r\n% ShapeComp coordinates using the ShapeComp neural networks\r\n\r\n\r\n%% initialize ShapeComp networks\r\n%  need to install importKerasNetwork in matlab:  \r\n% https://de.mathworks.com/matlabcentral/fileexchange/64649-deep-learning-toolbox-importer-for-tensorflow-keras-models\r\n% https://www.mathworks.com/help/deeplearning/ref/importkerasnetwork.html\r\n\r\n[MatNet, KerNet1, KerNet2] = loadShapeComp;\r\n\r\n% MatNet - Network trained on contour (x,y) representation using MATLAB's deep learning toolbox\r\n% KerNet1 - Network trained on contour (x,y) representation using Keras in Python\r\n% KerNet2 - Network trained on image (40x40 pixels) representation using Keras in Python\r\n\r\n\r\n%% load black and white images of shapes and get shapecomp coordinates for stimuli\r\n\r\n% in this example, use the 75 images in stim/images, extract the\r\n% contour boundary for each, and then compute ShapeComp\r\nnshapes = 75;\r\nSCmat = [];\r\nfor n = 1:nshapes\r\n    test_shape = image2shape(['stim',filesep,'images',filesep,num2str(n),'.png']);\r\n    \r\n    % smooth shape\r\n    mask = 2; %\r\n    test_shape = double(smooth_shape(test_shape,mask,'gaussian'));\r\n    stimre(n).c = test_shape;\r\n    SC1 = getShapeComp22(test_shape,MatNet); % MatNet (Contour)\r\n    SC2 = getShapeComp22netkeras(test_shape,KerNet1); % KerNet1 (Contour)\r\n    SC3 = getShapeComp22netimagekeras(test_shape,KerNet2);% KerNet2 (Image)\r\n    SC = (SC1+SC2+ SC3)/3;\r\n    SCmat(n,:) = SC;\r\nend\r\n\r\n%% view shapes in ShapeComp space\r\nrandn('seed',1);\r\nrand('seed',1);\r\nc2d = tsne(SCmat,'algorithm','exact');\r\ncol = repmat([190,174,212]/255, [nshapes 1]);\r\nplotShapeSpace(c2d,stimre, col )\r\n\r\n\r\n"
+      },
+      "ShapeComp_src/getShapeComp22netimagekeras.m": {
+        "path": "shapeComp_31_05_2021/ShapeComp_src/getShapeComp22netimagekeras.m",
+        "size": 1131,
+        "crc32": "20c32e7d",
+        "sha256": "cfc9251d24658589a40a0f8c3f409d0f13745937ba434fc3c6996fdb148c17a1",
+        "source_review": "function SC = getShapeComp22netimagekeras(test_shape,net2)\r\n% using KerNet2 to get ShapeComp coordinates of test_shape.\r\n% KerNet2 uses image representation rather than contour\r\n\r\n% %  need to install importKerasNetwork add on in matlab:\r\n%https://de.mathworks.com/matlabcentral/fileexchange/64649-deep-learning-toolbox-importer-for-tensorflow-keras-models\r\n%https://www.mathworks.com/help/deeplearning/ref/importkerasnetwork.html\r\ntest_shape = test_shape-centroid(test_shape);\r\nPoints1 = resamplePolygon(adjustContourPos(test_shape),1000);\r\n%Points1 = Points1(1:end-1,:);\r\n%id = find(Points1(:,1)==min(Points1(:,1)));\r\n%points = adjustContourPos(circshift(Points1,-[id(1)]+1));\r\n%points(end+1,:) = points(1,:);\r\npoints = Points1;\r\npoints = adjustContourPos(resamplePolygon(points,384));\r\nnSize = 40;\r\n[x y] = meshgrid(linspace(0,1,nSize), linspace(0,1,nSize));\r\nB = inpolygon(x(:),y(:),points(:,1),points(:,2));\r\nbw =  flipud(reshape(B,[size(x,1) size(x,2)]));\r\n\r\nSC =  predict(net2, double(bw));\r\n\r\n\r\nfunction contour = adjustContourPos(contour)\r\ncontour = contour - min(contour(:));\r\ncontour = contour./max(contour(:));\r\nreturn;"
+      },
+      "ShapeComp_src/image2shape.m": {
+        "path": "shapeComp_31_05_2021/ShapeComp_src/image2shape.m",
+        "size": 1784,
+        "crc32": "3a787029",
+        "sha256": "d293af5c73d4572c09339bdf18b0801907f68a05b14af1df2525bed5adc525a1",
+        "source_review": "function shape = image2shape(image,desired_box_size)\n% shape = image2shape(image,desired_box_size)\n% \n% Given image, convert it to an outline, normalized in various ways.\n% Scale so fits into desired_box_size, if given; otherwise no scaling.\n%\n% image is in matlab format, eg the result of image = imread(\n\n% if not given\n% Basic work done by built-in bwboundaries\n% from Feldman and Singh, ShapeToolBox\n\nif nargin == 1\n\tdesired_box_size = [300 120];\nend;\ncenter = [50 50];\nb = bwboundaries(imread(image));\nif length(b)<2\n    s1 = b{1};\nelse\n    s1 = b{2};  % b{1} is the frame itself usually, so b{2} is the actual shape\nend\ns2 = [s1(:,2) -s1(:,1)];\nshape_dimension = [abs(max(s2(:,1)) - min(s2(:,1))) abs(max(s2(:,2)) - min(s2(:,2)))]; % maxX maxY\nif shape_dimension(1) > shape_dimension(2) % wider than tall\n\tscale_factor = desired_box_size(1)/shape_dimension(1);\nelse\n\tscale_factor = desired_box_size(2)/shape_dimension(2);\nend;\n%\nshape = [scale_factor * s2(:,1) scale_factor * s2(:,2)];  % scale so it fits in desired rectangle\nshape = [center(1) + shape(:,1) - mean(shape(:,1)) center(2) + shape(:,2) - mean(shape(:,2))]; % move to desired location\n%shape = [center(1) + shape(:,1) center(2) + shape(:,2) - mean(shape(:,2))]; % this version doesn't normalize x, so skel can move\nshape(size(shape,1)+1,:) = shape(1,:);  %close shape\n% remove duplicate points ..............................\nshape_without_duplicates = [];\nlast_point = [];\nfor i=1:size(shape,1)\n    next_point = shape(i,:);\n    if ~isequal(last_point,next_point)\n        shape_without_duplicates = [shape_without_duplicates; next_point];\n    end;\n    last_point = next_point;\nend;\n%shape = shape_without_duplicates;\n%shape = insideright_shape(shape_without_duplicates);  % checks that is has right figural polarity"
+      },
+      "net/keras/im2sc22d.json": {
+        "path": "shapeComp_31_05_2021/net/keras/im2sc22d.json",
+        "size": 3602,
+        "crc32": "7563f245",
+        "sha256": "c8909d23c15f580243cbbbeb5f579a90184162a6fac70127ba63fc2a017f6c88",
+        "architecture": {
+          "class_name": "Sequential",
+          "config": [
+            {
+              "class_name": "Conv2D",
+              "config": {
+                "name": "conv2d_4",
+                "trainable": true,
+                "batch_input_shape": [
+                  null,
+                  40,
+                  40,
+                  1
+                ],
+                "dtype": "float32",
+                "filters": 16,
+                "kernel_size": [
+                  3,
+                  3
+                ],
+                "strides": [
+                  1,
+                  1
+                ],
+                "padding": "same",
+                "data_format": "channels_last",
+                "dilation_rate": [
+                  1,
+                  1
+                ],
+                "activation": "relu",
+                "use_bias": true,
+                "kernel_initializer": {
+                  "class_name": "VarianceScaling",
+                  "config": {
+                    "scale": 1.0,
+                    "mode": "fan_avg",
+                    "distribution": "uniform",
+                    "seed": null
+                  }
+                },
+                "bias_initializer": {
+                  "class_name": "Zeros",
+                  "config": {}
+                },
+                "kernel_regularizer": null,
+                "bias_regularizer": null,
+                "activity_regularizer": null,
+                "kernel_constraint": null,
+                "bias_constraint": null
+              }
+            },
+            {
+              "class_name": "MaxPooling2D",
+              "config": {
+                "name": "max_pooling2d_4",
+                "trainable": true,
+                "pool_size": [
+                  2,
+                  2
+                ],
+                "padding": "valid",
+                "strides": [
+                  2,
+                  2
+                ],
+                "data_format": "channels_last"
+              }
+            },
+            {
+              "class_name": "Conv2D",
+              "config": {
+                "name": "conv2d_5",
+                "trainable": true,
+                "filters": 32,
+                "kernel_size": [
+                  3,
+                  3
+                ],
+                "strides": [
+                  1,
+                  1
+                ],
+                "padding": "same",
+                "data_format": "channels_last",
+                "dilation_rate": [
+                  1,
+                  1
+                ],
+                "activation": "relu",
+                "use_bias": true,
+                "kernel_initializer": {
+                  "class_name": "VarianceScaling",
+                  "config": {
+                    "scale": 1.0,
+                    "mode": "fan_avg",
+                    "distribution": "uniform",
+                    "seed": null
+                  }
+                },
+                "bias_initializer": {
+                  "class_name": "Zeros",
+                  "config": {}
+                },
+                "kernel_regularizer": null,
+                "bias_regularizer": null,
+                "activity_regularizer": null,
+                "kernel_constraint": null,
+                "bias_constraint": null
+              }
+            },
+            {
+              "class_name": "MaxPooling2D",
+              "config": {
+                "name": "max_pooling2d_5",
+                "trainable": true,
+                "pool_size": [
+                  2,
+                  2
+                ],
+                "padding": "valid",
+                "strides": [
+                  2,
+                  2
+                ],
+                "data_format": "channels_last"
+              }
+            },
+            {
+              "class_name": "Conv2D",
+              "config": {
+                "name": "conv2d_6",
+                "trainable": true,
+                "filters": 64,
+                "kernel_size": [
+                  3,
+                  3
+                ],
+                "strides": [
+                  1,
+                  1
+                ],
+                "padding": "same",
+                "data_format": "channels_last",
+                "dilation_rate": [
+                  1,
+                  1
+                ],
+                "activation": "relu",
+                "use_bias": true,
+                "kernel_initializer": {
+                  "class_name": "VarianceScaling",
+                  "config": {
+                    "scale": 1.0,
+                    "mode": "fan_avg",
+                    "distribution": "uniform",
+                    "seed": null
+                  }
+                },
+                "bias_initializer": {
+                  "class_name": "Zeros",
+                  "config": {}
+                },
+                "kernel_regularizer": null,
+                "bias_regularizer": null,
+                "activity_regularizer": null,
+                "kernel_constraint": null,
+                "bias_constraint": null
+              }
+            },
+            {
+              "class_name": "MaxPooling2D",
+              "config": {
+                "name": "max_pooling2d_6",
+                "trainable": true,
+                "pool_size": [
+                  2,
+                  2
+                ],
+                "padding": "valid",
+                "strides": [
+                  2,
+                  2
+                ],
+                "data_format": "channels_last"
+              }
+            },
+            {
+              "class_name": "Flatten",
+              "config": {
+                "name": "flatten_2",
+                "trainable": true
+              }
+            },
+            {
+              "class_name": "Dense",
+              "config": {
+                "name": "dense_3",
+                "trainable": true,
+                "units": 128,
+                "activation": "relu",
+                "use_bias": true,
+                "kernel_initializer": {
+                  "class_name": "VarianceScaling",
+                  "config": {
+                    "scale": 1.0,
+                    "mode": "fan_avg",
+                    "distribution": "uniform",
+                    "seed": null
+                  }
+                },
+                "bias_initializer": {
+                  "class_name": "Zeros",
+                  "config": {}
+                },
+                "kernel_regularizer": null,
+                "bias_regularizer": null,
+                "activity_regularizer": null,
+                "kernel_constraint": null,
+                "bias_constraint": null
+              }
+            },
+            {
+              "class_name": "Dropout",
+              "config": {
+                "name": "dropout_1",
+                "trainable": true,
+                "rate": 0.2,
+                "noise_shape": null,
+                "seed": null
+              }
+            },
+            {
+              "class_name": "Dense",
+              "config": {
+                "name": "dense_4",
+                "trainable": true,
+                "units": 22,
+                "activation": "linear",
+                "use_bias": true,
+                "kernel_initializer": {
+                  "class_name": "VarianceScaling",
+                  "config": {
+                    "scale": 1.0,
+                    "mode": "fan_avg",
+                    "distribution": "uniform",
+                    "seed": null
+                  }
+                },
+                "bias_initializer": {
+                  "class_name": "Zeros",
+                  "config": {}
+                },
+                "kernel_regularizer": null,
+                "bias_regularizer": null,
+                "activity_regularizer": null,
+                "kernel_constraint": null,
+                "bias_constraint": null
+              }
+            }
+          ],
+          "keras_version": "2.1.2",
+          "backend": "tensorflow"
+        }
+      },
+      "net/keras/im2sc22d.h5": {
+        "path": "shapeComp_31_05_2021/net/keras/im2sc22d.h5",
+        "size": 2811864,
+        "crc32": "fb33ea48",
+        "sha256": "035f655b5c9af13b32f889f21c86b27aa6f671fa6238c4d3a9319b85a355a843",
+        "retained": false
+      }
+    },
+    "license": null,
+    "total_archive_bytes": 286163179,
+    "range_bytes": 2546465,
+    "range_requests": 25
+  },
+  "shapecomp-data-v2": {
+    "status": "acquired",
+    "url": "https://zenodo.org/records/4892335/files/shapecomp%20datashare.zip?download=1",
+    "members": {
+      "README.txt": {
+        "path": "shapecomp datashare/README.txt",
+        "size": 1678,
+        "crc32": "ab052b6a",
+        "sha256": "d3e32e2a0a4989f88eba16683ae7dd4f5774a61b946ba5ac0f1c206ece28ee68",
+        "retained": "shapecomp-data-v2/README.txt"
+      },
+      "Figure 5 and 11A/Figure5B_rating_expt.m": {
+        "path": "shapecomp datashare/Figure 5 and 11A/Figure5B_rating_expt.m",
+        "size": 1187,
+        "crc32": "02217e81",
+        "sha256": "a89812b99c0c5f293f41fb0465e5c407dcd03894c561710d0c8dda48f1a592ca",
+        "retained": "shapecomp-data-v2/Figure 5 and 11A/Figure5B_rating_expt.m"
+      },
+      "Figure 5 and 11A/view_rating_expt_stim_and_resp.m": {
+        "path": "shapecomp datashare/Figure 5 and 11A/view_rating_expt_stim_and_resp.m",
+        "size": 1480,
+        "crc32": "0ad3ff97",
+        "sha256": "ae7f7c46a88e145d707a0bcdc2288692d13eb2123cc61cff0ed571772c5ca88a",
+        "retained": "shapecomp-data-v2/Figure 5 and 11A/view_rating_expt_stim_and_resp.m"
+      },
+      "Figure 5 and 11A/rating_expt/results/ShapeSimRatings.mat": {
+        "path": "shapecomp datashare/Figure 5 and 11A/rating_expt/results/ShapeSimRatings.mat",
+        "size": 9651,
+        "crc32": "f48c2d31",
+        "sha256": "e5316ba6924cf5b0a50c03a749e7b0037504894160c826745add360dc6ec475f",
+        "retained": "shapecomp-data-v2/Figure 5 and 11A/rating_expt/results/ShapeSimRatings.mat"
+      },
+      "Figure 5 and 11A/rating_expt/stim/Fig5B_shapeStim4RatingExpt.mat": {
+        "path": "shapecomp datashare/Figure 5 and 11A/rating_expt/stim/Fig5B_shapeStim4RatingExpt.mat",
+        "size": 1766943,
+        "crc32": "4fda227b",
+        "sha256": "4f41bc7faa428dd5ef41d1a8581b664ec4ff223acbcb96049faf64f80f90d075",
+        "retained": "shapecomp-data-v2/Figure 5 and 11A/rating_expt/stim/Fig5B_shapeStim4RatingExpt.mat"
+      },
+      "Figure 8/Figure8.m": {
+        "path": "shapecomp datashare/Figure 8/Figure8.m",
+        "size": 1054,
+        "crc32": "5f709e34",
+        "sha256": "7ab5c19e632a7d475b9f8e269c980b65dd6ac5b94cca43b0cedeae31e1da8224",
+        "retained": "shapecomp-data-v2/Figure 8/Figure8.m"
+      },
+      "Figure 8/data/Figure8NetComparison.mat": {
+        "path": "shapecomp datashare/Figure 8/data/Figure8NetComparison.mat",
+        "size": 4008874,
+        "crc32": "aef2cdf9",
+        "sha256": "7ab665f6108104cf5e2c3b9660dedd3db378a49d72fae49b5f8dd951998ca57e",
+        "retained": "shapecomp-data-v2/Figure 8/data/Figure8NetComparison.mat"
+      }
+    },
+    "license": "CC BY 4.0; https://doi.org/10.5281/zenodo.4892335",
+    "total_archive_bytes": 2232376854,
+    "range_bytes": 5926712,
+    "range_requests": 26
+  },
+  "huang": {
+    "status": "acquired",
+    "name": "public data and analysis.zip",
+    "file_id": "5e0a8806fbb1ef004cd7e2bb",
+    "node": "khgdt",
+    "size": 155866,
+    "sha256": "4b7e87a80034444c0ba3b32251906adf27b06a9cc693bc00a9fd09b88078859b",
+    "license_metadata": null,
+    "node_license": null,
+    "download_url": "https://osf.io/download/435yk/",
+    "members": [
+      {
+        "name": "public data and analysis/",
+        "size": 0,
+        "crc32": "00000000"
+      },
+      {
+        "name": "public data and analysis/calculate_fitting_index.m",
+        "size": 3063,
+        "crc32": "e66e03d8"
+      },
+      {
+        "name": "public data and analysis/extractdata.m",
+        "size": 3644,
+        "crc32": "055c6390"
+      },
+      {
+        "name": "public data and analysis/leave_one_out.m",
+        "size": 3188,
+        "crc32": "c591e21a"
+      },
+      {
+        "name": "public data and analysis/main_analysis.m",
+        "size": 1133,
+        "crc32": "03d8286c"
+      },
+      {
+        "name": "public data and analysis/optimization.m",
+        "size": 8847,
+        "crc32": "aaf20240"
+      },
+      {
+        "name": "public data and analysis/out_of_sample.m",
+        "size": 1578,
+        "crc32": "ed523942"
+      },
+      {
+        "name": "public data and analysis/raw_data.csv",
+        "size": 438078,
+        "crc32": "41759e1a"
+      },
+      {
+        "name": "public data and analysis/results of analysis.xlsx",
+        "size": 58352,
+        "crc32": "29215384"
+      }
+    ],
+    "retained": false
+  },
+  "baker": {
+    "status": "acquired",
+    "name": "Data.xlsx",
+    "file_id": "60f838204d94910116231265",
+    "node": "afh7q",
+    "size": 15092,
+    "sha256": "34c47ec8ab9885a96fe4e49a2d65446dd76ee60a6e415abcb76e92bb48eb5fd4",
+    "license_metadata": null,
+    "node_license": null,
+    "download_url": "https://osf.io/download/npa3g/",
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "size": 1556,
+        "crc32": "a458f7aa"
+      },
+      {
+        "name": "_rels/.rels",
+        "size": 588,
+        "crc32": "233055b5"
+      },
+      {
+        "name": "xl/workbook.xml",
+        "size": 2247,
+        "crc32": "89085b6c"
+      },
+      {
+        "name": "xl/_rels/workbook.xml.rels",
+        "size": 980,
+        "crc32": "28fd09de"
+      },
+      {
+        "name": "xl/worksheets/sheet1.xml",
+        "size": 8877,
+        "crc32": "b21f2aaa"
+      },
+      {
+        "name": "xl/worksheets/sheet2.xml",
+        "size": 8264,
+        "crc32": "416842d6"
+      },
+      {
+        "name": "xl/worksheets/sheet3.xml",
+        "size": 7042,
+        "crc32": "def3e192"
+      },
+      {
+        "name": "xl/theme/theme1.xml",
+        "size": 8390,
+        "crc32": "be1017c1"
+      },
+      {
+        "name": "xl/styles.xml",
+        "size": 1990,
+        "crc32": "a6e6d358"
+      },
+      {
+        "name": "xl/sharedStrings.xml",
+        "size": 291,
+        "crc32": "ea726821"
+      },
+      {
+        "name": "xl/worksheets/_rels/sheet3.xml.rels",
+        "size": 322,
+        "crc32": "4b326d3b"
+      },
+      {
+        "name": "xl/printerSettings/printerSettings1.bin",
+        "size": 2940,
+        "crc32": "97a601da"
+      },
+      {
+        "name": "docProps/core.xml",
+        "size": 621,
+        "crc32": "023ec30a"
+      },
+      {
+        "name": "docProps/app.xml",
+        "size": 857,
+        "crc32": "abe74b6f"
+      }
+    ],
+    "retained": false
+  }
+}

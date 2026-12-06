@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "source_commit": "6b01b69619bc833b3153904ba7fdcdee6d60aa70",
+  "request_id": "phase111-shapecomp-reference-v1",
+  "request_sha256": "55cd9b963e4a0a6424279c31ccd23d0918cbc416700605cefa1d9563cff2a549",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47706435586-1",
+  "shard": "selective-shapecomp",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "completed-unqualified",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "phase111/selective_shapecomp.py",
+      "args": [],
+      "timeout_seconds": 120,
+      "evidence": "experiment",
+      "log": "00-selective_shapecomp.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 44.635,
+      "cpu_user_seconds": 0.417,
+      "cpu_system_seconds": 0.07,
+      "maxrss_kib": 32400,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-selective_shapecomp.log",
+      "bytes": 81,
+      "sha256": "29d727cc2b10a4a21e8091bdc9c9b53f614322b3167a0cb67dc1b74327223f43"
+    },
+    {
+      "path": "generated/selective-acquisition.json",
+      "bytes": 26084,
+      "sha256": "16341965a6565ea2cdc1a1513dc4213179465ca8aebe21fadd445683ff68ae7c"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/Figure 5 and 11A/Figure5B_rating_expt.m",
+      "bytes": 1187,
+      "sha256": "a89812b99c0c5f293f41fb0465e5c407dcd03894c561710d0c8dda48f1a592ca"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/Figure 5 and 11A/rating_expt/results/ShapeSimRatings.mat",
+      "bytes": 9651,
+      "sha256": "e5316ba6924cf5b0a50c03a749e7b0037504894160c826745add360dc6ec475f"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/Figure 5 and 11A/rating_expt/stim/Fig5B_shapeStim4RatingExpt.mat",
+      "bytes": 1766943,
+      "sha256": "4f41bc7faa428dd5ef41d1a8581b664ec4ff223acbcb96049faf64f80f90d075"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/Figure 5 and 11A/view_rating_expt_stim_and_resp.m",
+      "bytes": 1480,
+      "sha256": "ae7f7c46a88e145d707a0bcdc2288692d13eb2123cc61cff0ed571772c5ca88a"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/Figure 8/Figure8.m",
+      "bytes": 1054,
+      "sha256": "7ab5c19e632a7d475b9f8e269c980b65dd6ac5b94cca43b0cedeae31e1da8224"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/Figure 8/data/Figure8NetComparison.mat",
+      "bytes": 4008874,
+      "sha256": "7ab665f6108104cf5e2c3b9660dedd3db378a49d72fae49b5f8dd951998ca57e"
+    },
+    {
+      "path": "generated/shapecomp-data-v2/README.txt",
+      "bytes": 1678,
+      "sha256": "d3e32e2a0a4989f88eba16683ae7dd4f5774a61b946ba5ac0f1c206ece28ee68"
+    }
+  ]
+}
