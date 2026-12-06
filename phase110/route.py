@@ -8,7 +8,8 @@ capacity enforce incidence. Search truncation is explicit.
 from dataclasses import dataclass
 import math
 import numpy as np
-from scipy.optimize import milp, Bounds, LinearConstraint
+import shapely as S
+from scipy.optimize import milp, Bounds, LinearConstraint, linear_sum_assignment
 from scipy.sparse import coo_matrix
 
 
@@ -52,7 +53,7 @@ def interp(p,s,t):
 
 
 def subpath(p,s,a,b):
-    inner=p[(s>a)&(s<b)];return np.vstack((interp(p,s,a),inner,interp(p,s,b)))
+    inner=p[(s>a)&(s<b)];q=np.vstack((interp(p,s,a),inner,interp(p,s,b)));return q[np.r_[True,np.any(np.diff(q,axis=0)!=0,axis=1)]]
 
 
 def project_split(g, anchors, eps):
@@ -68,6 +69,36 @@ def project_split(g, anchors, eps):
             for k in np.flatnonzero(d<=best+1e-10):
                 z=s[k]+t[k]*(s[k+1]-s[k])
                 if 1e-10<z<s[-1]-1e-10:cuts.append(float(z))
+        last=0.;node=u
+        for z in sorted(cuts):
+            if z-last<=1e-10:continue
+            nxt=len(pts);pts.append(interp(p,s,z));paths.append((node,nxt,subpath(p,s,last,z)));last=z;node=nxt
+        paths.append((node,v,subpath(p,s,last,s[-1])))
+    return Graph(np.asarray(pts,float).reshape(-1,2),paths)
+
+
+def segment_graph(g):
+    seg=np.concatenate([np.stack((p[:-1],p[1:]),axis=1) for _,_,p in g.paths],axis=0)
+    return {'points':seg.reshape(-1,2),'edges':np.arange(seg.size//2).reshape(-1,2)}
+
+
+def support_split(g,other,eps):
+    """Propose partial path boundaries from inner geometric support intervals.
+
+    Finite samples propose cuts only. A selected route still must satisfy full
+    continuous Frechet and incidence constraints at the original epsilon.
+    """
+    seg=segment_graph(other);tree=S.STRtree(S.linestrings(seg['points'][seg['edges']]))
+    pts=list(g.points);paths=[]
+    for u,v,p in g.paths:
+        s=arc(p);n=min(4096,max(1,int(np.ceil(s[-1]/(eps/4)))))
+        t=np.unique(np.r_[s,np.linspace(0,s[-1],n+1)])
+        x=np.array([interp(p,s,z) for z in t]);pairs,d=tree.query_nearest(S.points(x),return_distance=True,all_matches=False)
+        distance=np.empty(len(t));distance[pairs[0]]=d;near=distance<=eps*.5
+        cuts=[]
+        for k in range(1,len(t)):
+            if near[k] and not near[k-1] and 1e-10<t[k]<s[-1]-1e-10:cuts.append(float(t[k]))
+            if near[k-1] and not near[k] and 1e-10<t[k-1]<s[-1]-1e-10:cuts.append(float(t[k-1]))
         last=0.;node=u
         for z in sorted(cuts):
             if z-last<=1e-10:continue
@@ -126,13 +157,15 @@ def propose(a,b,eps,max_states,max_routes,mode='all'):
         if len(x) and len(y):
             d=np.linalg.norm(x[:,None,:]-y[None,:,:],axis=2)
             a=project_split(a,y[d.min(0)>eps],eps);b=project_split(b,x[d.min(1)>eps],eps)
-    elif mode=='all':
+    elif mode in ('all','support'):
+        if mode=='support':a,b=support_split(a,b,eps),support_split(b,a,eps)
         a=project_split(a,b.points,eps);b=project_split(b,a.points,eps)
     elif mode!='none':raise ValueError('unknown projection mode')
     al=np.array([arc(p)[-1] for _,_,p in a.paths]);bl=np.array([arc(p)[-1] for _,_,p in b.paths]);adj=[[] for _ in b.points]
     for k,(u,v,p) in enumerate(b.paths):adj[u].append((v,k,p));adj[v].append((u,k,p[::-1]))
-    candidates=[np.flatnonzero(np.linalg.norm(b.points-p,axis=1)<=eps).tolist() for p in a.points];routes=[];states=0;truncated=False
-    for i,(u,v,p) in enumerate(a.paths):
+    candidates=[np.flatnonzero(np.linalg.norm(b.points-p,axis=1)<=eps).tolist() for p in a.points];routes=[];states=0;truncated=False;seen=set()
+    for i in np.argsort(-al,kind="stable"):
+        u,v,p=a.paths[i];i=int(i)
         low,high=p.min(0)-eps,p.max(0)+eps
         eligible={k for k,(_,_,q) in enumerate(b.paths) if np.all(q.min(0)>=low) and np.all(q.max(0)<=high)}
         ends=set(candidates[v]);closed=u==v
@@ -146,7 +179,9 @@ def propose(a,b,eps,max_states,max_routes,mode='all'):
                     q=np.concatenate([curves[0],*[c[1:] for c in curves[1:]]])
                     if frechet(p,q,eps):
                         mapping=tuple(sorted(set(((u,start),(v,node)))))
-                        routes.append(Route(i,mapping,tuple(edges),tuple(vertices[1:-1]),float(al[i]),float(bl[list(edges)].sum())))
+                        key=(i,mapping,tuple(sorted(edges)),tuple(sorted(vertices[1:-1])))
+                        if key not in seen:
+                            seen.add(key);routes.append(Route(i,mapping,tuple(edges),tuple(vertices[1:-1]),float(al[i]),float(bl[list(edges)].sum())))
                     if closed:continue
                 for nxt,k,q in adj[node]:
                     if k not in eligible or k in edges:continue
@@ -214,10 +249,23 @@ def select(a,b,al,bl,routes,time_limit):
     mat=coo_matrix((data,(rows,cols)),shape=(len(upper),n)).tocsc()
     z=milp(cost,integrality=np.ones(n),bounds=Bounds(0,1),constraints=LinearConstraint(mat,-np.inf,upper),options={'time_limit':time_limit,'mip_rel_gap':0.})
     if z.x is None:return fallback,'greedy_only',None
+    raw_gap=getattr(z,'mip_gap',None);gap=float(raw_gap) if raw_gap is not None and math.isfinite(raw_gap) else None
     selected=[i for i,x in enumerate(z.x[:len(routes)]) if x>.5]
     certify(routes,selected)
-    if -cost[selected].sum()+1e-12<lower:return fallback,'greedy_better',float(z.mip_gap) if getattr(z,'mip_gap',None) is not None else None
-    return selected,'optimal' if z.status==0 else 'limited',float(z.mip_gap) if getattr(z,'mip_gap',None) is not None else None
+    if -cost[selected].sum()+1e-12<lower:return fallback,'greedy_better',gap
+    return selected,'optimal' if z.status==0 else 'limited',gap
+
+
+def isolates(g):return sorted(set(range(len(g.points)))-{i for u,v,_ in g.paths for i in (u,v)})
+
+
+def point_matches(a,b,eps):
+    ia,ib=isolates(a),isolates(b);matches=[]
+    if ia and ib:
+        d=np.linalg.norm(a.points[ia,None,:]-b.points[None,ib,:],axis=2)
+        i,j=linear_sum_assignment(d<=eps,maximize=True)
+        matches=[(ia[u],ib[v]) for u,v in zip(i,j) if d[u,v]<=eps]
+    return matches,sorted(set(ia)-{u for u,v in matches}),sorted(set(ib)-{v for u,v in matches})
 
 
 def attempt(a,b,eps,max_states,max_routes,time_limit,mode):
@@ -229,10 +277,10 @@ def attempt(a,b,eps,max_states,max_routes,time_limit,mode):
     ma=[k for k in range(len(al)) if k not in used_a];mb=[k for k in range(len(bl)) if k not in used_b]
     # Isolated anchors have no path-length mass and cannot disappear into a
     # perfect score; raw topology and region evidence must still be checked.
-    def isolates(g):return sorted(set(range(len(g.points)))-{i for u,v,_ in g.paths for i in (u,v)})
-    return {'status':'witness','mode':mode,'search_truncated':truncated,'solver':solver,'solver_gap':gap,'states':states,'proposals':len(routes),
-            'a':{'unmatched_fraction':float(al[ma].sum()/al.sum()),'unmatched_paths':ma,'isolated':isolates(a)},
-            'b':{'unmatched_fraction':float(bl[mb].sum()/bl.sum()),'unmatched_paths':mb,'isolated':isolates(b)},
+    pm,ua,ub=point_matches(a,b,eps)
+    return {'point_matches':pm,'status':'witness','mode':mode,'search_truncated':truncated,'solver':solver,'solver_gap':gap,'states':states,'proposals':len(routes),
+            'a':{'total_length':float(al.sum()),'unmatched_length':float(al[ma].sum()),'unmatched_fraction':float(al[ma].sum()/al.sum()),'unmatched_paths':ma,'isolated':isolates(a),'unmatched_isolated':ua},
+            'b':{'total_length':float(bl.sum()),'unmatched_length':float(bl[mb].sum()),'unmatched_fraction':float(bl[mb].sum()/bl.sum()),'unmatched_paths':mb,'isolated':isolates(b),'unmatched_isolated':ub},
             'routes':[{'source':r.source,'mapping':r.mapping,'target_edges':r.target_edges,'interior':r.interior,'a_length':r.a_length,'b_length':r.b_length} for r in chosen]}
 
 
@@ -240,7 +288,7 @@ def compare(a,b,eps,max_states=20000,max_routes=3000,time_limit=3.):
     if eps<=0:raise ValueError('use registered oracle for exact zero tolerance')
     if not a.paths or not b.paths:return {'status':'unavailable','reason':'absent path'}
     attempts=[];best=None;loss=float('inf')
-    for mode in ('none','unmatched','all'):
+    for mode in ('none','unmatched','all','support'):
         z=attempt(a,b,eps,max_states,max_routes,time_limit,mode)
         score=z['a']['unmatched_fraction']+z['b']['unmatched_fraction']
         attempts.append({'mode':mode,'residual_sum':score,'solver':z['solver'],'truncated':z['search_truncated'],'states':z['states'],'proposals':z['proposals']})

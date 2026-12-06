@@ -21,8 +21,8 @@ def polygon_topology(p):
     return len(q),sum(len(x.interiors) for x in q)
 
 
-def describe(p,spacing):
-    x,g,meta=graph(p,spacing,filter_ridges=False)
+def describe(p,spacing,extractor=graph):
+    x,g,meta=extractor(p,spacing,filter_ridges=False)
     n=len(x);c,labels=connected_components(g,directed=False)
     i,j=g.nonzero();keep=i<j;edges=np.column_stack((i[keep],j[keep]))
     if (c,len(edges)-n+c)!=polygon_topology(p) or meta['unavailable_reasons']:
@@ -35,7 +35,7 @@ def describe(p,spacing):
     # Clearance is 1-Lipschitz; this upper bound is conservative along each edge.
     upper=np.maximum.reduce((radius[edges[:,0]],radius[edges[:,1]],mid_radius))+length*.25
     roots=[int(np.flatnonzero(labels==k)[np.argmax(radius[labels==k])]) for k in range(c)]
-    return {'status':'ok','points':x,'edges':edges,'length':length,'upper':upper,'radius':radius,'roots':roots,'topology':(c,len(edges)-n+c)}
+    return {'status':'ok','points':x,'edges':edges,'length':length,'upper':upper,'radius':radius,'roots':roots,'topology':(c,len(edges)-n+c),'meta':meta}
 
 
 def reduce(desc,clearance):
@@ -56,7 +56,7 @@ def reduce(desc,clearance):
     remap=np.cumsum(vertices)-1
     return {'status':'ok','points':x[vertices],'edges':remap[e[live]],'removed_edges':e[~live],
             'removed_length':float(desc['length'][~live].sum()),'retained_vertices':vertices,
-            'retained_length':float(desc['length'][live].sum())}
+            'retained_length':float(desc['length'][live].sum()),'roots':remap[desc['roots']].tolist()}
 
 
 def directed_bounds(a,b,tolerances,step):

@@ -111,12 +111,13 @@ def compare(a, b, max_maps=100000):
                          for k in missing for i,j in [edges[k]]]}
     return {'status':'exact','maps_examined':count,'shared_length':best[0][0],
             'a':residual(p,e,lengths,missing_a),'b':residual(q,f,other,missing_b),
-            'topology_a':ta,'topology_b':tb,'degree_changes':[
+            'topology_a':ta,'topology_b':tb,'unmatched_vertices_a':sorted(set(range(len(p)))-set(m)),'unmatched_vertices_b':sorted(set(range(len(q)))-set(m.values())),'degree_changes':[
                 [i,j,ta['degrees'][i],tb['degrees'][j]] for i,j in sorted(m.items())
                 if ta['degrees'][i]!=tb['degrees'][j]],'matched_edges':pairs}
 
 
 def full(result):
     return (result['status']=='exact' and not result['a']['edges'] and not result['b']['edges']
+            and not result['unmatched_vertices_a'] and not result['unmatched_vertices_b']
             and not result['degree_changes'] and result['topology_a']['components']==result['topology_b']['components']
             and result['topology_a']['cycle_rank']==result['topology_b']['cycle_rank'])
