@@ -16,43 +16,10 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
-      if: inputs.backend == 'hosted'
+    - uses: ./.github/actions/runtime
       with:
-        python-version: '3.13.5'
-        cache: pip
-        cache-dependency-path: |
-          ci/constraints.txt
-          ci/hosted_wheels.json
-          ci/hosted.lock*
-    - name: Install hosted runtime
-      if: inputs.backend == 'hosted'
-      shell: bash
-      run: |
-        packages=(libcairo2 fontconfig fonts-dejavu-core fonts-dejavu-mono fonts-liberation fonts-noto-mono)
-        missing=()
-        for package in "${packages[@]}"; do
-          if test "$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null || true)" != installed; then missing+=("$package"); fi
-        done
-        if test "${#missing[@]}" -gt 0; then
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends "${missing[@]}"
-        fi
-        python -m venv "$RUNNER_TEMP/orthography-venv"
-        test -f ci/hosted.lock
-        "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
-        "$RUNNER_TEMP/orthography-venv/bin/python" -m pip check
-        printf 'RESEARCH_PYTHON=%s\n' "$RUNNER_TEMP/orthography-venv/bin/python" >> "$GITHUB_ENV"
-    - name: Check self-hosted runtime
-      if: inputs.backend == 'self-hosted'
-      shell: bash
-      env:
-        RESEARCH_PYTHON_PATH: ${{ inputs.self-python }}
-      run: |
-        test -n "$RESEARCH_PYTHON_PATH"
-        test -x "$RESEARCH_PYTHON_PATH"
-        "$RESEARCH_PYTHON_PATH" -c "import numpy, scipy, torch, skimage, shapely, PIL, cairosvg, cairocffi, fontTools"
-        printf 'RESEARCH_PYTHON=%s\n' "$RESEARCH_PYTHON_PATH" >> "$GITHUB_ENV"
+        backend: ${{ inputs.backend }}
+        self-python: ${{ inputs.self-python }}
     - name: Execute shard in isolated source archive
       shell: bash
       env:

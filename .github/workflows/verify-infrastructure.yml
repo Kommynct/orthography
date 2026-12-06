@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: ['ci/verification-request.json']
   workflow_dispatch:
+    inputs:
+      runtime:
+        description: Verify full hash-locked runtime and actual transport (uses included minutes)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -14,30 +19,63 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted')
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Resolve explicit verification scope
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          RUNTIME: ${{ inputs.runtime }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          request=json.load(open('ci/verification-request.json'))
+          runtime=request.get('runtime',False) if os.environ['EVENT']=='push' else os.environ['RUNTIME']=='true'
+          assert type(runtime) is bool
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('runtime='+str(runtime).lower()+'\n')
+          PY
       - name: Archive integrity and infrastructure contracts
-        shell: bash
         run: |
           python3 ci/guard.py --base "$(git rev-parse HEAD^)"
           python3 ci/test_runner.py
           python3 -m compileall -q ci
-      - name: Retrieve official dependency hashes (metadata only)
-        if: always()
+      - name: Reverify official dependency hashes (metadata only)
         timeout-minutes: 2
-        shell: bash
         run: |
           python3 ci/lock_wheels.py --out "$RUNNER_TEMP/hosted.lock"
-          echo 'BEGIN EXACT WHEEL LOCK'
-          cat "$RUNNER_TEMP/hosted.lock"
-          echo 'END EXACT WHEEL LOCK'
-          sha256sum "$RUNNER_TEMP/hosted.lock"
-          if test -f ci/hosted.lock; then cmp ci/hosted.lock "$RUNNER_TEMP/hosted.lock"; fi
+          cmp ci/hosted.lock "$RUNNER_TEMP/hosted.lock"
+          sha256sum ci/hosted.lock
+      - uses: ./.github/actions/runtime
+        if: steps.scope.outputs.runtime == 'true'
+        with:
+          backend: hosted
+      - name: End-to-end synthetic runtime, restart and Git publication test
+        if: steps.scope.outputs.runtime == 'true'
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          "$RESEARCH_PYTHON" ci/integration_probe.py --out "$RUNNER_TEMP/infra-probe"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.scope.outputs.runtime == 'true'
+        with:
+          name: research-infra-transport-fixture
+          path: ${{ runner.temp }}/infra-probe/fixture/
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        if: steps.scope.outputs.runtime == 'true'
+        with:
+          pattern: research-infra-transport-*
+          path: ${{ runner.temp }}/infra-download
+      - name: Verify actual single artifact layout and content
+        if: steps.scope.outputs.runtime == 'true'
+        run: python3 ci/integration_probe.py --downloaded "$RUNNER_TEMP/infra-download"
       - name: Record verification scope
         if: always()
-        run: |
-          echo "Infrastructure contracts and official wheel metadata only; no scientific computation or qualification." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Infrastructure verification only; no scientific qualification." >> "$GITHUB_STEP_SUMMARY"
