@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 114,
+  "phase": 116,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Phase110 structural and physical tests retained. Phase111 audit demonstrates mere positive or noise-normalized template margins do not explain the visibly poor geometry. Positive recognizability objective, structural feature survival, independent review and expanded specificity remain unresolved. Published ShapeComp stored output audit reproduces strong global correlations but exposes nearest-rival approximation error at alphabet size. Fresh inference, native topology and independent human validation pending. Original KerNet2 fresh forward implementation agrees with independent NumPy within 2.4e-7 but differs from stored outputs; strong original human ratings r=-.891, independent simple symbol nearest-rival 1/10, direct hole-preserving input at chance. Not admitted.",
+      "reason": "Phase110 structural and physical tests retained. Phase111 audit demonstrates mere positive or noise-normalized template margins do not explain the visibly poor geometry. Positive recognizability objective, structural feature survival, independent review and expanded specificity remain unresolved. Published ShapeComp stored output audit reproduces strong global correlations but exposes nearest-rival approximation error at alphabet size. Fresh inference, native topology and independent human validation pending. Original KerNet2 fresh forward implementation agrees with independent NumPy within 2.4e-7 but differs from stored outputs; strong original human ratings r=-.891, independent simple symbol nearest-rival 1/10, direct hole-preserving input at chance. Not admitted. Phase115 partial mean-optics physical model fails source-disjoint shape-ranking transfer (nearest rival 1–2/10); model advantage reverses at .55 deg after area/centroid normalization. No admission.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -48,12 +48,15 @@
         "phase111/shapecomp-audit-evidence.zip",
         "phase112/GEOMETRY_OBSERVER_REPORT.md",
         "phase112/KERNET2_FRESH_PROTOCOL.md",
-        "phase112/KERNET2_HUMAN_PROTOCOL.md"
+        "phase112/KERNET2_HUMAN_PROTOCOL.md",
+        "phase115/REPORT.md",
+        "phase115/evidence.zip",
+        "phase116/ARCHITECTURE_REVIEW.md"
       ]
     },
     "solver": {
       "status": "blocked",
-      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification. Phase113 restricted stroke-pool experiment rejected as outside contract; not a valid solver experiment. Full-count nonqualifying development authorized, production gates unchanged. Phase114 free cubic control motion verified on fixed tessellation (derivative error 2.35e-9), all 16 source topologies preserved after adaptive backoff/fallback. Raw invalid fits and one collapse recorded; curved/native/export and joint full-count integration not certified.",
+      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification. Phase113 restricted stroke-pool experiment rejected as outside contract; not a valid solver experiment. Full-count nonqualifying development authorized, production gates unchanged. Phase114 free cubic control motion verified on fixed tessellation (derivative error 2.35e-9), all 16 source topologies preserved after adaptive backoff/fallback. Raw invalid fits and one collapse recorded; curved/native/export and joint full-count integration not certified. Phase115 empty-state 36-way diagnostic reached 352 components and 5710 cubics; rejected. Raw joint curve moves infeasible, projected screen permits valid moves in saved diagnostic; no production integration or restart/export certification.",
       "evidence": [
         "phase109/REPORT.md",
         "PHASE109_START_HERE.md",
@@ -76,16 +79,22 @@
         "phase113/rejected-phase113.zip",
         "phase114/CURVE_PROTOCOL.md",
         "phase114/REPORT.md",
-        "phase114/curve-evidence.zip"
+        "phase114/curve-evidence.zip",
+        "phase115/REPORT.md",
+        "phase115/evidence.zip",
+        "phase116/ARCHITECTURE_REVIEW.md"
       ]
     },
     "candidate": {
       "status": "blocked",
-      "reason": "Historical 109001–109003 rejected; Phase110 four abstract test shapes visually rejected by user and not an alphabet. No eligible new candidate. Phase113 provisional stroke pool rejected by user for fixed straight-line restriction; ineligible.",
+      "reason": "Historical 109001–109003 rejected; Phase110 four abstract test shapes visually rejected by user and not an alphabet. No eligible new candidate. Phase113 provisional stroke pool rejected by user for fixed straight-line restriction; ineligible. Phase115 is explicitly nonqualifying and independently rejected; no seed reuse.",
       "evidence": [
         "phase109/REPORT.md",
         "phase111/REPORT.md",
-        "phase113/REJECTION.md"
+        "phase113/REJECTION.md",
+        "phase115/REPORT.md",
+        "phase115/evidence.zip",
+        "phase116/ARCHITECTURE_REVIEW.md"
       ]
     },
     "human": {
@@ -98,16 +107,16 @@
   },
   "next_actions": [
     {
-      "hypothesis": "H112-region-exchange",
-      "reason": "Integrate Phase114 adaptive arbitrary curve fitting and control updates with full coupled signed-region exchange. Preserve all source features, use exact independent scorer and refine tessellation. No arbitrary anchor or stroke restrictions; no production gate relaxation. See phase114/REPORT.md."
+      "hypothesis": "H111-positive-recognition",
+      "reason": "Phase116 architecture review prioritizes empirical human identification/structural likelihood, source-disjoint validation and model disagreement. Existing ShapeComp and Phase115 physical ideal model insufficient; no new full-count optimization against those scores. See phase116/ARCHITECTURE_REVIEW.md."
     },
     {
-      "hypothesis": "H111-positive-recognition",
-      "reason": "Original KerNet2 fresh execution and independent human transfer completed. Does not transfer to simple glyph-like sets as a sole observer; retain comparator only. Next Watson–Ahumada, Freeman–Simoncelli and independent structural human-data validation. See phase112/GEOMETRY_OBSERVER_REPORT.md."
+      "hypothesis": "H112-region-exchange",
+      "reason": "Retain arbitrary filled line/cubic geometry and signed surgery; redesign empty-state finite contrast and multi-active-constraint trust-region/feasible-direction search, local topology/refinement, independent whole-set merit; no shape bank, fixed motifs or rejected seeds."
     },
     {
       "hypothesis": "H110-integration",
-      "reason": "Integrate independently evaluated proposal/observer and full-count empty-state development; no production synthesis until independently reviewed passes."
+      "reason": "Integrate validated physical, structural, crowded/position and lexical evidence; co-optimize actual advance/mapping/style, preserve independent exhaustive checks, restart/native/export. No production gate change."
     }
   ],
   "previous_failures": [
@@ -115,6 +124,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase114/REPORT.md",
+  "active_report": "phase116/ARCHITECTURE_REVIEW.md",
   "continuation": "PROJECT_STATE.md"
 }
