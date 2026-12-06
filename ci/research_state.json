@@ -1,14 +1,16 @@
 {
   "schema": 1,
-  "phase": 109,
+  "phase": 110,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Phase 109 motif specificity and subdivision sensitivity remain inadequate.",
+      "reason": "Exact registered graph development passed; native topology loss repaired on 108 controls. Approximate incidence correspondence, specificity and attenuation remain unvalidated.",
       "evidence": [
-        "phase109/REPORT.md"
+        "phase109/REPORT.md",
+        "phase110/REPORT.md",
+        "phase110/development-evidence.zip"
       ]
     },
     "solver": {
@@ -37,7 +39,7 @@
   "next_actions": [
     {
       "hypothesis": "H110-graph",
-      "reason": "Native coherent graph correspondence with subdivision tolerance."
+      "reason": "Approximate coherent path matching after exact graph and native topology development; validate attachment specificity independently."
     },
     {
       "hypothesis": "H110-attenuation",
@@ -53,6 +55,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase109/REPORT.md",
+  "active_report": "phase110/REPORT.md",
   "continuation": "PROJECT_STATE.md"
 }

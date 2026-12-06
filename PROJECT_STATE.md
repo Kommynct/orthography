@@ -1,10 +1,10 @@
 # Current research state — start here
 
-**Phase 109 rejected; Phase 110 observer development next. No qualified alphabet. Infrastructure complete.** `ci/experiment.json` is idle, not a pending job. Read no older handoff by default.
+**Phase 110 observer development ongoing; no qualified alphabet. Infrastructure complete.** `ci/experiment.json` is idle, not a pending job. Read no older handoff by default.
 
 ## Next action
 
-Implement coherent, subdivision-tolerant native graph/attachment correspondence and independently test specificity. Use a new `phase110/` directory. First inspect `phase109/attribution.py`, `phase108/coherent.py`, `phase107/native_graph.py`, and relevant tests in `phase108/test_correspondence.py`. Read `phase109/REPORT.md` only for the detailed evidence or reproduction commands. Start with cheap exact toy/adversarial tests; use disjoint held-out families and conventional controls before accepting a new observer. Do not tune thresholds against rejected glyphs alone. `ci/hypotheses.json` contains H110-graph, H110-attenuation, H110-integration and blocked H110-synthesis with falsification conditions. Focus on the first unresolved hypothesis; no new alphabet generation until observer and solver gates pass.
+Exact fixed-registration graph oracle passed 15 explicit and 256 independent toy cases. Inherited filtered native extraction loses topology on 53/108 conventional glyphs at .7 spacing and Liberation Mono 1 even at fine spacing. New unfiltered topology-checked backbone passes 432 native conditions; this is necessary only, not perceptual validation. See `phase110/REPORT.md` and exact `phase110/development-evidence.zip`. Next implement approximate coherent path/attachment matching with explicit bounds, independent perturbed held-out fixtures, and specificity against conventional controls. Read relevant Phase 110 code; no need to repeat the completed toy/topology work. H110-graph remains ready; observer and solver gates blocked.
 
 Then develop directional partial-ink attenuation and positional/rendering uncertainty, including robust distinguishing information that does not depend on fragile marks. Integrate validated independent constraints during simultaneous construction and hardening, not just final audit. Verify native/export consistency and complete solver restart state. Keep per-identity/context hard feasibility; no averaged concealment. Use small independent exact oracles before expensive runs.
 
@@ -21,7 +21,7 @@ Then develop directional partial-ink attenuation and positional/rendering uncert
 |---|---|
 | Current gate, next hypothesis | `ci/research_state.json`, relevant record in `ci/hypotheses.json`; `python ci/status.py` for compact status |
 | Acceptance | `ci/protocols/acceptance-v1.json`; `ci/science.py` validates admission only |
-| New graph/attachment observer | `phase109/attribution.py`, `phase108/coherent.py`, `phase107/native_graph.py`, `phase107/family_witness.py`, `phase108/test_correspondence.py` |
+| New graph/attachment observer | `phase110/REPORT.md`, `phase110/registered.py`, `phase110/native_backbone.py`, `phase109/attribution.py`, `phase108/coherent.py`, `phase107/native_graph.py`, `phase107/family_witness.py`, `phase108/test_correspondence.py` |
 | Solver/geometry | `phase104/restore_joint.py`, `phase104/solver_regression.py`, `phase108/scenario_solver.py`, `phase109/crisp.py` (rejected proposal only) |
 | Rendering/uncertainty | `phase106/polygon_coverage.py`, `phase106/envelope.py`, `phase109/audit.py`, `phase107/outline_controls.py` |
 | Regression witnesses | `phase109/10900{1,2,3}/`, `phase109/attribution/`, `ci/phase109_checks.py`, `ci/fixture_contract.py` (toy graph oracle only) |
