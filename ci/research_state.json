@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": 113,
+  "phase": 114,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
@@ -53,7 +53,7 @@
     },
     "solver": {
       "status": "blocked",
-      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification. Phase113 restricted stroke-pool experiment rejected as outside contract; not a valid solver experiment. Full-count nonqualifying development authorized, production gates unchanged.",
+      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification. Phase113 restricted stroke-pool experiment rejected as outside contract; not a valid solver experiment. Full-count nonqualifying development authorized, production gates unchanged. Phase114 free cubic control motion verified on fixed tessellation (derivative error 2.35e-9), all 16 source topologies preserved after adaptive backoff/fallback. Raw invalid fits and one collapse recorded; curved/native/export and joint full-count integration not certified.",
       "evidence": [
         "phase109/REPORT.md",
         "PHASE109_START_HERE.md",
@@ -73,7 +73,10 @@
         "phase112/GEOMETRY_OBSERVER_REPORT.md",
         "phase112/subpixel-edit-evidence.zip",
         "phase113/REJECTION.md",
-        "phase113/rejected-phase113.zip"
+        "phase113/rejected-phase113.zip",
+        "phase114/CURVE_PROTOCOL.md",
+        "phase114/REPORT.md",
+        "phase114/curve-evidence.zip"
       ]
     },
     "candidate": {
@@ -96,7 +99,7 @@
   "next_actions": [
     {
       "hypothesis": "H112-region-exchange",
-      "reason": "Resume Phase112 signed-region exchange, not Phase113 stroke pool. Adaptive free line/cubic boundaries, unrestricted topology, no drawability reward. User authorizes strictly nonqualifying 36-way development from empty regions, no production gate relaxation. Test native/export and all-rival scoring."
+      "reason": "Integrate Phase114 adaptive arbitrary curve fitting and control updates with full coupled signed-region exchange. Preserve all source features, use exact independent scorer and refine tessellation. No arbitrary anchor or stroke restrictions; no production gate relaxation. See phase114/REPORT.md."
     },
     {
       "hypothesis": "H111-positive-recognition",
@@ -112,6 +115,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase113/REJECTION.md",
+  "active_report": "phase114/REPORT.md",
   "continuation": "PROJECT_STATE.md"
 }
