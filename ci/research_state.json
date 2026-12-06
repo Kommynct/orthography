@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": 112,
+  "phase": 113,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
@@ -53,7 +53,7 @@
     },
     "solver": {
       "status": "blocked",
-      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification.",
+      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification. Phase113 restricted stroke-pool experiment rejected as outside contract; not a valid solver experiment. Full-count nonqualifying development authorized, production gates unchanged.",
       "evidence": [
         "phase109/REPORT.md",
         "PHASE109_START_HERE.md",
@@ -71,15 +71,18 @@
         "phase112/BLOCK_EXCHANGE_PROTOCOL.md",
         "phase112/signed-region-evidence.zip",
         "phase112/GEOMETRY_OBSERVER_REPORT.md",
-        "phase112/subpixel-edit-evidence.zip"
+        "phase112/subpixel-edit-evidence.zip",
+        "phase113/REJECTION.md",
+        "phase113/rejected-phase113.zip"
       ]
     },
     "candidate": {
       "status": "blocked",
-      "reason": "Historical 109001–109003 rejected; Phase110 four abstract test shapes visually rejected by user and not an alphabet. No eligible new candidate.",
+      "reason": "Historical 109001–109003 rejected; Phase110 four abstract test shapes visually rejected by user and not an alphabet. No eligible new candidate. Phase113 provisional stroke pool rejected by user for fixed straight-line restriction; ineligible.",
       "evidence": [
         "phase109/REPORT.md",
-        "phase111/REPORT.md"
+        "phase111/REPORT.md",
+        "phase113/REJECTION.md"
       ]
     },
     "human": {
@@ -93,7 +96,7 @@
   "next_actions": [
     {
       "hypothesis": "H112-region-exchange",
-      "reason": "15/16 exact topology after multishift and compensated local edits; one fragmented branch remains. Continue adaptive line/cubic refitting and native/export checks. User authorization needed to separate nonqualifying actual 36-way diagnostic construction from production synthesis under AGENTS; no gate relaxation."
+      "reason": "Resume Phase112 signed-region exchange, not Phase113 stroke pool. Adaptive free line/cubic boundaries, unrestricted topology, no drawability reward. User authorizes strictly nonqualifying 36-way development from empty regions, no production gate relaxation. Test native/export and all-rival scoring."
     },
     {
       "hypothesis": "H111-positive-recognition",
@@ -101,7 +104,7 @@
     },
     {
       "hypothesis": "H110-integration",
-      "reason": "Integrate validated proposal and independent observer with full-count construction, native/export, all-context and restart; no candidate synthesis until reviewed passes."
+      "reason": "Integrate independently evaluated proposal/observer and full-count empty-state development; no production synthesis until independently reviewed passes."
     }
   ],
   "previous_failures": [
@@ -109,6 +112,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase112/REPORT.md",
+  "active_report": "phase113/REJECTION.md",
   "continuation": "PROJECT_STATE.md"
 }
