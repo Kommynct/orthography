@@ -1,0 +1,115 @@
+"""Fast, dependency-free tests of the execution and evidence transport contract."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import publish
+import run
+import checkpoint
+import registry
+import metrics
+
+
+class Contract(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)
+
+    def test_plan(self):
+        plan,_,_,info=run.read_plan()
+        self.assertLessEqual(info['reserved_runner_minutes'],plan['max_runner_minutes'])
+        path=self.root/'request.json'
+        malformed=[]
+        for key,value in [('max_runner_minutes',1),('request_id','../../escape'),('suite','unknown'),('max_runner_minutes',True)]:
+            malformed.append({**plan,key:value})
+        for script in ['../ci/run.py','/tmp/task.py','ci/../ci/run.py','not-a-file.py']:
+            malformed.append({**plan,'experiments':[{'id':'exp','steps':[{'script':script,'args':[],'timeout_seconds':1}]}]})
+        malformed.append({**plan,'experiments':[{'id':'core','steps':[]}]})
+        for row in malformed:
+            path.write_text(json.dumps(row))
+            with self.assertRaises(ValueError):run.read_plan(path)
+
+    def test_evidence(self):
+        req,reg,exp,_=run.read_plan();name,steps=next(iter(reg.items()))
+        folder=self.root/'incoming'/name;folder.mkdir(parents=True)
+        for i,s in enumerate(steps):
+            log=f'{i:02d}-{Path(s["script"]).stem}.log';(folder/log).write_text('test-only synthetic output\n')
+        manifest={'schema':2,'source_commit':'test-sha','request_id':req['request_id'],'request_sha256':run.sha(run.ROOT/'ci/experiment.json'),'run_key':'test-run','shard':name,'release_qualified':False,'environment':{'test':True},'status':'assertions-completed','steps':[dict(s,status='pass',exit_code=0,log=f'{i:02d}-{Path(s["script"]).stem}.log') for i,s in enumerate(steps)],'files':run.inventory(folder)}
+        def collect(m,tag):
+            run.atomic_json(folder/'manifest.json',m)
+            return publish.collect(folder.parent,'test-run','test-sha',self.root/tag)['shards'][name]['status']
+        self.assertEqual(collect(manifest,'valid'),'assertions-completed')
+        for key,value in [('source_commit','other'),('run_key','other'),('release_qualified',True),('steps',[]),('status','unknown'),('environment',None)]:
+            self.assertEqual(collect({**manifest,key:value},'bad-'+key),'invalid')
+        m=copy.deepcopy(manifest);m['steps'][0]['log']='nonexistent.log'
+        self.assertEqual(collect(m,'missing-log'),'invalid')
+        (folder/manifest['steps'][0]['log']).write_text('altered\n')
+        self.assertEqual(collect(manifest,'tamper'),'invalid')
+
+    def test_timeout(self):
+        log=self.root/'timeout.log'
+        row=run.execute([sys.executable,'-c','import time;time.sleep(30)'],self.root,log,.05)
+        self.assertEqual(row['status'],'timeout')
+        self.assertTrue(log.is_file())
+
+    def test_size_guard(self):
+        (self.root/'manifest.json').write_text('x'*128)
+        with patch.dict(run.POLICY,{'max_result_bytes':100}):
+            with self.assertRaises(ValueError):run.check_size(self.root)
+
+    def test_publish_and_no_overwrite(self):
+        remote=self.root/'remote.git';subprocess.run(['git','init','--bare','--quiet',str(remote)],check=True)
+        stage=self.root/'stage';(stage/'results').mkdir(parents=True);source=run.git('rev-parse','HEAD'); original=json.dumps({'source_commit':source});(stage/'results/index.json').write_text(original)
+        ref=publish.publish(stage,'test-run',str(remote))
+        data=subprocess.check_output(['git','--git-dir='+str(remote),'show',ref+':results/index.json'],text=True)
+        self.assertEqual(data,original)
+        self.assertEqual(registry.refs(str(remote),source)[0]['run_key'],'test-run')
+        # Even a second identical result must not silently replace the existing immutable ref.
+        (stage/'results/index.json').write_text(json.dumps({'source_commit':source,'different':True}))
+        with self.assertRaises(subprocess.CalledProcessError):publish.publish(stage,'test-run',str(remote))
+        self.assertEqual(subprocess.check_output(['git','--git-dir='+str(remote),'show',ref+':results/index.json'],text=True),original)
+
+
+    def test_checkpoint(self):
+        identity={'source_commit':'a'*40,'request_sha256':'b'*64,'shard':'solver','task':'0'}
+        path=self.root/'checkpoint.bin'
+        checkpoint.save(b'first',3,'fixture',path,identity)
+        h,data=checkpoint.load(path,identity,'fixture')
+        self.assertEqual((h['step'],data),(3,b'first'))
+        with self.assertRaises(ValueError):checkpoint.save(b'old',2,'fixture',path,identity)
+        with self.assertRaises(ValueError):checkpoint.load(path,{**identity,'shard':'other'})
+        with self.assertRaises(ValueError):checkpoint.load(path,identity,'wrong-format')
+        checkpoint.save(b'next',4,'fixture',path,identity)
+        self.assertEqual(checkpoint.load(path,identity)[1],b'next')
+        path.write_bytes(path.read_bytes()+b'tamper')
+        with self.assertRaises(ValueError):checkpoint.load(path,identity)
+
+    def test_metric_protocol(self):
+        row={'candidate':'a','metric':'error','value':1,'unit':'cases','direction':'lower','protocol':'p1','evidence':'raw.json'}
+        self.assertEqual(len(metrics.comparable([row,{**row,'protocol':'p2'}])),2)
+        with self.assertRaises(ValueError):metrics.validate({**row,'value':float('nan')})
+        with self.assertRaises(ValueError):metrics.validate({**row,'value':True})
+
+    def test_duplicate_run_lookup(self):
+        remote=self.root/'remote.git';subprocess.run(['git','init','--bare','--quiet',str(remote)],check=True)
+        req,reg,exp,_=run.read_plan();source=run.git('rev-parse','HEAD')
+        if exp:self.skipTest('bootstrap request has no experiments')
+        incoming=self.root/'incoming';incoming.mkdir()
+        for name,steps in reg.items():
+            folder=incoming/name;folder.mkdir()
+            for i,step in enumerate(steps):
+                (folder/f'{i:02d}-{Path(step["script"]).stem}.log').write_text('synthetic transport fixture\n')
+            manifest={'schema':2,'source_commit':source,'request_id':req['request_id'],'request_sha256':run.sha(run.ROOT/'ci/experiment.json'),'run_key':'lookup-test','shard':name,'release_qualified':False,'environment':{'test':True},'status':'assertions-completed','steps':[dict(s,status='pass',exit_code=0,log=f'{i:02d}-{Path(s["script"]).stem}.log') for i,s in enumerate(steps)],'files':run.inventory(folder)}
+            run.atomic_json(folder/'manifest.json',manifest)
+        stage=self.root/'stage';stage.mkdir()
+        self.assertEqual(publish.collect(incoming,'lookup-test',source,stage/'results')['status'],'completed-unqualified')
+        publish.publish(stage,'lookup-test',str(remote))
+        self.assertEqual(registry.find_complete(str(remote),source)['run_key'],'lookup-test')
+        self.assertIsNone(registry.find_complete(str(remote),'c'*40))
+
+
+if __name__=='__main__':unittest.main()

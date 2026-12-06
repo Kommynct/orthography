@@ -1,7 +1,9 @@
 {
   "request_id": "example-only-not-a-production-candidate",
-  "steps": [
-    {"script": "phase109/crisp.py", "args": ["--seed", "110001", "--steps", "200", "--out", ".ci-output/preview"], "timeout_seconds": 1800},
-    {"script": "phase109/audit.py", "args": [".ci-output/preview", "--whole", "--workers", "2"], "timeout_seconds": 1800}
+  "suite": "quick",
+  "max_runner_minutes": 120,
+  "experiments": [
+    {"id": "preview-a", "steps": [{"script": "phase109/crisp.py", "args": ["--seed", "110001", "--steps", "200", "--out", ".ci-output/preview"], "timeout_seconds": 1200}, {"script": "phase109/audit.py", "args": [".ci-output/preview", "--whole", "--workers", "2"], "timeout_seconds": 600}]},
+    {"id": "preview-b", "steps": [{"script": "phase109/crisp.py", "args": ["--seed", "110002", "--steps", "200", "--out", ".ci-output/preview"], "timeout_seconds": 1200}, {"script": "phase109/audit.py", "args": [".ci-output/preview", "--whole", "--workers", "2"], "timeout_seconds": 600}]}
   ]
 }

@@ -1,135 +1,322 @@
-"""Execute committed research requests in an isolated checkout; retain evidence, not release decisions."""
+"""Bounded, backend-neutral experiment execution. Never promotes research results."""
 import argparse
 import hashlib
 import importlib.metadata as metadata
 import json
+import math
 import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / '.ci-output'
-REGRESSIONS = (
-    ('smoke_check.py', [], 300),
-    ('phase104/solver_regression.py', [], 300),
-    ('phase105/test_path_evidence.py', [], 180),
-    ('phase105/test_path_pruning.py', [], 180),
-    ('phase105/test_sampling_guard.py', [], 300),
-    ('phase106/test_medial.py', [], 300),
-    ('phase106/test_envelope.py', [], 600),
-    ('phase107/test_geometry.py', [], 600),
-    ('phase108/test_correspondence.py', [], 300),
-    ('phase109/replay.py', [], 300),
-    ('phase109/attribution.py', [], 300),
-)
+REFERENCE = 'SHA256SUMS_PHASE109'
+POLICY = {'max_runner_minutes': 180, 'max_parallel': 2, 'max_shards': 8,
+          'setup_cleanup_minutes': 10, 'plan_minutes': 5, 'publish_minutes': 8,
+          'max_result_bytes': 24 * 1024**2, 'max_result_files': 1000}
+IDENT = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}\Z')
 
 
-def plan(path):
+def step(script, seconds, args=(), evidence='assertion', writes=()):
+    return dict(script=script, args=list(args), timeout_seconds=seconds,
+                evidence=evidence, writes=list(writes))
+
+
+SUITES = {
+    'core': [step('smoke_check.py', 180),
+             step('phase104/solver_regression.py', 120, writes=['phase104/solver_regression.json']),
+             step('phase105/test_path_evidence.py', 60, evidence='stored-evidence-assertion', writes=['phase105/path_evidence_validation.json']),
+             step('ci/phase109_checks.py', 180, ['synthetic'])],
+    'structure': [step('phase105/test_path_pruning.py', 180, writes=['phase105/path_pruning_validation.json']),
+                  step('phase106/test_medial.py', 180, writes=['phase106/medial_regression.json']),
+                  step('phase107/test_geometry.py', 300, writes=['phase107/geometry_tests.json']),
+                  step('phase108/test_correspondence.py', 180, evidence='mixed-fresh-and-stored-assertions', writes=['phase108/correspondence_tests.json'])],
+    'envelope': [step('phase105/test_sampling_guard.py', 180, evidence='stored-evidence-assertion', writes=['phase105/sampling_guard_tests.json']),
+                 step('phase106/test_envelope.py', 600, writes=['phase106/envelope_validation.json','phase106/rejected105_replay.npz']),
+                 step('ci/phase109_checks.py', 300, ['replay'], writes=['phase109/replay.json'])],
+    'resume': [step('phase104/solver_regression.py', 900, ['--native-resume'], writes=['phase104/solver_regression.json'])],
+}
+
+
+PROFILES = {'quick': ('core',), 'observer': ('core','structure'), 'solver': ('core','envelope','resume'), 'synthesis': tuple(SUITES), 'full': tuple(SUITES)}
+
+def atomic_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
+    tmp.replace(path)
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def git(*args, root=ROOT):
+    return subprocess.check_output(['git','-C',str(root),*args], text=True).strip()
+
+
+def safe_rel(s):
+    if not isinstance(s, str) or not s or '\\' in s or any(x in ('', '.', '..') for x in s.split('/')) or Path(s).is_absolute():
+        raise ValueError('unsafe relative path')
+    return Path(s)
+
+
+def read_plan(path=ROOT/'ci/experiment.json'):
     data = json.loads(path.read_text())
-    if set(data) != {'request_id', 'steps'} or not isinstance(data['request_id'], str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,100}', data['request_id']):
-        raise ValueError('invalid request id or fields')
-    steps = data['steps']
-    if not isinstance(steps, list) or len(steps) > 12:
-        raise ValueError('expected at most 12 steps')
-    for row in steps:
-        if not isinstance(row, dict) or set(row) != {'script', 'args', 'timeout_seconds'}:
-            raise ValueError('invalid step fields')
-        script = row['script']
-        if not isinstance(script, str) or not re.fullmatch(r'(?:phase[0-9]+|ci)/[a-zA-Z0-9_/-]+\.py', script) or not (ROOT / script).is_file() or not (ROOT / script).resolve().is_relative_to(ROOT):
-            raise ValueError('expected an existing repository Python script')
-        if not isinstance(row['args'], list) or not all(isinstance(a, str) for a in row['args']):
-            raise ValueError('args must be strings')
-        if type(row['timeout_seconds']) is not int or not 1 <= row['timeout_seconds'] <= 3600:
-            raise ValueError('timeout must be 1 to 3600 seconds')
-    if sum(row['timeout_seconds'] for row in steps) > 7200:
-        raise ValueError('total experiment budget exceeds 120 minutes')
-    return data
+    if not isinstance(data, dict) or set(data) != {'request_id','suite','max_runner_minutes','experiments'}:
+        raise ValueError('invalid request fields')
+    if not isinstance(data['request_id'],str) or not IDENT.fullmatch(data['request_id']):
+        raise ValueError('invalid request id')
+    if data['suite'] not in PROFILES:
+        raise ValueError('unknown regression profile')
+    budget = data['max_runner_minutes']
+    if type(budget) is not int or not 1 <= budget <= POLICY['max_runner_minutes']:
+        raise ValueError('invalid runner-minute budget')
+    jobs = data['experiments']
+    if not isinstance(jobs,list) or len(jobs)>POLICY['max_shards']:
+        raise ValueError('invalid number of experiment shards')
+    ids = set(SUITES)
+    for job in jobs:
+        if not isinstance(job,dict) or set(job) not in ({'id','steps'}, {'id','steps','resume_capable'}) or not isinstance(job['id'],str) or not IDENT.fullmatch(job['id']) or job['id'] in ids:
+            raise ValueError('invalid or duplicate shard id')
+        ids.add(job['id'])
+        if 'resume_capable' in job and type(job['resume_capable']) is not bool: raise ValueError('invalid resume capability')
+        if not isinstance(job['steps'],list) or not 1 <= len(job['steps']) <= 12:
+            raise ValueError('invalid step count')
+        for s in job['steps']:
+            if not isinstance(s,dict) or set(s) != {'script','args','timeout_seconds'}:
+                raise ValueError('invalid step fields')
+            p=safe_rel(s['script'])
+            if len(p.parts)<2 or not re.fullmatch(r'phase[0-9]+|ci',p.parts[0]) or p.suffix!='.py' or not (ROOT/p).is_file() or not (ROOT/p).resolve().is_relative_to(ROOT):
+                raise ValueError('expected an existing repository Python entry point')
+            if not isinstance(s['args'],list) or len(s['args'])>128 or not all(isinstance(a,str) and '\x00' not in a and len(a)<=4096 for a in s['args']):
+                raise ValueError('invalid arguments')
+            if type(s['timeout_seconds']) is not int or not 1 <= s['timeout_seconds'] <= 7200:
+                raise ValueError('invalid step timeout')
+    reg={k:SUITES[k] for k in (PROFILES[data['suite']])}
+    exp={j['id']:[step(s['script'],s['timeout_seconds'],s['args'],evidence='experiment') for s in j['steps']] for j in jobs}
+    def matrix(jobs):
+        return {'include':[{'id':k,'timeout_minutes':math.ceil(sum(s['timeout_seconds']+10 for s in v)/60)+POLICY['setup_cleanup_minutes']} for k,v in jobs.items()]}
+    rm,em=matrix(reg),matrix(exp)
+    total=POLICY['plan_minutes']+POLICY['publish_minutes']+sum(j['timeout_minutes'] for j in rm['include']+em['include'])
+    if total>budget:
+        raise ValueError(f'plan reserves {total} runner-minutes, above requested {budget}')
+    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'has_experiments':bool(exp)}
+
+
+def write_outputs(values):
+    if 'GITHUB_OUTPUT' in os.environ:
+        with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+            for k,v in values.items():
+                f.write(k+'='+json.dumps(v,separators=(',',':'))+'\n')
+    print(json.dumps(values,indent=2))
+
+
+def check_source():
+    if git('status','--porcelain','--untracked-files=no'):
+        raise ValueError('tracked source is dirty; commit first')
+    subprocess.run(['sha256sum','-c','--quiet',REFERENCE],cwd=ROOT,check=True)
+    from freeze import verify
+    verify()
+    return git('rev-parse','HEAD')
 
 
 def environment():
-    packages = ('numpy', 'scipy', 'torch', 'scikit-image', 'shapely', 'pillow', 'cairosvg', 'cairocffi', 'fonttools')
-    fonts = {}
-    for name in ('DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono'):
-        family, file = subprocess.check_output(['fc-match', '-f', '%{family}\n%{file}', name], text=True).splitlines()
+    packages = ('numpy','scipy','torch','scikit-image','shapely','pillow','cairosvg','cairocffi','fonttools')
+    fonts={}
+    for name in ('DejaVu Sans Mono','Liberation Mono','Noto Sans Mono'):
+        family,file=subprocess.check_output(['fc-match','-f','%{family}\n%{file}',name],text=True).splitlines()
         if name not in family.split(','):
             raise ValueError(f'font fallback: {name} -> {family}')
-        fonts[name] = {'family': family, 'sha256': hashlib.sha256(Path(file).read_bytes()).hexdigest()}
-    return {'python': platform.python_version(), 'platform': platform.platform(), 'packages': {p: metadata.version(p) for p in packages}, 'fonts': fonts}
+        fonts[name]={'family':family,'sha256':sha(Path(file))}
+    versions={p:metadata.version(p) for p in packages}
+    reference=json.loads((ROOT/'environment.json').read_text())
+    return {'python':platform.python_version(),'platform':platform.platform(),'cpu_count':os.cpu_count(),
+            'packages':versions,'fonts':fonts,'python_executable_sha256':sha(Path(sys.executable).resolve()),
+            'installed_distributions':sorted((d.metadata['Name'],d.version) for d in metadata.distributions() if d.metadata['Name']),
+            'environment_id':os.environ.get('ORTHOGRAPHY_ENVIRONMENT','unlocked'),
+            'threads':{k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')},'reference_python_matches':platform.python_version()==reference['python'],
+            'reference_packages_match':versions==reference['packages'],'reference_fonts_match':fonts==reference['fonts']}
 
 
-def execute(label, command, seconds):
-    log = OUTPUT / 'logs' / (label + '.log')
-    start = time.monotonic()
+def snapshot(root):
+    result={}
+    for path in root.rglob('*'):
+        rel=path.relative_to(root)
+        if rel.parts[0]=='.ci-output' or '__pycache__' in rel.parts:
+            continue
+        if path.is_symlink():
+            raise ValueError(f'symlink in work tree: {rel}')
+        if path.is_file():
+            result[str(rel)]=sha(path)
+        elif not path.is_dir():
+            raise ValueError(f'nonregular work tree entry: {rel}')
+    return result
+
+
+def copy_outputs(src,dst):
+    if not src.exists():
+        return
+    for p in sorted(src.rglob('*')):
+        if p.is_symlink() or (not p.is_dir() and not p.is_file()):
+            raise ValueError('nonregular output entry')
+        if p.is_file():
+            target=dst/p.relative_to(src)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(p,target)
+
+
+def inventory(out):
+    entries=[]
+    for p in sorted(out.rglob('*')):
+        if p.is_symlink() or (not p.is_dir() and not p.is_file()):
+            raise ValueError('nonregular result entry')
+        if p.is_file() and p!=out/'manifest.json':
+            entries.append({'path':str(p.relative_to(out)),'bytes':p.stat().st_size,'sha256':sha(p)})
+    return entries
+
+
+def check_size(out):
+    entries=inventory(out)
+    manifest=out/'manifest.json'
+    manifest_size=manifest.stat().st_size if manifest.exists() else 0
+    if len(entries)+1>POLICY['max_result_files'] or sum(x['bytes'] for x in entries)+manifest_size>POLICY['max_result_bytes']:
+        raise ValueError('result storage cap exceeded; retain raw scratch, explicitly reduce output or raise reviewed policy')
+    return entries
+
+
+def execute(command,cwd,log,seconds,env=None):
+    start=time.monotonic()
     with log.open('wb') as f:
-        process = subprocess.Popen(command, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        p=subprocess.Popen(command,cwd=cwd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env=env)
         try:
-            code = process.wait(timeout=seconds)
-            status = 'pass' if code == 0 else 'fail'
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(timeout=10)
+            code=p.wait(timeout=seconds)
+        except (subprocess.TimeoutExpired,KeyboardInterrupt):
+            os.killpg(p.pid,signal.SIGTERM)
+            try:p.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait()
-            code, status = 124, 'timeout'
-    row = {'name': label, 'command': command, 'exit_code': code, 'status': status, 'seconds': round(time.monotonic() - start, 3), 'log': str(log.relative_to(OUTPUT))}
-    print(f'{label}: {status} ({row["seconds"]}s)', flush=True)
-    return row
+                os.killpg(p.pid,signal.SIGKILL);p.wait()
+            code=124
+    return {'exit_code':code,'status':'pass' if code==0 else 'timeout' if code==124 else 'fail','seconds':round(time.monotonic()-start,3)}
+
+
+def extract_source(commit,work):
+    work.mkdir(parents=True,exist_ok=False)
+    p=subprocess.Popen(['git','-C',str(ROOT),'archive',commit],stdout=subprocess.PIPE)
+    try:subprocess.run(['tar','-x','-C',str(work)],stdin=p.stdout,check=True)
+    finally:p.stdout.close()
+    if p.wait():raise ValueError('git archive failed')
+
+
+def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None):
+    out=output/shard;out.mkdir(parents=True,exist_ok=False)
+    work=scratch/shard;work.parent.mkdir(parents=True,exist_ok=True)
+    manifest={'schema':2,'source_commit':commit,'request_id':request['request_id'],'request_sha256':sha(ROOT/'ci/experiment.json'),
+              'run_key':run_key,'shard':shard,'environment':None,'resumed_from':None,'status':'incomplete','release_qualified':False,'steps':[],'files':[]}
+    def save():atomic_json(out/'manifest.json',manifest)
+    save()
+    result=2
+    try:
+        manifest['environment']=environment();save()
+        extract_source(commit,work)
+        original=snapshot(work)
+        cp_path=work/'.ci-output'/'checkpoint.bin'
+        can_resume=any(j['id']==shard and j.get('resume_capable') is True for j in request['experiments'])
+        identity={'source_commit':commit,'request_sha256':manifest['request_sha256'],'shard':shard,'task':'0'}
+        if resume_from is not None and can_resume:
+            from checkpoint import load
+            old=resume_from/shard
+            prev=json.loads((old/'manifest.json').read_text())
+            if any(prev.get(k)!=manifest[k] for k in ('source_commit','request_sha256','request_id','shard')) or prev.get('run_key')==run_key or prev.get('release_qualified') is not False:raise ValueError('resume provenance mismatch')
+            if prev.get('status') not in ('failed','runner-error','incomplete') or not prev.get('steps') or prev['steps'][0].get('status') not in ('timeout','fail','running'):raise ValueError('only an unfinished first experiment task can resume')
+            if check_size(old)!=prev['files']:raise ValueError('resume inventory mismatch')
+            old_cp=old/'generated'/'checkpoint.bin'
+            header,_=load(old_cp,identity)
+            cp_path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(old_cp,cp_path)
+            manifest['resumed_from']={'run_key':prev['run_key'],'step':header['step'],'sha256':sha(old_cp),'same_recorded_environment':prev.get('environment')==manifest['environment']};save()
+        for i,s in enumerate(steps):
+            # Each legacy assertion is executed against a clean archive. Explicit experiment
+            # steps share their workspace so later audits can consume earlier outputs.
+            if i and s['evidence']!='experiment':
+                shutil.rmtree(work);extract_source(commit,work)
+            log=out/f'{i:02d}-{Path(s["script"]).stem}.log'
+            cmd=[sys.executable,s['script'],*s['args']]
+            row={'script':s['script'],'args':s['args'],'timeout_seconds':s['timeout_seconds'],'evidence':s['evidence'],'log':log.name,'status':'running'}
+            manifest['steps'].append(row);save()
+            env=os.environ.copy()
+            # Only the declared first experiment task may load/save a resumable state.
+            env.pop('ORTHOGRAPHY_CHECKPOINT',None)
+            if can_resume and i==0:
+                env.update(ORTHOGRAPHY_CHECKPOINT=str(cp_path),ORTHOGRAPHY_SOURCE_COMMIT=commit,ORTHOGRAPHY_REQUEST_SHA256=manifest['request_sha256'],ORTHOGRAPHY_SHARD=shard,ORTHOGRAPHY_TASK=str(i))
+            row.update(execute(cmd,work,log,s['timeout_seconds'],env=env))
+            after=snapshot(work)
+            changed={p for p in original.keys()|after.keys() if original.get(p)!=after.get(p)}
+            unexpected=sorted(changed-set(s['writes']))
+            row['changed_paths']=sorted(changed)
+            if unexpected:
+                row.update(status='unexpected-worktree-mutation',unexpected_paths=unexpected)
+            for p in sorted(changed):
+                if p in after:
+                    target=out/'legacy-output'/f'{i:02d}'/p
+                    target.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(work/p,target)
+            generated=out/'generated'
+            if generated.exists():shutil.rmtree(generated)
+            copy_outputs(work/'.ci-output',generated)
+            manifest['files']=check_size(out);save()
+            print(f'{shard}/{i:02d} {row["status"]} {row["seconds"]:.2f}s',flush=True)
+            if row['status']!='pass':
+                manifest['status']='failed';result=1;break
+        else:
+            manifest['status']='completed-unqualified' if any(s['evidence']=='experiment' for s in steps) else 'assertions-completed'
+            result=0
+    except Exception as e:
+        manifest['status']='runner-error';manifest['error']=f'{type(e).__name__}: {e}'
+        print(manifest['error'],file=sys.stderr);result=2
+    finally:
+        try:manifest['files']=check_size(out)
+        except Exception as e:
+            manifest['status']='result-cap-or-integrity-failure';manifest['error']=str(e);manifest['files']=[];result=2
+        save()
+    return result
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--validate-only', action='store_true')
-    args = ap.parse_args()
-    request = plan(ROOT / 'ci/experiment.json')
-    if args.validate_only:
-        print(json.dumps(request, indent=2))
-        return 0
-    OUTPUT.mkdir(exist_ok=True)
-    (OUTPUT / 'logs').mkdir(exist_ok=True)
-    result = {'source_commit': os.environ.get('GITHUB_SHA', 'local'), 'run_id': os.environ.get('GITHUB_RUN_ID'), 'attempt': os.environ.get('GITHUB_RUN_ATTEMPT'), 'request': request, 'environment': None, 'status': 'incomplete', 'release_qualified': False, 'regressions': [], 'experiments': []}
-    def save():
-        tmp = OUTPUT / 'manifest.tmp'
-        tmp.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
-        tmp.replace(OUTPUT / 'manifest.json')
-    save()
-    try:
-        result['environment'] = environment()
-        save()
-        result['regressions'].append(execute('historical-integrity', ['sha256sum', '-c', 'SHA256SUMS_PHASE109'], 120))
-        save()
-        if result['regressions'][0]['status'] != 'pass':
-            result['status'] = 'historical-integrity-failed'
-            return 2
-        for i, (script, argv, seconds) in enumerate(REGRESSIONS):
-            result['regressions'].append(execute(f'regression-{i:02d}-{Path(script).stem}', [sys.executable, script, *argv], seconds))
-            save()
-        if any(x['status'] != 'pass' for x in result['regressions']):
-            result['status'] = 'regressions-failed'
-            return 3
-        for i, row in enumerate(request['steps']):
-            r = execute(f'experiment-{i:02d}-{Path(row["script"]).stem}', [sys.executable, row['script'], *row['args']], row['timeout_seconds'])
-            result['experiments'].append(r)
-            save()
-            if r['status'] != 'pass':
-                result['status'] = 'experiment-incomplete'
-                return 4
-        result['status'] = 'completed-unqualified' if request['steps'] else 'regressions-passed'
-        return 0
-    except Exception as e:
-        result['status'] = 'runner-error'
-        result['error'] = f'{type(e).__name__}: {e}'
-        print(result['error'], file=sys.stderr)
-        return 5
-    finally:
-        save()
+    p=argparse.ArgumentParser();p.add_argument('--plan',action='store_true');p.add_argument('--validate-only',action='store_true')
+    p.add_argument('--shard');p.add_argument('--all',action='store_true');p.add_argument('--resume-from',type=Path);p.add_argument('--output',type=Path);p.add_argument('--scratch',type=Path);p.add_argument('--run-key')
+    a=p.parse_args();request,reg,exp,plan=read_plan()
+    if a.plan or a.validate_only:
+        commit=check_source() if a.plan else None
+        write_outputs({**plan,'request_id':request['request_id'],'source_commit':commit,'request_sha256':sha(ROOT/'ci/experiment.json')});return 0
+    if bool(a.shard)==bool(a.all):raise ValueError('select --shard or --all')
+    commit=check_source();run_key=a.run_key or 'local-'+uuid.uuid4().hex
+    if not IDENT.fullmatch(run_key):raise ValueError('invalid run key')
+    output=(a.output or ROOT/'.ci-output'/run_key).resolve();output.mkdir(parents=True,exist_ok=True)
+    scratch=(a.scratch or ROOT/'.ci-work'/run_key).resolve()
+    if output==scratch or output.is_relative_to(scratch) or scratch.is_relative_to(output):raise ValueError('output and scratch must be disjoint')
+    jobs={**reg,**exp}
+    if a.resume_from:
+        a.resume_from=a.resume_from.resolve()
+        if not a.resume_from.is_dir() or not any(j.get('resume_capable') for j in request['experiments']):raise ValueError('no compatible resumable experiment')
+    if a.shard:
+        if a.shard not in jobs:raise ValueError('unknown shard')
+        return run_shard(request,a.shard,jobs[a.shard],output,scratch,commit,run_key,a.resume_from)
+    failed=False
+    for name,steps in reg.items():failed=bool(run_shard(request,name,steps,output,scratch,commit,run_key)) or failed
+    if not failed:
+        for name,steps in exp.items():failed=bool(run_shard(request,name,steps,output,scratch,commit,run_key,a.resume_from)) or failed
+    return int(failed)
 
 
-if __name__ == '__main__':
-    raise SystemExit(main())
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except (ValueError,KeyError,TypeError,subprocess.CalledProcessError) as e:
+        print(f'research: {e}',file=sys.stderr);raise SystemExit(2)

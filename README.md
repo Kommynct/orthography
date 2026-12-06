@@ -1,17 +1,32 @@
 # Digital orthography research
 
-**Current checkpoint: Phase 109. No production alphabet qualifies.** This private research repository retains the complete self-contained Phase 109 archive byte-for-byte (952 files), including all historical fixtures, corpora, reports, native programs, diagnostics and independent tests. The initial commit adds only Git and automation infrastructure. No fonts bundled. The corpora are derived from user-supplied research datasets; their redistribution terms have not been independently verified. Keep the repository private.
+**Scientific checkpoint: Phase 109. No production alphabet qualifies.** The initial Git commit preserves the complete 952-file Phase 109 archive byte-for-byte, including historical code, regressions, corpora and rejected programs. The infrastructure commits change no scientific baselines. Keep this repository private: user-provided corpus redistribution terms have not been independently verified. No font binaries are bundled.
 
-Read `AGENTS.md`, `PHASE109_START_HERE.md`, `phase109/REPORT.md`, `START_HERE.md`, and `RUN.md` before modifying the project. `RUN.md` contains historical commands, not the current production synthesis plan. The Phase 109 previews and all earlier candidates are negative regression fixtures, never seed glyphs.
+## Continue from any chat
 
-## Automated iteration
+Read `AGENTS.md`, `PROJECT_STATE.md`, the active phase continuation and report. `START_HERE.md` and `RUN.md` are historical specifications, not an instruction to rerun obsolete generators. The scientific objective is learned English reading fluency first, density second. All 36 base identities must be constructed jointly from empty geometry. No previous alphabet may seed a new generation.
 
-The workflow `.github/workflows/research.yml` runs on source/configuration pushes to `main` or manual dispatch. Its compute job has read-only repository permissions; it copies committed source into a scratch directory, uses a pinned CPU Python environment, verifies the archived bytes, executes selected independent regression scripts, then executes the ordered experiment tasks from `ci/experiment.json`. Edit that file in the same commit as new research code. Each task is a Python entry point with argument array and a bounded timeout. Keep all new generated output under `.ci-output/` and use fresh seeds. The initial empty task list runs regressions only; `ci/example-preview.json` is an example, not an active request or recommendation to rerun the rejected Phase 109 generator.
+1. Review the latest run via the private repository's Actions tab and its `results/<run-key>/results/README.md`. Verify source commit, request, logs, metrics protocol and actual rendered chart before making scientific claims.
+2. Open an issue for each reproducible failure or substantive experiment. Add a new phase directory and independent regression fixtures. Do not overwrite archived evidence. Record decisions under `docs/decisions/`.
+3. Select a regression profile and commit a new `ci/experiment.json` request with the code. Heavy compute starts only on a changed request on `main` or explicit dispatch. Code-only and documentation changes do not schedule synthesis. See [research operations](docs/RESEARCH.md).
+4. Record verified outcomes and blockers in `PROJECT_STATE.md` and the new phase report. Never treat a successful job or a proxy improvement as release qualification.
 
-Each run produces a manifest with source commit, request, runtime/font hashes, task status and logs. It uploads the results for 14 days and publishes a unique durable branch `results/<run-id>-<attempt>/results/` even after a failed or timed-out task if the job can upload its artifact. The separate publishing job has write permission but does not run research code. Results never overwrite `main`, historical evidence, or the accepted baseline. Failed tasks cannot qualify a candidate; even a green run is explicitly unqualified. A killed/cancelled runner may lose its last in-memory state; generators should checkpoint frequently inside `.ci-output/`.
+## Execution choices
 
-## Continue in a new chat
+| Backend | Entry point |
+|---|---|
+| GitHub-hosted CPU | Actions: Orthography research; default backend |
+| Dedicated self-hosted Linux | `ORTHOGRAPHY_BACKEND=self-hosted`; label `orthography`; set `ORTHOGRAPHY_PYTHON` |
+| Local / offline CPU or other approved machine | `ORTHOGRAPHY_BACKEND=local` to suppress hosted work; `nix-shell --run 'python ci/local.py --publish --reuse'` |
 
-Use the connected GitHub repository as the source of truth. Read `AGENTS.md` and the newest phase report, inspect the latest Actions run and `results/<run-id>-<attempt>/results/manifest.json`, then implement the next phase in a new directory. Commit code and the next `ci/experiment.json` request together to `main`. Read the resulting logs, geometry and metrics before continuing. Update `PROJECT_STATE.md` and the phase report with verified outcomes. Do not claim that an Actions run or a human reading test succeeded unless the evidence supports it. The GitHub connector may require explicit access to the newly created repository and permission to update workflow files; routine experiment requests change only source and JSON.
+A local run can omit `--publish` and `--reuse` if disconnected. It preserves all evidence under `.ci-work/`. Publication can be done later without rerunning the experiment. A dedicated trusted checkout can run `ci/worker.py` on demand or via a user-installed timer. Do not expose personal credentials to research code or run untrusted PR code on a self-hosted machine.
 
-Private GitHub-hosted runners consume the account's Actions allowance. The workflow is deliberately bounded and has no schedule, unbounded retry loop, GPU requirement or auto-promotion. Add a matrix of independent experiments later only when the observer and compute budget justify it. Hosted runner fonts may differ from the original versions; hashes are recorded and exact replay may fail rather than silently weakening historical tests. The initial workflow has not yet been executed on GitHub.
+The dependency closure for hosted Python is version-pinned; native libraries and font hashes are recorded. `shell.nix` pins a verified Nixpkgs release for a separate reproducible Nix runtime. It is not a claim of bitwise parity with the historical environment. Nix evaluation and hosted execution must be checked on the target machine. See [quota and backend setup](docs/COMPUTE.md).
+
+## Evidence and safety
+
+`ci/run.py` executes a committed archive in an isolated scratch directory. Regression profiles: `quick`, `observer`, `solver`, `synthesis` (alias `full`). Independent shards can run in parallel; a failed regression prevents experiments. Each task has a bounded timeout; all outcomes have explicit provenance. Old test scripts that inspect stored evidence are identified separately from freshly recomputed assertions. No results are promoted automatically.
+
+`ci/publish.py` checks the complete shard inventory and publishes a new immutable Git branch and source-indexed tag (`research/<source-sha>/<run-key>`). Git deduplicates identical file blobs. Artifact uploads are short-lived transport, not the permanent store. Reports include actual charts/specimens, logs, verified evidence and protocol-specific metrics. `ci/registry.py` discovers, exports, compares and explicitly reuses verified results. No reuse is reported as a new run. Checkpoint import is restricted to the same source, request, shard and task; generators must implement the checkpoint API. Historical generators do not acquire exact resume by magic.
+
+A private Git repository and the first hosted execution still require initialization on GitHub. The GitHub connection may need access to the new repository and workflow-write permission. See [setup and compute budget](docs/COMPUTE.md).
