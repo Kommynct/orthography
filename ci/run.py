@@ -163,10 +163,14 @@ def environment():
     reference=json.loads((ROOT/'environment.json').read_text())
     return {'python':platform.python_version(),'platform':platform.platform(),'cpu_count':os.cpu_count(),'available_cpus':len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else os.cpu_count(),
             'packages':versions,'fonts':fonts,'native':native,'python_executable_sha256':sha(Path(sys.executable).resolve()),
-            'installed_distributions':sorted((d.metadata['Name'],d.version) for d in metadata.distributions() if d.metadata['Name']),
+            'installed_distributions':sorted([d.metadata['Name'],d.version] for d in metadata.distributions() if d.metadata['Name']),
             'environment_id':os.environ.get('ORTHOGRAPHY_ENVIRONMENT','unlocked'),
             'threads':{k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')},'reference_python_matches':platform.python_version()==reference['python'],
             'reference_packages_match':versions==reference['packages'],'reference_fonts_match':fonts==reference['fonts']}
+
+
+def same_environment(a,b):
+    return json.dumps(a,sort_keys=True,allow_nan=False)==json.dumps(b,sort_keys=True,allow_nan=False)
 
 
 def snapshot(root):
@@ -292,7 +296,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
             old_cp=old/'generated'/'checkpoint.bin'
             header,_=load(old_cp,identity)
             cp_path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(old_cp,cp_path)
-            manifest['resumed_from']={'run_key':prev['run_key'],'step':header['step'],'sha256':sha(old_cp),'same_recorded_environment':prev.get('environment')==manifest['environment']};save()
+            manifest['resumed_from']={'run_key':prev['run_key'],'step':header['step'],'sha256':sha(old_cp),'same_recorded_environment':same_environment(prev.get('environment'),manifest['environment'])};save()
         for i,s in enumerate(steps):
             # Each legacy assertion is executed against a clean archive. Explicit experiment
             # steps share their workspace so later audits can consume earlier outputs.

@@ -32,7 +32,7 @@ def task(root,run_key,chunk,prior=None):
     return result,status,req,steps
 
 
-def probe(out):
+def probe(out,synthetic=False):
     source=run.check_source()
     with tempfile.TemporaryDirectory(prefix='orthography-integration-') as temp:
         root=Path(temp)
@@ -51,7 +51,7 @@ def probe(out):
         assert (final/SHARD/'generated/final.json').read_bytes()==(full/SHARD/'generated/final.json').read_bytes()
         manifest=shards.verify(final/SHARD,request,source,SHARD,steps,False,KEY)
         assert manifest['resumed_from']['step']==8 and manifest['resumed_from']['same_recorded_environment']
-        assert manifest['environment']['reference_packages_match']
+        if not synthetic:assert manifest['environment']['reference_packages_match']
         plan=(request,{}, {SHARD:steps},{})
         remote=root/'remote.git'
         subprocess.run(['git','init','--bare','--quiet',str(remote)],check=True)
@@ -68,7 +68,8 @@ def probe(out):
             assert 'infra-transport' in report
         out.mkdir(parents=True,exist_ok=False)
         shutil.copytree(final/SHARD,out/SHARD)
-        print('Verified synthetic checkpoint/restart parity, exact environment package versions, publish/export/reuse, dashboard; no science claims')
+        print('Verified synthetic checkpoint/restart parity, publish/export/reuse, dashboard; no science claims')
+        if not synthetic:print('Verified actual installed reference package versions')
 
 
 def downloaded(root):
@@ -80,6 +81,8 @@ def downloaded(root):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();group=p.add_mutually_exclusive_group(required=True);group.add_argument('--out',type=Path);group.add_argument('--downloaded',type=Path);a=p.parse_args()
-    if a.out:probe(a.out.resolve())
+    p=argparse.ArgumentParser();group=p.add_mutually_exclusive_group(required=True);group.add_argument('--out',type=Path);group.add_argument('--downloaded',type=Path);p.add_argument('--synthetic-environment',action='store_true');a=p.parse_args()
+    if a.out and a.synthetic_environment:
+        with patch.object(run,'environment',return_value={'scope':'test-only synthetic environment','installed_distributions':[('fixture','1')],'reference_packages_match':None}):probe(a.out.resolve(),True)
+    elif a.out:probe(a.out.resolve())
     else:downloaded(a.downloaded.resolve())

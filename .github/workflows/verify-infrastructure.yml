@@ -6,6 +6,10 @@ on:
     paths: ['ci/verification-request.json']
   workflow_dispatch:
     inputs:
+      integration:
+        description: Run dependency-free synthetic integration and artifact roundtrip
+        type: boolean
+        default: false
       runtime:
         description: Verify full hash-locked runtime and actual transport (uses included minutes)
         type: boolean
@@ -30,13 +34,15 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           RUNTIME: ${{ inputs.runtime }}
+          INTEGRATION: ${{ inputs.integration }}
         run: |
           python3 - <<'PY'
           import json,os
           request=json.load(open('ci/verification-request.json'))
           runtime=request.get('runtime',False) if os.environ['EVENT']=='push' else os.environ['RUNTIME']=='true'
-          assert type(runtime) is bool
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('runtime='+str(runtime).lower()+'\n')
+          integration=request.get('integration',False) if os.environ['EVENT']=='push' else os.environ['INTEGRATION']=='true'
+          assert type(runtime) is bool and type(integration) is bool
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('runtime='+str(runtime).lower()+'\n'+'integration='+str(integration or runtime).lower()+'\n')
           PY
       - name: Archive integrity and infrastructure contracts
         run: |
@@ -54,27 +60,31 @@ jobs:
         with:
           backend: hosted
       - name: End-to-end synthetic runtime, restart and Git publication test
-        if: steps.scope.outputs.runtime == 'true'
+        if: steps.scope.outputs.integration == 'true'
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
           MKL_NUM_THREADS: '1'
         run: |
-          "$RESEARCH_PYTHON" ci/integration_probe.py --out "$RUNNER_TEMP/infra-probe"
+          if test -n "$RESEARCH_PYTHON"; then
+            "$RESEARCH_PYTHON" ci/integration_probe.py --out "$RUNNER_TEMP/infra-probe"
+          else
+            python3 ci/integration_probe.py --synthetic-environment --out "$RUNNER_TEMP/infra-probe"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: steps.scope.outputs.runtime == 'true'
+        if: steps.scope.outputs.integration == 'true'
         with:
           name: research-infra-transport-fixture
           path: ${{ runner.temp }}/infra-probe/fixture/
           retention-days: 1
           if-no-files-found: error
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
-        if: steps.scope.outputs.runtime == 'true'
+        if: steps.scope.outputs.integration == 'true'
         with:
           pattern: research-infra-transport-*
           path: ${{ runner.temp }}/infra-download
       - name: Verify actual single artifact layout and content
-        if: steps.scope.outputs.runtime == 'true'
+        if: steps.scope.outputs.integration == 'true'
         run: python3 ci/integration_probe.py --downloaded "$RUNNER_TEMP/infra-download"
       - name: Record verification scope
         if: always()

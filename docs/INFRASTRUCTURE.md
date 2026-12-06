@@ -1,6 +1,6 @@
 # Infrastructure implementation and remaining work
 
-Permanent constraints: private repository, zero paid GitHub usage, no automatic paid or external compute, no new synthesis until independent scientific gates pass. Prefer tests on existing local hardware; use included hosted allowance only after account owner verifies hard zero-overage enforcement. No additional hosted jobs were initiated for this infrastructure batch.
+Permanent constraints: private repository, zero paid GitHub usage, no automatic paid or external compute, no new synthesis until independent scientific gates pass. Owner confirmed no payment method attached; use included hosted allowance only for explicit bounded requests. No further billing configuration requested. The previous infrastructure batch initiated no new hosted jobs; subsequent explicit verification runs are recorded below.
 
 ## Implemented in source (not all executed)
 
@@ -32,4 +32,4 @@ Permanent constraints: private repository, zero paid GitHub usage, no automatic 
 - [#4 Owner-side free-only compute, backup and repository configuration](https://github.com/Kommynct/orthography/issues/4)
 - [#5 Complete evidence dashboard and interrupted-shard recovery](https://github.com/Kommynct/orthography/issues/5)
 
-Owner-side GitHub billing cannot be read or enforced by the repository connector. Keep hosted variables off until account-wide zero-overage policy is confirmed. Account billing is the hard limit; repository budget estimates are not a guarantee. See COMPUTE.md.
+Account usage cannot be read by this connector. Do not attach a payment method or buy extra GitHub usage. When included usage is exhausted, use local or direct Git. See COMPUTE.md.

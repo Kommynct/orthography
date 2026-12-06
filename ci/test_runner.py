@@ -18,6 +18,7 @@ import lease
 import science
 import shards
 import dashboard
+import restore
 from test_witness_contract import WitnessContract
 
 
@@ -165,6 +166,23 @@ class Contract(unittest.TestCase):
             lease.release(str(remote),owner)
             self.assertIsNone(lease.owner(str(remote)))
 
+    def test_bundle_restore(self):
+        source=self.root/'source'
+        subprocess.run(['git','init','--quiet','-b','main',str(source)],check=True)
+        (source/'proof.txt').write_text('fixture')
+        def git(*args):return run.git(*args,root=source)
+        git('add','proof.txt')
+        git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture')
+        git('branch','results/fixture')
+        git('tag','research/fixture')
+        bundle=self.root/'test.bundle'
+        git('bundle','create',str(bundle),'--all')
+        dest=self.root/'restored.git'
+        refs=restore.restore_bundle(bundle,dest)
+        self.assertEqual(set(refs),{'refs/heads/main','refs/heads/results/fixture','refs/tags/research/fixture'})
+        self.assertEqual(run.git('show','refs/heads/main:proof.txt',root=dest),'fixture')
+        with self.assertRaises(ValueError):restore.restore_bundle(bundle,dest)
+
     def test_size_guard(self):
         (self.root/'manifest.json').write_text('x'*128)
         with patch.dict(run.POLICY,{'max_result_bytes':100}):
@@ -196,6 +214,11 @@ class Contract(unittest.TestCase):
         self.assertEqual(checkpoint.load(path,identity)[1],b'next')
         path.write_bytes(path.read_bytes()+b'tamper')
         with self.assertRaises(ValueError):checkpoint.load(path,identity)
+
+    def test_environment_json_parity(self):
+        environment={'installed_distributions':[('numpy','2.3.5')], 'threads':{'OMP_NUM_THREADS':'1'}}
+        self.assertTrue(run.same_environment(environment,json.loads(json.dumps(environment))))
+        self.assertFalse(run.same_environment(environment,{'installed_distributions':[['numpy','2.3.6']], 'threads':environment['threads']}))
 
     def test_checkpoint_yield_and_mirror(self):
         identity={'source_commit':'a'*40,'request_sha256':'b'*64,'shard':'solver','task':'0'}
