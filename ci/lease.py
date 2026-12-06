@@ -7,7 +7,7 @@ import subprocess
 import sys
 from run import ROOT, IDENT, check_source, git, sha
 
-BACKENDS = ('hosted', 'self-hosted', 'local')
+BACKENDS = ('hosted', 'self-hosted', 'local', 'chatgpt')
 SHA = re.compile(r'[0-9a-f]{40}\Z')
 
 

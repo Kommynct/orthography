@@ -45,6 +45,13 @@ class Contract(unittest.TestCase):
             path.write_text(json.dumps(row))
             with self.assertRaises(ValueError):run.read_plan(path)
 
+    def test_execution_backend(self):
+        for backend in lease.BACKENDS:
+            with patch.dict('os.environ',{'ORTHOGRAPHY_EXECUTION_BACKEND':backend}):
+                self.assertEqual(run.execution_backend(),backend)
+        with patch.dict('os.environ',{'ORTHOGRAPHY_EXECUTION_BACKEND':'unknown'}):
+            with self.assertRaises(ValueError):run.execution_backend()
+
     def test_development_runner_and_budget(self):
         from datetime import datetime,timezone
         req,_,_,_=run.read_plan()

@@ -278,11 +278,17 @@ def extract_source(commit,work):
     if p.wait():raise ValueError('git archive failed')
 
 
+def execution_backend():
+    backend=os.environ.get('ORTHOGRAPHY_EXECUTION_BACKEND','local')
+    if backend not in ('hosted','self-hosted','local','chatgpt'):raise ValueError('invalid execution backend')
+    return backend
+
+
 def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None):
     out=output/shard;out.mkdir(parents=True,exist_ok=False)
     work=scratch/shard;work.parent.mkdir(parents=True,exist_ok=True)
     manifest={'schema':2,'source_commit':commit,'request_id':request['request_id'],'request_sha256':sha(ROOT/'ci/experiment.json'),
-              'stage':request.get('stage','regression-only'),'hypothesis':request.get('hypothesis'),
+              'stage':request.get('stage','regression-only'),'hypothesis':request.get('hypothesis'),'execution_backend':execution_backend(),
               'run_key':run_key,'shard':shard,'environment':None,'resumed_from':None,'status':'incomplete','release_qualified':False,'steps':[],'files':[]}
     can_resume=any(j['id']==shard and j.get('resume_capable') is True for j in request['experiments'])
     mirror=None

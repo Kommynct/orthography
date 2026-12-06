@@ -30,6 +30,7 @@ runs:
       env:
         SHARD: ${{ inputs.shard }}
         RESUME: ${{ inputs.resume }}
+        ORTHOGRAPHY_EXECUTION_BACKEND: ${{ inputs.backend }}
         PYTHONUNBUFFERED: '1'
         OPENBLAS_NUM_THREADS: '1'
         OMP_NUM_THREADS: ${{ inputs.runtime == 'stdlib' && '1' || '2' }}

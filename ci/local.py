@@ -9,7 +9,7 @@ from run import ROOT, IDENT, check_source
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run-key',default='local-'+uuid.uuid4().hex);p.add_argument('--publish',action='store_true');p.add_argument('--resume-from',type=Path);p.add_argument('--recover-from',type=Path);p.add_argument('--reuse',action='store_true');p.add_argument('--remote',default='origin');p.add_argument('--work',type=Path,default=ROOT/'.ci-work');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--threads',type=int);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--run-key',default='local-'+uuid.uuid4().hex);p.add_argument('--publish',action='store_true');p.add_argument('--backend',choices=('local','chatgpt'),default='local');p.add_argument('--resume-from',type=Path);p.add_argument('--recover-from',type=Path);p.add_argument('--reuse',action='store_true');p.add_argument('--remote',default='origin');p.add_argument('--work',type=Path,default=ROOT/'.ci-work');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--threads',type=int);a=p.parse_args()
     if not IDENT.fullmatch(a.run_key):raise ValueError('invalid run key')
     if a.reuse and (a.resume_from or a.recover_from):raise ValueError('choose reuse or explicit recovery/resume')
     if a.reuse:
@@ -22,11 +22,11 @@ def main():
     cores=len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else (os.cpu_count() or 1)
     threads=a.threads if a.threads is not None else max(1,min(2,cores//a.jobs))
     if threads<1 or a.jobs*threads>cores:raise ValueError('job/thread allocation exceeds available CPUs')
-    env.update(PYTHONUNBUFFERED='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS=str(threads),MKL_NUM_THREADS='1')
+    env.update(ORTHOGRAPHY_EXECUTION_BACKEND=a.backend,PYTHONUNBUFFERED='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS=str(threads),MKL_NUM_THREADS='1')
     claim=None
     if a.publish:
         from lease import acquire
-        claim=acquire(a.remote,a.run_key,'local')
+        claim=acquire(a.remote,a.run_key,a.backend)
         if a.reuse:
             match=find_complete(a.remote,check_source())
             if match:
