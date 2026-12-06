@@ -101,7 +101,7 @@ def read_plan(path=ROOT/'ci/experiment.json'):
     jobs = data['experiments']
     if not isinstance(jobs,list) or len(jobs)>POLICY['max_shards']:
         raise ValueError('invalid number of experiment shards')
-    ids = set(SUITES)
+    ids = set(SUITES)|{'__batch','inheritance'}
     for job in jobs:
         if not isinstance(job,dict) or set(job) not in ({'id','steps'}, {'id','steps','resume_capable'}) or not isinstance(job['id'],str) or not IDENT.fullmatch(job['id']) or job['id'] in ids:
             raise ValueError('invalid or duplicate shard id')
@@ -141,7 +141,7 @@ def read_plan(path=ROOT/'ci/experiment.json'):
     reserved=(POLICY['plan_minutes']+POLICY['publish_minutes'])*rate('ubuntu-slim')+(batch_cost if strategy=='batch' else matrix_cost)
     if total>budget:
         raise ValueError(f'plan reserves {total} runner-minutes, above requested {budget}')
-    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'reserved_compute_micros':reserved,'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'batch_runner':batch['runner'],'matrix_compute_minutes':matrix_minutes,'runtime':runtime}
+    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'reserved_compute_micros':reserved,'reserved_artifact_bytes':len(rows)*POLICY['max_result_bytes'],'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'batch_runner':batch['runner'],'matrix_compute_minutes':matrix_minutes,'runtime':runtime}
 
 
 def write_outputs(values):

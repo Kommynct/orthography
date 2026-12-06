@@ -22,6 +22,13 @@ def main():
         # Reject a rewritten main rather than blindly running arbitrary new history.
         if not subprocess.run(['git','merge-base','--is-ancestor','HEAD',commit],cwd=ROOT).returncode==0:raise ValueError('remote main is not a descendant of checkout; review manually')
         git('switch','--detach',commit)
+        marker=ROOT/'ci/owner-worker-request.json'
+        if not marker.is_file():
+            print('No explicit owner-worker dispatch; skip');return 0
+        from dispatch import verify
+        try:verify(ROOT/'ci/experiment.json',marker,'local')
+        except (ValueError,OSError,KeyError,TypeError):
+            print('Owner-worker marker does not match current request; skip');return 0
         fingerprint=sha(ROOT/'ci/experiment.json')
         old=json.loads(state.read_text()) if state.exists() else {}
         if old.get('request_sha256')==fingerprint:

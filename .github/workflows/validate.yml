@@ -2,7 +2,7 @@ name: Research contract
 on:
   pull_request:
     branches: [main]
-    paths: ['ci/**', '.github/**', 'phase*/**', 'SHA256SUMS_PHASE109', 'shell.nix', 'AGENTS.md', 'PROJECT_STATE.md', 'docs/**']
+    paths: ['ci/**', '.github/**', 'phase*/**', 'SHA256SUMS_PHASE109', 'shell.nix', 'flake.nix', 'flake.lock', 'nix/**', 'AGENTS.md', 'PROJECT_STATE.md', 'docs/**']
 permissions:
   contents: read
 concurrency:

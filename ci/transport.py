@@ -18,7 +18,7 @@ def normalize(root, key, expected):
         if batch.is_symlink() or not batch.is_dir() or entries!=[batch]:
             raise ValueError('ambiguous batch artifact layout')
         children=list(batch.iterdir())
-        if any(p.name not in expected or p.is_symlink() or not p.is_dir() for p in children):
+        if any(p.is_symlink() or (not p.is_file() if p.name=='inheritance.json' else p.name not in expected or not p.is_dir()) for p in children):
             raise ValueError('unexpected batch shard')
         for entry in children:entry.rename(root/entry.name)
         batch.rmdir()

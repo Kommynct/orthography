@@ -3,7 +3,7 @@ run-name: Research ${{ github.sha }} (${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }
 on:
   push:
     branches: [main]
-    paths: ['ci/experiment.json']
+    paths: ['ci/hosted-request.json']
   workflow_dispatch:
     inputs:
       reuse_existing:
@@ -11,7 +11,7 @@ on:
         type: boolean
         default: true
       resume_run_key:
-        description: Unfinished run key to resume, same source and request only
+        description: Incomplete run key, same source and request; batch inherits completed shards
         type: string
         required: false
 permissions:
@@ -47,6 +47,11 @@ jobs:
         env:
           BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }}
         run: printf 'backend=%s\n' "$BACKEND" >> "$GITHUB_OUTPUT"
+      - name: Require matching explicit hosted dispatch on push
+        if: github.event_name == 'push'
+        env:
+          BACKEND: ${{ steps.backend.outputs.backend }}
+        run: python3 ci/dispatch.py verify "$BACKEND"
       - name: Validate plan and immutable historical source
         id: plan
         run: python3 ci/run.py --plan
@@ -58,9 +63,10 @@ jobs:
           REUSE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_existing && inputs.resume_run_key == '') }}
           GH_TOKEN: ${{ github.token }}
           RESUME: ${{ inputs.resume_run_key }}
+          STRATEGY: ${{ steps.plan.outputs.strategy }}
         shell: bash
         run: |
-          python3 -c 'import os,re; k=os.environ["RESUME"]; assert not k or re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}",k)'
+          python3 -c 'import os,re,json; k=os.environ["RESUME"]; assert not k or re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}",k); assert not k or json.loads(os.environ["STRATEGY"])=="batch", "recover matrix locally/ChatGPT instead of rerunning completed shards"'
           if test "$REUSE" = true; then
             # Read-only authorization, scoped to this step; never present during research execution.
             auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
@@ -83,8 +89,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RESERVE: ${{ steps.plan.outputs.reserved_compute_micros }}
-        run: python3 ci/budget.py --reserve-micros "$RESERVE"
-      - name: Claim exact committed request (no concurrent local worker)
+          ARTIFACT_RESERVE: ${{ steps.plan.outputs.reserved_artifact_bytes }}
+        run: python3 ci/budget.py --reserve-micros "$RESERVE" --reserve-artifact-bytes "$ARTIFACT_RESERVE"
+      - name: Claim exact committed request (all backends)
         id: claim
         if: steps.existing.outputs.reuse != 'true'
         env:
@@ -121,10 +128,11 @@ jobs:
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
           runtime: ${{ fromJSON(needs.plan.outputs.runtime) }}
           resume: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
+          recover: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
   regression:
     needs: plan
     if: fromJSON(needs.plan.outputs.strategy) == 'matrix' && needs.plan.outputs.reuse != 'true'
-    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || matrix.runner == 'ubuntu-slim' && '["ubuntu-slim"]' || matrix.runner == 'ubuntu-slim' && '["ubuntu-slim"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || matrix.runner == 'ubuntu-slim' && '["ubuntu-slim"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
@@ -143,7 +151,7 @@ jobs:
   experiment:
     needs: [plan, regression]
     if: fromJSON(needs.plan.outputs.strategy) == 'matrix' && needs.plan.outputs.has_experiments == 'true' && needs.plan.outputs.reuse != 'true'
-    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || matrix.runner == 'ubuntu-slim' && '["ubuntu-slim"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
@@ -154,7 +162,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
-        if: inputs.resume_run_key != ''
+        if: github.event_name == 'workflow_dispatch' && inputs.resume_run_key != ''
         with:
           ref: refs/tags/research/${{ github.sha }}/${{ inputs.resume_run_key }}
           path: .ci-work/prior
@@ -165,10 +173,10 @@ jobs:
           backend: ${{ needs.plan.outputs.backend }}
           self-python: ${{ vars.ORTHOGRAPHY_PYTHON }}
           runtime: ${{ fromJSON(needs.plan.outputs.runtime) }}
-          resume: ${{ inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
+          resume: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_run_key != '' && '.ci-work/prior/results' || '' }}
   persist:
     needs: [plan, batch, regression, experiment]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.reuse != 'true'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.reuse != 'true' && needs.plan.outputs.lease != ''
     runs-on: ${{ fromJSON(needs.plan.outputs.backend == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-slim"]') }}
     timeout-minutes: 8
     permissions:

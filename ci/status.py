@@ -11,7 +11,7 @@ def main():
     req,_,_,plan=read_plan()
     result={'source_commit':git('rev-parse','HEAD'),'research':state,'request':req,'plan':plan,
             'next_hypotheses':[hypotheses[x['hypothesis']] for x in state['next_actions']],
-            'continuation':state['continuation'],'history_search':'python ci/history.py search QUERY','zero_paid_github':True}
+            'continuation':state['continuation'],'history_search':'python ci/history.py search QUERY','zero_paid_github':True,'execution_policy':{'small_development':'chatgpt if suitable; otherwise explicit hosted slim','heavy':'explicit free hosted; chatgpt fallback','owner_worker':'explicit last resort only','hosted_push_marker':'ci/hosted-request.json','owner_worker_marker':'ci/owner-worker-request.json'}}
     if a.remote:
         from registry import refs
         from lease import owner

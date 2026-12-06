@@ -10,6 +10,7 @@ from urllib.request import Request,urlopen
 
 RATES={'ubuntu-slim':2000,'ubuntu-24.04':6000,'ubuntu-22.04':6000,'ubuntu-26.04':6000,'ubuntu-latest':6000,'ubuntu-24.04-arm':5000,'ubuntu-22.04-arm':5000,'ubuntu-26.04-arm':5000}
 PROJECT_MONTHLY_MICROS=9_000_000
+PROJECT_ARTIFACT_BYTES=300*1024**2
 
 
 def rate(label):
@@ -85,13 +86,22 @@ def admission(used,reserve,cap=PROJECT_MONTHLY_MICROS):
     return used+reserve<=cap
 
 
+def artifact_bytes():
+    rows=pages('/actions/artifacts','artifacts',limit=1000)
+    sizes=[r['size_in_bytes'] for r in rows if not r.get('expired')]
+    if any(type(s) is not int or s<0 for s in sizes):raise ValueError('invalid artifact inventory')
+    return sum(sizes)
+
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--reserve-micros',type=int,default=0);a=p.parse_args()
-    if a.reserve_micros<0:raise ValueError('negative reservation')
+    p=argparse.ArgumentParser();p.add_argument('--reserve-micros',type=int,default=0);p.add_argument('--reserve-artifact-bytes',type=int,default=0);a=p.parse_args()
+    if min(a.reserve_micros,a.reserve_artifact_bytes)<0:raise ValueError('negative reservation')
     run=os.environ.get('GITHUB_RUN_ID')
     result=estimate(datetime.now(timezone.utc),int(run) if run else None,int(os.environ.get('GITHUB_RUN_ATTEMPT','1')))
     used=result['estimated_used_micros'];reserve=a.reserve_micros
-    result.update(project_cap_micros=PROJECT_MONTHLY_MICROS,reserved_micros=reserve,remaining_after_reservation_micros=PROJECT_MONTHLY_MICROS-used-reserve,admitted=admission(used,reserve),scope='repository-only estimate; excludes other repositories, cloud sandboxes, storage and possible deleted runs; not billing enforcement')
+    stored=artifact_bytes() if a.reserve_artifact_bytes else None
+    storage_ok=stored is None or stored+a.reserve_artifact_bytes<=PROJECT_ARTIFACT_BYTES
+    result.update(artifact_bytes=stored,reserved_artifact_bytes=a.reserve_artifact_bytes,project_artifact_cap_bytes=PROJECT_ARTIFACT_BYTES,artifact_admitted=storage_ok,project_cap_micros=PROJECT_MONTHLY_MICROS,reserved_micros=reserve,remaining_after_reservation_micros=PROJECT_MONTHLY_MICROS-used-reserve,admitted=admission(used,reserve) and storage_ok,scope='repository-only estimate; excludes other repositories, cloud sandboxes, account-wide storage billing and possible deleted runs; not billing enforcement')
     print(json.dumps(result,indent=2))
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:

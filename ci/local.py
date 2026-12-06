@@ -9,7 +9,8 @@ from run import ROOT, IDENT, check_source
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run-key',default='local-'+uuid.uuid4().hex);p.add_argument('--publish',action='store_true');p.add_argument('--backend',choices=('local','chatgpt'),default='local');p.add_argument('--resume-from',type=Path);p.add_argument('--recover-from',type=Path);p.add_argument('--reuse',action='store_true');p.add_argument('--remote',default='origin');p.add_argument('--work',type=Path,default=ROOT/'.ci-work');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--threads',type=int);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--run-key');p.add_argument('--publish',action='store_true');p.add_argument('--backend',choices=('local','chatgpt'),default='local');p.add_argument('--resume-from',type=Path);p.add_argument('--recover-from',type=Path);p.add_argument('--reuse',action='store_true');p.add_argument('--remote',default='origin');p.add_argument('--work',type=Path,default=ROOT/'.ci-work');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--threads',type=int);a=p.parse_args()
+    a.run_key=a.run_key or a.backend+'-'+uuid.uuid4().hex
     if not IDENT.fullmatch(a.run_key):raise ValueError('invalid run key')
     if a.reuse and (a.resume_from or a.recover_from):raise ValueError('choose reuse or explicit recovery/resume')
     if a.reuse:

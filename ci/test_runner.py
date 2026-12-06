@@ -20,6 +20,7 @@ import shards
 import dashboard
 import restore
 import budget
+import dispatch
 from test_witness_contract import WitnessContract
 
 
@@ -45,6 +46,17 @@ class Contract(unittest.TestCase):
             path.write_text(json.dumps(row))
             with self.assertRaises(ValueError):run.read_plan(path)
 
+    def test_explicit_dispatch(self):
+        p=self.root/'request.json';marker=self.root/'marker.json'
+        request={'request_id':'dev-fixture','suite':'development','runtime':'stdlib','max_runner_minutes':35,'experiments':[]}
+        run.atomic_json(p,request)
+        with self.assertRaises(ValueError):dispatch.verify(p,marker,'hosted')
+        run.atomic_json(marker,dispatch.expected(p,'hosted'))
+        self.assertEqual(dispatch.verify(p,marker,'hosted')['request_id'],'dev-fixture')
+        with self.assertRaises(ValueError):dispatch.verify(p,marker,'local')
+        run.atomic_json(p,{**request,'request_id':'new'})
+        with self.assertRaises(ValueError):dispatch.verify(p,marker,'hosted')
+
     def test_execution_backend(self):
         for backend in lease.BACKENDS:
             with patch.dict('os.environ',{'ORTHOGRAPHY_EXECUTION_BACKEND':backend}):
@@ -63,6 +75,7 @@ class Contract(unittest.TestCase):
         self.assertEqual(plan['batch_runner'],'ubuntu-slim')
         self.assertEqual(plan['strategy'],'batch')
         self.assertEqual(plan['reserved_compute_micros'],plan['reserved_runner_minutes']*2000)
+        self.assertEqual(plan['reserved_artifact_bytes'],run.POLICY['max_result_bytes'])
         self.assertFalse(run.environment('stdlib')['reference_packages_match'])
         for bad in ({**request,'runtime':'locked'},{**request,'suite':'full'},{**request,'stage':'synthesis','hypothesis':'H110-synthesis'}):
             path.write_text(json.dumps(bad))
