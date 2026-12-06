@@ -1,0 +1,671 @@
+{
+  "threshold": 0.6065306597126334,
+  "note": "Reference rank flag is experimental, not a human confusion threshold.",
+  "98001": {
+    "wall_face_glyphs": "adegjkvwy03567",
+    "reported_ring_glyphs": "acdegjknvwy013567",
+    "half_peak_raster_ring_glyphs": "adegjknvwy03567",
+    "ring_pair_count": 136,
+    "finite_counter_pairs": 105,
+    "counter_flags": 6,
+    "any_channel_flags": 86,
+    "counter_median_cost": 0.02207688355291343,
+    "counter_median_raw_distance": 0.20349019765853882,
+    "counter_reference_10th_percentile": 0.16196761131286622,
+    "counter_reference_median": 0.1988220363855362,
+    "dominant_channels": {
+      "pixel": 254,
+      "skeleton_chamfer": 13,
+      "skeleton_assignment": 28,
+      "contour_chamfer": 69,
+      "long_subpath": 31,
+      "skeletal_shape_context": 34,
+      "counter_correspondence": 8,
+      "shared_path_mass": 22,
+      "shared_min_path_mass": 67,
+      "shared_partial_path": 64,
+      "shared_bend_relation": 27,
+      "shared_three_arm_relation": 13
+    },
+    "finite_channels": {
+      "pixel": 630,
+      "skeleton_chamfer": 630,
+      "skeleton_assignment": 630,
+      "contour_chamfer": 630,
+      "long_subpath": 630,
+      "skeletal_shape_context": 630,
+      "counter_correspondence": 105,
+      "shared_path_mass": 630,
+      "shared_min_path_mass": 630,
+      "shared_partial_path": 630,
+      "shared_bend_relation": 630,
+      "shared_three_arm_relation": 276
+    },
+    "faces": 22,
+    "faces_zero_tension": 13,
+    "nodes": 252,
+    "smooth_nodes": 3,
+    "edges": 106,
+    "straight_edges": 91,
+    "counter_persistence_half_peak": {
+      "0": 15,
+      "1.2": 13,
+      "2.5": 0
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "options": 72,
+        "changed": 20,
+        "worst_risk": 2.0,
+        "mean_risk": 0.9208758137481964,
+        "max_load": 40.55035478219606,
+        "exact_optical_after": [
+          [
+            0.005574641733631092,
+            0.08580446708221667
+          ],
+          [
+            0.012798719050909346,
+            0.09932574591407684
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          0.012540641401349674
+        ]
+      },
+      {
+        "round": 2,
+        "options": 80,
+        "changed": 31,
+        "worst_risk": 1.5666727055815486,
+        "mean_risk": 0.7378866071605515,
+        "max_load": 30.1465085328142,
+        "exact_optical_after": [
+          [
+            0.009414325089956543,
+            0.05539143530937829
+          ],
+          [
+            0.02580467479083226,
+            0.06905839376925726
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          0.013564246246078375
+        ]
+      },
+      {
+        "round": 3,
+        "options": 80,
+        "changed": 19,
+        "worst_risk": 1.4098924558433357,
+        "mean_risk": 0.7144334016809056,
+        "max_load": 28.608220761901677,
+        "exact_optical_after": [
+          [
+            0.011063507307965681,
+            0.054081039030476896
+          ],
+          [
+            0.026990059708181358,
+            0.06728036225357159
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          0.01449099751489137
+        ]
+      },
+      {
+        "round": 4,
+        "options": 80,
+        "changed": 19,
+        "worst_risk": 1.1857834387405635,
+        "mean_risk": 0.6731732147446977,
+        "max_load": 27.02624173878139,
+        "exact_optical_after": [
+          [
+            0.014358333792693356,
+            0.059166898934639
+          ],
+          [
+            0.03841764569461925,
+            0.0729619081889894
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          0.011031717080342646
+        ]
+      },
+      {
+        "round": 5,
+        "options": 80,
+        "changed": 6,
+        "worst_risk": 1.105854513131605,
+        "mean_risk": 0.6527610750583449,
+        "max_load": 26.06065052828332,
+        "exact_optical_after": [
+          [
+            0.014711342405062222,
+            0.059166898934639
+          ],
+          [
+            0.035356184295954884,
+            0.0729619081889894
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          0.0015367589989472227
+        ]
+      },
+      {
+        "round": 6,
+        "options": 80,
+        "changed": 11,
+        "worst_risk": 0.994034818896594,
+        "mean_risk": 0.6383284078140828,
+        "max_load": 25.49295264497141,
+        "exact_optical_after": [
+          [
+            0.014885733497794318,
+            0.06777454233574964
+          ],
+          [
+            0.03519780378217363,
+            0.07781559846747932
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.014042942470517983,
+          0.014664467386648469,
+          0.0129500553590275
+        ]
+      },
+      {
+        "round": 7,
+        "options": 79,
+        "changed": 8,
+        "worst_risk": 0.994034818896594,
+        "mean_risk": 0.6110159516883755,
+        "max_load": 25.08696952745603,
+        "exact_optical_after": [
+          [
+            0.014885733497794318,
+            0.06777454233574964
+          ],
+          [
+            0.03519780378217363,
+            0.07781559846747932
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.009228324483988857,
+          0.005595895806564298
+        ]
+      },
+      {
+        "round": 8,
+        "options": 80,
+        "changed": 8,
+        "worst_risk": 0.9924523359896751,
+        "mean_risk": 0.5955465022504346,
+        "max_load": 24.46606432267051,
+        "exact_optical_after": [
+          [
+            0.015367000357693783,
+            0.06790959675895691
+          ],
+          [
+            0.03519780378217363,
+            0.07781559846747932
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.0014557151540561665,
+          0.01045960701678487,
+          0.0
+        ]
+      }
+    ],
+    "example_pairs": {
+      "08": {
+        "max_risk": 0.6590319388628092,
+        "aggregated_risk": 0.6984379043806481,
+        "rank_descending": 279,
+        "counter_cost": 0.0,
+        "dominant_channel": "contour_chamfer"
+      },
+      "t9": {
+        "max_risk": 0.889478380578524,
+        "aggregated_risk": 1.0059534779249077,
+        "rank_descending": 57,
+        "counter_cost": 0.0,
+        "dominant_channel": "pixel"
+      },
+      "t1": {
+        "max_risk": 0.9755978959328844,
+        "aggregated_risk": 1.1066230922818672,
+        "rank_descending": 7,
+        "counter_cost": 0.0,
+        "dominant_channel": "pixel"
+      },
+      "op": {
+        "max_risk": 0.41788375174019193,
+        "aggregated_risk": 0.459287721289609,
+        "rank_descending": 476,
+        "counter_cost": 0.0,
+        "dominant_channel": "long_subpath"
+      },
+      "15": {
+        "max_risk": 0.44044990712383203,
+        "aggregated_risk": 0.4693945027112884,
+        "rank_descending": 459,
+        "counter_cost": 0.0,
+        "dominant_channel": "shared_partial_path"
+      },
+      "j7": {
+        "max_risk": 0.8218819162880387,
+        "aggregated_risk": 0.9080629370415909,
+        "rank_descending": 114,
+        "counter_cost": 0.06425816234855584,
+        "dominant_channel": "skeleton_assignment"
+      },
+      "j2": {
+        "max_risk": 0.44750517230402215,
+        "aggregated_risk": 0.4733232414095685,
+        "rank_descending": 450,
+        "counter_cost": 0.0,
+        "dominant_channel": "pixel"
+      },
+      "ks": {
+        "max_risk": 0.41701146821490526,
+        "aggregated_risk": 0.4323362767608742,
+        "rank_descending": 478,
+        "counter_cost": 0.0,
+        "dominant_channel": "pixel"
+      },
+      "fw": {
+        "max_risk": 0.23421434685569464,
+        "aggregated_risk": 0.2548926063563293,
+        "rank_descending": 589,
+        "counter_cost": 0.0,
+        "dominant_channel": "shared_min_path_mass"
+      }
+    },
+    "mean_max_risk": 0.5955465022504346,
+    "max_risk": 0.9924523359896751
+  },
+  "99001": {
+    "wall_face_glyphs": "bcfiloptuwyz159",
+    "reported_ring_glyphs": "bcfiloptuwyz159",
+    "half_peak_raster_ring_glyphs": "bcfiloptuwyz159",
+    "ring_pair_count": 105,
+    "finite_counter_pairs": 105,
+    "counter_flags": 2,
+    "any_channel_flags": 63,
+    "counter_median_cost": 0.020814357887508666,
+    "counter_median_raw_distance": 0.21867486834526062,
+    "counter_reference_10th_percentile": 0.16196761131286622,
+    "counter_reference_median": 0.1988220363855362,
+    "dominant_channels": {
+      "pixel": 287,
+      "skeleton_chamfer": 12,
+      "skeleton_assignment": 23,
+      "contour_chamfer": 61,
+      "long_subpath": 23,
+      "skeletal_shape_context": 42,
+      "counter_correspondence": 2,
+      "shared_path_mass": 7,
+      "shared_min_path_mass": 65,
+      "shared_partial_path": 48,
+      "shared_bend_relation": 31,
+      "shared_three_arm_relation": 29
+    },
+    "finite_channels": {
+      "pixel": 630,
+      "skeleton_chamfer": 630,
+      "skeleton_assignment": 630,
+      "contour_chamfer": 630,
+      "long_subpath": 630,
+      "skeletal_shape_context": 630,
+      "counter_correspondence": 105,
+      "shared_path_mass": 630,
+      "shared_min_path_mass": 630,
+      "shared_partial_path": 630,
+      "shared_bend_relation": 630,
+      "shared_three_arm_relation": 300
+    },
+    "faces": 24,
+    "faces_zero_tension": 13,
+    "nodes": 251,
+    "smooth_nodes": 3,
+    "edges": 93,
+    "straight_edges": 78,
+    "counter_persistence_half_peak": {
+      "0": 15,
+      "1.2": 12,
+      "2.5": 0
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "options": 72,
+        "changed": 21,
+        "worst_risk": 2.230914608007431,
+        "mean_risk": 0.9815270499076318,
+        "max_load": 42.80149094550016,
+        "exact_optical_after": [
+          [
+            0.0072010923730980725,
+            0.10377958415112243
+          ],
+          [
+            0.01577308970756519,
+            0.12226183465136375
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          0.013467386470438596
+        ]
+      },
+      {
+        "round": 2,
+        "options": 80,
+        "changed": 25,
+        "worst_risk": 1.5361362186323049,
+        "mean_risk": 0.8008815256917831,
+        "max_load": 34.83425247166722,
+        "exact_optical_after": [
+          [
+            0.00836509946887909,
+            0.07987718342162786
+          ],
+          [
+            0.020833997682150107,
+            0.08806337325360913
+          ]
+        ],
+        "solver_statuses": [
+          1
+        ],
+        "solver_gaps": [
+          0.08803476055496673
+        ]
+      },
+      {
+        "round": 3,
+        "options": 80,
+        "changed": 20,
+        "worst_risk": 1.1803399379892567,
+        "mean_risk": 0.7545901565406617,
+        "max_load": 31.85665839273621,
+        "exact_optical_after": [
+          [
+            0.009681582191894522,
+            0.08014225163013
+          ],
+          [
+            0.020881716421152108,
+            0.08829686331889319
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.013882018062404716,
+          0.014984962250953504
+        ]
+      },
+      {
+        "round": 4,
+        "options": 80,
+        "changed": 20,
+        "worst_risk": 1.1433534350850325,
+        "mean_risk": 0.680135224466888,
+        "max_load": 29.406218783460233,
+        "exact_optical_after": [
+          [
+            0.011518221993603417,
+            0.08014225163013
+          ],
+          [
+            0.020881716421152108,
+            0.08829686331889319
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.010520129366846726,
+          0.004064973232767168,
+          0.010977150078122746
+        ]
+      },
+      {
+        "round": 5,
+        "options": 80,
+        "changed": 12,
+        "worst_risk": 1.1265256300742286,
+        "mean_risk": 0.6540685930728856,
+        "max_load": 28.40003202356729,
+        "exact_optical_after": [
+          [
+            0.011707277512959413,
+            0.10041255218768752
+          ],
+          [
+            0.031720653289979195,
+            0.12291494970285655
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.014852138033218535,
+          0.007542865190023719
+        ]
+      },
+      {
+        "round": 6,
+        "options": 80,
+        "changed": 10,
+        "worst_risk": 1.1205348427656219,
+        "mean_risk": 0.6181839047239889,
+        "max_load": 25.682600897015238,
+        "exact_optical_after": [
+          [
+            0.013055334665193374,
+            0.08258439096969328
+          ],
+          [
+            0.03903974916319375,
+            0.090978185590745
+          ]
+        ],
+        "solver_statuses": [
+          0
+        ],
+        "solver_gaps": [
+          9.180300215094143e-05
+        ]
+      },
+      {
+        "round": 7,
+        "options": 80,
+        "changed": 6,
+        "worst_risk": 1.1205348427656219,
+        "mean_risk": 0.6033436477579824,
+        "max_load": 25.064270770478227,
+        "exact_optical_after": [
+          [
+            0.013371656318392988,
+            0.10041255218768752
+          ],
+          [
+            0.040678318177000294,
+            0.12291494970285655
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.001451734953647774,
+          0.014612476387520928,
+          0.009623161276337515
+        ]
+      },
+      {
+        "round": 8,
+        "options": 79,
+        "changed": 6,
+        "worst_risk": 1.1205348427656219,
+        "mean_risk": 0.6020500123934264,
+        "max_load": 24.493208073348022,
+        "exact_optical_after": [
+          [
+            0.013979919798451812,
+            0.10028991913755103
+          ],
+          [
+            0.040678318177000294,
+            0.12291494970285655
+          ]
+        ],
+        "solver_statuses": [
+          0,
+          0
+        ],
+        "solver_gaps": [
+          0.003971659747728215,
+          0.008135325229451528
+        ]
+      }
+    ],
+    "example_pairs": {
+      "08": {
+        "max_risk": 0.9639308755858101,
+        "aggregated_risk": 1.067214280283173,
+        "rank_descending": 5,
+        "counter_cost": 0.0,
+        "dominant_channel": "pixel"
+      },
+      "t9": {
+        "max_risk": 0.9694974880460814,
+        "aggregated_risk": 1.0482666635869955,
+        "rank_descending": 3,
+        "counter_cost": 0.01092044725409772,
+        "dominant_channel": "shared_bend_relation"
+      },
+      "t1": {
+        "max_risk": 0.969378919966358,
+        "aggregated_risk": 1.0574065600263916,
+        "rank_descending": 4,
+        "counter_cost": 0.04980556832593724,
+        "dominant_channel": "skeletal_shape_context"
+      },
+      "op": {
+        "max_risk": 0.25614258640778176,
+        "aggregated_risk": 0.2852840131172094,
+        "rank_descending": 576,
+        "counter_cost": 0.21885191683249516,
+        "dominant_channel": "pixel"
+      },
+      "15": {
+        "max_risk": 0.2993997107939757,
+        "aggregated_risk": 0.32143236111997997,
+        "rank_descending": 552,
+        "counter_cost": 0.02947093440012366,
+        "dominant_channel": "shared_bend_relation"
+      },
+      "j7": {
+        "max_risk": 0.9065390237979967,
+        "aggregated_risk": 1.0448904067533438,
+        "rank_descending": 19,
+        "counter_cost": 0.0,
+        "dominant_channel": "skeleton_assignment"
+      },
+      "j2": {
+        "max_risk": 0.5532806633127592,
+        "aggregated_risk": 0.5922542800780475,
+        "rank_descending": 324,
+        "counter_cost": 0.0,
+        "dominant_channel": "pixel"
+      },
+      "ks": {
+        "max_risk": 0.2968636016154717,
+        "aggregated_risk": 0.3334213495932255,
+        "rank_descending": 555,
+        "counter_cost": 0.0,
+        "dominant_channel": "shared_three_arm_relation"
+      },
+      "fw": {
+        "max_risk": 0.9350102530911413,
+        "aggregated_risk": 1.013602941039119,
+        "rank_descending": 11,
+        "counter_cost": 0.018590997545927322,
+        "dominant_channel": "pixel"
+      }
+    },
+    "mean_max_risk": 0.5554787129513691,
+    "max_risk": 0.9878982355561166
+  },
+  "controls_counter_persistence_half_peak": {
+    "DejaVu Sans Mono": {
+      "0": 14,
+      "1.2": 15,
+      "2.5": 5
+    },
+    "Liberation Mono": {
+      "0": 14,
+      "1.2": 14,
+      "2.5": 7
+    },
+    "Noto Sans Mono": {
+      "0": 15,
+      "1.2": 15,
+      "2.5": 0
+    }
+  }
+}

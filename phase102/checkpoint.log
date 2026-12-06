@@ -1,0 +1,196 @@
+{"round": 1, "evaluations": 14, "legacy_max": 0.2309036470523249, "legacy_violations": 11, "anchored_max": 0.15179490354999592, "anchored_violations": 7, "worst_legacy": [["cluster/shared_path/3", 0.2309036470523249], ["cluster/whole_skeleton/3", 0.15179490354999592], ["pair/shared_path/0/1", 0.10246470938855934], ["pair/shared_path/0/2", 0.09156678817550845], ["pair/shared_path/1/2", 0.08837822790879901]]}
+{
+  "scope": "four synthetic graph identities, not alphabet synthesis",
+  "seed": 102,
+  "initial": {
+    "legacy_max": 0.25,
+    "legacy_violations": 10,
+    "anchored_max": 0.11364339330231199,
+    "anchored_violations": 6,
+    "worst_legacy": [
+      [
+        "cluster/shared_path/3",
+        0.25
+      ],
+      [
+        "cluster/whole_skeleton/3",
+        0.11364339330231199
+      ],
+      [
+        "pair/shared_path/0/1",
+        0.11111111111111116
+      ],
+      [
+        "pair/shared_path/0/2",
+        0.11111111111111116
+      ],
+      [
+        "pair/shared_path/1/2",
+        0.11111111111111116
+      ]
+    ]
+  },
+  "final": {
+    "legacy_max": 0.2309036470523249,
+    "legacy_violations": 11,
+    "anchored_max": 0.15179490354999592,
+    "anchored_violations": 7,
+    "worst_legacy": [
+      [
+        "cluster/shared_path/3",
+        0.2309036470523249
+      ],
+      [
+        "cluster/whole_skeleton/3",
+        0.15179490354999592
+      ],
+      [
+        "pair/shared_path/0/1",
+        0.10246470938855934
+      ],
+      [
+        "pair/shared_path/0/2",
+        0.09156678817550845
+      ],
+      [
+        "pair/shared_path/1/2",
+        0.08837822790879901
+      ]
+    ]
+  },
+  "native_evaluations": 14,
+  "history": [
+    {
+      "round": 1,
+      "evaluations": 14,
+      "legacy_max": 0.2309036470523249,
+      "legacy_violations": 11,
+      "anchored_max": 0.15179490354999592,
+      "anchored_violations": 7,
+      "worst_legacy": [
+        [
+          "cluster/shared_path/3",
+          0.2309036470523249
+        ],
+        [
+          "cluster/whole_skeleton/3",
+          0.15179490354999592
+        ],
+        [
+          "pair/shared_path/0/1",
+          0.10246470938855934
+        ],
+        [
+          "pair/shared_path/0/2",
+          0.09156678817550845
+        ],
+        [
+          "pair/shared_path/1/2",
+          0.08837822790879901
+        ]
+      ]
+    }
+  ],
+  "legacy_commit": {
+    "accepted": false,
+    "regressed": [
+      "pair/whole_skeleton/0/1",
+      "pair/whole_skeleton/1/3",
+      "cluster/whole_skeleton/3",
+      "pair/shared_path/1/3"
+    ],
+    "improved": [
+      "pair/whole_ink/0/1",
+      "pair/whole_ink/0/2",
+      "pair/whole_ink/0/3",
+      "pair/whole_ink/1/3",
+      "load/whole_ink/0",
+      "load/whole_ink/1",
+      "cluster/whole_ink/3",
+      "pair/whole_skeleton/0/2",
+      "pair/whole_skeleton/0/3",
+      "pair/whole_skeleton/2/3",
+      "load/whole_skeleton/0",
+      "pair/shared_path/0/1",
+      "pair/shared_path/0/2",
+      "pair/shared_path/0/3",
+      "pair/shared_path/1/2",
+      "load/shared_path/0",
+      "load/shared_path/1",
+      "load/shared_path/2",
+      "cluster/shared_path/3",
+      "visibility/1/1",
+      "visibility/1/2",
+      "visibility/1/3",
+      "area/1",
+      "visibility/2/1",
+      "visibility/2/2",
+      "visibility/2/3",
+      "area/2",
+      "area/3",
+      "optical/1.2/global/0/2",
+      "optical/1.2/center/0/2",
+      "blank/1.2/center/2",
+      "optical/2.5/global/0/2",
+      "optical/2.5/center/0/2"
+    ],
+    "feasible": false
+  },
+  "anchored_comparison": {
+    "accepted": false,
+    "regressed": [
+      "pair/whole_skeleton/0/1",
+      "pair/whole_skeleton/1/3",
+      "cluster/whole_skeleton/3",
+      "pair/shared_path/0/3",
+      "cluster/shared_path/3"
+    ],
+    "improved": [
+      "pair/whole_ink/0/1",
+      "pair/whole_ink/0/2",
+      "pair/whole_ink/0/3",
+      "pair/whole_ink/1/3",
+      "load/whole_ink/0",
+      "load/whole_ink/1",
+      "cluster/whole_ink/3",
+      "pair/whole_skeleton/0/2",
+      "pair/whole_skeleton/0/3",
+      "pair/whole_skeleton/2/3",
+      "load/whole_skeleton/0",
+      "pair/shared_path/0/2",
+      "pair/shared_path/1/2",
+      "pair/shared_path/1/3",
+      "pair/shared_path/2/3",
+      "load/shared_path/1",
+      "load/shared_path/2",
+      "visibility/1/1",
+      "visibility/1/2",
+      "visibility/1/3",
+      "area/1",
+      "visibility/2/1",
+      "visibility/2/2",
+      "visibility/2/3",
+      "area/2",
+      "area/3",
+      "optical/1.2/global/0/2",
+      "optical/1.2/center/0/2",
+      "blank/1.2/center/2",
+      "optical/2.5/global/0/2",
+      "optical/2.5/center/0/2"
+    ],
+    "feasible": false
+  },
+  "coordinate_changes_per_identity": [
+    0.1353956509073817,
+    0.14988187261154695,
+    0.14191760930836536,
+    0.1399775315857387
+  ],
+  "active_edges": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "release_qualified": false
+}

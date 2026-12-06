@@ -1,0 +1,94 @@
+name: Orthography research
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.py"
+      - "ci/**"
+      - ".github/workflows/**"
+      - "SHA256SUMS_PHASE109"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    outputs:
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Prepare isolated working copy
+        run: |
+          mkdir -p "$RUNNER_TEMP/research" "$RUNNER_TEMP/research/.ci-output"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/research"
+      - uses: actions/setup-python@v6.3.0
+        with:
+          python-version: '3.13.5'
+      - name: Install system controls
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcairo2 fontconfig fonts-dejavu-core fonts-dejavu-mono fonts-liberation fonts-noto-mono
+      - name: Install isolated CPU runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/orthography-venv"
+          "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install -r ci/requirements.txt
+          "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0+cpu'
+          "$RUNNER_TEMP/orthography-venv/bin/python" -m pip check
+      - name: Regressions and requested experiment
+        run: |
+          cd "$RUNNER_TEMP/research"
+          "$RUNNER_TEMP/orthography-venv/bin/python" ci/run.py
+      - name: Record job outcome
+        if: always()
+        env:
+          OUTCOME: ${{ job.status }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/research/.ci-output"
+          printf '%s\n' "$OUTCOME" > "$RUNNER_TEMP/research/.ci-output/job-status.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/research/.ci-output/source-commit.txt"
+      - name: Save results
+        id: artifact
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/research/.ci-output/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+  persist:
+    needs: compute
+    if: ${{ always() && needs.compute.outputs.artifact_id != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v5.0.0
+        with:
+          name: research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/research-results
+      - name: Store immutable run branch
+        shell: bash
+        run: |
+          branch="results/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch --orphan "$branch"
+          mkdir -p results
+          cp -a "$RUNNER_TEMP/research-results/." results/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f results
+          git commit -m "Research run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT (unqualified)"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Durable results: [%s](%s/%s/tree/%s/results)\n' "$branch" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$branch" >> "$GITHUB_STEP_SUMMARY"

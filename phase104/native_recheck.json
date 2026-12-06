@@ -1,0 +1,149 @@
+{
+  "scope": "four synthetic native identities; no alphabet or human validation",
+  "uncached_legacy_and_anchored_replay_exact": true,
+  "current_constraints": 115,
+  "strict_commit": {
+    "accepted": true,
+    "regressed": [],
+    "improved": [
+      "pair/whole_ink/0/1",
+      "pair/whole_ink/0/2",
+      "pair/whole_ink/0/3",
+      "pair/whole_ink/1/3",
+      "pair/whole_ink/2/3",
+      "load/whole_ink/0",
+      "load/whole_ink/1",
+      "load/whole_ink/2",
+      "load/whole_ink/3",
+      "cluster/whole_ink/3",
+      "pair/whole_skeleton/0/1",
+      "pair/whole_skeleton/0/2",
+      "pair/whole_skeleton/0/3",
+      "pair/whole_skeleton/1/3",
+      "pair/whole_skeleton/2/3",
+      "load/whole_skeleton/0",
+      "load/whole_skeleton/1",
+      "load/whole_skeleton/2",
+      "load/whole_skeleton/3",
+      "cluster/whole_skeleton/3",
+      "pair/shared_path/0/1",
+      "pair/shared_path/0/2",
+      "pair/shared_path/0/3",
+      "pair/shared_path/1/2",
+      "pair/shared_path/1/3",
+      "pair/shared_path/2/3",
+      "load/shared_path/0",
+      "load/shared_path/1",
+      "load/shared_path/2",
+      "load/shared_path/3",
+      "cluster/shared_path/3",
+      "visibility/0/1",
+      "visibility/0/2",
+      "visibility/0/3",
+      "area/1",
+      "area/3",
+      "optical/1.2/global/0/1",
+      "optical/1.2/global/0/2",
+      "optical/1.2/global/0/3",
+      "optical/1.2/global/1/2",
+      "blank/1.2/global/1",
+      "blank/1.2/global/3",
+      "optical/1.2/center/0/1",
+      "optical/1.2/center/0/2",
+      "optical/1.2/center/0/3",
+      "optical/1.2/center/1/2",
+      "optical/1.2/center/1/3",
+      "optical/1.2/center/2/3",
+      "blank/1.2/center/1",
+      "blank/1.2/center/3",
+      "optical/2.5/global/0/1",
+      "optical/2.5/global/0/2",
+      "optical/2.5/global/0/3",
+      "optical/2.5/global/1/2",
+      "blank/2.5/global/1",
+      "blank/2.5/global/3",
+      "optical/2.5/center/0/1",
+      "optical/2.5/center/0/2",
+      "optical/2.5/center/0/3",
+      "optical/2.5/center/1/3",
+      "optical/2.5/center/2/3",
+      "blank/2.5/center/1",
+      "blank/2.5/center/3"
+    ],
+    "feasible": false
+  },
+  "positive_residuals": {
+    "cluster/whole_ink/3": 0.014925579995630267,
+    "cluster/shared_path/3": 0.012710364125732232
+  },
+  "maximum_pair_residual": -0.05485761538461709,
+  "maximum_optical_residual": -1.4487239620790024,
+  "coordinate_change_from_empty_activation": [
+    1.277974195204728,
+    0.16001407955204214,
+    0.26337378563198854,
+    0.39200450970482476
+  ],
+  "curve_sampling": {
+    "regular_samples": 65,
+    "fine_samples": 129,
+    "mean_coverage_error_per_identity": [
+      0.0,
+      0.0,
+      3.591954022988506e-05,
+      0.0
+    ],
+    "within_fixture_export_tolerance": true,
+    "fine_positive_residuals": {
+      "cluster/whole_ink/3": 0.014925579995630267,
+      "cluster/shared_path/3": 0.012710364125732232
+    },
+    "certified_cubic_export": false
+  },
+  "load_policy_audit": [
+    {
+      "channel": "whole_ink",
+      "maximum_given_pair_caps_four": 1.9683000000000002,
+      "fixture_load_cap_four": 3.6,
+      "maximum_given_pair_caps_36": 22.9635,
+      "fixture_load_cap_36": 32.4,
+      "redundant_given_pair_caps": true
+    },
+    {
+      "channel": "whole_skeleton",
+      "maximum_given_pair_caps_four": 1.9683000000000002,
+      "fixture_load_cap_four": 3.6,
+      "maximum_given_pair_caps_36": 22.9635,
+      "fixture_load_cap_36": 32.4,
+      "redundant_given_pair_caps": true
+    },
+    {
+      "channel": "shared_path",
+      "maximum_given_pair_caps_four": 1.9683000000000002,
+      "fixture_load_cap_four": 3.6,
+      "maximum_given_pair_caps_36": 22.9635,
+      "fixture_load_cap_36": 32.4,
+      "redundant_given_pair_caps": true
+    },
+    {
+      "channel": "enclosing_core",
+      "maximum_given_pair_caps_four": 1.9683000000000002,
+      "fixture_load_cap_four": 3.6,
+      "maximum_given_pair_caps_36": 22.9635,
+      "fixture_load_cap_36": 32.4,
+      "redundant_given_pair_caps": true
+    },
+    {
+      "channel": "shared_enclosure_mass",
+      "maximum_given_pair_caps_four": 1.9683000000000002,
+      "fixture_load_cap_four": 3.6,
+      "maximum_given_pair_caps_36": 22.9635,
+      "fixture_load_cap_36": 32.4,
+      "redundant_given_pair_caps": true
+    }
+  ],
+  "load_policy_nonredundant": false,
+  "load_policy_error": "redundant rival-load constraints in channels 0,1,2,3,4",
+  "production_policy_qualified": false,
+  "release_qualified": false
+}

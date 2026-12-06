@@ -1,0 +1,31 @@
+# Phase 95 — audit of decorated rings, hooks, and dense joins
+
+All candidates rejected. No previous glyph program was used as a seed; all 36 glyphs initialized anew and jointly optimized with the existing corpus and multichoice block solver. Layout remains 15 x 29. No human reading improvement or width gain established.
+
+## Causal findings and changes
+
+- Phase 94008 has 18 enclosed counters. The counter observer in synth94b tests purity, and bypasses 150 of 153 ring pairs; absent comparisons are set to 1 and rewarded. Phase95 detects every bounded background component on a padded raster and compares all counter combinations using cyclic/reversed chord signatures. It rejects 55 of those 153 old pairs. It is still an uncalibrated conservative partial-motif proxy, not an exact graph-isomorphism or human recognition model. There is no ring quota. Reward for above-floor inapplicable comparisons removed; later variant adds continuous repulsion for actual counter, skeleton and path similarity.
+- Small blobs and thick terminal lumps result from redundant stroke unions: x in 94008 has seven edges inside a node extent of 7.66 x 8.47. The previous validator checks topology, minimum area and opening, not the visual contribution of individual primitives. New validation bounds width slope along edges, checks narrow concave notches with closing, tests blurred peak and energy, and rejects edges whose individual removal changes under 1.8 cell units of ink (for >=3 edges or face-plus-edge programs). This removes a particular overdraw exploit, not every possible visually awkward junction. Different stroke weights and disconnected components remain legal.
+- Recurring hooks exploit gates in the skeleton and open-path observer. New ungated orientation-normalized skeleton and diameter-path chord comparison (bounded credit for topology differences). The longest path is still an incomplete subgraph description; not all shared partial motifs are captured. Legacy channels retained. Repeated angular bends remain in the results.
+- u and 7 have four inactive vertices in total. Those vertices affect initial embedding/size and consume rewrite attempts. Canonicalization removes inactive coordinates and remaps edges, widths, curvature and relation indices. It does not guarantee good actual bounds by itself. Fresh construction now also uses common orientation frames and optional actual-size/translation proposals; exact straight segments are possible, not mandatory.
+- Proposal survival audit, seed 950099, 450 proposals: one/two-edge paths survive 63/107, branched graphs 20/126. Rejection sampling favors simple paths. New 95005 generator grows geometry in physical cell units, tests intermediate clearance and actual ink contribution before accepting each operation, and can extend paths, add branches/cycles/faces or disconnected components. It retains a mixture with the prior fresh generator; not a fixed library of shapes. Branch growth may still be biased and its final proposal survival distribution was not measured.
+- Position robustness: direct fixed-template shifted recognition margins were very negative on 94008 (541/630 physical-shift pair violations). 95001 was dominated by their scale, producing dense blobs; stopped at saved round 9. 95002 uses separately conditioned residuals but still has 480 violations at saved round 13, stopped. Existing independent position stress reports 18–20/36 errors for conventional controls too. 95003–5 explicitly change the experimental observer: max correlation over relative shifts gives position-tolerant separation; fixed-template margins remain soft risks and independently audited stress results, not hard constraints in these runs. This is a different experimental model, not equivalent feasibility. Relative shift coverage is limited and contextual offset recognition is not solved. Hard constraints apply to 12 channels; the last two are stress diagnostics. No thresholds were relaxed after the final runs to manufacture passes.
+
+## Completed runs
+
+| Metric | 94008 | 95003 | 95004 | 95005 |
+|---|---:|---:|---:|---:|
+| Native holes | 18 | 8 | 9 | 7 |
+| Counter pair violations (normalized observer) | 55 | 4 | 5 | 0 |
+| Native hard pair violations (different active observers) | 0 | 11 | 10 | 10 |
+| Export hard pair violations, Phase95 observer | n/a | 17 | 14 | 9 |
+| Known-slot optical sigma 2.5 | .02208 | .01895 | .01990 | .02017 |
+| Position errors /36 | 21 | 19 | 25 | 20 |
+| 3x3 offset errors /108, both directions | 17/13 | 18/23 | 32/29 | 26/40 |
+| Dominant component errors /36 | 1 | 1 | 1 | 6 |
+| Exact collision tests rejected | 666 | 666 | 666 | 666 |
+| Native-export topology mismatches | 0 | 0 | 0 | 0 |
+
+Note that normalized observer and native holes differ because raster normalization/thresholding can close or open small bays; the independent stroke audit also uses a different threshold. 95003, 95004 and 95005 completed 20, 22 and 16 rounds respectively. The existing independent full corpus, exact collision, optical, nuisance, component and export audits are retained. 95005 contains 980 cubic segments, maximum per-glyph coverage error 0.002080. All three candidates successfully exported. 95005 best solves the ring-specific failure and has the lowest exported hard violation count, but has six dominant-component errors, repeated angular forms, and more disconnected blocks. It is not the best candidate on all metrics and is rejected. 95004 looks cleaner in some areas but repeats triangular counters and has worse positional performance. 95003 retains many bends and abrupt blobs. No qualifying candidate.
+
+Next correction: distinguish actual feature correspondence from coarse path-family matching using all salient subpaths and contour/region relations, optimize recognition jointly under realistic flanker uncertainty, and ensure multipart feature contributions survive partial attenuation and positional jitter. Incremental geometric growth should use intentional planar relations and conflict-specific topology changes rather than arbitrary primitive union. Do not trade optical and contextual recognition for ring reduction, impose family quotas, or treat unvalidated proxy thresholds as proof of human reading fluency.
