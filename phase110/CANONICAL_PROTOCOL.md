@@ -1,0 +1,5 @@
+# Centered-core diagnostic follow-up
+
+Frozen before new family evaluation. Translation/size-neutral dominance is separate from upright optical recognition. Normalize each full shape and its largest positive-area component separately to diameter 16, centroid (12,18). Compare rendered component to all unit-L2 full templates. A same-core satellite variant should lose to a pure same-core rival; a distinct dominant ring sharing only the satellite should retain its identity. Independent seed 110131 and holdout 110141, 24 families each, 2 scales and 2 Gaussian widths. No fitted cutoff; signed identity margin. This follows historical exploratory failures; the historical banks are not holdout. Treat negative margins in conventional dotted forms as descriptive loss-of-distinction witnesses, not human reading errors. No production gate promotion on synthetic success alone.
+
+The analytic exchange loop may also be tested with 36 rectangles in a 37-unit strip solely as control-flow/restart coverage; this is not 36-glyph synthesis, no geometry carried forward.
