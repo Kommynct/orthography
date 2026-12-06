@@ -1,35 +1,50 @@
 # Infrastructure implementation and remaining work
 
-Permanent constraints: private repository, zero paid GitHub usage, no automatic paid or external compute, no new synthesis until independent scientific gates pass. Owner confirmed no payment method attached; use included hosted allowance only for explicit bounded requests. No further billing configuration requested. The previous infrastructure batch initiated no new hosted jobs; subsequent explicit verification runs are recorded below.
+Permanent constraints: repository stays private, zero paid GitHub usage, no paid/external compute, no synthesis until independent scientific gates pass. Owner confirmed no payment method attached; no further billing configuration required. Explicit bounded hosted requests may use the included allowance; local/direct Git is the fallback. Routine PR checks remain opt-in.
 
-## Implemented in source (not all executed)
+## Implementation
 
-| Roadmap area | Implementation | Remaining verification or work |
+| Area | Implemented | Remaining verification/work |
 | --- | --- | --- |
-| Dependency lock and reproducibility | Observed wheel filename/version manifest, official metadata hash-lock generator, hash-enforced install when lock exists; pinned Nixpkgs and flake; native/font/runtime fingerprints | Generate and commit exact wheel hashes on a networked machine; evaluate Nix on target; font and numerical parity remain unverified |
-| Recovery and deduplication | Shared atomic claims across hosted/local, create-only source-indexed result refs, exact-source reuse with recheck after claim, checkpoint API/mirroring/recovery, registry, backup tool | Real Git concurrency, restore drill and interrupted-shard inheritance; hosted hard cancellation before upload cannot be recovered |
-| Efficiency | Targeted profiles, bounded matrix, local independent parallel shards and thread allocation, local content-addressed cache, CPU/wall/RSS and storage reporting, conditional apt setup | Benchmark representative task runtimes and calibrate budget estimates; integrate caching and proven early infeasibility only with independently valid algorithms; GPU tensor probe is not solver parity |
-| Worker and build cache | Disabled-by-default NixOS worker module, direct Git polling, explicit credential handling, existing pinned Nixpkgs binary cache support | Owner installs on existing dedicated hardware; optional owner-controlled LAN cache; no external paid cache |
-| Tests | Dependency-free contract suite, exact toy graph property/metamorphic/differential oracle, mutation and family-disjoint split tests, transport inventory checks, numerical parity tool | Full suite, real integration/fault tests, performance baselines, independent blinded holdout, actual solver restart equivalence |
-| Research design | Hypothesis registry, versioned immutable protocols, prerequisite gates, separate qualification state, independent review requirements, prior failures and next actions | Actual independent observer and solver work; no human/production qualification or new alphabet yet |
-| Analysis and provenance | Protocol-specific metrics, paired ablation and uncertainty schema, source-indexed lineage, historical failure ledger/search, AST import map, corpus provenance/license inventory | Actual new ablation runs, independent review of licensing gaps and held-out human evidence |
-| Evidence and reporting | Verified artifact inventories, original ZIP recovery, source tags, alphabet/specimen links, worst-pair SVG, counterexample index, CLI comparison, storage audit, step summaries | Interactive local dashboard, full report integration and per-shard recovery |
-| Security | Read-only compute, scoped claim/publish write, local push guard, secret patterns, OSV dependency review helper, environment allowlist, restricted worker guidance | Run guard and advisory review on real checkout; install hook; no claim of full sandbox/security |
-| GitHub workflow | Issue template, reusable compute action, opt-in PR/hosted workflows, bounded tasks, summaries, four tracking issues | Private server rulesets/required checks and attestations unavailable without paid plan; never upgrade or publicize. Projects/milestone/config changes not exposed by connector; use issues and docs instead |
-| Handoff | AGENTS, PROJECT_STATE, machine-readable state and status generator, history search and decision records 0001–0005 | Keep current after each research change |
+| Dependencies | Exact 28-entry official wheel hash lock, hash-enforced hosted install and pip check verified; pinned Nixpkgs and flake; native/font/runtime fingerprints | Nix evaluation and cross-backend rendering/solver parity |
+| Recovery | Shared create-only job claims, exact-source reuse and post-claim recheck, byte-identical completed-shard inheritance, original evidence lineage, local checkpoint+manifest mirror, deliberate bounded yield, verified Git result registry | Actual multi-shard interrupted research run; real solver checkpoint serialization and parity; hard hosted cancellation before upload remains unrecoverable |
+| Efficiency | One installed runtime for short plans (combined timeout <=40 minutes); bounded matrix for larger plans; local parallel independent shards, thread allocation, content-addressed cache, resource audit deduplicates inherited runs and separates exact source/runtime/protocol | Actual batch/matrix timing, measured budget calibration, integrate cache and proven early infeasibility only for validated algorithms |
+| Worker and backup | Disabled-by-default NixOS worker, direct Git polling, encrypted bundle backup and verified restore tool; synthetic bundle restoration passed | Owner installs dedicated worker and tests encrypted backup/restore with own key and independent storage; optional owner-controlled LAN cache |
+| Tests | 18 dependency-free contract tests and toy graph property/metamorphic/mutation checks; actual synthetic checkpoint/restart, Git publish/export/reuse and single-artifact roundtrip passed | True held-out observer, solver restart and numerical parity; full matrix and compact research workflow, simultaneous lease stress |
+| Research | Versioned immutable acceptance protocol, hypothesis registry, prerequisite gates, separate qualification state, prior failure ledger and next actions | Phase 110 observer and solver work; no human/production qualification |
+| Evidence | Source-indexed lineage, manifests, protocol-specific metrics/uncertainty, paired ablations, historical search, AST import map, corpus provenance/license inventory | Actual ablations and corpus licensing review; no population inference from seed replicates |
+| Reporting | Offline filterable integrity-checked dashboard, original/inherited lineage, protocol-specific measurements, counterexample index and worst-pair SVG, chart/specimen links, raw evidence | New scientific evidence after prerequisites |
+| Security | Read-only computation, scoped claim/publish writes, local hook, likely credential scanning, optional OSV review, isolated environment | OSV review and local hook/worker installation; no full sandbox claim |
+| GitHub | Explicit verification workflow, reusable runtime/compute action, opt-in PR checks, issue templates and tracking issues | Private server rulesets/required checks/attestations unavailable without paid plan; excluded. Projects/milestone/admin changes not exposed by connector; use issues and docs |
+| Handoff | AGENTS, PROJECT_STATE, machine-readable state/status, history search, decision records | Maintain each research change |
 
-## Verified during this batch
+## Verification evidence
 
-- Original hosted bootstrap 47673828530: plan and four core tasks passed; publication failed because a single downloaded artifact was flattened. Original artifact 15998530302 (3,835 bytes), SHA256 50a7b21ce80896c814e1ac264321154eda19b180c5cd61d1f618f894e4199482, preserved on recoveries/47673828530-1; all five original payload digests independently matched. Failed result ref preserved.
-- Local isolated test used the exact transport source Git blob 090a59b5f367153794936b229954388c32c16e4a and reproduced runner inventory/caps. Original flat and named artifact layouts passed; payload tampering rejected. No scientific computation rerun.
-- Hosted historical Python and packages matched; DejaVu and Liberation font bytes differed. No exact cross-backend rendering parity.
-- New Python/Nix/workflow source is committed, not a claim of complete test execution.
+| Run | Scope | Result | Measured runner execution |
+| --- | --- | --- | ---: |
+| [47673828530](https://github.com/Kommynct/orthography/actions/runs/47673828530) | Original hosted bootstrap, prior batch | Four core tasks passed; publication failed from single-artifact flattening. Original ZIP recovered; no rerun | See original job records |
+| [47676147112](https://github.com/Kommynct/orthography/actions/runs/47676147112) | Archive guard, 15 contracts, official wheel metadata | Passed | 7s |
+| [47676364147](https://github.com/Kommynct/orthography/actions/runs/47676364147) | 16 contracts, exact lock compare, hash-locked install, pip check, synthetic checkpoint task | Lock and install passed; final task bytes matched; integration uncovered JSON tuple/list mismatch in recorded environment | 84s |
+| [47676620634](https://github.com/Kommynct/orthography/actions/runs/47676620634) | 18 contracts, repaired provenance, dependency-free actual subprocess restart, Git publish/export/reuse, dashboard, real Actions upload/download | Passed | 16s |
 
-## Open issues
+The three new explicitly requested jobs total 107 seconds of recorded runner execution (not the account's billed/rounded usage). Full runtime reinstall was intentionally avoided for the final orchestration test because prior locked installation succeeded. No scientific computation or qualification occurred. The final test used an explicitly synthetic environment record; no claim of actual cross-machine scientific parity.
 
-- [#2 Verify zero-cost infrastructure end-to-end](https://github.com/Kommynct/orthography/issues/2)
-- [#3 Complete Phase 110 independent observer and solver validation](https://github.com/Kommynct/orthography/issues/3)
-- [#4 Owner-side free-only compute, backup and repository configuration](https://github.com/Kommynct/orthography/issues/4)
-- [#5 Complete evidence dashboard and interrupted-shard recovery](https://github.com/Kommynct/orthography/issues/5)
+Official wheel lock SHA256: 80845f82d9826a25f4524ca58946ac3208fead7c58ead392410b9f5165089b8c. Source wheel filenames observed from bootstrap and hashes retrieved from official PyPI/CPU Torch indexes. The committed lock matched a fresh retrieval twice and the exact installation succeeded. Historical DejaVu and Liberation font hashes still differ from hosted fonts; no exact native rendering equivalence.
 
-Account usage cannot be read by this connector. Do not attach a payment method or buy extra GitHub usage. When included usage is exhausted, use local or direct Git. See COMPUTE.md.
+Original bootstrap artifact 15998530302, 3,835 bytes, SHA256 50a7b21ce80896c814e1ac264321154eda19b180c5cd61d1f618f894e4199482, retained on recoveries/47673828530-1; all five payload digests independently matched. Failed result ref unchanged.
+
+## Usage
+
+- Normal research: reviewed code + explicit ci/experiment.json request; no automatic expensive code-edit runs.
+- Cheap infrastructure verification: `python ci/guard.py --base HEAD^; python ci/test_runner.py`; hosted explicit workflow if included usage available.
+- Recover local incomplete result on exact source/request checkout: `python ci/local.py --recover-from OLD_RESULTS --publish` after verifying and releasing inactive old claim. Use --resume-from only for compatible unfinished first-task checkpoints.
+- Offline report: `python ci/dashboard.py EXPORT_A/results EXPORT_B/results --out evidence.html`.
+- Backup/restore: see docs/COMPUTE.md. Never commit keys or expose data.
+- On exhausted hosted allowance: direct Git/local worker on existing hardware. No purchase, public conversion or payment method attachment.
+
+## Outstanding issues
+
+- [#2 Remaining infrastructure validation](https://github.com/Kommynct/orthography/issues/2)
+- [#3 Independent observer and solver validation](https://github.com/Kommynct/orthography/issues/3)
+- [#4 Optional owner-side local worker and backup setup](https://github.com/Kommynct/orthography/issues/4)
+- [#5 Real batched/matrix research recovery and performance validation](https://github.com/Kommynct/orthography/issues/5)

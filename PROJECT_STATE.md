@@ -1,19 +1,26 @@
 # Current state
 
-Scientific Phase 109 remains the latest completed research phase. Read `PHASE109_START_HERE.md` and `phase109/REPORT.md`.
+Scientific Phase 109 remains the latest completed research phase. Read PHASE109_START_HERE.md and phase109/REPORT.md.
 
 - 109001–109003 are rejected simultaneous previews; no production alphabet qualifies. 109003 has 21 dominant-component errors, 66 components and repeated disconnected marks. Aligned optical margin 0.08840083 is not evidence of reading superiority.
 - Mass-conserving part attribution identified 90 additional relationships missed by whole-outline comparison, but specificity remains inadequate.
 - Next scientific work: coherent subdivision-tolerant native graph correspondence with attachment evidence, common-family witnesses, robust partial attenuation and positional constraints; integrate independent validated constraints into joint construction and hardening. Keep Phase 104 comparison baseline and Phase 108 ineligible working state unchanged. No previous alphabet may seed synthesis.
+- Scientific admission is recorded in ci/research_state.json, ci/hypotheses.json and ci/protocols/acceptance-v1.json. Synthesis is blocked until independent observer and solver prerequisites pass.
 
-Infrastructure: backend-neutral research workflow, targeted regression profiles, bounded matrix, fresh-vs-stored evidence, source-indexed result tags, checkpoint API, registry, local worker and Nix-pinned candidate runtime. See `docs/RESEARCH.md`, `docs/COMPUTE.md`, `docs/decisions/0001-research-control-plane.md`.
+## Infrastructure
 
-Private repository restored (1,071 tree entries observed). Restoration workflow 47673294774 and PR contract 47673427837 succeeded. Hosted bootstrap 47673828530: planner and all four core tasks passed; publication failed because the single artifact was flattened by download-artifact. Original failed result ref is retained. Exact 3,835-byte original artifact recovered and independently hash-verified on `recoveries/47673828530-1` (commit c1bbc239d7d50e7865e31d709d022e24a110d4b7); no recomputation. Hosted Python and packages match historical runtime; DejaVu and Liberation font hashes differ. No exact font parity or candidate qualification.
+Private repo restored; use zero paid GitHub expenditure permanently. Owner confirmed no payment method attached; no billing configuration required. Unset backend uses hosted compute only on explicit request changes or manual dispatch. Ordinary edits do not schedule research. Routine PR tests opt-in. After allowance exhaustion, use local/direct Git. See docs/COMPUTE.md and docs/INFRASTRUCTURE.md.
 
-Infrastructure patch normalizes both artifact layouts and adds contract regressions. Hosted compute starts only on explicit research requests or manual dispatch; routine PR checks are opt-in. Permanent zero-paid-GitHub policy; private rulesets returned 403 (paid upgrade or public repo), do neither. Nix evaluation and local worker installation remain unverified. Owner confirmed no payment method attached; no further billing configuration requested. See `docs/COMPUTE.md`. Do not infer scientific progress from infrastructure tests.
+Hosted bootstrap 47673828530: plan and four core tasks passed, original publication failed due to flattened single-artifact layout. Failed result ref preserved; exact 3,835-byte artifact independently hash-verified and recovered on recoveries/47673828530-1. No recomputation. Historical Python/packages matched but two reference font hashes differed.
 
-## Infrastructure handoff (zero paid GitHub)
+Infrastructure verification:
+- 47676147112: 15 tests and official metadata hash extraction passed.
+- 47676364147: 16 tests, exact dependency lock revalidation, hash-enforced runtime installation and pip check passed; synthetic interrupted and uninterrupted final bytes matched. Integration then detected tuple/list JSON provenance mismatch; corrected subsequently.
+- 47676620634: 18 tests passed, metadata hash lock matched, dependency-free synthetic checkpoint/restart parity, original manifest inventory, Git publish/export/reuse, offline dashboard, and actual Actions upload/download roundtrip passed. No runtime reinstall needed for this orchestration test.
+- Three jobs: 107 seconds measured runner execution, not account-billed minutes. No new scientific jobs were launched.
 
-See [implementation and remaining work](docs/INFRASTRUCTURE.md). Changes are on main; scientific Phase 109 remains unchanged, synthesis blocked by the independent Phase 110 prerequisites in `ci/research_state.json`. Exact transport module blob 090a59b5f367153794936b229954388c32c16e4a was tested locally against original artifact 15998530302 with the runner's inventory/cap functions reproduced in isolation: flat and named layouts preserved all payload hashes; tampering was rejected. This is not a full hosted integration test. No additional hosted jobs were initiated during the infrastructure changes.
+Completed-shard recovery copies verified prior manifests byte-for-byte and records original run keys; it is not replication. Explicit checkpoint yield/mirror and bounded batching conserve work; compact strategy selected when combined timeout <=40 minutes. Exact wheel lock required for hosted installs. Git bundle restoration tested against a synthetic bundle.
 
-Open tasks: [#2 end-to-end verification](https://github.com/Kommynct/orthography/issues/2), [#3 independent observer and solver](https://github.com/Kommynct/orthography/issues/3), [#4 owner-only free configuration](https://github.com/Kommynct/orthography/issues/4), [#5 dashboard and shard recovery](https://github.com/Kommynct/orthography/issues/5). Never spend money on GitHub; local and direct Git are the fallback, not paid services.
+Outstanding: actual compact research workflow execution and large matrix integration; Nix evaluation and independent encrypted backup/worker setup on owner hardware; exact native/font/solver parity, independent blinded observer validation, and scientific Phase 110. Never buy a paid GitHub plan or change privacy to obtain branch rules/attestations. Private rulesets returned 403.
+
+Issues: #2 remaining environment/compute validation; #3 independent observer/solver; #4 optional owner-side local worker/backup; #5 remaining recovery and real batch verification. See docs/INFRASTRUCTURE.md for exact implementation and limitations.
