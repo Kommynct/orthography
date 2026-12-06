@@ -1,0 +1,48 @@
+{
+  "schema": 2,
+  "source_commit": "b534f1ed4b954c5c300ac8072bc69c7a9cfd6f43",
+  "request_id": "infra-slim-routing-probe-v1",
+  "request_sha256": "0fe809c9e9868a16aa314a3eb4edc78bfc9ec53909d05288d0b00b661cf5e6d7",
+  "stage": "regression-only",
+  "hypothesis": null,
+  "execution_backend": "chatgpt",
+  "run_key": "chatgpt-connector-routing-probe-v2",
+  "shard": "development-core",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python_executable_sha256": "17b78e0a93175e86f9ac03141924fd7a7f0c0c52e66b34bfa0de20ffef989df1",
+    "cpu_count": 5,
+    "available_cpus": 5,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "assertions-completed",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "ci/test_witness_contract.py",
+      "args": [],
+      "timeout_seconds": 30,
+      "evidence": "assertion",
+      "log": "00-test_witness_contract.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.903,
+      "cpu_user_seconds": 0.618,
+      "cpu_system_seconds": 0.248,
+      "maxrss_kib": 98200,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-test_witness_contract.log",
+      "bytes": 100,
+      "sha256": "36622b7541646da9d47ee95f742e7e0ca8cfa4a55cf3340eb191ce68bae9d32c"
+    }
+  ]
+}

@@ -1,5 +1,0 @@
-# 0005: Independent test contracts and diagnostic tooling
-
-Exact integer straight-graph oracle exercises subdivision, edge order, branch removal and attachment change. These are structural toy fixtures, not human similarity labels or glyph seeds. New observer adapters must predict explicit fixture IDs. Family and exact geometry leakage are checked across development/holdout; a truly independent evaluator must retain a seed until the observer is frozen. No held-out scientific benchmark has yet been passed. Property/mutation tests exercise the fixture harness, not the new observer.
-
-Ablation tool groups paired differences by protocol and supports conditional bootstrap intervals. Metric records may optionally carry explicit method, sample unit, scope, interval and confidence. No population or human inference from seed replicates. Counterexample index and pair reports are derived from stored diagnostics, not new evaluations. CPU/CUDA probe only checks simple tensor parity. OSV dependency review is on demand using public package/version metadata. Repository growth audit reads ordinary Git. No paid scanning, packages or attestations.
