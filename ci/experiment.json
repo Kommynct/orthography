@@ -1,7 +1,20 @@
 {
-  "request_id": "idle",
+  "request_id": "phase118-empirical-inspection-v1",
   "suite": "development",
   "runtime": "stdlib",
   "max_runner_minutes": 20,
-  "experiments": []
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "experiments": [
+    {
+      "id": "empirical-inspection",
+      "steps": [
+        {
+          "script": "phase118/empirical_inspection.py",
+          "args": [],
+          "timeout_seconds": 120
+        }
+      ]
+    }
+  ]
 }
