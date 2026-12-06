@@ -1,0 +1,45 @@
+name: One-time verified bundle import
+on:
+  push:
+    branches: [bootstrap/bundle-import]
+    paths: ['.transfer/READY']
+permissions:
+  contents: write
+concurrency:
+  group: one-time-orthography-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 0
+      - name: Verify and import exact Git history and tree
+        shell: bash
+        env:
+          EXPECTED_COMMIT: 142c077b140890b0d801e6102a28df2cd2e7612f
+          EXPECTED_TREE: 8296509317ce1b4c3fb5e6bfb36b2e41027d4d32
+          EXPECTED_BUNDLE: 475e6fdf215206931e7dbeaea1245b9566727aceec1e444c8841d6b072104aa0
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/orthography.bundle"
+          cat .transfer/part-*.bin > "$bundle"
+          printf '%s  %s\n' "$EXPECTED_BUNDLE" "$bundle" | sha256sum -c -
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_COMMIT"
+          test "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$EXPECTED_TREE"
+          git fetch origin main
+          base=$(git rev-parse origin/main)
+          test "$base" = "$(cat .transfer/READY)"
+          git config user.name 'orthography-import[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --detach "$EXPECTED_COMMIT"
+          git merge --no-ff --allow-unrelated-histories -s ours -m 'Import exact verified orthography research bundle; preserve bootstrap history' "$base"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test "$(git ls-tree -r HEAD | wc -l)" -eq 985
+          git push origin HEAD:refs/heads/main
+          printf 'Verified exact tree: %s\nImported original history: %s\nPublished commit: %s\n' "$EXPECTED_TREE" "$EXPECTED_COMMIT" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          git push origin --delete bootstrap/bundle-import
