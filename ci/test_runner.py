@@ -23,6 +23,7 @@ import budget
 import dispatch
 import source_bundle
 import connector_bridge
+import runtime_parity
 from test_witness_contract import WitnessContract
 
 
@@ -57,6 +58,9 @@ class Contract(unittest.TestCase):
         self.assertEqual(dispatch.verify(p,marker,'hosted')['request_id'],'dev-fixture')
         run.atomic_json(marker,dispatch.expected(p,'hosted',True))
         self.assertTrue(dispatch.verify(p,marker,'hosted')['export_source'])
+        run.atomic_json(marker,dispatch.expected(p,'hosted',True,True))
+        self.assertTrue(dispatch.verify(p,marker,'hosted')['source_only'])
+        with self.assertRaises(ValueError):dispatch.expected(p,'hosted',False,True)
         with self.assertRaises(ValueError):dispatch.expected(p,'local',True)
         with self.assertRaises(ValueError):dispatch.verify(p,marker,'local')
         run.atomic_json(p,{**request,'request_id':'new'})
@@ -371,19 +375,39 @@ class Contract(unittest.TestCase):
     def test_duplicate_run_lookup(self):
         remote=self.root/'remote.git';subprocess.run(['git','init','--bare','--quiet',str(remote)],check=True)
         req,reg,exp,_=run.read_plan();source=run.git('rev-parse','HEAD')
-        if exp:self.skipTest('bootstrap request has no experiments')
         incoming=self.root/'incoming';incoming.mkdir()
-        for name,steps in reg.items():
+        for name,steps in {**reg,**exp}.items():
             folder=incoming/name;folder.mkdir()
             for i,step in enumerate(steps):
                 (folder/f'{i:02d}-{Path(step["script"]).stem}.log').write_text('synthetic transport fixture\n')
-            manifest={'schema':2,'source_commit':source,'request_id':req['request_id'],'request_sha256':run.sha(run.ROOT/'ci/experiment.json'),'run_key':'lookup-test','shard':name,'release_qualified':False,'environment':{'test':True},'status':'assertions-completed','steps':[dict(s,status='pass',exit_code=0,log=f'{i:02d}-{Path(s["script"]).stem}.log') for i,s in enumerate(steps)],'files':run.inventory(folder)}
+            manifest={'schema':2,'source_commit':source,'request_id':req['request_id'],'request_sha256':run.sha(run.ROOT/'ci/experiment.json'),'run_key':'lookup-test','shard':name,'release_qualified':False,'environment':{'test':True},'status':'assertions-completed' if name in reg else 'completed-unqualified','steps':[dict(s,status='pass',exit_code=0,log=f'{i:02d}-{Path(s["script"]).stem}.log') for i,s in enumerate(steps)],'files':run.inventory(folder)}
             run.atomic_json(folder/'manifest.json',manifest)
         stage=self.root/'stage';stage.mkdir()
         self.assertEqual(publish.collect(incoming,'lookup-test',source,stage/'results')['status'],'completed-unqualified')
         publish.publish(stage,'lookup-test',str(remote))
         self.assertEqual(registry.find_complete(str(remote),source)['run_key'],'lookup-test')
         self.assertIsNone(registry.find_complete(str(remote),'c'*40))
+        row=registry.refs(str(remote),source)[0]
+        def remote_git(*args):return subprocess.check_output(['git','--git-dir='+str(remote),*args],text=True).strip()
+        branch='refs/heads/evidence/'+source+'/lookup-test'
+        remote_git('update-ref',branch,row['result_commit'])
+        self.assertEqual(len(registry.refs(str(remote),source)),1)
+        remote_git('update-ref','-d',row['ref'])
+        self.assertEqual(registry.find_complete(str(remote),source)['ref'],branch)
+
+    def test_runtime_parity_completeness(self):
+        reference=json.loads((run.ROOT/'environment.json').read_text())
+        solver=json.loads((run.ROOT/'phase104/solver_regression.json').read_text())
+        controls={name:{'outline_metadata':{'sha256':font['sha256']},'areas':[1.0]*36,'normalized_wkb':['a'*64]*36,'raster':{size:[[ch,[1,2],'b'*64,1.0] for ch in runtime_parity.CH] for size in runtime_parity.SIZES}} for name,font in reference['fonts'].items()}
+        record={'schema':1,'scope':'test-only fixture','source_commit':'a'*40,'environment':reference,'freetype':'test','controls':controls,'full_resume':True,'solver':solver,'numeric_checkpoint_arrays':{k:{'sha256':'c'*64,'dtype':'float64','shape':[1]} for k in runtime_parity.ARRAYS},'solver_resources':{'status':'pass','exit_code':0}}
+        a=self.root/'a.json';b=self.root/'b.json';run.atomic_json(a,record);run.atomic_json(b,record)
+        self.assertTrue(runtime_parity.compare(a,b)['exact_fixture_parity'])
+        name=next(iter(controls));bad=copy.deepcopy(record);bad['controls'][name]['areas'].pop();run.atomic_json(b,bad)
+        with self.assertRaises(ValueError):runtime_parity.compare(a,b)
+        bad=copy.deepcopy(record);bad['numeric_checkpoint_arrays'].pop('parameters');run.atomic_json(b,bad)
+        with self.assertRaises(ValueError):runtime_parity.compare(a,b)
+        bad=copy.deepcopy(record);bad['controls'][name]['raster']['12'][0][2]='d'*64;run.atomic_json(b,bad)
+        self.assertFalse(runtime_parity.compare(a,b)['exact_fixture_parity'])
 
 
 if __name__=='__main__':unittest.main()

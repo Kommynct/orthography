@@ -1,4 +1,4 @@
-"""Create-only remote job ownership, shared by trusted Actions and direct Git workers."""
+"""Append-only CAS ownership, shared by Actions, direct Git and authorized connector workers."""
 import argparse
 import json
 import os

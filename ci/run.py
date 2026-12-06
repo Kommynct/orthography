@@ -186,8 +186,9 @@ def environment(runtime='locked'):
     versions={p:metadata.version(p) for p in packages}
     import shapely
     import cairocffi
+    from PIL import features
     native={'libc':list(platform.libc_ver()),'geos':shapely.geos_version_string,
-            'cairo':cairocffi.cairo_version_string(),
+            'cairo':cairocffi.cairo_version_string(),'freetype':features.version_module('freetype2'),
             'shapely_extension_sha256':sha(Path(shapely.lib.__file__))}
     reference=json.loads((ROOT/'environment.json').read_text())
     return {'python':platform.python_version(),'platform':platform.platform(),'cpu_count':os.cpu_count(),'available_cpus':len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else os.cpu_count(),
