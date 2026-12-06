@@ -1,0 +1,61 @@
+name: Restore verified Phase 109 bundle (one time)
+on:
+  push:
+    branches: ['import/phase109']
+    paths: ['.orthography-import/**']
+permissions:
+  contents: write
+concurrency:
+  group: orthography-initial-import
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: github.repository == 'Kommynct/orthography' && github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Reconstruct and verify exact bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/orthography.bundle"
+          test "$(find .orthography-import -maxdepth 1 -name 'part-*.bin' | wc -l)" -eq 19
+          cat .orthography-import/part-*.bin > "$bundle"
+          test "$(wc -c < "$bundle")" -eq 27916655
+          printf '%s  %s\n' '475e6fdf215206931e7dbeaea1245b9566727aceec1e444c8841d6b072104aa0' "$bundle" | sha256sum -c -
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/main:refs/heads/restored-phase109
+          source=142c077b140890b0d801e6102a28df2cd2e7612f
+          tree=8296509317ce1b4c3fb5e6bfb36b2e41027d4d32
+          test "$(git rev-parse restored-phase109)" = "$source"
+          test "$(git rev-parse "$source^{tree}")" = "$tree"
+          test "$(git ls-tree -r "$source" | wc -l)" -eq 985
+          git fsck --connectivity-only "$source"
+      - name: Publish exact restored tree without overwriting bootstrap history
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=142c077b140890b0d801e6102a28df2cd2e7612f
+          tree=8296509317ce1b4c3fb5e6bfb36b2e41027d4d32
+          git fetch origin refs/heads/main
+          current=$(git rev-parse FETCH_HEAD)
+          if test "$(git rev-parse "$current^{tree}")" = "$tree"; then
+            git merge-base --is-ancestor "$source" "$current"
+          else
+            test "$current" = "49c32a9b249f9cd7e24e81a6d19c41ffdbfbd36b"
+            git config user.name 'orthography-import[bot]'
+            git config user.email 'orthography-import[bot]@users.noreply.github.com'
+            merged=$(printf '%s\n' 'Restore exact Phase 109 research bundle and preserve bootstrap history' | git commit-tree "$tree" -p "$current" -p "$source")
+            test "$(git rev-parse "$merged^{tree}")" = "$tree"
+            git push origin "$merged:refs/heads/main"
+          fi
+          git fetch origin refs/heads/main
+          published=$(git rev-parse FETCH_HEAD)
+          test "$(git rev-parse "$published^{tree}")" = "$tree"
+          git merge-base --is-ancestor "$source" "$published"
+          test "$(git ls-tree -r "$published" | wc -l)" -eq 985
+          printf 'Verified import: %s, source %s, tree %s; 985 files.\n' "$published" "$source" "$tree" | tee -a "$GITHUB_STEP_SUMMARY"
