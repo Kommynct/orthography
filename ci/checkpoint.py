@@ -32,6 +32,7 @@ def load(path, identity, format_id=None):
 
 def save(data, step, format_id, path=None, identity=None):
     identity = context() if identity is None else identity
+    primary = path is None
     path = Path(path or os.environ['ORTHOGRAPHY_CHECKPOINT'])
     if not isinstance(data, bytes) or type(step) is not int or step < 0 or not isinstance(format_id, str) or not format_id:
         raise ValueError('invalid checkpoint')
@@ -48,8 +49,16 @@ def save(data, step, format_id, path=None, identity=None):
             f.flush(); os.fsync(f.fileno())
         except BaseException:
             tmp.unlink(missing_ok=True); raise
-    try: os.replace(tmp, path)
+    try:
+        os.replace(tmp, path)
+        fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
     finally: tmp.unlink(missing_ok=True)
+    if primary and os.environ.get('ORTHOGRAPHY_CHECKPOINT_MIRROR'):
+        mirror=Path(os.environ['ORTHOGRAPHY_CHECKPOINT_MIRROR'])
+        if mirror.resolve()!=path.resolve():
+            save(data,step,format_id,mirror,identity)
     return header
 
 

@@ -13,6 +13,8 @@ import checkpoint
 import registry
 import metrics
 import transport
+import cache
+import lease
 
 
 class Contract(unittest.TestCase):
@@ -83,6 +85,28 @@ class Contract(unittest.TestCase):
         row=run.execute([sys.executable,'-c','import time;time.sleep(30)'],self.root,log,.05)
         self.assertEqual(row['status'],'timeout')
         self.assertTrue(log.is_file())
+
+    def test_cache_contract(self):
+        key=cache.key('a'*40,'protocol-v1',{'python':'3.13'},{'geometry':'b'*64})
+        self.assertIsNone(cache.get(self.root,key))
+        path=cache.put(self.root,key,b'result')
+        self.assertEqual(cache.get(self.root,key),b'result')
+        cache.put(self.root,key,b'result')
+        self.assertNotEqual(key,cache.key('a'*40,'protocol-v2',{'python':'3.13'},{'geometry':'b'*64}))
+        with self.assertRaises(ValueError):cache.put(self.root,key,b'different')
+        path.write_bytes(path.read_bytes()+b'tamper')
+        with self.assertRaises(ValueError):cache.get(self.root,key)
+
+    def test_shared_lease(self):
+        remote=self.root/'claim-remote.git'
+        subprocess.run(['git','init','--bare','--quiet',str(remote)],check=True)
+        with patch.object(lease,'check_source',return_value=run.git('rev-parse','HEAD')):
+            owner=lease.acquire(str(remote),'first','local')
+            self.assertEqual(lease.owner(str(remote)),owner)
+            with self.assertRaises(ValueError):lease.acquire(str(remote),'second','hosted')
+            with self.assertRaises(ValueError):lease.release(str(remote),'a'*40)
+            lease.release(str(remote),owner)
+            self.assertIsNone(lease.owner(str(remote)))
 
     def test_size_guard(self):
         (self.root/'manifest.json').write_text('x'*128)

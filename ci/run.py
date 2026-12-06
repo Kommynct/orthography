@@ -1,5 +1,6 @@
 """Bounded, backend-neutral experiment execution. Never promotes research results."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.metadata as metadata
 import json
@@ -138,9 +139,14 @@ def environment():
             raise ValueError(f'font fallback: {name} -> {family}')
         fonts[name]={'family':family,'sha256':sha(Path(file))}
     versions={p:metadata.version(p) for p in packages}
+    import shapely
+    import cairocffi
+    native={'libc':list(platform.libc_ver()),'geos':shapely.geos_version_string,
+            'cairo':cairocffi.cairo_version_string(),
+            'shapely_extension_sha256':sha(Path(shapely.lib.__file__))}
     reference=json.loads((ROOT/'environment.json').read_text())
-    return {'python':platform.python_version(),'platform':platform.platform(),'cpu_count':os.cpu_count(),
-            'packages':versions,'fonts':fonts,'python_executable_sha256':sha(Path(sys.executable).resolve()),
+    return {'python':platform.python_version(),'platform':platform.platform(),'cpu_count':os.cpu_count(),'available_cpus':len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else os.cpu_count(),
+            'packages':versions,'fonts':fonts,'native':native,'python_executable_sha256':sha(Path(sys.executable).resolve()),
             'installed_distributions':sorted((d.metadata['Name'],d.version) for d in metadata.distributions() if d.metadata['Name']),
             'environment_id':os.environ.get('ORTHOGRAPHY_ENVIRONMENT','unlocked'),
             'threads':{k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')},'reference_python_matches':platform.python_version()==reference['python'],
@@ -197,15 +203,34 @@ def execute(command,cwd,log,seconds,env=None):
     start=time.monotonic()
     with log.open('wb') as f:
         p=subprocess.Popen(command,cwd=cwd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env=env)
+        usage=None
+        def wait_until(deadline):
+            nonlocal usage
+            while True:
+                pid,status,usage_now=os.wait4(p.pid,os.WNOHANG)
+                if pid:
+                    usage=usage_now
+                    p.returncode=os.waitstatus_to_exitcode(status)
+                    return p.returncode
+                remaining=deadline-time.monotonic()
+                if remaining<=0:raise subprocess.TimeoutExpired(command,seconds)
+                time.sleep(min(.05,remaining))
         try:
-            code=p.wait(timeout=seconds)
+            code=wait_until(start+seconds)
         except (subprocess.TimeoutExpired,KeyboardInterrupt):
-            os.killpg(p.pid,signal.SIGTERM)
-            try:p.wait(timeout=10)
+            try:os.killpg(p.pid,signal.SIGTERM)
+            except ProcessLookupError:pass
+            try:wait_until(time.monotonic()+10)
             except subprocess.TimeoutExpired:
-                os.killpg(p.pid,signal.SIGKILL);p.wait()
+                try:os.killpg(p.pid,signal.SIGKILL)
+                except ProcessLookupError:pass
+                _,status,usage=os.wait4(p.pid,0)
+                p.returncode=os.waitstatus_to_exitcode(status)
             code=124
-    return {'exit_code':code,'status':'pass' if code==0 else 'timeout' if code==124 else 'fail','seconds':round(time.monotonic()-start,3)}
+    row={'exit_code':code,'status':'pass' if code==0 else 'timeout' if code==124 else 'fail','seconds':round(time.monotonic()-start,3)}
+    if usage is not None:
+        row.update(cpu_user_seconds=round(usage.ru_utime,3),cpu_system_seconds=round(usage.ru_stime,3),maxrss_kib=usage.ru_maxrss)
+    return row
 
 
 def extract_source(commit,work):
@@ -254,8 +279,11 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
             env=os.environ.copy()
             # Only the declared first experiment task may load/save a resumable state.
             env.pop('ORTHOGRAPHY_CHECKPOINT',None)
+            env.pop('ORTHOGRAPHY_CHECKPOINT_MIRROR',None)
             if can_resume and i==0:
                 env.update(ORTHOGRAPHY_CHECKPOINT=str(cp_path),ORTHOGRAPHY_SOURCE_COMMIT=commit,ORTHOGRAPHY_REQUEST_SHA256=manifest['request_sha256'],ORTHOGRAPHY_SHARD=shard,ORTHOGRAPHY_TASK=str(i))
+                if env.get('ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT'):
+                    env['ORTHOGRAPHY_CHECKPOINT_MIRROR']=str(Path(env['ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT']).resolve()/run_key/shard/'checkpoint.bin')
             row.update(execute(cmd,work,log,s['timeout_seconds'],env=env))
             after=snapshot(work)
             changed={p for p in original.keys()|after.keys() if original.get(p)!=after.get(p)}
@@ -291,7 +319,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plan',action='store_true');p.add_argument('--validate-only',action='store_true')
-    p.add_argument('--shard');p.add_argument('--all',action='store_true');p.add_argument('--resume-from',type=Path);p.add_argument('--output',type=Path);p.add_argument('--scratch',type=Path);p.add_argument('--run-key')
+    p.add_argument('--shard');p.add_argument('--all',action='store_true');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--resume-from',type=Path);p.add_argument('--output',type=Path);p.add_argument('--scratch',type=Path);p.add_argument('--run-key')
     a=p.parse_args();request,reg,exp,plan=read_plan()
     if a.plan or a.validate_only:
         commit=check_source() if a.plan else None
@@ -309,10 +337,12 @@ def main():
     if a.shard:
         if a.shard not in jobs:raise ValueError('unknown shard')
         return run_shard(request,a.shard,jobs[a.shard],output,scratch,commit,run_key,a.resume_from)
-    failed=False
-    for name,steps in reg.items():failed=bool(run_shard(request,name,steps,output,scratch,commit,run_key)) or failed
-    if not failed:
-        for name,steps in exp.items():failed=bool(run_shard(request,name,steps,output,scratch,commit,run_key,a.resume_from)) or failed
+    def batch(entries, resume=None):
+        with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+            futures=[pool.submit(run_shard,request,name,steps,output,scratch,commit,run_key,resume) for name,steps in entries.items()]
+            return any([bool(f.result()) for f in futures])
+    failed=batch(reg)
+    if not failed:failed=batch(exp,a.resume_from)
     return int(failed)
 
 

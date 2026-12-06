@@ -24,12 +24,15 @@ jobs:
     if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == 'self-hosted' || (vars.ORTHOGRAPHY_BACKEND == 'hosted' && vars.ORTHOGRAPHY_HOSTED_FREE_ONLY == 'true'))
     runs-on: ${{ fromJSON(vars.ORTHOGRAPHY_BACKEND == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 5
+    permissions:
+      contents: write
     outputs:
       regressions: ${{ steps.plan.outputs.regressions }}
       experiments: ${{ steps.plan.outputs.experiments }}
       has_experiments: ${{ steps.plan.outputs.has_experiments }}
       backend: ${{ steps.backend.outputs.backend }}
       reuse: ${{ steps.existing.outputs.reuse }}
+      lease: ${{ steps.claim.outputs.lease }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -47,7 +50,7 @@ jobs:
       - name: Resolve existing evidence
         id: existing
         env:
-          REUSE: ${{ github.event_name == 'workflow_dispatch' && inputs.reuse_existing && inputs.resume_run_key == '' }}
+          REUSE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_existing && inputs.resume_run_key == '') }}
           GH_TOKEN: ${{ github.token }}
           RESUME: ${{ inputs.resume_run_key }}
         shell: bash
@@ -70,6 +73,18 @@ jobs:
           else
             echo 'reuse=false' >> "$GITHUB_OUTPUT"
           fi
+      - name: Claim exact committed request (no concurrent local worker)
+        id: claim
+        if: steps.existing.outputs.reuse != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKEND: ${{ steps.backend.outputs.backend }}
+        shell: bash
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          python3 ci/lease.py acquire "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$BACKEND"
   regression:
     needs: plan
     if: needs.plan.outputs.reuse != 'true'
@@ -137,3 +152,8 @@ jobs:
           mkdir -p "$collected"
           python3 ci/transport.py "$collected" "$key"
           python3 ci/publish.py --source "$collected" --run-key "$key"
+      - name: Release successful request claim
+        if: success()
+        env:
+          CLAIM: ${{ needs.plan.outputs.lease }}
+        run: python3 ci/lease.py release "$CLAIM"
