@@ -17,7 +17,11 @@ def verify(rows=None):
     rows=read() if rows is None else rows
     for name,digest in rows.items():
         p=ROOT/safe_rel(name)
-        if p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(ROOT) or sha(p)!=digest:raise ValueError('frozen fixture changed: '+name)
+        if p.is_symlink():raise ValueError('frozen fixture symlink: '+name)
+        if not p.is_file():raise ValueError('frozen fixture missing or nonregular: '+name)
+        if not p.resolve().is_relative_to(ROOT):raise ValueError('frozen fixture outside root: '+name)
+        actual=sha(p)
+        if actual!=digest:raise ValueError(f'frozen fixture changed: {name}; expected sha256={digest}; observed sha256={actual}; bytes={p.stat().st_size}')
     return rows
 
 
