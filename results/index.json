@@ -1,0 +1,43 @@
+{
+  "schema": 2,
+  "source_commit": "6af330b603b30c794713e89b2a2612527bc1869b",
+  "request_id": "infra-matrix-recovery-v1",
+  "request_sha256": "dafa40a794e3e5a6dd3571c06972687454840ce61ea25b61d70dbcf7329df2d5",
+  "run_key": "47679681773-1",
+  "status": "incomplete-or-failed",
+  "release_qualified": false,
+  "shards": {
+    "development-core": {
+      "status": "assertions-completed",
+      "steps": 1,
+      "files": 1,
+      "manifest_sha256": "15a78ec8596f51d82ae7fba258d500e4f4a8aa309098d2c1649e4634762a6750",
+      "origin_run_key": "47679681773-1",
+      "inherited": false
+    },
+    "fixture-complete": {
+      "status": "completed-unqualified",
+      "steps": 1,
+      "files": 2,
+      "manifest_sha256": "07c07bdd7ea5dd40a189f171a1becb39688d90bbe42cea651266fa5f6fbccc0f",
+      "origin_run_key": "47679681773-1",
+      "inherited": false
+    },
+    "fixture-checkpoint": {
+      "status": "checkpointed",
+      "steps": 1,
+      "files": 2,
+      "manifest_sha256": "07f3739deed18f3fa3552ff45eff46e59514255dd98cc7cc7fcd6d4d7d100dfe",
+      "origin_run_key": "47679681773-1",
+      "inherited": false
+    }
+  },
+  "unexpected_entries": [],
+  "inherited_shards": [],
+  "fresh_shards": [
+    "development-core",
+    "fixture-checkpoint",
+    "fixture-complete"
+  ],
+  "derived_reports": []
+}
