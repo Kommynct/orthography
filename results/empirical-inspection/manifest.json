@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "source_commit": "9d8954a4fc91b9c5a5b71745d42ae0a43b7dd724",
+  "request_id": "phase118-empirical-inspection-v1",
+  "request_sha256": "c5fc5386c256ae5b391390bc06374f5a8d2eeaa6c1d63197ad8667cc2ab3cc58",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47716959130-1",
+  "shard": "empirical-inspection",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "completed-unqualified",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "phase118/empirical_inspection.py",
+      "args": [],
+      "timeout_seconds": 120,
+      "evidence": "experiment",
+      "log": "00-empirical_inspection.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.159,
+      "cpu_user_seconds": 0.177,
+      "cpu_system_seconds": 0.019,
+      "maxrss_kib": 36796,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-empirical_inspection.log",
+      "bytes": 46,
+      "sha256": "548225a40c860efdd4acbb498865269e6f561f304ef5a7390aef35463eadac0c"
+    },
+    {
+      "path": "generated/empirical-inspection.json",
+      "bytes": 11129,
+      "sha256": "a4062808ec01eef4fe32408b622141457341d695f9acf365839dfe4caf9c2529"
+    }
+  ]
+}
