@@ -1,20 +1,7 @@
 {
-  "request_id": "phase112-kernet2-human-v1",
-  "suite": "quick",
-  "runtime": "locked",
-  "max_runner_minutes": 60,
-  "stage": "observer",
-  "hypothesis": "H111-positive-recognition",
-  "experiments": [
-    {
-      "id": "kernet2-human",
-      "steps": [
-        {
-          "script": "phase112/kernet2_human.py",
-          "args": [],
-          "timeout_seconds": 180
-        }
-      ]
-    }
-  ]
+  "request_id": "idle",
+  "suite": "development",
+  "runtime": "stdlib",
+  "max_runner_minutes": 20,
+  "experiments": []
 }
