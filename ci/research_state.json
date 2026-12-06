@@ -6,7 +6,7 @@
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Phase110 structural and physical tests retained. Phase111 audit demonstrates mere positive or noise-normalized template margins do not explain the visibly poor geometry. Positive recognizability objective, structural feature survival, independent review and expanded specificity remain unresolved. Published ShapeComp stored output audit reproduces strong global correlations but exposes nearest-rival approximation error at alphabet size. Fresh inference, native topology and independent human validation pending.",
+      "reason": "Phase110 structural and physical tests retained. Phase111 audit demonstrates mere positive or noise-normalized template margins do not explain the visibly poor geometry. Positive recognizability objective, structural feature survival, independent review and expanded specificity remain unresolved. Published ShapeComp stored output audit reproduces strong global correlations but exposes nearest-rival approximation error at alphabet size. Fresh inference, native topology and independent human validation pending. Original KerNet2 fresh forward implementation agrees with independent NumPy within 2.4e-7 but differs from stored outputs; strong original human ratings r=-.891, independent simple symbol nearest-rival 1/10, direct hole-preserving input at chance. Not admitted.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -45,12 +45,15 @@
         "phase111/human-shape-evidence-v1.json",
         "phase111/ACQUISITION_STATUS.md",
         "phase111/SHAPECOMP_REFERENCE_REPORT.md",
-        "phase111/shapecomp-audit-evidence.zip"
+        "phase111/shapecomp-audit-evidence.zip",
+        "phase112/GEOMETRY_OBSERVER_REPORT.md",
+        "phase112/KERNET2_FRESH_PROTOCOL.md",
+        "phase112/KERNET2_HUMAN_PROTOCOL.md"
       ]
     },
     "solver": {
       "status": "blocked",
-      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved.",
+      "reason": "Phase110 contour solver verified on 3/4 blocks but visual rejection. Phase111 target fitting exposes XOR/intersection and radial contour optimization bias; Boolean improves junction reachability but loop topology and fragments still fail. No production synthesis or solver gate pass. Phase112 signed-region exchange improves matched recovery IoU .890425 to .974490; 10/12 correct topology, excessive boundary vertices remain, joint block tested only on non-perceptual toy. Full calibrated joint objective, independent native/export, robust feature constraints and restart remain unresolved. Multishift geometry and compensated local topology transactions recover 15/16 exact target topologies, one fragmented branch remains. No curve/export/full-count certification.",
       "evidence": [
         "phase109/REPORT.md",
         "PHASE109_START_HERE.md",
@@ -66,7 +69,9 @@
         "phase112/REPORT.md",
         "phase112/SIGNED_REGION_PROTOCOL.md",
         "phase112/BLOCK_EXCHANGE_PROTOCOL.md",
-        "phase112/signed-region-evidence.zip"
+        "phase112/signed-region-evidence.zip",
+        "phase112/GEOMETRY_OBSERVER_REPORT.md",
+        "phase112/subpixel-edit-evidence.zip"
       ]
     },
     "candidate": {
@@ -88,11 +93,11 @@
   "next_actions": [
     {
       "hypothesis": "H112-region-exchange",
-      "reason": "Develop topology-correct signed surgery and adaptive boundary refitting, curved controls, exact native/export, full-set restart and independent merit. Preserve all failures; no artificial area/complexity reward or synthesis before gates."
+      "reason": "15/16 exact topology after multishift and compensated local edits; one fragmented branch remains. Continue adaptive line/cubic refitting and native/export checks. User authorization needed to separate nonqualifying actual 36-way diagnostic construction from production synthesis under AGENTS; no gate relaxation."
     },
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Acquisitions and stored ShapeComp reference audit complete. Reproduce fresh KerNet2 inference with exact original contour preprocessing and verified weights, then test native topology and independent unfamiliar-shape human judgments; investigate physical acuity and crowding separately. See phase111/SHAPECOMP_REFERENCE_REPORT.md. No gate promotion."
+      "reason": "Original KerNet2 fresh execution and independent human transfer completed. Does not transfer to simple glyph-like sets as a sole observer; retain comparator only. Next Watson–Ahumada, Freeman–Simoncelli and independent structural human-data validation. See phase112/GEOMETRY_OBSERVER_REPORT.md."
     },
     {
       "hypothesis": "H110-integration",
