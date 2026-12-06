@@ -1,0 +1,8977 @@
+{
+  "scope": "four-identity fixed-topology fixture, not production synthesis",
+  "protocol": [
+    [
+      "sample",
+      4,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "sample",
+      8,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        0.125,
+        0.0
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        0.0,
+        0.125
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        0.125,
+        0.125
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        -0.125,
+        -0.125
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        0.25,
+        0.0
+      ]
+    ],
+    [
+      "sample",
+      16,
+      [
+        0.0,
+        0.25
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        0.125,
+        0.0
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        0.0,
+        0.125
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        0.125,
+        0.125
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        -0.125,
+        -0.125
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        0.25,
+        0.0
+      ]
+    ],
+    [
+      "polygon_area",
+      null,
+      [
+        0.0,
+        0.25
+      ]
+    ]
+  ],
+  "baseline": {
+    "maximum": 0.1357912224976041,
+    "squared_positive": 0.030408791353814524,
+    "violations": {
+      "cluster/whole_ink/3": {
+        "residual": 0.03673256746577569,
+        "case": 6
+      },
+      "pair/shared_path/1/2": {
+        "residual": 0.10279609166560566,
+        "case": 4
+      },
+      "pair/shared_path/1/3": {
+        "residual": 0.007295016934136367,
+        "case": 11
+      },
+      "cluster/shared_path/3": {
+        "residual": 0.1357912224976041,
+        "case": 8
+      }
+    },
+    "condition_maxima": [
+      0.014925579995630267,
+      0.03252027017347037,
+      0.030425800236893563,
+      0.0660784001438266,
+      0.11565022464873476,
+      0.05866819938579049,
+      0.10296585836014072,
+      0.07439089001909238,
+      0.1357912224976041,
+      0.031724985081335255,
+      0.052914093463465095,
+      0.12286840909006536,
+      0.05866819938579049,
+      0.10296585836014072,
+      0.07439089001909238,
+      0.1299001323231188
+    ]
+  },
+  "current": {
+    "maximum": 0.1357912224976041,
+    "squared_positive": 0.030408791353814524,
+    "violations": {
+      "cluster/whole_ink/3": {
+        "residual": 0.03673256746577569,
+        "case": 6
+      },
+      "pair/shared_path/1/2": {
+        "residual": 0.10279609166560566,
+        "case": 4
+      },
+      "pair/shared_path/1/3": {
+        "residual": 0.007295016934136367,
+        "case": 11
+      },
+      "cluster/shared_path/3": {
+        "residual": 0.1357912224976041,
+        "case": 8
+      }
+    },
+    "condition_maxima": [
+      0.014925579995630267,
+      0.03252027017347037,
+      0.030425800236893563,
+      0.0660784001438266,
+      0.11565022464873476,
+      0.05866819938579049,
+      0.10296585836014072,
+      0.07439089001909238,
+      0.1357912224976041,
+      0.031724985081335255,
+      0.052914093463465095,
+      0.12286840909006536,
+      0.05866819938579049,
+      0.10296585836014072,
+      0.07439089001909238,
+      0.1299001323231188
+    ]
+  },
+  "conditions_evaluated": 46,
+  "evaluations": 9,
+  "baseline_witnesses": [
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        2,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/3": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_path/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        5,
+        5
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_path/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    }
+  ],
+  "current_witnesses": [
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        2,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/3": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_path/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        5,
+        5
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        3,
+        8
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_path/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        6,
+        6
+      ],
+      "optical/2.5/global/1/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "cluster/whole_ink/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/whole_skeleton/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/shared_path/3": [
+        1,
+        2,
+        3
+      ],
+      "cluster/enclosing_core/3": [
+        0,
+        1,
+        2
+      ],
+      "cluster/shared_enclosure_mass/3": [
+        0,
+        1,
+        2
+      ],
+      "optical/1.2/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/1.2/global/0/2": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/0/3": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "optical/1.2/global/1/2": [
+        1,
+        1,
+        6,
+        6
+      ],
+      "optical/1.2/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/1.2/global/2/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/0": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/1.2/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/1.2/center/0/1": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/0/2": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/1.2/center/1/2": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "optical/1.2/center/1/3": [
+        1,
+        1,
+        1,
+        6
+      ],
+      "optical/1.2/center/2/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blank/1.2/center/2": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "blank/1.2/center/3": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "optical/2.5/global/0/1": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "optical/2.5/global/0/2": [
+        3,
+        3,
+        1,
+        6
+      ],
+      "optical/2.5/global/0/3": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/global/1/2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/1/3": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "optical/2.5/global/2/3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "blank/2.5/global/0": [
+        1,
+        1,
+        7,
+        7
+      ],
+      "blank/2.5/global/1": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "blank/2.5/global/2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "blank/2.5/global/3": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "optical/2.5/center/0/1": [
+        2,
+        1,
+        1,
+        6
+      ],
+      "optical/2.5/center/0/2": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/0/3": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "optical/2.5/center/1/2": [
+        2,
+        1,
+        4,
+        6
+      ],
+      "optical/2.5/center/1/3": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "optical/2.5/center/2/3": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "blank/2.5/center/0": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/1": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "blank/2.5/center/2": [
+        1,
+        1,
+        8,
+        0
+      ],
+      "blank/2.5/center/3": [
+        1,
+        1,
+        3,
+        0
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "trial": 0,
+      "radius": 0.06,
+      "direction_norms": [
+        0.4807727322312211,
+        0.5078367703386649,
+        0.4004247631812047,
+        0.5921312385495268
+      ],
+      "accepted": false,
+      "seconds": 0.7651574829997116,
+      "reason": "envelope regression",
+      "case": 8,
+      "constraint": "cluster/shared_path/3",
+      "value": 0.19781593481699633,
+      "ceiling": 0.1357912224976041,
+      "checked_conditions": 1,
+      "witness": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "trial": 1,
+      "radius": 0.12,
+      "direction_norms": [
+        0.4709547715384499,
+        0.58907473400638,
+        0.4813118910257783,
+        0.446689404931064
+      ],
+      "accepted": false,
+      "seconds": 2.0487315459995443,
+      "reason": "envelope regression",
+      "case": 11,
+      "constraint": "pair/shared_path/1/3",
+      "value": 0.008307267177603661,
+      "ceiling": 0.007295016934136367,
+      "checked_conditions": 3,
+      "witness": null
+    },
+    {
+      "trial": 2,
+      "radius": 0.24,
+      "direction_norms": [
+        0.30354491729622946,
+        0.5242927613220228,
+        0.514056340980198,
+        0.6072262032447248
+      ],
+      "accepted": false,
+      "seconds": 3.2123879420005323,
+      "reason": "envelope regression",
+      "case": 6,
+      "constraint": "pair/whole_skeleton/0/3",
+      "value": 0.11111111111104366,
+      "ceiling": 0.0,
+      "checked_conditions": 5,
+      "witness": null
+    },
+    {
+      "trial": 3,
+      "radius": 0.48,
+      "direction_norms": [
+        0.6065636217057151,
+        0.4372461049253273,
+        0.5587765451262544,
+        0.3586993018778304
+      ],
+      "accepted": false,
+      "seconds": 1.947603111000717,
+      "reason": "envelope regression",
+      "case": 11,
+      "constraint": "cluster/whole_skeleton/3",
+      "value": 0.014426978619932251,
+      "ceiling": 0.0,
+      "checked_conditions": 3,
+      "witness": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "trial": 4,
+      "radius": 0.06,
+      "direction_norms": [
+        0.44518399112208895,
+        0.56039835363928,
+        0.5041242370316017,
+        0.4833463074487047
+      ],
+      "accepted": false,
+      "seconds": 5.74510640400058,
+      "reason": "envelope regression",
+      "case": 3,
+      "constraint": "cluster/shared_path/3",
+      "value": 0.14780044882837928,
+      "ceiling": 0.1357912224976041,
+      "checked_conditions": 9,
+      "witness": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "trial": 5,
+      "radius": 0.12,
+      "direction_norms": [
+        0.42287691550760576,
+        0.5724813233403341,
+        0.5061371948415624,
+        0.4870989517081591
+      ],
+      "accepted": false,
+      "seconds": 0.7420017249996818,
+      "reason": "envelope regression",
+      "case": 8,
+      "constraint": "cluster/shared_path/3",
+      "value": 0.25,
+      "ceiling": 0.1357912224976041,
+      "checked_conditions": 1,
+      "witness": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "trial": 6,
+      "radius": 0.24,
+      "direction_norms": [
+        0.594740568737004,
+        0.4371978724313735,
+        0.4639771620980959,
+        0.4897620537477999
+      ],
+      "accepted": false,
+      "seconds": 0.7543415790005383,
+      "reason": "envelope regression",
+      "case": 8,
+      "constraint": "cluster/shared_path/3",
+      "value": 0.153759692581507,
+      "ceiling": 0.1357912224976041,
+      "checked_conditions": 1,
+      "witness": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "trial": 7,
+      "radius": 0.48,
+      "direction_norms": [
+        0.5560251031827494,
+        0.5246914935774287,
+        0.4261148591500163,
+        0.4836952015574083
+      ],
+      "accepted": false,
+      "seconds": 4.314740261999759,
+      "reason": "envelope regression",
+      "case": 7,
+      "constraint": "pair/shared_path/1/2",
+      "value": 0.10493429890270822,
+      "ceiling": 0.10279609166560566,
+      "checked_conditions": 7,
+      "witness": null
+    }
+  ],
+  "fingerprint": {
+    "source": {
+      "phase104/restore_joint.py": "466e6782b34d7ffc7bf0bf89497db7497db597da64d98ab7300c3d7e1ed09707",
+      "phase104/fast_native.py": "dc7820ebffe884648ab91e7119a21e2db78e436b7ad92100f1201ac881b18236",
+      "phase102/native_solver.py": "eb76116cfbb140101d6b7271eb00b5891faade9e49f593fed780889f9a02f30b",
+      "phase102/path_witness.py": "3d448e6bbfe969f0a2edf8b17eb3867789735fdfd107669e4edb5306821668ef",
+      "phase101/continuation.py": "59da67c954fa3b1d0ac86ab5e75d782e6afaaaad34c274c323bb78e4f6851bb1",
+      "phase100/joint_graph.py": "59ec743e8ba92946290115683103a9e7f1d3a830ca18a90bf3d6266356c5a490",
+      "phase100/gate.py": "f14eaccb7b03118bc6cbbefaf2155e29180a11707f4bb52a30d1a67577e652c0",
+      "phase100/observer.py": "457a7bd0e5776db5113978cc55de46cd567ffeaf51b1635af2edb0b356ad15dc",
+      "phase100/family.py": "d0fd116ba89811e8df93d7d7601246838538a2419caf570774a56e1f9cc1b51d",
+      "phase100/context.py": "bf8e8af7521f93f913056c06bc3834722f5d9a17b1f898ea0420e503bf433b83",
+      "phase100/test_overhaul.py": "61d689227e552549d2b54fd8233fa5d0645d5cb0607aad7c7090660f18452403",
+      "phase97/latent.py": "742105d9ad87e8c374d741e21e9b36322568c98069a217c9cc007ef40600deb1",
+      "phase105/raster_stability.py": "4c84378b34daf62bd0a6d8b452ec121cd6a1dcf12f50855e0a573a7d4a126151",
+      "phase105/sampling_guard.py": "57b7ad04944ff1964d09c26d0e9817b4b0d2bef9b1b1137630fc825e54ea47b2",
+      "phase106/envelope.py": "bd4c8677d8c9201ad0921218f1084fe6291ae95882ed08d67347b81ae77b8f30",
+      "phase106/polygon_coverage.py": "7ac33075da08c290f326c08b85e577cde36ad035d7254d49f8140376dcb94a7d"
+    },
+    "policy": {
+      "pair_caps": "(0.9, 0.9, 0.9, 0.9, 0.9)",
+      "load_caps": "(3.6, 3.6, 3.6, 3.6, 3.6)",
+      "cluster_caps": "({3: 0.8}, {3: 0.8}, {3: 0.8}, {3: 0.8}, {3: 0.8})",
+      "optical_floors": "{(1.2, 'global'): (0.01, 0.02), (1.2, 'center'): (0.01, 0.02), (2.5, 'global'): (0.01, 0.02), (2.5, 'center'): (0.01, 0.02)}",
+      "peak_floors": "(0.8, 0.6, 0.3, 0.1)",
+      "area_floor": "4.0",
+      "export_tolerance": "0.01"
+    },
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.10.0+cpu",
+      "scikit-image": "0.26.0",
+      "shapely": "2.1.2"
+    }
+  },
+  "production_qualified": false,
+  "continuous_phase_certified": false,
+  "all_conditions_feasible": false
+}

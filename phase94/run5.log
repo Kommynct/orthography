@@ -1,0 +1,21 @@
+[1, 0.702068, 20.049245, 0.12352068753077894, 30, 507] violations 191
+[6, 0.341363, 1.054959, 0.02809312984614394, 15, 2077] violations 49
+[11, 0.163057, 0.190679, 0.02890498843516577, 2, 3074] violations 35
+[16, 0.163057, 0.146569, 0.02699872451176584, 4, 3971] violations 31
+[21, 0.163057, 0.132884, 0.02272601762568746, 5, 4867] violations 29
+[26, 0.163057, 0.115872, 0.019819163994298894, 1, 5734] violations 24
+[31, 0.131466, 0.067474, 0.014526058503169431, 6, 6558] violations 18
+[36, 0.109879, 0.045807, 0.01035009269111209, 2, 7333] violations 17
+[41, 0.035936, 0.004958, 0.010780679229008966, 14, 7931] violations 9
+[42, 0.027927, 0.003744, 0.01000335289273166, 16, 8026] violations 9
+Traceback (most recent call last):
+  File "/mnt/data/phase92_work/phase94/synth94e.py", line 57, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--seed',type=int,default=94005);p.add_argument('--rounds',type=int,default=42);p.add_argument('--export',type=Q.Path);a=p.parse_args();Q.export(a.export) if a.export else Q.main(a.seed,a.rounds)
+                                                                                                                                                                                                                           ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/data/phase92_work/phase94/synth94.py", line 216, in main
+    save(rounds);export(out)
+                 ~~~~~~^^^^^
+  File "/mnt/data/phase92_work/phase94/synth94.py", line 226, in export
+    if chosen is None:raise RuntimeError((c,top))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('9', [1, 0])

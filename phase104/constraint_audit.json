@@ -1,0 +1,165 @@
+{
+  "scope": "four synthetic identities, no alphabet generation",
+  "plateau": {
+    "first_step": 0.0,
+    "second_step": 0.2,
+    "maximum_before": 0.1,
+    "maximum_after": 0.1,
+    "positive_sum_before": 0.19,
+    "positive_sum_after": 0.1,
+    "scope": "Demonstrated LP tie defect, not proof of a plateau in the saved native trajectory."
+  },
+  "native": {
+    "initial_residual_maximum_error": 0.0,
+    "checkpoint_residual_maximum_error": 0.0,
+    "constraints_per_state": 115,
+    "initial_live_continuous_dimensions_per_identity": 18,
+    "initial_probed_dimensions_per_identity": 45,
+    "initial_degree": [
+      [
+        1,
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        3,
+        0
+      ]
+    ],
+    "perturbed_native_noop_parameters": 108,
+    "noop_parameter_perturbation": 0.25,
+    "noop_exact_legacy_and_anchored_residual_parity": true,
+    "parameter_changes_by_identity": {
+      "xy": [
+        1.1006361796706485,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": [
+        0.9529428104561156,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bend": [
+        1.9058856209122312,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": [
+        0.7782673062643709,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "smooth": [
+        0.5507267925205745,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "edge": [
+        4.4136685516930525,
+        5.814277270189323,
+        4.491550444901697,
+        4.520809980326658
+      ]
+    },
+    "remaining_positive_constraints": [
+      {
+        "key": "cluster/shared_path/3",
+        "initial": 0.25,
+        "current": 0.17432360751445142
+      },
+      {
+        "key": "pair/shared_path/0/1",
+        "initial": 0.11111111111111116,
+        "current": 0.09687902849214813
+      },
+      {
+        "key": "optical/2.5/center/0/1",
+        "initial": -0.5335920428289462,
+        "current": 0.09652444298799878
+      },
+      {
+        "key": "cluster/whole_ink/3",
+        "initial": 0.06825336056497622,
+        "current": 0.07098604660779184
+      },
+      {
+        "key": "pair/shared_path/1/3",
+        "initial": 0.055362677595034215,
+        "current": 0.035620762051066235
+      },
+      {
+        "key": "pair/shared_path/1/2",
+        "initial": 0.11111111111111116,
+        "current": 0.02522813025004833
+      },
+      {
+        "key": "cluster/whole_skeleton/3",
+        "initial": 0.11364339330231199,
+        "current": 0.02425572697909728
+      }
+    ],
+    "checkpoint_fields": [
+      "current",
+      "initial",
+      "keys",
+      "parameters",
+      "round",
+      "seed"
+    ],
+    "missing_resume_state": [
+      "random_generator_state",
+      "next_radius",
+      "initial_parameters",
+      "evaluation_count",
+      "history",
+      "policy_fingerprint",
+      "source_fingerprint"
+    ],
+    "load_cap": {
+      "identities": 4,
+      "maximum_possible_sum": 3.0,
+      "configured_cap": 3.6,
+      "maximum_possible_residual": -0.16666666666666674,
+      "constraint_cannot_bind_in_this_fixture": true,
+      "redundant_given_pair_caps_for_every_positive_identity_count": true,
+      "proof": "Each feasible pair score is <=0.9, so sum_j(score_ij**4) <= (n-1)*0.9**4 < n*0.9.",
+      "36_identity_feasible_pair_upper_bound": 22.9635,
+      "36_identity_load_cap": 32.4
+    }
+  },
+  "source_sha256": {
+    "phase100/gate.py": "f14eaccb7b03118bc6cbbefaf2155e29180a11707f4bb52a30d1a67577e652c0",
+    "phase100/joint_graph.py": "59ec743e8ba92946290115683103a9e7f1d3a830ca18a90bf3d6266356c5a490",
+    "phase101/continuation.py": "59da67c954fa3b1d0ac86ab5e75d782e6afaaaad34c274c323bb78e4f6851bb1",
+    "phase101/restoration.py": "41bcf05ac8db2fcbd123b885b955a1a66f8b47a0670a1ff6b61c1db8351d4cfa",
+    "phase102/native_solver.py": "eb76116cfbb140101d6b7271eb00b5891faade9e49f593fed780889f9a02f30b",
+    "phase103/restore_native.py": "fdb763d039bc4204433c64e31e5181e947133e51e34a4270d586413b6c13d7aa",
+    "phase103/native_checkpoint.npz": "61b5c251d85e71c3c93e04dcb6b1fc38dbc5174bc8cd43f8ca2cf16d95639a37"
+  },
+  "release_qualified": false
+}

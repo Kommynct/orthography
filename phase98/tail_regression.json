@@ -1,0 +1,309 @@
+{
+  "version": "raw-lower-tail-v1",
+  "channels": {
+    "pixel": {
+      "minimum": 0.08935725688934326,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "skeleton_chamfer": {
+      "minimum": 0.05980874225497246,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "skeleton_assignment": {
+      "minimum": 0.08191759884357452,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "contour_chamfer": {
+      "minimum": 0.016044126823544502,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "long_subpath": {
+      "minimum": 0.021658585433338387,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "skeletal_shape_context": {
+      "minimum": 0.06561699509620667,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "counter_correspondence": {
+      "minimum": 0.019697153940796852,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "shared_path_mass": {
+      "minimum": 0.05173119436558915,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "shared_min_path_mass": {
+      "minimum": 0.05759002907991162,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "shared_partial_path": {
+      "minimum": 0.034654366462661734,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "shared_bend_relation": {
+      "minimum": 0.015196894877816391,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    },
+    "shared_three_arm_relation": {
+      "minimum": 0.13239930740977002,
+      "tail_monotonic_steps": 1000,
+      "full_domain_monotonic_steps": 10000
+    }
+  },
+  "checkpoints": {
+    "97001": {
+      "previously_saturated": 3,
+      "distinct_tail_costs": 3,
+      "improvements_detected": 3,
+      "old_worst": 1.0,
+      "new_worst": 1.7747117517704956,
+      "pairs": [
+        {
+          "pair": "fl",
+          "old": 1.0,
+          "new": 1.5251386978023087,
+          "after_half_tail_improvement": 1.2625693489011542
+        },
+        {
+          "pair": "fo",
+          "old": 1.0,
+          "new": 1.7747117517704956,
+          "after_half_tail_improvement": 1.3873558758852478
+        },
+        {
+          "pair": "lo",
+          "old": 1.0,
+          "new": 1.4566579987443278,
+          "after_half_tail_improvement": 1.228328999372164
+        }
+      ]
+    },
+    "97002": {
+      "previously_saturated": 10,
+      "distinct_tail_costs": 10,
+      "improvements_detected": 10,
+      "old_worst": 1.0,
+      "new_worst": 1.6004554372149555,
+      "pairs": [
+        {
+          "pair": "ho",
+          "old": 1.0,
+          "new": 1.1596527330531743,
+          "after_half_tail_improvement": 1.0798263665265873
+        },
+        {
+          "pair": "hw",
+          "old": 1.0,
+          "new": 1.383519363885227,
+          "after_half_tail_improvement": 1.1917596819426135
+        },
+        {
+          "pair": "hz",
+          "old": 1.0,
+          "new": 1.3593904561735026,
+          "after_half_tail_improvement": 1.1796952280867514
+        },
+        {
+          "pair": "h9",
+          "old": 1.0,
+          "new": 1.6004554372149555,
+          "after_half_tail_improvement": 1.3002277186074778
+        },
+        {
+          "pair": "ow",
+          "old": 1.0,
+          "new": 1.1706285985095362,
+          "after_half_tail_improvement": 1.0853142992547682
+        },
+        {
+          "pair": "o9",
+          "old": 1.0,
+          "new": 1.014297550234217,
+          "after_half_tail_improvement": 1.0071487751171084
+        },
+        {
+          "pair": "vw",
+          "old": 1.0,
+          "new": 1.381038860104641,
+          "after_half_tail_improvement": 1.1905194300523205
+        },
+        {
+          "pair": "vz",
+          "old": 1.0,
+          "new": 1.044105446984143,
+          "after_half_tail_improvement": 1.0220527234920715
+        },
+        {
+          "pair": "wz",
+          "old": 1.0,
+          "new": 1.2568847260675304,
+          "after_half_tail_improvement": 1.1284423630337652
+        },
+        {
+          "pair": "z9",
+          "old": 1.0,
+          "new": 1.0229356638624407,
+          "after_half_tail_improvement": 1.0114678319312205
+        }
+      ]
+    },
+    "97003": {
+      "previously_saturated": 10,
+      "distinct_tail_costs": 10,
+      "improvements_detected": 10,
+      "old_worst": 1.0,
+      "new_worst": 1.9047855624691263,
+      "pairs": [
+        {
+          "pair": "bf",
+          "old": 1.0,
+          "new": 1.0064603808416595,
+          "after_half_tail_improvement": 1.0032301904208296
+        },
+        {
+          "pair": "b3",
+          "old": 1.0,
+          "new": 1.323108018554508,
+          "after_half_tail_improvement": 1.161554009277254
+        },
+        {
+          "pair": "b5",
+          "old": 1.0,
+          "new": 1.497326513541529,
+          "after_half_tail_improvement": 1.2486632567707645
+        },
+        {
+          "pair": "f3",
+          "old": 1.0,
+          "new": 1.1647796704193538,
+          "after_half_tail_improvement": 1.082389835209677
+        },
+        {
+          "pair": "f5",
+          "old": 1.0,
+          "new": 1.4292254105178044,
+          "after_half_tail_improvement": 1.2146127052589022
+        },
+        {
+          "pair": "hi",
+          "old": 1.0,
+          "new": 1.059895491257645,
+          "after_half_tail_improvement": 1.0299477456288226
+        },
+        {
+          "pair": "j3",
+          "old": 1.0,
+          "new": 1.2935832345320482,
+          "after_half_tail_improvement": 1.146791617266024
+        },
+        {
+          "pair": "j5",
+          "old": 1.0,
+          "new": 1.0138867485215375,
+          "after_half_tail_improvement": 1.0069433742607687
+        },
+        {
+          "pair": "r7",
+          "old": 1.0,
+          "new": 1.105928217714981,
+          "after_half_tail_improvement": 1.0529641088574906
+        },
+        {
+          "pair": "35",
+          "old": 1.0,
+          "new": 1.9047855624691263,
+          "after_half_tail_improvement": 1.4523927812345632
+        }
+      ]
+    }
+  },
+  "solver": {
+    "legacy": {
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "accepted": false,
+      "before": {
+        "worst_risk": 1.0,
+        "max_load": 35.0,
+        "mean_risk": 1.0,
+        "optical_min": [
+          1.0,
+          1.0
+        ],
+        "context": 0.0
+      },
+      "after": {
+        "worst_risk": 1.0,
+        "max_load": 35.0,
+        "mean_risk": 1.0,
+        "optical_min": [
+          1.0,
+          1.0
+        ],
+        "context": 0.0
+      },
+      "changed": 0,
+      "binary_variables": 36,
+      "pair_products": 630
+    },
+    "fixed": {
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "accepted": true,
+      "before": {
+        "worst_risk": 1.75,
+        "max_load": 61.25,
+        "mean_risk": 1.75,
+        "optical_min": [
+          1.0,
+          1.0
+        ],
+        "context": 0.0
+      },
+      "after": {
+        "worst_risk": 1.5,
+        "max_load": 52.5,
+        "mean_risk": 1.5,
+        "optical_min": [
+          1.0,
+          1.0
+        ],
+        "context": 0.0
+      },
+      "changed": 36,
+      "binary_variables": 36,
+      "pair_products": 630
+    }
+  },
+  "controls": {
+    "DejaVu_Sans_Mono": {
+      "old_flags": 217,
+      "new_flags": 217,
+      "max_absolute_cost_change": 1.1102230246251565e-16
+    },
+    "Liberation_Mono": {
+      "old_flags": 230,
+      "new_flags": 230,
+      "max_absolute_cost_change": 1.1102230246251565e-16
+    },
+    "Noto_Sans_Mono": {
+      "old_flags": 205,
+      "new_flags": 205,
+      "max_absolute_cost_change": 1.1102230246251565e-16
+    }
+  }
+}
