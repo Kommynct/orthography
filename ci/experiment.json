@@ -1,5 +1,5 @@
 {
-  "request_id": "phase111-observer-acquisition-v3",
+  "request_id": "phase111-shapecomp-reference-v1",
   "suite": "development",
   "runtime": "stdlib",
   "max_runner_minutes": 20,
@@ -7,10 +7,10 @@
   "hypothesis": "H111-positive-recognition",
   "experiments": [
     {
-      "id": "acquire-observer-indexes",
+      "id": "selective-shapecomp",
       "steps": [
         {
-          "script": "phase111/observer_acquisition.py",
+          "script": "phase111/selective_shapecomp.py",
           "args": [],
           "timeout_seconds": 120
         }
