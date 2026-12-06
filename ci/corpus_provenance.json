@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "redistribution": "unverified; private research only, never publish raw corpora or human records",
+  "sources": [
+    {
+      "id": "subtlex-uk",
+      "source": "user-provided SUBTLEX-UK_all.xlsx.zip",
+      "manifest": "orthography_phase24/corpus/report.json",
+      "instructions": "orthography_phase24/corpus/README.md",
+      "retained": "orthography_phase24/corpus/tokens.tsv.gz",
+      "license": "not independently verified",
+      "limits": "no cross-token or uppercase distribution; numeric counts absent"
+    },
+    {
+      "id": "bnc-numerals",
+      "source": "Woodin et al. https://osf.io/ze9vk/",
+      "manifest": "orthography_phase24/numeric_corpus/report.json",
+      "instructions": "orthography_phase24/numeric_corpus/README.md",
+      "retained": "orthography_phase24/numeric_corpus/tokens.tsv.gz",
+      "license": "not independently verified",
+      "limits": "observed written extracted numeral strings; historical year bias, separate strict/stripped counts"
+    },
+    {
+      "id": "external-observer-data",
+      "manifest": "source_manifest.json",
+      "license": "not independently verified",
+      "limits": "original uploads not all retained; no population inference from retrospective sessions"
+    }
+  ]
+}

@@ -72,7 +72,7 @@ def safe_rel(s):
 
 def read_plan(path=ROOT/'ci/experiment.json'):
     data = json.loads(path.read_text())
-    if not isinstance(data, dict) or set(data) != {'request_id','suite','max_runner_minutes','experiments'}:
+    if not isinstance(data, dict) or set(data) not in ({'request_id','suite','max_runner_minutes','experiments'}, {'request_id','suite','max_runner_minutes','experiments','stage','hypothesis'}):
         raise ValueError('invalid request fields')
     if not isinstance(data['request_id'],str) or not IDENT.fullmatch(data['request_id']):
         raise ValueError('invalid request id')
@@ -102,6 +102,8 @@ def read_plan(path=ROOT/'ci/experiment.json'):
                 raise ValueError('invalid arguments')
             if type(s['timeout_seconds']) is not int or not 1 <= s['timeout_seconds'] <= 7200:
                 raise ValueError('invalid step timeout')
+    from science import validate_request
+    validate_request(data)
     reg={k:SUITES[k] for k in (PROFILES[data['suite']])}
     exp={j['id']:[step(s['script'],s['timeout_seconds'],s['args'],evidence='experiment') for s in j['steps']] for j in jobs}
     def matrix(jobs):
@@ -245,6 +247,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
     out=output/shard;out.mkdir(parents=True,exist_ok=False)
     work=scratch/shard;work.parent.mkdir(parents=True,exist_ok=True)
     manifest={'schema':2,'source_commit':commit,'request_id':request['request_id'],'request_sha256':sha(ROOT/'ci/experiment.json'),
+              'stage':request.get('stage','regression-only'),'hypothesis':request.get('hypothesis'),
               'run_key':run_key,'shard':shard,'environment':None,'resumed_from':None,'status':'incomplete','release_qualified':False,'steps':[],'files':[]}
     def save():atomic_json(out/'manifest.json',manifest)
     save()

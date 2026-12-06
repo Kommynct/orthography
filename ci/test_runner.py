@@ -15,6 +15,7 @@ import metrics
 import transport
 import cache
 import lease
+import science
 
 
 class Contract(unittest.TestCase):
@@ -52,6 +53,15 @@ class Contract(unittest.TestCase):
         self.assertEqual(collect(m,'missing-log'),'invalid')
         (folder/manifest['steps'][0]['log']).write_text('altered\n')
         self.assertEqual(collect(manifest,'tamper'),'invalid')
+
+    def test_scientific_admission(self):
+        base={'request_id':'fixture','suite':'observer','max_runner_minutes':120,'experiments':[{'id':'witness','steps':[]}]}
+        science.validate_request({**base,'stage':'observer','hypothesis':'H110-graph'})
+        for stage,hypothesis in [('synthesis','H110-synthesis'),('observer','H110-synthesis'),('solver','missing')]:
+            with self.assertRaises(ValueError):
+                science.validate_request({**base,'stage':stage,'hypothesis':hypothesis})
+        with self.assertRaises(ValueError):science.validate_request(base)
+        self.assertEqual(science.load()[0]['qualification'],'none')
 
     def test_artifact_layouts(self):
         def fixture(folder, shard):

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "hypotheses": [
+    {
+      "id": "H110-graph",
+      "stage": "observer",
+      "status": "ready",
+      "statement": "Subdivision-tolerant coherent native graph and attachment correspondence exposes shared structure without penalizing all conventional motif reuse.",
+      "falsification": "Fails new held-out duplicate-family and distinct-control witnesses, or changes substantially under graph subdivision/representation alone.",
+      "inputs": [
+        "phase109/REPORT.md",
+        "phase109/attribution.py",
+        "history/LESSONS.md"
+      ],
+      "required_evidence": [
+        "preregistered held-out family split",
+        "native attachment witnesses",
+        "metamorphic subdivision tests",
+        "independent control specificity and worst-case misses"
+      ]
+    },
+    {
+      "id": "H110-attenuation",
+      "stage": "observer",
+      "status": "ready",
+      "statement": "Partial ink attenuation and positional uncertainty expose distinctions supported only by fragile marks.",
+      "falsification": "Misses held-out fragile distinctions or rejects genuinely discriminable controls; bound disagrees with independently enumerated small cases.",
+      "inputs": [
+        "PHASE109_START_HERE.md",
+        "phase109/REPORT.md"
+      ],
+      "required_evidence": [
+        "directional confusion and uncertainty",
+        "independent small-case parity",
+        "held-out control and adversarial results"
+      ]
+    },
+    {
+      "id": "H110-integration",
+      "stage": "solver",
+      "status": "ready",
+      "statement": "Independent validated constraints can guide joint construction and hardening instead of only auditing final outputs.",
+      "falsification": "Any hard constraint bypass, averaged residual concealment, initialization from old glyphs, or failed independent restart parity.",
+      "inputs": [
+        "phase109/REPORT.md",
+        "PHASE109_START_HERE.md"
+      ],
+      "required_evidence": [
+        "small solver counterexamples",
+        "full optimizer and RNG restart parity",
+        "constraint-by-constraint residuals",
+        "native feasibility witnesses"
+      ]
+    },
+    {
+      "id": "H110-synthesis",
+      "stage": "synthesis",
+      "status": "blocked",
+      "statement": "A fresh 36-identity alphabet is feasible under independently validated structural and perceptual constraints.",
+      "falsification": "Any observer or solver prerequisite failure, visually repetitive family, native hard-gate failure, fragile distinctions or inadequate contextual recognition.",
+      "inputs": [
+        "ci/protocols/acceptance-v1.json",
+        "phase109/REPORT.md"
+      ],
+      "required_evidence": [
+        "independent full regression profile",
+        "all 36 fresh identities",
+        "native programs and chart/specimen",
+        "actual advance",
+        "no qualification without further evidence"
+      ]
+    }
+  ]
+}
