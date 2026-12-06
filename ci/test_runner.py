@@ -12,6 +12,7 @@ import run
 import checkpoint
 import registry
 import metrics
+import transport
 
 
 class Contract(unittest.TestCase):
@@ -49,6 +50,33 @@ class Contract(unittest.TestCase):
         self.assertEqual(collect(m,'missing-log'),'invalid')
         (folder/manifest['steps'][0]['log']).write_text('altered\n')
         self.assertEqual(collect(manifest,'tamper'),'invalid')
+
+    def test_artifact_layouts(self):
+        def fixture(folder, shard):
+            folder.mkdir(parents=True)
+            (folder/'task.log').write_text('test-only output\n')
+            run.atomic_json(folder/'manifest.json', {'run_key':'fixture', 'shard':shard, 'files':run.inventory(folder)})
+        flat=self.root/'flat'
+        fixture(flat,'core')
+        original=(flat/'manifest.json').read_bytes()
+        transport.normalize(flat,'fixture',{'core'})
+        self.assertEqual((flat/'core'/'manifest.json').read_bytes(),original)
+        self.assertEqual(list(flat.iterdir()),[flat/'core'])
+        multiple=self.root/'multiple'
+        fixture(multiple/'research-fixture-core','core')
+        fixture(multiple/'research-fixture-structure','structure')
+        transport.normalize(multiple,'fixture',{'core','structure'})
+        self.assertEqual({p.name for p in multiple.iterdir()},{'core','structure'})
+        bad=self.root/'bad'
+        fixture(bad,'core')
+        (bad/'task.log').write_text('tampered')
+        with self.assertRaises(ValueError):
+            transport.normalize(bad,'fixture',{'core'})
+        duplicate=self.root/'duplicate'
+        fixture(duplicate/'research-fixture-core','core')
+        fixture(duplicate/'core','core')
+        with self.assertRaises(ValueError):
+            transport.normalize(duplicate,'fixture',{'core'})
 
     def test_timeout(self):
         log=self.root/'timeout.log'

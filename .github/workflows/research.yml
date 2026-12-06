@@ -1,5 +1,5 @@
 name: Orthography research
-run-name: Research ${{ github.sha }} (${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }})
+run-name: Research ${{ github.sha }} (${{ vars.ORTHOGRAPHY_BACKEND || 'local' }})
 on:
   push:
     branches: [main]
@@ -21,7 +21,7 @@ concurrency:
   queue: max
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted' || vars.ORTHOGRAPHY_BACKEND == 'self-hosted')
+    if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == 'self-hosted' || (vars.ORTHOGRAPHY_BACKEND == 'hosted' && vars.ORTHOGRAPHY_HOSTED_FREE_ONLY == 'true'))
     runs-on: ${{ fromJSON(vars.ORTHOGRAPHY_BACKEND == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 5
     outputs:
@@ -37,7 +37,7 @@ jobs:
       - name: Record backend
         id: backend
         env:
-          BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }}
+          BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'local' }}
         run: printf 'backend=%s\n' "$BACKEND" >> "$GITHUB_OUTPUT"
       - name: Validate plan and immutable historical source
         id: plan
@@ -135,7 +135,5 @@ jobs:
           key="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           collected="$RUNNER_TEMP/orthography-collected-$key"
           mkdir -p "$collected"
-          for entry in "$collected"/research-"$key"-*; do
-            if test -d "$entry"; then mv "$entry" "$collected/${entry##*research-$key-}"; fi
-          done
+          python3 ci/transport.py "$collected" "$key"
           python3 ci/publish.py --source "$collected" --run-key "$key"

@@ -15,9 +15,9 @@ Read `AGENTS.md`, `PROJECT_STATE.md`, the active phase continuation and report. 
 
 | Backend | Entry point |
 |---|---|
-| GitHub-hosted CPU | Actions: Orthography research; default backend |
+| GitHub-hosted CPU | Explicit free-only opt-in; see compute policy |
 | Dedicated self-hosted Linux | `ORTHOGRAPHY_BACKEND=self-hosted`; label `orthography`; set `ORTHOGRAPHY_PYTHON` |
-| Local / offline CPU or other approved machine | `ORTHOGRAPHY_BACKEND=local` to suppress hosted work; `nix-shell --run 'python ci/local.py --publish --reuse'` |
+| Local / offline CPU or other approved machine | Default; set `ORTHOGRAPHY_BACKEND=local` to suppress hosted work; `nix-shell --run 'python ci/local.py --publish --reuse'` |
 
 A local run can omit `--publish` and `--reuse` if disconnected. It preserves all evidence under `.ci-work/`. Publication can be done later without rerunning the experiment. A dedicated trusted checkout can run `ci/worker.py` on demand or via a user-installed timer. Do not expose personal credentials to research code or run untrusted PR code on a self-hosted machine.
 
@@ -29,4 +29,4 @@ The dependency closure for hosted Python is version-pinned; native libraries and
 
 `ci/publish.py` checks the complete shard inventory and publishes a new immutable Git branch and source-indexed tag (`research/<source-sha>/<run-key>`). Git deduplicates identical file blobs. Artifact uploads are short-lived transport, not the permanent store. Reports include actual charts/specimens, logs, verified evidence and protocol-specific metrics. `ci/registry.py` discovers, exports, compares and explicitly reuses verified results. No reuse is reported as a new run. Checkpoint import is restricted to the same source, request, shard and task; generators must implement the checkpoint API. Historical generators do not acquire exact resume by magic.
 
-A private Git repository and the first hosted execution still require initialization on GitHub. The GitHub connection may need access to the new repository and workflow-write permission. See [setup and compute budget](docs/COMPUTE.md).
+Repository is private and restored. Hosted bootstrap core assertions passed; original publication failed and the exact artifact was recovered. No paid GitHub usage is permitted. Read [setup and compute budget](docs/COMPUTE.md) before enabling hosted jobs.
