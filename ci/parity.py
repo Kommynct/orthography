@@ -35,7 +35,7 @@ def compare(a,b,relative=0.,absolute=0.):
         return {(r['candidate'],r['protocol'],r['metric'],r['unit'],r['direction']):r['value'] for r in collect_metrics(path)}
     ra,rb=rows(a),rows(b)
     metric_differences=[{'key':list(k),'a':ra.get(k),'b':rb.get(k)} for k in sorted(ra.keys()|rb.keys()) if k not in ra or k not in rb or not math.isclose(ra[k],rb[k],rel_tol=relative,abs_tol=absolute)]
-    return {'scope':'independent execution parity only, not reading evidence','environment_differences':envdiff,'nonlog_file_differences':differences,'metric_differences':metric_differences,'metric_count':len(ra),'exact_nonlog_parity':not differences,'metric_parity':bool(ra) and not metric_differences}
+    return {'scope':'independent execution parity only, not reading evidence','environment_differences':envdiff,'nonlog_file_differences':differences,'metric_differences':metric_differences,'metric_count':len(ra),'exact_nonlog_parity':bool(fa) and not differences,'metric_parity':bool(ra) and not metric_differences}
 
 
 if __name__=='__main__':

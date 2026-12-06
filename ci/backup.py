@@ -26,12 +26,11 @@ def backup(remote,destination,recipient):
         bundle=Path(tmp)/'private.bundle'
         git('bundle','create',str(bundle),'--all')
         subprocess.run(['git','-C',str(ROOT),'bundle','verify',str(bundle)],check=True)
-        fd,name=tempfile.mkstemp(prefix='.orthography-encrypted-',dir=destination.parent);os.close(fd)
-        encrypted=Path(name)
-        try:
+        with tempfile.TemporaryDirectory(prefix='.orthography-encrypted-',dir=destination.parent) as encrypted_dir:
+            encrypted=Path(encrypted_dir)/'backup.age'
             subprocess.run(['age','-r',recipient,'-o',str(encrypted),str(bundle)],check=True)
+            encrypted.chmod(0o600)
             os.link(encrypted,destination)
-        finally:encrypted.unlink(missing_ok=True)
     print('Encrypted backup SHA256:',sha(destination))
 
 

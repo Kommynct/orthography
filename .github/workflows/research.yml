@@ -31,7 +31,7 @@ jobs:
       experiments: ${{ steps.plan.outputs.experiments }}
       has_experiments: ${{ steps.plan.outputs.has_experiments }}
       backend: ${{ steps.backend.outputs.backend }}
-      reuse: ${{ steps.existing.outputs.reuse }}
+      reuse: ${{ (steps.existing.outputs.reuse == 'true' || steps.claim.outputs.reuse_after_claim == 'true') && 'true' || 'false' }}
       lease: ${{ steps.claim.outputs.lease }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -79,12 +79,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BACKEND: ${{ steps.backend.outputs.backend }}
+          REUSE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_existing && inputs.resume_run_key == '') }}
         shell: bash
         run: |
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          python3 ci/lease.py acquire "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$BACKEND"
+          args=()
+          if test "$REUSE" = true; then args+=(--reuse); fi
+          python3 ci/lease.py acquire "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$BACKEND" "${args[@]}"
   regression:
     needs: plan
     if: needs.plan.outputs.reuse != 'true'

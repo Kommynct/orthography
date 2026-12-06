@@ -52,15 +52,23 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--remote',default='origin')
     subs=p.add_subparsers(dest='command',required=True)
-    q=subs.add_parser('acquire');q.add_argument('run_key');q.add_argument('backend',choices=BACKENDS)
+    q=subs.add_parser('acquire');q.add_argument('run_key');q.add_argument('backend',choices=BACKENDS);q.add_argument('--reuse',action='store_true')
     q=subs.add_parser('release');q.add_argument('expected')
     subs.add_parser('status')
     a=p.parse_args()
     if a.command=='acquire':
         commit=acquire(a.remote,a.run_key,a.backend)
+        match=None
+        if a.reuse:
+            from registry import find_complete
+            match=find_complete(a.remote,check_source())
+            if match:
+                release(a.remote,commit)
+                commit=''
+                print('Existing verified evidence, not a rerun:',match['ref'])
         if 'GITHUB_OUTPUT' in os.environ:
-            with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('lease='+commit+'\n')
-        print(commit)
+            with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('lease='+commit+'\nreuse_after_claim='+str(bool(match)).lower()+'\n')
+        if commit:print(commit)
     elif a.command=='status':
         commit=owner(a.remote)
         if commit:

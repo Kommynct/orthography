@@ -63,7 +63,11 @@ def collect(source,run_key,commit,dest):
         except (ValueError,KeyError,TypeError,OSError) as e:
             report_errors.append({'candidate':path.parent.relative_to(dest).as_posix(),'error':type(e).__name__})
     from witnesses import index as witness_index
-    atomic_json(dest/'counterexamples.json',witness_index(dest))
+    try:
+        atomic_json(dest/'counterexamples.json',witness_index(dest))
+    except (ValueError,KeyError,TypeError,OSError,IndexError) as e:
+        result['status']='incomplete-or-failed';result['counterexample_index_error']=type(e).__name__
+        atomic_json(dest/'counterexamples.json',[])
     result['derived_reports']=reports
     if report_errors:result['derived_report_errors']=report_errors
     atomic_json(dest/'index.json',result)

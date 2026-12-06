@@ -27,6 +27,13 @@ def main():
     if a.publish:
         from lease import acquire
         claim=acquire(a.remote,a.run_key,'local')
+        if a.reuse:
+            match=find_complete(a.remote,check_source())
+            if match:
+                from lease import release
+                release(a.remote,claim)
+                base.rmdir()
+                print('Existing verified evidence, not a rerun:',match['ref']);return 0
     env.pop('GITHUB_SHA',None)
     cmd=[sys.executable,str(ROOT/'ci/run.py'),'--all','--jobs',str(a.jobs),'--run-key',a.run_key,'--output',str(base/'results'),'--scratch',str(base/'scratch')]
     if a.resume_from:cmd+=['--resume-from',str(a.resume_from.resolve())]
