@@ -1,0 +1,8 @@
+Collecting h5py==3.15.1 (from -r /tmp/shapecomp-reader-jx0z87ns/reader.lock (line 1))
+  Downloading h5py-3.15.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (5.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 22.5 MB/s eta 0:00:00
+Installing collected packages: h5py
+Successfully installed h5py-3.15.1
+Figure5 human {'pearson': -0.8913481536539867, 'spearman': -0.9005383193233305}
+original_outer_only {'pearson': 0.6315859721768988, 'spearman': 0.6906347535210662, 'exact_nearest_fraction': 0.1, 'nearest_reference_rank': [1, 5, 2, 2, 2, 2, 3, 2, 3, 2], 'model_nearest': [1, 0, 4, 4, 2, 8, 9, 8, 7, 6], 'human_nearest': [1, 5, 3, 2, 3, 1, 7, 6, 9, 8]} {'tm': 0.6487499999999999, 'td': 0.7366666666666667}
+direct_raw_out_of_domain {'pearson': 0.06469823392370545, 'spearman': 0.023660452000578563, 'exact_nearest_fraction': 0.1, 'nearest_reference_rank': [1, 5, 4, 9, 7, 5, 3, 2, 3, 2], 'model_nearest': [5, 0, 5, 0, 8, 0, 9, 8, 7, 6], 'human_nearest': [1, 5, 3, 2, 3, 1, 7, 6, 9, 8]} {'tm': 0.49916666666666665, 'td': 0.33458333333333334}

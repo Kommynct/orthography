@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "source_commit": "f0aef24da7a9bf05de9defbe13634b34ce17aff7",
+  "request_id": "phase112-kernet2-human-v1",
+  "request_sha256": "0215814c31033f140809ebd5b19434b212193166360a71b81540a1ebc8372938",
+  "run_key": "47709760447-1",
+  "status": "completed-unqualified",
+  "release_qualified": false,
+  "shards": {
+    "core": {
+      "status": "assertions-completed",
+      "steps": 4,
+      "files": 5,
+      "manifest_sha256": "a9eb71aa8447380d8e61af283eb7a63707557da00bce6873c9ea8e9b7fd411ea",
+      "origin_run_key": "47709760447-1",
+      "inherited": false
+    },
+    "kernet2-human": {
+      "status": "completed-unqualified",
+      "steps": 1,
+      "files": 2,
+      "manifest_sha256": "952ed2af6b2f27693abce37fbc63d57831074f421102806d358dd988418677a9",
+      "origin_run_key": "47709760447-1",
+      "inherited": false
+    }
+  },
+  "unexpected_entries": [],
+  "inherited_shards": [],
+  "fresh_shards": [
+    "core",
+    "kernet2-human"
+  ],
+  "derived_reports": []
+}
