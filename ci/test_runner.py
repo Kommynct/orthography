@@ -72,6 +72,8 @@ class Contract(unittest.TestCase):
         self.assertEqual(info['source_tree'],tree)
         recovered=self.root/'restored'
         source_bundle.restore(self.root/'bundle',recovered,commit,tree)
+        again=source_bundle.export(self.root/'bundle-again',recovered,commit)
+        self.assertEqual((again['source_commit'],again['source_tree']),(commit,tree))
         self.assertEqual(run.git('rev-parse','HEAD',root=recovered),commit)
         with self.assertRaises(ValueError):source_bundle.restore(self.root/'bundle',self.root/'wrong','a'*40,tree)
         with (self.root/'bundle'/'orthography-source.bundle').open('ab') as handle:handle.write(b'tamper')

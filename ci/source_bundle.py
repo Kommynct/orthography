@@ -51,6 +51,8 @@ def restore(directory,destination,expected_commit,expected_tree):
     if (git('rev-parse','HEAD',root=destination),git('rev-parse','HEAD^{tree}',root=destination))!=(expected_commit,expected_tree) or sha(destination/'ci/experiment.json')!=info['request_sha256']:
         raise ValueError('restored commit/tree/request mismatch')
     subprocess.run(['git','-C',str(destination),'fsck','--full','--strict'],check=True)
+    git('checkout','--detach',expected_commit,root=destination)
+    git('update-ref','-d',REF,expected_commit,root=destination)
     git('remote','remove','origin',root=destination)
     return info
 
