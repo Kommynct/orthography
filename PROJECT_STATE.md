@@ -4,9 +4,9 @@
 
 ## Next action
 
-Exact fixed-registration graph oracle passed 15 explicit and 256 independent toy cases. Inherited filtered native extraction loses topology on 53/108 conventional glyphs at .7 spacing and Liberation Mono 1 even at fine spacing. New unfiltered topology-checked backbone passes 432 native conditions; this is necessary only, not perceptual validation. See `phase110/REPORT.md` and exact `phase110/development-evidence.zip`. Next implement approximate coherent path/attachment matching with explicit bounds, independent perturbed held-out fixtures, and specificity against conventional controls. Read relevant Phase 110 code; no need to repeat the completed toy/topology work. H110-graph remains ready; observer and solver gates blocked.
+Phase 110 exact graph oracle (15+256 cases), 96 separate perturbed route witnesses, native intrinsic topology (648 conditions), five rotation counterexample retests, convex attenuation (20+60 oracles, 6,984 native render/attenuation conditions, 1,750 position evaluations) completed. See `phase110/REPORT.md` and immutable evidence archives. Inherited ridge filtering and coordinate-dependent sampling are repaired; unknown-registration specificity and historical sensitivity remain unresolved. Position bounds still loose on some pairs. Next integrate coherent whole/dominant-structure registration with independent family negatives and historical adversaries. No observer or solver promotion, no synthesis admitted. Do not redo completed oracles or infrastructure.
 
-Then develop directional partial-ink attenuation and positional/rendering uncertainty, including robust distinguishing information that does not depend on fragile marks. Integrate validated independent constraints during simultaneous construction and hardening, not just final audit. Verify native/export consistency and complete solver restart state. Keep per-identity/context hard feasibility; no averaged concealment. Use small independent exact oracles before expensive runs.
+Then integrate validated independent constraints during simultaneous construction and hardening, not just final audit. Verify native/export consistency and complete solver restart state. Keep per-identity/context hard feasibility; no averaged concealment.
 
 ## What we already know (avoid repeating)
 
