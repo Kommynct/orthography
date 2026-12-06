@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "source_commit": "686931d90aa526cb6c1c61cacd12f4327c3c7da6",
+  "request_id": "phase112-kernet2-fresh-v1",
+  "request_sha256": "5b81098c4df278fde6c1109253ad5f956db8ec259a71e77b4d0fe4187cf13856",
+  "run_key": "47708747969-1",
+  "status": "incomplete-or-failed",
+  "release_qualified": false,
+  "shards": {
+    "core": {
+      "status": "assertions-completed",
+      "steps": 4,
+      "files": 5,
+      "manifest_sha256": "c2aa3a98e1a9f5235ae3dadaea31b62146dd229170a3dee36fc687660b6ae90a",
+      "origin_run_key": "47708747969-1",
+      "inherited": false
+    },
+    "kernet2-fresh": {
+      "status": "failed",
+      "steps": 1,
+      "files": 1,
+      "manifest_sha256": "237ccac3f326469e7894d50d8e93687fc4b56416baf1e82397d71a27404eb753",
+      "origin_run_key": "47708747969-1",
+      "inherited": false
+    }
+  },
+  "unexpected_entries": [],
+  "inherited_shards": [],
+  "fresh_shards": [
+    "core",
+    "kernet2-fresh"
+  ],
+  "derived_reports": []
+}
