@@ -42,7 +42,7 @@ runs:
       run: |
         args=()
         if test -n "$RECOVER"; then args+=(--recover-from "$RECOVER"); fi
-        if test -n "$RESUME" && python3 -c 'import json; assert any(j.get("resume_capable") for j in json.load(open("ci/experiment.json"))["experiments"])'; then args+=(--resume-from "$RESUME"); fi
+        if test -n "$RESUME" && python3 -c 'import json,sys; sys.exit(not any(j.get("resume_capable") for j in json.load(open("ci/experiment.json"))["experiments"]))'; then args+=(--resume-from "$RESUME"); fi
         if test "$SHARD" = __batch; then args+=(--all --jobs 1); else args+=(--shard "$SHARD"); fi
         "$RESEARCH_PYTHON" ci/run.py "${args[@]}" --run-key "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --output "$RUNNER_TEMP/orthography-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/results" --scratch "$RUNNER_TEMP/orthography-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/scratch"
     - name: Save shard evidence

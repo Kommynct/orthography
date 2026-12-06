@@ -48,6 +48,7 @@ jobs:
           BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }}
         run: printf 'backend=%s\n' "$BACKEND" >> "$GITHUB_OUTPUT"
       - name: Require matching explicit hosted dispatch on push
+        id: dispatch
         if: github.event_name == 'push'
         env:
           BACKEND: ${{ steps.backend.outputs.backend }}
@@ -85,12 +86,35 @@ jobs:
             echo 'reuse=false' >> "$GITHUB_OUTPUT"
           fi
       - name: Enforce repository-only monthly compute allowance
-        if: steps.existing.outputs.reuse != 'true' && steps.backend.outputs.backend == 'hosted'
+        if: (steps.existing.outputs.reuse != 'true' || steps.dispatch.outputs.export_source == 'true') && steps.backend.outputs.backend == 'hosted'
         env:
           GH_TOKEN: ${{ github.token }}
           RESERVE: ${{ steps.plan.outputs.reserved_compute_micros }}
           ARTIFACT_RESERVE: ${{ steps.plan.outputs.reserved_artifact_bytes }}
-        run: python3 ci/budget.py --reserve-micros "$RESERVE" --reserve-artifact-bytes "$ARTIFACT_RESERVE"
+          EXPORT_SOURCE: ${{ steps.dispatch.outputs.export_source }}
+        run: |
+          if test "$EXPORT_SOURCE" = true; then ARTIFACT_RESERVE=$((ARTIFACT_RESERVE + 105906176)); fi
+          python3 ci/budget.py --reserve-micros "$RESERVE" --reserve-artifact-bytes "$ARTIFACT_RESERVE"
+      - name: Export exact private source for ChatGPT fallback
+        if: steps.dispatch.outputs.export_source == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          if test "$(git rev-parse --is-shallow-repository)" = true; then
+            git -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic $auth" fetch --unshallow --no-tags origin "$GITHUB_SHA"
+          fi
+          python3 ci/source_bundle.py export "$RUNNER_TEMP/orthography-source"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.dispatch.outputs.export_source == 'true'
+        with:
+          name: source-bundle-${{ github.sha }}
+          path: ${{ runner.temp }}/orthography-source/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
       - name: Claim exact committed request (all backends)
         id: claim
         if: steps.existing.outputs.reuse != 'true'

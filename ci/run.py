@@ -141,7 +141,7 @@ def read_plan(path=ROOT/'ci/experiment.json'):
     reserved=(POLICY['plan_minutes']+POLICY['publish_minutes'])*rate('ubuntu-slim')+(batch_cost if strategy=='batch' else matrix_cost)
     if total>budget:
         raise ValueError(f'plan reserves {total} runner-minutes, above requested {budget}')
-    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'reserved_compute_micros':reserved,'reserved_artifact_bytes':len(rows)*POLICY['max_result_bytes'],'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'batch_runner':batch['runner'],'matrix_compute_minutes':matrix_minutes,'runtime':runtime}
+    return data,reg,exp,{'regressions':rm,'experiments':em,'reserved_runner_minutes':total,'reserved_compute_micros':reserved,'reserved_artifact_bytes':len(rows)*(POLICY['max_result_bytes']+1024**2),'has_experiments':bool(exp),'strategy':strategy,'batch_timeout_minutes':batch_timeout,'batch_runner':batch['runner'],'matrix_compute_minutes':matrix_minutes,'runtime':runtime}
 
 
 def write_outputs(values):

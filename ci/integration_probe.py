@@ -20,7 +20,7 @@ KEY='infra-transport'
 
 def fixture(chunk):
     request,_,_,_=run.read_plan()
-    request=dict(request,experiments=[{'id':SHARD,'resume_capable':True,'steps':[]}])
+    request=dict(request,runtime='locked',experiments=[{'id':SHARD,'resume_capable':True,'steps':[]}])
     steps=[run.step('ci/fixture_task.py',30,['--chunk',str(chunk)],evidence='experiment')]
     return request,steps
 

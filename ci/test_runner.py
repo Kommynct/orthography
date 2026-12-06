@@ -21,6 +21,7 @@ import dashboard
 import restore
 import budget
 import dispatch
+import source_bundle
 from test_witness_contract import WitnessContract
 
 
@@ -53,9 +54,27 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):dispatch.verify(p,marker,'hosted')
         run.atomic_json(marker,dispatch.expected(p,'hosted'))
         self.assertEqual(dispatch.verify(p,marker,'hosted')['request_id'],'dev-fixture')
+        run.atomic_json(marker,dispatch.expected(p,'hosted',True))
+        self.assertTrue(dispatch.verify(p,marker,'hosted')['export_source'])
+        with self.assertRaises(ValueError):dispatch.expected(p,'local',True)
         with self.assertRaises(ValueError):dispatch.verify(p,marker,'local')
         run.atomic_json(p,{**request,'request_id':'new'})
         with self.assertRaises(ValueError):dispatch.verify(p,marker,'hosted')
+
+    def test_portable_source_bundle(self):
+        source=self.root/'source';subprocess.run(['git','init','--quiet','-b','main',str(source)],check=True)
+        (source/'ci').mkdir();(source/'ci/experiment.json').write_text('{}\n')
+        def git(*args):return run.git(*args,root=source)
+        git('add','ci/experiment.json');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture')
+        commit=git('rev-parse','HEAD');tree=git('rev-parse','HEAD^{tree}')
+        info=source_bundle.export(self.root/'bundle',source,commit)
+        self.assertEqual(info['source_tree'],tree)
+        recovered=self.root/'restored'
+        source_bundle.restore(self.root/'bundle',recovered,commit,tree)
+        self.assertEqual(run.git('rev-parse','HEAD',root=recovered),commit)
+        with self.assertRaises(ValueError):source_bundle.restore(self.root/'bundle',self.root/'wrong','a'*40,tree)
+        with (self.root/'bundle'/'orthography-source.bundle').open('ab') as handle:handle.write(b'tamper')
+        with self.assertRaises(ValueError):source_bundle.restore(self.root/'bundle',self.root/'tamper',commit,tree)
 
     def test_execution_backend(self):
         for backend in lease.BACKENDS:
@@ -75,7 +94,7 @@ class Contract(unittest.TestCase):
         self.assertEqual(plan['batch_runner'],'ubuntu-slim')
         self.assertEqual(plan['strategy'],'batch')
         self.assertEqual(plan['reserved_compute_micros'],plan['reserved_runner_minutes']*2000)
-        self.assertEqual(plan['reserved_artifact_bytes'],run.POLICY['max_result_bytes'])
+        self.assertEqual(plan['reserved_artifact_bytes'],run.POLICY['max_result_bytes']+1024**2)
         self.assertFalse(run.environment('stdlib')['reference_packages_match'])
         for bad in ({**request,'runtime':'locked'},{**request,'suite':'full'},{**request,'stage':'synthesis','hypothesis':'H110-synthesis'}):
             path.write_text(json.dumps(bad))
