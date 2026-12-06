@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    import sys;sys.path.insert(0,"phase94");import synth94d,export_diagnostic;from pathlib import Path;export_diagnostic.main(Path("phase94/94004"))
-                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/data/phase92_work/phase94/export_diagnostic.py", line 15, in main
-    if chosen is None:raise RuntimeError((c,top))
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: ('h', [1, 1])
