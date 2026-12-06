@@ -16,7 +16,7 @@ def recover(manifest_path, checkpoint_path, destination):
         raise ValueError('not a resumable declared shard')
     if (m.get('source_commit'),m.get('request_id'),m.get('request_sha256'),m.get('release_qualified'))!=(check_source(),request['request_id'],sha(ROOT/'ci/experiment.json'),False):
         raise ValueError('original manifest provenance mismatch')
-    if m.get('status') not in ('incomplete','failed','runner-error') or not m.get('steps') or m['steps'][0].get('status') not in ('running','timeout','fail'):
+    if m.get('status') not in ('incomplete','failed','runner-error','checkpointed') or not m.get('steps') or m['steps'][0].get('status') not in ('running','timeout','fail','checkpointed'):
         raise ValueError('not an interrupted first task')
     identity=dict(source_commit=m['source_commit'],request_sha256=m['request_sha256'],shard=name,task='0')
     header,_=load(checkpoint_path,identity)

@@ -17,6 +17,7 @@ import cache
 import lease
 import science
 import shards
+import dashboard
 from test_witness_contract import WitnessContract
 
 
@@ -89,6 +90,9 @@ class Contract(unittest.TestCase):
         self.assertEqual(result['fresh_shards'],[])
         self.assertEqual(result['shards'][name]['origin_run_key'],'old')
         self.assertEqual((self.root/'verified'/name/'manifest.json').read_bytes(),original)
+        report=dashboard.render([dashboard.read(self.root/'verified')])
+        self.assertIn('inherited from old',report)
+        self.assertIn('No cross-protocol aggregation',report)
         (incoming/name/manifest['steps'][0]['log']).write_text('tamper')
         self.assertEqual(publish.collect(incoming,'new',source,self.root/'tamper')['shards'][name]['status'],'invalid')
         (folder/manifest['steps'][0]['log']).write_text('tamper')
@@ -182,6 +186,18 @@ class Contract(unittest.TestCase):
         self.assertEqual(checkpoint.load(path,identity)[1],b'next')
         path.write_bytes(path.read_bytes()+b'tamper')
         with self.assertRaises(ValueError):checkpoint.load(path,identity)
+
+    def test_checkpoint_yield_and_mirror(self):
+        identity={'source_commit':'a'*40,'request_sha256':'b'*64,'shard':'solver','task':'0'}
+        primary=self.root/'primary'/'checkpoint.bin'
+        mirror=self.root/'mirror'/'checkpoint.bin'
+        env=dict(zip(checkpoint.ENV,identity.values()))
+        env.update(ORTHOGRAPHY_CHECKPOINT=str(primary),ORTHOGRAPHY_CHECKPOINT_MIRROR=str(mirror))
+        with patch.dict('os.environ',env):
+            with self.assertRaises(SystemExit) as exc:checkpoint.yield_run(b'complete state',7,'fixture')
+            self.assertEqual(exc.exception.code,75)
+        self.assertEqual(primary.read_bytes(),mirror.read_bytes())
+        self.assertEqual(checkpoint.load(mirror,identity)[0]['step'],7)
 
     def test_metric_protocol(self):
         row={'candidate':'a','metric':'error','value':1,'unit':'cases','direction':'lower','protocol':'p1','evidence':'raw.json'}

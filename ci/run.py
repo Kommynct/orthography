@@ -50,9 +50,19 @@ PROFILES = {'quick': ('core',), 'observer': ('core','structure'), 'solver': ('co
 
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + '.tmp')
-    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
-    tmp.replace(path)
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=path.parent,delete=False) as handle:
+        tmp=Path(handle.name)
+        try:
+            handle.write(json.dumps(value,indent=2,allow_nan=False)+'\n')
+            handle.flush();os.fsync(handle.fileno())
+        except BaseException:
+            tmp.unlink(missing_ok=True);raise
+    try:
+        tmp.replace(path)
+        fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+    finally:tmp.unlink(missing_ok=True)
 
 
 def sha(path):
@@ -249,7 +259,17 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
     manifest={'schema':2,'source_commit':commit,'request_id':request['request_id'],'request_sha256':sha(ROOT/'ci/experiment.json'),
               'stage':request.get('stage','regression-only'),'hypothesis':request.get('hypothesis'),
               'run_key':run_key,'shard':shard,'environment':None,'resumed_from':None,'status':'incomplete','release_qualified':False,'steps':[],'files':[]}
-    def save():atomic_json(out/'manifest.json',manifest)
+    can_resume=any(j['id']==shard and j.get('resume_capable') is True for j in request['experiments'])
+    mirror=None
+    if can_resume and os.environ.get('ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT'):
+        root=Path(os.environ['ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT']).resolve()
+        for directory in (output.resolve(),scratch.resolve()):
+            if root==directory or root.is_relative_to(directory) or directory.is_relative_to(root):
+                raise ValueError('checkpoint mirror must be disjoint from scratch and results')
+        mirror=root/run_key/shard
+    def save():
+        atomic_json(out/'manifest.json',manifest)
+        if mirror is not None:atomic_json(mirror/'manifest.json',manifest)
     save()
     result=2
     try:
@@ -257,14 +277,13 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
         extract_source(commit,work)
         original=snapshot(work)
         cp_path=work/'.ci-output'/'checkpoint.bin'
-        can_resume=any(j['id']==shard and j.get('resume_capable') is True for j in request['experiments'])
         identity={'source_commit':commit,'request_sha256':manifest['request_sha256'],'shard':shard,'task':'0'}
         if resume_from is not None and can_resume:
             from checkpoint import load
             old=resume_from/shard
             prev=json.loads((old/'manifest.json').read_text())
             if any(prev.get(k)!=manifest[k] for k in ('source_commit','request_sha256','request_id','shard')) or prev.get('run_key')==run_key or prev.get('release_qualified') is not False:raise ValueError('resume provenance mismatch')
-            if prev.get('status') not in ('failed','runner-error','incomplete') or not prev.get('steps') or prev['steps'][0].get('status') not in ('timeout','fail','running'):raise ValueError('only an unfinished first experiment task can resume')
+            if prev.get('status') not in ('failed','runner-error','incomplete','checkpointed') or not prev.get('steps') or prev['steps'][0].get('status') not in ('timeout','fail','running','checkpointed'):raise ValueError('only an unfinished first experiment task can resume')
             if check_size(old)!=prev['files']:raise ValueError('resume inventory mismatch')
             old_cp=old/'generated'/'checkpoint.bin'
             header,_=load(old_cp,identity)
@@ -289,9 +308,12 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
             env.pop('ORTHOGRAPHY_CHECKPOINT_MIRROR',None)
             if can_resume and i==0:
                 env.update(ORTHOGRAPHY_CHECKPOINT=str(cp_path),ORTHOGRAPHY_SOURCE_COMMIT=commit,ORTHOGRAPHY_REQUEST_SHA256=manifest['request_sha256'],ORTHOGRAPHY_SHARD=shard,ORTHOGRAPHY_TASK=str(i))
-                if os.environ.get('ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT'):
-                    env['ORTHOGRAPHY_CHECKPOINT_MIRROR']=str(Path(os.environ['ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT']).resolve()/run_key/shard/'checkpoint.bin')
+                if mirror is not None:env['ORTHOGRAPHY_CHECKPOINT_MIRROR']=str(mirror/'checkpoint.bin')
             row.update(execute(cmd,work,log,s['timeout_seconds'],env=env))
+            if row['exit_code']==75 and can_resume and i==0:
+                from checkpoint import load
+                header,_=load(cp_path,identity)
+                row.update(status='checkpointed',checkpoint_step=header['step'])
             after=snapshot(work)
             changed={p for p in original.keys()|after.keys() if original.get(p)!=after.get(p)}
             unexpected=sorted(changed-set(s['writes']))
@@ -309,7 +331,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
             manifest['files']=check_size(out);save()
             print(f'{shard}/{i:02d} {row["status"]} {row["seconds"]:.2f}s',flush=True)
             if row['status']!='pass':
-                manifest['status']='failed';result=1;break
+                manifest['status']='checkpointed' if row['status']=='checkpointed' else 'failed';result=1;break
         else:
             manifest['status']='completed-unqualified' if any(s['evidence']=='experiment' for s in steps) else 'assertions-completed'
             result=0
@@ -349,7 +371,8 @@ def main():
         print('Inherited completed shards:', ', '.join(sorted(inherited)) or 'none',flush=True)
     if a.shard:
         if a.shard not in jobs:raise ValueError('unknown shard')
-        return run_shard(request,a.shard,jobs[a.shard],output,scratch,commit,run_key,a.resume_from)
+        resume=a.resume_from if a.resume_from and (a.resume_from/a.shard/'generated'/'checkpoint.bin').is_file() else None
+        return run_shard(request,a.shard,jobs[a.shard],output,scratch,commit,run_key,resume)
     def batch(entries, resume=None):
         with ThreadPoolExecutor(max_workers=a.jobs) as pool:
             futures=[pool.submit(run_shard,request,name,steps,output,scratch,commit,run_key,resume if resume and (resume/name/'generated'/'checkpoint.bin').is_file() else None) for name,steps in entries.items() if name not in inherited]

@@ -30,3 +30,7 @@ The dependency closure for hosted Python is version-pinned; native libraries and
 `ci/publish.py` checks the complete shard inventory and publishes a new immutable Git branch and source-indexed tag (`research/<source-sha>/<run-key>`). Git deduplicates identical file blobs. Artifact uploads are short-lived transport, not the permanent store. Reports include actual charts/specimens, logs, verified evidence and protocol-specific metrics. `ci/registry.py` discovers, exports, compares and explicitly reuses verified results. No reuse is reported as a new run. Checkpoint import is restricted to the same source, request, shard and task; generators must implement the checkpoint API. Historical generators do not acquire exact resume by magic.
 
 Repository is private and restored. Hosted bootstrap core assertions passed; original publication failed and the exact artifact was recovered. No paid GitHub usage is permitted. Read [setup and compute budget](docs/COMPUTE.md) before enabling hosted jobs.
+
+### Offline evidence dashboard
+
+Export one or more result refs with ci/registry.py, then run `python ci/dashboard.py EXPORT_A/results EXPORT_B/results --out evidence.html`. Open locally. It verifies shard hashes and stored metrics, distinguishes fresh/inherited/incomplete evidence, and provides filterable protocol-specific measurements with raw evidence links. No external assets or web hosting.

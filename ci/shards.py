@@ -4,7 +4,7 @@ import shutil
 from run import ROOT, IDENT, POLICY, atomic_json, check_size, sha
 
 SUCCESS = ('assertions-completed', 'completed-unqualified')
-STATUSES = (*SUCCESS, 'incomplete', 'failed', 'runner-error', 'result-cap-or-integrity-failure')
+STATUSES = (*SUCCESS, 'incomplete', 'failed', 'runner-error', 'checkpointed', 'result-cap-or-integrity-failure')
 
 
 def verify(folder, request, commit, name, steps, regression, run_key):

@@ -18,7 +18,9 @@ def digest(data):
 
 
 def load(path, identity, format_id=None):
-    with Path(path).open('rb') as f:
+    path=Path(path)
+    if path.is_symlink() or not path.is_file() or path.stat().st_size>24*1024**2:raise ValueError('invalid checkpoint file or size')
+    with path.open('rb') as f:
         header = json.loads(f.readline(16384))
         data = f.read()
     if header.get('schema') != 1 or any(header.get(k) != identity[k] for k in KEYS):
@@ -34,7 +36,7 @@ def save(data, step, format_id, path=None, identity=None):
     identity = context() if identity is None else identity
     primary = path is None
     path = Path(path or os.environ['ORTHOGRAPHY_CHECKPOINT'])
-    if not isinstance(data, bytes) or type(step) is not int or step < 0 or not isinstance(format_id, str) or not format_id:
+    if not isinstance(data, bytes) or len(data)>23*1024**2 or type(step) is not int or step < 0 or not isinstance(format_id, str) or not format_id:
         raise ValueError('invalid checkpoint')
     if path.exists():
         previous, _ = load(path, identity, format_id)
@@ -66,3 +68,9 @@ def resume(format_id):
     """Return verified (header, bytes), or None on a fresh run. Never unpickle remote input."""
     path = Path(os.environ['ORTHOGRAPHY_CHECKPOINT'])
     return load(path, context(), format_id) if path.exists() else None
+
+
+def yield_run(data, step, format_id):
+    """Save a complete restart state and intentionally end the current bounded chunk."""
+    save(data,step,format_id)
+    raise SystemExit(75)
