@@ -15,9 +15,9 @@ Read `AGENTS.md`, `PROJECT_STATE.md`, the active phase continuation and report. 
 
 | Backend | Entry point |
 |---|---|
-| GitHub-hosted CPU | Explicit free-only opt-in; see compute policy |
+| GitHub-hosted CPU | Default for explicit committed requests; included allowance only |
 | Dedicated self-hosted Linux | `ORTHOGRAPHY_BACKEND=self-hosted`; label `orthography`; set `ORTHOGRAPHY_PYTHON` |
-| Local / offline CPU or other approved machine | Default; set `ORTHOGRAPHY_BACKEND=local` to suppress hosted work; `nix-shell --run 'python ci/local.py --publish --reuse'` |
+| Local / offline CPU or other approved machine | Fallback; set `ORTHOGRAPHY_BACKEND=local` to suppress hosted work; `nix-shell --run 'python ci/local.py --publish --reuse'` |
 
 A local run can omit `--publish` and `--reuse` if disconnected. It preserves all evidence under `.ci-work/`. Publication can be done later without rerunning the experiment. A dedicated trusted checkout can run `ci/worker.py` on demand or via a user-installed timer. Do not expose personal credentials to research code or run untrusted PR code on a self-hosted machine.
 

@@ -39,13 +39,8 @@ runs:
           sudo apt-get install -y --no-install-recommends "${missing[@]}"
         fi
         python -m venv "$RUNNER_TEMP/orthography-venv"
-        if test -f ci/hosted.lock; then
-          "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
-        else
-          echo "::warning::Exact wheel hash lock not yet generated; using reviewed version pins"
-          "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install -r ci/constraints.txt
-          "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0+cpu'
-        fi
+        test -f ci/hosted.lock
+        "$RUNNER_TEMP/orthography-venv/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
         "$RUNNER_TEMP/orthography-venv/bin/python" -m pip check
         printf 'RESEARCH_PYTHON=%s\n' "$RUNNER_TEMP/orthography-venv/bin/python" >> "$GITHUB_ENV"
     - name: Check self-hosted runtime
