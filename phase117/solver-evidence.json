@@ -1,0 +1,375 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tied_near_active": {
+    "x": [
+      0.033333333333333326,
+      0.033333333333333326
+    ],
+    "radius": 0.5,
+    "accepted": true,
+    "reason": "accepted",
+    "base_worst": 1.0,
+    "primary_rows": 3,
+    "guard_rows": 0,
+    "lp": [
+      {
+        "active_primary": 2,
+        "active_guards": 0,
+        "status": 0,
+        "added_primary": 1,
+        "added_guards": 0,
+        "max_primary_violation": 1.4,
+        "max_guard_violation": null,
+        "epigraph": 0.5
+      },
+      {
+        "active_primary": 3,
+        "active_guards": 0,
+        "status": 0,
+        "added_primary": 0,
+        "added_guards": 0,
+        "max_primary_violation": 0.0,
+        "max_guard_violation": null,
+        "epigraph": 0.9666666666666667
+      }
+    ],
+    "predicted_gain": 0.033333333333333326,
+    "actual_gain": 0.033333333333333326,
+    "ratio": 1.0,
+    "trial_worst": 0.9666666666666667,
+    "violated_guards": []
+  },
+  "single_row_step_worst": 1.4,
+  "all_pairs_exchange": {
+    "x": [
+      0.07899697542284628,
+      0.0903135934775115,
+      0.05478522785697865,
+      0.06503503307396025,
+      0.08301471545050182,
+      0.08954319873606936,
+      0.10552755568466093,
+      0.08423537574944902,
+      0.08998493832007454,
+      0.09865119573561548,
+      0.08523388795402526,
+      0.08833582864015022,
+      0.07327413040769865,
+      0.08663196282056745,
+      0.08995723753105805,
+      0.08076530639482055,
+      0.0843490977337023,
+      0.1212222081195557,
+      0.08753228284951514,
+      0.07889737054227164,
+      0.07696456634056487,
+      0.0654793396555316,
+      0.07657632481033944,
+      0.08595385251706567,
+      0.0956600661352483,
+      0.0900953557629598,
+      0.06627841086886704,
+      0.08395035868343032,
+      0.09162539880108195,
+      0.09114889327310322,
+      0.08319849918102012,
+      0.08296732092873621,
+      0.08597272504371545,
+      0.06787501123319178,
+      0.08065896549434931,
+      0.059307788769761116
+    ],
+    "radius": 0.5,
+    "accepted": true,
+    "reason": "accepted",
+    "base_worst": 0.9999409251473037,
+    "primary_rows": 630,
+    "guard_rows": 37,
+    "lp": [
+      {
+        "active_primary": 1,
+        "active_guards": 0,
+        "status": 0,
+        "added_primary": 629,
+        "added_guards": 2,
+        "max_primary_violation": 1.9994788804550496,
+        "max_guard_violation": 0.32,
+        "epigraph": -5.9074852696294755e-05
+      },
+      {
+        "active_primary": 630,
+        "active_guards": 2,
+        "status": 0,
+        "added_primary": 0,
+        "added_guards": 35,
+        "max_primary_violation": -1.1102230246251565e-16,
+        "max_guard_violation": 4.786666666666667,
+        "epigraph": 0.6399409251473038
+      },
+      {
+        "active_primary": 630,
+        "active_guards": 37,
+        "status": 0,
+        "added_primary": 0,
+        "added_guards": 0,
+        "max_primary_violation": 1.1102230246251565e-16,
+        "max_guard_violation": -4.440892098500626e-16,
+        "epigraph": 0.8233517247956782
+      }
+    ],
+    "predicted_gain": 0.1765892003516254,
+    "actual_gain": 0.1765892003516254,
+    "ratio": 1.0,
+    "trial_worst": 0.8233517247956783,
+    "violated_guards": []
+  },
+  "all_pairs_complete": {
+    "x": [
+      0.07899697542284628,
+      0.0903135934775115,
+      0.05478522785697865,
+      0.06503503307396025,
+      0.08301471545050182,
+      0.08954319873606936,
+      0.10552755568466093,
+      0.08423537574944902,
+      0.08998493832007454,
+      0.09865119573561548,
+      0.08523388795402526,
+      0.08833582864015022,
+      0.07327413040769865,
+      0.08663196282056745,
+      0.08995723753105805,
+      0.08076530639482055,
+      0.0843490977337023,
+      0.1212222081195557,
+      0.08753228284951514,
+      0.07889737054227164,
+      0.07696456634056487,
+      0.0654793396555316,
+      0.07657632481033944,
+      0.08595385251706567,
+      0.0956600661352483,
+      0.0900953557629598,
+      0.06627841086886704,
+      0.08395035868343032,
+      0.09162539880108195,
+      0.09114889327310322,
+      0.08319849918102012,
+      0.08296732092873621,
+      0.08597272504371545,
+      0.06787501123319178,
+      0.08065896549434931,
+      0.059307788769761116
+    ],
+    "radius": 0.5,
+    "accepted": true,
+    "reason": "accepted",
+    "base_worst": 0.9999409251473037,
+    "primary_rows": 630,
+    "guard_rows": 37,
+    "lp": [
+      {
+        "active_primary": 630,
+        "active_guards": 37,
+        "status": 0,
+        "added_primary": 0,
+        "added_guards": 0,
+        "max_primary_violation": 1.1102230246251565e-16,
+        "max_guard_violation": -4.440892098500626e-16,
+        "epigraph": 0.8233517247956782
+      }
+    ],
+    "predicted_gain": 0.1765892003516254,
+    "actual_gain": 0.1765892003516254,
+    "ratio": 1.0,
+    "trial_worst": 0.8233517247956783,
+    "violated_guards": []
+  },
+  "nonlinear_guard": [
+    {
+      "x": [
+        0.0
+      ],
+      "radius": 0.25,
+      "accepted": false,
+      "reason": "exact_guard_violation",
+      "base_worst": 1.0,
+      "primary_rows": 1,
+      "guard_rows": 1,
+      "lp": [
+        {
+          "active_primary": 1,
+          "active_guards": 0,
+          "status": 0,
+          "added_primary": 0,
+          "added_guards": 0,
+          "max_primary_violation": 0.0,
+          "max_guard_violation": -1.0,
+          "epigraph": 0.5
+        }
+      ],
+      "predicted_gain": 0.5,
+      "actual_gain": 0.5,
+      "ratio": 1.0,
+      "trial_worst": 0.5,
+      "violated_guards": [
+        "guard"
+      ]
+    },
+    {
+      "x": [
+        0.0
+      ],
+      "radius": 0.125,
+      "accepted": false,
+      "reason": "exact_guard_violation",
+      "base_worst": 1.0,
+      "primary_rows": 1,
+      "guard_rows": 1,
+      "lp": [
+        {
+          "active_primary": 1,
+          "active_guards": 0,
+          "status": 0,
+          "added_primary": 0,
+          "added_guards": 0,
+          "max_primary_violation": 0.0,
+          "max_guard_violation": -1.0,
+          "epigraph": 0.75
+        }
+      ],
+      "predicted_gain": 0.25,
+      "actual_gain": 0.25,
+      "ratio": 1.0,
+      "trial_worst": 0.75,
+      "violated_guards": [
+        "guard"
+      ]
+    },
+    {
+      "x": [
+        0.125
+      ],
+      "radius": 0.25,
+      "accepted": true,
+      "reason": "accepted",
+      "base_worst": 1.0,
+      "primary_rows": 1,
+      "guard_rows": 1,
+      "lp": [
+        {
+          "active_primary": 1,
+          "active_guards": 0,
+          "status": 0,
+          "added_primary": 0,
+          "added_guards": 0,
+          "max_primary_violation": 0.0,
+          "max_guard_violation": -1.0,
+          "epigraph": 0.875
+        }
+      ],
+      "predicted_gain": 0.125,
+      "actual_gain": 0.125,
+      "ratio": 1.0,
+      "trial_worst": 0.875,
+      "violated_guards": []
+    }
+  ],
+  "model_agreement": [
+    {
+      "x": [
+        0.0
+      ],
+      "radius": 0.25,
+      "accepted": false,
+      "reason": "insufficient_exact_gain",
+      "base_worst": 1.0,
+      "primary_rows": 1,
+      "guard_rows": 0,
+      "lp": [
+        {
+          "active_primary": 1,
+          "active_guards": 0,
+          "status": 0,
+          "added_primary": 0,
+          "added_guards": 0,
+          "max_primary_violation": 0.0,
+          "max_guard_violation": null,
+          "epigraph": 0.5
+        }
+      ],
+      "predicted_gain": 0.5,
+      "actual_gain": 0.025000000000000022,
+      "ratio": 0.050000000000000044,
+      "trial_worst": 0.975,
+      "violated_guards": []
+    },
+    {
+      "x": [
+        0.25
+      ],
+      "radius": 0.25,
+      "accepted": true,
+      "reason": "accepted",
+      "base_worst": 1.0,
+      "primary_rows": 1,
+      "guard_rows": 0,
+      "lp": [
+        {
+          "active_primary": 1,
+          "active_guards": 0,
+          "status": 0,
+          "added_primary": 0,
+          "added_guards": 0,
+          "max_primary_violation": 0.0,
+          "max_guard_violation": null,
+          "epigraph": 0.75
+        }
+      ],
+      "predicted_gain": 0.25,
+      "actual_gain": 0.13124999999999998,
+      "ratio": 0.5249999999999999,
+      "trial_worst": 0.86875,
+      "violated_guards": []
+    }
+  ],
+  "base_infeasible": {
+    "x": [
+      0.0
+    ],
+    "radius": 0.5,
+    "accepted": false,
+    "reason": "base_infeasible",
+    "base_worst": 1.0,
+    "primary_rows": 1,
+    "guard_rows": 1
+  },
+  "missing_trial_rows": {
+    "x": [
+      0.0
+    ],
+    "radius": 0.25,
+    "accepted": false,
+    "reason": "invalid_exact_trial",
+    "base_worst": 1.0,
+    "primary_rows": 1,
+    "guard_rows": 0,
+    "lp": [
+      {
+        "active_primary": 1,
+        "active_guards": 0,
+        "status": 0,
+        "added_primary": 0,
+        "added_guards": 0,
+        "max_primary_violation": 0.0,
+        "max_guard_violation": null,
+        "epigraph": 0.5
+      }
+    ],
+    "predicted_gain": 0.5,
+    "invalid_trial": "incomplete or changed residual identities"
+  }
+}
