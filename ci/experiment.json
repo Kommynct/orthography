@@ -1,5 +1,5 @@
 {
-  "request_id": "phase112-kernet2-fresh-v2",
+  "request_id": "phase112-kernet2-human-v1",
   "suite": "quick",
   "runtime": "locked",
   "max_runner_minutes": 60,
@@ -7,10 +7,10 @@
   "hypothesis": "H111-positive-recognition",
   "experiments": [
     {
-      "id": "kernet2-fresh",
+      "id": "kernet2-human",
       "steps": [
         {
-          "script": "phase112/kernet2_fresh.py",
+          "script": "phase112/kernet2_human.py",
           "args": [],
           "timeout_seconds": 180
         }
