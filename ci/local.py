@@ -42,7 +42,7 @@ def main():
     status=subprocess.run(cmd,cwd=ROOT,env=env).returncode
     if (base/'results').is_dir():
         cmd=[sys.executable,str(ROOT/'ci/publish.py'),'--source',str(base/'results'),'--run-key',a.run_key,'--remote',a.remote]
-        if not a.publish:cmd+=['--verify-only']
+        if not a.publish:cmd+=['--prepare-dir',str(base/'publication')]
         status=max(status,subprocess.run(cmd,cwd=ROOT,env=env).returncode)
     if claim and status==0:
         from lease import release

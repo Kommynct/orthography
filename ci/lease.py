@@ -15,37 +15,55 @@ def ref():
     return 'refs/heads/claims/' + sha(ROOT/'ci/experiment.json')
 
 
-def owner(remote):
-    row = git('ls-remote', '--refs', remote, ref())
-    if not row:
-        return None
-    commit, actual_ref = row.split('\t')
-    if actual_ref != ref() or not SHA.fullmatch(commit):
-        raise ValueError('invalid claim ref')
-    return commit
-
-
-def acquire(remote, run_key, backend):
-    if not IDENT.fullmatch(run_key) or backend not in BACKENDS:
+def record(remote):
+    row=git('ls-remote','--refs',remote,ref())
+    if not row:return None,None
+    commit,actual_ref=row.split('\t')
+    if actual_ref!=ref() or not SHA.fullmatch(commit):raise ValueError('invalid claim ref')
+    git('fetch','--no-tags',remote,ref())
+    if git('rev-parse','FETCH_HEAD')!=commit:raise ValueError('claim changed during fetch')
+    data=json.loads(git('show',commit+':claim.json'))
+    if data.get('schema') not in (1,2) or data.get('request_sha256')!=sha(ROOT/'ci/experiment.json') or not isinstance(data.get('source_commit'),str) or not SHA.fullmatch(data['source_commit']) or not isinstance(data.get('run_key'),str) or not IDENT.fullmatch(data['run_key']) or data.get('backend') not in BACKENDS:
         raise ValueError('invalid claim identity')
-    source = check_source()
-    if owner(remote):
-        raise ValueError('request already claimed; inspect owner and evidence before explicit recovery')
-    payload = json.dumps({'schema':1,'source_commit':source,'request_sha256':sha(ROOT/'ci/experiment.json'),'run_key':run_key,'backend':backend},sort_keys=True)+'\n'
-    env = dict(os.environ, GIT_AUTHOR_NAME='Orthography research', GIT_AUTHOR_EMAIL='orthography-research@users.noreply.github.com', GIT_COMMITTER_NAME='Orthography research', GIT_COMMITTER_EMAIL='orthography-research@users.noreply.github.com')
-    def command(*args, data=None):
+    state=data.get('state','active') if data['schema']==1 else data.get('state')
+    if state not in ('active','released'):raise ValueError('invalid claim state')
+    if state=='released' and (not isinstance(data.get('released_claim'),str) or not SHA.fullmatch(data['released_claim']) or git('rev-parse',commit+'^')!=data['released_claim']):
+        raise ValueError('invalid release predecessor')
+    return commit,dict(data,state=state)
+
+
+def owner(remote):
+    commit,data=record(remote)
+    return commit if data and data['state']=='active' else None
+
+
+def append(remote,expected,payload,message):
+    env=dict(os.environ,GIT_AUTHOR_NAME='Orthography research',GIT_AUTHOR_EMAIL='orthography-research@users.noreply.github.com',GIT_COMMITTER_NAME='Orthography research',GIT_COMMITTER_EMAIL='orthography-research@users.noreply.github.com')
+    def command(*args,data=None):
         return subprocess.check_output(['git','-C',str(ROOT),*args],input=data,text=True,env=env).strip()
-    blob = command('hash-object','-w','--stdin',data=payload)
-    tree = command('mktree',data='100644 blob '+blob+'\tclaim.json\n')
-    commit = command('commit-tree',tree,'-m','Claim request '+run_key)
-    subprocess.run(['git','-C',str(ROOT),'push','--atomic','--force-with-lease='+ref()+':',remote,commit+':'+ref()],check=True)
+    blob=command('hash-object','-w','--stdin',data=json.dumps(payload,sort_keys=True)+'\n')
+    tree=command('mktree',data='100644 blob '+blob+'\tclaim.json\n')
+    parent=['-p',expected] if expected else []
+    commit=command('commit-tree',tree,*parent,'-m',message)
+    subprocess.run(['git','-C',str(ROOT),'push','--atomic','--force-with-lease='+ref()+':'+(expected or ''),remote,commit+':'+ref()],check=True)
     return commit
 
 
-def release(remote, expected):
-    if not SHA.fullmatch(expected) or owner(remote) != expected:
+def acquire(remote,run_key,backend):
+    if not IDENT.fullmatch(run_key) or backend not in BACKENDS:raise ValueError('invalid claim identity')
+    source=check_source()
+    previous,data=record(remote)
+    if data and data['state']=='active':raise ValueError('request already claimed; inspect owner and evidence before explicit recovery')
+    payload={'schema':2,'state':'active','source_commit':source,'request_sha256':sha(ROOT/'ci/experiment.json'),'run_key':run_key,'backend':backend}
+    return append(remote,previous,payload,'Claim request '+run_key)
+
+
+def release(remote,expected):
+    previous,data=record(remote)
+    if not SHA.fullmatch(expected) or previous!=expected or not data or data['state']!='active':
         raise ValueError('claim changed or is missing; refusing release')
-    subprocess.run(['git','-C',str(ROOT),'push','--force-with-lease='+ref()+':'+expected,remote,':'+ref()],check=True)
+    payload=dict(data,schema=2,state='released',released_claim=expected)
+    return append(remote,expected,payload,'Release request '+data['run_key'])
 
 
 def main():
@@ -70,12 +88,9 @@ def main():
             with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('lease='+commit+'\nreuse_after_claim='+str(bool(match)).lower()+'\n')
         if commit:print(commit)
     elif a.command=='status':
-        commit=owner(a.remote)
-        if commit:
-            git('fetch','--no-tags',a.remote,ref())
-            if git('rev-parse','FETCH_HEAD')!=commit:raise ValueError('claim changed during fetch')
-            print(git('show',commit+':claim.json'))
-            print('claim_commit='+commit)
+        commit,data=record(a.remote)
+        if data and data['state']=='active':
+            print(json.dumps(data,sort_keys=True));print('claim_commit='+commit)
         else:print('unclaimed')
     else:release(a.remote,a.expected)
 

@@ -14,15 +14,20 @@ SHA = re.compile(r'[0-9a-f]{40}\Z')
 
 def refs(remote, source=None):
     if source is not None and not SHA.fullmatch(source): raise ValueError('invalid source commit')
-    pattern = f'refs/tags/research/{source or "*"}/*'
-    raw = git('ls-remote', '--refs', remote, pattern)
-    rows = []
+    prefixes=('refs/tags/research/','refs/heads/evidence/')
+    raw=git('ls-remote','--refs',remote,*(p+(source or '*')+'/*' for p in prefixes))
+    rows={}
     for line in raw.splitlines():
-        commit, ref = line.split('\t')
-        src, key = ref.removeprefix('refs/tags/research/').split('/')
-        if not SHA.fullmatch(commit) or not SHA.fullmatch(src) or not IDENT.fullmatch(key): raise ValueError('invalid research tag')
-        rows.append({'result_commit':commit, 'source_commit':src, 'run_key':key, 'ref':ref})
-    return rows
+        commit,ref=line.split('\t')
+        prefix=next((p for p in prefixes if ref.startswith(p)),None)
+        if prefix is None:raise ValueError('unexpected evidence ref')
+        src,key=ref.removeprefix(prefix).split('/')
+        if not SHA.fullmatch(commit) or not SHA.fullmatch(src) or not IDENT.fullmatch(key):raise ValueError('invalid evidence ref')
+        row={'result_commit':commit,'source_commit':src,'run_key':key,'ref':ref}
+        identity=(src,key)
+        if identity in rows and rows[identity]['result_commit']!=commit:raise ValueError('conflicting evidence refs for '+src+'/'+key)
+        if identity not in rows or prefix==prefixes[0]:rows[identity]=row
+    return [rows[k] for k in sorted(rows)]
 
 
 def fetch(row, remote):
@@ -78,7 +83,7 @@ def main():
     q=sub.add_parser('list');q.add_argument('--source')
     q=sub.add_parser('find');q.add_argument('--source',default=None)
     q=sub.add_parser('compare');q.add_argument('runs',nargs='+',help='source SHA/run key')
-    for mode in ('show','export'):
+    for mode in ('show','export','resolve'):
         q=sub.add_parser(mode);q.add_argument('run_key');q.add_argument('--source',required=True)
         if mode=='export':q.add_argument('destination',type=Path)
     a=p.parse_args()
@@ -101,7 +106,9 @@ def main():
         matches=[r for r in refs(a.remote,a.source) if r['run_key']==a.run_key]
         if len(matches)!=1:raise ValueError('research result not found or ambiguous')
         row=matches[0]
-        result=index(row,a.remote) if a.mode=='show' else {'directory':str(export(row,a.remote,a.destination))}
+        if a.mode=='resolve':
+            index(row,a.remote);result=row
+        else:result=index(row,a.remote) if a.mode=='show' else {'directory':str(export(row,a.remote,a.destination))}
     print(json.dumps(result,indent=2))
 
 

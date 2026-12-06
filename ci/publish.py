@@ -101,9 +101,16 @@ def publish(stage,run_key,remote):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--run-key',required=True);p.add_argument('--remote',default='origin');p.add_argument('--verify-only',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--run-key',required=True);p.add_argument('--remote',default='origin');mode=p.add_mutually_exclusive_group();mode.add_argument('--verify-only',action='store_true');mode.add_argument('--prepare-dir',type=Path);a=p.parse_args()
     commit=git('rev-parse','HEAD')
     if os.environ.get('GITHUB_SHA',commit)!=commit:raise ValueError('source SHA mismatch')
+    if a.prepare_dir:
+        stage=a.prepare_dir.resolve();stage.mkdir(parents=True,exist_ok=False)
+        index=collect(a.source.resolve(),a.run_key,commit,stage/'results')
+        from connector_bridge import publication_packet
+        publication_packet(stage,commit,a.run_key)
+        print(json.dumps(index,indent=2))
+        return int(index['status']!='completed-unqualified')
     with tempfile.TemporaryDirectory(prefix='orthography-publish-') as d:
         stage=Path(d)/'tree';stage.mkdir()
         index=collect(a.source.resolve(),a.run_key,commit,stage/'results')

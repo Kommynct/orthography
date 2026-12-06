@@ -3,7 +3,7 @@ set -eu
 zero=0000000000000000000000000000000000000000
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$remote_ref" in
-    refs/heads/results/*|refs/heads/recoveries/*|refs/tags/research/*)
+    refs/heads/results/*|refs/heads/evidence/*|refs/heads/recoveries/*|refs/tags/research/*)
       if test "$remote_sha" != "$zero"; then
         printf '%s\n' "Ref is immutable: $remote_ref" >&2
         exit 1

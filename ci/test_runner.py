@@ -22,6 +22,7 @@ import restore
 import budget
 import dispatch
 import source_bundle
+import connector_bridge
 from test_witness_contract import WitnessContract
 
 
@@ -75,6 +76,32 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):source_bundle.restore(self.root/'bundle',self.root/'wrong','a'*40,tree)
         with (self.root/'bundle'/'orthography-source.bundle').open('ab') as handle:handle.write(b'tamper')
         with self.assertRaises(ValueError):source_bundle.restore(self.root/'bundle',self.root/'tamper',commit,tree)
+
+    def test_connector_delta(self):
+        import base64
+        from datetime import datetime,timezone
+        source=self.root/'source';subprocess.run(['git','init','--quiet','-b','main',str(source)],check=True)
+        def git(*args):return run.git(*args,root=source)
+        (source/'old.txt').write_bytes(b'old')
+        git('add','old.txt')
+        git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','base')
+        parent=git('rev-parse','HEAD')
+        (source/'old.txt').unlink();(source/'new.txt').write_bytes(b'new')
+        git('add','-A');tree=git('write-tree')
+        identity={'name':'Fixture','email':'fixture@example.invalid','date':'2026-12-06T12:00:00Z'}
+        epoch=int(datetime.fromisoformat(identity['date'].replace('Z','+00:00')).timestamp())
+        raw=f'tree {tree}\nparent {parent}\nauthor Fixture <fixture@example.invalid> {epoch} +0000\ncommitter Fixture <fixture@example.invalid> {epoch} +0000\n\nnew\n'.encode()
+        commit=connector_bridge.object_sha('commit',raw)
+        git('reset','--hard',parent)
+        (source/'new.txt').unlink(missing_ok=True)
+        packet={'schema':1,'commit':{'sha':commit,'tree':{'sha':tree},'parents':[{'sha':parent}],'author':identity,'committer':identity,'message':'new','verification':{'reason':'unsigned','signature':None,'payload':None}},'changes':[{'path':'old.txt','delete':True},{'path':'new.txt','mode':'100644','sha':connector_bridge.object_sha('blob',b'new'),'base64':base64.b64encode(b'new').decode()}]}
+        broken=copy.deepcopy(packet);broken['changes'].pop()
+        with self.assertRaises(ValueError):connector_bridge.apply_delta(broken,commit,tree,source)
+        self.assertEqual(git('rev-parse','HEAD'),parent)
+        connector_bridge.apply_delta(packet,commit,tree,source)
+        self.assertEqual(git('rev-parse','HEAD'),commit)
+        self.assertEqual((source/'new.txt').read_bytes(),b'new')
+        self.assertFalse((source/'old.txt').exists())
 
     def test_execution_backend(self):
         for backend in lease.BACKENDS:
@@ -229,6 +256,12 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):lease.release(str(remote),'a'*40)
             lease.release(str(remote),owner)
             self.assertIsNone(lease.owner(str(remote)))
+            released,record=lease.record(str(remote));self.assertEqual(record['state'],'released')
+            self.assertEqual(record['released_claim'],owner)
+            next_claim=lease.acquire(str(remote),'third','chatgpt')
+            self.assertNotEqual(next_claim,released)
+            with self.assertRaises(ValueError):lease.release(str(remote),owner)
+            lease.release(str(remote),next_claim)
 
     def test_bundle_restore(self):
         source=self.root/'source'
