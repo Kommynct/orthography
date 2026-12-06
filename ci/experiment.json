@@ -1,20 +1,7 @@
 {
-  "request_id": "phase111-observer-acquisition-v2",
+  "request_id": "idle",
   "suite": "development",
   "runtime": "stdlib",
   "max_runner_minutes": 20,
-  "stage": "observer",
-  "hypothesis": "H111-positive-recognition",
-  "experiments": [
-    {
-      "id": "acquire-observer-indexes",
-      "steps": [
-        {
-          "script": "phase111/observer_acquisition.py",
-          "args": [],
-          "timeout_seconds": 120
-        }
-      ]
-    }
-  ]
+  "experiments": []
 }
