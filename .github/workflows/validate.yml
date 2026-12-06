@@ -11,7 +11,7 @@ concurrency:
 jobs:
   validate:
     # Never execute pull-request code on a self-hosted computer.
-    if: vars.ORTHOGRAPHY_BACKEND == 'hosted' && vars.ORTHOGRAPHY_HOSTED_FREE_ONLY == 'true' && vars.ORTHOGRAPHY_VALIDATE_PR == 'true'
+    if: (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted') && vars.ORTHOGRAPHY_VALIDATE_PR == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

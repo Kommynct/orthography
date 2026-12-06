@@ -17,38 +17,31 @@ def collect(source,run_key,commit,dest):
     expected={**reg,**exp};rows={}
     if not IDENT.fullmatch(run_key):raise ValueError('invalid run key')
     dest.mkdir(parents=True,exist_ok=False)
-    for name in expected:
+    from shards import verify, inheritance, SUCCESS
+    inherited=inheritance(source,expected,run_key)
+    for name,steps in expected.items():
         folder=source/name
         row={'status':'missing'}
         if folder.exists():
             try:
-                if folder.is_symlink() or not folder.is_dir():raise ValueError('invalid shard directory')
-                manifest_path=folder/'manifest.json'
-                if manifest_path.is_symlink() or not manifest_path.is_file() or manifest_path.stat().st_size>POLICY['max_result_bytes']:raise ValueError('invalid manifest file')
-                m=json.loads(manifest_path.read_text())
-                if (m['schema'],m['source_commit'],m['request_id'],m['request_sha256'],m['run_key'],m['shard'],m['release_qualified'])!=(2,commit,request['request_id'],sha(ROOT/'ci/experiment.json'),run_key,name,False):
-                    raise ValueError('mismatched provenance')
-                files=check_size(folder)
-                if files!=m['files']:raise ValueError('result inventory mismatch')
-                if m['status'] not in ('assertions-completed','completed-unqualified','incomplete','failed','runner-error','result-cap-or-integrity-failure'):raise ValueError('unknown shard status')
-                if m['status'] in ('assertions-completed','completed-unqualified'):
-                    if not isinstance(m.get('environment'),dict):raise ValueError('missing environment')
-                    expected_status='assertions-completed' if name in reg else 'completed-unqualified'
-                    if m['status']!=expected_status or len(m['steps'])!=len(expected[name]):raise ValueError('incomplete successful shard')
-                    paths={x['path'] for x in files}
-                    for i,(step,ref) in enumerate(zip(m['steps'],expected[name])):
-                        expected_log=f'{i:02d}-{Path(ref["script"]).stem}.log'
-                        if step.get('log')!=expected_log or expected_log not in paths:raise ValueError('missing task log')
-                        if step.get('status')!='pass' or any(step.get(k)!=ref[k] for k in ('script','args','evidence','timeout_seconds')) or step.get('exit_code')!=0:raise ValueError('wrong or incomplete task')
+                origin=inherited.get(name)
+                original_key=origin['origin_run_key'] if origin else run_key
+                m=verify(folder,request,commit,name,steps,name in reg,original_key)
+                if origin and (m['status'] not in SUCCESS or sha(folder/'manifest.json')!=origin['manifest_sha256']):
+                    raise ValueError('inherited shard mismatch')
                 shutil.copytree(folder,dest/name)
-                row={'status':m['status'],'steps':len(m['steps']),'files':len(files),'manifest_sha256':sha(dest/name/'manifest.json')}
+                row={'status':m['status'],'steps':len(m['steps']),'files':len(m['files']),'manifest_sha256':sha(dest/name/'manifest.json'),'origin_run_key':original_key,'inherited':bool(origin)}
             except (OSError,ValueError,KeyError,TypeError) as e:
                 row={'status':'invalid','reason':str(e)}
+        if name in inherited and row['status']=='missing':
+            row={'status':'invalid','reason':'missing inherited shard'}
         rows[name]=row
-    unexpected=sorted(p.name for p in source.iterdir() if p.name not in expected) if source.exists() else []
+    if inherited:
+        atomic_json(dest/'inheritance.json',{'schema':1,'shards':inherited})
+    unexpected=sorted(p.name for p in source.iterdir() if p.name not in expected and p.name!='inheritance.json') if source.exists() else []
     complete=not unexpected and all(rows[k]['status']==('assertions-completed' if k in reg else 'completed-unqualified') for k in expected)
     result={'schema':2,'source_commit':commit,'request_id':request['request_id'],'request_sha256':sha(ROOT/'ci/experiment.json'),'run_key':run_key,
-            'status':'completed-unqualified' if complete else 'incomplete-or-failed','release_qualified':False,'shards':rows,'unexpected_entries':unexpected}
+            'status':'completed-unqualified' if complete else 'incomplete-or-failed','release_qualified':False,'shards':rows,'unexpected_entries':unexpected,'inherited_shards':sorted(inherited),'fresh_shards':sorted(k for k,v in rows.items() if v.get('inherited') is False)}
     from metrics import collect_metrics, markdown
     try:
         metric_rows=collect_metrics(dest);atomic_json(dest/'metrics.json',metric_rows)
@@ -71,9 +64,9 @@ def collect(source,run_key,commit,dest):
     result['derived_reports']=reports
     if report_errors:result['derived_report_errors']=report_errors
     atomic_json(dest/'index.json',result)
-    lines=['# Research run '+run_key,'',f'Source commit: `{commit}`; request: `{request["request_id"]}`.', '', '**'+result['status']+'**. No release qualification.', '', '| Shard | Status |', '|---|---|']
+    lines=['# Research run '+run_key,'',f'Source commit: `{commit}`; request: `{request["request_id"]}`.', '', '**'+result['status']+'**. No release qualification.', '', '| Shard | Status | Evidence origin |', '|---|---|---|']
     for name,row in rows.items():
-        lines.append(f'| {name} | {row["status"]} |')
+        lines.append(f'| {name} | {row["status"]} | {row.get("origin_run_key","-")} {"(inherited)" if row.get("inherited") else ""} |')
     lines += ['', '[Machine-readable index](index.json)', '[Stored diagnostic counterexamples](counterexamples.json)', '', '## Metrics (protocol-specific)', '', *markdown(metric_rows), '', '## Verified evidence']
     for name in expected:
         if not (dest/name/'manifest.json').is_file():continue

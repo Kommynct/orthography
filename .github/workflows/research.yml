@@ -1,5 +1,5 @@
 name: Orthography research
-run-name: Research ${{ github.sha }} (${{ vars.ORTHOGRAPHY_BACKEND || 'local' }})
+run-name: Research ${{ github.sha }} (${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }})
 on:
   push:
     branches: [main]
@@ -21,7 +21,7 @@ concurrency:
   queue: max
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == 'self-hosted' || (vars.ORTHOGRAPHY_BACKEND == 'hosted' && vars.ORTHOGRAPHY_HOSTED_FREE_ONLY == 'true'))
+    if: github.ref == 'refs/heads/main' && (vars.ORTHOGRAPHY_BACKEND == '' || vars.ORTHOGRAPHY_BACKEND == 'hosted' || vars.ORTHOGRAPHY_BACKEND == 'self-hosted')
     runs-on: ${{ fromJSON(vars.ORTHOGRAPHY_BACKEND == 'self-hosted' && '["self-hosted","linux","orthography"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 5
     permissions:
@@ -40,7 +40,7 @@ jobs:
       - name: Record backend
         id: backend
         env:
-          BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'local' }}
+          BACKEND: ${{ vars.ORTHOGRAPHY_BACKEND || 'hosted' }}
         run: printf 'backend=%s\n' "$BACKEND" >> "$GITHUB_OUTPUT"
       - name: Validate plan and immutable historical source
         id: plan

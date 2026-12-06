@@ -16,6 +16,7 @@ import transport
 import cache
 import lease
 import science
+import shards
 from test_witness_contract import WitnessContract
 
 
@@ -70,6 +71,30 @@ class Contract(unittest.TestCase):
                 science.validate_request({**base,'stage':stage,'hypothesis':hypothesis},root)
         with self.assertRaises(ValueError):science.validate_request(base,root)
         science.load()
+
+    def test_partial_recovery(self):
+        req,reg,exp,_=run.read_plan()
+        name,steps=next(iter(reg.items()));source=run.git('rev-parse','HEAD')
+        old=self.root/'old';folder=old/name;folder.mkdir(parents=True)
+        for i,s in enumerate(steps):
+            (folder/f'{i:02d}-{Path(s["script"]).stem}.log').write_text('synthetic recovery fixture')
+        manifest={'schema':2,'source_commit':source,'request_id':req['request_id'],'request_sha256':run.sha(run.ROOT/'ci/experiment.json'),'run_key':'old','shard':name,'release_qualified':False,'environment':{'test':True},'status':'assertions-completed','steps':[dict(s,status='pass',exit_code=0,log=f'{i:02d}-{Path(s["script"]).stem}.log') for i,s in enumerate(steps)],'files':run.inventory(folder)}
+        run.atomic_json(folder/'manifest.json',manifest)
+        original=(folder/'manifest.json').read_bytes()
+        incoming=self.root/'incoming';incoming.mkdir()
+        self.assertEqual(set(shards.prepare(old,incoming,req,source,'new',reg,exp)),{name})
+        self.assertEqual((incoming/name/'manifest.json').read_bytes(),original)
+        result=publish.collect(incoming,'new',source,self.root/'verified')
+        self.assertEqual(result['inherited_shards'],[name])
+        self.assertEqual(result['fresh_shards'],[])
+        self.assertEqual(result['shards'][name]['origin_run_key'],'old')
+        self.assertEqual((self.root/'verified'/name/'manifest.json').read_bytes(),original)
+        (incoming/name/manifest['steps'][0]['log']).write_text('tamper')
+        self.assertEqual(publish.collect(incoming,'new',source,self.root/'tamper')['shards'][name]['status'],'invalid')
+        (folder/manifest['steps'][0]['log']).write_text('tamper')
+        empty=self.root/'empty';empty.mkdir()
+        with self.assertRaises(ValueError):shards.prepare(old,empty,req,source,'next',reg,exp)
+        self.assertEqual(list(empty.iterdir()),[])
 
     def test_artifact_layouts(self):
         def fixture(folder, shard):

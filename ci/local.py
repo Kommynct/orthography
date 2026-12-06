@@ -9,9 +9,9 @@ from run import ROOT, IDENT, check_source
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run-key',default='local-'+uuid.uuid4().hex);p.add_argument('--publish',action='store_true');p.add_argument('--resume-from',type=Path);p.add_argument('--reuse',action='store_true');p.add_argument('--remote',default='origin');p.add_argument('--work',type=Path,default=ROOT/'.ci-work');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--threads',type=int);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--run-key',default='local-'+uuid.uuid4().hex);p.add_argument('--publish',action='store_true');p.add_argument('--resume-from',type=Path);p.add_argument('--recover-from',type=Path);p.add_argument('--reuse',action='store_true');p.add_argument('--remote',default='origin');p.add_argument('--work',type=Path,default=ROOT/'.ci-work');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--threads',type=int);a=p.parse_args()
     if not IDENT.fullmatch(a.run_key):raise ValueError('invalid run key')
-    if a.reuse and a.resume_from:raise ValueError('choose reuse or resume')
+    if a.reuse and (a.resume_from or a.recover_from):raise ValueError('choose reuse or explicit recovery/resume')
     if a.reuse:
         from registry import find_complete
         match=find_complete(a.remote,check_source())
@@ -37,6 +37,7 @@ def main():
     env.pop('GITHUB_SHA',None)
     cmd=[sys.executable,str(ROOT/'ci/run.py'),'--all','--jobs',str(a.jobs),'--run-key',a.run_key,'--output',str(base/'results'),'--scratch',str(base/'scratch')]
     if a.resume_from:cmd+=['--resume-from',str(a.resume_from.resolve())]
+    if a.recover_from:cmd+=['--recover-from',str(a.recover_from.resolve())]
     status=subprocess.run(cmd,cwd=ROOT,env=env).returncode
     if (base/'results').is_dir():
         cmd=[sys.executable,str(ROOT/'ci/publish.py'),'--source',str(base/'results'),'--run-key',a.run_key,'--remote',a.remote]

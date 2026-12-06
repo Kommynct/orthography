@@ -326,7 +326,7 @@ def run_shard(request,shard,steps,output,scratch,commit,run_key,resume_from=None
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plan',action='store_true');p.add_argument('--validate-only',action='store_true')
-    p.add_argument('--shard');p.add_argument('--all',action='store_true');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--resume-from',type=Path);p.add_argument('--output',type=Path);p.add_argument('--scratch',type=Path);p.add_argument('--run-key')
+    p.add_argument('--shard');p.add_argument('--all',action='store_true');p.add_argument('--jobs',type=int,choices=(1,2),default=1);p.add_argument('--resume-from',type=Path);p.add_argument('--recover-from',type=Path);p.add_argument('--output',type=Path);p.add_argument('--scratch',type=Path);p.add_argument('--run-key')
     a=p.parse_args();request,reg,exp,plan=read_plan()
     if a.plan or a.validate_only:
         commit=check_source() if a.plan else None
@@ -341,12 +341,18 @@ def main():
     if a.resume_from:
         a.resume_from=a.resume_from.resolve()
         if not a.resume_from.is_dir() or not any(j.get('resume_capable') for j in request['experiments']):raise ValueError('no compatible resumable experiment')
+    inherited={}
+    if a.recover_from:
+        if a.shard:raise ValueError('recovery requires --all')
+        from shards import prepare
+        inherited=prepare(a.recover_from.resolve(),output,request,commit,run_key,reg,exp)
+        print('Inherited completed shards:', ', '.join(sorted(inherited)) or 'none',flush=True)
     if a.shard:
         if a.shard not in jobs:raise ValueError('unknown shard')
         return run_shard(request,a.shard,jobs[a.shard],output,scratch,commit,run_key,a.resume_from)
     def batch(entries, resume=None):
         with ThreadPoolExecutor(max_workers=a.jobs) as pool:
-            futures=[pool.submit(run_shard,request,name,steps,output,scratch,commit,run_key,resume) for name,steps in entries.items()]
+            futures=[pool.submit(run_shard,request,name,steps,output,scratch,commit,run_key,resume if resume and (resume/name/'generated'/'checkpoint.bin').is_file() else None) for name,steps in entries.items() if name not in inherited]
             return any([bool(f.result()) for f in futures])
     failed=batch(reg)
     if not failed:failed=batch(exp,a.resume_from)
