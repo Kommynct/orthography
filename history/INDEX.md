@@ -6,10 +6,10 @@ Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical ins
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
-| Current experiment | PROJECT_STATE.md; phase168/REPORT.md, PROTOCOL.md, source.tar.gz, results.json.gz |
+| Current experiment | PROJECT_STATE.md; phase170/PROTOCOL.md; phase169/REPORT.md, PROTOCOL.md, source.tar.gz |
 | Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
 | Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
-| Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md |
+| Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md, source.tar.gz, results.json.gz; phase169/REPORT.md |
 | Frozen elastic, spatial gate, shared noise | phase153/REPORT.md; phase161/elastic_replay.js, INPUTS.json; phase163/structural.js; phase164/distances.js, noise.js, FITS.json, DISTANCES.json |
 | Visual rejection and generator causality | phase152/VISUAL_REVIEW.md, ARCHITECTURE_AUDIT.md; phase153/REPORT.md; phase154/INTERRUPTED.md |
 | Corpus/independent optical/lexical controls | orthography_phase24/{corpus,numeric_corpus}/README.md; ci/corpus_provenance.json; orthography_phase85/{physical85,context85,edits85}.py |
