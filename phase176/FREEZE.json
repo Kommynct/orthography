@@ -1,0 +1,150 @@
+{
+  "dataset_sha256": "6e6e0ca0871dbb42fc5df3b20aeeef848db71938ea75c5ec228d57850c2cf83a",
+  "distance_sha256": {
+    "dino.npz": "7eb600501f25cee5560dc160f6576cffa5cc6c976eebb3888f45a568d181eefd",
+    "elastic-0.json": "51a5c4435478f7b9e621395092e02365d9ee243abcdcd12f3a4e541ccaec3d6a",
+    "elastic-1.json": "e227f1246d23dc908a078d61a2180addee5d80571a47c2a0bdd04c86bd115b1b",
+    "pairs.json": "8be0faae2c35207ac6f2f7ea6e3aa23c7e090c8007f2ee07eea56c364e2262ea"
+  },
+  "fit_readers": 261,
+  "fit_trials": 18792,
+  "held_trials_expected": 9504,
+  "metadata_sha256": "c895b6e39ce3a47cc959e08c830d04228cb95c9e0b3a8536b32c91d579dac42c",
+  "models": {
+    "elastic": {
+      "scale": 1.8589033295574144,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17440011462763313,
+          "lapse": 0.06,
+          "temperature": 0.01
+        },
+        "membership": {
+          "fit_nll": 0.730411235146186,
+          "lapse": 0.2,
+          "temperature": 0.32
+        }
+      }
+    },
+    "pixel": {
+      "scale": 222.97448673587064,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17431168455106116,
+          "lapse": 0.06,
+          "temperature": 0.04
+        },
+        "membership": {
+          "fit_nll": 0.6753819140418535,
+          "lapse": 0.2,
+          "temperature": 0.32
+        }
+      }
+    },
+    "position": {
+      "learning": [
+        0.3352484306841153,
+        0.34099372273646134,
+        0.32375784657942336
+      ],
+      "membership": [
+        0.34518108616225035,
+        0.3375190663686992,
+        0.31729984746905043
+      ]
+    },
+    "rgb_cls": {
+      "scale": 0.2347114326540799,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17159089617466255,
+          "lapse": 0.03,
+          "temperature": 0.32
+        },
+        "membership": {
+          "fit_nll": 0.6886680541953811,
+          "lapse": 0.2,
+          "temperature": 0.32
+        }
+      }
+    },
+    "rgb_mean": {
+      "scale": 0.11039253294586042,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17416965572654655,
+          "lapse": 0.06,
+          "temperature": 0.16
+        },
+        "membership": {
+          "fit_nll": 0.6927855005705761,
+          "lapse": 0.2,
+          "temperature": 0.32
+        }
+      }
+    },
+    "rgb_spatial": {
+      "scale": 0.22867870542411484,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17431168455156165,
+          "lapse": 0.06,
+          "temperature": 0.01
+        },
+        "membership": {
+          "fit_nll": 0.6824303014150497,
+          "lapse": 0.2,
+          "temperature": 0.32
+        }
+      }
+    },
+    "sil_cls": {
+      "scale": 0.20050081866023944,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17431165490981979,
+          "lapse": 0.06,
+          "temperature": 0.08
+        },
+        "membership": {
+          "fit_nll": 0.6949081851870199,
+          "lapse": 0.35,
+          "temperature": 0.01
+        }
+      }
+    },
+    "sil_mean": {
+      "scale": 0.1090700984244989,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17430701375570096,
+          "lapse": 0.06,
+          "temperature": 0.01
+        },
+        "membership": {
+          "fit_nll": 0.6949190510180565,
+          "lapse": 0.35,
+          "temperature": 0.01
+        }
+      }
+    },
+    "sil_spatial": {
+      "scale": 0.1917645758556174,
+      "stages": {
+        "learning": {
+          "fit_nll": 0.17430952198675137,
+          "lapse": 0.06,
+          "temperature": 0.08
+        },
+        "membership": {
+          "fit_nll": 0.682515677380877,
+          "lapse": 0.2,
+          "temperature": 0.32
+        }
+      }
+    }
+  },
+  "prediction_sha256": "c9b92e1c45dc5119f254f5e78860b3bcf702f5aa0e9a12143d90be33994f4dbc",
+  "protocol_commit": "e80b7d3084f3786ee075880230cb4acb719a587c",
+  "score_source_sha256": "cecfc66b72d70dc2cd6fc3e3e78f418e4a4424155c46f66ca67beeadf7808924"
+}
