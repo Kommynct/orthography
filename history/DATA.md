@@ -1,6 +1,6 @@
 # Human evidence and exposure ledger — read before splitting/acquiring
 
-As of Phase175; this is the live acquisition/exposure authority, not historical protocol manifests. These statuses are not interchangeable; "unscored" means trial-level held responses were not used, not necessarily that all aggregate knowledge is blind. Use source reports for precise partition manifests, hashes, licenses and file inventories. Raw user uploads may live in past conversations/Library, not Git; retrieve exact files by name and verify hash before asking for anything again.
+As of Phase176; this is the live acquisition/exposure authority, not historical protocol manifests. These statuses are not interchangeable; "unscored" means trial-level held responses were not used, not necessarily that all aggregate knowledge is blind. Use source reports for precise partition manifests, hashes, licenses and file inventories. Raw user uploads may live in past conversations/Library, not Git; retrieve exact files by name and verify hash before asking for anything again.
 
 ## Critical reserves
 | Source | State / restriction | Exact provenance |
@@ -23,8 +23,9 @@ As of Phase175; this is the live acquisition/exposure authority, not historical 
 | `kvdxt-osfstorage-archive.zip` | Isolated/crowded grayscale appearance; evaluated L/T partitions exposed, not identity. | `phase142/REPORT.md` |
 | p4q9u archive | Previously available in Library per Phase141; check manifest/task before use. | `phase141/REPORT.md` |
 | Kanji pooled choices | Recovered exact compressed Git blob; unscored auxiliary confusability choices, three readers, not recognition errors. | `phase166/poolexp_judgements.yaml.gz`, `phase166/REPORT.md` |
-
 | Jabar/Fougnie `vrpbd-osfstorage-archive.zip` | 60 readers/9000 continuous shape report trials; Exp1 40 readers first response exposed (24 FIT/16 EVAL), Exp2 20 readers/3000 trials unscored except first-row schema. Six dependent bets, 360 morphs, no original image mapping, only one exact held pair >=5 errors. Auxiliary not independent-family qualification. | ZIP SHA256 117a47bfa7068f871af7e428654d7147e71f4fcaf01cc527490bccd9cca7840a; `phase175/REPORT.md` |
+
+| Hooper/Tomarken/Gauthier `24395098.zip` | Study2 393 readers ×144 three-choice object memory trials, exact language screenshots/answer keys. Phase176 Ziggerins FIT261/18792 and Greebles EVAL132/9504 exposed; other 28,296 cells and Study1 119 readers unscored. Independent family/readers, 3D recognition not direct glyph confusion. | SHA256 6e6e0ca0871dbb42fc5df3b20aeeef848db71938ea75c5ec228d57850c2cf83a; phase176/REPORT.md, FREEZE.json |
 
 ## Pretrained checkpoint (not human evidence)
 User supplied `model.safetensors` (facebook/dinov2-small), SHA256 ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1. Verified and inferred in Phases173–174. Do not request again. No weights redistributed in Git.
