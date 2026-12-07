@@ -1,5 +1,5 @@
 {
-  "request_id": "phase120-identification-inventory-v1",
+  "request_id": "phase120-selected-source-audit-v1",
   "suite": "development",
   "runtime": "stdlib",
   "max_runner_minutes": 30,
@@ -7,10 +7,10 @@
   "hypothesis": "H111-positive-recognition",
   "experiments": [
     {
-      "id": "identification-inventory",
+      "id": "source-audit",
       "steps": [
         {
-          "script": "phase120/identification_inventory.py",
+          "script": "phase120/source_audit.py",
           "args": [],
           "timeout_seconds": 600
         }
