@@ -1,0 +1,263 @@
+{
+  "sources": [
+    {
+      "path": "phase121/length_br.json",
+      "sha": "4f271a1d29bcae703ff16c45053e5eeb5e541fac"
+    },
+    {
+      "path": "phase121/length_cb.json",
+      "sha": "f3f0748b5b24cd2f976b0fe077b2d847bad08256"
+    }
+  ],
+  "comparisons": {
+    "new_calibration_reader_item_pairs": {
+      "original": {
+        "n": 536,
+        "mean_loglik": -6.785371220058739,
+        "events": {
+          "exact": {
+            "observed": 0.4869402985074627,
+            "predicted": 0.672111308842581,
+            "brier": 0.23872194591648682
+          },
+          "singleDot": {
+            "observed": 0.03171641791044776,
+            "predicted": 0.009742586578104177,
+            "brier": 0.03122486201108185
+          },
+          "anyDot": {
+            "observed": 0.3041044776119403,
+            "predicted": 0.21565586132670553,
+            "brier": 0.16861403828421112
+          },
+          "lengthMismatch": {
+            "observed": 0.3283582089552239,
+            "predicted": 0.1089488087151149,
+            "brier": 0.25321237464385127
+          }
+        },
+        "groups_improved_vs_original": 0
+      },
+      "constant": {
+        "n": 536,
+        "mean_loglik": -6.844396233289825,
+        "events": {
+          "exact": {
+            "observed": 0.4869402985074627,
+            "predicted": 0.7223396642936419,
+            "brier": 0.2603610084190811
+          },
+          "singleDot": {
+            "observed": 0.03171641791044776,
+            "predicted": 0.00989040212772066,
+            "brier": 0.031213815475845265
+          },
+          "anyDot": {
+            "observed": 0.3041044776119403,
+            "predicted": 0.1863217262123145,
+            "brier": 0.17661717323287726
+          },
+          "lengthMismatch": {
+            "observed": 0.3283582089552239,
+            "predicted": 0.09454790844028277,
+            "brier": 0.2608551954479237
+          }
+        },
+        "groups_improved_vs_original": 0
+      },
+      "length": {
+        "n": 536,
+        "mean_loglik": -6.728031433307928,
+        "events": {
+          "exact": {
+            "observed": 0.4869402985074627,
+            "predicted": 0.5722250540062346,
+            "brier": 0.21300154682075548
+          },
+          "singleDot": {
+            "observed": 0.03171641791044776,
+            "predicted": 0.014261703837363237,
+            "brier": 0.03127958893154544
+          },
+          "anyDot": {
+            "observed": 0.3041044776119403,
+            "predicted": 0.28026155595828045,
+            "brier": 0.16026349838638745
+          },
+          "lengthMismatch": {
+            "observed": 0.3283582089552239,
+            "predicted": 0.14587765376033676,
+            "brier": 0.23752900554263423
+          }
+        },
+        "groups_improved_vs_original": 7
+      }
+    },
+    "new_development_reader_item_pairs": {
+      "original": {
+        "n": 1632,
+        "mean_loglik": -5.750879738806771,
+        "events": {
+          "exact": {
+            "observed": 0.5514705882352942,
+            "predicted": 0.6677204533470262,
+            "brier": 0.21373585567381054
+          },
+          "singleDot": {
+            "observed": 0.018995098039215685,
+            "predicted": 0.009926188809433755,
+            "brier": 0.018700119712297125
+          },
+          "anyDot": {
+            "observed": 0.2659313725490196,
+            "predicted": 0.2212250289875767,
+            "brier": 0.1619548412327672
+          },
+          "lengthMismatch": {
+            "observed": 0.22794117647058823,
+            "predicted": 0.11138466998482423,
+            "brier": 0.17389154046606145
+          }
+        },
+        "groups_improved_vs_original": 0
+      },
+      "constant": {
+        "n": 1632,
+        "mean_loglik": -5.790321425752463,
+        "events": {
+          "exact": {
+            "observed": 0.5514705882352942,
+            "predicted": 0.7175656659893614,
+            "brier": 0.2287196966036033
+          },
+          "singleDot": {
+            "observed": 0.018995098039215685,
+            "predicted": 0.010083348680930422,
+            "brier": 0.01869563421730513
+          },
+          "anyDot": {
+            "observed": 0.2659313725490196,
+            "predicted": 0.19178012696670518,
+            "brier": 0.16672092980480216
+          },
+          "lengthMismatch": {
+            "observed": 0.22794117647058823,
+            "predicted": 0.09696946639790885,
+            "brier": 0.17824989453442047
+          }
+        },
+        "groups_improved_vs_original": 0
+      },
+      "length": {
+        "n": 1632,
+        "mean_loglik": -5.727139227117359,
+        "events": {
+          "exact": {
+            "observed": 0.5514705882352942,
+            "predicted": 0.5667030285333051,
+            "brier": 0.2029997992705753
+          },
+          "singleDot": {
+            "observed": 0.018995098039215685,
+            "predicted": 0.014464907870839783,
+            "brier": 0.018698413751738783
+          },
+          "anyDot": {
+            "observed": 0.2659313725490196,
+            "predicted": 0.2869552904869133,
+            "brier": 0.16503540995027843
+          },
+          "lengthMismatch": {
+            "observed": 0.22794117647058823,
+            "predicted": 0.14880924005305318,
+            "brier": 0.16489798229807878
+          }
+        },
+        "groups_improved_vs_original": 6
+      }
+    },
+    "prior_joint_retrospective": {
+      "original": {
+        "n": 258,
+        "mean_loglik": -6.447136681607473,
+        "events": {
+          "exact": {
+            "observed": 0.5077519379844961,
+            "predicted": 0.671377991624382,
+            "brier": 0.22010001726526499
+          },
+          "singleDot": {
+            "observed": 0.04263565891472868,
+            "predicted": 0.010070248535774378,
+            "brier": 0.042207070814691765
+          },
+          "anyDot": {
+            "observed": 0.3488372093023256,
+            "predicted": 0.21760772441735504,
+            "brier": 0.18574490602925614
+          },
+          "lengthMismatch": {
+            "observed": 0.29069767441860467,
+            "predicted": 0.10943691748084594,
+            "brier": 0.22790650374810917
+          }
+        },
+        "groups_improved_vs_original": 0
+      },
+      "constant": {
+        "n": 258,
+        "mean_loglik": -6.495848034706564,
+        "events": {
+          "exact": {
+            "observed": 0.5077519379844961,
+            "predicted": 0.7208980029081857,
+            "brier": 0.2406853001254442
+          },
+          "singleDot": {
+            "observed": 0.04263565891472868,
+            "predicted": 0.010219535481325167,
+            "brier": 0.04220482112870994
+          },
+          "anyDot": {
+            "observed": 0.3488372093023256,
+            "predicted": 0.18865542041724315,
+            "brier": 0.197432937794962
+          },
+          "lengthMismatch": {
+            "observed": 0.29069767441860467,
+            "predicted": 0.09521692752491373,
+            "brier": 0.2340985314833723
+          }
+        },
+        "groups_improved_vs_original": 2
+      },
+      "length": {
+        "n": 258,
+        "mean_loglik": -6.408785680285021,
+        "events": {
+          "exact": {
+            "observed": 0.5077519379844961,
+            "predicted": 0.5736657488533049,
+            "brier": 0.20153901496162266
+          },
+          "singleDot": {
+            "observed": 0.04263565891472868,
+            "predicted": 0.014827213838928377,
+            "brier": 0.042248892890052396
+          },
+          "anyDot": {
+            "observed": 0.3488372093023256,
+            "predicted": 0.281289686596544,
+            "brier": 0.1729903553758249
+          },
+          "lengthMismatch": {
+            "observed": 0.29069767441860467,
+            "predicted": 0.14578957727000605,
+            "brier": 0.21696793381789964
+          }
+        },
+        "groups_improved_vs_original": 5
+      }
+    }
+  }
+}
