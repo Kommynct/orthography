@@ -7,6 +7,8 @@ from urllib.request import Request, urlopen
 
 PROJECTS = {
     "rtx5j": "10.1177/0956797620968790",
+    "muhve": "10.5334/joc.144",
+    "kxqyg": "10.1038/s41598-026-38243-x",
     "643b2": "S0010945223002848",
     "bx8h3": "10.1038/s41598-024-66832-1",
 }
