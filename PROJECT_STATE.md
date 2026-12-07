@@ -1,5 +1,7 @@
 # Current research state — start here
 
+**Phase167 Russian recognition source:** `phase167/REPORT.md` — verified 14,725 retained trials/46 readers/33 identities, metadata-only split 22 fit/12 DEV-EVAL/12 reserve (3,809 reserve trials). DEV-EVAL 3,799 trials, 1,073 wrong identities, 23 omissions. All 7,418 Georgia trials reverse crowding labels between raw eye and publication response metadata; 170 target/side conflicts. Same-group empirical wrong rank .763–.905 but severe pair risks missed (п→ц 18/29 vs 2.38 expected). Exact code/results committed. Original font/display geometry unavailable; resolve source before geometry-based DEV test; 12 Russian readers and separate 1shot reserve unscored. No observer admission or synthesis.
+
 **Phase166 external evidence search:** `phase166/REPORT.md` — verified Russian parafoveal confusion-data/code archive (OSF kgp9q, inaccessible here), documented Japanese learner trial-choice logs, recovered byte-identical raw Kanji pooled confusability choices (auxiliary only). Also dyslexic novice Hebrew/Greek and pictogram leads. Prioritize Russian archive schema/geometry inspection; no new scored evidence, reserve access, synthesis or gate change.
 
 **Phase165 design audit:** `phase165/REPORT.md` — prospective six-choice balanced schedule tested on synthetic IDs, 48 trials per evaluation reader, 24 pilot, exact offer/position balance across 84 packets. External independent choice logs or realistic volunteer availability required; no new empirical evidence, actual stimulus freeze, synthesis or gate change.
