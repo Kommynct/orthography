@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 185,
+  "phase": 186,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Blocked: Phase184 local-loss fails reciprocal transfer; Phase185 frozen elastic + spatial DINO improves Braille but worsens Latin calibration and directed tails (M→U61/246 vs2.63). Pooled shared readers, approximate print proxy. No independent exact-display family/reader validation.",
+      "reason": "Blocked: Phase186 coherent registration fails reciprocal transfer; Latin M→U61/246 vs2.56. Loomis pooled six readers, approximate display, all exposed. Independent exact-display source-disjoint glyph-family and reader wrong-identity/worst-pair evidence required.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -306,7 +306,12 @@
         "phase185/prep185.py",
         "phase185/replay185.cjs",
         "phase185/score185.py",
-        "phase185/REPORT.md"
+        "phase185/REPORT.md",
+        "phase186/PROTOCOL.md",
+        "phase186/PRESCORE.md",
+        "phase186/experiment186.py",
+        "phase186/results186.json.gz",
+        "phase186/REPORT.md"
       ]
     },
     "solver": {
@@ -440,7 +445,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Independent exact-display unseen-family/reader wrong identity and absolute pair evidence. Bounded registration diagnostic possible; no new synthesis, public search before prospective testing."
+      "reason": "Ask feasible independent volunteer count; public search no qualifying new archive. Pilot first, preregister held readers/families. No more pooled nuisance tuning, reserve spending or synthesis."
     }
   ],
   "previous_failures": [
@@ -448,6 +453,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase185/REPORT.md",
+  "active_report": "phase186/REPORT.md",
   "continuation": "Read PROJECT_STATE.md. Use history/INDEX.md and DATA.md selectively; preserve reserves, no synthesis. Historic gate reasons at 03da60c0f9a880f46c8d2754fc5711903b41fb0e."
 }
