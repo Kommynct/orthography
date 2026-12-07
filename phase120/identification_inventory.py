@@ -11,6 +11,7 @@ PROJECTS = {
     "kxqyg": "10.1038/s41598-026-38243-x",
     "643b2": "S0010945223002848",
     "bx8h3": "10.1038/s41598-024-66832-1",
+    "ewp68": "10.1016/j.jml.2025.104620",
 }
 ROOT = "https://api.osf.io/v2/"
 UA = {"User-Agent": "orthography-research/1.0"}
@@ -45,7 +46,7 @@ def inventory(project, fetch=get):
               "node_license": node["attributes"].get("node_license"),
               "article": PROJECTS[project], "metadata_sha256": [digest],
               "nodes": [], "files": [], "unfinished": [], "errors": []}
-    queue = [(related(node, "files"), "", "providers"),
+    queue = [(ROOT + "nodes/" + project + "/files/osfstorage/", "osfstorage/", "files"),
              (related(node, "children"), "", "children")]
     seen = set()
     while queue and len(seen) < MAX_PAGES:
@@ -62,18 +63,22 @@ def inventory(project, fetch=get):
                     path = prefix + a["title"] + "/"
                     report["nodes"].append({"id": entry["id"], "title": a["title"],
                                             "license": entry.get("relationships", {}).get("license", {}).get("data")})
-                    queue.extend([(related(entry, "files"), path, "providers"),
+                    queue.extend([(ROOT + "nodes/" + entry["id"] + "/files/osfstorage/", path + "osfstorage/", "files"),
                                   (related(entry, "children"), path, "children")])
                 elif kind == "providers":
                     queue.append((related(entry, "files"), prefix + a["name"] + "/", "files"))
                 else:
                     path = prefix + a["name"]
                     if a["kind"] == "folder":
-                        queue.append((related(entry, "files"), path + "/", "files"))
+                        url = related(entry, "files")
+                        if not url:
+                            raise ValueError("folder has no child listing")
+                        queue.append((url, path + "/", "files"))
                     elif a["kind"] == "file":
                         report["files"].append({"path": path, "id": entry["id"],
                             "size": a.get("size"), "modified": a.get("date_modified"),
-                            "hashes": a.get("extra", {}).get("hashes")})
+                            "hashes": a.get("extra", {}).get("hashes"),
+                            "download": entry.get("links", {}).get("download")})
                     else:
                         raise ValueError("unknown file kind")
             next_url = page.get("links", {}).get("next")
