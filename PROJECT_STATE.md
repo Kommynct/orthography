@@ -1,5 +1,7 @@
 # Current research state — start here
 
+**Phase166 external evidence search:** `phase166/REPORT.md` — verified Russian parafoveal confusion-data/code archive (OSF kgp9q, inaccessible here), documented Japanese learner trial-choice logs, recovered byte-identical raw Kanji pooled confusability choices (auxiliary only). Also dyslexic novice Hebrew/Greek and pictogram leads. Prioritize Russian archive schema/geometry inspection; no new scored evidence, reserve access, synthesis or gate change.
+
 **Phase165 design audit:** `phase165/REPORT.md` — prospective six-choice balanced schedule tested on synthetic IDs, 48 trials per evaluation reader, 24 pilot, exact offer/position balance across 84 packets. External independent choice logs or realistic volunteer availability required; no new empirical evidence, actual stimulus freeze, synthesis or gate change.
 
 **Current handoff:** `phase164/HANDOFF.md` — full-choice calibration fails absolute pair risk; independent direct-choice evidence required. Synthesis paused.
