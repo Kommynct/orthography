@@ -1,0 +1,3 @@
+# Phase148 — incremental provisional screen
+
+Source and exact results in phase archives. All-rival affine and approximate physical screening with exact whole-set evaluations every 25 steps. Fresh jointly empty seed148001+width. Width14 step100 affine .202560, registered 2.046660, continuous wrong 1 and full loss wrong 33. Best exact selected width13 step100 native/continuous zero wrong, affine .186389, full loss wrong 31. Visual fragments and slivers fail; rejected, no reuse. Incremental matrix parity checked. Phase149 adds robust opening and explicit grouped feature stress. Full log/selected state/rendered chart/specimen preserved. No qualification or reserve access.
