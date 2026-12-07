@@ -6,7 +6,7 @@ Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical ins
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
-| Current experiment | PROJECT_STATE.md; phase177/PROTOCOL.md; phase176/REPORT.md, PROTOCOL.md, FREEZE.json, source.tar.gz; phase175/REPORT.md |
+| Current experiment | PROJECT_STATE.md; phase177/REPORT.md, PROTOCOL.md, reference177.py; phase176/REPORT.md, FREEZE.json, source.tar.gz |
 | Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
 | Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
 | Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md, source.tar.gz, results.json.gz; phase169/REPORT.md |
@@ -34,7 +34,7 @@ Original cumulative summary: PROJECT_STATE.md at ref `03da60c0f9a880f46c8d2754fc
 | 169–172 | Structured observations, latent candidates, directional potential, geometry propensity | phase169/REPORT.md; phase170/REPORT.md; phase171/REPORT.md; phase172/REPORT.md | — |
 | 173–174 | Actual DINOv2 inference, domain-dependent results, independent-data blocker | phase173/REPORT.md; phase174/REPORT.md | — |
 | 175 | Circular shape report, weak directional transfer and sparse pairs | phase175/REPORT.md | — |
-| 176 | Genuine held-family/reader learned-object recognition failure | phase176/REPORT.md | — |
+| 176–177 | Held-family/reader learned-object failure; reproducible human wrong-choice signal | phase176/REPORT.md; phase177/REPORT.md | — |
 
 All original phase reports, protocols, code and evidence remain available. For a specific ancillary protocol not indexed, list only its phase directory. Protected root START_HERE/RUN/NEXT_CHAT_PROMPT and old handoffs are historical. Do not follow them. Nonrepetition: no fixed banks/families or old seeds; no proxy averages or zero modeled errors as human validation; no exposed holdout reuse, binary/phonetic task conflation, or published pretrained distances as fresh inference; no arbitrary thresholds or CER→WPM.
 

@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 176,
+  "phase": 177,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Blocked: Phase176 genuine held-family/reader 3D recognition models near-chance conditional wrong choice and severe absolute errors. Need independent glyph identity evidence and calibrated worst-pair prediction; Phase177 empirical reference diagnostic only.",
+      "reason": "Blocked: Phase176 independent-family 3D wrong-choice failure; Phase177 disjoint-language empirical signal exists, geometry/memory/decision unresolved. Independent calibrated direct glyph identity and worst-pair evidence required.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -273,7 +273,9 @@
         "phase176/FREEZE.json",
         "phase176/PRESCORE.md",
         "phase176/source.tar.gz",
-        "phase177/PROTOCOL.md"
+        "phase177/PROTOCOL.md",
+        "phase177/REPORT.md",
+        "phase177/reference177.py"
       ]
     },
     "solver": {
@@ -407,7 +409,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Phase177 disjoint-reader empirical reference on already exposed object choice items; no tuning or reserve access."
+      "reason": "Isolate task-conditioned recognition and missing conditional rival evidence on existing development sources; freeze before independent direct glyph evaluation, no proxy promotion."
     }
   ],
   "previous_failures": [
@@ -415,6 +417,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase176/REPORT.md",
+  "active_report": "phase177/REPORT.md",
   "continuation": "Read PROJECT_STATE.md. Use history/INDEX.md and DATA.md selectively; preserve reserves, no synthesis. Historic gate reasons at 03da60c0f9a880f46c8d2754fc5711903b41fb0e."
 }
