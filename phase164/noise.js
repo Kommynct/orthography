@@ -45,6 +45,8 @@ function eig(A){
 }
 function embedding(D,q,opts){
  let n=opts.length,G=opts.map(i=>opts.map(j=>(D[q][i]+D[q][j]-D[i][j])/2)),{values,v}=eig(G),neg=-sum(values.filter(x=>x<0)),abs=sum(values.map(Math.abs)),B=v.map(r=>r.map((x,k)=>x*Math.sqrt(Math.max(0,values[k]))));
+ // Identical Gram rows represent exactly identical points; avoid eigen-roundoff artificial duplicate discrimination.
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(G[i].every((x,k)=>Math.abs(x-G[j][k])<=1e-12*Math.max(1,Math.abs(x),Math.abs(G[j][k])))){B[i]=B[j].slice();break}
  let norm=B.map(r=>sum(r.map(x=>x*x))),res=0,den=0;
  for(let i=0;i<n;i++){res+=(norm[i]-D[q][opts[i]])**2;den+=D[q][opts[i]]**2;for(let j=i+1;j<n;j++){let d=sum(B[i].map((x,k)=>(x-B[j][k])**2)),original=D[opts[i]][opts[j]];res+=(d-original)**2;den+=original**2}}
  return {B,norm,negative:neg/Math.max(abs,1e-30),distortion:Math.sqrt(res/Math.max(den,1e-30))};
