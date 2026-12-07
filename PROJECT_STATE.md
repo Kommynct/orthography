@@ -1,5 +1,7 @@
 # Current research state — start here
 
+**Phase146: actual signed and free-cubic trials; full-count repeated-stroke output rejected.** Read `phase146/REPORT.md`; source `code.tar.xz`, exact negative fixtures and outputs `results.tar.xz`. Coarea held-any 1.733579/1.738114 at 4x/2x; both-held worse than Phase142 outline. Independent continuous guard passes half-fade where fitted model fails. Five-way actual signed updates improve learned margin 1.711→3.032; all three free motion trials fail guard ceilings. Full-count branch 2x native/continuous zero wrong but repeated forms and size/position shortcuts, visually rejected. Next registered all-set recognition, broader coherent signed topology and joint geometry, context and robust constraints. No reserve access, qualification, or acceptance-v1 change.
+
 **Phase145 partial learned structural improvement; rendered transfer inadequate. Phase119 and all immutable gates unchanged.**
 
 **Phase145:** read `phase145/REPORT.md`. Exact source and aggregates in `phase145/evidence.tar.xz`. Retrospective Phase142 backbone + set-relative local arc evidence improves held-any 1.739616→1.661906 and both-held 1.767284→1.716102; rendered tangent trace 1.935522/2.026354, not adequate. No reserve outcome access or additional acquisition. Implement contrast-integrated rendered arcs and actual joint signed/free-curve solver in Phase146. No observer admission.
