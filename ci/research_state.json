@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 177,
+  "phase": 179,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Blocked: Phase176 independent-family 3D wrong-choice failure; Phase177 disjoint-language empirical signal exists, geometry/memory/decision unresolved. Independent calibrated direct glyph identity and worst-pair evidence required.",
+      "reason": "Blocked: Phase176 independent-family 3D failure; 177 empirical signal, 178 local readout/competition rejected, 179 exact review history insufficient. Independent calibrated direct glyph identity and worst-pair evidence required.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -275,7 +275,17 @@
         "phase176/source.tar.gz",
         "phase177/PROTOCOL.md",
         "phase177/REPORT.md",
-        "phase177/reference177.py"
+        "phase177/reference177.py",
+        "phase178/PROTOCOL.md",
+        "phase178/FREEZE.json",
+        "phase178/REPORT.md",
+        "phase178/features178.py",
+        "phase178/experiment178.py",
+        "phase179/PROTOCOL.md",
+        "phase179/PRESCORE.md",
+        "phase179/reviews179.py",
+        "phase179/REPORT.md",
+        "phase179/ACQUISITION.md"
       ]
     },
     "solver": {
@@ -409,7 +419,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Isolate task-conditioned recognition and missing conditional rival evidence on existing development sources; freeze before independent direct glyph evaluation, no proxy promotion."
+      "reason": "Obtain specific direct multiclass identity evidence with exact stimuli and unseen family/reader split. Targeted author data, or prospective controlled intervention if unavailable. No more exposed auxiliary tuning."
     }
   ],
   "previous_failures": [
@@ -417,6 +427,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase177/REPORT.md",
+  "active_report": "phase179/REPORT.md",
   "continuation": "Read PROJECT_STATE.md. Use history/INDEX.md and DATA.md selectively; preserve reserves, no synthesis. Historic gate reasons at 03da60c0f9a880f46c8d2754fc5711903b41fb0e."
 }
