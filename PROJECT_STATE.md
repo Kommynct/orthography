@@ -1,8 +1,10 @@
 # Current research state — start here
 
-**Phase 142 published novel-shape structural readout improves held predictions but feature specificity and appearance transfer fail. No qualified alphabet. Phase119 architecture and immutable gates unchanged.** Read no older handoff by default.
+**Phase 143 actual held family part-assignment improves; full-shape correspondence specificity fails. One targeted independent archive needed. No qualified alphabet. Phase119 architecture and immutable gates unchanged.** Read no older handoff by default.
 
 ## Next action
+
+**Phase143:** read `phase143/REPORT.md`, `PROTOCOL.md`, `FROZEN.md`. 2400 real marked-part trials, 228 held assignments, NLL position 1.164663→local .900294→relational .774186; both-family held 162, 1.018143→.590966. Human-marked parts supplied, not automatic segmentation; reader IDs unverified. Whole-shape existence NLL .804550→.732738 worse than half-probability .693147; unrelated pairs overpredicted .644107 vs .287986. No admission. Exp2/3 reader tables opaque, no assumed outcomes. Online-first verified independent dataset Zenodo 3628659 `1shot_2020.zip` 151.9 MB MD5 6d66a2320cda72661d8ff1e93e51e391, direct DNS fails; request specific archive. Independent one/16-sample category-context human judgments, not learned-reading qualification. Reuse supplied archives, do not request again. Phase140 deferred. Exact source/results committed, no gate changes.
 
 **Phase142:** read `phase142/REPORT.md`, `PROTOCOL.md` and `FROZEN.md` within that phase. Both requested archives supplied, verified, no repeat requests. Actual 8400 eight-choice records, 560 contour swaps, 320 annotated contours; reader+family held NLL 2.072070→1.739616 structural vs 1.762238 conditioned. Distinct-part donor human .489744 vs structural .165999, insufficient specificity. Appearance 600 healthy-control trials, 64 stimulus-consistent index maps, held L/T marginal NLL .426816→.428153; no admission. Exact source/coefficients/aggregate outputs in `phase142/evidence.tar.xz`. Next use acquired Exp4 human correspondences and independent Exp2/3 responses; inspect geometry and response semantics, learn coherent conditional part assignment, preserve held families/readers. No new download or test before inspecting these. Phase140 deferred; no gate changes.
 
