@@ -1,0 +1,103 @@
+{
+  "source_archive_sha256": "0a337050a31afd986eaaf8b77ec92023d565a23c506aacd94c5035ed555ae75f",
+  "source_tall_sha256": "9677f0ff3a6bffd1ac8eaa660141bc001a96bd2651e862aaf190363679f5c399",
+  "source_website_sha256": "f3a4e4069f4dc74f6741a13aeac293c2218b1e49c63f9660ead4ae0f2697fe8c",
+  "sources": {
+    "latin_development_n": 26600,
+    "cyrillic_calibration_n": 5600,
+    "svg_assets": 224,
+    "unordered_pairs": 784,
+    "triplet_conditions": 1568,
+    "reader_split": "rank_modulo_5_per_font"
+  },
+  "scales": [
+    999.3207843137257,
+    9.178710912720547,
+    573.1316121816601,
+    1.3830485934720087,
+    0.32250232315849203
+  ],
+  "selected": "shape_context",
+  "models": {
+    "native": {
+      "ridge": 12,
+      "beta": [
+        1.3222571310590243
+      ],
+      "dev_nll": 1.0234839000530591,
+      "cal_nll": 1.0911557913807637,
+      "cal_majority": 0.49330357142857145
+    },
+    "physical": {
+      "ridge": 12,
+      "beta": [
+        1.3222571311653823,
+        0,
+        0
+      ],
+      "dev_nll": 1.0234839000529956,
+      "cal_nll": 1.0911557913864158,
+      "cal_majority": 0.49330357142857145
+    },
+    "centroid": {
+      "ridge": 12,
+      "beta": [
+        2.21356851414528
+      ],
+      "dev_nll": 1.0017644905717877,
+      "cal_nll": 1.0786778544326836,
+      "cal_majority": 0.45982142857142855
+    },
+    "shape_context": {
+      "ridge": 0.25,
+      "beta": [
+        2.3751957495796336
+      ],
+      "dev_nll": 0.9622257404087928,
+      "cal_nll": 1.0124146185872205,
+      "cal_majority": 0.5758928571428571
+    },
+    "combined": {
+      "ridge": 0.25,
+      "beta": [
+        0.5593183934814333,
+        0,
+        0,
+        0,
+        1.9982993670153593
+      ],
+      "dev_nll": 0.9527747057065107,
+      "cal_nll": 1.0160195448455998,
+      "cal_majority": 0.5357142857142857
+    },
+    "context_modulated": {
+      "ridge": 12,
+      "beta": [
+        0.48386859346261946,
+        0,
+        0.645462264598178,
+        0,
+        1.7781607040755503,
+        0,
+        0,
+        0,
+        0,
+        2.1000412617511954
+      ],
+      "dev_nll": 0.950344891552238,
+      "cal_nll": 1.0192978170510838,
+      "cal_majority": 0.5178571428571429
+    }
+  },
+  "empirical_pair_test": {
+    "n": 8456,
+    "readers": 151,
+    "fixed_nll": 0.686341778199544,
+    "conditional_nll": 0.6874680213928189,
+    "fixed_majority": 0.865302743614002,
+    "conditional_majority": 0.8657757805108799,
+    "conditional_font_wins": 4,
+    "fonts": 12,
+    "conditional_reader_wins": 60
+  }
+}
