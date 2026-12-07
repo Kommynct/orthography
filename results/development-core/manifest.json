@@ -1,0 +1,48 @@
+{
+  "schema": 2,
+  "source_commit": "b244c0a6014000811115e525ba3101074c68ca39",
+  "request_id": "phase120-identification-inventory-v1",
+  "request_sha256": "2d8a82867d8d6887ed731bfa0351d214bc48c6b81bb15b4d51d3a00918ec0200",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47724329712-1",
+  "shard": "development-core",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "assertions-completed",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "ci/test_witness_contract.py",
+      "args": [],
+      "timeout_seconds": 30,
+      "evidence": "assertion",
+      "log": "00-test_witness_contract.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.315,
+      "cpu_user_seconds": 0.18,
+      "cpu_system_seconds": 0.017,
+      "maxrss_kib": 28012,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-test_witness_contract.log",
+      "bytes": 100,
+      "sha256": "1aaf31b83bf7b44689091fd48bc2dec951071df6fbd06dac2e4a0ad077b0bdd7"
+    }
+  ]
+}

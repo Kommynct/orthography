@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "source_commit": "b244c0a6014000811115e525ba3101074c68ca39",
+  "request_id": "phase120-identification-inventory-v1",
+  "request_sha256": "2d8a82867d8d6887ed731bfa0351d214bc48c6b81bb15b4d51d3a00918ec0200",
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "execution_backend": "hosted",
+  "run_key": "47724329712-1",
+  "shard": "identification-inventory",
+  "environment": {
+    "environment_id": "stdlib-development-v1",
+    "scope": "nonqualifying stdlib development only",
+    "python": "3.12.3",
+    "platform": "Linux-6.1.158.2-microsoft-standard-x86_64-with-glibc2.39",
+    "python_executable_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "cpu_count": 1,
+    "available_cpus": 1,
+    "reference_packages_match": false,
+    "reference_fonts_match": false
+  },
+  "resumed_from": null,
+  "status": "completed-unqualified",
+  "release_qualified": false,
+  "steps": [
+    {
+      "script": "phase120/identification_inventory.py",
+      "args": [],
+      "timeout_seconds": 600,
+      "evidence": "experiment",
+      "log": "00-identification_inventory.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 14.647,
+      "cpu_user_seconds": 0.21,
+      "cpu_system_seconds": 0.037,
+      "maxrss_kib": 28408,
+      "changed_paths": []
+    }
+  ],
+  "files": [
+    {
+      "path": "00-identification_inventory.log",
+      "bytes": 83,
+      "sha256": "2d57f57aa743a57cb1ba38bf8f0152520a8109c22b29286c5bbe3b722d48497c"
+    },
+    {
+      "path": "generated/identification-inventory.json",
+      "bytes": 106900,
+      "sha256": "651e95d9134e4e66ee6ba19b9f5d4bf636a06126c59dc5662af94a25a805be85"
+    }
+  ]
+}
