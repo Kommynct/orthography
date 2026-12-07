@@ -1,5 +1,9 @@
 # Current research state — start here
 
+**Phase145 partial learned structural improvement; rendered transfer inadequate. Phase119 and all immutable gates unchanged.**
+
+**Phase145:** read `phase145/REPORT.md`. Exact source and aggregates in `phase145/evidence.tar.xz`. Retrospective Phase142 backbone + set-relative local arc evidence improves held-any 1.739616→1.661906 and both-held 1.767284→1.716102; rendered tangent trace 1.935522/2.026354, not adequate. No reserve outcome access or additional acquisition. Implement contrast-integrated rendered arcs and actual joint signed/free-curve solver in Phase146. No observer admission.
+
 **Phase 144 integrated automatic region/boundary/whole-sequence evidence implemented; specificity fails, shadow transactions tested. No qualified alphabet. Phase119 architecture and immutable gates unchanged.** Read no older handoff by default.
 
 ## Next action
