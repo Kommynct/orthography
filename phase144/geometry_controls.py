@@ -18,8 +18,7 @@ class Canvas:
     def raster(self,g):
         a=np.zeros(self.shape)
         if not g.is_empty:
-            l,t,r,b=g.bounds;m=(self.x+1/self.scale>l)&(self.x<r)&(self.y+1/self.scale>t)&(self.y<b)
-            a[m]=S.area(S.intersection(self.cells[m.ravel()],g))*self.scale**2
+            l,t,r,b=g.bounds;m=(self.x+1/self.scale>l)&(self.x<r)&(self.y+1/self.scale>t)&(self.y<b);a[m]=S.area(S.intersection(self.cells[m.ravel()],g))*self.scale**2
         return np.clip(a,0,1)
 
 def main():
