@@ -1,0 +1,891 @@
+{
+  "archive_manifest_blob": "fb0240bf0999c28bb38530a7579d4e3c9a60213b",
+  "archive_blob": "1a13f94cc31b1148716d06bbfef4e84e85328354",
+  "archive_sha256": "0ff139ca09faaf9c89f25eeb419f212d9fc14cf6021873f944f1269c4b30fe87",
+  "verified_sha256": {
+    "phase153/elastic.py": "0eb1db8dfa84cef707c83e19f23457b0fd335c4f6fd991da53e473528e9aec49",
+    "phase153/fast_reader.py": "c50f4c60f64b947ebb05d73b1f0f34b7f09b4105bce14227b480abe9ac02cebe",
+    "phase153/elasticfit/frozen.json": "77c591f1f71967776a518867abd0585fe411a142b2bcc73841e20fe36e087c8e"
+  },
+  "fit": {
+    "scale": [
+      0.17771123483043139,
+      0.1777617341247981,
+      0.15576990073060737,
+      0.4131419523334645,
+      0.07140744007436947,
+      0.35707561852231084,
+      0.026293636426719426,
+      2.2943364728457185,
+      0.4579539669328575,
+      0.41054590808825053,
+      0.5239572103041809,
+      0.05948504057665861,
+      0.008762159957909826,
+      0.4622443497019994,
+      0.32743493658617207,
+      0.06609482248300858,
+      0.008380041417808601
+    ],
+    "band": [
+      0.22344984403341348,
+      0.03165864064852826
+    ],
+    "kinds": {
+      "baseline": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "elastic_global": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13,
+        14
+      ],
+      "elastic_local": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        12,
+        15,
+        16
+      ],
+      "combined": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "elastic_only": [
+        0,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "grid": {
+      "baseline": [
+        {
+          "beta": [
+            2.437954229527783,
+            2.4510755686468326,
+            0.047161410945798815,
+            0,
+            0.16908065031761557,
+            0,
+            0,
+            -3.3020071455828743
+          ],
+          "ridge": 1,
+          "cal_nll": 1.8614647579080024,
+          "gradient": 0.000002445446728721335
+        },
+        {
+          "beta": [
+            1.841278355417236,
+            1.5386811231006154,
+            0.2535547797970143,
+            0,
+            0.2568750534869767,
+            0.09700741314194472,
+            0,
+            -10
+          ],
+          "ridge": 12,
+          "cal_nll": 1.8006310452275631,
+          "gradient": 0.000002445446728721335
+        }
+      ],
+      "elastic_global": [
+        {
+          "beta": [
+            0.5641683668519087,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4.900572121367151,
+            0.25149860318272194,
+            2.175684971997907,
+            0,
+            -4.130528146443799
+          ],
+          "ridge": 1,
+          "cal_nll": 1.6456888165996597,
+          "gradient": 0.0000017232844442069375
+        },
+        {
+          "beta": [
+            0.9445792137086015,
+            0,
+            0.02147536962638225,
+            0,
+            0.009683657580937217,
+            0,
+            0.006276651615027193,
+            2.9097434760935297,
+            0,
+            2.2281474103686505,
+            0,
+            -10
+          ],
+          "ridge": 12,
+          "cal_nll": 1.6579385282759584,
+          "gradient": 0.000002489043620770392
+        }
+      ],
+      "elastic_local": [
+        {
+          "beta": [
+            1.996945325970044,
+            2.3779119063208296,
+            0,
+            0,
+            0.04407388507774506,
+            0,
+            0,
+            1.7599139436528384,
+            0.3213556195185328,
+            0,
+            0,
+            -10
+          ],
+          "ridge": 1,
+          "cal_nll": 1.7434187842873528,
+          "gradient": 0.000003188736855900225
+        },
+        {
+          "beta": [
+            1.5991914102415299,
+            1.6072501731386695,
+            0.10668432332337512,
+            0,
+            0.11262105786370431,
+            0.0877424794630912,
+            0,
+            1.2258971457807346,
+            0.391680587653124,
+            0.08755831196713067,
+            0,
+            -10
+          ],
+          "ridge": 12,
+          "cal_nll": 1.7245024609123936,
+          "gradient": 0.000006447613089145757
+        }
+      ],
+      "combined": [
+        {
+          "beta": [
+            0.20108216922502423,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5.150961379642444,
+            0.4602679396024406,
+            2.4949455368321996,
+            0,
+            1.8108071836885697,
+            0,
+            0,
+            0,
+            -10
+          ],
+          "ridge": 1,
+          "cal_nll": 1.5203871554495443,
+          "gradient": 0.0000019036731962539045
+        },
+        {
+          "beta": [
+            0.792365191183228,
+            0.05620564027171858,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3.0034681575220055,
+            0.0353873797405885,
+            1.6063930408543308,
+            0,
+            2.0970019552073116,
+            0,
+            0.3199789923375299,
+            0,
+            -10
+          ],
+          "ridge": 12,
+          "cal_nll": 1.5124638291558274,
+          "gradient": 0.000005388151394670637
+        }
+      ],
+      "elastic_only": [
+        {
+          "beta": [
+            0.2010827322820507,
+            5.150968971131357,
+            0.4602629923735544,
+            2.494955590973721,
+            0,
+            1.8108061609236135,
+            0,
+            0,
+            0,
+            -10
+          ],
+          "ridge": 1,
+          "cal_nll": 1.520387751463506,
+          "gradient": 0.000001049794462875271
+        },
+        {
+          "beta": [
+            0.7972008139630911,
+            3.0207590599242082,
+            0.03863002735420779,
+            1.6056228113971458,
+            0,
+            2.122561664403209,
+            0,
+            0.3184517480657912,
+            0,
+            -10
+          ],
+          "ridge": 12,
+          "cal_nll": 1.5110274651644882,
+          "gradient": 0.0000014992154436547255
+        }
+      ]
+    },
+    "best": {
+      "baseline": {
+        "beta": [
+          1.841278355417236,
+          1.5386811231006154,
+          0.2535547797970143,
+          0,
+          0.2568750534869767,
+          0.09700741314194472,
+          0,
+          -10
+        ],
+        "ridge": 12,
+        "cal_nll": 1.8006310452275631,
+        "gradient": 0.000002445446728721335
+      },
+      "elastic_global": {
+        "beta": [
+          0.5641683668519087,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4.900572121367151,
+          0.25149860318272194,
+          2.175684971997907,
+          0,
+          -4.130528146443799
+        ],
+        "ridge": 1,
+        "cal_nll": 1.6456888165996597,
+        "gradient": 0.0000017232844442069375
+      },
+      "elastic_local": {
+        "beta": [
+          1.5991914102415299,
+          1.6072501731386695,
+          0.10668432332337512,
+          0,
+          0.11262105786370431,
+          0.0877424794630912,
+          0,
+          1.2258971457807346,
+          0.391680587653124,
+          0.08755831196713067,
+          0,
+          -10
+        ],
+        "ridge": 12,
+        "cal_nll": 1.7245024609123936,
+        "gradient": 0.000006447613089145757
+      },
+      "combined": {
+        "beta": [
+          0.792365191183228,
+          0.05620564027171858,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3.0034681575220055,
+          0.0353873797405885,
+          1.6063930408543308,
+          0,
+          2.0970019552073116,
+          0,
+          0.3199789923375299,
+          0,
+          -10
+        ],
+        "ridge": 12,
+        "cal_nll": 1.5124638291558274,
+        "gradient": 0.000005388151394670637
+      },
+      "elastic_only": {
+        "beta": [
+          0.7972008139630911,
+          3.0207590599242082,
+          0.03863002735420779,
+          1.6056228113971458,
+          0,
+          2.122561664403209,
+          0,
+          0.3184517480657912,
+          0,
+          -10
+        ],
+        "ridge": 12,
+        "cal_nll": 1.5110274651644882,
+        "gradient": 0.0000014992154436547255
+      }
+    },
+    "selected": "elastic_only",
+    "source": "d955964c36804e72836598d866eca29fdf5a57dfbefffd1b263357a4a49336e4"
+  },
+  "source": "MaxencePajot/geometry_in_neural_networks",
+  "source_tree": "204a4d6daa3b09df416aaa78d67d80772b2615f0",
+  "zip_blob": "c765355601ad624a60599c71209d9170ef97c1cc",
+  "phase160_frozen_blob": "a05325fc881410332ff4b26f68c659495c7b4e4e",
+  "benchmark_blob": "00f9420b7abceedf5c72c718bb29a53e1ff0b1fd",
+  "decoder_blob": "0675dd5142237033c8480b721f11b840454e9192",
+  "elastic_blob": "5bd3c9f67d9aa075075f073f8a8e9e35918d7f39",
+  "renderer_blob": "428ea5f7115710709913361c6aeb49311129a314",
+  "image_blobs": {
+    "2_shape_LoT/stimuli/cost-1/1610555604.25mOvVXuL01OCiReyVWBfesjuvXmB3MoPy.png": "7b78943b538fc3be285a8e3520a7851b488a78ef",
+    "2_shape_LoT/stimuli/cost-10/1610555736.28eGuESasTXdR3SqY6pHhEXWZtcdciYLCO.png": "6da58ba19657d9c1bd6214b1ea73e652ff16c8e0",
+    "2_shape_LoT/stimuli/cost-10/1610555760.24e6890pkbyZ97Or6croI1rQgjkSsR0yVt.png": "9e442f236e1668f84ab172f74ef536aaf489a7d8",
+    "2_shape_LoT/stimuli/cost-10/1610555987.03z05P26TLtONYM1HSzupoc2CeNMa6HTqr.png": "cbd8a29d473619530f06683ad65860d24cccd53b",
+    "2_shape_LoT/stimuli/cost-10/1610556032.15OYCzUxpsz7b10AXBAuDXrvEcvxFhf0M7.png": "1dfc426d5514c65f29c1eb17992223bcd4798346",
+    "2_shape_LoT/stimuli/cost-10/1610556032.63Z80yI9pNwS3jSmsDABbuhf8wkNa2Ze9y.png": "38b6e4d03f7beed2b89e41759d4458e68c4a5159",
+    "2_shape_LoT/stimuli/cost-10/1610556043.02YpWMIJg3W004iqlPyv8OcVAZdSC5rNYw.png": "f1d2ccb25ed5111619a4e9aab2e84c7b9ec0830a",
+    "2_shape_LoT/stimuli/cost-10/1610556890.456ZBDaY16bMtrTZTqAgHl3wq1tRxzqDow.png": "e02722bf00539a1b8768d39c24269056fd71a50f",
+    "2_shape_LoT/stimuli/cost-11/1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj.png": "0f9bb854a0de397d654ff1fbb217fb0ac5a550f5",
+    "2_shape_LoT/stimuli/cost-11/1610556034.61bebeZA0MkaFG2sm3VKiqrxeqQginTTW0.png": "119e8e2a12fdee9bc3047505fea09eb68c8be44a",
+    "2_shape_LoT/stimuli/cost-11/1610556034.63XsUwaFaPZevO1JNFjfhvY4aKNFnV4noV.png": "78711214adb93dc3f3ab63184676332109ae8891",
+    "2_shape_LoT/stimuli/cost-11/1610556944.5XwXOphKYT3ZkWA8gViqOS97VHVuMVUqb.png": "673f8750242291f8bb955c9c1227972636e439d0",
+    "2_shape_LoT/stimuli/cost-11/1610556944.745UVLFBzf7fPh4UH37I6tYQOFPqRDytEh.png": "5aafc71a260bf94c03576926d00c554a4050cff4",
+    "2_shape_LoT/stimuli/cost-11/1610556964.89xwBHw9faT1HjQRMNQEyA4qJ3hWkwgj3k.png": "7f18cebf13c4388d148b607fac56010af573d895",
+    "2_shape_LoT/stimuli/cost-11/1610556966.74DydzH91jtyvRyYau47JpVkZoMRSNTt01.png": "3c6174690fb70d188590017ff1f153e8056f9afd",
+    "2_shape_LoT/stimuli/cost-12/1610555740.73XFwSrmTXJPlaxGZSefh0jOVA8PI3III1.png": "cc6dbfd9053f0a79e139400bc1f0c0da94f69338",
+    "2_shape_LoT/stimuli/cost-12/1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh.png": "8f66bf620c518925ea1a39e964e7eaa7b872445a",
+    "2_shape_LoT/stimuli/cost-12/1610556046.84e3vwjyRCzqz0wJQhrk8zsxlFfFSv98Df.png": "0801ec0dd38c523885476721c0c7a736ee7dbd1d",
+    "2_shape_LoT/stimuli/cost-12/1610556046.85nB7NvyoYQeLcOV391Lmmut1wAM8CFGLw.png": "208c0c94a130bd92b7db47c342ed512dc8525425",
+    "2_shape_LoT/stimuli/cost-12/1610556123.88AOfNaz9jSnqU5Czc7okOv1RCrYfKFBTo.png": "6f5b3e991f8495549242c86d8abf27e07cdf86e9",
+    "2_shape_LoT/stimuli/cost-12/1610556123.89H4pdIAzDthI7bMXMhlIhKUYIQIvtmPPQ.png": "20d12563e71e5023619854100b075838034e80f5",
+    "2_shape_LoT/stimuli/cost-12/1610556137.99eoPuVrDThKAOvmeprLPb2FWRqIhzUodc.png": "c374d01ad258c7518502b954e65f0f4d1c112eb3",
+    "2_shape_LoT/stimuli/cost-2/1610555605.43B6oDsBtWRQ29Q9UMQuTUEPZy3FSSWXzc.png": "9b36500d0e5f9469ae4d8faaed67b4d5571e93e7",
+    "2_shape_LoT/stimuli/cost-3/1610555606.68LaSQbm9EHAFycEfFtEqAwYqlBsQPjIRW.png": "6e680802d5e29253d404d18f57fcd8cbc3b83212",
+    "2_shape_LoT/stimuli/cost-3/1610555610.92HPGJJSmyPM40z7otPBgHalNrHFA7zk5d.png": "17e84938eb692f9e58918319b33c1260702c1471",
+    "2_shape_LoT/stimuli/cost-3/1610555617.19EKxMEwDHfXiEJZc27TsGoERaD6Da4BZU.png": "f35a7e248cd48f63506f2df47582145460050137",
+    "2_shape_LoT/stimuli/cost-4/1610555608.17OpjjHobqRkX0UPcaXrbu7K6L3805SZri.png": "40a02836b104faa3016dacc2da7561bc2fbf07b8",
+    "2_shape_LoT/stimuli/cost-4/1610555617.51LjzIROg0aeCP2GhDcAVQ0LipKJB9jmKc.png": "47c245c73cc47d1a92fb5a662d76725742fe28e7",
+    "2_shape_LoT/stimuli/cost-4/1610555617.52Ijr5puT55g9apK8auM7zaxa3NANg502t.png": "74317fdf75810cb825505389b332676f3f561d28",
+    "2_shape_LoT/stimuli/cost-4/1610555638.77ZLjTLkz4jYJdFMI2wWBztzsDILkoOtAk.png": "5085790295d220b3530a99314ccaf6637deb1dd3",
+    "2_shape_LoT/stimuli/cost-4/1610555721.82zWeNZfGUUfRJkgnAwlP8VMhPzXctnSd4.png": "020ddcf7aedaa3af56ad228db9aa8597887d5efa",
+    "2_shape_LoT/stimuli/cost-4/1610555722.52PJ3FD50MGhRXyUD28vluU8Z9UjLJLZn4.png": "1ddd2bc677d7d048a1c95c0c213168c36ee2dbf0",
+    "2_shape_LoT/stimuli/cost-4/1610556912.46C7tJPLF0XfNnm8f1820X9aLmXMHoc0Dw.png": "869b01badfc30d0975dcf0b58a52c9d4e5d45b53",
+    "2_shape_LoT/stimuli/cost-5/1610555606.65jCE4ig8Pu8kvAzkxnSGfWsV0nQBjCf8H.png": "6974e0a692af791b411e4c07be8c11483868038b",
+    "2_shape_LoT/stimuli/cost-5/1610555608.18ONsBCVo1i7BrX0XG9stct4oiA6ejX9Oz.png": "f1d6fa094f06f347f545020fd27e7abad42e0eab",
+    "2_shape_LoT/stimuli/cost-5/1610555638.33wjf1PhdNaoWfbRzXVn50hmFyB5bYAiLV.png": "e969de57281caf1269254595cda861f59e33c16a",
+    "2_shape_LoT/stimuli/cost-5/1610555721.51RNoQUMP19FTMS79BmA3JkgSm2IC2AQuQ.png": "66fd94d2bc1a93969a57819763659ea8521d9ec0",
+    "2_shape_LoT/stimuli/cost-5/1610555735.75bom85BDF0C7W2eIseHeMxi24qR68nzMi.png": "4fc8704a963f2a9edef7138fc745d8fb76fcd2a9",
+    "2_shape_LoT/stimuli/cost-5/1610555735.77NnT5xqKnwcf2BbjIekeb2arTQj6QMNwk.png": "3ee710975e1818ff927d276b824512d92b01134b",
+    "2_shape_LoT/stimuli/cost-5/1610555971.86O0cHB2ibBJ8jxoObg01EpGe8VVV5mpwn.png": "cbcee214987a1fbe620b8b1247ba2e8c42d606d7",
+    "2_shape_LoT/stimuli/cost-6/1610555619.13oUYNikU4facCTpUSiSLr0vPI0tJLnXiT.png": "5f4ffba64b2cd517182e17707001582265cb014c",
+    "2_shape_LoT/stimuli/cost-6/1610555637.02UBW5nKvDyUrKnaWcYRGajZPxTRDS0q3N.png": "1a4fa72ab0228a0644463730aab102972eaa5f80",
+    "2_shape_LoT/stimuli/cost-6/1610555721.03nzkucfjAUh31zTbmCVvTVYqtjoxZFnBh.png": "5b92c4e241c744b14a98654a2ce344fda5a99cc8",
+    "2_shape_LoT/stimuli/cost-6/1610555722.67fhKURdXVzRbLIjXmjRwdJHTnE7PWb1AE.png": "bd646b9acfda0853a60e39a12e09f9fce366b695",
+    "2_shape_LoT/stimuli/cost-6/1610555988.71dMoYT8250UHHJGxgmITTmbHe7V6gH1yU.png": "6db0fe9049b7c63e5c95497dfc4a3a7b8be84af5",
+    "2_shape_LoT/stimuli/cost-6/1610556042.81mlUZsSp7gbGjrp8jQSnybT1gPy6e62o1.png": "4ec8dfd8a0c57606e6bde67d26c1b4459524a246",
+    "2_shape_LoT/stimuli/cost-6/1610556911.51zU3duZSGpcw1BDNsBLxdOCITAXwl6z3i.png": "02adc27cc45755bd21935435834525237c863021",
+    "2_shape_LoT/stimuli/cost-7/1610555608.13zUvmFSCRt6SsLbhqFznMEvGx54GPGQzM.png": "12c86a31652609e2e8c13aa5acc0f4d92d829c3a",
+    "2_shape_LoT/stimuli/cost-7/1610555638.39J2ZWBLuLTHP0jOlzB4tNHmYeijH5g5YJ.png": "be80a527d2c1feb49d80e5eccadc1eb57a6e0edb",
+    "2_shape_LoT/stimuli/cost-7/1610555638.44hjT5hbYdKoE3MB6hijrjqbjmLgvCUYKD.png": "f1304936f432beb4b4ce54d3dda5b45e98a0cbcc",
+    "2_shape_LoT/stimuli/cost-7/1610555644.45Xse8u7pusHNsd7F3d0A32HXvXr6weOJE.png": "dcd8b8d5d891c5ca13504c09ee78f8710c5df861",
+    "2_shape_LoT/stimuli/cost-7/1610556032.17Q6yCDx9g7alRnL9jBFXD2JhhUyB2hKfJ.png": "4d188987ac5f8a9f1667526597f634d67d7dcb73",
+    "2_shape_LoT/stimuli/cost-7/1610556038.62a5C4ynd1AARyAhTv8a58NCqHvXRjscqH.png": "ac9b69bfa84c58c5f6107fa7130e0c1dee34b83c",
+    "2_shape_LoT/stimuli/cost-7/1610557007.49MyVgDnuUuBxrvL6SGOdhKf69VYlW1MSm.png": "3041d7e69c3d8d7d3d28ca76ded0ae8bf34faad7",
+    "2_shape_LoT/stimuli/cost-8/1610555733.38zItcuH7gHNfKdALR2d9Nek6bxCyw36Vm.png": "9cb26f02f3c7bc72904edcd4aefc34a12e367f3b",
+    "2_shape_LoT/stimuli/cost-8/1610555982.186TY6MMGkDecIN1woW6vsfAMXVV7jnyjO.png": "23e72c6ebaefa9c946fc1ac6d412d2f0c9d7eba7",
+    "2_shape_LoT/stimuli/cost-8/1610555982.673LuMndkwkvdmZOn0MmE2Pkidx0FtNalb.png": "ae88a7c2c7f2044b2fb32fd3dbc5f1e4b171b865",
+    "2_shape_LoT/stimuli/cost-8/1610555987.13VQlEedQ50VvkPMEMzZDv3KNnQCewykN9.png": "b9961b17a117c8508adfad38151564279e983745",
+    "2_shape_LoT/stimuli/cost-8/1610555987.13v0oleKK97pkesp6oMgprH8SoSdoDVdIO.png": "6d3848270b166018846f01eb2e76402f8f1a8c1f",
+    "2_shape_LoT/stimuli/cost-8/1610556038.62gKXOCG7XCn55eJvyl5voNjbwOW0znQDq.png": "62a50889a6ed3c88f85b79ac9a6aafe906dedfd5",
+    "2_shape_LoT/stimuli/cost-8/1610556964.96ZLLeiQW0qpmxhPGTg7K03fmzkqsC2bjC.png": "2a7163c05e5fb27c6d82c042e3aefc6fd8a0af18",
+    "2_shape_LoT/stimuli/cost-9/1610555639.37BPZpgtGml8qUsh9AdV4m32jPLfI2aNFq.png": "2383923de42f75f60324f299cda7de763e8c6ca7",
+    "2_shape_LoT/stimuli/cost-9/1610555983.54zteLPCMjyrjzPdhHhlZr3faCgD0TfYr3.png": "ce496884b1529caedb546c487cc4b76d2ab62d2a",
+    "2_shape_LoT/stimuli/cost-9/1610555987.79rHnNRmt9a0ufmnwCvZqBouyUoZDNpylW.png": "5fe9a31dc863c534dde9798a467bb8361dbfa44f",
+    "2_shape_LoT/stimuli/cost-9/1610556034.15BQxSbZINGCay0yp6RBVlgcPrw76Yn9ON.png": "0de8d96446d6404517731ed8ce581534578b8be7",
+    "2_shape_LoT/stimuli/cost-9/1610556035.13a7NHZDutfTMJ88qle1gTYY59Dr4WmMsj.png": "7730329f23f8bc950830f826aee3311441671408",
+    "2_shape_LoT/stimuli/cost-9/1610556960.041xWER61rmArlsKfiMl4frikWmUCnQ7op.png": "450c905927f58ac190fad9fc583e85ef8f4cd9c8",
+    "2_shape_LoT/stimuli/cost-9/1610556965.57S0adAalhWYe6K3bkZU0bRHbqnDK8gGkR.png": "56069628ec3062743d63ce3b42f73936535ff38a"
+  },
+  "parity": {
+    "synthetic": {
+      "python": [
+        [
+          -1.106464451646321,
+          2.2943265113864215,
+          4.385713531984194,
+          4.405096423116587,
+          6.464202935246156,
+          2.7706096043426274
+        ],
+        [
+          2.1792944623034667,
+          -0.9330102361617578,
+          4.409418589440519,
+          4.390035698308131,
+          6.398466789264363,
+          2.886419591244394
+        ],
+        [
+          3.8090771602539086,
+          3.947359079663179,
+          -1.8023199885584384e-15,
+          0.0325158941780649,
+          7.2261706729846775,
+          4.485057530040722
+        ],
+        [
+          3.8284600513863,
+          3.9279761885307884,
+          0.03251589417806582,
+          -3.910696932686029e-15,
+          7.209065138157885,
+          4.485842750871136
+        ],
+        [
+          7.299748342555128,
+          7.2764636214620255,
+          8.120498646139607,
+          8.103393111312817,
+          -16.49536444366467,
+          6.464663692325189
+        ],
+        [
+          5.020859533502065,
+          5.270063714138517,
+          6.926233636933594,
+          6.926901802358917,
+          7.143224954563776,
+          -8.756145676656294
+        ]
+      ],
+      "connector": [
+        [
+          -1.106464451646326,
+          2.2943265113864197,
+          4.385713531984193,
+          4.405096423116586,
+          6.464202935246156,
+          2.7706096043426265
+        ],
+        [
+          2.1792944623034667,
+          -0.9330102361617629,
+          4.409418589440518,
+          4.390035698308131,
+          6.39846678926436,
+          2.8864195912443957
+        ],
+        [
+          3.809077160253908,
+          3.947359079663177,
+          -6.372032901362096e-15,
+          0.0325158941780599,
+          7.226170672984676,
+          4.485057530040724
+        ],
+        [
+          3.8284600513862994,
+          3.9279761885307867,
+          0.032515894178060556,
+          -7.026397375915566e-15,
+          7.209065138157883,
+          4.48578422316859
+        ],
+        [
+          7.299748342555128,
+          7.276463621462023,
+          8.120498646139607,
+          8.103393111312815,
+          -16.49536444366468,
+          6.464663692325189
+        ],
+        [
+          5.020859533502066,
+          5.2700637141385185,
+          6.9262336369335955,
+          6.926845638881964,
+          7.143224954563775,
+          -8.756145676656297
+        ]
+      ],
+      "max_abs_cost_delta": 0.00005852770254577422,
+      "costs": 36,
+      "rank_order_disagreements": 0,
+      "level_counts": [
+        [
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              32,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              33,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            [
+              35,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              32,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              33,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            [
+              35,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              23,
+              1
+            ],
+            [
+              17,
+              -1
+            ]
+          ],
+          [
+            [
+              23,
+              1
+            ],
+            [
+              17,
+              -1
+            ]
+          ],
+          [
+            [
+              22,
+              1
+            ],
+            [
+              18,
+              -1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              37,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    "original_pngs": {
+      "paths": [
+        "stimuli/cost-1/1610555604.25mOvVXuL01OCiReyVWBfesjuvXmB3MoPy.png",
+        "stimuli/cost-12/1610556137.99eoPuVrDThKAOvmeprLPb2FWRqIhzUodc.png",
+        "stimuli/cost-4/1610555638.77ZLjTLkz4jYJdFMI2wWBztzsDILkoOtAk.png"
+      ],
+      "python": [
+        [
+          -13.334902959153697,
+          0.723667449662994,
+          9.245848572356634
+        ],
+        [
+          0.7293917063398928,
+          -14.715415743717172,
+          10.42279954083867
+        ],
+        [
+          9.60812507134218,
+          10.96878158249886,
+          -27.605735742023676
+        ]
+      ],
+      "connector": [
+        [
+          -13.334898324516793,
+          0.7238485866191869,
+          9.245848572356634
+        ],
+        [
+          0.7292126142168248,
+          -14.715415743717191,
+          10.422799540838668
+        ],
+        [
+          9.60812688454306,
+          10.968781582498853,
+          -27.60573574202366
+        ]
+      ],
+      "max_abs_cost_delta": 0.0001811369561929288,
+      "costs": 9,
+      "rank_order_disagreements": 0,
+      "level_counts": [
+        [
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ],
+          [
+            [
+              40,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          [
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          [
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ]
+        ]
+      ],
+      "ink": [
+        113.92500000000013,
+        231.41470588235345,
+        80.46617647058825
+      ]
+    }
+  },
+  "parity_scope": "six synthetic masks, three selected original PNGs; same ring counts, no ranking differences; not byte-identical; no global bound",
+  "near_tie_diagnostic": 0.001
+}
