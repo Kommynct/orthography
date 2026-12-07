@@ -83,9 +83,9 @@ function npz(b){
  check(d.getUint32(q,true)===0x04034b50&&d.getUint16(q+8,true)===8,"zip local deflate");let start=q+30+d.getUint16(q+26,true)+d.getUint16(q+28,true),raw=inflate(b.slice(start,start+c),u);check(crc32(raw)===crc,"zip CRC "+name);result[name]=npy(raw);p+=46+nl+xl+cl}
  check(p===e,"central length");return result;
 }
-function npy(b){let d=new DataView(b.buffer,b.byteOffset,b.byteLength);check(b[0]===147&&ascii(b.slice(1,6))==="NUMPY"&&b[6]===1,"NPY v1");let n=d.getUint16(8,true),h=ascii(b.slice(10,10+n));check(h.includes("'fortran_order': False"),"C order");
+function npy(b){let d=new DataView(b.buffer,b.byteOffset,b.byteLength);check(b[0]===147&&ascii(b.slice(1,6))==="NUMPY"&&b[6]===1,"NPY v1");let n=d.getUint16(8,true),h=ascii(b.slice(10,10+n));let f=h.includes("'fortran_order': True");check(f||h.includes("'fortran_order': False"),"array order");
  let dtype=h.match(/'descr': '([^']+)'/)[1],shape=h.match(/'shape': \(([^)]+)\)/)[1].split(",").map(s=>s.trim()).filter(Boolean).map(Number),count=shape.reduce((a,b)=>a*b,1),p=10+n;
  let size=dtype==="<f8"||dtype==="<i8"?8:dtype==="|b1"?1:0;check(size&&p+count*size===b.length,"dtype/size "+dtype);
- let values=Array.from({length:count},(_,i)=>dtype==="<f8"?d.getFloat64(p+i*8,true):dtype==="<i8"?Number(d.getBigInt64(p+i*8,true)):b[p+i]);return {shape,values,dtype};
+ let values=Array.from({length:count},(_,i)=>dtype==="<f8"?d.getFloat64(p+i*8,true):dtype==="<i8"?Number(d.getBigInt64(p+i*8,true)):b[p+i]);if(f){check(shape.length===2,"Fortran rank");let [m,n]=shape;return {shape,dtype,values:values.map((_,i)=>values[(i%n)*m+Math.floor(i/n)])}}return {shape,values,dtype};
 }
 return {check,b64,xzTar,inflate,npz,crc32};
