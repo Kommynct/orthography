@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 182,
+  "phase": 185,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Blocked: Phase182 joint spatial DINO improves pooled direct transfer but M→U61/246 vs2.189, other severe directed misses, orientation near chance; six shared readers, print proxy, no independent exact-display evidence.",
+      "reason": "Blocked: Phase184 local-loss fails reciprocal transfer; Phase185 frozen elastic + spatial DINO improves Braille but worsens Latin calibration and directed tails (M→U61/246 vs2.63). Pooled shared readers, approximate print proxy. No independent exact-display family/reader validation.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -293,7 +293,20 @@
         "phase181/REPORT.md",
         "phase182/PROTOCOL.md",
         "phase182/experiment182.py",
-        "phase182/REPORT.md"
+        "phase182/REPORT.md",
+        "phase183/REPORT.md",
+        "phase183/generate.py",
+        "phase183/fixture183.bits.gz",
+        "phase184/PROTOCOL.md",
+        "phase184/PRESCORE.md",
+        "phase184/experiment184.py",
+        "phase184/REPORT.md",
+        "phase185/PROTOCOL.md",
+        "phase185/PRESCORE.md",
+        "phase185/prep185.py",
+        "phase185/replay185.cjs",
+        "phase185/score185.py",
+        "phase185/REPORT.md"
       ]
     },
     "solver": {
@@ -427,7 +440,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Obtain independent exact-display unseen-family/reader chosen-identity and absolute pair evidence; public search first, prospective preregistered pilot if feasible. Frozen elastic replay and registration sensitivity remain developmental, not qualification."
+      "reason": "Independent exact-display unseen-family/reader wrong identity and absolute pair evidence. Bounded registration diagnostic possible; no new synthesis, public search before prospective testing."
     }
   ],
   "previous_failures": [
@@ -435,6 +448,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase182/REPORT.md",
+  "active_report": "phase185/REPORT.md",
   "continuation": "Read PROJECT_STATE.md. Use history/INDEX.md and DATA.md selectively; preserve reserves, no synthesis. Historic gate reasons at 03da60c0f9a880f46c8d2754fc5711903b41fb0e."
 }
