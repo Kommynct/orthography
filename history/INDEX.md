@@ -1,6 +1,22 @@
 # Research index — targeted lookup only
 
-Read `AGENTS.md` and `PROJECT_STATE.md` first. This is navigation, not an alternate plan. Full pre-cleanup state and gate history are preserved byte-for-byte at `history/snapshots/phase168/PROJECT_STATE.md` and `history/snapshots/phase168/research_state.json` (parent commit 03da60c0f9a880f46c8d2754fc5711903b41fb0e). Original standing instructions and README are also in that snapshot. Old plans are superseded. Use the line ranges below when fetching the long snapshot through GitHub; avoid reading it whole.
+Startup: `AGENTS.md` → `PROJECT_STATE.md`. Do not read this entire index unless searching broadly. Choose the relevant heading or row, then read only the named source.
+
+For former cumulative summaries, fetch `PROJECT_STATE.md` at ref `03da60c0f9a880f46c8d2754fc5711903b41fb0e` with the line ranges below. Full former gate reasons are in `ci/research_state.json` at the same ref. Old plans are superseded; original experimental files remain at current paths. No duplicate history snapshots.
+
+## Direct routes
+
+| Need | Read |
+|---|---|
+| Standing constraints, human data policy, specimen | `docs/CONTRACT.md` (relevant heading), `ci/protocols/acceptance-v1.json` |
+| Current task, result, reserves | `PROJECT_STATE.md` |
+| Data names, provenance, exposure, access gaps | `history/DATA.md`; relevant source report only |
+| Compute/claims/recovery | `docs/COMPUTE.md`; `docs/RESEARCH.md` (request/metric schema); `docs/INFRASTRUCTURE.md` (verified baseline) |
+| Machine admission | `ci/status.py` compact; `ci/science.py`, gate fields of `ci/research_state.json`, `ci/hypotheses.json` only as needed |
+| Phases 1–91 consolidated failures | `history/LESSONS.md` (relevant heading) |
+| Exact historical phase | `phaseNNN/REPORT.md` where present, or named decision/protocol; list only that phase directory if needed |
+
+## Topic-to-evidence map
 
 | Need | Best entry point(s) | Old state lines |
 |---|---|---:|
@@ -19,9 +35,9 @@ Read `AGENTS.md` and `PROJECT_STATE.md` first. This is navigation, not an altern
 | VBT learned-string calibration failures / original source manifest | `phase122/REPORT.md`, `phase121/REPORT.md`, `phase120/REPORT.md`, `phase120/selected_sources.json` | 101–105 |
 | Adopted architecture, arbitrary topology and feasible continuous refinement | `phase119/DECISION.md`, `phase118/REPORT.md`, `phase117/REPORT.md`, `phase116/ARCHITECTURE_REVIEW.md`, `phase114/REPORT.md`, `phase112/REPORT.md` | 107–123 |
 | Published observer comparisons, topology access, original 109 failures | `phase111/REPORT.md`, `phase111/PUBLISHED_OBSERVERS.md`, `phase111/SHAPECOMP_REFERENCE_REPORT.md`, `phase110/REPORT.md` | 125–140 |
-| Older solver/rendering/context/corpus paths, fixtures, specimen, infra | snapshot lines 142–169; `history/LESSONS.md` (1–91) | 142–169 |
+| Older solver/rendering/context/corpus paths, fixtures, specimen, infra | pre-cleanup state lines 142–169; `history/LESSONS.md` (1–91) | 142–169 |
 
-## Hard-won causal lessons
+## Nonrepetition rules
 - Repeatedly optimizing positive margins, averaged scores, topology/optical/lexical proxies or visually blind objectives yields repetitive lookalikes. Zero modeled trigram errors ≠ actual recognition. Worst pairs and directional confusions need independent human evidence. The Phase152 user rejection is authoritative.
 - Fixed banks/families/anchors/stroke recipes and independent initialization defeat genuine coupled arbitrary geometry; Phase113 rejected explicitly. Preserve exact signed-region/curve constraints, hard native/export checks and coherent finite joint proposals, not rejected shapes.
 - Feature survival, attachment, specificity and uncertainty must be coherent under partial loss, not binary isocontours or dominant-component selection. Phase137 repaired a concrete threshold defect; Phase163 fixes a numerical relocation collision but not human mean/worst-pair prediction.
@@ -29,4 +45,15 @@ Read `AGENTS.md` and `PROJECT_STATE.md` first. This is navigation, not an altern
 - No hard-coded perceptual thresholds, CER-to-WPM conversion, or claims of universal reading superiority. Acceptance remains immutable.
 
 ## On-demand execution
-`python ci/history.py search 'QUERY'` returns bounded excerpts; `python ci/history.py index --path phase168` lists sections; `python ci/status.py` is compact (avoid --full unless required). These existing local tools search reports; connector-only agents use the path/range table instead. Historical `START_HERE.md`, `RUN.md`, `NEXT_CHAT_PROMPT.md`, `PHASE*_START_HERE.md` are protected snapshots. Do not follow them. 
+`python ci/history.py search 'QUERY'` returns bounded excerpts; `python ci/history.py index --path phase168` lists sections; `python ci/status.py` is compact (avoid --full unless required). These existing local tools search reports; connector-only agents use the path/range table with fetch_file(path, ref, start_line, end_line). Do not load full historical machine-state arrays. Historical `START_HERE.md`, `RUN.md`, `NEXT_CHAT_PROMPT.md`, `PHASE*_START_HERE.md` are protected snapshots. Do not follow them. 
+
+## Earlier implementation routes
+
+| Need | Read |
+|---|---|
+| Corpus / exact lexical and optical controls | `orthography_phase24/corpus/README.md`, `orthography_phase24/numeric_corpus/README.md`, `ci/corpus_provenance.json`, `orthography_phase85/REPORT.md`, `orthography_phase85/physical85.py`, `orthography_phase85/context85.py`, `orthography_phase85/edits85.py` |
+| 92–99 joint graph, repeated rings, clipped tail defect | `phase92/REPORT.md` through `phase99/REPORT.md`; 95 ring-purity bypass, 98 tail fix, 99 rejection |
+| 100–109 native restoration, path provenance, envelopes, rejected full count | `phase100/REPORT.md` through `phase109/REPORT.md`; 104 baseline, 105 ancestry/sampling, 106 native envelope, 107–108 coherent loop, 109 attribution |
+| Graph/support, solver and exact negative regressions | `phase110/structural_admission.py`, `phase110/support_certificate.py`, `phase110/contour_solver.py`, `phase110/native_conditions.py`, `phase111/topology_access.py`, `ci/phase109_checks.py`, `ci/fixture_contract.py` (toy only); more paths in historical state lines 142–169 |
+
+Source reports preserve exact methods, commands, hashes, outcomes and caveats. Add routes only when needed, not copies of reports. Old outcomes are not fresh holdouts.
