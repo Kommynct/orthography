@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "protocol": "phase156/PROTOCOL.md",
+  "synthesis_status": "paused",
+  "sources": [
+    {"source": "Sloan", "family_group": "Latin-Sloan", "role": "exposed_development", "response_task": "crowded_central_identity", "raw_archives": {"crowding-data.zip": "7126418658fe921ecde894e9e93a46d2100eefd4bf76c86184392bc067c3f613", "sloan-stimuli.zip": "b6d3487af10cff7a239460399f1def960a200e9180e007da7a2956f6dd9406b6"}, "reader_count": 49, "shared_reader_conditions": ["Sloan/5deg", "Sloan/10deg"], "stimulus_provenance": "pinned original 11 PNGs, area-averaged to 48 square for analysis", "known_limitations": ["actual flanker identities unrecorded", "nominal analysis cell not historical angular rendering", "familiar Latin family", "outcomes exposed"]},
+    {"source": "Rastle", "family_group": "paired-GH-artificial", "role": "exposed_development", "response_task": "spoken_CVC_phonetic_report", "raw_archives": {"rtx5j-osfstorage-archive.zip": "1c2a6178c84fb574fd62ee67ec49a210b9266a8602125a63e4df68159b939d95"}, "reader_count": 24, "shared_reader_conditions": ["G/consonants", "G/vowels", "H/consonants", "H/vowels"], "stimulus_provenance": "384 original word images, exact extraction of 1536 crops, approximate identity medians", "known_limitations": ["same 24 readers in G and H", "phonetic, lexical, production and positional confounds", "4th silent symbol not reported", "outcomes exposed"]},
+    {"source": "Morgenstern", "family_group": "novel-object-contours", "role": "reserved_unscored", "response_task": "binary_category_generalization", "raw_archives": {"1shot_2020.zip": "2e292e8d20eadc7a550c1788d058797832f00e1a6f3dc87582221627d1dcb1f3"}, "reader_count": 500, "known_limitations": ["not an actual multiclass wrong-identity task", "do not score to substitute for direct identification validation"]}
+  ],
+  "missing_independent_tracks": ["source-and-family-disjoint unfamiliar direct visual identity choices", "mixed alphanumeric and numeric-only direct confusion", "geometry-linked joint visual sequence reports with known flankers and spacing", "matched native perturbation human responses", "fully learned sustained reading and comprehension"],
+  "admission": "blocked; no independent direct novel visual identity benchmark available; no automatic gate promotion"
+}
