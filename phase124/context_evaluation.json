@@ -1,0 +1,100 @@
+{
+  "calibration_commit": "61dd1f001fa5b8df2ccfa4d58b7faf413e0ba198",
+  "source_sha256": "9677f0ff3a6bffd1ac8eaa660141bc001a96bd2651e862aaf190363679f5c399",
+  "evaluation": {
+    "script": "devanagari",
+    "readers": 84,
+    "trials": 4704,
+    "conditions": 448,
+    "typefaces": 8
+  },
+  "models": {
+    "centroid": {
+      "nll": 1.058212113549245,
+      "majority_agreement": 0.5513392857142857,
+      "individual_agreement": 0.4413265306122449,
+      "brier": 0.6384160938532615,
+      "readers_improved_over_native": 61
+    },
+    "combined": {
+      "nll": 1.0455297293834136,
+      "majority_agreement": 0.5647321428571429,
+      "individual_agreement": 0.45769557823129253,
+      "brier": 0.629558189075972,
+      "readers_improved_over_native": 66
+    },
+    "context_modulated": {
+      "nll": 1.0481952972745825,
+      "majority_agreement": 0.5535714285714286,
+      "individual_agreement": 0.4532312925170068,
+      "brier": 0.6312620090342209,
+      "readers_improved_over_native": 66
+    },
+    "native": {
+      "nll": 1.08943623798481,
+      "majority_agreement": 0.5334821428571429,
+      "individual_agreement": 0.4443027210884354,
+      "brier": 0.6574802309401598,
+      "readers_improved_over_native": 0
+    },
+    "physical": {
+      "nll": 1.0894362379933435,
+      "majority_agreement": 0.5334821428571429,
+      "individual_agreement": 0.4443027210884354,
+      "brier": 0.6574802309451092,
+      "readers_improved_over_native": 17
+    },
+    "shape_context": {
+      "nll": 1.0546228901451558,
+      "majority_agreement": 0.59375,
+      "individual_agreement": 0.4734268707482993,
+      "brier": 0.6366369417149657,
+      "readers_improved_over_native": 59
+    }
+  },
+  "shape_context": {
+    "mean_paired_reader_loglik_gain": 0.03481334783965416,
+    "reader_bootstrap_95_interval": [
+      0.01403407,
+      0.05523084
+    ],
+    "bootstrap_seed": 124,
+    "bootstrap_draws": 4000,
+    "font_wins": 7,
+    "font_nll": {
+      "adobe-devanagari": [
+        1.0972941848807163,
+        1.1330640798295661
+      ],
+      "devanagari-mt": [
+        1.1006052623853397,
+        1.0449885089173923
+      ],
+      "ek-mukta": [
+        1.1131841691595814,
+        1.0398949438091456
+      ],
+      "itf-devanagari": [
+        1.0731958339471015,
+        1.030238559102383
+      ],
+      "kohinoor-devanagari": [
+        1.024687446499475,
+        1.0019663975121207
+      ],
+      "lohit-devanagari": [
+        1.1164202701511465,
+        1.060037789590628
+      ],
+      "murty-hindi": [
+        1.1022145174817986,
+        1.056978100529902
+      ],
+      "nirmala-ui": [
+        1.0683451419308219,
+        1.062992870292862
+      ]
+    }
+  },
+  "scope": "One independent script family. Majority agreement includes ties. Reader bootstrap conditional on sampled font sets; not uncertainty across independent families. Similarity judgments, not learned identity or reading."
+}
