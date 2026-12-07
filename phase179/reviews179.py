@@ -110,8 +110,7 @@ def evaluate(path,out):
                 rep=k.split('_')[0];base=rep+('_old_pool' if k.endswith('_pool') else '_old_min');bases={base,'uniform'}-{k};s['paired']={}
                 if k.endswith('_duration_pool'):bases.add(rep+'_combined_pool')
                 for b in sorted(bases):
-                    delta=vals[k]-vals[b];delta[:,3]=vals[k][:,3]
-                    s['paired'][b]={'wrong_nll':float(delta[mask,4].sum()/s['wrong']),'wrong_rank':float(delta[mask,5].sum()/s['wrong']),'reader_ci':boot(delta,ri,mask),'item_ci':boot(delta,items,mask)}
+                    delta=vals[k]-vals[b];delta[:,3]=vals[k][:,3];s['paired'][b]={'wrong_nll':float(delta[mask,4].sum()/s['wrong']),'wrong_rank':float(delta[mask,5].sum()/s['wrong']),'reader_ci':boot(delta,ri,mask),'item_ci':boot(delta,items,mask)}
     for k,v in {'pixel_old_min':(.772616,.749461,.479395),'cls_old_min':(.761467,.699842,.526753),'mean_old_min':(.760328,.696486,.530409),'spatial_old_min':(.758896,.710094,.496012)}.items():
         a=results['all'][k];assert max(abs(np.array([a['full_nll'],a['wrong_nll'],a['wrong_rank']])-v))<1e-5,(k,a,v)
     write(out/'results179.json',{'freeze_sha256':digest(out/'freeze179.json'),'subsets':results,'item_detail':details});print('membership')
