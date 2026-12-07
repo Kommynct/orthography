@@ -1,12 +1,7 @@
 # Orthography
 
-Private research into a computer-only English orthography: fully learned reading fluency first, narrower actual monospace advance second. All previous alphabets rejected; no production font.
+Private research: fully learned English reading fluency first, narrower monospace advance second. No qualified alphabet; synthesis paused.
 
-## Start here
+**Agent startup: [AGENTS.md](AGENTS.md) → [PROJECT_STATE.md](PROJECT_STATE.md).** Only these two are required. Continue the current experiment; do not reread history by default.
 
-1. [AGENTS.md](AGENTS.md) — permanent rules.
-2. [PROJECT_STATE.md](PROJECT_STATE.md) — current decision, next task and direct file map.
-
-Everything else is on-demand. [Compute commands](docs/COMPUTE.md), [research interfaces](docs/RESEARCH.md), [verified infrastructure](docs/INFRASTRUCTURE.md). `python ci/status.py` gives compact status; `python ci/history.py search QUERY` locates historical findings. Do not follow archived `START_HERE`, `RUN`, `NEXT_CHAT_PROMPT` or `PHASE*_START_HERE` instructions; they are frozen evidence, not current plans.
-
-Infrastructure is complete. Zero paid GitHub usage; ChatGPT compute and free hosted Actions, no mandatory owner hardware. Preparing a request never launches Actions; explicit dispatch is required. Never reuse rejected shapes as seeds or promote proxy scores as reading evidence.
+On demand: [research index](history/INDEX.md), [dataset/exposure ledger](history/DATA.md), [compute](docs/COMPUTE.md), [research interface](docs/RESEARCH.md). Historical handoffs are preserved evidence, not instructions. Zero paid usage; explicit reviewed dispatch only. Keep the state card short and replace it at each research step; preserve full results in phase directories.
