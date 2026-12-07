@@ -105,7 +105,9 @@
         "phase125/CALIBRATION.md",
         "phase125/xls_source.py",
         "phase125/central_report.py",
-        "phase125/REPORT.md"
+        "phase125/REPORT.md",
+        "phase126/ACQUISITION.md",
+        "phase126/crowding_source_manifest.json"
       ]
     },
     "solver": {
@@ -170,7 +172,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Legacy XLS blocker resolved, no wheel upload needed; all three original archives acquired. Phase125 independent central-report evidence supports flanker-match risk conditional on wrong response, not geometry or correct target probability; constant spacing and unknown exact font version. Prioritize independent stimulus-linked human identity responses with actual viewing geometry and position/spacing variation; verify archived Cutler source where useful (development only), seek new source-disjoint identity/position data. Compare actual positional-assignment mixture with target-only/shared-trial baselines prospectively; retain distinct task likelihoods and uncertainty. No repeated arbitrary geometry-distance tuning or synthesis until supported."
+      "reason": "Legacy XLS blocker resolved, no wheel upload needed; all three original archives acquired. Phase125 independent central-report evidence supports flanker-match risk conditional on wrong response, not geometry or correct target probability; constant spacing and unknown exact font version. Prioritize independent stimulus-linked human identity responses with actual viewing geometry and position/spacing variation; verify archived Cutler source where useful (development only), seek new source-disjoint identity/position data. Compare actual positional-assignment mixture with target-only/shared-trial baselines prospectively; retain distinct task likelihoods and uncertainty. No repeated arbitrary geometry-distance tuning or synthesis until supported. New Phase126 source manifest pins 196 MAT files from 49 Sloan readers (5/10 deg, four radial meridians). Direct binary transfer blocked; request selective crowding-data.zip from user, verify all Git blobs and trial geometry/response fields before fitting. See phase126/ACQUISITION.md."
     },
     {
       "hypothesis": "H112-region-exchange",
