@@ -6,7 +6,7 @@ Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical ins
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
-| Current experiment / decisive recent findings | PROJECT_STATE.md; phase181/REPORT.md (pooled directional glyph transfer); phase180/REPORT.md (feature detection/combination); [178–179 causal ledger](sections/178-179.md); [169–177](sections/169-177.md) (exact replay routes inside) |
+| Current experiment / decisive recent findings | PROJECT_STATE.md; phase182/REPORT.md (shared spatial observation, gain, directed tails); phase181/REPORT.md (pooled directional glyph transfer); phase180/REPORT.md (feature detection/combination); [178–179 causal ledger](sections/178-179.md); [169–177](sections/169-177.md) (exact replay routes inside) |
 | Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
 | Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
 | Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md, source.tar.gz, results.json.gz; phase169/REPORT.md |
