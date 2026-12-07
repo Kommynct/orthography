@@ -1,0 +1,275 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "blocks": [
+    [
+      0,
+      2,
+      4,
+      6
+    ],
+    [
+      1,
+      3,
+      5,
+      7
+    ],
+    [
+      0,
+      1,
+      4,
+      5
+    ],
+    [
+      2,
+      3,
+      6,
+      7
+    ],
+    [
+      0,
+      3,
+      4,
+      7
+    ],
+    [
+      1,
+      2,
+      5,
+      6
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      0,
+      2,
+      5,
+      7
+    ],
+    [
+      1,
+      3,
+      4,
+      6
+    ],
+    [
+      0,
+      1,
+      6,
+      7
+    ],
+    [
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      0,
+      3,
+      5,
+      6
+    ],
+    [
+      1,
+      2,
+      4,
+      7
+    ]
+  ],
+  "packets": 84,
+  "trialRows": 4032,
+  "targetConditions": 96,
+  "directedPairConditions": 480,
+  "optionPositionCells": 3456,
+  "offersPerCell": 42,
+  "positionCount": 7,
+  "pilotTrials": 24,
+  "plan": [
+    {
+      "readers": 14,
+      "opportunitiesPerDirectedPairPerCondition": 7,
+      "zeroCountUpper95": 0.3481636551311609,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 0.35000000000000003,
+          "atLeastOne": 0.3016627039062503,
+          "atLeastFive": 0.000006027343750325542
+        },
+        {
+          "p": 0.1,
+          "expected": 0.7000000000000001,
+          "atLeastOne": 0.5217030999999999,
+          "atLeastFive": 0.0001764999999996908
+        },
+        {
+          "p": 0.2,
+          "expected": 1.4000000000000001,
+          "atLeastOne": 0.7902847999999999,
+          "atLeastFive": 0.004671999999999565
+        }
+      ]
+    },
+    {
+      "readers": 28,
+      "opportunitiesPerDirectedPairPerCondition": 14,
+      "zeroCountUpper95": 0.19263617565013536,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 0.7000000000000001,
+          "atLeastOne": 0.5123250208844705,
+          "atLeastFive": 0.00042739047087814175
+        },
+        {
+          "p": 0.1,
+          "expected": 1.4000000000000001,
+          "atLeastOne": 0.7712320754503899,
+          "atLeastFive": 0.00923021245584954
+        },
+        {
+          "p": 0.2,
+          "expected": 2.8000000000000003,
+          "atLeastOne": 0.95601953488896,
+          "atLeastFive": 0.12983962583039932
+        }
+      ]
+    },
+    {
+      "readers": 56,
+      "opportunitiesPerDirectedPairPerCondition": 28,
+      "zeroCountUpper95": 0.10146573557272476,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 1.4000000000000001,
+          "atLeastOne": 0.7621731147446679,
+          "atLeastFive": 0.011708399183361529
+        },
+        {
+          "p": 0.1,
+          "expected": 2.8000000000000003,
+          "atLeastOne": 0.9476652366972639,
+          "atLeastFive": 0.14211190470823554
+        },
+        {
+          "p": 0.2,
+          "expected": 5.6000000000000005,
+          "atLeastOne": 0.9980657186886166,
+          "atLeastFive": 0.6851126029222516
+        }
+      ]
+    },
+    {
+      "readers": 84,
+      "opportunitiesPerDirectedPairPerCondition": 42,
+      "zeroCountUpper95": 0.06884260784039486,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 2.1,
+          "atLeastOne": 0.8840177786999944,
+          "atLeastFive": 0.0572778941501606
+        },
+        {
+          "p": 0.1,
+          "expected": 4.2,
+          "atLeastOne": 0.988027484817438,
+          "atLeastFive": 0.41210406700716185
+        },
+        {
+          "p": 0.2,
+          "expected": 8.4,
+          "atLeastOne": 0.9999149294082698,
+          "atLeastFive": 0.9419891671939566
+        }
+      ]
+    },
+    {
+      "readers": 112,
+      "opportunitiesPerDirectedPairPerCondition": 56,
+      "zeroCountUpper95": 0.05208952720877946,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 2.8000000000000003,
+          "atLeastOne": 0.9434383726497471,
+          "atLeastFive": 0.1474437407550654
+        },
+        {
+          "p": 0.1,
+          "expected": 5.6000000000000005,
+          "atLeastOne": 0.9972610725500466,
+          "atLeastFive": 0.6706712131335166
+        },
+        {
+          "p": 0.2,
+          "expected": 11.200000000000001,
+          "atLeastOne": 0.9999962585558084,
+          "atLeastFive": 0.992595301954463
+        }
+      ]
+    },
+    {
+      "readers": 168,
+      "opportunitiesPerDirectedPairPerCondition": 84,
+      "zeroCountUpper95": 0.03503503060494206,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 4.2,
+          "atLeastOne": 0.9865481243423165,
+          "atLeastFive": 0.4111422618805427
+        },
+        {
+          "p": 0.1,
+          "expected": 8.4,
+          "atLeastOne": 0.9998566588802034,
+          "atLeastFive": 0.9314597427452316
+        },
+        {
+          "p": 0.2,
+          "expected": 16.8,
+          "atLeastOne": 0.9999999927629944,
+          "atLeastFive": 0.9999329433480676
+        }
+      ]
+    },
+    {
+      "readers": 280,
+      "opportunitiesPerDirectedPairPerCondition": 140,
+      "zeroCountUpper95": 0.02117077284486879,
+      "risks": [
+        {
+          "p": 0.05,
+          "expected": 7,
+          "atLeastOne": 0.9992391400218882,
+          "atLeastFive": 0.8339762437432824
+        },
+        {
+          "p": 0.1,
+          "expected": 14,
+          "atLeastOne": 0.9999996073990722,
+          "atLeastFive": 0.9987879943218796
+        },
+        {
+          "p": 0.2,
+          "expected": 28,
+          "atLeastOne": 0.9999999999999729,
+          "atLeastFive": 0.9999999981718015
+        }
+      ]
+    }
+  ]
+}

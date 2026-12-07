@@ -1,5 +1,7 @@
 # Current research state — start here
 
+**Phase165 design audit:** `phase165/REPORT.md` — prospective six-choice balanced schedule tested on synthetic IDs, 48 trials per evaluation reader, 24 pilot, exact offer/position balance across 84 packets. External independent choice logs or realistic volunteer availability required; no new empirical evidence, actual stimulus freeze, synthesis or gate change.
+
 **Current handoff:** `phase164/HANDOFF.md` — full-choice calibration fails absolute pair risk; independent direct-choice evidence required. Synthesis paused.
 
 **Phase164 — full-choice correlated-noise calibration fails absolute worst-pair risks.** Read `phase164/REPORT.md`, `phase164/PROTOCOL.md`, `phase164/SOURCES.md`. 25 crossed reader/target fits on 50 exposed DEV/3400 decisions/65 errors. Spatial softmax full NLL .105111, credit .105784, DINO Gaussian .100794, nearest .126728; observed correct .980882, spatial .983243. Pair 16→8 9/26 observed vs .062001 expected; DINO Gaussian 19→2 9/42 vs .679991 expected. Exposure-adjusted tail >=5 offers spatial .747738/worst zero, DINO Gaussian .858095/worst .4. No independent admission, no new synthesis, no reserve access or gate change. Exact distance, numerical witnesses, fits, aggregate/pair evidence committed. Need genuinely independent human multiway choices; targeted search and Omniglot MAT schema inspection show public episodes and labels, not verified human chosen alternatives. External evidence request warranted under necessity gate; no more arbitrary exposed-data tuning.
