@@ -1,20 +1,7 @@
 {
-  "request_id": "phase120-selected-source-audit-v1",
+  "request_id": "idle",
   "suite": "development",
   "runtime": "stdlib",
-  "max_runner_minutes": 30,
-  "stage": "observer",
-  "hypothesis": "H111-positive-recognition",
-  "experiments": [
-    {
-      "id": "source-audit",
-      "steps": [
-        {
-          "script": "phase120/source_audit.py",
-          "args": [],
-          "timeout_seconds": 600
-        }
-      ]
-    }
-  ]
+  "max_runner_minutes": 20,
+  "experiments": []
 }

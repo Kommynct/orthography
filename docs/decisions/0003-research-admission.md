@@ -1,7 +1,5 @@
-# 0003: Scientific prerequisites and searchable evidence
+# 0003 — historical ADR
 
-Status: implementation committed; runtime tests outstanding.
+Independent observer, solver, synthesis and qualification stages; successful job ≠ admission; immutable protocols, negative fixtures, actual learned reading. Implemented and tested. Current `ci/protocols/acceptance-v1.json`, `ci/science.py`, `docs/RESEARCH.md`, `PROJECT_STATE.md`.
 
-Phase 109 repeatedly optimized proxy losses without independent observer specificity. New research admission separates observer development, solver development, synthesis, and qualification. Synthesis is blocked on independent observer and solver reviews; qualification has additional prerequisites and full profile. Production requires demonstrated fully learned human reading evidence, not proxy scores. No invented thresholds or glyph-family quotas. Archived protocols and negative fixtures remain immutable.
-
-The research state and hypothesis registry are short, machine-readable continuation inputs. Search retained reports on demand; do not duplicate or summarize away raw evidence. Static dependency inspection only, not a dynamic execution graph. Corpus provenance records unresolved licensing, no public redistribution. Cross-backend parity and profile tools report separate protocols and measured evidence; no automatic threshold or budget changes.
+[Exact original record](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/docs/decisions/0003-research-admission.md).

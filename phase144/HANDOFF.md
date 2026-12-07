@@ -1,8 +1,5 @@
-# Continuation prompt
+# Phase144 handoff — superseded
 
-Continue orthography research in Kommynct/orthography using the GitHub connector. Read AGENTS.md and PROJECT_STATE.md first, then phase119/DECISION.md, phase143/NEXT_IMPLEMENTATION.md and phase144/REPORT.md. Phase144 is complete; do not repeat its fits. No more routine data collection. Latest 1shot_2020.zip is supplied, checksum verified, all geometry/reader linkage audited and response outcomes reserved. Reuse existing data; necessity gate first before any additional search or download. Implement actual set-conditioned learned recognition and contextual ownership, distinguishing unexplained query evidence from missing expected template evidence, with continuous contrast and exclusive capacity. Phase144 boundary transport repairs half-fade and moderate cross-cell numerical failures, but retrospective human specificity still worse than Phase142 structure. Do not optimize the failed proxy. Integrate existing signed topology and free Bézier solver in parallel; execute actual bridge and multiresolution guards. Validate materially improved model against existing human evidence, including untouched source once frozen. Generate all 36 jointly from empty only once meaningful support exists for a strictly nonqualifying diagnostic; no old glyph seeds, fixed families, handwriting or learning-time objective. Preserve acceptance-v1, maximize fully learned fluency first, minimize actual monospace advance second. Every alphabet presentation needs labeled glyph chart and exact specimen:
-quick nymph bugs vex fjord waltz
-QUICK NYMPH BUGS VEX FJORD WALTZ
-0123456789
+Boundary transport repaired numerical cases; human specificity still failed. Exact evidence and 1shot metadata audit: `phase144/REPORT.md`. The former nonqualifying synthesis permission is superseded by the user stop. Continue `PROJECT_STATE.md`, not this plan.
 
-Commit meaningful code, reproducible evidence and state. Continue until a promising alphabet, essential question, necessary user action, or explicit runtime blocker. No generic human training or additional downloads unless necessary. Full Phase144 evidence archive available in previous conversation; code and report in Git.
+[Exact original record](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/phase144/HANDOFF.md).

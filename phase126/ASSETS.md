@@ -1,10 +1,6 @@
-# Exact candidate Sloan disk assets needed
+# Sloan asset manifest — acquired and verified
 
-Acquire the eleven archived images under alphabets/Sloan at public commit 2e977cb2bb141419ea5276cf59771d73423c76f5. The trial metadata records getAlphabetFromDisk=1, not OTF rendering; CreateLetterTextures crops the union of all saved images, so include X and b. Candidate historical geometry, not certified exact runtime parity.
-
-```fish
-git clone --depth=1 --filter=blob:none --no-checkout https://github.com/denispelli/CriticalSpacing && git -C CriticalSpacing archive --format=zip --output=../sloan-stimuli.zip 2e977cb2bb141419ea5276cf59771d73423c76f5 alphabets/Sloan
-```
+Both user archives already supplied; all 11 disk PNGs hash-verified in `phase127/REPORT.md`. Historical renderer/flankers not certified. No download needed. Source CriticalSpacing commit 2e977cb2bb141419ea5276cf59771d73423c76f5. Include X and b in union crop; exact manifest below.
 
 | Asset | Git blob SHA1 |
 |---|---|
@@ -19,3 +15,5 @@ git clone --depth=1 --filter=blob:none --no-checkout https://github.com/denispel
 | X.png | b36dd4395eed07e39db3098836fa9fdf3f932042 |
 | Z.png | bb79b3a272e09e2259687069df63a6298fc94d56 |
 | b.png | 8caab5ef8ea6242380c8ad3c8ea9e2aee1849127 |
+
+[Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/phase126/ASSETS.md).

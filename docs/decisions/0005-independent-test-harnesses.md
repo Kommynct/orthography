@@ -1,5 +1,5 @@
-# 0005: Independent test contracts and diagnostic tooling
+# 0005 — historical ADR
 
-Exact integer straight-graph oracle exercises subdivision, edge order, branch removal and attachment change. These are structural toy fixtures, not human similarity labels or glyph seeds. New observer adapters must predict explicit fixture IDs. Family and exact geometry leakage are checked across development/holdout; a truly independent evaluator must retain a seed until the observer is frozen. No held-out scientific benchmark has yet been passed. Property/mutation tests exercise the fixture harness, not the new observer.
+Exact toy graph oracle, geometry/family leakage checks, protocol-matched ablations, diagnostic pair reports and on-demand dependency review. Not human labels, glyph seeds or human confidence from seeds. Current `ci/fixture_contract.py`, `ci/ablation.py`, `docs/RESEARCH.md`.
 
-Ablation tool groups paired differences by protocol and supports conditional bootstrap intervals. Metric records may optionally carry explicit method, sample unit, scope, interval and confidence. No population or human inference from seed replicates. Counterexample index and pair reports are derived from stored diagnostics, not new evaluations. CPU/CUDA probe only checks simple tensor parity. OSV dependency review is on demand using public package/version metadata. Repository growth audit reads ordinary Git. No paid scanning, packages or attestations.
+[Exact original record](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/docs/decisions/0005-independent-test-harnesses.md).

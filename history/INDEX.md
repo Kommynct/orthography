@@ -1,59 +1,37 @@
-# Research index — targeted lookup only
+# Research router — selective reads
 
-Startup: `AGENTS.md` → `PROJECT_STATE.md`. Do not read this entire index unless searching broadly. Choose the relevant heading or row, then read only the named source.
+Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical instructions never supersede current state.
 
-For former cumulative summaries, fetch `PROJECT_STATE.md` at ref `03da60c0f9a880f46c8d2754fc5711903b41fb0e` with the line ranges below. Full former gate reasons are in `ci/research_state.json` at the same ref. Old plans are superseded; original experimental files remain at current paths. No duplicate history snapshots.
-
-## Direct routes
-
-| Need | Read |
+| Need | Source |
 |---|---|
-| Standing constraints, human data policy, specimen | `docs/CONTRACT.md` (relevant heading), `ci/protocols/acceptance-v1.json` |
-| Current task, result, reserves | `PROJECT_STATE.md` |
-| Data names, provenance, exposure, access gaps | `history/DATA.md`; relevant source report only |
-| Compute/claims/recovery | `docs/COMPUTE.md`; `docs/RESEARCH.md` (request/metric schema); `docs/INFRASTRUCTURE.md` (verified baseline) |
-| Machine admission | `ci/status.py` compact; `ci/science.py`, gate fields of `ci/research_state.json`, `ci/hypotheses.json` only as needed |
-| Phases 1–91 consolidated failures | `history/LESSONS.md` (relevant heading) |
-| Exact historical phase | `phaseNNN/REPORT.md` where present, or named decision/protocol; list only that phase directory if needed |
+| Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
+| Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
+| Current experiment | PROJECT_STATE.md; phase168/REPORT.md, PROTOCOL.md, source.tar.gz, results.json.gz |
+| Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
+| Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
+| Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md |
+| Frozen elastic, spatial gate, shared noise | phase153/REPORT.md; phase161/elastic_replay.js, INPUTS.json; phase163/structural.js; phase164/distances.js, noise.js, FITS.json, DISTANCES.json |
+| Visual rejection and generator causality | phase152/VISUAL_REVIEW.md, ARCHITECTURE_AUDIT.md; phase153/REPORT.md; phase154/INTERRUPTED.md |
+| Corpus/independent optical/lexical controls | orthography_phase24/{corpus,numeric_corpus}/README.md; ci/corpus_provenance.json; orthography_phase85/{physical85,context85,edits85}.py |
+| Compute/claims/recovery | docs/COMPUTE.md; docs/RESEARCH.md request/metric schema; docs/INFRASTRUCTURE.md verification |
+| Admission/status | ci/status.py (compact); ci/science.py; ci/research_state.json and ci/hypotheses.json only relevant fields |
+| Phases 1–88 | history/LESSONS.md (frozen causal ledger); orthography_phase85/REPORT.md |
 
-## Topic-to-evidence map
+## Causal history — pick phase, then section
 
-| Need | Best entry point(s) | Old state lines |
-|---|---|---:|
-| Current Russian geometry/transfer and failed absolute pair risks | `phase168/REPORT.md`, `phase168/PROTOCOL.md`, `phase168/source.tar.gz`; `phase167/REPORT.md`, `phase167/reference.py` | 3–5 |
-| Independent choice-data search, candidate test design | `phase166/REPORT.md`, `phase165/REPORT.md`, `phase165/schedule.mjs` | 7–9 |
-| Full-choice shared noise failure | `phase164/REPORT.md`, `phase164/PROTOCOL.md`, `phase164/noise.js`, `phase164/distances.js`, `phase164/FITS.json`, `phase164/DISTANCES.json` | 13 |
-| Elastic representation, spatial/relational variants, fixed pretrained comparisons | `phase160/REPORT.md`, `phase161/REPORT.md`, `phase161/elastic_replay.js`, `phase161/INPUTS.json`, `phase162/REPORT.md`, `phase163/REPORT.md`, `phase163/structural.js` | 15–21 |
-| Tiedemann actual category choices, matched cross-script allocation | `phase158/REPORT.md`, `phase159/REPORT.md`, `phase157/REPORT.md` | 23–27 |
-| Strict evaluator and independent split contracts | `phase156/REPORT.md`, `phase156/metrics.py`, `phase156/trials.py`, `phase156/partition.py`, `phase156/registry.json`, `phase155/REPORT.md` | 29–33 |
-| Current signed/cubic and local visibility pilot; exact failure | `phase153/REPORT.md`, `phase153/code.tar.xz`, `phase154/INTERRUPTED.md` | 37 |
-| Best visually rejected full-count candidate; objective/proposal causality | `phase152/VISUAL_REVIEW.md`, `phase152/ARCHITECTURE_AUDIT.md`, `phase152/REPORT.md`, `phase149/REPORT.md`, `phase146/REPORT.md` | 39–47 |
-| Automatic feature ownership, exclusivity, context/part assignment | `phase145/REPORT.md`, `phase144/REPORT.md`, `phase143/REPORT.md`, `phase142/REPORT.md` | 49–63 |
-| Human diagnostic test and targeted source acquisition | `phase140/REPORT.md`, `phase141/REPORT.md`, `phase139/REPORT.md`, `phase138/REPORT.md` | 65–73 |
-| Continuous contrast, component relocation/geometry repairs, failed structural proxies | `phase137/REPORT.md`, `phase137/contrast.py`, `phase136/REPORT.md`, `phase135/REPORT.md`, `phase134/REPORT.md`, `phase133/REPORT.md`, `phase132/REPORT.md`, `phase131/REPORT.md`, `phase130/REPORT.md` | 75–89 |
-| Direct Sloan, Hebrew crowding, artificial script and contextual geometry data | `phase127/REPORT.md`, `phase126/REPORT.md`, `phase125/REPORT.md`, `phase124/REPORT.md`, `phase123/REPORT.md` | 91–99 |
-| VBT learned-string calibration failures / original source manifest | `phase122/REPORT.md`, `phase121/REPORT.md`, `phase120/REPORT.md`, `phase120/selected_sources.json` | 101–105 |
-| Adopted architecture, arbitrary topology and feasible continuous refinement | `phase119/DECISION.md`, `phase118/REPORT.md`, `phase117/REPORT.md`, `phase116/ARCHITECTURE_REVIEW.md`, `phase114/REPORT.md`, `phase112/REPORT.md` | 107–123 |
-| Published observer comparisons, topology access, original 109 failures | `phase111/REPORT.md`, `phase111/PUBLISHED_OBSERVERS.md`, `phase111/SHAPECOMP_REFERENCE_REPORT.md`, `phase110/REPORT.md` | 125–140 |
-| Older solver/rendering/context/corpus paths, fixtures, specimen, infra | pre-cleanup state lines 142–169; `history/LESSONS.md` (1–91) | 142–169 |
+Original cumulative summary: PROJECT_STATE.md at ref `03da60c0f9a880f46c8d2754fc5711903b41fb0e`, line ranges below. Former full gate reasons: ci/research_state.json same ref. Section locators are pinned to `f9668423934fcf162ad419739c45b952964c5405`, so exact historical ranges remain stable. Fetch a locator row, then only the requested report lines. For connector use fetch_file(path,ref,start_line,end_line); locally ci/history.py search 'QUERY' --limit 4, index --path phaseNNN.
 
-## Nonrepetition rules
-- Repeatedly optimizing positive margins, averaged scores, topology/optical/lexical proxies or visually blind objectives yields repetitive lookalikes. Zero modeled trigram errors ≠ actual recognition. Worst pairs and directional confusions need independent human evidence. The Phase152 user rejection is authoritative.
-- Fixed banks/families/anchors/stroke recipes and independent initialization defeat genuine coupled arbitrary geometry; Phase113 rejected explicitly. Preserve exact signed-region/curve constraints, hard native/export checks and coherent finite joint proposals, not rejected shapes.
-- Feature survival, attachment, specificity and uncertainty must be coherent under partial loss, not binary isocontours or dominant-component selection. Phase137 repaired a concrete threshold defect; Phase163 fixes a numerical relocation collision but not human mean/worst-pair prediction.
-- Do not use exposed held sets as fresh validation, aggregate accuracy as pair calibration, binary similarity as identification, phonetic reports as pure visual errors, or published pretrained distances as new model inference. `history/DATA.md` records exposures.
-- No hard-coded perceptual thresholds, CER-to-WPM conversion, or claims of universal reading superiority. Acceptance remains immutable.
+| Phase | Decisive topic | Locator | Former state lines |
+|---|---|---|---|
+| 91–109 | Repeated motifs, ring/clip-tail defects, native restoration and attribution failures | [091–109](sections/091-109.md) | 135–169 |
+| 110–119 | Graph specificity, topology access, ShapeComp, signed regions, cubic trust region, adopted architecture | [110–119](sections/110-119.md) | 107–140 |
+| 120–129 | VBT calibration/length, Kim/Cutler, Rastle, Sloan unknown flankers, geometry | [120–129](sections/120-129.md) | 91–105 |
+| 130–137 | Geometry/context failures, continuous contrast threshold repair | [130–137](sections/130-137.md) | 75–89 |
+| 138–145 | Cross-script/crowding ownership, marked-part relation and automatic specificity, 1shot metadata | [138–145](sections/138-145.md) | 49–73 |
+| 146–156 | Rejected alphabets, 33/36 missing loss hypotheses, elastic recovery, benchmark falsification and strict evaluator | [146–156](sections/146-156.md) | 29–47 |
+| 157–164 | Nonverbal transfer, calibration, pretrained comparison, held readers exposed, shared-noise tail failure | [157–164](sections/157-164.md) | 11–27 |
+| 165–168 | Test feasibility, dyslexia/foreign-script search, Russian provenance and frozen transfer | [165–168](sections/165-168.md) | 3–9 |
 
-## On-demand execution
-`python ci/history.py search 'QUERY'` returns bounded excerpts; `python ci/history.py index --path phase168` lists sections; `python ci/status.py` is compact (avoid --full unless required). These existing local tools search reports; connector-only agents use the path/range table with fetch_file(path, ref, start_line, end_line). Do not load full historical machine-state arrays. Historical `START_HERE.md`, `RUN.md`, `NEXT_CHAT_PROMPT.md`, `PHASE*_START_HERE.md` are protected snapshots. Do not follow them. 
+All original phase reports, protocols, code and evidence remain available. For a specific ancillary protocol not indexed, list only its phase directory. Protected root START_HERE/RUN/NEXT_CHAT_PROMPT and old handoffs are historical. Do not follow them. Nonrepetition: no fixed banks/families or old seeds; no proxy averages or zero modeled errors as human validation; no exposed holdout reuse, binary/phonetic task conflation, or published pretrained distances as fresh inference; no arbitrary thresholds or CER→WPM.
 
-## Earlier implementation routes
-
-| Need | Read |
-|---|---|
-| Corpus / exact lexical and optical controls | `orthography_phase24/corpus/README.md`, `orthography_phase24/numeric_corpus/README.md`, `ci/corpus_provenance.json`, `orthography_phase85/REPORT.md`, `orthography_phase85/physical85.py`, `orthography_phase85/context85.py`, `orthography_phase85/edits85.py` |
-| 92–99 joint graph, repeated rings, clipped tail defect | `phase92/REPORT.md` through `phase99/REPORT.md`; 95 ring-purity bypass, 98 tail fix, 99 rejection |
-| 100–109 native restoration, path provenance, envelopes, rejected full count | `phase100/REPORT.md` through `phase109/REPORT.md`; 104 baseline, 105 ancestry/sampling, 106 native envelope, 107–108 coherent loop, 109 attribution |
-| Graph/support, solver and exact negative regressions | `phase110/structural_admission.py`, `phase110/support_certificate.py`, `phase110/contour_solver.py`, `phase110/native_conditions.py`, `phase111/topology_access.py`, `ci/phase109_checks.py`, `ci/fixture_contract.py` (toy only); more paths in historical state lines 142–169 |
-
-Source reports preserve exact methods, commands, hashes, outcomes and caveats. Add routes only when needed, not copies of reports. Old outcomes are not fresh holdouts.
+[Former full topic/path index](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/history/INDEX.md) retains all earlier routes, including solver and negative fixtures. [Former state](https://github.com/Kommynct/orthography/blob/03da60c0f9a880f46c8d2754fc5711903b41fb0e/PROJECT_STATE.md) retains all original chronological detail. Exact original versions linked in condensed documents. No redundant snapshots. Update only the affected route and replace current state on each phase.

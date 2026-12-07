@@ -1,9 +1,10 @@
-# Orthography — agent entry
+# Orthography — start here
 
-**Read `PROJECT_STATE.md` next.** These two files are the only default startup reads. Use `history/INDEX.md` to route specific questions; never read all phases or `ci/research_state.json` wholesale. Detailed standing rules: `docs/CONTRACT.md`; read relevant section before changing design, data or execution.
+Read `PROJECT_STATE.md`. Only these two startup reads. Route other tasks via `history/INDEX.md`; use exact report sections, not bulk history or whole machine state.
 
-- Learned English speed, accuracy, comprehension and comfort first; actual common monospace advance only minimized without fluency cost. Preserve spelling, 36 joint bases, uppercase overline, four styles; punctuation later. All from jointly empty arbitrary continuous geometry, no Latin-derived shapes, fixed families/grammar/bank, evolution, manual design or prior seeds. Optimize mutual rival/context discrimination, not mean proxy.
-- **Synthesis paused (user Dec 7):** no glyph generation or generator-directed changes until frozen observer predicts actual wrong identities/worst-pair confusions on unseen families. No held-out tuning, reserve leakage or weaker gates. Acceptance-v1 and negative fixtures immutable.
-- Reuse acquired data; new acquisition requires critical-path necessity, verified online-first search, then specific inaccessible archive request; new participants last. Read data ledger before splitting/requesting.
-- Private repo, zero paid use, no mandatory owner hardware. Execute current blocker, preserve exact code/protocol/results; no stale dispatch, automatic retries or generic infrastructure. No qualification on proxy/job success.
-- Replace current card in place; don't accumulate handoffs. Retain phase reports and evidence; obsolete prose is recoverable from Git history.
+- Fully learned English speed/accuracy/comprehension/comfort first; narrower actual monospace advance second, no fluency loss. Preserve spelling; jointly empty 36 base designs, arbitrary continuous geometry, uppercase overline, four styles, punctuation later. No Latin-derived shapes, banks, preset families/grammar, evolution, manual design or old seeds. Optimize mutual discrimination, including weakest rivals, sequences and digits.
+- User stop: no synthesis or generator work until frozen independent unseen-family actual wrong-identity/worst-pair prediction succeeds. Preserve reserves, negative fixtures and immutable acceptance-v1; no held-out tuning or proxy promotion.
+- Reuse acquired data; necessity + online-first verified search before specific essential downloads; participants last. Read `history/DATA.md` before splitting/requesting.
+- Private, zero paid compute, no stale dispatch/automatic retry. Execute next blocker, commit exact evidence. Replace current state; no accumulating handoffs. Full standing rules `docs/CONTRACT.md`.
+
+[Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/AGENTS.md).
