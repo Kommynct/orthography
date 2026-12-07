@@ -1,9 +1,9 @@
-# Phase177 complete → Phase178
+# Phase179 complete → direct evidence blocked
 
-**No alphabet; synthesis and generator work blocked.** Observer/solver/candidate blocked, human pending. Architecture: phase119/DECISION.md.
+**No alphabet; synthesis/generator work remains blocked.** Observer/solver/candidate blocked, human pending. Architecture: phase119/DECISION.md.
 
-**Next:** isolate task-conditioned recognition, feature ownership and contextual competition from pairwise distance and memory/readout confounds. Use existing DEV; freeze mechanistic comparisons before independent scoring. Retain elastic displacement and DINOv2 as competing components. No blind noise/propensity tuning or speculative downloads.
+**Next:** obtain actual trial-level direct multiclass identity evidence on unseen glyph families. Public sources exhausted for now; targeted author-data request: Suchow & Pelli (2013) and Pelli et al. (2006), see phase179/ACQUISITION.md for exact fields and contact. If unavailable, prospective calibrated intervention with separate pilots and independent reader/family holdout. Phase165 schedule is feasibility only. Do not ask for supplied files again.
 
-**Why:** directional errors persist (169–172); DINO wins broad nonverbal, loses Russian (173–174). Independent 3D family/reader test (176) fails wrong-choice NLL; human cross-language reference (177) rank .5936 vs elastic .5209, DINO mean .5287, chance .5. Signal exists, mechanism unresolved. Neither 3D membership nor continuous morph reports qualify direct glyph recognition.
+**Why:** directional errors remain (169–172), DINO wins broad nonverbal but loses Russian (173–174). Independent 3D membership fails (176); cross-language human reference has signal (177). Local ownership/competition and softmin failed (178); restoring the actual two review exposures failed all 24 variants (179), so retire 3D membership as a qualification target. Perceptual representation vs learned feature combination/readout not causally resolved. No further exposed auxiliary tuning.
 
-**Read next:** history/sections/169-177.md (compact causal ledger); use linked exact sources selectively. history/DATA.md before splitting/acquiring. Need independent actual unseen glyph families, exact displays, repeated rival errors and absolute risks. Preserve all reserves and immutable acceptance/negative fixtures. Supplied archives/checkpoint: no re-request.
+**Read next:** history/sections/178-179.md (compact ledger), phase179/ACQUISITION.md, history/DATA.md; exact earlier routes via history/INDEX.md. Preserve frozen elastic displacement and DINOv2, all unscored cells/reserves, negative fixtures and immutable acceptance. No synthesis until independent actual wrong-identity/worst-pair prediction qualifies.
