@@ -1,0 +1,5 @@
+# Phase154 — interrupted by user-directed synthesis pause
+
+Preserve development evidence only; no accepted candidate. Fixed-mask loss audit worst margin -.07448, 15/23 hypotheses and 42 rival comparisons fail. 306 directed proposals best deficit .05687; predicted LP improvement did not survive exact registered/actual evaluation. 72 correction alternatives, nine reader/retained-loss feasible, no acceptance due to actual/fixed-loss-sign/scene constraints. Extra chord-binding fit coefficients zero; calibration NLL essentially unchanged 1.511027465→1.511027352; contrast/all additions worsen. Conforming mesh numerical repair removes ghost boundary strips in three controls (2.108537,3.968245,.784237→0); components 13,9,10→1,1,2; exact zero-step identity; base area errors 0,1.876e-10,6.842e-10. Corrected six-shape births visually rejected. Archive includes code, aggregate results, logs and rejected geometries. No acquisition, reserve access or admission. Do not resume synthesis until Phase155 user-directed recognition test succeeds.
+
+Archive SHA256 76e4d1f82109ccbb034e2f8bca9aefeae6cb358e800a1c681d22de5bf7895d0f; 159440 bytes.
