@@ -6,7 +6,7 @@ Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical ins
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
-| Current experiment | PROJECT_STATE.md; phase170/PROTOCOL.md; phase169/REPORT.md, PROTOCOL.md, source.tar.gz |
+| Current experiment | PROJECT_STATE.md; phase172/PROTOCOL.md; phase170/REPORT.md; phase171/REPORT.md, source.tar.gz; phase169/REPORT.md, source.tar.gz |
 | Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
 | Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
 | Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md, source.tar.gz, results.json.gz; phase169/REPORT.md |
@@ -31,6 +31,7 @@ Original cumulative summary: PROJECT_STATE.md at ref `03da60c0f9a880f46c8d2754fc
 | 146–156 | Rejected alphabets, 33/36 missing loss hypotheses, elastic recovery, benchmark falsification and strict evaluator | [146–156](sections/146-156.md) | 29–47 |
 | 157–164 | Nonverbal transfer, calibration, pretrained comparison, held readers exposed, shared-noise tail failure | [157–164](sections/157-164.md) | 11–27 |
 | 165–168 | Test feasibility, dyslexia/foreign-script search, Russian provenance and frozen transfer | [165–168](sections/165-168.md) | 3–9 |
+| 169–171 | Structured observations, latent candidates, directional potential | phase169/REPORT.md; phase170/REPORT.md; phase171/REPORT.md | — |
 
 All original phase reports, protocols, code and evidence remain available. For a specific ancillary protocol not indexed, list only its phase directory. Protected root START_HERE/RUN/NEXT_CHAT_PROMPT and old handoffs are historical. Do not follow them. Nonrepetition: no fixed banks/families or old seeds; no proxy averages or zero modeled errors as human validation; no exposed holdout reuse, binary/phonetic task conflation, or published pretrained distances as fresh inference; no arbitrary thresholds or CER→WPM.
 

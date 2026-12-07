@@ -1,11 +1,11 @@
-# Phase169 complete — Phase170 protocol frozen
+# Phase171 complete — Phase172 protocol frozen
 
 **No qualifying alphabet; synthesis paused.** Observer/solver/candidate blocked; human pending. Constrained bilevel perceptual inverse design (phase119/DECISION.md).
 
-**Next:** Phase170 exact latent candidate-state visibility/displacement marginalization, all 33 alternatives; existing Russian DEV only. Follow phase170/PROTOCOL.md. Compare clean candidate on identical six-draw observation quadrature, same frozen elastic features, group + five family-block fits. No held tuning or physical crowding claim; report severe directed risks and uncertainty.
+**Next:** Phase172 geometry-predicted candidate propensity, frozen protocol phase172/PROTOCOL.md, same Russian DEV. No candidate-identity parameters or new noise tuning. Check actual severe directional risk and pooled blocked NLL. Independent actual unseen-family multiclass choices remain mandatory.
 
-**Why:** Phase169 1,254 structured observations, exact Phase168 baseline parity. Displacement blocked pooled wrong NLL −.0466 (reader interval −.0628 to −.0298), rank +.0049, but Georgia п→ц 18/29 vs .81, ь→ъ 20/29 vs 2.58. Visibility/ownership/shared noise fail aggregate or tail. Candidate-side uncertainty untested; simple asymmetric absolute unmatched masses collapse to a response complexity prior. Phase168 reconstructed paper fonts not original display; Georgia labels reversed; keep opaque. All 125 Sablé-Meyer readers exposed; DINO published distances not fresh inference.
+**Why:** Phase169 displacement improves blocked wrong NLL −.0466; Phase170 latent candidate marginalization fails vs full displacement (+.02948 wrong NLL). Phase171 same-group identity potential predicts 76.6–81.4% of wrong-event directions, while visual models near chance. This cannot establish causal mechanism or transfer to novel identities. Reconstructed paper fonts not original display; Georgia labels reversed, opaque labels. DINOv2 checkpoint access failed; no fresh inference.
 
-**Open:** phase169/REPORT.md, PROTOCOL.md, source.tar.gz; phase170/PROTOCOL.md; phase168/source.tar.gz and REPORT.md; phase161/elastic_replay.js, INPUTS.json; phase164/distances.js; history/INDEX.md, history/DATA.md. No additional acquisition by default; no new alphabet.
+**Open:** phase170/REPORT.md, phase171/REPORT.md and source.tar.gz, phase172/PROTOCOL.md; phase169/REPORT.md/source.tar.gz, phase168/REPORT.md/source.tar.gz, history/INDEX.md, history/DATA.md.
 
-**Reserve:** Russian 12 readers/3,809 trial responses unscored (published aggregate visible); separate Morgenstern 1shot_2020.zip untouched (binary category ≠ multiclass). Supplied file names/hashes in history/DATA.md. Negative fixtures and immutable acceptance preserved; request idle, no hosted dispatch.
+**Reserve:** Russian 12 readers/3809 responses unscored (aggregate visible); Morgenstern 1shot_2020.zip untouched (binary category ≠ multiclass). Negative fixtures and acceptance unchanged. No new alphabet, no hosted dispatch.
