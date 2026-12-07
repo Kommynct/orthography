@@ -1,0 +1,25 @@
+# Phase186 — coherent registration uncertainty (completed, insufficient)
+
+No new human data, synthesis, reserve access or acceptance changes. Same exposed Phase181 Loomis 46 valid rows/11316 trials/4313 errors, six shared readers, approximate scan geometry. Fixed five-state global displacement of entire filtered glyph by ±0.864525mm along one axis (2.86 arcmin at 1040mm); intact weight .5, others .125. Hypothetical, not measured fixation. Exact original checkpoint; 260 explicit-attention DINO renders and pixel counterparts, mass error max .0012081 Latin/.00097294 Braille (minor edge loss, not exact mass conservation). Norm, duplicate, Gram PSD/reconstruction passed. Shared observation, common shift, all-rival MAP, latent-state likelihood marginalized versus mismatch/known-state controls. No identity oracle; known condition only. 4096 scrambled Sobol draws, compare first2048, same fixed sigma/lapse grids. Calibration other family only. Protocol 25577fa; source exact Git blob 8d5c04a94a8ccc96513344f13267554c7f0c1052; predictions frozen e495213 before scoring.
+
+Full NLL / wrong NLL / rank / absolute wrong L1 / orientation NLL:
+| Observer | Latin FIT→Braille | Braille FIT→Latin |
+|---|---|---|
+| pixel intact |1.845624/3.296050/.483448/.430114/.693301|1.944905/3.151614/.554721/.420379/.693240|
+| pixel mismatch |1.981172/3.485673/.498803/.564258/.702581|1.992542/3.260065/.571154/.515141/.756866|
+| pixel marginal |1.909908/3.371546/.472233/.493784/.693741|1.941993/3.145870/.561573/.419976/.693893|
+| pixel known |1.845124/3.295739/.480741/.429633/.693419|1.945329/3.152327/.553173/.420611/.693697|
+| DINO intact |1.672324/2.853526/.745298/.333198/.688008|1.776674/2.810918/.757682/.346334/.702096|
+| DINO mismatch |1.804942/2.933123/.726633/.437593/.746453|1.821184/2.853662/.755180/.393318/.755020|
+| DINO marginal |1.726357/2.834099/.747153/.383278/.684856|1.778972/2.830601/.764201/.334022/.704581|
+| DINO known |1.674809/2.849775/.745751/.335156/.688255|1.770951/2.807255/.760789/.336290/.702138|
+
+DINO marginal wrong NLL change -.019427 Braille / +.019683 Latin; absolute L1 +.050080 / -.012312. Both DINO marginal and known-state fail severe directed tail. Braille U→V54/246, expected intact24.83746/mismatch19.70596/marginal23.21588/known25.81041. Latin M→U61/246, expected2.51368/6.63384/2.55586/2.40558; Q→O65 expected19.37814/21.48933/18.92603/19.05382. Pixel U→V/Q→O all expected3.31154 (lapse floor). All DINO sigma=.25, lapse .1 except mismatch Latin FIT=.06, mismatch/marginal Braille FIT=.03. QMC first-half minus full wrong NLL range -.008848 to +.001242; max probability discrepancy .0151612. No inference of human shift distribution. Reject consistent mechanism rescue; do not tune displacement based on these exposed outcomes. Retain frozen elastic and spatial DINO competitors; not admitted. Close pooled Loomis nuisance branch.
+
+Replay: recreate Phase181 geometry and counts, Phase173 inference.py in phase178, Phase182 experiment182.py in phase181. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 python phase186/experiment186.py extract FAMILY WEIGHTS START STOP (FAMILY latin/braille, START=0,26,52,78,104; STOP=START+26); then join FAMILY; predict FAMILY REP (pixel/dino); eval. Exact hashes PRESCORE.md. Complete executed results186.json SHA256 5ff584496708a889a125c83235e554024d8a66a7c9088b2b2225c2af043fa312; compressed SHA256 5706820e6816b8d4244407eb61deebff803f9f8a9d9a5afa4414668e9283228e, Git blob f542cf6b22958605e3e5cdbc855f35fdf3481389, committed and byte verified. Two execution-limit interruptions recovered by exact chunks. No parameter changes.
+
+## Next evidence decision
+
+Targeted public search: Janini et al. 2022 doi:10.1371/journal.pcbi.1010522 OSF 8s3vy has trial-level stimuli but visual search and binary target categorization only. Yeaton/Grainger OSF 9678y familiar Latin letter-string reports, not source-disjoint novel glyph family. Deaf crowding PMC11245469 OSF bx8h3 has nine letters and nine symbols but 2AFC, not multiway wrong distribution; OSF landing page inaccessible. Recent contextual Cyrillic/Devanagari/Latin similarity doi:10.1080/13506285.2026.2627306 is odd-one-out, not identity; 2025 Braille 10.1186/s41235-025-00690-x same/different. Chinese training doi:10.3390/languages10100260 uses semantic translation and 2AFC. Symbol memorability PMC12974420 old/new recognition and similarity; SymCog PMC9806920 semantic matching. No new qualifying archive verified, not proof none exists. No further speculative user downloads or author contact.
+
+Independent direct actual wrong-identity evidence is now the blocker, not another pooled nuisance contrast. Phase165 schedule provides planning bounds (14 readers→7 offers per target-condition; 84→42; 168→84, under its 8-family/4-per-reader allocation). Those are marginal offer/error-count planning calculations, not sufficient qualification or mandatory sample sizes. Ask realistic volunteer availability before implementing participant-facing protocol; a few readers can support separate pilot only. Preserve earlier requirements, no reserve spending, no alphabet until independent qualification.
