@@ -1,8 +1,10 @@
 # Current research state — start here
 
-**Phase 139 relational retention improves held contrast appearance reports; color transfer fails and glyph recognition remains unvalidated. No qualified alphabet. Phase119 architecture and immutable gates unchanged.** Read no older handoff by default.
+**Phase 140 prospective diagnostic test ready; awaiting human responses. No qualified alphabet. Phase119 architecture and immutable gates unchanged.** Read no older handoff by default.
 
 ## Next action
+
+**Phase140:** complete the delivered standalone shape-matching-test.html (4 practice + 36 test), upload exported JSON. Do not inspect scoring key before test. Read `phase140/REPORT.md` for frozen protocol/evaluation; compact scoring key in Git, complete exact source archive in conversation. No new downloads or full-count synthesis against unvalidated proxies. Browser in-memory checks passed, real display timing/fixation unvalidated. Diagnostic probes not alphabet seeds. No gate changes.
 
 **Phase139:** read `phase139/REPORT.md`, `phase139/PROTOCOL.md`. User supplied OSF 29enc archive (do not request again); verified 11520 actual ordered line reports, near-to-far canonical reversal exact both modalities. 12 contrast train/4 cal, 4 readers reserved plus outer-singleton patterns held, full color transfer. Frozen actual source/all coefficients 597b635 before evaluation. Selected position→relational conditional NLL .726806→.697280 (864) and .579080→.454777 (288 held outer), all 4 readers, reduced outer feature presence Brier .073145→.007478. Color 1.516509→1.536668 (5760), overpredicts endpoint/feature retention. Count model shared, exact/report count miscalibration. Contrast-specific empirical relational preservation, not universal grouping, arbitrary geometry or learned identity evidence. No gate changes, no new alphabet or Actions. Source/calibration and all aggregate evaluation exact ZIPs committed. Need direct novel shape/identity/ownership evidence; use narrowly targeted fresh model disagreement task, not generic training or repeated data acquisition; old Phase135 witness exposed. No full-count against failed observer.
 
