@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 121,
+  "phase": 122,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Phase110 structural and physical tests retained. Phase111 audit demonstrates mere positive or noise-normalized template margins do not explain the visibly poor geometry. Positive recognizability objective, structural feature survival, independent review and expanded specificity remain unresolved. Published ShapeComp stored output audit reproduces strong global correlations but exposes nearest-rival approximation error at alphabet size. Fresh inference, native topology and independent human validation pending. Original KerNet2 fresh forward implementation agrees with independent NumPy within 2.4e-7 but differs from stored outputs; strong original human ratings r=-.891, independent simple symbol nearest-rival 1/10, direct hole-preserving input at chance. Not admitted. Phase115 partial mean-optics physical model fails source-disjoint shape-ranking transfer (nearest rival 1–2/10); model advantage reverses at .55 deg after area/centroid normalization. No admission. Phase117 retrospective disagreement audit evaluates all 360 anchored comparisons across existing 10-symbol human kernels and 6 model conditions; outer/raw strict reversal L9 96/118 favors outer, but no new source-disjoint validation or admission. Phase118 reproduces Huang raw-condition extraction from 186/200 included observers; 128 same-shape split halves mean global r=.975408, closest-rival agreement=.799665, anchored ordering=.895089. Published workbook numerical parity and exact stimuli unresolved; orientation-invariant texture task, not identification. Kim explicit CC BY 4.0 verified; cross-script stimulus provenance and semantics pending. Phase119 selects constrained bilevel architecture as research direction only; no new validation or admission. Phase120 verified five complete OSF project inventories (232 files), including original artificial-script stimulus archives and reading data; one 401. Exact selected-source audit pending; response semantics, geometry and independent family/reader validation unresolved. Smartfonts and Coates empirical precedents are task-specific; no new model fit or admission. VBT source pinned, 720 development typed sequence responses verified, normalized edit channel and two-state mixture tested and fitted; both fail exact/blank event calibration even in sample. No evaluation reader inspected or geometry-conditioned observer admitted. Selected OSF source audit blocked before execution by repository monthly compute allowance. Phase121 validates human response dependence on the author-filtered coarsened VBT task: 8,199 development/2,706 calibration/1,606 evaluation, combined whole-report/shared-trial model joint NLL 8.415 to 6.447; event calibration fails. Canonical item blocks length-sorted (5.4 development vs 7.67 joint), confounds transfer. Length-dependent event hurdle modestly improves 2,168 new known-reader/item outcomes, still underpredicts length mismatch; not admitted. Eight additional reserved VBT readers and reserved items untouched. Exact source 52 isolated and 4 word PNGs verified, common layout transfer error <.004, nominal 6 s display, no angular geometry or family-independent visual validation. No geometry-conditioned observer admitted.",
+      "reason": "Phase110 structural and physical tests retained. Phase111 audit demonstrates mere positive or noise-normalized template margins do not explain the visibly poor geometry. Positive recognizability objective, structural feature survival, independent review and expanded specificity remain unresolved. Published ShapeComp stored output audit reproduces strong global correlations but exposes nearest-rival approximation error at alphabet size. Fresh inference, native topology and independent human validation pending. Original KerNet2 fresh forward implementation agrees with independent NumPy within 2.4e-7 but differs from stored outputs; strong original human ratings r=-.891, independent simple symbol nearest-rival 1/10, direct hole-preserving input at chance. Not admitted. Phase115 partial mean-optics physical model fails source-disjoint shape-ranking transfer (nearest rival 1–2/10); model advantage reverses at .55 deg after area/centroid normalization. No admission. Phase117 retrospective disagreement audit evaluates all 360 anchored comparisons across existing 10-symbol human kernels and 6 model conditions; outer/raw strict reversal L9 96/118 favors outer, but no new source-disjoint validation or admission. Phase118 reproduces Huang raw-condition extraction from 186/200 included observers; 128 same-shape split halves mean global r=.975408, closest-rival agreement=.799665, anchored ordering=.895089. Published workbook numerical parity and exact stimuli unresolved; orientation-invariant texture task, not identification. Kim explicit CC BY 4.0 verified; cross-script stimulus provenance and semantics pending. Phase119 selects constrained bilevel architecture as research direction only; no new validation or admission. Phase120 verified five complete OSF project inventories (232 files), including original artificial-script stimulus archives and reading data; one 401. Exact selected-source audit pending; response semantics, geometry and independent family/reader validation unresolved. Smartfonts and Coates empirical precedents are task-specific; no new model fit or admission. VBT source pinned, 720 development typed sequence responses verified, normalized edit channel and two-state mixture tested and fitted; both fail exact/blank event calibration even in sample. No evaluation reader inspected or geometry-conditioned observer admitted. Selected OSF source audit blocked before execution by repository monthly compute allowance. Phase121 validates human response dependence on the author-filtered coarsened VBT task: 8,199 development/2,706 calibration/1,606 evaluation, combined whole-report/shared-trial model joint NLL 8.415 to 6.447; event calibration fails. Canonical item blocks length-sorted (5.4 development vs 7.67 joint), confounds transfer. Length-dependent event hurdle modestly improves 2,168 new known-reader/item outcomes, still underpredicts length mismatch; not admitted. Eight additional reserved VBT readers and reserved items untouched. Exact source 52 isolated and 4 word PNGs verified, common layout transfer error <.004, nominal 6 s display, no angular geometry or family-independent visual validation. No geometry-conditioned observer admitted. Phase122 exact 650 original VBT pair geometries and actual human-likelihood conditional rival readout tested prospectively. 8 reserved readers, 1304 reader-only/170 joint length-8 outcomes. Adapted NLL 2.482526 to 2.475634 and 6.044145 to 6.024113 versus frequency-only; empirical reference stronger reader-only. All correct/unknown/edit/whole-report masses fixed from human data, so not full geometry-based recognition. Large model-dependent directional confusion residuals, inadequate event calibration, same alphabet family, unknown angular size and length confound. All VBT reader reserves now used; no new blind reuse, synthesis objective or admission.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -79,7 +79,16 @@
         "phase121/stimulus_cb_1.json",
         "phase121/stimulus_cb_2.json",
         "phase121/stimulus_br_layout_replay.json",
-        "phase121/REPORT.md"
+        "phase121/REPORT.md",
+        "phase122/PROTOCOL.md",
+        "phase122/geometry.mjs",
+        "phase122/visual_matrices.json",
+        "phase122/rival_readout.mjs",
+        "phase122/calibration.json",
+        "phase122/evaluate.mjs",
+        "phase122/reserved_evaluation.json",
+        "phase122/residual_diagnostic.json",
+        "phase122/REPORT.md"
       ]
     },
     "solver": {
@@ -144,7 +153,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Phase121 response-dependence baselines and original VBT visual rasters verified; calibration inadequate, original item split length-confounded. Connect actual stimulus geometry to fixed human-likelihood evidence-to-choice versus limited regularized alphabet adaptation, with development-only fitting and untouched reserved VBT readers/items. Retain coarsened versus original response semantics, avoid new arbitrary proxy objective. VBT same family/6s/unknown angular scale; acquire independent identification/crowded-sequence families and length-stratify fresh splits. Corrected length-aware model is a comparison baseline only. No synthesis against failed or unvalidated scores. OSF selected-source audit blocked by monthly compute allowance; preserve failure, no bypass."
+      "reason": "Phase122 conditional geometric rival readout offers <.4% prospective NLL improvement over frequency, weaker than empirical reference on reader-only, large directional posterior residuals and unchanged inadequate event calibration. All VBT reserves exposed; stop tuning this distance family, retain comparator only. Acquire independent direct identification/crowding/learned-family sources from pinned Phase120 inventory, verify stimulus and response semantics, length-stratify before fitting, validate structural/relational evidence and actual correct/unknown/rival likelihood on held-out families/readers. No synthesis on failed/unvalidated scores. OSF selected-source audit blocked by monthly compute allowance; no bypass; specific source archive assistance only if necessary."
     },
     {
       "hypothesis": "H112-region-exchange",
@@ -160,6 +169,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase121/REPORT.md",
+  "active_report": "phase122/REPORT.md",
   "continuation": "PROJECT_STATE.md"
 }
