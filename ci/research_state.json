@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 179,
+  "phase": 181,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Blocked: Phase176 independent-family 3D failure; 177 empirical signal, 178 local readout/competition rejected, 179 exact review history insufficient. Independent calibrated direct glyph identity and worst-pair evidence required.",
+      "reason": "Blocked: Phase181 pooled direct visual Latin/Braille transfer promising (DINO spatial rank .74/.737), severe absolute pair underprediction persists; six shared readers, print proxy, no independent exact-display evidence. Independent unseen-family/reader qualification still required.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -285,7 +285,12 @@
         "phase179/PRESCORE.md",
         "phase179/reviews179.py",
         "phase179/REPORT.md",
-        "phase179/ACQUISITION.md"
+        "phase179/ACQUISITION.md",
+        "phase180/REPORT.md",
+        "phase181/PROTOCOL.md",
+        "phase181/source181.tar.gz",
+        "phase181/results181.json.gz",
+        "phase181/REPORT.md"
       ]
     },
     "solver": {
@@ -419,7 +424,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Obtain specific direct multiclass identity evidence with exact stimuli and unseen family/reader split. Targeted author data, or prospective controlled intervention if unavailable. No more exposed auxiliary tuning."
+      "reason": "Test explicit shared observation/readout and physically grounded nuisance uncertainty using existing Loomis development matrices, retain competing elastic/DINO; independent direct glyph evidence still required."
     }
   ],
   "previous_failures": [
@@ -427,6 +432,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase179/REPORT.md",
+  "active_report": "phase181/REPORT.md",
   "continuation": "Read PROJECT_STATE.md. Use history/INDEX.md and DATA.md selectively; preserve reserves, no synthesis. Historic gate reasons at 03da60c0f9a880f46c8d2754fc5711903b41fb0e."
 }
