@@ -1,6 +1,6 @@
 # Human evidence and exposure ledger — read before splitting/acquiring
 
-As of Phase174; this is the live acquisition/exposure authority, not historical protocol manifests. These statuses are not interchangeable; "unscored" means trial-level held responses were not used, not necessarily that all aggregate knowledge is blind. Use source reports for precise partition manifests, hashes, licenses and file inventories. Raw user uploads may live in past conversations/Library, not Git; retrieve exact files by name and verify hash before asking for anything again.
+As of Phase175; this is the live acquisition/exposure authority, not historical protocol manifests. These statuses are not interchangeable; "unscored" means trial-level held responses were not used, not necessarily that all aggregate knowledge is blind. Use source reports for precise partition manifests, hashes, licenses and file inventories. Raw user uploads may live in past conversations/Library, not Git; retrieve exact files by name and verify hash before asking for anything again.
 
 ## Critical reserves
 | Source | State / restriction | Exact provenance |
@@ -24,10 +24,12 @@ As of Phase174; this is the live acquisition/exposure authority, not historical 
 | p4q9u archive | Previously available in Library per Phase141; check manifest/task before use. | `phase141/REPORT.md` |
 | Kanji pooled choices | Recovered exact compressed Git blob; unscored auxiliary confusability choices, three readers, not recognition errors. | `phase166/poolexp_judgements.yaml.gz`, `phase166/REPORT.md` |
 
+| Jabar/Fougnie `vrpbd-osfstorage-archive.zip` | 60 readers/9000 continuous shape report trials; Exp1 40 readers first response exposed (24 FIT/16 EVAL), Exp2 20 readers/3000 trials unscored except first-row schema. Six dependent bets, 360 morphs, no original image mapping, only one exact held pair >=5 errors. Auxiliary not independent-family qualification. | ZIP SHA256 117a47bfa7068f871af7e428654d7147e71f4fcaf01cc527490bccd9cca7840a; `phase175/REPORT.md` |
+
 ## Pretrained checkpoint (not human evidence)
 User supplied `model.safetensors` (facebook/dinov2-small), SHA256 ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1. Verified and inferred in Phases173–174. Do not request again. No weights redistributed in Git.
 
 ## Need only if a concrete blocker remains
-`phase166/REPORT.md`: Japanese learner Kanji Tester real chosen/correct/offered logs documented but downloads not verified; visual/semantic/phonetic separation and font parity unresolved. Auckland optotypes, dyslexia/novice Hebrew/Greek and other leads remain auxiliary/unverified. Do not request by default. Omniglot MAT human chosen-identity field not established. Earlier broad search records: `phase156/SOURCES.md`, `phase164/SOURCES.md`, `phase166/REPORT.md`. Earlier acquisition instructions (Phase111, 126, 127, 141, 143, 158–164) are historical. Phase165 synthetic schedule verifies 48 evaluation/24 pilot trials and balanced offers, not actual participant data; Phase174 exhausted targeted exposed-data checkpoint comparison; independent multiclass evidence needed. No verified qualifying new archive. See phase174/REPORT.md for author-data/recruitment alternatives.
+`phase166/REPORT.md`: Japanese learner Kanji Tester real chosen/correct/offered logs documented but downloads not verified; visual/semantic/phonetic separation and font parity unresolved. Auckland optotypes, dyslexia/novice Hebrew/Greek and other leads remain auxiliary/unverified. Do not request by default. Omniglot MAT human chosen-identity field not established. Earlier broad search records: `phase156/SOURCES.md`, `phase164/SOURCES.md`, `phase166/REPORT.md`. Earlier acquisition instructions (Phase111, 126, 127, 141, 143, 158–164) are historical. Phase165 synthetic schedule verifies 48 evaluation/24 pilot trials and balanced offers, not actual participant data; Phase174 exhausted targeted exposed-data checkpoint comparison; independent multiclass evidence needed. Phase175 circular shape response archive insufficient for independent family/worst-pair qualification; German mhgfv user reports empty. No verified qualifying new archive. See phase174/REPORT.md for author-data/recruitment alternatives.
 
 [Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/history/DATA.md).
