@@ -148,4 +148,4 @@ function audit(){
   if(!(b[0]>0&&b.slice(1).every(x=>x===0)&&objective(moments,b,2,zero()).loss<objective(moments,zero(),2,zero()).loss))throw Error('constrained fit fixture');
   return {choice_normalized:true,emission_mass_preserved:true,posterior_finite:true,fixture_beta:b};
 }
-export { run, audit, choice, replace, posterior, compress, cal };
+export { run, audit, build, choice, replace, posterior, compress, cal };
