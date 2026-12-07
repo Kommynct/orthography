@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": 181,
+  "phase": 182,
   "protocol": "acceptance-v1",
   "qualification": "none",
   "gates": {
     "observer": {
       "status": "blocked",
-      "reason": "Blocked: Phase181 pooled direct visual Latin/Braille transfer promising (DINO spatial rank .74/.737), severe absolute pair underprediction persists; six shared readers, print proxy, no independent exact-display evidence. Independent unseen-family/reader qualification still required.",
+      "reason": "Blocked: Phase182 joint spatial DINO improves pooled direct transfer but M→U61/246 vs2.189, other severe directed misses, orientation near chance; six shared readers, print proxy, no independent exact-display evidence.",
       "evidence": [
         "phase109/REPORT.md",
         "phase110/REPORT.md",
@@ -290,7 +290,10 @@
         "phase181/PROTOCOL.md",
         "phase181/source181.tar.gz",
         "phase181/results181.json.gz",
-        "phase181/REPORT.md"
+        "phase181/REPORT.md",
+        "phase182/PROTOCOL.md",
+        "phase182/experiment182.py",
+        "phase182/REPORT.md"
       ]
     },
     "solver": {
@@ -424,7 +427,7 @@
   "next_actions": [
     {
       "hypothesis": "H111-positive-recognition",
-      "reason": "Test explicit shared observation/readout and physically grounded nuisance uncertainty using existing Loomis development matrices, retain competing elastic/DINO; independent direct glyph evidence still required."
+      "reason": "Obtain independent exact-display unseen-family/reader chosen-identity and absolute pair evidence; public search first, prospective preregistered pilot if feasible. Frozen elastic replay and registration sensitivity remain developmental, not qualification."
     }
   ],
   "previous_failures": [
@@ -432,6 +435,6 @@
     "109002",
     "109003"
   ],
-  "active_report": "phase181/REPORT.md",
+  "active_report": "phase182/REPORT.md",
   "continuation": "Read PROJECT_STATE.md. Use history/INDEX.md and DATA.md selectively; preserve reserves, no synthesis. Historic gate reasons at 03da60c0f9a880f46c8d2754fc5711903b41fb0e."
 }
