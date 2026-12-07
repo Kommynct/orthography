@@ -1,7 +1,20 @@
 {
-  "request_id": "idle",
+  "request_id": "phase120-identification-inventory-v1",
   "suite": "development",
   "runtime": "stdlib",
-  "max_runner_minutes": 20,
-  "experiments": []
+  "max_runner_minutes": 30,
+  "stage": "observer",
+  "hypothesis": "H111-positive-recognition",
+  "experiments": [
+    {
+      "id": "identification-inventory",
+      "steps": [
+        {
+          "script": "phase120/identification_inventory.py",
+          "args": [],
+          "timeout_seconds": 600
+        }
+      ]
+    }
+  ]
 }
