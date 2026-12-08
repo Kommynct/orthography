@@ -184,15 +184,15 @@ def context(before, after, changed, output):
 def balanced(before, after, db, chunks, output):
     lines=[db[i:i+55] for i in range(0,len(db)-1,54)]
     lines += [" ".join(chunks[i:i+6]) for i in range(0,len(chunks),6)]
-    im=Image.new("RGB",(1600,130+len(lines)*78),"white");d=ImageDraw.Draw(im)
+    im=Image.new("RGB",(1600,130+len(lines)*92),"white");d=ImageDraw.Draw(im)
     label(d,(20,15),"All 1,296 ordered pairs plus balanced variable-length runs | parent above trial",23)
     for col,mode in enumerate(("equal","natural")):
         x=20+col*790;label(d,(x,55),mode+" | native 18 px | one-character overlap across pair lines",16)
         old,new=SVGInventory(before,mode),SVGInventory(after,mode)
         for row,text in enumerate(lines):
-            y=110+row*78
+            y=110+row*92
             paste_line(im,old,text,x,y,body=18)
-            paste_line(im,new,text,x,y+33,body=18)
+            paste_line(im,new,text,x,y+42,body=18)
     im.save(output)
 
 

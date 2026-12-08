@@ -1,0 +1,13 @@
+# Width-following full overline, extension before renders
+
+2026-12-08. New case-only hypothesis; no capitalization promotion. Evaluate frozen R545 and the separate narrower-i trial when available. Existing baseline, active SVG and trial SVG remain untouched. Read paths, case rectangles and declared natural layout from each selected SVG.
+
+Construction for every uppercase identity uses base true bounds `(xMin,yMin,xMax,yMax)`: retain original overline y and height; set x=`xMin+7.32631578947368`, width=`xMax-xMin-14.65263157894736`. This is the original full-bar inset relative to348-unit ink width. Shapes with the original x26/x374 bounds receive the exact original bar; other bases receive a bar proportional to their actual horizontal extent. No body, advance, origin, vertical position or case thickness changes.
+
+Hypothesis: under width+52 natural advance, uniform bar-to-edge inset restores same-identity repeated-marker horizontal gap66.65263157894736units, including genuinely narrower shapes. This avoids the small gaps created by transferring the frozen333.347-unit bar into narrower cells. Possible cost: less capital-mark ink on narrow bodies, weaker case signal, geometry-following bars can make capitalization heterogeneous. Neither gap nor ink area predicts human ownership/detection.
+
+Preserve full frozen-overline condition beside width-following case, under both equal400 and declared natural layouts. Render uppercase repetitions of all26 identities, focused `IIII iIiI uUuU xXxX zZzZ`, mixed identifiers/punctuation and exact required specimen. Primary18/24px clear;14px phases(0,0),(.375,.25),(.5,.5),(.75,.75) supplementary;14px/sigma0.65 stress. Native rendering, fixed600-unit scale, unchanged baselines. Compare each SVG with itself: baseline and narrower-i are distinct experiments, not pooled evidence.
+
+Measure affected marker bounds, exact horizontal advance, repeated-marker gap, added coverage versus lowercase, whole-inventory maximum upper/lower extents and natural cell overhang. Report reductions in marker width/coverage and all other costs. No invisible rescaling, extra spacing or body changes allowed. Broad ownership advantage remains a qualitative prediction until exact mixed-case outcomes exist. Inspect actual saved comparative figures before deciding accept/reject/defer.
+
+Implementation portability extension: permit `--root` pointing to the manual experiment and `--svg` selecting a frozen or trial SVG. Use that root's baseline, tools and inputs. Keep legacy `--bundle` support for exact first experiment reproduction. Noto Sans punctuation input must match archived SHA25689c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d. No source font downloaded or regenerated.

@@ -172,7 +172,8 @@ def chart(filename, output):
     for row, text in enumerate(SPECIMEN):
         paste_line(canvas, eq, text, 24, 467+40*row)
         paste_line(canvas, natural, text, 665, 467+40*row)
-    label(d, (24, 586), "Case examples | current overline retained pending separate evaluation", 18)
+    case_caption = "provisional width-following overline" if eq.root.attrib.get("data-case-policy") else "frozen overline control"
+    label(d, (24, 586), "Case examples | " + case_caption, 18)
     paste_line(canvas, natural, "aAaA hHqQ iIlL mM0 sS8 WWW xxx", 24, 640, body=20)
     label(d, (24, 671), "Balanced neighbor probes | natural | 18 px", 18)
     probes = ["m0m0 0505 n7n7 hqhq s8s8 hoho wxwx", "ilil zizi l0l0 4545 pqpq meme ssssssss", "3g5g8g gggg 3333 5555 8888 1111"]
