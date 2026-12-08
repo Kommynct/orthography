@@ -1,0 +1,5 @@
+# T008 cumulative integration
+
+Written before integration into R551. Candidate copies only T008's evaluated8 path into acceptedR551; no base-width or case policy change. R551's shorter z is retained. Compare resulting R552 with immediate R551 and frozenR545 at existing eight conditions, both layouts, all36 rivals, balanced ordered pairs/variable strings and complete chart. Primary focus remains18/24, then14 phases. Preserved T008 isolated evidence supplies full-phase comparison; selected cumulative contexts inspect 8/z and all prior changed neighbors. No new acceptance criterion or parameter search.
+
+Root and independent reviewer recommend T008 geometry provisionally. Filled-set addition is only shaft/cup intersection,3003.287905square units; all original curve loci and bounds stay unchanged. Native exact locality is not claimed: isolated-cup control attributes exterior+1/255 edge changes to reversal in every12 clear-phase condition. Geometry/rendering distinction is explicit. Increased bottom mass remains a cost; no measured human advantage.

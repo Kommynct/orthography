@@ -12,6 +12,7 @@ Read [current result](../REPORT.md), then only the relevant record. Edit active/
 | T003 wider g lower counter | [Decision](T003.md), [isolated review](../trials/T003/REPORT.md) | Accepted R549 |
 | T004 shorter t top bar | [Decision](T004.md), [isolated review](../trials/T004_report.md) | Accepted R550 |
 | T007 shorter z arms | [Decision](T007.md), [trial](../trials/T007/REPORT.md) | Accepted R551 |
+| T008 joined8 shaft/cup | [Decision](T008.md), [trial](../trials/T008/REPORT.md) | Accepted R552 |
 | Generic capitalization alternatives | [Protocol](../case/PROTOCOL.md), [review](../case/REPORT.md) | Rejected/deferred alternatives retained |
 | C002 isolated overline thickness100→80 | [Decision](C002.md), [independent review](../trials/C002/INDEPENDENT_REVIEW.md) | Deferred; R550 retained |
 | All36 structural purposes and initial targets | [Inventory review](INVENTORY_REVIEW.md) | Investigated, not human-validated |

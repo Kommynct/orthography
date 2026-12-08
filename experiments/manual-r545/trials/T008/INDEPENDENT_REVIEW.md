@@ -1,0 +1,5 @@
+# Independent review of T008
+
+Reviewer capitalization agent, separate from editor. Read-only review2026-12-08. Recommends provisional acceptance with heavier-bottom cost and explicit distinction between geometric locality and native raster equality. Opened protocol, edit receipt, localized measurements, build/review source, primary12-condition sheet, native sampling and all36 natural18 board. Ordinary18/24 junction looks more coherent; long lateral channels, bulb and outer terminals retained. No material new h/q/s/1 collision observed.
+
+Independent isolated-cup control at24/18/14 ×fourphases: analyticjunction ymax54.99145308922334. Outside intersection bbox plusfixed2px AA margin, whole8 delta equals cup-only direction delta exactly, residual0 in all12. Exterior changes only+1/255 (50–53pixels at24,29–31at18,21–26at14). Root's saved representation_control.py independently reaches residual0 with1px margin. Added geometric ink remains localized; do not claim exterior native identity. No files or candidate geometry changed by reviewer.

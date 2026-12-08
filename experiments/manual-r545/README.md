@@ -1,6 +1,6 @@
 # R545 manual SVG refinement
 
-User-authorized separate manual experiment. Current accepted inventory: **R551**, reinforced s waists, shortened i foot and t top bar, wider g lower counter, shorter z arms and width-following generic overlines. Automated Phase186 state and acceptance rules unchanged. Work only on manual/r545-refinement-2026-12-08.
+User-authorized separate manual experiment. Current accepted inventory: **R552**, reinforced s waists, shortened i foot and t top bar, wider g lower counter, shorter z arms, joined8 shaft/cup and width-following generic overlines. Automated Phase186 state and acceptance rules unchanged. Work only on manual/r545-refinement-2026-12-08.
 
 **Result:** [REPORT.md](REPORT.md). **Edit:** [active/inventory.svg](active/inventory.svg). **Route:** [records/INDEX.md](records/INDEX.md). **Frozen method:** [protocol/INITIAL.md](protocol/INITIAL.md). **Checks:** [records/FINAL_AUDIT.md](records/FINAL_AUDIT.md). Baseline independent validation and human-evidence reviews remain under baseline/.
 
