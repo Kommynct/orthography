@@ -8,3 +8,4 @@
 | C001 generic width-following overline | C001.md; ../case/WIDTH_FOLLOWING_REPORT.md | Accepted R547 |
 
 Read current README, then relevant trial only. Accepted geometry lives in active/inventory.svg; branch commits preserve exact accepted predecessors. Rejected candidates remain in trials/.
+| T002 shorter i foot | T002.md; ../trials/T002_cumulative_results/ | Accepted R548 |

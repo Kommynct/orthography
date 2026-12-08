@@ -1,6 +1,6 @@
 # R545 manual SVG refinement
 
-User-authorized separate manual experiment. Current accepted inventory: **R547**, local s waist reinforcement and width-following generic overlines. Automated Phase186 state and acceptance rules unchanged. Work only on manual/r545-refinement-2026-12-08.
+User-authorized separate manual experiment. Current accepted inventory: **R548**, local s waist reinforcement, shortened i foot and width-following generic overlines. Automated Phase186 state and acceptance rules unchanged. Work only on manual/r545-refinement-2026-12-08.
 
 **Edit:** active/inventory.svg. **Route:** records/INDEX.md. **Frozen method:** protocol/INITIAL.md. **Evidence:** baseline/validation_R545_validation_report.md and baseline/HUMAN_EVIDENCE.md.
 
