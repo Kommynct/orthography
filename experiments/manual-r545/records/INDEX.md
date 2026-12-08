@@ -1,13 +1,21 @@
 # Development record
 
-| Item | Route | Status |
-|---|---|---|
-| R545 import and raster equivalence | baseline_equivalence.json; ../baseline/R545.svg | Baseline |
-| Scope, layout and decision protocol | ../protocol/INITIAL.md | Frozen before edits |
-| T001 local s reinforcement | T001.md; ../trials/T001_results/ | Accepted R546 |
-| C001 generic width-following overline | C001.md; ../case/WIDTH_FOLLOWING_REPORT.md | Accepted R547 |
+Read [current result](../REPORT.md), then only the relevant record. Edit active/inventory.svg; accepted/ snapshots and baseline/ remain immutable. Labels are neutral IDs throughout.
 
-Read current README, then relevant trial only. Accepted geometry lives in active/inventory.svg; branch commits preserve exact accepted predecessors. Rejected candidates remain in trials/.
-| T002 shorter i foot | T002.md; ../trials/T002_cumulative_results/ | Accepted R548 |
-| T003 wider g lower counter | T003.md; ../trials/T003_cumulative_results/ | Accepted R549 |
-| T004 shorter t top bar | T004.md; ../trials/T004_cumulative_results/ | Accepted R550 |
+| Item | Record | Status |
+|---|---|---|
+| R545 import and raster equivalence | [Receipt](baseline_equivalence.json), [SVG](../baseline/R545.svg) | Frozen baseline |
+| Scope, layout and decision protocol | [Initial protocol](../protocol/INITIAL.md), [evidence](../protocol/EVIDENCE.md) | Before edits |
+| T001 local s reinforcement | [Decision](T001.md), [results](../trials/T001_results/measurements.json) | Accepted R546 |
+| C001 width-following generic overline | [Decision](C001.md), [case evidence](../case/WIDTH_FOLLOWING_REPORT.md) | Accepted R547 |
+| T002 shorter i foot | [Decision](T002.md), [isolated review](../trials/T002_report.md) | Accepted R548 |
+| T003 wider g lower counter | [Decision](T003.md), [isolated review](../trials/T003/REPORT.md) | Accepted R549 |
+| T004 shorter t top bar | [Decision](T004.md), [isolated review](../trials/T004_report.md) | Accepted R550 |
+| Generic capitalization alternatives | [Protocol](../case/PROTOCOL.md), [review](../case/REPORT.md) | Rejected/deferred alternatives retained |
+| C002 isolated overline thickness100→80 | [Decision](C002.md), [independent review](../trials/C002/INDEPENDENT_REVIEW.md) | Deferred; R550 retained |
+| All36 structural purposes and initial targets | [Inventory review](INVENTORY_REVIEW.md) | Investigated, not human-validated |
+| Cumulative integrity and perceptual engineering check | [Final audit](FINAL_AUDIT.md), [exact values](FINAL_AUDIT.json) | R550 |
+| Strong typography and normalization sensitivity | [Comparison report](../evidence/comparators/REPORT.md), [visual review](../evidence/comparators/REVIEW.md) | R550 |
+| Commits, input exclusions and reconstruction | [Delivery notes](DELIVERY.md), [external inputs](../inputs/README.md) | Separate manual branch |
+
+Rejected legacy-case constructions remain in trials/T002_i_foot.svg and trials/T004_t_bar.svg, with their adverse repeated-capital evidence. Cumulative accepted versions use C001. Each trial retains its protocol, source, measurement JSON and full compressed diagnostic table where produced. Generated schedules are coverage records, not evidence of exhaustive visual review.
