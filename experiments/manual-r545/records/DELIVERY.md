@@ -33,3 +33,7 @@ C002 preserves its trial SVG, prior protocol, source, two reviews, three correct
 
 Read ../README.md, ../REPORT.md and INDEX.md. Restore exact input bytes before re-rendering. Use the recorded Python/dependency versions. Keep actual600-unit scale, declared origins and advances, and original baselines. Do not rerun baseline conversion over active geometry. Any new geometry proposal needs its own prior hypothesis/conditions, actual comparison and separate accepted commit. Current acceptance remains provisional engineering, with human outcome uncertainty explicit.
 
+
+## Final byte-level correction
+
+[PUBLICATION_INTEGRITY.md](PUBLICATION_INTEGRITY.md) records restoration of original CRLF bytes in the baseline mapping CSV after the complete remote-file audit found text-publication normalization. All mapping values and authoritative geometry were already unchanged.
