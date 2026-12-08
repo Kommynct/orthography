@@ -85,13 +85,20 @@ class SVGInventory:
         self.paths, self.bounds, self.control_bounds, self.advances = {}, {}, {}, {}
         self.path_hashes, self.mapping, self.bars, self.origins, self.groups = {}, {}, {}, {}, {}
         defs = self.root.find(tag("defs"))
+        if defs is None or self.root.find(".//" + tag("style")) is not None:
+            raise ValueError("Missing defs or unsupported CSS style")
         for g in defs.findall(tag("g")):
             if "data-label" not in g.attrib:
                 continue
             c = g.attrib["data-label"]
             self.groups[c] = g
-            if len(g.findall(tag("path"))) != 1 or g.find(tag("path")).attrib.get("transform"):
+            if any(k != "id" and not k.startswith("data-") for k in g.attrib):
+                raise ValueError("Unsupported base group rendering attribute")
+            if len(g) != 1 or g[0].tag != tag("path"):
                 raise ValueError("Each base requires one explicit filled path without hidden transforms")
+            attrs = g[0].attrib
+            if set(attrs) - {"d", "fill", "fill-rule"} or attrs.get("fill") != "#000000" or attrs.get("fill-rule") != "nonzero":
+                raise ValueError("Unsupported path appearance; use explicit black nonzero filled outline")
             d = g.find(tag("path")).attrib["d"]
             self.mapping[c] = g.attrib["data-storage-key"]
             self.paths[c] = [svg_outline(d)]
@@ -107,6 +114,10 @@ class SVGInventory:
                 continue
             c = g.attrib["data-upper-label"]
             lower = c.lower()
+            if set(g.attrib) != {"id", "data-upper-label"} or [e.tag for e in g] != [tag("use"), tag("rect")]:
+                raise ValueError("Unsupported uppercase definition")
+            if set(g[0].attrib) != {"href"} or set(g[1].attrib) != {"x", "y", "width", "height"}:
+                raise ValueError("Unsupported uppercase transform or appearance")
             expected = "#" + self.groups[lower].attrib["id"]
             if g.find(tag("use")).attrib["href"] != expected:
                 raise ValueError("Uppercase body reference differs")
