@@ -44,6 +44,46 @@
       "commit": "2cf210545f30a7ba94d99734bd91a1a32227147c",
       "tree": "4f0c8aeeb7cb49a42120a2b00c46eb826bd61145",
       "parent": "dfb6b1665b6871bddebb9e1b309a39636ce6ba53"
+    },
+    {
+      "revision": "R552",
+      "commit": "a57cc632c773b86a7b7ccdbe009545d701f503f7",
+      "tree": "f4d07cba128ddb9a54a1f3ec914835f6d9f344df",
+      "parent": "01afec061059cdcebd824127b47e5729ddca75be",
+      "svg_sha256": "5227dea107af6e5682fe4cb7ca270575e04fcce3e700cee9fbbcf0d57c4a8613",
+      "verified_publication_paths": 33
+    },
+    {
+      "revision": "R553",
+      "commit": "5a35e47b6c91f60a1cb79443cae5cdc7b0479f78",
+      "tree": "07a088276de8fc3fddcabfc02409d00ea5231fba",
+      "parent": "a57cc632c773b86a7b7ccdbe009545d701f503f7",
+      "svg_sha256": "e60a3341635e29246117ce71ed77e2f7c9d7bcbe1758b8bfbb83941303274bd2",
+      "verified_publication_paths": 33
+    },
+    {
+      "revision": "R554",
+      "commit": "f1fc795e459530c28b2f5dbc26427ee71e47ef82",
+      "tree": "c8baec7d2b5bf28bcd3758416c82401c4e819aba",
+      "parent": "5a35e47b6c91f60a1cb79443cae5cdc7b0479f78",
+      "svg_sha256": "8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17",
+      "verified_publication_paths": 61
+    },
+    {
+      "revision": "R555",
+      "commit": "3451f45efec9247710dc8fb66140bbe26f1798fe",
+      "tree": "54f4de76d1cf723ee0b4d21d7827de1794cf21ac",
+      "parent": "66624e53b7ee83dfc627178da38ba4cab5c2bb86",
+      "svg_sha256": "c5987fc74cbefd313c1115fbda6474118a5da4d86327dcfd000225e590d147d8",
+      "verified_publication_paths": 48
+    },
+    {
+      "revision": "R556",
+      "commit": "e088c013925f9ff4358bf0008905a52e176b4a22",
+      "tree": "59e6c058e61b8b285c7a81b9581e22bf794c07fe",
+      "parent": "3451f45efec9247710dc8fb66140bbe26f1798fe",
+      "svg_sha256": "481b8c47420c63a7ff26703c3722706fc880aed01c5e097c3b983ce8b5a3e0b2",
+      "verified_publication_paths": 54
     }
   ],
   "publication_followups": [
@@ -52,25 +92,36 @@
       "commit": "01afec061059cdcebd824127b47e5729ddca75be",
       "tree": "f2f59d7c70cf2a9e6399e69b0d1388778718a063",
       "parent": "2cf210545f30a7ba94d99734bd91a1a32227147c"
-    }
-  ],
-  "pending_publication": [
-    {
-      "revision": "R552",
-      "commit": null,
-      "svg_sha256": "5227dea107af6e5682fe4cb7ca270575e04fcce3e700cee9fbbcf0d57c4a8613"
     },
     {
-      "revision": "R553",
-      "commit": null,
-      "svg_sha256": "e60a3341635e29246117ce71ed77e2f7c9d7bcbe1758b8bfbb83941303274bd2"
+      "purpose": "R554 cumulative evidence and preserved deferred trials",
+      "stage": "evidence",
+      "commit": "66624e53b7ee83dfc627178da38ba4cab5c2bb86",
+      "tree": "5655b3ab02b7c37fa73aa19810f0ce393d9aef00",
+      "parent": "f1fc795e459530c28b2f5dbc26427ee71e47ef82",
+      "verified_publication_paths": 87
     },
     {
-      "revision": "R554",
-      "commit": null,
-      "svg_sha256": "8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17"
+      "purpose": "R556 cumulative evidence and deferred capitalization trial",
+      "stage": "R556_evidence",
+      "commit": "46cc0f6599e5d69160514cbbf5d1bbd7784ad0fe",
+      "tree": "5f623056e0d4afa4f11816789186f8f7a3dbd74e",
+      "parent": "e088c013925f9ff4358bf0008905a52e176b4a22",
+      "verified_publication_paths": 57
     }
   ],
-  "last_verified_remote_head": "01afec061059cdcebd824127b47e5729ddca75be",
-  "publication_state": "Paused after automatic review rejected R552 core tree; exact local review package awaiting explicit approval"
+  "pending_publication": [],
+  "publication_state": "All 373 approved file versions are published and verified across seven stage commits. Current accepted geometry is R556. Factual documentation follow-up is intentionally not self-referenced.",
+  "latest_publication_receipt": {
+    "stage": "R556_evidence",
+    "manifest_sha256": "a8d48c81e9858362453a0eacf6af9077ef61d8d380400e9fd72c7be22a7441e4",
+    "verified_stage_file_count": 57,
+    "all_approved_file_versions": 373,
+    "unique_payload_tip_paths_verified": 355,
+    "receipt": "records/PUBLICATION_RECEIPT.json",
+    "checkpoint_scope": "Payload before factual documentation follow-up"
+  },
+  "pending_evidence_stages": [],
+  "last_verified_payload_head": "46cc0f6599e5d69160514cbbf5d1bbd7784ad0fe",
+  "last_verified_payload_tree": "5f623056e0d4afa4f11816789186f8f7a3dbd74e"
 }

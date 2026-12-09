@@ -1,6 +1,6 @@
 # Delivery and reconstruction
 
-**Current continuation:** localR554; remoteR551 plus approved T007 table at01afec061. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) and [R554 review](R554_REVIEW.md). The earlier publication description below records the completed R550 batch; continuation files remain staged, not published.
+**Current continuation:** R556 is published at accepted-revision commit `e088c013925f9ff4358bf0008905a52e176b4a22`. Final payload checkpoint is `46cc0f6599e5d69160514cbbf5d1bbd7784ad0fe`; all 373 approved file versions are verified across their stage commits. Factual documentation follow-up is intentionally not self-referenced. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md), [PUBLICATION_RECEIPT.json](PUBLICATION_RECEIPT.json) and [R556 review](R556_REVIEW.md). Earlier packaging notes below describe R550 unless a later revision is named.
 
 Branch: `manual/r545-refinement-2026-12-08`, rooted at unchanged research commit `cd9f14c4d7f1f1371c076b123a016b03b70f11a7`. All experiment paths live under `experiments/manual-r545/`. Baseline import commit: `747b83be059ac1b333b68e19d9844b0ae4bed349`; first accepted s revision R546: `c5f4e70b06702a0ada8543bc1247ef851aa08007`. Subsequent accepted revisions occupy separate commits in branch history; [COMMITS.json](COMMITS.json) records their exact commit IDs.
 
@@ -15,9 +15,11 @@ Branch: `manual/r545-refinement-2026-12-08`, rooted at unchanged research commit
 | R549 | `21d15e3467cfed01e204970bdde0bf683305cfd169485a3dd47f2d06828bf9da` |
 | R550 | `c6e6e2e6ddecb9ab64bb234f07aa49cc804e65e01a6f1f545275db4febabb831` |
 | R551 | `f1672df00ec7ebd6061269e0c12b255ff63765234b15b5f63af31ea369ffcf8b` |
-| R552, local | `5227dea107af6e5682fe4cb7ca270575e04fcce3e700cee9fbbcf0d57c4a8613` |
-| R553, local | `e60a3341635e29246117ce71ed77e2f7c9d7bcbe1758b8bfbb83941303274bd2` |
-| R554, local | `8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17` |
+| R552, published | `5227dea107af6e5682fe4cb7ca270575e04fcce3e700cee9fbbcf0d57c4a8613` |
+| R553, published | `e60a3341635e29246117ce71ed77e2f7c9d7bcbe1758b8bfbb83941303274bd2` |
+| R554, published | `8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17` |
+| R555, published | `c5987fc74cbefd313c1115fbda6474118a5da4d86327dcfd000225e590d147d8` |
+| R556, published | `481b8c47420c63a7ff26703c3722706fc880aed01c5e097c3b983ce8b5a3e0b2` |
 
 Only active/inventory.svg is edited. Accepted snapshots and baseline JSON/SVG are retained for provenance and comparisons. Original JSON SHA-256 remains `8c0e957de7dbd98cf4ecf41c3a343aca37c2fa0cee807f3cff166c9a71fd9943`.
 
@@ -27,7 +29,7 @@ Protocols, trial SVGs, path-edit sources, acceptance records, measurement JSONs 
 
 The corrected T001 balanced-sequence sheet is stored as native-pixel pages with a reconstruction script and manifest. Their assembly reproduces the full corrected PNG byte-for-byte, SHA-256 `018ca8683252e1e7fad590ff60d0829b72514d3eaabbdad1fbc031ed4cb67b7e`. This repairs an earlier damaged Git blob and the separately documented presentation-row overlap; see C001.md. No geometric result or adverse experimental condition was removed.
 
-Full final comparator measurements are losslessly published as evidence/comparators/metrics.json.gz (80,096 bytes). Decompression reproduces the 833,897-byte metrics.json exactly, SHA-256 `b51594fbe086825ce991fa5196dae65cda3cd979f34adc471eb17f49760d6f25`. packaging.json records both digests. The comparator runner produces the expanded JSON; summary_figure.py accepts either representation. No numeric value changes through this packaging.
+R550 comparator measurements are losslessly published as evidence/comparators/metrics.json.gz (80,096 bytes). Decompression reproduces the 833,897-byte metrics.json exactly, SHA-256 `b51594fbe086825ce991fa5196dae65cda3cd979f34adc471eb17f49760d6f25`. packaging.json records both digests. The comparator runner produces the expanded JSON; summary_figure.py accepts either representation. No numeric value changes through this packaging.
 
 Compact final comparison panels retain both median26 and median36 normalization and the strongest condensed controls, plus proportional sans/serif examples. Full thirteen-state measurements, all optical-size conditions and the eight-page rendering receipts remain available. Omitted full-size PNG pages can be reconstructed with tools/compare_controls.py. Reproduction does not access independent research reserves.
 
@@ -47,8 +49,10 @@ Read ../README.md, ../REPORT.md and INDEX.md. Restore exact input bytes before r
 
 ## Continuation package
 
-The exact user-approved T007 pair table is now published. New R552/R553 packages were blocked by automatic approval review, including the core SVG/text tree after images were omitted. No retry occurred after that rejection. Local T009 evaluation subsequently accepted R554; approved publication is still required for R552–R554. Separate proposed commits preserve attribution.
+The exact user-approved T007 pair table and all seven approved package stages are published. R554, R555 and R556 occupy separate accepted-revision commits; the two cumulative evidence stages occupy their own commits. All 373 staged file versions match their declared hashes at their respective stage commits. See the publication receipt for exact IDs and verification scope.
 
-Current complete alphabet is figures/R554_alphabet.png; figures/R553_alphabet.png and earlier numbered images are historical. R554_changes.png combines four separately evaluated changes againstR550 in both layouts; individual trial sheets preserve frozenR545 and immediate-parent comparisons. Final full comparator snapshot is trials/T009/comparators, preserving its pre-promotion label and exact geometry equivalence toR554. R553 comparators are an immutable intermediate archive. T006 angularx remains deferred with source, metrics and actual-render reviews.
+Current complete alphabet is figures/R556_alphabet.png. figures/R555_R556_changes.png preserves frozen R545, immediate-parent and current h/r comparisons in both layouts. Current full comparator snapshot is evidence/comparators_R556. Earlier numbered images and comparator snapshots are immutable historical evidence. T006 angular x, C002 thinner bars and C003 lower bars remain deferred with source, measurements and actual-render reviews.
+
+Exact immutable archives are R552-R554_review_package.zip (SHA-256 `6f5d1d11a55b947694c9600e50a9148672722d1d378ae755d253bcf221cdac07`) and R555-R556_review_package.zip (SHA-256 `86a47fe4f6df1a289dc4475214b04188787511b67c6cb293cf4f785e2efdce3a`). Combined R545_refinement_upload_manifest.csv (SHA-256 `34f5af1af35e44ea7d2963ab72c9862eb058bcb5c8b3f6f991b2fd28647f9dad`) identifies all 373 staged file versions, now published and verified across their respective stage commits. Independent review verified 355 unique payload-tip paths against their final applicable versions. R545_refinement_upload_plan.json specifies the private repository, branch, exact destination paths, raw diagnostic/image scope and factual receipt updates. Archive bytes and staging were not changed after review requests. Working publication records supersede historical pending-status text inside the frozen archives.
 
 New publication package includes no font binaries, independent reserves, automated-pipeline changes or immutable-criterion changes. Raw diagnostic tables are machine-generated geometry/coverage observations, not human data or validated observers. Review manifests enumerate opened figures separately from generated schedules.
