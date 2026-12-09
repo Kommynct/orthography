@@ -1,9 +1,9 @@
 # R545 manual SVG refinement
 
-Current accepted geometry: **R560**. [active/inventory.svg](active/inventory.svg) is editable authority; [accepted/R560.svg](accepted/R560.svg) is immutable. Branch `manual/r545-refinement-2026-12-08`.
+Current accepted geometry: **R556 restored after user rejection of R557–R560**. Only [active/inventory.svg](active/inventory.svg) defines current geometry. [Accepted R556](accepted/R556.svg) remains immutable and byte-identical.
 
-This round replaces four base architectures, retaining all neutral labels and mappings: s paired rails→opposing curves (R557), o inverted fork→upright/diagonal branches (R558), x curved return→crossing (R559), a tall kink/crossbar/hook→apex/counter/open legs (R560). These are provisional engineering acceptances, not trained-human reading results.
+Read [withdrawal and corrected direction](records/R557_R560_WITHDRAWAL.md), [R556 review](records/R556_REVIEW.md), and [development index](records/INDEX.md). All four later snapshots remain historical evidence; no history is deleted.
 
-**Publication boundary:** all four accepted SVG snapshots and current active SVG are committed. New trial reports, rejected alternatives, diagnostics and PNGs are withheld after automatic approval review required authorization beyond the earlier manifest. Existing figures and detailed reports in this tree still describe the previous published evidence checkpoint. See [publication status](records/PUBLICATION_STATUS.md) and [factual receipt](records/STRUCTURAL_PUBLICATION_RECEIPT.json). Previously approved373 file versions remain completely published; that earlier upload is not pending.
+![Current accepted alphabet](figures/R556_alphabet.png)
 
-Reproduce the current alphabet locally with `python tools/svg_inventory.py chart --svg accepted/R560.svg --output R560_alphabet.png`. Current geometry supports natural proportions; repeated new a feet touch in equal400, so that legacy control is not a final layout. Natural width+52 remains provisional. No assignments, final typography, production font, punctuation redesign or monospace variant. FrozenR545, main research state, reserves and immutable criteria remain untouched.
+Continue customized refinement of the existing forms. Current labels remain neutral; assignments, final spacing and production font development are deferred. Frozen R545, main research state, reserves and acceptance criteria remain unchanged. Publication receipts are separate from design acceptance.

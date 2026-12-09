@@ -1,16 +1,9 @@
-# Publication status: R560 geometry, evidence withheld
+# Publication status: R556 restored, R557–R560 withdrawn
 
-Four accepted geometry revisions are committed separately. Each commit changes only active/inventory.svg and adds its immutable accepted snapshot.
+The correction restores active/inventory.svg to the exact previously published R556 blob and updates factual state documents. Existing accepted/R557.svg through accepted/R560.svg remain unchanged as withdrawn historical snapshots. No branch history is rewritten.
 
-| Revision | Commit |
-|---|---|
-| R557 | `8f34b619120e2a59b20914de8579bedda7448b1e` |
-| R558 | `8329f3de4eabb2ab3afc485981d772cf373a0dad` |
-| R559 | `247d19093fbe89d22153cfdb94aa7431748fff2b` |
-| R560 | `e3470b2d097ff8e098a3ee576444399def258b6c` |
+R556 SVG SHA256: `481b8c47420c63a7ff26703c3722706fc880aed01c5e097c3b983ce8b5a3e0b2`. Original R556 geometry commit: `e088c013925f9ff4358bf0008905a52e176b4a22`. Parent before this correction: `1c3618edc7163fffb139df34d6da961476aefb37`.
 
-Verified geometry checkpoint `e3470b2d097ff8e098a3ee576444399def258b6c`, manual tree `8b19a646ffa5673d87ca09b9df0c8e51e19ae466`,554 files. The549 pre-existing files other than active SVG remain exact; four snapshots added. Main remains `cd9f14c4d7f1f1371c076b123a016b03b70f11a7`;142 non-experiment root entries unchanged.
+Earlier373 approved file versions remain fully published. The newer296-version R557–R560 evidence package remains withheld after automatic approval review required additional authorization. Its published geometry is now withdrawn; pending upload approval cannot supersede this correction. No denied payload is included in this factual update.
 
-The earlier373 approved file versions are fully published. New T012–T015 trial evidence is separate and currently withheld. Automatic approval review rejected new PNGs, a rejected SVG and a prospective script because the prior explicit approval named older archives/manifest. No denied upload was retried. Some unattached blobs were created before those rejections; that is not a published file receipt.
-
-Current SVG can be rendered with existing tools/svg_inventory.py. Published figures and extended reports still describe their earlier checkpoint until expanded evidence publication is approved. The factual receipt records the accepted geometry checkpoint and intentionally excludes its own documentation commit.
+Read [withdrawal](R557_R560_WITHDRAWAL.md) and [commit history](COMMITS.json). Historical receipts describe the checkpoint at which they were written, not current acceptance. New commit verification will be recorded after the remote operation succeeds.

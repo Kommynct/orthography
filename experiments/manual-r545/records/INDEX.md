@@ -17,6 +17,7 @@ Read [current result](../REPORT.md), then only the relevant record. Edit active/
 | T009 shorter p foot | [Decision](T009.md), [trial](../trials/T009/REPORT.md) | Accepted R554 |
 | T010 wider h lower enclosure | [Decision](T010.md), [trial](../trials/T010/REPORT.md) | Accepted R555 |
 | T011 shorter r left serifs | [Decision](T011.md), [trial](../trials/T011/REPORT.md) | Accepted R556 |
+| R557–R560 architecture replacements | [Withdrawal](R557_R560_WITHDRAWAL.md) | All four withdrawn; R556 restored |
 | T006 angularx return | [Decision](T006.md), [trial](../trials/T006/REPORT.md) | Deferred |
 | Generic capitalization alternatives | [Protocol](../case/PROTOCOL.md), [review](../case/REPORT.md) | Rejected/deferred alternatives retained |
 | C002 isolated overline thickness100→80 | [Decision](C002.md), [independent review](../trials/C002/INDEPENDENT_REVIEW.md) | Deferred; R550 retained |
