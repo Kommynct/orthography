@@ -1,5 +1,7 @@
 # Delivery and reconstruction
 
+**Current continuation:** localR554; remoteR551 plus approved T007 table at01afec061. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) and [R554 review](R554_REVIEW.md). The earlier publication description below records the completed R550 batch; continuation files remain staged, not published.
+
 Branch: `manual/r545-refinement-2026-12-08`, rooted at unchanged research commit `cd9f14c4d7f1f1371c076b123a016b03b70f11a7`. All experiment paths live under `experiments/manual-r545/`. Baseline import commit: `747b83be059ac1b333b68e19d9844b0ae4bed349`; first accepted s revision R546: `c5f4e70b06702a0ada8543bc1247ef851aa08007`. Subsequent accepted revisions occupy separate commits in branch history; [COMMITS.json](COMMITS.json) records their exact commit IDs.
 
 ## Revision identity
@@ -12,6 +14,10 @@ Branch: `manual/r545-refinement-2026-12-08`, rooted at unchanged research commit
 | R548 | `3aac377a5e5349f0df32d882875c6e8e86b2d836a2f93a0f523bc9fdfd2089b6` |
 | R549 | `21d15e3467cfed01e204970bdde0bf683305cfd169485a3dd47f2d06828bf9da` |
 | R550 | `c6e6e2e6ddecb9ab64bb234f07aa49cc804e65e01a6f1f545275db4febabb831` |
+| R551 | `f1672df00ec7ebd6061269e0c12b255ff63765234b15b5f63af31ea369ffcf8b` |
+| R552, local | `5227dea107af6e5682fe4cb7ca270575e04fcce3e700cee9fbbcf0d57c4a8613` |
+| R553, local | `e60a3341635e29246117ce71ed77e2f7c9d7bcbe1758b8bfbb83941303274bd2` |
+| R554, local | `8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17` |
 
 Only active/inventory.svg is edited. Accepted snapshots and baseline JSON/SVG are retained for provenance and comparisons. Original JSON SHA-256 remains `8c0e957de7dbd98cf4ecf41c3a343aca37c2fa0cee807f3cff166c9a71fd9943`.
 
@@ -37,3 +43,12 @@ Read ../README.md, ../REPORT.md and INDEX.md. Restore exact input bytes before r
 ## Final byte-level correction
 
 [PUBLICATION_INTEGRITY.md](PUBLICATION_INTEGRITY.md) records restoration of original CRLF bytes in the baseline mapping CSV after the complete remote-file audit found text-publication normalization. All mapping values and authoritative geometry were already unchanged.
+
+
+## Continuation package
+
+The exact user-approved T007 pair table is now published. New R552/R553 packages were blocked by automatic approval review, including the core SVG/text tree after images were omitted. No retry occurred after that rejection. Local T009 evaluation subsequently accepted R554; approved publication is still required for R552–R554. Separate proposed commits preserve attribution.
+
+Current complete alphabet is figures/R554_alphabet.png; figures/R553_alphabet.png and earlier numbered images are historical. R554_changes.png combines four separately evaluated changes againstR550 in both layouts; individual trial sheets preserve frozenR545 and immediate-parent comparisons. Final full comparator snapshot is trials/T009/comparators, preserving its pre-promotion label and exact geometry equivalence toR554. R553 comparators are an immutable intermediate archive. T006 angularx remains deferred with source, metrics and actual-render reviews.
+
+New publication package includes no font binaries, independent reserves, automated-pipeline changes or immutable-criterion changes. Raw diagnostic tables are machine-generated geometry/coverage observations, not human data or validated observers. Review manifests enumerate opened figures separately from generated schedules.
