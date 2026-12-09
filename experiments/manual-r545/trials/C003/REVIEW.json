@@ -1,0 +1,90 @@
+{
+  "trial": "C003",
+  "decision": "DEFER",
+  "root_decision": "DEFER",
+  "source_revision": "R554",
+  "source_sha256": "8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17",
+  "candidate_sha256": "d079097744d2e79f0ca3bc94effa81531a9d5c2c59f4204266cb551216ed23dc",
+  "protocol_sha256": "d6a047606cf43855d8cf6e7d8e44d36b5f086c5176e7297ebb50ff177b7de981",
+  "edit": "All26 inherited letter-case rectangle y values minus20units; x, width, height100, bases and layout unchanged.",
+  "adoption": "None. Retain accepted case placement; later accepted base revisions are outside this isolated trial.",
+  "case_width_policy_retained": "width-following-overline-v1",
+  "visually_inspected": [
+    "primary_18.png",
+    "primary_24.png",
+    "phases_14_a.png",
+    "phases_14_b.png",
+    "ownership_18_equal_1.png",
+    "ownership_18_equal_2.png",
+    "ownership_18_equal_3.png",
+    "ownership_18_natural_1.png",
+    "ownership_18_natural_2.png",
+    "ownership_18_natural_3.png",
+    "stacked_required.png",
+    "case_sampling.png",
+    "latin_controls_median26.png",
+    "latin_controls_median36.png",
+    "complete_candidate_alphabet.png"
+  ],
+  "root_review_reported": [
+    "primary_18.png",
+    "primary_24.png",
+    "case_sampling.png",
+    "phases_14_a.png",
+    "phases_14_b.png",
+    "ownership_18_equal_1.png",
+    "ownership_18_natural_1.png",
+    "latin_controls_median36.png"
+  ],
+  "ownership_matrix": {
+    "capital_identities": 26,
+    "base_neighbor_identities": 36,
+    "combinations_per_layout": 936,
+    "layouts": ["equal400", "natural"],
+    "states": ["R554", "C003"],
+    "cell_text": "bUb UbU",
+    "body_px": 18,
+    "phase": [0.375, 0.25],
+    "interpretation": "Known-slot visual audit only; no retrieval or human-confusion score."
+  },
+  "measured_benefits": {
+    "full62_ink_height_units_before": 929.7544,
+    "full62_ink_height_units_after": 909.7544,
+    "full62_ink_height_change_units": -20,
+    "full62_ink_height_change_percent": -2.151105711357748,
+    "marker_geometric_area_change_percent": 0
+  },
+  "measured_costs_and_unchanged_quantities": {
+    "own_body_gap_units_before": [74.527, 75.5],
+    "own_body_gap_units_after": [54.527, 55.5],
+    "balanced_natural_mean_advance_units_before_and_after": 389.63413487488845,
+    "nominal_pitch_units_before_and_after": 1120,
+    "required_three_line_ink_height_units_before_and_after": 2994.8854,
+    "required_three_line_nominal_height_units_before_and_after": 3360,
+    "clear_letter_marker_coverage_change_percent_range": [-0.3446842226473401, 0.34587640404193376],
+    "clear_letter_marker_peak_before_and_after": 1.0
+  },
+  "favorable_observations": [
+    "Closer bar/body relation is visible at18/24px.",
+    "Marks remain conspicuous and detached in ordinary-size inspected specimens.",
+    "No new gross collision or material base-identity loss observed in the complete ownership matrices.",
+    "Declared synthetic digit and punctuation probes remain visibly marked without a new obvious collision."
+  ],
+  "adverse_observations": [
+    "No convincing functional ownership or segmentation gain found across primary and full ownership pages.",
+    "Overhead grouping in repeated capitals persists.",
+    "Native14 H/Z bar/body separation loses visible white-gap margin, including half/three-quarter-phase examples.",
+    "Supplementary sigma0.65 conditions make the closer bar/body relation less clean.",
+    "Small upper-ink reduction does not change advances, current pitch, wrapping or the required three-line outer block."
+  ],
+  "verification": {
+    "svg_layout_invariants_passed": 9,
+    "unchanged_base_native_comparisons": 432,
+    "recorded_frames": 4296,
+    "frames_with_boundary_ink": 0,
+    "pngs_decoded_and_visually_inspected": 15
+  },
+  "evidence_status": "Verified geometry/rendering plus evidence-informed qualitative review. No R545 trained-human result, validated confusion model, reading-speed estimate or equal-performance claim.",
+  "reason": "Prespecified ordinary-size functional-benefit criterion is unmet. Preserve candidate as a deferred alternative; do not label it a proven recognition failure.",
+  "stopping_assessment": "Width, thickness and vertical placement alternatives now have isolated evidence. No specific additional bar adjustment is justified by current observations. Generic case remains provisional; untested mechanism classes and trained-human performance remain unresolved."
+}

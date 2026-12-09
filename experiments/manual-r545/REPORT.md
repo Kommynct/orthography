@@ -1,69 +1,101 @@
-# R554 manual refinement status
+# R556: current intrinsic-inventory result
 
-**Current locally accepted inventory: R554. Latest published inventory: R551.** The approved T007 diagnostics table is published in commit `01afec061059cdcebd824127b47e5729ddca75be`. Automatic approval review blocked subsequent R552/R553 geometry and evidence publication; R552–R554 remain local pending explicit approval. [Publication audit](records/PUBLICATION_STATUS.md) separates remote and local state.
+**Current accepted geometry is R556.** Eleven small accepted revisions follow immutable R545. Latest two changes widen h's existing lower enclosure and shorten r's two left serif projections. A separate attempt to lower capitalization bars is deferred. The result is a stronger provisional engineering foundation, not demonstrated superiority in trained-human reading.
 
-Authoritative editable geometry: [active/inventory.svg](active/inventory.svg), SHA256 `8fdb642b68a144b7236bda4312001ffd3aa9e757e439be9d521be6ff17a6bc17`. Accepted snapshots and frozen R545 remain immutable. No assignment optimization, final typography or candidate font creation occurred.
+Authoritative editable SVG: [active/inventory.svg](active/inventory.svg). Immutable current snapshot: [accepted/R556.svg](accepted/R556.svg), SHA256 `481b8c47420c63a7ff26703c3722706fc880aed01c5e097c3b983ce8b5a3e0b2`. Exact Git commits, publication receipts and outstanding exclusions are maintained in [COMMITS.json](records/COMMITS.json) and [PUBLICATION_STATUS.md](records/PUBLICATION_STATUS.md). Work stays under `experiments/manual-r545/` on the dedicated manual branch.
 
-![R554 complete alphabet, uppercase examples and required specimens](figures/R554_alphabet.png)
+![Actual R556 alphabet, case examples and required specimens](figures/R556_alphabet.png)
 
-## Continuation decisions
+## Latest direct geometry changes
 
-| Revision | Exact geometry change | Evidence and cost | Status |
-|---|---|---|---|
-| R551, T007 | Move both z left terminals right30 units; keep thickness, stem and y coordinates | Ink width306.39348→276.39348. Arms survive reviewed ordinary-size and14px phase specimens. Z marker area−10.2831%; some raw pair differences decline. | Published |
-| R552, T008 | Reverse 8 cup contour, filling its overlap with shaft; every curve locus stays fixed | Adds3003.287905 units². Joined base is more coherent but heavier. Width and height unchanged. Small exterior raster changes from contour-direction quantization disclosed. | Accepted locally |
-| R553, T005 | Extend 7 upper attached terminal80 units over80-unit depth; retain bounds | Added endpoint cue distinguishes reviewed n/7 contexts beyond their shared zigzag. Ink area+8.8049%; repeated upper-band texture increases. | Accepted locally |
-| R554, T009 | Change p foot endpoint H374→H344; preserve arch, stems, opening and thickness | Ink width348→318, natural advance400→370. Foot projection−29.7806%, base area−2.7134%, P marker area−8.9996%. No material new collision observed in inspected contexts. | Accepted locally |
-| T006 | Replace x curved lower return with angular segments at fixed bounds | Ordinary-size distinction remained weak; no width gain; thinner tip section. | Deferred, original x retained |
+### R555: make h's lower enclosure more explicit
 
-Each decision has its own prior protocol, exact SVG, measured results and actual-render review. [Development index](records/INDEX.md) links accepted and deferred trials. [R550 report](R550_REPORT.md) preserves the preceding batch: reinforced s waists, shorter i foot and t bar, wider g counter, and generic width-following capitalization bars.
+Move coordinated outer and inner lower walls13 units outward per side, including their matching quadratic controls. Keep transition endpoints, upper prongs, inner roof, baseline and full extents fixed. Straight sidewalls and bottom remain65 units thick.
 
-![R550 above R554, native before/after at24px and18px, both layouts](figures/R554_changes.png)
+Counter width98→124 units (+26.53%); counter area+23.08%. At18px per frozen600-unit reference, the added opening is0.78px. Full width/height, case marker, advance and origin remain unchanged. The baseline counter was already open: this is increased structural salience, not repair of demonstrated dropout.
 
-## Assignment-independent dimensions
+Root and separate review found the lower closed box more explicit in ordinary18/24px h/o and h/q contexts, with no material new rival or case failure in inspected full-inventory scenes. Costs are1.64% more base ink, lower repeated clearance172→146 and stronger row-of-boxes texture. Raw h/o,h/q,h/3,h/8 image differences decline; unfavorable diagnostics are retained. No human confusion reduction is inferred. [Protocol, decision and exact measurements](trials/T010/REPORT.md).
 
-Natural spacing uses each actual ink width plus52 units, with26-unit side bearings. Equal400 specimens retain the fixed grid as a regression control. Neither is final typography. Body reference600 units, declared baselines, physical scale and pitch stay fixed; no individual fitting or recentering was used to improve comparisons.
+### R556: remove bounded excess in r's left projections
 
-| Measure | Frozen R545 | R550 | R553 | R554 |
+Move both left serif endpoints30 units right. Upright, hooked shoulder, right foot extent and every y coordinate remain exact. Ink width348→318; natural advance400→370. Natural origin changes0→−30 to preserve26-unit bearings. The equal400 control keeps origin0. Existing generic capitalization derives R marker x+30/width−30, preserving its y position and thickness.
+
+Both surviving left cues remain visible in reviewed18/24px and four14px phase samples. All36 neighbor checks, repeated r/R, mixed case, identifiers and variable-length strings revealed no material new structural collision or marker-ownership failure. Costs remain:5.94% less r ink,9% less R-marker area, a more right-heavy foot, and different natural raster sampling. The unchanged stem moves−0.7/−0.9/−1.2px at14/18/24; no independent recentering hides this effect.
+
+Natural repeated outline clearance stays52 units; the saved width becomes advance reduction. Equal400 gains30 units of whitespace, which receives no reading credit. Natural blur14 threshold.75 fragmentation worsens2→3; raw r/b,r/1,r/t and other differences decline. These are secondary unvalidated diagnostics. [Protocol, independent report and root adoption](trials/T011/REPORT.md).
+
+![Native R545, immediate-parent and current comparisons](figures/R555_R556_changes.png)
+
+## Cumulative accepted inventory
+
+| Revision | Isolated accepted modification | Principal cost or limitation |
+|---|---|---|
+| R546 | Reinforce thin s waist structures | Added ink; remaining crowded rails |
+| R547 | Make generic overline width follow actual base width | Detached-marker mechanism remains provisional |
+| R548 | Shorten i foot48 units | Reduced terminal signal |
+| R549 | Widen g lower counter, adding36 units of width | Width cost; crowded inherited equal400 condition |
+| R550 | Shorten t upper bar24 units per side | Reduced bar and case-marker signal |
+| R551 | Shorten z arms30 units | Reduced arm/marker signal |
+| R552 | Join8 shaft/cup through corrected contour winding | Heavier lower structure; adverse blur retained |
+| R553 | Add an attached80-unit upper terminal to7 | Added ink and upper-band grouping |
+| R554 | Shorten p projecting foot30 units | Reduced foot and P-marker signal |
+| R555 | Widen h lower enclosure13 units per side | Heavier lower mass and repeated boxes |
+| R556 | Shorten both left r serifs30 units | Reduced serif/marker signal and shifted sampling |
+
+All36 purposes and remaining risks appear in [R556_AUDIT.json](records/R556_AUDIT.json). Ten base paths differ from R545;26 remain exact. Accepted snapshots and trial sources preserve attribution. No modification was selected using provisional English frequency.
+
+## Measured assignment-independent efficiency
+
+Each of36 neutral identities receives equal weight. Natural advances are provisional ink width+52; origins are26−xMin. Equal400 controls use original origins. Neither layout finalizes bearings, kerning, word space or pitch.
+
+| Measure, design units | Frozen R545 | R554/R555 | R556 | R556 versus R545 |
 |---|---:|---:|---:|---:|
-| Balanced mean36 natural advance, units | 392.967468 | 391.300802 | 390.467468 | 389.634135 |
-| Mean base ink width, units | 340.967468 | 339.300802 | 338.467468 | 337.634135 |
-| Equal control advance, units | 400 | 400 | 400 | 400 |
-| Full62 vertical envelope, units | 929.7544 | 929.7544 | 929.7544 | 929.7544 |
-| Declared pitch, units | 1120 | 1120 | 1120 | 1120 |
+| Mean natural advance |392.967468|389.634135|388.800802|−1.060308%|
+| Mean ink width |340.967468|337.634135|336.800802|−1.222013%|
+| Base36 vertical envelope |754.8854|754.8854|754.8854|Unchanged|
+| Full62 vertical envelope |929.7544|929.7544|929.7544|Unchanged|
+| Nominal pitch |1120|1120|1120|Unchanged|
 
-R554 saves **0.848247% balanced natural advance** and **0.977610% mean ink width** versus R545. Width reductions in i/t/z/p total156 units; widening g costs36 units, leaving120 units saved per balanced36-symbol run. These are geometric results. No trained-human reading outcome has been measured. Excessive vertical footprint remains unresolved.
+These measured savings are modest. Width reductions in i,t,z,p,r partly pay for g's wider useful counter. H/7/8/s structural changes do not receive invented width credit. [All36 dimension table](records/R556_dimensions.csv) preserves natural widths and individual costs.
 
-## Strong competitors and normalization sensitivity
+## Strong typography still sets a demanding comparison
 
-The final [comparator snapshot](trials/T009/comparators/REPORT.md) measured the T009 candidate before its metadata-only promotion to R554. Promotion preserves geometry and248 sampled native rasters exactly. Original T009 labels remain on comparator images for provenance.
+[Current comparison](evidence/comparators_R556/REPORT.md) preserves Nimbus Sans Narrow, Roboto Condensed, Liberation Sans/Serif, Source Serif4 at optical sizes8/12/20, DejaVu Sans Mono and verified Elian Bitmap Serif. Both median26 and median36 control normalization are retained; R556 remains at the frozen600-unit reference. These are geometric scale comparisons, not equal-reading-performance calibration.
 
-All13 states,52 conditions and260 rendering receipts are retained. Controls include Nimbus Sans Narrow, Roboto Condensed, Liberation Sans/Serif, Source Serif4 at optical sizes8/12/20, DejaVu Sans Mono and verified Elian Bitmap Serif. Frozen/control frames are unchanged. Dotsies remains an archived compactness reference; the unavailable exact binary was not reconstructed or replaced by an invented implementation.
+Negative percentages mean R556's balanced mean advance is narrower; positive means wider.
 
-Percentages below compare balanced mean36 natural advance. Negative means R554 narrower. Both normalization choices remain visible because the choice changes conclusions.
-
-| Control | Match median26 base height | Match median36 base height |
+| Control | Median26 normalization | Median36 normalization |
 |---|---:|---:|
-| Nimbus Sans Narrow | −4.20% | +9.91% |
-| Roboto Condensed | −13.48% | +2.69% |
-| Liberation Sans | −23.17% | −10.78% |
-| Liberation Serif | −27.30% | −8.64% |
-| Source Serif4, opsz20 | −28.02% | −14.83% |
+| Nimbus Sans Narrow |−4.41%|+9.67%|
+| Roboto Condensed |−13.67%|+2.47%|
+| Liberation Sans |−23.33%|−10.97%|
+| Liberation Serif |−27.45%|−8.83%|
+| Source Serif4, opsz20 |−28.17%|−15.02%|
 
-Equal body-height statistics do not establish equally usable physical reading size. These measurements do not demonstrate superiority over condensed Latin typography.
+Ordering against condensed Latin reverses with normalization. Selecting only the favorable column would misrepresent the evidence. Full data retain other optical sizes, equal controls, monospace and constructed-script references. Dotsies remains a separately identified archival compactness reference; no fresh exact binary was available and no approximate redraw substitutes for it.
 
-The307-character provisional paragraph measures2813.082px at14px reference body,6.30px shorter than R553, reflecting nine currently p-labeled occurrences. Wrapping stays seven500px lines and vertical footprint is unchanged. Versus Nimbus, paragraph width is+10.76%/+27.08% under the two normalizations; versus Roboto,+0.41%/+19.18%. This mapping-dependent observation did not influence p's geometry or acceptance. Assignment and proportional-spacing optimization remain deferred.
+![Strong controls, median36](evidence/comparators_R556/selected_controls_median36_18.png)
 
-## Capitalization and remaining uncertainty
+[Matching median26 image](evidence/comparators_R556/selected_controls_median26_18.png) uses the same source outlines and native advances.
 
-C001 width-following overlines remain provisional. They improve repeated-marker separation where the original fixed-width bars overhung narrow forms. Detached dots, short bars, attachments, geometric enlargement and other generic constructions were actually rendered and compared in the earlier case study. C002 thinner80-unit bars were deferred: limited envelope saving did not justify reduced case signal. None establishes reliable trained case recognition or solves the vertical footprint.
+The fixed307-character English paragraph is2803.282021px at14px reference,9.8px below R554. Fourteen provisional r occurrences explain that change; it did not select the edit. R556 remains10.38%/26.63% wider than Nimbus and0.06%/18.76% wider than Roboto under median26/36. At500px width, R556 still wraps to7 lines at14px and8 at18px. This mapping-dependent result remains separate from balanced inventory efficiency. Current word space and line pitch are provisional and unoptimized.
 
-R553's [whole-inventory review](records/R553_REVIEW.md) and [R554 update](records/R554_REVIEW.md) record each shape's structural purpose and remaining initial-target risks. Mirror/rotation relationships, shared dominant motifs, repeated-stroke grouping and residual counter fragility remain subjects for further work. The x angular trial did not resolve w/x orientation similarity. No claim that every concern is harmless follows from absence of an observed new collision.
+## Capitalization decision
 
-Verified geometric/rendering facts support provisional engineering choices. Published reading research motivates hypotheses and review conditions; it supplies no R545 confusion probabilities. Qualitative review and unvalidated pixel diagnostics remain separate from human evidence. Trained reading speed, errors, comprehension, comfort, sustained reading, reader variation and equal-performance compactness remain unresolved. This inventory is a foundation for continued intrinsic refinement, not a mature or proven superior alphabet.
+C001's width-following overline remains accepted. Prior case screening explored inherited/common-height bars, short bars, dots, bridges and vertical scaling. C002 isolated thinner bars and was deferred.
 
-## Publication and continuation
+New C003 moves every existing letter bar20 units down, preserving area, width and thickness. Full62 ink envelope falls929.7544→909.7544 units (−2.15%). It changes neither advance nor pitch, and the required lower/upper/digit block retains its outer height because the first lowercase line determines the top.
 
-The pending review package stages R552, R553 and R554 as separate proposed commits, followed by a concise evidence/handoff commit, exclusively under `experiments/manual-r545/` on `manual/r545-refinement-2026-12-08`. No future commit ID is invented. Main remains at `cd9f14c4d7f1f1371c076b123a016b03b70f11a7`; automated synthesis, reserves and immutable criteria remain untouched. Actual commit records appear in [COMMITS.json](records/COMMITS.json).
+All936 capital/base combinations were reviewed in both layouts. Ordinary18/24px marks remain conspicuous, but review found no convincing ownership or segmentation improvement. Native14 H/Z lose visible gap margin. Under the prior decision rule, reduced upper ink alone is insufficient: **defer C003**. Preserve current bar positions. [Full case trial and adverse evidence](trials/C003/REPORT.md).
 
-Publication is paused because automatic approval review rejected the core R552 tree, stating the latest user approval covered only the T007 table. The concrete local review package preserves source, figures, diagnostics and adverse/deferred results. Further branch publication requires approval of that prepared package. No new geometry trial has been started past this gate.
+## Evidence strength, verification and unresolved outcomes
+
+Published evidence motivates whole-form discrimination, feature ownership, neighbor interactions, width/spacing tradeoffs and raster review. [Evidence notes](protocol/EVIDENCE.md) separate direct findings from transfer assumptions. No study supplies an optimum13-unit h displacement or30-unit r shortening.
+
+Verified measurements include exact SVG edits, dimensions, areas, case-marker geometry, raster phase, advances, wrap counts and native coverage. Root and separate reviewers inspect actual images. Image distances, threshold connectivity and known-slot pair schedules remain unvalidated diagnostics; none becomes a recognition probability, WPM estimate or familiarity correction.
+
+Each latest accepted candidate has248 exact promotion raster matches. Latest comparison uses13 states/52 conditions/260 frames, with zero boundary ink; all220 frozen/control receipts match earlier snapshots. This establishes reproducibility and limits accidental rendering regressions, not reading superiority. [Cumulative review](records/R556_REVIEW.md) links exact source and inspection receipts.
+
+No specific further geometry or bar edit is currently supported by the inspected evidence. Further r shortening would consume surviving cues; more h widening would intensify grouping. Remaining shared motifs, orientation relationships, counter recognition, repeated-symbol ownership and excessive vertical footprint have been investigated without being resolved experimentally. New concrete evidence can reopen them; a sweep or blanket narrowing has no present justification.
+
+Trained-human speed, accuracy, comprehension, comfort, sustained reading, visual span and reader variation remain unmeasured. The inventory is not certified mature, and simultaneous superiority over strong Latin typography is unresolved. The stopping point follows completed bounded trials and adverse review, not a rule that absent human experiments prohibit useful engineering. Character assignment, final proportional typography and the later monospace variant remain deferred.

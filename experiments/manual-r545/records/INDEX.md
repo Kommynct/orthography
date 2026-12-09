@@ -12,18 +12,22 @@ Read [current result](../REPORT.md), then only the relevant record. Edit active/
 | T003 wider g lower counter | [Decision](T003.md), [isolated review](../trials/T003/REPORT.md) | Accepted R549 |
 | T004 shorter t top bar | [Decision](T004.md), [isolated review](../trials/T004_report.md) | Accepted R550 |
 | T007 shorter z arms | [Decision](T007.md), [trial](../trials/T007/REPORT.md) | Accepted R551 |
-| T008 joined8 shaft/cup | [Decision](T008.md), [trial](../trials/T008/REPORT.md) | Accepted locally R552; publication blocked |
-| T005 extended7 upperterminal | [Decision](T005.md), [trial](../trials/T005/REPORT.md) | Accepted locally R553; publication blocked |
-| T009 shorter p foot | [Decision](T009.md), [trial](../trials/T009/REPORT.md) | Accepted locally R554 |
+| T008 joined8 shaft/cup | [Decision](T008.md), [trial](../trials/T008/REPORT.md) | Accepted R552 |
+| T005 extended7 upperterminal | [Decision](T005.md), [trial](../trials/T005/REPORT.md) | Accepted R553 |
+| T009 shorter p foot | [Decision](T009.md), [trial](../trials/T009/REPORT.md) | Accepted R554 |
+| T010 wider h lower enclosure | [Decision](T010.md), [trial](../trials/T010/REPORT.md) | Accepted R555 |
+| T011 shorter r left serifs | [Decision](T011.md), [trial](../trials/T011/REPORT.md) | Accepted R556 |
 | T006 angularx return | [Decision](T006.md), [trial](../trials/T006/REPORT.md) | Deferred |
 | Generic capitalization alternatives | [Protocol](../case/PROTOCOL.md), [review](../case/REPORT.md) | Rejected/deferred alternatives retained |
 | C002 isolated overline thickness100→80 | [Decision](C002.md), [independent review](../trials/C002/INDEPENDENT_REVIEW.md) | Deferred; R550 retained |
+| C003 unchanged overlines20units lower | [Decision](C003.md), [review](../trials/C003/REPORT.md) | Deferred; existing positions retained |
 | All36 structural purposes and initial targets | [Inventory review](INVENTORY_REVIEW.md) | Investigated, not human-validated |
 | Cumulative integrity and perceptual engineering check | [Final audit](FINAL_AUDIT.md), [exact values](FINAL_AUDIT.json) | R550 |
 | Strong typography and normalization sensitivity | [Comparison report](../evidence/comparators/REPORT.md), [visual review](../evidence/comparators/REVIEW.md) | R550 |
-| Current cumulative inventory audit | [R554 review](R554_REVIEW.md), [values](R554_AUDIT.json) | Local R554 |
-| Final comparator snapshot | [Comparison](../trials/T009/comparators/REPORT.md) | T009 geometry, promoted to R554 |
-| Current publication boundary | [Remote audit](PUBLICATION_STATUS.md) | GitHub R551; local R554 |
+| Prior cumulative inventory audit | [R554 review](R554_REVIEW.md), [values](R554_AUDIT.json) | Historical R554 snapshot |
+| Current cumulative inventory audit | [R556 review](R556_REVIEW.md), [values](R556_AUDIT.json), [all36 dimensions](R556_dimensions.csv) | R556 |
+| Current comparator snapshot | [Comparison](../evidence/comparators_R556/REPORT.md), [review](../evidence/comparators_R556/REVIEW.md) | Exact R556 geometry; both normalizations |
+| Current publication boundary | [Remote audit](PUBLICATION_STATUS.md), [commits](COMMITS.json) | Receipt-driven status |
 | Commits, input exclusions and reconstruction | [Delivery notes](DELIVERY.md), [external inputs](../inputs/README.md) | Separate manual branch |
 
-Rejected legacy-case constructions remain in trials/T002_i_foot.svg and trials/T004_t_bar.svg, with their adverse repeated-capital evidence. Cumulative accepted versions use C001. Each trial retains its protocol, source, measurement JSON and full compressed diagnostic table where produced. Generated schedules are coverage records, not evidence of exhaustive visual review.
+Rejected legacy-case constructions remain in trials/T002_i_foot.svg and trials/T004_t_bar.svg, with their adverse repeated-capital evidence. Cumulative accepted versions use C001. Each trial retains its protocol, source, measurement JSON and full compressed diagnostic table where produced. Generated schedules are coverage records, not evidence of exhaustive visual review. Historical audit/report publication wording describes its creation-time state; current receipts supersede it.
