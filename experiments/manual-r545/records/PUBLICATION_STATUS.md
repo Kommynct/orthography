@@ -1,9 +1,7 @@
-# Publication status: R556 restored, R557–R560 withdrawn
+# Publication status: R562 customized geometry
 
-The correction restores active/inventory.svg to the exact previously published R556 blob and updates factual state documents. Existing accepted/R557.svg through accepted/R560.svg remain unchanged as withdrawn historical snapshots. No branch history is rewritten.
+Restoration d1ee2e23cc65a067d0a61b3056d641ec9a739e33 withdrew R557–R560 without deleting their snapshots. R561 original-fork edit:7c6e8d14c016d9955a1fa41ac6e0cbeeec68b520. R562 original-waist edit:806e38ad99cccee6c02bb88185777cdb925d9cf4.
 
-R556 SVG SHA256: `481b8c47420c63a7ff26703c3722706fc880aed01c5e097c3b983ce8b5a3e0b2`. Original R556 geometry commit: `e088c013925f9ff4358bf0008905a52e176b4a22`. Parent before this correction: `1c3618edc7163fffb139df34d6da961476aefb37`.
+Core geometry checkpoint remotely verified:560manual files;555pre-existing files other than active remain exact relative to restoration. Four new paths are two accepted SVGs and two concise decisions. Active equals accepted/R562.svg, Git blob8862b4a14ca36d11e966c1549a2a813819e9afa0. All outside-experiment files and main remain unchanged. [Receipt](CUSTOM_PUBLICATION_RECEIPT.json) excludes its own factual documentation follow-up.
 
-Earlier373 approved file versions remain fully published. The newer296-version R557–R560 evidence package remains withheld after automatic approval review required additional authorization. Its published geometry is now withdrawn; pending upload approval cannot supersede this correction. No denied payload is included in this factual update.
-
-Read [withdrawal](R557_R560_WITHDRAWAL.md) and [commit history](COMMITS.json). Historical receipts describe the checkpoint at which they were written, not current acceptance. New commit verification will be recorded after the remote operation succeeds.
+The earlier373 approved file versions remain complete. New extended evidence remains private after automatic review restricted later artifacts beyond the specifically approved archives. This correction publishes accepted geometry, concise decisions and factual state only. No denied payload is retried or repackaged. Old R557–R560 pending upload scope cannot restore those withdrawn designs as current. Existing older published PNGs are historical; render current SVG with existing tools.

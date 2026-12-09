@@ -116,6 +116,18 @@
       "parent": "247d19093fbe89d22153cfdb94aa7431748fff2b",
       "scope": "accepted SVG snapshot and active SVG only; new evidence withheld",
       "design_status": "withdrawn after user visual review; historical snapshot retained"
+    },
+    {
+      "revision": "R561",
+      "commit": "7c6e8d14c016d9955a1fa41ac6e0cbeeec68b520",
+      "tree": "18cce0e955ceafe2e47704a8775b2974b645f7a8",
+      "parent": "d1ee2e23cc65a067d0a61b3056d641ec9a739e33"
+    },
+    {
+      "revision": "R562",
+      "commit": "806e38ad99cccee6c02bb88185777cdb925d9cf4",
+      "tree": "de2b9412ac0a24756a9c4f4a4034d61786f26977",
+      "parent": "7c6e8d14c016d9955a1fa41ac6e0cbeeec68b520"
     }
   ],
   "publication_followups": [
@@ -140,10 +152,16 @@
       "tree": "5f623056e0d4afa4f11816789186f8f7a3dbd74e",
       "parent": "e088c013925f9ff4358bf0008905a52e176b4a22",
       "verified_publication_paths": 57
+    },
+    {
+      "revision": "R556 restoration",
+      "commit": "d1ee2e23cc65a067d0a61b3056d641ec9a739e33",
+      "tree": "c3f2dad02a2d8948321ebd9d38baa07e74cf0e18",
+      "parent": "1c3618edc7163fffb139df34d6da961476aefb37"
     }
   ],
   "pending_publication": [],
-  "publication_state": "Earlier373 approved file versions complete. R557\u2013R560 published SVG snapshots retained but design acceptances withdrawn. Current geometry R556. New296-version evidence package remains withheld.",
+  "publication_state": "Earlier373 approved versions complete. R557\u2013R560 withdrawn. R556 restored then R561/R562 accepted SVGs and concise decisions published. New extended evidence withheld.",
   "latest_publication_receipt": {
     "stage": "R556_evidence",
     "manifest_sha256": "a8d48c81e9858362453a0eacf6af9077ef61d8d380400e9fd72c7be22a7441e4",
@@ -163,5 +181,11 @@
     "prior373_approved_versions": "complete; unchanged",
     "design_status": "R557\u2013R560 withdrawn; exact R556 geometry restored"
   },
-  "current_accepted_revision": "R556"
+  "current_accepted_revision": "R562",
+  "custom_round": {
+    "accepted_revision": "R562",
+    "geometry_checkpoint": "806e38ad99cccee6c02bb88185777cdb925d9cf4",
+    "evidence_status": "Extended trial files retained privately; automatic approval review requires additional explicit manifest scope",
+    "receipt": "records/CUSTOM_PUBLICATION_RECEIPT.json"
+  }
 }
