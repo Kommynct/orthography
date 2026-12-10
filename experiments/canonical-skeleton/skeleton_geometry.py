@@ -114,11 +114,49 @@ def _rdp_indices(points: np.ndarray, tolerance: float) -> list[int]:
     return sorted(keep)
 
 
-def simplify(skeleton: np.ndarray, tolerance: float) -> np.ndarray:
+def _prune_subvisual_terminal_branches(mask: np.ndarray, limit: float) -> np.ndarray:
+    """Remove only short endpoint-to-junction twigs, not cycles or isolated marks."""
+    current=np.asarray(mask,dtype=bool).copy()
+    if limit<=0:
+        return current
+    original_topology=topology(current)
+    for _ in range(4):
+        chains,points=_chains(current)
+        degree={p:len(_neighbors(p,points)) for p in points}
+        remove=set()
+        for chain in chains:
+            if chain[0]==chain[-1]:
+                continue
+            a,b=chain[0],chain[-1]
+            tip=None
+            if degree[a]==1 and degree[b]>=3:
+                tip=chain[:-1]
+            elif degree[b]==1 and degree[a]>=3:
+                tip=chain[1:]
+            if tip is None:
+                continue
+            distance=sum(float(np.linalg.norm(np.subtract(p,q)))
+                         for p,q in zip(chain,chain[1:]))
+            if distance<=limit:
+                remove.update(tip)
+        if not remove:
+            break
+        proposed=current.copy()
+        for y,x in remove:
+            proposed[y,x]=False
+        if topology(proposed)!=original_topology:
+            break
+        current=proposed
+    return current
+
+
+def simplify(skeleton: np.ndarray, tolerance: float,
+             spur_tolerance: float = 0.0) -> np.ndarray:
     """Straighten small centerline wiggles; never collapse component/counter topology."""
     if tolerance <= 0:
         return np.asarray(skeleton,dtype=bool).copy()
-    source=np.asarray(skeleton,dtype=bool)
+    original=np.asarray(skeleton,dtype=bool)
+    source=_prune_subvisual_terminal_branches(original,spur_tolerance)
     chains,points=_chains(source)
     output=np.zeros_like(source)
     for chain in chains:
@@ -134,12 +172,13 @@ def simplify(skeleton: np.ndarray, tolerance: float) -> np.ndarray:
     covered={point for chain in chains for point in chain}
     for y,x in points-covered:
         output[y,x]=True
-    if not output.any() or topology(source)!=topology(output):
-        return source.copy()
+    if not output.any() or topology(original)!=topology(output):
+        return original.copy()
     return output
 
 
-def equivariant_thinning(solid: np.ndarray, tolerance: float) -> tuple[np.ndarray, np.ndarray]:
+def equivariant_thinning(solid: np.ndarray, tolerance: float,
+                         spur_tolerance: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
     """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
     source=np.asarray(solid,dtype=bool)
     if source.shape[0]!=source.shape[1]:
@@ -155,7 +194,7 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float) -> tuple[np.ndarra
                 best_key,chosen=key,(view.copy(),mirrored,quarter_turns)
     canonical,mirrored,quarter_turns=chosen
     raw=skeletonize(canonical)
-    simplified=simplify(raw,tolerance)
+    simplified=simplify(raw,tolerance,spur_tolerance)
 
     def undo(mask):
         aligned=np.rot90(mask,-quarter_turns)
