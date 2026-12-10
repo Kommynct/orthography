@@ -342,6 +342,15 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
                         f"flattened u bottom: {longest} of {width} columns")
 
 
+    def test_real_reference_minimizer_must_change_surviving_flourish(self):
+        baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        glyph=engine.groups(baseline)['u']
+        raw,modeled=engine.observer_skeleton_stages(
+            engine.render(glyph,C['analysis_px']),C)[1]
+        self.assertGreater(np.count_nonzero(raw^modeled),0,
+                           "all-or-nothing geometry rejection left the ornamental hook unchanged")
+
+
     def test_u_observer_stages_drive_the_score(self):
         import skeleton_geometry
         baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
