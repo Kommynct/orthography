@@ -1,0 +1,138 @@
+"""Topology-checked centerline simplification at a viewing-scale tolerance.
+
+Medial-axis thinning is not simplification. Remove subpixel *bending*
+along degree-two chains, retaining junctions, terminals and closed cycles.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy import ndimage as ndi
+from skimage.draw import line
+
+
+def topology(mask: np.ndarray) -> tuple[int, int]:
+    solid = np.asarray(mask, dtype=bool)
+    structure = np.ones((3, 3), dtype=np.uint8)
+    components = ndi.label(solid, structure=structure)[1]
+    counters = ndi.label(ndi.binary_fill_holes(solid) & ~solid,
+                         structure=structure)[1]
+    return components, counters
+
+
+def _neighbors(p: tuple[int, int], pixels: set[tuple[int, int]]) -> list[tuple[int, int]]:
+    y, x = p
+    adjacent = []
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dx == dy == 0:
+                continue
+            q = (y+dy, x+dx)
+            if q not in pixels:
+                continue
+            # Diagonal shortcut across an orthogonal step is not a separate branch.
+            if dy and dx and ((y+dy, x) in pixels or (y, x+dx) in pixels):
+                continue
+            adjacent.append(q)
+    return sorted(adjacent)
+
+
+def _chains(mask: np.ndarray) -> tuple[list[list[tuple[int, int]]], set[tuple[int, int]]]:
+    points = {tuple(int(v) for v in p) for p in np.argwhere(mask)}
+    links = {p: _neighbors(p, points) for p in points}
+    nodes = {p for p in points if len(links[p]) != 2}
+    visited = set()
+    chains = []
+
+    def mark(a, b):
+        visited.add((a,b) if a < b else (b,a))
+
+    def is_visited(a, b):
+        return ((a,b) if a < b else (b,a)) in visited
+
+    for start in sorted(nodes):
+        for neighbor in links[start]:
+            if is_visited(start, neighbor):
+                continue
+            chain = [start, neighbor]
+            mark(start, neighbor)
+            last, current = start, neighbor
+            while current not in nodes:
+                choices = [p for p in links[current] if p != last
+                           and not is_visited(current,p)]
+                if not choices:
+                    break
+                nxt = choices[0]
+                mark(current,nxt)
+                chain.append(nxt)
+                last,current=current,nxt
+            chains.append(chain)
+
+    # Closed cycles have no degree != 2 nodes.
+    for start in sorted(points):
+        for neighbor in links[start]:
+            if is_visited(start, neighbor):
+                continue
+            chain = [start,neighbor]
+            mark(start,neighbor)
+            last,current=start,neighbor
+            for _ in range(len(points)+1):
+                choices = [p for p in links[current] if p != last
+                           and not is_visited(current,p)]
+                if not choices:
+                    break
+                nxt=choices[0]
+                mark(current,nxt)
+                chain.append(nxt)
+                last,current=current,nxt
+                if current==start:
+                    break
+            chains.append(chain)
+    return chains, points
+
+
+def _rdp_indices(points: np.ndarray, tolerance: float) -> list[int]:
+    keep = {0, len(points)-1}
+    pending = [(0, len(points)-1)]
+    while pending:
+        first,last = pending.pop()
+        if last <= first+1:
+            continue
+        a,b=points[first],points[last]
+        vector=b-a
+        v2=float(vector@vector)
+        others=points[first+1:last]
+        if v2<1e-12:
+            dist=np.linalg.norm(others-a,axis=1)
+        else:
+            t=np.clip((others-a)@vector/v2,0,1)
+            dist=np.linalg.norm(others-a-t[:,None]*vector,axis=1)
+        far=int(np.argmax(dist))+first+1
+        if float(dist.max())>tolerance:
+            keep.add(far)
+            pending.extend(((first,far),(far,last)))
+    return sorted(keep)
+
+
+def simplify(skeleton: np.ndarray, tolerance: float) -> np.ndarray:
+    """Straighten small centerline wiggles; never collapse component/counter topology."""
+    if tolerance <= 0:
+        return np.asarray(skeleton,dtype=bool).copy()
+    source=np.asarray(skeleton,dtype=bool)
+    chains,points=_chains(source)
+    output=np.zeros_like(source)
+    for chain in chains:
+        if chain[0]==chain[-1] or len(chain)<3:
+            selected=chain
+        else:
+            sequence=np.asarray(chain,dtype=np.float64)
+            selected=[chain[i] for i in _rdp_indices(sequence,tolerance)]
+        for (y0,x0),(y1,x1) in zip(selected,selected[1:]):
+            rr,cc=line(y0,x0,y1,x1)
+            output[rr,cc]=True
+    # Isolated pixels and exact shared junctions are retained.
+    for y,x in points:
+        if sum((y,x) in edge for edge in chains)==0:
+            output[y,x]=True
+    if not output.any() or topology(source)!=topology(output):
+        return source.copy()
+    return output
