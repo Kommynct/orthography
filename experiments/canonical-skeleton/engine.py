@@ -209,18 +209,46 @@ def variants(array: np.ndarray, reflect: bool, rotate: bool, scales: tuple[float
                     yield r
 
 
+def legacy_canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
+    """Preserved 2026-12-10 high-resolution thinning, comparison only."""
+    canvas=cfg["canonical_canvas"]
+    result=[]
+    for blur in (0.0,1.2,3.5):
+        base=ndi.gaussian_filter(mask,blur) if blur else mask
+        binary=center_shape((base>cfg["threshold"]).astype(np.float32),
+                            canvas,canvas-16)>0.5
+        result.append(skeletonize(binary))
+    return result
+
+
 def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
-    """Exact multiscale binary centerlines used for structural comparisons."""
-    canvas = cfg["canonical_canvas"]
-    result = []
+    """Filter at physical reading scale, then simplify the actual centerline."""
+    import skeleton_geometry
+
+    # Input can be either a full glyph render or a synthetic diagnostic mask.
+    # Preserve its aspect ratio while mapping analysis pixels to observer pixels.
+    scale=cfg["skeleton_observer_px"]/cfg["analysis_px"]
+    height=max(2,round(mask.shape[0]*scale))
+    width=max(2,round(mask.shape[1]*scale))
+    im=Image.fromarray(np.clip(mask*255,0,255).astype(np.uint8),"L")
+    native=np.asarray(im.resize((width,height),Image.Resampling.LANCZOS),
+                      dtype=np.float32)/255.0
+    result=[]
+    canvas=cfg["canonical_canvas"]
     for blur in cfg["simplification_blurs"]:
-        base = ndi.gaussian_filter(mask, blur) if blur else mask
-        binary = center_shape((base > cfg["threshold"]).astype(np.float32),
-                              canvas, canvas - 16) > 0.5
-        skeleton = skeletonize(binary)
+        visible=ndi.gaussian_filter(native,blur)
+        solid=visible>cfg["threshold"]
+        foreground=np.argwhere(solid)
+        if len(foreground)<2:
+            raise InvalidGeometry("feature vanished at observer scale")
+        span=int(np.max(np.ptp(foreground,axis=0)+1))
+        magnification=(canvas-16)/max(1,span)
+        occupied=center_shape(solid.astype(np.float32),canvas,canvas-16)>0.5
+        skeleton=skeletonize(occupied)
         if not skeleton.any():
-            raise InvalidGeometry("empty canonical skeleton")
-        result.append(skeleton)
+            raise InvalidGeometry("empty observer-scale skeleton")
+        tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
+        result.append(skeleton_geometry.simplify(skeleton,tolerance))
     return result
 
 
