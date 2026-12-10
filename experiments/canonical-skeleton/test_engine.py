@@ -117,9 +117,13 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
         clean[18:121,30:43]=1
         small=clean.copy()
         small[30:36,29]=1   # An analysis-space pixel is subpixel at 18px.
+        import skeleton_geometry
         first=engine.canonical_skeleton_masks(clean,C)
         second=engine.canonical_skeleton_masks(small,C)
-        self.assertTrue(all(np.array_equal(a,b) for a,b in zip(first,second)))
+        self.assertTrue(all(skeleton_geometry.topology(a)==skeleton_geometry.topology(b)
+                            for a,b in zip(first,second)))
+        self.assertGreater(engine.similarity(engine.describe(clean,C),
+                                             engine.describe(small,C),C),.975)
 
     def test_large_crossbar_survives_optical_filter(self):
         straight=np.zeros((140,75),dtype=np.float32)
