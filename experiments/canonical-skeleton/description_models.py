@@ -174,7 +174,18 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                     controls,count=robust
                     attempts.append(("line",controls,1.07,-count))
             for kind,controls,base_cost,terminal_count in attempts:
-                prediction=_evaluate(kind,controls,t)
+                parameter=t
+                if kind=="line" and terminal_count:
+                    # A terminal ornament adds spurious arc length. Fit the
+                    # long stem by perpendicular distance to its straight
+                    # axis, not an arclength correspondence to the flourish.
+                    direction=controls[1]-controls[0]
+                    length_squared=float(direction@direction)
+                    if length_squared<1e-10:
+                        continue
+                    parameter=np.clip(((section-controls[0])@direction)
+                                      /length_squared,0.,1.)
+                prediction=_evaluate(kind,controls,parameter)
                 errors=np.linalg.norm(prediction-section,axis=1)
                 peak=float(errors.max())
                 limits=np.full(len(section),max_deviation)
