@@ -159,6 +159,27 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
                     expected=np.rot90(np.fliplr(before) if mirrored else before,turns)
                     np.testing.assert_array_equal(expected,after)
 
+    def test_short_terminal_spur_removed_without_losing_main_branch(self):
+        import skeleton_geometry
+        trunk=np.zeros((64,64),dtype=bool)
+        trunk[30,8:57]=True
+        trunk[27:31,32]=True
+        old=skeleton_geometry.topology(trunk)
+        reduced=skeleton_geometry.simplify(trunk,1.0,spur_tolerance=4.1)
+        self.assertFalse(reduced[27,32])
+        self.assertTrue(reduced[30,8])
+        self.assertTrue(reduced[30,56])
+        self.assertEqual(skeleton_geometry.topology(reduced),old)
+
+    def test_substantial_branch_not_pruned(self):
+        import skeleton_geometry
+        trunk=np.zeros((64,64),dtype=bool)
+        trunk[30,8:57]=True
+        trunk[16:31,32]=True
+        reduced=skeleton_geometry.simplify(trunk,1.0,spur_tolerance=4.1)
+        self.assertTrue(reduced[16,32])
+
+
     def test_closed_counter_and_crossing_remain_connected(self):
         import skeleton_geometry
         from skimage.draw import circle_perimeter, line
