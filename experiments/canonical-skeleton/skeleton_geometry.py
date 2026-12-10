@@ -238,7 +238,7 @@ def simplify(skeleton: np.ndarray, tolerance: float,
                             samples[index]=curve[index]+shift*tolerance/distance
                     else:
                         samples[index]=curve[index]
-        if chain[0]!=chain[-1] and len(chain)>=6:
+        if chain[0]!=chain[-1] and len(chain)>=6 and len(samples)==len(chain):
             samples=_straighten_terminal_wiggle(samples,chain,degree,
                                                  terminal_deviation,terminal_run)
         sampled=np.rint(samples).astype(int)
