@@ -8,6 +8,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import ndimage as ndi
 from skimage.draw import line
+from skimage.morphology import skeletonize
 
 
 def topology(mask: np.ndarray) -> tuple[int, int]:
@@ -136,3 +137,28 @@ def simplify(skeleton: np.ndarray, tolerance: float) -> np.ndarray:
     if not output.any() or topology(source)!=topology(output):
         return source.copy()
     return output
+
+
+def equivariant_thinning(solid: np.ndarray, tolerance: float) -> tuple[np.ndarray, np.ndarray]:
+    """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
+    source=np.asarray(solid,dtype=bool)
+    if source.shape[0]!=source.shape[1]:
+        raise ValueError("canonical binary image must be square")
+    best_key=None
+    chosen=None
+    for mirrored in (False,True):
+        base=np.fliplr(source) if mirrored else source
+        for quarter_turns in range(4):
+            view=np.rot90(base,quarter_turns)
+            key=np.packbits(view.reshape(-1)).tobytes()
+            if best_key is None or key<best_key:
+                best_key,chosen=key,(view.copy(),mirrored,quarter_turns)
+    canonical,mirrored,quarter_turns=chosen
+    raw=skeletonize(canonical)
+    simplified=simplify(raw,tolerance)
+
+    def undo(mask):
+        aligned=np.rot90(mask,-quarter_turns)
+        return (np.fliplr(aligned) if mirrored else aligned).copy()
+
+    return undo(raw),undo(simplified)
