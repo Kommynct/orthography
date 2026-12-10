@@ -254,10 +254,52 @@ def simplify(skeleton: np.ndarray, tolerance: float,
     return output
 
 
+def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
+                                 terminal_move: float, spur_tolerance: float = 0.0,
+                                 curve_cost: float = 2.25,
+                                 error_weight: float = 0.45) -> np.ndarray:
+    """Minimize lines/curves for every path, not special cases for glyph identities.
+
+    Distance is measured against the original centerline. Preserve junction
+    attachments and closed cycles. A failed topology/shape gate rejects the
+    approximation rather than relaxing its thresholds.
+    """
+    import description_models
+
+    original=np.asarray(skeleton,dtype=bool)
+    if not original.any():
+        return original.copy()
+    source=_prune_subvisual_terminal_branches(original,spur_tolerance)
+    chains,points=_chains(source)
+    degree={p:len(_neighbors(p,points)) for p in points}
+    output=np.zeros_like(source)
+    for chain in chains:
+        if chain[0]==chain[-1] or len(chain)<5:
+            for y,x in chain:
+                output[y,x]=True
+            continue
+        end0=degree[chain[0]]==1
+        end1=degree[chain[-1]]==1
+        fitted=description_models.describe_chain(
+            chain,end0,end1,max_deviation,terminal_move,
+            error_weight=error_weight,curve_cost=curve_cost)
+        output |= description_models.rasterize(chain,fitted,source.shape)
+    covered={p for chain in chains for p in chain}
+    for y,x in points-covered:
+        output[y,x]=True
+    if not output.any() or topology(output)!=topology(original):
+        return original.copy()
+    return output
+
+
 def equivariant_thinning(solid: np.ndarray, tolerance: float,
                          spur_tolerance: float = 0.0,
                          terminal_deviation: float = 0.0,
-                         terminal_run: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
+                         terminal_run: float = 0.0,
+                         model_max_deviation: float | None = None,
+                         model_terminal_move: float = 0.0,
+                         model_curve_cost: float = 2.25,
+                         model_error_weight: float = 0.45) -> tuple[np.ndarray, np.ndarray]:
     """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
     source=np.asarray(solid,dtype=bool)
     if source.shape[0]!=source.shape[1]:
@@ -273,8 +315,13 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
                 best_key,chosen=key,(view.copy(),mirrored,quarter_turns)
     canonical,mirrored,quarter_turns=chosen
     raw=skeletonize(canonical)
-    simplified=simplify(raw,tolerance,spur_tolerance,
-                        terminal_deviation,terminal_run)
+    if model_max_deviation is None:
+        simplified=simplify(raw,tolerance,spur_tolerance,
+                            terminal_deviation,terminal_run)
+    else:
+        simplified=minimum_description_skeleton(
+            raw,model_max_deviation,model_terminal_move,spur_tolerance,
+            curve_cost=model_curve_cost,error_weight=model_error_weight)
 
     def undo(mask):
         aligned=np.rot90(mask,-quarter_turns)
