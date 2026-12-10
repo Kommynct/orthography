@@ -1,0 +1,156 @@
+"""Identity-blind minimum-description geometric approximation of skeleton graphs.
+
+A line uses fewer parameters than a curved primitive. Fit both under a
+hard source-distance limit, then globally choose the cheapest decomposition
+of each open skeleton chain. Keep graph junctions and closed counters.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import numpy as np
+from skimage.draw import line
+
+
+@dataclass(frozen=True)
+class Primitive:
+    start: int
+    end: int
+    kind: str
+    coordinates: np.ndarray
+    cost: float
+    max_error: float
+
+
+def _linear_coordinates(points: np.ndarray, terminal_start: bool,
+                        terminal_end: bool, terminal_move: float) -> tuple[np.ndarray, np.ndarray]:
+    a, b = points[0].copy(), points[-1].copy()
+    if len(points) >= 5 and (terminal_start or terminal_end):
+        if terminal_start and terminal_end:
+            origin=points.mean(axis=0)
+            _,_,axes=np.linalg.svd(points-origin,full_matrices=False)
+            direction=axes[0]
+            projected=origin+((points-origin)@direction)[:,None]*direction
+            if (np.linalg.norm(projected[0]-a)<=terminal_move and
+                    np.linalg.norm(projected[-1]-b)<=terminal_move):
+                a,b=projected[0],projected[-1]
+        else:
+            anchor=b if terminal_start else a
+            _,_,axes=np.linalg.svd(points-anchor,full_matrices=False)
+            direction=axes[0]
+            if terminal_start:
+                projected=anchor+np.dot(a-anchor,direction)*direction
+                if np.linalg.norm(projected-a)<=terminal_move:
+                    a=projected
+            else:
+                projected=anchor+np.dot(b-anchor,direction)*direction
+                if np.linalg.norm(projected-b)<=terminal_move:
+                    b=projected
+    return a,b
+
+
+def _curve_controls(points: np.ndarray, t: np.ndarray) -> np.ndarray:
+    p0,p2=points[0],points[-1]
+    weight=2*t*(1-t)
+    reference=(1-t[:,None])**2*p0+t[:,None]**2*p2
+    denom=float(weight@weight)
+    control=((points-reference)*weight[:,None]).sum(axis=0)/max(denom,1e-10)
+    return np.stack((p0,control,p2))
+
+
+def _parameter(points: np.ndarray) -> np.ndarray:
+    lengths=np.linalg.norm(np.diff(points,axis=0),axis=1)
+    progress=np.concatenate(([0.],np.cumsum(lengths)))
+    return progress/max(float(progress[-1]),1e-10)
+
+
+def _evaluate(kind: str, coordinates: np.ndarray, t: np.ndarray) -> np.ndarray:
+    if kind=="line":
+        return (1-t[:,None])*coordinates[0]+t[:,None]*coordinates[1]
+    if kind=="quadratic":
+        return ((1-t[:,None])**2*coordinates[0]
+                +2*t[:,None]*(1-t[:,None])*coordinates[1]
+                +t[:,None]**2*coordinates[2])
+    raise ValueError("unknown primitive")
+
+
+def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
+                   terminal_end: bool, max_deviation: float,
+                   max_terminal_move: float, error_weight: float = 0.45,
+                   curve_cost: float = 2.25) -> list[Primitive]:
+    """DP over every segment/primitive, complexity first, bounded fit error.
+
+    The curve candidate has 1 additional fitted control point; a line is
+    preferred whenever a small ornamental bend costs more than its fit loss.
+    """
+    if max_deviation<=0 or max_terminal_move<0 or curve_cost<=1:
+        raise ValueError("invalid description length constraints")
+    points=np.asarray(chain,dtype=np.float64)
+    n=len(points)
+    if n<2:
+        return []
+    choices=[None]*n
+    best=[math.inf]*n
+    best[0]=0.
+    for end in range(1,n):
+        for start in range(end-1,-1,-1):
+            if not math.isfinite(best[start]):
+                continue
+            section=points[start:end+1]
+            t=_parameter(section)
+            free_start=start==0 and terminal_start
+            free_end=end==n-1 and terminal_end
+            a,b=_linear_coordinates(section,free_start,free_end,max_terminal_move)
+            attempts=[("line",np.stack((a,b)),1.)]
+            if end-start>=4:
+                attempts.append(("quadratic",_curve_controls(section,t),curve_cost))
+            for kind,controls,base_cost in attempts:
+                prediction=_evaluate(kind,controls,t)
+                errors=np.linalg.norm(prediction-section,axis=1)
+                peak=float(errors.max())
+                if peak>max_deviation+1e-9:
+                    continue
+                mean_square=float(np.mean((errors/max_deviation)**2))
+                cost=base_cost+error_weight*mean_square
+                total=best[start]+cost
+                if total+1e-9<best[end]:
+                    best[end]=total
+                    choices[end]=Primitive(start,end,kind,controls,cost,peak)
+    if choices[-1] is None:
+        # Every consecutive pair should admit an exact line.
+        raise ValueError("unable to describe connected skeleton chain")
+    chosen=[]
+    index=n-1
+    while index>0:
+        step=choices[index]
+        chosen.append(step)
+        index=step.start
+    chosen.reverse()
+    return chosen
+
+
+def rasterize(chain: list[tuple[int,int]], chosen: list[Primitive],
+              shape: tuple[int,int]) -> np.ndarray:
+    result=np.zeros(shape,dtype=bool)
+    for step in chosen:
+        length=float(np.linalg.norm(np.diff(np.asarray(chain[step.start:step.end+1],
+                                                  dtype=float),axis=0),axis=1).sum())
+        count=max(2,int(math.ceil(length*2)))
+        sampled=_evaluate(step.kind,step.coordinates,np.linspace(0.,1.,count))
+        rounded=np.rint(sampled).astype(int)
+        for (y0,x0),(y1,x1) in zip(rounded,rounded[1:]):
+            rr,cc=line(int(y0),int(x0),int(y1),int(x1))
+            if (rr.min()<0 or cc.min()<0 or rr.max()>=shape[0] or
+                    cc.max()>=shape[1]):
+                raise ValueError("geometric model escaped scoring canvas")
+            result[rr,cc]=True
+    return result
+
+
+def summarize(chosen: list[Primitive]) -> dict:
+    return {"primitives":len(chosen),
+            "lines":sum(p.kind=="line" for p in chosen),
+            "quadratics":sum(p.kind=="quadratic" for p in chosen),
+            "description_cost":float(sum(p.cost for p in chosen)),
+            "maximum_fit_error":max((p.max_error for p in chosen),default=0.)}
