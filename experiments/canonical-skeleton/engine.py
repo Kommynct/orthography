@@ -318,7 +318,13 @@ def svg_commands(points: np.ndarray, tol: float, depth: int=0) -> tuple[str,int]
         x,y=points[-1]; return f"L{x:.2f} {y:.2f}",1
     if depth < 12 and len(points)>3:
         a,b,err=controls(points)
-        if err <= tol:
+        # Sampled-point error alone misses cubic excursions between sparse knots.
+        lo = points.min(axis=0)
+        hi = points.max(axis=0)
+        pad = np.maximum(tol, 0.25 * (hi - lo))
+        handles = np.stack((a, b))
+        bounded = bool(np.all(handles >= lo - pad) and np.all(handles <= hi + pad))
+        if err <= tol and bounded:
             x,y=a; u,v=b; px,py=points[-1]
             return f"C{x:.2f} {y:.2f} {u:.2f} {v:.2f} {px:.2f} {py:.2f}",1
         cut=max(2,min(len(points)-2,len(points)//2))
