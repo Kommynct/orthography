@@ -151,6 +151,65 @@ class FittingTests(unittest.TestCase):
         engine.validate_ink_bounds(engine.groups(trial)['i'], source, C)
 
 
+class ContourPreservationTests(unittest.TestCase):
+    def test_all_existing_svg_paths_roundtrip_without_raster_change(self):
+        import vector_proposals
+        base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        for label, original in engine.groups(base).items():
+            clone = copy.deepcopy(original)
+            for path in clone.findall(engine.Q('path')):
+                path.set('d', vector_proposals.format_path(
+                    vector_proposals.parse_path(path.get('d'))))
+            a = engine.render(original, C['analysis_px'])
+            b = engine.render(clone, C['analysis_px'])
+            self.assertLess(float(np.abs(a-b).max()), .015, label)
+
+    def test_original_i_not_replaced_by_scored_centerline(self):
+        base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        original = engine.groups(base)['i']
+        broken = engine.replace_glyph(base, 'i',
+            ['M288 647.83 C140.44 507.05 424.90 188.02 277.33 47.25 '
+             'L277.33 25.80 L266.67 15.07 '
+             'C191.48 35.92 449.32 -744.17 69.33 9.71 L64 4.35 L58.67 4.35'], 65)
+        with self.assertRaisesRegex(engine.InvalidGeometry, 'source fill, stroke'):
+            engine.validate_contour_shape(engine.groups(broken)['i'], original, C)
+
+    def test_existing_counters_cannot_disappear(self):
+        base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        source = engine.groups(base)['m']
+        changed = copy.deepcopy(source)
+        path = changed.find(engine.Q('path'))
+        path.set('d', path.get('d').split(' Z M200')[0] + ' Z')
+        with self.assertRaisesRegex(engine.InvalidGeometry, 'subpaths changed'):
+            engine.validate_contour_shape(changed, source, C)
+
+    def test_clean_straight_edges_and_existing_fill_are_preserved(self):
+        import vector_proposals
+        base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        for name in ('i', 'z', 'm', '0', 't'):
+            original = engine.groups(base)[name]
+            clone = copy.deepcopy(original)
+            vector_proposals.propose(clone, random.Random(17), C, 0)
+            self.assertEqual([dict(p.attrib, d='') for p in original],
+                             [dict(p.attrib, d='') for p in clone], name)
+            self.assertEqual(len(original), len(clone), name)
+        square = engine.Q('g')
+        g = ET.Element(square)
+        p = ET.SubElement(g, engine.Q('path'), {'d':'M10 10 H100 V100 H10 Z'})
+        vector_proposals.propose(g, random.Random(3), C, 0)
+        segments = vector_proposals.parse_path(p.get('d'))
+        self.assertAlmostEqual(segments[0][1][1], segments[1][1][1])
+        self.assertAlmostEqual(segments[1][1][0], segments[2][1][0])
+        self.assertAlmostEqual(segments[2][1][1], segments[3][1][1])
+
+    def test_resumption_of_broken_i_is_rejected(self):
+        base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        broken = engine.replace_glyph(base, 'i', ['M100 500 L200 100'], 45)
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(engine.InvalidGeometry, 'source fill, stroke'):
+                engine.run(broken, C, None, 1, 1, 1, Path(d))
+
+
 class AcceptanceTests(unittest.TestCase):
     def test_reject_new_collision_despite_aggregate_improvement(self):
         result=engine.assess_transaction({'ab':.90,'ac':.73},{'ab':.80,'ac':.75},C)
