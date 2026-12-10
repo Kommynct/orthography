@@ -151,6 +151,21 @@ class MinimumDescriptionTests(unittest.TestCase):
                              skeleton_geometry.topology(after))
             self.assertTrue(after.any())
 
+    def test_reject_missing_long_stem_even_if_topology_is_unchanged(self):
+        import skeleton_geometry
+        from unittest import mock
+        raw=np.zeros((64,64),dtype=bool)
+        raw[7:54,24]=True
+        damaged=np.zeros_like(raw)
+        damaged[30:54,24]=True
+        self.assertEqual(skeleton_geometry.topology(raw),
+                         skeleton_geometry.topology(damaged))
+        with mock.patch("description_models.rasterize",return_value=damaged):
+            result=skeleton_geometry.minimum_description_skeleton(
+                raw,max_deviation=5.,terminal_move=2.)
+        np.testing.assert_array_equal(result,raw)
+
+
     def test_identity_blind_geometry_and_d4_equivariance(self):
         import skeleton_geometry
         form=np.zeros((64,64),dtype=bool)
