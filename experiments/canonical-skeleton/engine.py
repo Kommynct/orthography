@@ -230,23 +230,22 @@ def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarr
     if len(sizes)!=len(blurs) or not sizes or any(px<=0 for px in sizes):
         raise ValueError("observer sizes and optical blur scales must correspond")
     canvas=cfg["canonical_canvas"]
-    image=Image.fromarray(np.clip(mask*255,0,255).astype(np.uint8),"L")
     result=[]
     for observer_px,blur in zip(sizes,blurs):
-        ratio=observer_px/cfg["analysis_px"]
-        height=max(2,round(mask.shape[0]*ratio))
-        width=max(2,round(mask.shape[1]*ratio))
-        native=np.asarray(image.resize((width,height),Image.Resampling.LANCZOS),
-                          dtype=np.float32)/255.0
-        solid=ndi.gaussian_filter(native,blur)>cfg["threshold"]
+        # Filter the source geometry at the optical scale corresponding to the
+        # viewing size. Do not quantize to a tiny raster and upscale pixel steps.
+        sigma=cfg["analysis_px"]*blur/observer_px
+        visible=ndi.gaussian_filter(mask,sigma)
+        solid=visible>cfg["threshold"]
         foreground=np.argwhere(solid)
         if len(foreground)<2:
             raise InvalidGeometry(f"feature vanished at {observer_px}px reading scale")
-        span=int(np.max(np.ptp(foreground,axis=0)+1))
-        magnification=(canvas-16)/max(1,span)
+        span=float(np.max(np.ptp(foreground,axis=0)+1))*observer_px/cfg["analysis_px"]
+        magnification=(canvas-16)/max(1.0,span)
         occupied=center_shape(solid.astype(np.float32),canvas,canvas-16)>0.5
         tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
-        skeleton,straight=skeleton_geometry.equivariant_thinning(occupied,tolerance)
+        spur=cfg["skeleton_spur_tolerance_native_px"]*magnification
+        skeleton,straight=skeleton_geometry.equivariant_thinning(occupied,tolerance,spur)
         if not skeleton.any():
             raise InvalidGeometry("empty observer-scale skeleton")
         result.append((skeleton,straight))
