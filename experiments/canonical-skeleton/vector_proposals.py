@@ -70,41 +70,68 @@ def format_path(commands: list[tuple[str, list[float]]]) -> str:
 
 
 def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
-    """Mutate a copied SVG glyph in place, keeping primitive/fill semantics."""
+    """Edit one existing feature without altering path topology or adding ink motifs."""
     ns = "http://www.w3.org/2000/svg"
     paths = [el for el in glyph if el.tag == f"{{{ns}}}path"]
-    if not paths or any(el.tag != f"{{{ns}}}path" for el in glyph):
+    if not paths or len(paths) != len(glyph):
         raise ValueError("contour proposal requires editable path-only glyph")
     parsed = [parse_path(el.attrib["d"]) for el in paths]
-    anchors = [tuple(args[-2:]) for path in parsed for code, args in path if code not in ("Z",)]
-    if len(anchors) < 2:
-        raise ValueError("too few contour anchors")
-    anchor = anchors[rng.randrange(len(anchors))]
-    xlo = min(p[0] for p in anchors)
-    xhi = max(p[0] for p in anchors)
-    ylo = min(p[1] for p in anchors)
-    yhi = max(p[1] for p in anchors)
-    rx = max(48.0, (xhi - xlo) * 0.35)
-    ry = max(75.0, (yhi - ylo) * 0.35)
-    amp = min(float(cfg["perturbation"]), 16.0) * (0.55 + (attempt % 4) * 0.15)
-    dx = amp * (1 if rng.randrange(2) else -1)
-    dy = amp * (1 if rng.randrange(2) else -1)
-
-    def warp(x: float, y: float) -> tuple[float, float]:
-        # Separable monotone warp preserves straight horizontal/vertical edges.
-        wx = math.exp(-0.5 * ((x-anchor[0])/rx)**2)
-        wy = math.exp(-0.5 * ((y-anchor[1])/ry)**2)
-        return (x + dx*wx, y + dy*wy)
-
+    curves = [(p, j) for p, commands in enumerate(parsed)
+              for j, (op, _) in enumerate(commands) if op in ("A", "C", "Q")]
+    if curves:
+        p, j = curves[(rng.randrange(len(curves)) + attempt) % len(curves)]
+        op, values = parsed[p][j]
+        trial = values.copy()
+        amount = 0.06 + 0.02*(attempt % 4)
+        if op == "A":
+            # Preserve ellipse ratio, endpoints, winding, and existing counter.
+            scale = 1 + (amount if attempt % 2 == 0 else -amount)
+            trial[0], trial[1] = values[0]*scale, values[1]*scale
+        else:
+            position = (0.0, 0.0)
+            initial = position
+            for preceding, args in parsed[p][:j]:
+                if preceding == "M":
+                    initial = (args[0], args[1])
+                    position = initial
+                elif preceding == "Z":
+                    position = initial
+                else:
+                    position = tuple(args[-2:])
+            endpoint = (values[-2], values[-1])
+            # Move existing controls toward their chord, never create strokes.
+            factor = amount if attempt % 2 == 0 else -amount
+            controls = (1, 2) if op == "C" else (1,)
+            n = 3 if op == "C" else 2
+            for k in controls:
+                ix = 2*(k-1)
+                target = (position[0] + (endpoint[0]-position[0])*k/n,
+                          position[1] + (endpoint[1]-position[1])*k/n)
+                trial[ix] += factor*(target[0]-values[ix])
+                trial[ix+1] += factor*(target[1]-values[ix+1])
+        parsed[p][j] = (op, trial)
+    else:
+        # For straight-only contours, use a small monotone axis deformation.
+        anchors = [tuple(args[-2:]) for commands in parsed for op, args in commands if op != "Z"]
+        if len(anchors) < 2:
+            raise ValueError("too few contour anchors")
+        focal = anchors[rng.randrange(len(anchors))]
+        axis = attempt % 2
+        values = [anchor[axis] for anchor in anchors]
+        span = max(48.0, (max(values)-min(values))*0.3)
+        amount = min(3.0, float(cfg["perturbation"])/8.0)
+        sign = 1 if rng.randrange(2) else -1
+        for p, commands in enumerate(parsed):
+            updated = []
+            for op, args in commands:
+                v = args.copy()
+                indices = {"M": (0,), "L": (0,), "C": (0, 2, 4),
+                           "Q": (0, 2), "A": (5,), "Z": ()}[op]
+                for k in indices:
+                    u = v[k+axis]
+                    v[k+axis] = u + sign*amount*math.exp(-0.5*((u-focal[axis])/span)**2)
+                updated.append((op, v))
+            parsed[p] = updated
     for element, commands in zip(paths, parsed):
-        updated = []
-        for code, args in commands:
-            v = args.copy()
-            # Arc radii, rotation and flags stay fixed. Curves keep their controls.
-            indices = {"M": (0,), "L": (0,), "C": (0, 2, 4),
-                       "Q": (0, 2), "A": (5,), "Z": ()}[code]
-            for k in indices:
-                v[k], v[k+1] = warp(v[k], v[k+1])
-            updated.append((code, v))
-        element.set("d", format_path(updated))
-    return sum(len(path) for path in parsed)
+        element.set("d", format_path(commands))
+    return sum(len(commands) for commands in parsed)
