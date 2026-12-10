@@ -38,6 +38,17 @@ class CloudEvidence(unittest.TestCase):
             self.assertEqual(summary["accepted_changes"],0)
             self.assertTrue((output/"candidate.svg").is_file())
             self.assertTrue((output/"chart.png").is_file())
+            for name in ("canonical_skeletons.png",
+                         "canonical_focus_before.png",
+                         "canonical_focus_after.png"):
+                self.assertTrue((output/name).is_file(), name)
+            from PIL import Image
+            self.assertEqual(Image.open(output/"canonical_skeletons.png").size,
+                             (1548,792))
+            self.assertEqual(Image.open(output/"canonical_focus_before.png").size,
+                             (930,390))
+            self.assertEqual((output/"canonical_focus_before.png").read_bytes(),
+                             (output/"canonical_focus_after.png").read_bytes())
             self.assertEqual(len(json.loads((output/"all_pairs.json").read_text())["composite"]),630)
             self.assertEqual(summary["status"],manifest["status"])
             self.assertFalse(manifest["human_validated"])
