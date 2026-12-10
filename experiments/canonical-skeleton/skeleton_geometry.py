@@ -164,26 +164,26 @@ def simplify(skeleton: np.ndarray, tolerance: float,
         if chain[0]==chain[-1] or len(chain)<4:
             samples=np.asarray(chain,dtype=np.float64)
         else:
-            points=np.asarray(chain,dtype=np.float64)
-            direction=points[-1]-points[0]
+            curve=np.asarray(chain,dtype=np.float64)
+            direction=curve[-1]-curve[0]
             chord=float(np.linalg.norm(direction))
-            steps=np.diff(points,axis=0)
+            steps=np.diff(curve,axis=0)
             length=float(np.linalg.norm(steps,axis=1).sum())
             if chord>1e-8:
-                projections=np.clip(((points-points[0])@direction)/(chord*chord),0,1)
-                deviation=float(np.linalg.norm(points-points[0]
+                projections=np.clip(((curve-curve[0])@direction)/(chord*chord),0,1)
+                deviation=float(np.linalg.norm(curve-curve[0]
                             -projections[:,None]*direction,axis=1).max())
             else:
                 deviation=math.inf
             if deviation<=tolerance and length<=1.1*chord+tolerance:
                 # Only an already near-straight stroke may become a straight line.
-                samples=points[[0,-1]]
+                samples=curve[[0,-1]]
             else:
                 # Smooth high-frequency kinks while retaining broad continuous arcs.
-                samples=ndi.gaussian_filter1d(points,sigma=max(.5,tolerance*.65),
+                samples=ndi.gaussian_filter1d(curve,sigma=max(.5,tolerance*.65),
                                              axis=0,mode="nearest")
-                samples[0]=points[0]
-                samples[-1]=points[-1]
+                samples[0]=curve[0]
+                samples[-1]=curve[-1]
         sampled=np.rint(samples).astype(int)
         for (y0,x0),(y1,x1) in zip(sampled,sampled[1:]):
             rr,cc=line(y0,x0,y1,x1)
