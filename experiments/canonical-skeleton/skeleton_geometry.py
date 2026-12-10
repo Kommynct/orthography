@@ -258,7 +258,8 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                  terminal_move: float, spur_tolerance: float = 0.0,
                                  curve_cost: float = 1.5,
                                  error_weight: float = 0.45,
-                                 terminal_span: float = 0.0) -> np.ndarray:
+                                 terminal_span: float = 0.0,
+                                 terminal_tolerance: float = 0.0) -> np.ndarray:
     """Minimize lines/curves for every path, not special cases for glyph identities.
 
     Distance is measured against the original centerline. Preserve junction
@@ -283,7 +284,8 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
         end1=degree[chain[-1]]==1
         fitted=description_models.describe_chain(
             chain,end0,end1,max_deviation,terminal_move,
-            error_weight=error_weight,curve_cost=curve_cost)
+            error_weight=error_weight,curve_cost=curve_cost,
+            terminal_run=terminal_span,terminal_tolerance=terminal_tolerance)
         # Validate each primitive independently. A bad bowl fit cannot erase a
         # good stem fit on the same long, unbranched skeleton chain.
         all_points=np.asarray(chain,dtype=float)
@@ -304,7 +306,7 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                 full=index+segment.start
                 is_terminal=((end0 and path_length[full]<=local_terminal_span)
                              or (end1 and path_length[-1]-path_length[full]<=local_terminal_span))
-                limit=max_deviation+.75 if is_terminal else strict
+                limit=max(max_deviation,terminal_tolerance)+.75 if is_terminal else strict
                 if source_distance[y,x]>limit:
                     accepted=False
                     break
@@ -315,7 +317,7 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                                         x-all_points[0,1])<=local_terminal_span)
                                    or (end1 and np.hypot(y-all_points[-1,0],
                                                          x-all_points[-1,1])<=local_terminal_span))
-                    if output_distance[y,x]>(max_deviation+.75 if near_terminal else strict):
+                    if output_distance[y,x]>(max(max_deviation,terminal_tolerance)+.75 if near_terminal else strict):
                         accepted=False
                         break
             if accepted:
@@ -361,10 +363,10 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
             y,x=endpoint
             output_protected &= (yy-y)**2+(xx-x)**2>radius**2
     if ((protected.any() and float(forward_distance[protected].max())>strict_limit)
-            or float(forward_distance[source].max())>max_deviation+0.75
+            or float(forward_distance[source].max())>max(max_deviation,terminal_tolerance)+0.75
             or (output_protected.any() and
                 float(backward_distance[output_protected].max())>strict_limit)
-            or float(backward_distance[output].max())>max_deviation+0.75):
+            or float(backward_distance[output].max())>max(max_deviation,terminal_tolerance)+0.75):
         return original.copy()
     return output
 
@@ -376,7 +378,8 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
                          model_max_deviation: float | None = None,
                          model_terminal_move: float = 0.0,
                          model_curve_cost: float = 1.5,
-                         model_error_weight: float = 0.45) -> tuple[np.ndarray, np.ndarray]:
+                         model_error_weight: float = 0.45,
+                         model_terminal_tolerance: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
     """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
     source=np.asarray(solid,dtype=bool)
     if source.shape[0]!=source.shape[1]:
@@ -399,7 +402,8 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
         simplified=minimum_description_skeleton(
             raw,model_max_deviation,model_terminal_move,spur_tolerance,
             curve_cost=model_curve_cost,error_weight=model_error_weight,
-            terminal_span=terminal_run)
+            terminal_span=terminal_run,
+            terminal_tolerance=model_terminal_tolerance)
 
     def undo(mask):
         aligned=np.rot90(mask,-quarter_turns)
