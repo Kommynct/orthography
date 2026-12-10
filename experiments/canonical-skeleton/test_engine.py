@@ -202,6 +202,37 @@ class ContourPreservationTests(unittest.TestCase):
         self.assertAlmostEqual(segments[1][1][0], segments[2][1][0])
         self.assertAlmostEqual(segments[2][1][1], segments[3][1][1])
 
+    def test_i_edit_keeps_contour_and_arc_endpoints(self):
+        import vector_proposals
+        base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        source = engine.groups(base)['i']
+        trial = copy.deepcopy(source)
+        original = vector_proposals.parse_path(source.find(engine.Q('path')).get('d'))
+        vector_proposals.propose(trial, random.Random(1), C, 0)
+        revised = vector_proposals.parse_path(trial.find(engine.Q('path')).get('d'))
+        self.assertEqual([op for op, _ in original], [op for op, _ in revised])
+        for (op, before), (_, after) in zip(original, revised):
+            if op == 'A':
+                self.assertEqual(before[2:], after[2:])
+                self.assertGreater(after[0], before[0])
+                self.assertGreater(after[1], before[1])
+            else:
+                self.assertEqual(before, after)
+        preservation = engine.validate_contour_shape(trial, source, C)
+        self.assertGreaterEqual(preservation['min_direct_overlap'], C['min_direct_overlap'])
+
+    def test_curve_controls_change_without_replacing_contour(self):
+        import vector_proposals
+        g = ET.Element(engine.Q('g'))
+        p = ET.SubElement(g, engine.Q('path'), {
+            'd':'M0 0 C0 80 100 80 100 0 Z', 'fill':'#111111'})
+        vector_proposals.propose(g, random.Random(0), C, 0)
+        parsed = vector_proposals.parse_path(p.get('d'))
+        self.assertEqual([op for op, _ in parsed], ['M','C','Z'])
+        self.assertEqual(parsed[1][1][-2:], [100, 0])
+        self.assertLess(parsed[1][1][1], 80)
+        self.assertLess(parsed[1][1][3], 80)
+
     def test_resumption_of_broken_i_is_rejected(self):
         base = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
         broken = engine.replace_glyph(base, 'i', ['M100 500 L200 100'], 45)
