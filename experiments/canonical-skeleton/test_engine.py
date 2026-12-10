@@ -48,6 +48,21 @@ class BaselineTests(unittest.TestCase):
 
 
 class SimilarityTests(unittest.TestCase):
+    def test_displayed_canonical_skeletons_equal_scoring_input(self):
+        baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        for label in ("m","0","c","7","i"):
+            mask=engine.render(engine.groups(baseline)[label],C["analysis_px"])
+            skeletons=engine.canonical_skeleton_masks(mask,C)
+            described=engine.describe(mask,C)
+            self.assertEqual(len(skeletons),len(C["simplification_blurs"]))
+            for skeleton,vector,count in zip(skeletons,
+                                            described["original"],described["pixels"]):
+                self.assertEqual(int(skeleton.sum()),count)
+                reference=ndi.gaussian_filter(skeleton.astype(np.float32),
+                                              C["skeleton_softness"]).ravel()
+                reference/=max(1e-10,np.linalg.norm(reference))
+                np.testing.assert_allclose(reference,vector,atol=1e-7)
+
     def test_exact_mirror_and_rotation_clones(self):
         a=np.zeros((80,80),dtype=np.float32)
         a[18:62,21:26]=1
