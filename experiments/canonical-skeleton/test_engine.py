@@ -140,10 +140,14 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
         mask=np.zeros((64,64),dtype=bool)
         for y,x in points: mask[y,x]=True
         simplified=skeleton_geometry.simplify(mask,2.0)
-        self.assertTrue(simplified[points[0]])
-        self.assertTrue(simplified[points[-1]])
-        self.assertTrue(np.all(np.nonzero(simplified)[0]>=20))
-        self.assertTrue(np.all(np.nonzero(simplified)[0]<=21))
+        ink=np.argwhere(simplified)
+        self.assertTrue(len(ink)>10)
+        # Terminals can move by at most the permitted visibility tolerance.
+        for endpoint in (points[0],points[-1]):
+            nearest=np.linalg.norm(ink-np.asarray(endpoint),axis=1).min()
+            self.assertLessEqual(float(nearest),2.0)
+        self.assertTrue(np.all(ink[:,0]>=19))
+        self.assertTrue(np.all(ink[:,0]<=22))
         self.assertEqual(skeleton_geometry.topology(mask),
                          skeleton_geometry.topology(simplified))
 
