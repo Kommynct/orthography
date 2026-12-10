@@ -151,8 +151,53 @@ def _prune_subvisual_terminal_branches(mask: np.ndarray, limit: float) -> np.nda
     return current
 
 
+def _straighten_terminal_wiggle(samples: np.ndarray, chain: list[tuple[int, int]],
+                                 degree: dict[tuple[int, int], int],
+                                 maximum_deviation: float, maximum_run: float) -> np.ndarray:
+    """Approximate a small terminal flourish by its principal direction.
+
+    Apply only to open terminal runs, not junctions or broad curved interiors.
+    Bound all displacement in actual viewer-pixel units (converted by caller).
+    """
+    result=samples.copy()
+    source=np.asarray(chain,dtype=np.float64)
+    segment_lengths=np.linalg.norm(np.diff(source,axis=0),axis=1)
+    total=float(segment_lengths.sum())
+    if total<4 or maximum_deviation<=0 or maximum_run<=0:
+        return result
+    span=min(maximum_run,total*.32)
+    if span<4:
+        return result
+    for reverse in (False,True):
+        terminal=chain[-1] if reverse else chain[0]
+        if degree.get(terminal,0)!=1:
+            continue
+        order=np.arange(len(chain)-1,-1,-1) if reverse else np.arange(len(chain))
+        sequence=source[order]
+        distances=np.insert(np.cumsum(np.linalg.norm(np.diff(sequence,axis=0),axis=1)),0,0)
+        stop=int(np.searchsorted(distances,span,side="right"))
+        if stop<5:
+            continue
+        region=order[:stop]
+        points=result[region]
+        center=points.mean(axis=0)
+        _,_,vt=np.linalg.svd(points-center,full_matrices=False)
+        direction=vt[0]
+        projected=center+((points-center)@direction)[:,None]*direction
+        displacement=np.linalg.norm(projected-points,axis=1)
+        if float(displacement.max())>maximum_deviation:
+            continue
+        # Do not move the interior attachment, which is also part of a long arc.
+        # Retain subpixel-straight boundary by blending the final two samples.
+        projected[-1]=points[-1]
+        projected[-2]=.5*(projected[-2]+points[-2])
+        result[region]=projected
+    return result
+
+
 def simplify(skeleton: np.ndarray, tolerance: float,
-             spur_tolerance: float = 0.0) -> np.ndarray:
+             spur_tolerance: float = 0.0, terminal_deviation: float = 0.0,
+             terminal_run: float = 0.0) -> np.ndarray:
     """Straighten small centerline wiggles; never collapse component/counter topology."""
     if tolerance <= 0:
         return np.asarray(skeleton,dtype=bool).copy()
@@ -193,6 +238,9 @@ def simplify(skeleton: np.ndarray, tolerance: float,
                             samples[index]=curve[index]+shift*tolerance/distance
                     else:
                         samples[index]=curve[index]
+        if chain[0]!=chain[-1] and len(chain)>=6:
+            samples=_straighten_terminal_wiggle(samples,chain,degree,
+                                                 terminal_deviation,terminal_run)
         sampled=np.rint(samples).astype(int)
         for (y0,x0),(y1,x1) in zip(sampled,sampled[1:]):
             rr,cc=line(y0,x0,y1,x1)
@@ -207,7 +255,9 @@ def simplify(skeleton: np.ndarray, tolerance: float,
 
 
 def equivariant_thinning(solid: np.ndarray, tolerance: float,
-                         spur_tolerance: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
+                         spur_tolerance: float = 0.0,
+                         terminal_deviation: float = 0.0,
+                         terminal_run: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
     """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
     source=np.asarray(solid,dtype=bool)
     if source.shape[0]!=source.shape[1]:
@@ -223,7 +273,8 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
                 best_key,chosen=key,(view.copy(),mirrored,quarter_turns)
     canonical,mirrored,quarter_turns=chosen
     raw=skeletonize(canonical)
-    simplified=simplify(raw,tolerance,spur_tolerance)
+    simplified=simplify(raw,tolerance,spur_tolerance,
+                        terminal_deviation,terminal_run)
 
     def undo(mask):
         aligned=np.rot90(mask,-quarter_turns)
