@@ -78,7 +78,7 @@ def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
     parsed = [parse_path(el.attrib["d"]) for el in paths]
     curves = [(p, j) for p, commands in enumerate(parsed)
               for j, (op, _) in enumerate(commands) if op in ("A", "C", "Q")]
-    if curves:
+    if curves and attempt % 4 == 3:
         p, j = curves[(rng.randrange(len(curves)) + attempt) % len(curves)]
         op, values = parsed[p][j]
         trial = values.copy()
@@ -111,16 +111,21 @@ def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
                 trial[ix+1] += factor*(target[1]-values[ix+1])
         parsed[p][j] = (op, trial)
     else:
-        # For straight-only contours, use a small monotone axis deformation.
+        # Preserve clean line directions while shortening an existing extremity.
+        # This alters an existing branch/crossbar; it creates no decorative mark.
         anchors = [tuple(args[-2:]) for commands in parsed for op, args in commands if op != "Z"]
         if len(anchors) < 2:
             raise ValueError("too few contour anchors")
-        focal = anchors[rng.randrange(len(anchors))]
-        axis = attempt % 2
-        values = [anchor[axis] for anchor in anchors]
-        span = max(48.0, (max(values)-min(values))*0.3)
-        amount = min(3.0, float(cfg["perturbation"])/8.0)
-        sign = 1 if rng.randrange(2) else -1
+        side = attempt % 4
+        axis = 0 if side < 2 else 1
+        coordinates = [pt[axis] for pt in anchors]
+        low, high = min(coordinates), max(coordinates)
+        if high-low < 1:
+            raise ValueError("no geometric range on selected contour axis")
+        boundary = low if side in (0, 2) else high
+        sign = 1 if side in (0, 2) else -1
+        spread = max(24.0, min(56.0, (high-low)*0.13))
+        amount = float(cfg["perturbation"])*(0.85+0.15*rng.random())
         for p, commands in enumerate(parsed):
             updated = []
             for op, args in commands:
@@ -129,7 +134,7 @@ def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
                            "Q": (0, 2), "A": (5,), "Z": ()}[op]
                 for k in indices:
                     u = v[k+axis]
-                    v[k+axis] = u + sign*amount*math.exp(-0.5*((u-focal[axis])/span)**2)
+                    v[k+axis] = u + sign*amount*math.exp(-0.5*((u-boundary)/spread)**2)
                 updated.append((op, v))
             parsed[p] = updated
     for element, commands in zip(paths, parsed):
