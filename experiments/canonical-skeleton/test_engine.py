@@ -111,6 +111,65 @@ class SimilarityTests(unittest.TestCase):
         self.assertGreater(score,C['collision_threshold'])
 
 
+class MinimumDescriptionTests(unittest.TestCase):
+    def test_visible_terminal_flourish_reduces_to_a_single_line(self):
+        import description_models
+        # A sideways cap can be visible, yet has no independent geometric role.
+        path=[(8,23),(9,21),(10,18),(11,19),(12,20)]
+        path += [(y,20) for y in range(13,42)]
+        models=description_models.describe_chain(path,True,True,4.0,4.0)
+        self.assertEqual(len(models),1,models)
+        self.assertEqual(models[0].kind,"line")
+        self.assertLessEqual(models[0].max_error,4.0)
+
+    def test_large_smooth_bowl_cannot_be_flattened(self):
+        import description_models
+        angles=np.linspace(0,np.pi,39)
+        chain=[tuple(np.rint(p).astype(int)) for p in
+               np.stack((25+18*np.sin(angles),32+17*np.cos(angles)),axis=1)]
+        models=description_models.describe_chain(chain,False,False,3.5,1.0)
+        self.assertTrue(any(m.kind=="quadratic" for m in models),models)
+        restored=description_models.rasterize(chain,models,(64,64))
+        self.assertGreaterEqual(np.argwhere(restored)[:,0].max(),40)
+
+    def test_minimum_description_skeleton_preserves_cross_and_counter(self):
+        import skeleton_geometry
+        from skimage.draw import circle_perimeter
+        images=[]
+        ring=np.zeros((64,64),dtype=bool)
+        rr,cc=circle_perimeter(32,32,13,shape=ring.shape)
+        ring[rr,cc]=True
+        images.append(ring)
+        crossing=np.zeros((64,64),dtype=bool)
+        crossing[31,7:57]=True
+        crossing[9:56,31]=True
+        images.append(crossing)
+        for before in images:
+            after=skeleton_geometry.minimum_description_skeleton(
+                before,max_deviation=4.0,terminal_move=2.0)
+            self.assertEqual(skeleton_geometry.topology(before),
+                             skeleton_geometry.topology(after))
+            self.assertTrue(after.any())
+
+    def test_identity_blind_geometry_and_d4_equivariance(self):
+        import skeleton_geometry
+        form=np.zeros((64,64),dtype=bool)
+        form[8:41,19]=True
+        form[40,19:39]=True
+        form[10:40,38]=True
+        original=skeleton_geometry.equivariant_thinning(
+            form,1.0,model_max_deviation=5.0,model_terminal_move=2.0)
+        for flip in (False,True):
+            for turns in range(4):
+                transformed=np.rot90(np.fliplr(form) if flip else form,turns)
+                compared=skeleton_geometry.equivariant_thinning(
+                    transformed,1.0,model_max_deviation=5.0,model_terminal_move=2.0)
+                for expected,actual in zip(original,compared):
+                    np.testing.assert_array_equal(
+                        np.rot90(np.fliplr(expected) if flip else expected,turns),
+                        actual)
+
+
 class ObserverScaleSkeletonTests(unittest.TestCase):
     def test_one_pixel_boundary_squiggle_is_not_an_independent_feature(self):
         clean=np.zeros((140,75),dtype=np.float32)
