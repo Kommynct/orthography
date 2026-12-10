@@ -305,6 +305,28 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
                              skeleton_geometry.topology(revised))
             self.assertGreater(np.count_nonzero(revised),10)
 
+    def test_real_reference_rounded_bowl_not_replaced_with_long_flat_bottom(self):
+        baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        glyph=engine.groups(baseline)['u']
+        middle=engine.canonical_skeleton_masks(
+            engine.render(glyph,C['analysis_px']),C)[1]
+        ys,xs=np.nonzero(middle)
+        width=int(xs.max()-xs.min()+1)
+        bottom=int(ys.max())
+        line=np.sort(xs[ys==bottom])
+        run=0
+        longest=0
+        previous=None
+        for x in line:
+            run=run+1 if previous is not None and x==previous+1 else 1
+            longest=max(longest,run)
+            previous=int(x)
+        # A squared-off box can be cheaper in a naive line-only model,
+        # but the source's curved bowl must remain rounded.
+        self.assertLess(longest/width,.55,
+                        f"flattened u bottom: {longest} of {width} columns")
+
+
     def test_u_observer_stages_drive_the_score(self):
         import skeleton_geometry
         baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
