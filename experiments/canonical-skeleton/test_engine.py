@@ -143,6 +143,22 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
         self.assertEqual(skeleton_geometry.topology(mask),
                          skeleton_geometry.topology(simplified))
 
+    def test_orientation_consistent_canonical_medial_thinning(self):
+        import skeleton_geometry
+        image=np.zeros((64,64),dtype=bool)
+        image[10:52,18:26]=True
+        image[10:18,20:53]=True
+        image[25:33,22:41]=True
+        original=skeleton_geometry.equivariant_thinning(image,2.5)
+        for mirrored in (False,True):
+            base=np.fliplr(image) if mirrored else image
+            for turns in range(4):
+                trans=np.rot90(base,turns)
+                measured=skeleton_geometry.equivariant_thinning(trans,2.5)
+                for before,after in zip(original,measured):
+                    expected=np.rot90(np.fliplr(before) if mirrored else before,turns)
+                    np.testing.assert_array_equal(expected,after)
+
     def test_closed_counter_and_crossing_remain_connected(self):
         import skeleton_geometry
         from skimage.draw import circle_perimeter, line
