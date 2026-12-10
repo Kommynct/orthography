@@ -163,6 +163,24 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
                     expected=np.rot90(np.fliplr(before) if mirrored else before,turns)
                     np.testing.assert_array_equal(expected,after)
 
+    def test_rounded_u_bowl_survives_centerline_smoothing(self):
+        import skeleton_geometry
+        from skimage.draw import line
+        bowl=np.zeros((64,64),dtype=bool)
+        angle=np.linspace(0,np.pi,100)
+        curve=np.rint(np.stack([40+15*np.sin(angle),
+                                30+15*np.cos(angle)],axis=1)).astype(int)
+        for (y0,x0),(y1,x1) in zip(curve,curve[1:]):
+            rr,cc=line(y0,x0,y1,x1)
+            bowl[rr,cc]=True
+        bowl[10:41,15]=True
+        bowl[10:41,45]=True
+        reduced=skeleton_geometry.simplify(bowl,3.5)
+        self.assertGreaterEqual(int(np.nonzero(reduced)[0].max()),52)
+        self.assertEqual(skeleton_geometry.topology(bowl),
+                         skeleton_geometry.topology(reduced))
+
+
     def test_short_terminal_spur_removed_without_losing_main_branch(self):
         import skeleton_geometry
         trunk=np.zeros((64,64),dtype=bool)
