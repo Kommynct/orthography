@@ -108,7 +108,7 @@ def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict
     legacy=engine.legacy_canonical_skeleton_masks(image,cfg)
     stages=engine.observer_skeleton_stages(image,cfg)
     rows=(legacy,[x for x,_ in stages],[y for _,y in stages])
-    names=("Old high-res thinning","Native-size thinning","Straightened centerline")
+    names=("Old high-res thinning","Optically visible centerline","Minimum-description model")
     font=ImageFont.load_default(size=16)
     card_w,card_h=180,186
     out=Image.new("RGB",(card_w*3,card_h*3),"white")
@@ -138,6 +138,10 @@ def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict
         "blur_units":"legacy analysis pixels; new observer pixels",
         "observer_sizes_px":cfg["skeleton_observer_sizes_px"],
         "centerline_tolerance_native_px":cfg["skeleton_path_tolerance_native_px"],
+        "algorithm":cfg["skeleton_representation"],
+        "objective":"Fewest line/quadratic primitives subject to bounded fit and graph topology",
+        "description_max_error_native_px":cfg["description_max_error_native_px"],
+        "description_terminal_move_native_px":cfg["description_terminal_move_native_px"],
         "note":"Not a validated human feature-visibility model."
     }
 
