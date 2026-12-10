@@ -319,13 +319,26 @@ class RiskQueueTests(unittest.TestCase):
         self.assertEqual(result["review_regressions"],["c7"])
 
     def test_candidate_order_not_early_accept(self):
-        def record(trial,gain,excess,native):
-            return {"trial":trial,"assessment":{"focus_improvement":gain,
-                    "collision_excess_reduction":excess},
+        def record(trial,gain,excess,native,count=9):
+            return {"trial":trial,"new_collision_count":count,
+                    "assessment":{"focus_improvement":gain,
+                                  "collision_excess_reduction":excess},
                     "contour_preservation":{"max_native_pixel_change":native}}
         first=record(1,.015,.003,.02)
         second=record(4,.045,.002,.05)
-        self.assertGreater(engine.candidate_rank(second),engine.candidate_rank(first))
+        self.assertGreater(engine.candidate_rank(first),engine.candidate_rank(second))
+        self.assertGreater(engine.candidate_rank(record(7,.01,.001,.05,8)),
+                           engine.candidate_rank(first))
+
+    def test_optimizes_m0_before_smaller_global_c7_gain(self):
+        def candidate(trial,count,excess,gain,ink):
+            return {"trial":trial,"new_collision_count":count,
+                    "assessment":{"collision_excess_reduction":excess,
+                                  "focus_improvement":gain},
+                    "contour_preservation":{"max_native_pixel_change":ink}}
+        m0=candidate(0,9,.011210724,.049567461,.0548639)
+        c7=candidate(1,9,0,.051453292,.0809709)
+        self.assertGreater(engine.candidate_rank(m0),engine.candidate_rank(c7))
 
     def test_unknown_reviewed_pair_fails_closed(self):
         cfg=dict(C,review_pairs=["xx"])
