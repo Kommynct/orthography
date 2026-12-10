@@ -90,12 +90,19 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
     n=len(points)
     if n<2:
         return []
-    choices=[None]*n
-    best=[math.inf]*n
+    # Candidate breakpoints are spaced by at most two raster pixels. Fit
+    # errors are still computed against every ORIGINAL path pixel.
+    knots=list(range(0,n,2))
+    if knots[-1]!=n-1:
+        knots.append(n-1)
+    choices=[None]*len(knots)
+    best=[math.inf]*len(knots)
     best[0]=0.
-    for end in range(1,n):
-        for start in range(end-1,-1,-1):
-            if not math.isfinite(best[start]):
+    for ei in range(1,len(knots)):
+        end=knots[ei]
+        for si in range(ei-1,-1,-1):
+            start=knots[si]
+            if not math.isfinite(best[si]):
                 continue
             section=points[start:end+1]
             t=_parameter(section)
@@ -106,26 +113,39 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
             if end-start>=4:
                 attempts.append(("quadratic",_curve_controls(section,t),curve_cost))
             for kind,controls,base_cost in attempts:
+                if kind=="quadratic":
+                    margin=max_deviation*2
+                    if (np.any(controls[1]<section.min(axis=0)-margin) or
+                            np.any(controls[1]>section.max(axis=0)+margin)):
+                        continue
                 prediction=_evaluate(kind,controls,t)
                 errors=np.linalg.norm(prediction-section,axis=1)
                 peak=float(errors.max())
                 if peak>max_deviation+1e-9:
                     continue
+                # A long bowed stroke must remain a curve even when its
+                # straight chord barely falls inside the tolerance.
+                if kind=="line" and len(section)>=6:
+                    chord=float(np.linalg.norm(section[-1]-section[0]))
+                    length=float(np.linalg.norm(np.diff(section,axis=0),axis=1).sum())
+                    if (chord>1e-10 and length>1.2*chord and
+                            peak>.5*max_deviation):
+                        continue
                 mean_square=float(np.mean((errors/max_deviation)**2))
                 cost=base_cost+error_weight*mean_square
-                total=best[start]+cost
-                if total+1e-9<best[end]:
-                    best[end]=total
-                    choices[end]=Primitive(start,end,kind,controls,cost,peak)
+                total=best[si]+cost
+                if total+1e-9<best[ei]:
+                    best[ei]=total
+                    choices[ei]=Primitive(start,end,kind,controls,cost,peak)
     if choices[-1] is None:
-        # Every consecutive pair should admit an exact line.
         raise ValueError("unable to describe connected skeleton chain")
     chosen=[]
-    index=n-1
+    index=len(knots)-1
+    knot_lookup={value:key for key,value in enumerate(knots)}
     while index>0:
         step=choices[index]
         chosen.append(step)
-        index=step.start
+        index=knot_lookup[step.start]
     chosen.reverse()
     return chosen
 
