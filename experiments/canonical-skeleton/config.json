@@ -53,7 +53,7 @@
   ],
   "min_focus_improvement": 0.005,
   "skeleton_path_tolerance_native_px": 1.25,
-  "skeleton_representation": "mdl-line-quadratic-global-v1",
+  "skeleton_representation": "mdl-line-quadratic-robust-terminals-v2",
   "skeleton_observer_sizes_px": [
     14,
     18,
@@ -66,5 +66,6 @@
   "description_max_error_native_px": 2.25,
   "description_terminal_move_native_px": 2,
   "description_curve_cost": 1.5,
-  "description_error_weight": 0.45
+  "description_error_weight": 0.45,
+  "description_terminal_ornament_error_native_px": 4
 }
