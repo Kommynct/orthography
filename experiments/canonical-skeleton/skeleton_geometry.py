@@ -256,7 +256,7 @@ def simplify(skeleton: np.ndarray, tolerance: float,
 
 def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                  terminal_move: float, spur_tolerance: float = 0.0,
-                                 curve_cost: float = 2.25,
+                                 curve_cost: float = 1.5,
                                  error_weight: float = 0.45) -> np.ndarray:
     """Minimize lines/curves for every path, not special cases for glyph identities.
 
@@ -298,7 +298,7 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
                          terminal_run: float = 0.0,
                          model_max_deviation: float | None = None,
                          model_terminal_move: float = 0.0,
-                         model_curve_cost: float = 2.25,
+                         model_curve_cost: float = 1.5,
                          model_error_weight: float = 0.45) -> tuple[np.ndarray, np.ndarray]:
     """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
     source=np.asarray(solid,dtype=bool)
