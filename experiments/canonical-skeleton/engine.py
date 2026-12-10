@@ -249,8 +249,14 @@ def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarr
         spur=cfg["skeleton_spur_tolerance_native_px"]*magnification
         terminal_dev=cfg["skeleton_terminal_deviation_native_px"]*magnification
         terminal_run=cfg["skeleton_terminal_run_native_px"]*magnification
+        model_error=cfg["description_max_error_native_px"]*magnification
+        model_terminal_move=cfg["description_terminal_move_native_px"]*magnification
         skeleton,straight=skeleton_geometry.equivariant_thinning(
-            occupied,tolerance,spur,terminal_dev,terminal_run)
+            occupied,tolerance,spur,terminal_dev,terminal_run,
+            model_max_deviation=model_error,
+            model_terminal_move=model_terminal_move,
+            model_curve_cost=cfg["description_curve_cost"],
+            model_error_weight=cfg["description_error_weight"])
         if not skeleton.any():
             raise InvalidGeometry("empty observer-scale skeleton")
         result.append((skeleton,straight))
