@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from skimage.morphology import skeletonize
+import vector_proposals
 
 HERE = Path(__file__).resolve().parent
 NS = "http://www.w3.org/2000/svg"
@@ -110,6 +111,62 @@ def validate_ink_bounds(candidate: ET.Element, source: ET.Element, cfg: dict) ->
             if (any(a > b for a, b in zip(after[0], before[0]))
                     or any(a > b+1/255 for a, b in zip(after[1], before[1]))):
                 raise InvalidGeometry(f"added clipped ink at {px}px phase {phase:g}")
+
+
+def _glyph_topology(mask: np.ndarray) -> tuple[int, int]:
+    solid = mask > 0.5
+    connectivity = np.ones((3, 3), dtype=np.uint8)
+    _, components = ndi.label(solid, structure=connectivity)
+    holes = ndi.binary_fill_holes(solid) & ~solid
+    _, counters = ndi.label(holes, structure=connectivity)
+    return components, counters
+
+
+def validate_contour_shape(candidate: ET.Element, source: ET.Element, cfg: dict) -> dict:
+    """Conservative hard gate; never use transform-invariant likeness as source fidelity."""
+    import vector_proposals
+    old_parts, new_parts = list(source), list(candidate)
+    if len(old_parts) != len(new_parts):
+        raise InvalidGeometry("source contour primitives changed")
+    for before, after in zip(old_parts, new_parts):
+        if before.tag != after.tag:
+            raise InvalidGeometry("source contour primitive type changed")
+        original_attrs = {k: v for k, v in before.attrib.items() if k != "d"}
+        candidate_attrs = {k: v for k, v in after.attrib.items() if k != "d"}
+        if original_attrs != candidate_attrs:
+            raise InvalidGeometry("source fill, stroke, or contour attributes changed")
+        if before.tag == Q("path"):
+            a = vector_proposals.parse_path(before.get("d", ""))
+            b = vector_proposals.parse_path(after.get("d", ""))
+            for command in ("M", "Z"):
+                if sum(op == command for op, _ in a) != sum(op == command for op, _ in b):
+                    raise InvalidGeometry("source contour subpaths changed")
+        elif ET.tostring(before) != ET.tostring(after):
+            raise InvalidGeometry("nonpath contour primitive changed")
+    overlaps = []
+    for px in (max(40, cfg["analysis_px"] // 2), cfg["analysis_px"]):
+        old_mask = render(source, px)
+        new_mask = render(candidate, px)
+        before = old_mask > 0.5
+        after = new_mask > 0.5
+        if _glyph_topology(old_mask) != _glyph_topology(new_mask):
+            raise InvalidGeometry(f"components or counters changed at {px}px")
+        union = np.count_nonzero(before | after)
+        overlap = np.count_nonzero(before & after) / max(1, union)
+        overlaps.append(float(overlap))
+        if overlap < cfg["min_direct_overlap"]:
+            raise InvalidGeometry(f"direct unaligned contour overlap {overlap:.3f} below floor at {px}px")
+    worst_native_change = 0.0
+    for px in cfg["native_sizes"]:
+        for phase in cfg["native_phases"]:
+            before = render(source, px, phase)
+            after = render(candidate, px, phase)
+            change = float(np.abs(before - after).sum(dtype=np.float64)
+                           / max(1e-8, before.sum(dtype=np.float64)))
+            worst_native_change = max(worst_native_change, change)
+            if change > cfg["max_native_pixel_change"]:
+                raise InvalidGeometry(f"native source ink change {change:.3f} above ceiling at {px}px phase {phase:g}")
+    return {"min_direct_overlap": min(overlaps), "max_native_pixel_change": worst_native_change}
 
 
 def center_shape(mask: np.ndarray, canvas: int, occupied: int) -> np.ndarray:
@@ -427,6 +484,12 @@ def audit(tree: ET.ElementTree, cfg: dict) -> dict:
 def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals: int, max_changes: int, out: Path) -> dict:
     reference=load_svg(HERE/'baseline'/'T021_G6_approved_123.svg.gz')
     verify_identity(tree,reference)
+    for c, baseline_glyph in groups(reference).items():
+        input_glyph = groups(tree)[c]
+        if c in cfg["locked_glyphs"] and ET.tostring(input_glyph) != ET.tostring(baseline_glyph):
+            raise InvalidGeometry(f"locked baseline glyph {c} modified")
+        if ET.tostring(input_glyph) != ET.tostring(baseline_glyph):
+            validate_contour_shape(input_glyph, baseline_glyph, cfg)
     rng=random.Random(seed)
     sig=signatures(tree,cfg)
     native=native_signatures(tree,cfg)
@@ -449,10 +512,12 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals:
         if label not in CHARS: raise ValueError("target not in 36-character inventory")
         old=groups(tree)[label]
         try:
-            vec,width,segments=synthesize(render(old,cfg["analysis_px"]),rng,cfg,i)
-            trial=replace_glyph(tree,label,vec,width)
+            trial=copy.deepcopy(tree)
             changed=groups(trial)[label]
+            segments=vector_proposals.propose(changed,rng,cfg,i)
+            preservation=validate_contour_shape(changed, old, cfg)
             validate_ink_bounds(changed, old, cfg)
+            validate_contour_shape(changed, groups(reference)[label], cfg)
             new_sig=describe(render(changed,cfg["analysis_px"]),cfg)
             new_native=native_descriptor(changed,cfg)
             fidelity=similarity(new_sig,sig[label],cfg)
@@ -502,6 +567,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals:
                              'new_collision_count':next_metrics['collision_count'],
                              'new_collision_excess':next_metrics['collision_excess'],
                              'segments':segments,'source_fidelity':fidelity,'ink_ratio':ink_ratio,
+                             'contour_preservation':preservation,
                              'assessment':assessment,'channel_regressions':channel_regressions,
                              'pair_changes':changes})
         except (InvalidGeometry,ValueError, FloatingPointError) as exc:
