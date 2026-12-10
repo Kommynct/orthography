@@ -82,6 +82,46 @@ class SimilarityTests(unittest.TestCase):
         self.assertGreater(score,C['collision_threshold'])
 
 
+class AcceptanceTests(unittest.TestCase):
+    def test_reject_new_collision_despite_aggregate_improvement(self):
+        result=engine.assess_transaction({'ab':.90,'ac':.73},{'ab':.80,'ac':.75},C)
+        self.assertGreater(result['collision_excess_reduction'],C['min_improvement'])
+        self.assertFalse(result['accepted'])
+        self.assertEqual(result['new_collisions'],['ac'])
+
+    def test_reject_worsened_existing_collision(self):
+        result=engine.assess_transaction({'ab':.90,'ac':.75},{'ab':.80,'ac':.76},C)
+        self.assertGreater(result['collision_excess_reduction'],C['min_improvement'])
+        self.assertFalse(result['accepted'])
+        self.assertEqual(result['worsened_collisions'],['ac'])
+
+    def test_raw_worst_regression_is_not_hidden_by_rounding(self):
+        before={'ab':.8800001,'ac':.87}
+        after={'ab':.8800002,'ac':.75}
+        self.assertEqual(engine.global_metrics(before,C)['worst'],engine.global_metrics(after,C)['worst'])
+        result=engine.assess_transaction(before,after,C)
+        self.assertFalse(result['accepted'])
+        self.assertGreater(result['worst_delta'],0)
+        self.assertIn('worst-pair regression exceeds configured limit',result['reasons'])
+
+    def test_retains_valid_incremental_improvement(self):
+        result=engine.assess_transaction({'ab':.90,'ac':.80,'bc':.60},
+                                        {'ab':.85,'ac':.73,'bc':.65},C)
+        self.assertTrue(result['accepted'])
+        self.assertEqual(result['new_collisions'],[])
+        self.assertEqual(result['worsened_collisions'],[])
+
+    def test_collision_threshold_boundary(self):
+        result=engine.assess_transaction({'ab':.90,'ac':.739999},
+                                        {'ab':.80,'ac':C['collision_threshold']},C)
+        self.assertFalse(result['accepted'])
+        self.assertEqual(result['new_collisions'],['ac'])
+
+    def test_reject_changed_pair_inventory(self):
+        with self.assertRaises(ValueError):
+            engine.assess_transaction({'ab':.9},{'ac':.8},C)
+
+
 class TransactionTests(unittest.TestCase):
     def test_no_identity_reassignment_or_case_change(self):
         old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')

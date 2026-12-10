@@ -198,6 +198,29 @@ def global_metrics(pairs: dict[str, float], cfg: dict) -> dict:
             "threshold": limit}
 
 
+def assess_transaction(before: dict, after: dict, cfg: dict) -> dict:
+    if before.keys() != after.keys():
+        raise ValueError("transaction changed pair inventory")
+    limit = cfg["collision_threshold"]
+    new = sorted(p for p in before if before[p] < limit <= after[p])
+    worsened = sorted(p for p in before if before[p] >= limit and after[p] > before[p])
+    reduction = (math.fsum(max(0.0, v-limit)**2 for v in before.values())
+                 - math.fsum(max(0.0, v-limit)**2 for v in after.values()))
+    worst_delta = max(after.values()) - max(before.values())
+    reasons = []
+    if reduction <= cfg["min_improvement"]:
+        reasons.append("insufficient global collision-excess improvement")
+    if worst_delta > cfg["max_worst_regression"]:
+        reasons.append("worst-pair regression exceeds configured limit")
+    if new:
+        reasons.append("new collisions: " + ",".join(new))
+    if worsened:
+        reasons.append("existing collisions worsened: " + ",".join(worsened))
+    return {"accepted": not reasons, "reasons": reasons,
+            "new_collisions": new, "worsened_collisions": worsened,
+            "collision_excess_reduction": reduction, "worst_delta": worst_delta}
+
+
 def graph_paths(mask: np.ndarray, prune: int) -> tuple[list[list[tuple[int,int]]], np.ndarray]:
     solid = mask > 0.45
     skeleton = skeletonize(solid)
@@ -407,26 +430,45 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals:
                 raise InvalidGeometry(f"ink ratio {ink_ratio:.3f} outside provisional range")
             revised={k:similarity(new_sig,sig[k],cfg) for k in CHARS if k!=label}
             revised_native={k:native_similarity(new_native,native[k]) for k in CHARS if k!=label}
-            next_pairs=pairs.copy()
+            next_structural=structural.copy()
+            next_native=native_pairs.copy()
             for k,v in revised.items():
                 key=''.join(sorted((label,k),key=CHARS.index))
-                next_pairs[key]=max(v,revised_native[k]*(cfg['collision_threshold']/cfg['native_collision_threshold']))
+                next_structural[key]=v
+                next_native[key]=revised_native[k]
+            next_pairs=composite_pairs(next_structural,next_native,cfg)
             next_metrics=global_metrics(next_pairs,cfg)
-            # Require non-regression in the global collision excess and worst pair.
-            improvement=next_metrics['collision_excess'] < current['collision_excess']-cfg['min_improvement']
-            worst_ok=next_metrics['worst'][1] <= current['worst'][1]+cfg['max_worst_regression']
-            if improvement and worst_ok:
+            assessment=assess_transaction(pairs,next_pairs,cfg)
+            channel_regressions={}
+            for channel,old_scores,new_scores,limit in (
+                    ('structural',structural,next_structural,cfg['collision_threshold']),
+                    ('native',native_pairs,next_native,cfg['native_collision_threshold'])):
+                bad=sorted(p for p in old_scores if new_scores[p] >= limit
+                           and new_scores[p] > old_scores[p])
+                if bad:
+                    channel_regressions[channel]=bad
+                    assessment['reasons'].append(channel+' collision regressions: '+','.join(bad))
+            assessment['accepted']=not assessment['reasons']
+            changes=[{'pair':p,'before':pairs[p],'after':next_pairs[p],
+                      'structural_before':structural[p],'structural_after':next_structural[p],
+                      'native_before':native_pairs[p],'native_after':next_native[p]}
+                     for p in pairs if structural[p]!=next_structural[p] or native_pairs[p]!=next_native[p]]
+            if assessment['accepted']:
                 tree=trial; sig[label]=new_sig; native[label]=new_native; pairs=next_pairs
+                structural=next_structural; native_pairs=next_native
                 completed.append({'trial':i,'label':label,'complexity':segments,'metrics':next_metrics})
                 outcome='improved'
-                reason='global collision excess reduced without worst-pair regression'
+                reason='collision excess reduced; no new or worsened flagged pairs'
             else:
                 outcome='rejected'
-                reason=('insufficient global collision-excess improvement' if not improvement
-                        else 'worst-pair regression exceeds configured limit')
+                reason='; '.join(assessment['reasons'])
             attempts.append({'trial':i,'label':label,'outcome':outcome,'reason':reason,
                              'new_worst':next_metrics['worst'],
-                             'new_collision_excess':next_metrics['collision_excess'], 'segments':segments})
+                             'new_collision_count':next_metrics['collision_count'],
+                             'new_collision_excess':next_metrics['collision_excess'],
+                             'segments':segments,'source_fidelity':fidelity,'ink_ratio':ink_ratio,
+                             'assessment':assessment,'channel_regressions':channel_regressions,
+                             'pair_changes':changes})
         except (InvalidGeometry,ValueError, FloatingPointError) as exc:
             attempts.append({'trial':i,'label':label,'outcome':'invalid','reason':str(exc)})
         if len(completed)>=max_changes: break
