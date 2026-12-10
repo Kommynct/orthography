@@ -221,8 +221,8 @@ def legacy_canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndar
     return result
 
 
-def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
-    """Filter at physical reading scale, then simplify the actual centerline."""
+def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Expose optical-thinned and path-simplified centerlines for the same input."""
     import skeleton_geometry
 
     # Input can be either a full glyph render or a synthetic diagnostic mask.
@@ -248,8 +248,13 @@ def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
         if not skeleton.any():
             raise InvalidGeometry("empty observer-scale skeleton")
         tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
-        result.append(skeleton_geometry.simplify(skeleton,tolerance))
+        result.append((skeleton,skeleton_geometry.simplify(skeleton,tolerance)))
     return result
+
+def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
+    """Only the optically filtered AND geometrically simplified skeletons."""
+    return [simplified for _,simplified in observer_skeleton_stages(mask,cfg)]
+
 
 
 def describe(mask: np.ndarray, cfg: dict) -> dict:
