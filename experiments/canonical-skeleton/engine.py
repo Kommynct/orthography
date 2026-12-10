@@ -495,7 +495,7 @@ def priority_pairs(pairs: dict[str, float], cfg: dict, target: str | None = None
                                 (target is None or c == target) for c in pair)
     review = [pair for pair in watched if eligible(pair)]
     flagged = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
-               if pair not in review and pairs[p] >= cfg["collision_threshold"] and eligible(pair)]
+               if pair not in review and pairs[pair] >= cfg["collision_threshold"] and eligible(pair)]
     if target is not None and not (review or flagged):
         flagged = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
                    if pair not in review and target in pair and eligible(pair)]
