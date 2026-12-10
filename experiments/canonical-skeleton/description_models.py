@@ -75,6 +75,20 @@ def _evaluate(kind: str, coordinates: np.ndarray, t: np.ndarray) -> np.ndarray:
     raise ValueError("unknown primitive")
 
 
+def _smooth_joint_penalty(points: np.ndarray, index: int,
+                          weight: float = 1.5, window: int = 4) -> float:
+    """Charge for a new vertex unless the source itself has a sharp corner."""
+    if index<=0 or index>=len(points)-1:
+        return 0.0
+    left=points[index]-points[max(0,index-window)]
+    right=points[min(len(points)-1,index+window)]-points[index]
+    norm=float(np.linalg.norm(left)*np.linalg.norm(right))
+    if norm<1e-9:
+        return 0.0
+    angle=math.acos(float(np.clip(np.dot(left,right)/norm,-1.,1.)))
+    return weight*max(0.,1.-angle/(math.pi/2))
+
+
 def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                    terminal_end: bool, max_deviation: float,
                    max_terminal_move: float, error_weight: float = 0.45,
@@ -138,7 +152,7 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                         continue
                 mean_square=float(np.mean((errors/max_deviation)**2))
                 cost=base_cost+error_weight*mean_square
-                total=best[si]+cost
+                total=best[si]+cost+_smooth_joint_penalty(points,start)
                 if total+1e-9<best[ei]:
                     best[ei]=total
                     choices[ei]=Primitive(start,end,kind,controls,cost,peak)
