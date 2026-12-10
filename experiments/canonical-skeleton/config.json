@@ -3,7 +3,7 @@
   "canonical_canvas": 64,
   "threshold": 0.35,
   "simplification_blurs": [
-    0.0,
+    0,
     1.2,
     3.5
   ],
@@ -12,30 +12,30 @@
   "rotate_invariant": true,
   "scale_factors": [
     0.9,
-    1.0,
+    1,
     1.1
   ],
   "collision_threshold": 0.74,
   "focus_pairs": 10,
-  "min_improvement": 1e-05,
-  "max_worst_regression": 0.0,
+  "min_improvement": 0.00001,
+  "max_worst_regression": 0,
   "fit_tolerances": [
-    2.0,
-    4.0,
-    7.0,
-    11.0
+    2,
+    4,
+    7,
+    11
   ],
   "max_spur_prune": 3,
-  "perturbation": 28.0,
-  "min_stroke": 21.0,
-  "max_stroke": 65.0,
+  "perturbation": 28,
+  "min_stroke": 21,
+  "max_stroke": 65,
   "native_sizes": [
     14,
     18,
     24
   ],
   "native_phases": [
-    0.0,
+    0,
     0.33,
     0.67
   ],
@@ -44,5 +44,7 @@
   "locked_glyphs": "123",
   "min_source_fidelity": 0.46,
   "min_ink_ratio": 0.36,
-  "max_ink_ratio": 1.65
+  "max_ink_ratio": 1.65,
+  "min_direct_overlap": 0.9,
+  "max_native_pixel_change": 0.25
 }
