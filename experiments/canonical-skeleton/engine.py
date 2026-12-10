@@ -284,37 +284,54 @@ def _translated_references(reference: np.ndarray, radius: int) -> np.ndarray:
     return np.stack(vectors,axis=1).astype(np.float32)
 
 
+def _shape_descriptor_arrays(skeleton: np.ndarray, cfg: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    arr=skeleton.astype(np.float32)
+    filtered=ndi.gaussian_filter(arr,cfg["skeleton_softness"])
+    original=filtered.ravel()
+    original/=max(1e-10,np.linalg.norm(original))
+    shifted=_translated_references(filtered,cfg["skeleton_translation_tolerance_px"])
+    transformed=[]
+    for v in variants(arr,cfg["reflect_invariant"],cfg["rotate_invariant"],
+                      tuple(cfg["scale_factors"])):
+        value=ndi.gaussian_filter(v,cfg["skeleton_softness"]).ravel()
+        value/=max(1e-10,np.linalg.norm(value))
+        transformed.append(value)
+    return original,shifted,np.stack(transformed).astype(np.float32)
+
+
 def describe(mask: np.ndarray, cfg: dict) -> dict:
-    originals = []
-    translations = []
-    families = []
-    pixel_counts = []
-    for skeleton in canonical_skeleton_masks(mask, cfg):
-        arr = skeleton.astype(np.float32)
-        pixel_counts.append(int(skeleton.sum()))
-        filtered = ndi.gaussian_filter(arr, cfg["skeleton_softness"])
-        reference = filtered.ravel()
-        reference /= max(1e-10, np.linalg.norm(reference))
-        originals.append(reference)
-        translations.append(_translated_references(filtered,
-                                                    cfg["skeleton_translation_tolerance_px"]))
-        transformed = []
-        for v in variants(arr, cfg["reflect_invariant"], cfg["rotate_invariant"],
-                          tuple(cfg["scale_factors"])):
-            item = ndi.gaussian_filter(v, cfg["skeleton_softness"]).ravel()
-            item /= max(1e-10, np.linalg.norm(item))
-            transformed.append(item)
-        families.append(np.stack(transformed).astype(np.float32))
-    return {"original": originals, "shifted": translations,
-            "variants": families, "pixels": pixel_counts}
+    originals=[]
+    translations=[]
+    families=[]
+    raw_translations=[]
+    raw_families=[]
+    pixel_counts=[]
+    for raw,minimum in observer_skeleton_stages(mask,cfg):
+        original,shifted,transforms=_shape_descriptor_arrays(minimum,cfg)
+        _,raw_shifted,raw_transforms=_shape_descriptor_arrays(raw,cfg)
+        originals.append(original)
+        translations.append(shifted)
+        families.append(transforms)
+        raw_translations.append(raw_shifted)
+        raw_families.append(raw_transforms)
+        pixel_counts.append(int(minimum.sum()))
+    return {"original":originals,"shifted":translations,
+            "variants":families,"pixels":pixel_counts,
+            "raw_shifted":raw_translations,"raw_variants":raw_families}
 
 
 def similarity(a: dict, b: dict, cfg: dict) -> float:
-    """Maximum coarse resemblance across scales, reflections and rotations."""
+    """Compare modeled geometry; also guard against manufactured distinctness.
+
+    If two raw centerlines are nearly identical, two different simplifications
+    may not manufacture a lower similarity score by modeling artifacts.
+    """
     value=0.0
-    for ash,av,bsh,bv in zip(a["shifted"],a["variants"],
-                               b["shifted"],b["variants"]):
-        value=max(value,float(np.max(bv@ash)),float(np.max(av@bsh)))
+    for ash,av,bsh,bv,ar,avraw,br,bvraw in zip(
+            a["shifted"],a["variants"],b["shifted"],b["variants"],
+            a["raw_shifted"],a["raw_variants"],b["raw_shifted"],b["raw_variants"]):
+        value=max(value,float(np.max(bv@ash)),float(np.max(av@bsh)),
+                  float(np.max(bvraw@ar)),float(np.max(avraw@br)))
     return min(1.0,value)
 
 
