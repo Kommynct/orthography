@@ -209,26 +209,35 @@ def variants(array: np.ndarray, reflect: bool, rotate: bool, scales: tuple[float
                     yield r
 
 
-def describe(mask: np.ndarray, cfg: dict) -> dict:
+def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
+    """Exact multiscale binary centerlines used for structural comparisons."""
     canvas = cfg["canonical_canvas"]
-    originals = []
-    families = []
-    pixel_counts = []
+    result = []
     for blur in cfg["simplification_blurs"]:
-        # Incremental blur erases incidental bends/details before thinning.
         base = ndi.gaussian_filter(mask, blur) if blur else mask
-        binary = center_shape((base > cfg["threshold"]).astype(np.float32), canvas, canvas - 16) > 0.5
+        binary = center_shape((base > cfg["threshold"]).astype(np.float32),
+                              canvas, canvas - 16) > 0.5
         skeleton = skeletonize(binary)
         if not skeleton.any():
             raise InvalidGeometry("empty canonical skeleton")
+        result.append(skeleton)
+    return result
+
+
+def describe(mask: np.ndarray, cfg: dict) -> dict:
+    originals = []
+    families = []
+    pixel_counts = []
+    for skeleton in canonical_skeleton_masks(mask, cfg):
         arr = skeleton.astype(np.float32)
         pixel_counts.append(int(skeleton.sum()))
         reference = ndi.gaussian_filter(arr, cfg["skeleton_softness"]).ravel()
         reference /= max(1e-10, np.linalg.norm(reference))
         originals.append(reference)
-        transformed=[]
-        for v in variants(arr, cfg["reflect_invariant"], cfg["rotate_invariant"], tuple(cfg["scale_factors"])):
-            item=ndi.gaussian_filter(v, cfg["skeleton_softness"]).ravel()
+        transformed = []
+        for v in variants(arr, cfg["reflect_invariant"], cfg["rotate_invariant"],
+                          tuple(cfg["scale_factors"])):
+            item = ndi.gaussian_filter(v, cfg["skeleton_softness"]).ravel()
             item /= max(1e-10, np.linalg.norm(item))
             transformed.append(item)
         families.append(np.stack(transformed).astype(np.float32))
