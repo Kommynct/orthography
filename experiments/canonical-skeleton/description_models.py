@@ -78,7 +78,7 @@ def _evaluate(kind: str, coordinates: np.ndarray, t: np.ndarray) -> np.ndarray:
 def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                    terminal_end: bool, max_deviation: float,
                    max_terminal_move: float, error_weight: float = 0.45,
-                   curve_cost: float = 2.25) -> list[Primitive]:
+                   curve_cost: float = 1.5) -> list[Primitive]:
     """DP over every segment/primitive, complexity first, bounded fit error.
 
     The curve candidate has 1 additional fitted control point; a line is
