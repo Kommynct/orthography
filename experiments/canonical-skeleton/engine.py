@@ -245,11 +245,11 @@ def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarr
         span=int(np.max(np.ptp(foreground,axis=0)+1))
         magnification=(canvas-16)/max(1,span)
         occupied=center_shape(solid.astype(np.float32),canvas,canvas-16)>0.5
-        skeleton=skeletonize(occupied)
+        tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
+        skeleton,straight=skeleton_geometry.equivariant_thinning(occupied,tolerance)
         if not skeleton.any():
             raise InvalidGeometry("empty observer-scale skeleton")
-        tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
-        result.append((skeleton,skeleton_geometry.simplify(skeleton,tolerance)))
+        result.append((skeleton,straight))
     return result
 
 
