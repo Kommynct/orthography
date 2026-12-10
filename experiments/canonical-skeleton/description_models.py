@@ -89,10 +89,47 @@ def _smooth_joint_penalty(points: np.ndarray, index: int,
     return weight*max(0.,1.-angle/(math.pi/2))
 
 
+def _terminal_axis_candidate(section: np.ndarray, at_start: bool,
+                             terminal_run: float,
+                             terminal_tolerance: float) -> tuple[np.ndarray, int] | None:
+    """Describe a visible terminal ornament using the direction of its long core.
+
+    Same construction for all identities; only degree-one endpoints qualify.
+    Neither branch junctions nor broad interior curves can be discarded.
+    """
+    if terminal_run<=0 or terminal_tolerance<=0 or len(section)<9:
+        return None
+    points=section if at_start else section[::-1]
+    distances=np.insert(np.cumsum(np.linalg.norm(
+        np.diff(points,axis=0),axis=1)),0,0)
+    span=min(terminal_run,.28*distances[-1])
+    if span<3:
+        return None
+    trim=int(np.searchsorted(distances,span*.75,side="left"))
+    if trim<2 or trim>=len(points)-6:
+        return None
+    inner=points[trim:]
+    center=inner.mean(axis=0)
+    _,_,axis=np.linalg.svd(inner-center,full_matrices=False)
+    direction=axis[0]
+    anchor=points[-1]
+    original_tip=points[0]
+    fitted_tip=anchor+np.dot(original_tip-anchor,direction)*direction
+    if np.linalg.norm(fitted_tip-original_tip)>terminal_tolerance:
+        return None
+    if at_start:
+        controls=np.stack((fitted_tip,anchor))
+    else:
+        controls=np.stack((anchor,fitted_tip))
+    return controls,trim+1
+
+
 def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                    terminal_end: bool, max_deviation: float,
                    max_terminal_move: float, error_weight: float = 0.45,
-                   curve_cost: float = 1.5) -> list[Primitive]:
+                   curve_cost: float = 1.5,
+                   terminal_run: float = 0.0,
+                   terminal_tolerance: float = 0.0) -> list[Primitive]:
     """DP over every segment/primitive, complexity first, bounded fit error.
 
     The curve candidate has 1 additional fitted control point; a line is
@@ -123,13 +160,28 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
             free_start=start==0 and terminal_start
             free_end=end==n-1 and terminal_end
             a,b=_linear_coordinates(section,free_start,free_end,max_terminal_move)
-            attempts=[("line",np.stack((a,b)),1.)]
+            attempts=[("line",np.stack((a,b)),1.,0)]
             if end-start>=4:
-                attempts.append(("quadratic",_curve_controls(section,t),curve_cost))
-            for kind,controls,base_cost in attempts:
+                attempts.append(("quadratic",_curve_controls(section,t),curve_cost,0))
+            if free_start:
+                robust=_terminal_axis_candidate(section,True,terminal_run,terminal_tolerance)
+                if robust is not None:
+                    controls,count=robust
+                    attempts.append(("line",controls,1.07,count))
+            if free_end:
+                robust=_terminal_axis_candidate(section,False,terminal_run,terminal_tolerance)
+                if robust is not None:
+                    controls,count=robust
+                    attempts.append(("line",controls,1.07,-count))
+            for kind,controls,base_cost,terminal_count in attempts:
                 prediction=_evaluate(kind,controls,t)
                 errors=np.linalg.norm(prediction-section,axis=1)
                 peak=float(errors.max())
+                limits=np.full(len(section),max_deviation)
+                if terminal_count>0:
+                    limits[:terminal_count]=max(max_deviation,terminal_tolerance)
+                elif terminal_count<0:
+                    limits[terminal_count:]=max(max_deviation,terminal_tolerance)
                 if kind=="quadratic":
                     # Bézier handles may extend beyond the visible curve to
                     # represent a legitimate round bowl. Check dense evaluated
@@ -140,17 +192,18 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                         np.interp(dense,t,section[:,0]),
                         np.interp(dense,t,section[:,1])))
                     peak=max(peak,float(np.linalg.norm(evaluated-reference,axis=1).max()))
-                if peak>max_deviation+1e-9:
+                if (np.any(errors>limits+1e-9)
+                        or (terminal_count==0 and peak>max_deviation+1e-9)):
                     continue
                 # A long bowed stroke must remain a curve even when its
                 # straight chord barely falls inside the tolerance.
-                if kind=="line" and len(section)>=6:
+                if kind=="line" and terminal_count==0 and len(section)>=6:
                     chord=float(np.linalg.norm(section[-1]-section[0]))
                     length=float(np.linalg.norm(np.diff(section,axis=0),axis=1).sum())
                     if (chord>1e-10 and length>1.2*chord and
                             peak>.5*max_deviation):
                         continue
-                mean_square=float(np.mean((errors/max_deviation)**2))
+                mean_square=float(np.mean((errors/limits)**2))
                 cost=base_cost+error_weight*mean_square
                 total=best[si]+cost+_smooth_joint_penalty(points,start)
                 if total+1e-9<best[ei]:
