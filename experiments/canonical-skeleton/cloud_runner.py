@@ -101,6 +101,46 @@ def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
     image.save(output,optimize=True)
 
 
+def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict:
+    """One glyph, three stages; all centerlines derive from the exact scoring mask."""
+    glyph=engine.groups(tree)["u"]
+    image=engine.render(glyph,cfg["analysis_px"])
+    legacy=engine.legacy_canonical_skeleton_masks(image,cfg)
+    stages=engine.observer_skeleton_stages(image,cfg)
+    rows=(legacy,[x for x,_ in stages],[y for _,y in stages])
+    names=("Old: 112px thinning","18px optical thinning","18px + chain straightening")
+    font=ImageFont.load_default(size=16)
+    card_w,card_h=180,186
+    out=Image.new("RGB",(card_w*3,card_h*3),"white")
+    draw=ImageDraw.Draw(out)
+    for row,(name,series) in enumerate(zip(names,rows)):
+        for column,mask in enumerate(series):
+            x,y=column*card_w,row*card_h
+            level=(0.,1.2,3.5)[column] if row==0 else cfg["simplification_blurs"][column]
+            draw.text((x+8,y+8),name,fill="black",font=font)
+            draw.text((x+8,y+29),f"sigma {level:g} {'source' if row==0 else 'native'} px",
+                      fill="black")
+            pixels=Image.fromarray(np.where(mask,0,255).astype("uint8"),"L")
+            out.paste(pixels.resize((128,128),Image.Resampling.NEAREST).convert("RGB"),
+                      (x+26,y+47))
+            draw.rectangle((x+25,y+46,x+154,y+176),outline="#cccccc",width=1)
+            draw.rectangle((x,y,x+card_w-1,y+card_h-1),outline="#eeeeee",width=1)
+    out.save(output,optimize=True)
+    from skeleton_geometry import topology
+    return {
+        "glyph":"u",
+        "legacy_skeleton_pixels":[int(x.sum()) for x in legacy],
+        "observer_raw_pixels":[int(x.sum()) for x,_ in stages],
+        "observer_simplified_pixels":[int(y.sum()) for _,y in stages],
+        "pixel_changes_from_straightening":[int(np.count_nonzero(a!=b)) for a,b in stages],
+        "pre_post_topology_equal":[topology(a)==topology(b) for a,b in stages],
+        "blur_units":"legacy: analysis pixels; new: observer pixels",
+        "observer_px":cfg["skeleton_observer_px"],
+        "centerline_tolerance_native_px":cfg["skeleton_path_tolerance_native_px"],
+        "note":"Not a validated human feature-visibility model."
+    }
+
+
 def specimens(tree: ET.ElementTree, output: Path, sizes: list[int], phases: list[float]) -> None:
     glyphs=engine.groups(tree)
     for px in sizes:
@@ -200,6 +240,8 @@ def main(argv: list[str] | None = None) -> int:
                       "native":cfg["native_collision_threshold"]}},sort_keys=True))
     chart(tree,output/"chart.svg")
     canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
+    details=u_skeleton_diagnostic(tree,cfg,output/"u_skeleton_stages.png")
+    (output/"skeleton_diagnostics.json").write_text(json.dumps(details,indent=2)+"\n")
     canonical_skeleton_figure(before_tree,cfg,output/"canonical_focus_before.png",focus=True)
     canonical_skeleton_figure(tree,cfg,output/"canonical_focus_after.png",focus=True)
     specimens(tree,output,cfg["native_sizes"],cfg["native_phases"])
