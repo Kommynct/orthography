@@ -185,6 +185,20 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
                          skeleton_geometry.topology(reduced))
 
 
+    def test_terminal_squiggle_replaced_with_coherent_axis(self):
+        import skeleton_geometry
+        chain=[(y,20+offset) for y,offset in
+               zip(range(8,27),[0,-1,2,3,2,1,0,-1,0,1,0,-1,0,1,0,0,0,0,0])]
+        chain += [(27+i,20) for i in range(17)]
+        degree={chain[0]:1,chain[-1]:2}
+        original=np.asarray(chain,dtype=float)
+        result=skeleton_geometry._straighten_terminal_wiggle(
+            original,chain,degree,maximum_deviation=4.,maximum_run=22.)
+        self.assertLess(float(np.ptp(result[:13,1])),
+                        float(np.ptp(original[:13,1])))
+        np.testing.assert_array_equal(result[17:],original[17:])
+
+
     def test_short_terminal_spur_removed_without_losing_main_branch(self):
         import skeleton_geometry
         trunk=np.zeros((64,64),dtype=bool)
