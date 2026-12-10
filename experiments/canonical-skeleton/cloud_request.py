@@ -45,6 +45,8 @@ def parse_request(path: Path = REQUEST) -> dict:
         raise ValueError("target must be one known identity or null")
     if data["resume_from"] is not None and not valid_id(data["resume_from"]):
         raise ValueError("invalid prior candidate id")
+    if data["resume_from"] == data["id"]:
+        raise ValueError("request cannot resume its own result")
     if type(data["max_evals"]) is not int or type(data["max_changes"]) is not int:
         raise ValueError("bounded work controls must be integers")
     if data["kind"] == "smoke":
@@ -53,6 +55,8 @@ def parse_request(path: Path = REQUEST) -> dict:
     elif not (1 <= data["max_evals"] <= 8 and 1 <= data["max_changes"] <= 2
               and data["max_changes"] <= data["max_evals"]):
         raise ValueError("optimization exceeds explicitly capped run limits")
+    if data["kind"] == "optimize" and data["target"] is not None and data["target"] in "123":
+        raise ValueError("approved baseline digits 1/2/3 are locked")
     return data
 
 

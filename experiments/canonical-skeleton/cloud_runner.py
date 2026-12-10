@@ -110,26 +110,30 @@ def main(argv: list[str] | None = None) -> int:
     if request["kind"]=="smoke":
         if engine.main(["verify"]) != 0:
             raise RuntimeError("baseline verification failed")
-        subprocess.run([sys.executable,"-m","unittest","-q",
-                        "test_cloud_request",
-                        "test_engine.BaselineTests.test_integrity",
-                        "test_engine.BaselineTests.test_only_approved_baseline_changes",
-                        "test_engine.SimilarityTests.test_known_w_z_regression"],
-                       cwd=HERE,check=True,timeout=120,
+        subprocess.run([sys.executable,"-m","unittest","discover","-s",str(HERE),
+                        "-p","test_*.py","-q"],
+                       cwd=HERE,check=True,timeout=240,
                        env={**os.environ,"OPENBLAS_NUM_THREADS":"1",
                             "OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1"})
         tree=engine.load_svg(source)
         status="smoke_pass"
         result={"status":status,"human_validated":False,"accepted_steps":[],
-                "attempts":[],"notes":"Unit tests only, no optimization performed."}
+                "attempts":[],"notes":"Full unit suite (including transactional fixture), no optimization request executed."}
     else:
         tree=engine.load_svg(source)
-        result=engine.run(tree,cfg,request["target"],request["seed"],
-                          request["max_evals"],request["max_changes"],output)
-        provisional=output/"provisional.svg"
-        if provisional.is_file():
-            tree=engine.load_svg(provisional)
-        status=result["status"]
+        try:
+            result=engine.run(tree,cfg,request["target"],request["seed"],
+                              request["max_evals"],request["max_changes"],output)
+            provisional=output/"provisional.svg"
+            if provisional.is_file():
+                tree=engine.load_svg(provisional)
+            status=result["status"]
+        except (engine.InvalidGeometry, ValueError, FloatingPointError) as exc:
+            # Preserve source-aligned failure evidence instead of losing the whole run.
+            status="engine_error"
+            result={"status":status,"human_validated":False,
+                    "accepted_steps":[],"attempts":[{"outcome":"invalid","reason":str(exc)}]}
+            (output/"report.json").write_text(json.dumps(result,indent=2)+"\n")
     engine.verify_identity(tree,engine.load_svg(approved))
     tree.write(candidate,encoding="utf-8",xml_declaration=True)
     # Keep all 630 pair diagnostics in every execution; machine heuristics only.
@@ -165,10 +169,14 @@ def main(argv: list[str] | None = None) -> int:
         "initial":result.get("original"),"final":result.get("final"),
         "failures":[a for a in result["attempts"] if a.get("outcome")!="improved"][-16:]},
         indent=2)+"\n")
-    outputs={p.name:filehash(p) for p in sorted(output.iterdir()) if p.is_file()}
+    files=[p for p in sorted(output.iterdir()) if p.is_file()]
+    if len(files)>32 or sum(p.stat().st_size for p in files)>6*1024*1024:
+        raise ValueError("bounded evidence limit exceeded (32 files / 6 MiB)")
+    outputs={p.name:filehash(p) for p in files}
     manifest["outputs_sha256"]=outputs
     (output/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
-    return 0 if status in ("smoke_pass","provisional_screen_pass") else 3
+    return (0 if status in ("smoke_pass","provisional_screen_pass")
+            else 2 if status=="engine_error" else 3)
 
 
 if __name__=="__main__":

@@ -1,5 +1,8 @@
 # Experimental canonical-skeleton orthography engine
 
+**Current operation: GitHub-only.** Use the public repository's experiment-branch Actions workflow through ChatGPT + the GitHub connector. The historical NixOS/local instructions below document a fallback implementation; **they are not required and must not be assigned to the owner**. No paid runners, desktop execution, scheduled retries, or changes to research qualification.
+
+
 **Isolation:** This experiment does not modify or qualify the accepted `Kommynct/orthography` research inventory. The research `AGENTS.md`, `PROJECT_STATE.md`, `docs/CONTRACT.md`, `ci/research_state.json`, `ci/protocols/acceptance-v1.json`, reserves, and negative fixtures remain authoritative for the main project. The owner separately authorized *this isolated branch* to develop generator code without lifting the main Phase186 stop.
 
 ## Verified source
@@ -69,7 +72,7 @@ For an explicit free-hosted request in a public repository, ChatGPT can use the 
 
 Execution installs a 17-package hash-locked CPython 3.13 wheel subset (from the verified research lock; excludes PyTorch) on standard ubuntu-24.04, with a 9-minute job timeout, serial concurrency and no retry/schedule. Python runs no per-proposal LLM calls. Output is written only to experiments/canonical-skeleton/results/cloud/runs/ID on the experiment branch and is retrievable through the GitHub connector. It includes summary.json, manifest.json with exact source commit/hashes/runtime, all_pairs.json, candidate.svg, chart.svg/chart.png, and native/blur/phase PNG specimens. Reports remain provisional: human_validated=false; partial improvements and complete failures are never research admission. Unsuccessful requests return a nonzero job status even if the complete evidence was published.
 
-The owner made the repository public on 2026-12-10. Standard ubuntu-24.04 hosted runners are documented as free in public repositories; no billed or larger runner is used. Never switch to private hosted execution, a paid runner, artifact billing, or a self-hosted owner worker. Keep the request commit explicit.
+The owner made the repository public on 2026-12-10. Standard ubuntu-24.04 hosted runners are documented as free in public repositories; no billed or larger runner is used. Never switch to private hosted execution, a paid runner, artifact billing, or a self-hosted owner worker. Keep the request commit explicit. Request validation refuses locked digits 1/2/3, duplicate run IDs, self-resume, stale source, and mixed code+request commits. Non-qualifying optimizer errors are archived with their failure reason if rendering remains possible. Each run is capped at 32 generated files / 6 MiB to protect experiment-only Git storage.
 
 **Cloud verification (2026-12-10):** smoke request `smoke-public-20261210-01`, request commit `fc152239433b3056f24b049085ac222ae7932c60`, Actions run `48643345013`, evidence commit `71106de3dae3bdadcbdee4713629ee16993e9936`. The public standard-runner job succeeded: 14 selected tests, baseline SHA/provenance, Python 3.13.5 + pinned Cairo/NumPy/SciPy/skimage stack, 630 complete pair scores, 36-glyph editable SVG and labeled SVG/PNG chart, native 14/18/24 px with three phases and blur comparisons. Exactly 24 evidence files were pushed to `results/cloud/runs/smoke-public-20261210-01/`. Machine screening flagged nine pairs at threshold 0.74; worst `i/z` 0.881445, `m/0` 0.877869. No optimization proposals or accepted glyph modifications occurred.
 
