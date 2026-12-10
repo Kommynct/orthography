@@ -553,10 +553,11 @@ def assess_focused_transaction(before: dict[str, float], after: dict[str, float]
 
 
 def candidate_rank(attempt: dict) -> tuple:
-    """Prefer meaningful selected-pair gains, never first-acceptable wins."""
+    """First reduce measured collisions, then improve reviewed unflagged risks."""
     assessment = attempt["assessment"]
-    return (assessment["focus_improvement"],
+    return (-attempt["new_collision_count"],
             assessment["collision_excess_reduction"],
+            assessment["focus_improvement"],
             -attempt["contour_preservation"]["max_native_pixel_change"],
             -attempt["trial"])
 
@@ -682,7 +683,9 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
         svg=ET.tostring(tree.getroot(),encoding="utf-8",xml_declaration=True)
         (out/"provisional.svg").write_bytes(svg)
     report={"status":"provisional_screen_pass" if final["collision_count"]==0
-            else ("partial_improvement" if completed else "no_improvement"),
+            else ("partial_improvement" if completed and
+                  final["collision_excess"] < original["collision_excess"]
+                  else "review_only_improvement" if completed else "no_improvement"),
             "human_validated":False,"original":original,"final":final,
             "review_pairs":cfg.get("review_pairs",[]),
             "review_pair_changes":{p:{"before":original_pairs[p],
