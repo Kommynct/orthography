@@ -91,8 +91,10 @@ def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
     dy = amp * (1 if rng.randrange(2) else -1)
 
     def warp(x: float, y: float) -> tuple[float, float]:
-        weight = math.exp(-0.5 * (((x-anchor[0])/rx)**2 + ((y-anchor[1])/ry)**2))
-        return (x + dx*weight, y + dy*weight)
+        # Separable monotone warp preserves straight horizontal/vertical edges.
+        wx = math.exp(-0.5 * ((x-anchor[0])/rx)**2)
+        wy = math.exp(-0.5 * ((y-anchor[1])/ry)**2)
+        return (x + dx*wx, y + dy*wy)
 
     for element, commands in zip(paths, parsed):
         updated = []
