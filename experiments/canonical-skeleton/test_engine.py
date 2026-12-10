@@ -1,0 +1,123 @@
+from __future__ import annotations
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import numpy as np
+from scipy import ndimage as ndi
+
+import engine
+
+C = json.loads((engine.HERE/'config.json').read_text())
+
+
+def glyph(paths):
+    g=ET.Element(engine.Q('g'), {'data-label':'fixture'})
+    for d,w in paths:
+        ET.SubElement(g,engine.Q('path'),{'d':d,'fill':'none','stroke':'#111111','stroke-width':str(w),'stroke-linecap':'round','stroke-linejoin':'round'})
+    return g
+
+
+class BaselineTests(unittest.TestCase):
+    def test_integrity(self):
+        self.assertEqual(engine.main(['verify']),0)
+
+    def test_all_pairs_and_reproducible(self):
+        base=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        sig=engine.signatures(base,C)
+        pairs=engine.pair_scores(sig,C)
+        self.assertEqual(len(pairs),630)
+        self.assertEqual(pairs,engine.pair_scores(sig,C))
+        self.assertGreater(max(pairs.values()),.76)
+        self.assertLessEqual(max(pairs.values()),1)
+
+    def test_only_approved_baseline_changes(self):
+        old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_original.svg.gz')
+        new=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        before=engine.groups(old);after=engine.groups(new)
+        for c in engine.CHARS:
+            self.assertEqual(ET.tostring(before[c])==ET.tostring(after[c]),c not in '123')
+        self.assertEqual(len(after['1'].findall(engine.Q('circle'))),1)
+        self.assertEqual(len(after['2'].findall(engine.Q('circle'))),2)
+        self.assertEqual(sum(el.get('d','').count('M') for el in after['3']),3)
+
+
+class SimilarityTests(unittest.TestCase):
+    def test_exact_mirror_and_rotation_clones(self):
+        a=np.zeros((80,80),dtype=np.float32)
+        a[18:62,21:26]=1
+        a[55:61,26:56]=1
+        candidates=[a,np.fliplr(a),np.flipud(a),np.rot90(a),np.rot90(a,2)]
+        ref=engine.describe(a,C)
+        for b in candidates:
+            self.assertGreater(engine.similarity(ref,engine.describe(b,C),C),.96)
+
+    def test_scaled_clone(self):
+        a=np.zeros((80,80),dtype=np.float32)
+        a[15:65,17:22]=1
+        a[54:60,20:60]=1
+        b=ndi.zoom(a,(1.07,.92),order=1)
+        self.assertGreater(engine.similarity(engine.describe(a,C),engine.describe(b,C),C),.86)
+
+    def test_tiny_decorative_change_does_not_make_distinct_identity(self):
+        a=np.zeros((88,88),dtype=np.float32)
+        a[12:72,32:37]=1
+        b=a.copy()
+        b[13:16,37:40]=1
+        self.assertGreater(engine.similarity(engine.describe(a,C),engine.describe(b,C),C),C['collision_threshold'])
+
+    def test_known_w_v_regression(self):
+        w=glyph([('M101 552 Q132 417 165 282 Q187 193 198 193 Q209 193 231 282 Q264 417 295 552',48)])
+        v=glyph([('M74 567 C102 320 159 102 197 -25 C235 109 293 330 324 567',51)])
+        score=engine.similarity(engine.describe(engine.render(w),C),engine.describe(engine.render(v),C),C)
+        self.assertGreater(score,C['collision_threshold'])
+
+    def test_known_w_z_regression(self):
+        w=glyph([('M89 368 C43 482 129 566 208 451 C275 583 353 476 307 376 C278 308 197 288 173 201',51),('M173 201 Q130 105 218 4',49.98)])
+        z=glyph([('M80 577 L324 577 L324 345 L171 345 L171 103 Q172 36 314 -24',51)])
+        score=engine.similarity(engine.describe(engine.render(w),C),engine.describe(engine.render(z),C),C)
+        self.assertGreater(score,C['collision_threshold'])
+
+
+class TransactionTests(unittest.TestCase):
+    def test_no_identity_reassignment_or_case_change(self):
+        old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        trial=engine.replace_glyph(old,'w',['M80 500 L200 100 L310 500'],38)
+        engine.verify_identity(trial,old)
+        a=engine.groups(old); b=engine.groups(trial)
+        self.assertEqual([c for c in engine.CHARS if ET.tostring(a[c])!=ET.tostring(b[c])],['w'])
+
+    def test_blank_input_rejected(self):
+        old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        g=engine.groups(old)['w']
+        for child in list(g):g.remove(child)
+        with self.assertRaises(engine.InvalidGeometry):engine.render(g)
+
+    def test_locked_glyphs_and_bounded_failure(self):
+        old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(engine.InvalidGeometry):
+                engine.run(old,C,'3',10,1,1,Path(d))
+            self.assertFalse((Path(d)/'provisional.svg').exists())
+
+    def test_one_change_attempt_preserves_others(self):
+        old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        with tempfile.TemporaryDirectory() as d:
+            report=engine.run(old,C,'i',12,4,1,Path(d))
+            self.assertLessEqual(len(report['attempts']),4)
+            self.assertLessEqual(len(report['accepted_steps']),1)
+            self.assertFalse(report['human_validated'])
+            candidate=Path(d)/'provisional.svg'
+            if candidate.exists():
+                t=engine.load_svg(candidate)
+                engine.verify_identity(t,old)
+                a=engine.groups(old); b=engine.groups(t)
+                self.assertEqual([c for c in engine.CHARS if ET.tostring(a[c])!=ET.tostring(b[c])],['i'])
+                self.assertLess(report['final']['collision_excess'],report['original']['collision_excess'])
+
+
+if __name__=='__main__':
+    unittest.main()

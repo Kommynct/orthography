@@ -1,0 +1,489 @@
+"""Isolated, local-only geometry screening. Provisional diagnostic, not human validation."""
+from __future__ import annotations
+
+import argparse
+import copy
+import gzip
+import hashlib
+import io
+import itertools
+import json
+import math
+import random
+import sys
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import cairosvg
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+from skimage.morphology import skeletonize
+
+HERE = Path(__file__).resolve().parent
+NS = "http://www.w3.org/2000/svg"
+Q = lambda name: f"{{{NS}}}{name}"
+CHARS = "abcdefghijklmnopqrstuvwxyz0123456789"
+FILL = "#111111"
+
+
+class InvalidGeometry(ValueError):
+    pass
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def load_svg(path: Path) -> ET.ElementTree:
+    raw = gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
+    root = ET.fromstring(raw)
+    return ET.ElementTree(root)
+
+
+def groups(tree: ET.ElementTree) -> dict[str, ET.Element]:
+    out = {}
+    for g in tree.getroot().findall(f".//{Q('defs')}/{Q('g')}"):
+        c = g.get("data-label")
+        if c is not None:
+            if c in out:
+                raise InvalidGeometry(f"duplicate label {c}")
+            out[c] = g
+    if "".join(out) != CHARS:
+        raise InvalidGeometry("expected exactly 36 ordered a-z/0-9 identities")
+    return out
+
+
+def verify_identity(tree: ET.ElementTree, reference: ET.ElementTree) -> None:
+    orig = groups(reference)
+    latest = groups(tree)
+    for c in CHARS:
+        for attr in ("id", "data-label", "data-storage-key", "data-equal-advance"):
+            if latest[c].get(attr) != orig[c].get(attr):
+                raise InvalidGeometry(f"identity or advance changed for {c}")
+    original_case = [ET.tostring(g) for g in reference.getroot().findall(f".//{Q('defs')}/{Q('g')}") if g.get("data-upper-label")]
+    candidate_case = [ET.tostring(g) for g in tree.getroot().findall(f".//{Q('defs')}/{Q('g')}") if g.get("data-upper-label")]
+    if len(original_case) != 26 or candidate_case != original_case:
+        raise InvalidGeometry("capitalization definitions changed")
+
+
+def render(g: ET.Element, body_px: int = 120, phase: float = 0.0) -> np.ndarray:
+    """Rasterize a glyph alone; glyph coordinates remain in its source 400x740 cell."""
+    w = max(1, round(body_px * 400 / 600))
+    h = max(1, round(body_px * 740 / 600))
+    root = ET.Element(Q("svg"), {"viewBox": "0 0 400 740", "width": str(w), "height": str(h)})
+    layer = ET.SubElement(root, Q("g"), {"transform": f"translate({phase*400/w:.5f} {680+phase*740/h:.5f}) scale(1 -1)"})
+    for child in g:
+        layer.append(copy.deepcopy(child))
+    png = cairosvg.svg2png(bytestring=ET.tostring(root), output_width=w, output_height=h)
+    alpha = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"), dtype=np.uint8)[:, :, 3]
+    if alpha.max() < 32:
+        raise InvalidGeometry(f"empty raster: {g.get('data-label')}")
+    return alpha.astype(np.float32) / 255.0
+
+
+def center_shape(mask: np.ndarray, canvas: int, occupied: int) -> np.ndarray:
+    foreground = np.argwhere(mask > 0.18)
+    if len(foreground) < 2:
+        raise InvalidGeometry("vanishing after simplification")
+    low = foreground.min(axis=0)
+    high = foreground.max(axis=0) + 1
+    clip = mask[low[0]:high[0], low[1]:high[1]]
+    h, w = clip.shape
+    scale = min(occupied / h, occupied / w)
+    new_size = (max(1, round(w * scale)), max(1, round(h * scale)))
+    im = Image.fromarray(np.clip(clip * 255, 0, 255).astype(np.uint8))
+    im = im.resize(new_size, Image.Resampling.BILINEAR)
+    out = np.zeros((canvas, canvas), dtype=np.float32)
+    ny, nx = new_size[1], new_size[0]
+    oy, ox = (canvas - ny) // 2, (canvas - nx) // 2
+    out[oy:oy + ny, ox:ox + nx] = np.asarray(im, dtype=np.float32) / 255.0
+    return out
+
+
+def variants(array: np.ndarray, reflect: bool, rotate: bool, scales: tuple[float, ...]):
+    for flip in ((False, True) if reflect else (False,)):
+        v = np.fliplr(array) if flip else array
+        for rot in ((0, 1, 2, 3) if rotate else (0,)):
+            vr = np.rot90(v, rot)
+            for sx in scales:
+                for sy in scales:
+                    if sx == sy == 1:
+                        yield vr
+                        continue
+                    z = ndi.zoom(vr, (sy, sx), order=1)
+                    r = np.zeros_like(array)
+                    h, w = z.shape
+                    h = min(h, r.shape[0]); w = min(w, r.shape[1])
+                    dy = max(0, (z.shape[0] - h) // 2)
+                    dx = max(0, (z.shape[1] - w) // 2)
+                    r[(r.shape[0]-h)//2:(r.shape[0]+h)//2,
+                      (r.shape[1]-w)//2:(r.shape[1]+w)//2] = z[dy:dy+h, dx:dx+w]
+                    yield r
+
+
+def describe(mask: np.ndarray, cfg: dict) -> dict:
+    canvas = cfg["canonical_canvas"]
+    originals = []
+    families = []
+    pixel_counts = []
+    for blur in cfg["simplification_blurs"]:
+        # Incremental blur erases incidental bends/details before thinning.
+        base = ndi.gaussian_filter(mask, blur) if blur else mask
+        binary = center_shape((base > cfg["threshold"]).astype(np.float32), canvas, canvas - 16) > 0.5
+        skeleton = skeletonize(binary)
+        if not skeleton.any():
+            raise InvalidGeometry("empty canonical skeleton")
+        arr = skeleton.astype(np.float32)
+        pixel_counts.append(int(skeleton.sum()))
+        reference = ndi.gaussian_filter(arr, cfg["skeleton_softness"]).ravel()
+        reference /= max(1e-10, np.linalg.norm(reference))
+        originals.append(reference)
+        transformed=[]
+        for v in variants(arr, cfg["reflect_invariant"], cfg["rotate_invariant"], tuple(cfg["scale_factors"])):
+            item=ndi.gaussian_filter(v, cfg["skeleton_softness"]).ravel()
+            item /= max(1e-10, np.linalg.norm(item))
+            transformed.append(item)
+        families.append(np.stack(transformed).astype(np.float32))
+    return {"original": originals, "variants": families, "pixels": pixel_counts}
+
+
+def similarity(a: dict, b: dict, cfg: dict) -> float:
+    """Maximum coarse resemblance across scales, reflections and rotations."""
+    value=0.0
+    for a0,av,b0,bv in zip(a["original"],a["variants"],b["original"],b["variants"]):
+        value=max(value,float(np.max(bv@a0)),float(np.max(av@b0)))
+    return min(1.0,value)
+
+
+def signatures(tree: ET.ElementTree, cfg: dict) -> dict:
+    return {c: describe(render(g, cfg["analysis_px"]), cfg) for c, g in groups(tree).items()}
+
+
+def pair_scores(sig: dict, cfg: dict) -> dict[str, float]:
+    return {a+b: similarity(sig[a], sig[b], cfg) for a, b in itertools.combinations(CHARS, 2)}
+
+
+def native_descriptor(g: ET.Element, cfg: dict) -> list[np.ndarray]:
+    """Native target-pixel rasters; no normalized shape alignment or font oracle."""
+    desc=[]
+    for px in cfg["native_sizes"]:
+        for phase in cfg["native_phases"]:
+            im=ndi.gaussian_filter(render(g, px, phase), cfg["native_blur"])
+            v=im.ravel()
+            v=v/max(1e-10,np.linalg.norm(v))
+            desc.append(v)
+    return desc
+
+
+def native_similarity(a: list[np.ndarray], b: list[np.ndarray]) -> float:
+    return float(max(np.vdot(x,y) for x,y in zip(a,b)))
+
+
+def native_signatures(tree: ET.ElementTree, cfg: dict) -> dict:
+    return {c:native_descriptor(g,cfg) for c,g in groups(tree).items()}
+
+
+def composite_pairs(structural: dict, native: dict, cfg: dict) -> dict:
+    ratio=cfg["collision_threshold"]/cfg["native_collision_threshold"]
+    return {pair:max(structural[pair], native[pair]*ratio) for pair in structural}
+
+def global_metrics(pairs: dict[str, float], cfg: dict) -> dict:
+    limit = cfg["collision_threshold"]
+    ranked = sorted(pairs.items(), key=lambda x: x[1], reverse=True)
+    return {"worst": [ranked[0][0], round(ranked[0][1], 6)],
+            "collision_count": sum(s >= limit for s in pairs.values()),
+            "collision_excess": round(sum(max(0, s-limit)**2 for s in pairs.values()), 7),
+            "top": [[a, round(v, 6)] for a, v in ranked[:30]],
+            "threshold": limit}
+
+
+def graph_paths(mask: np.ndarray, prune: int) -> tuple[list[list[tuple[int,int]]], np.ndarray]:
+    solid = mask > 0.45
+    skeleton = skeletonize(solid)
+    if not skeleton.any():
+        raise InvalidGeometry("skeletonization lost all ink")
+    # Eliminate only terminal spurs, not cycles and internal branches.
+    def neighbors(p, sk):
+        y,x = p
+        return [(j,i) for j in range(max(0,y-1),min(sk.shape[0],y+2))
+                      for i in range(max(0,x-1),min(sk.shape[1],x+2))
+                      if (j,i)!=p and sk[j,i]]
+    for _ in range(prune):
+        dead = []
+        for iy,ix in np.argwhere(skeleton):
+            if len(neighbors((int(iy),int(ix)), skeleton))==1:
+                dead.append((int(iy),int(ix)))
+        if not dead:
+            break
+        for p in dead: skeleton[p] = False
+    coords=[tuple(int(v) for v in p) for p in np.argwhere(skeleton)]
+    active=set(coords)
+    if not active:
+        raise InvalidGeometry("spur removal destroyed skeleton")
+    def adj(p):
+        y,x=p
+        return sorted((j,i) for j in range(y-1,y+2) for i in range(x-1,x+2)
+                      if (j,i)!=p and (j,i) in active)
+    degree={p:len(adj(p)) for p in active}
+    nodes={p for p in active if degree[p]!=2}
+    if not nodes: nodes.add(min(active))
+    visited=set()
+    result=[]
+    def edge(a,b): return tuple(sorted((a,b)))
+    for start in sorted(nodes):
+        for nxt in adj(start):
+            if edge(start,nxt) in visited: continue
+            path=[start,nxt]; visited.add(edge(start,nxt)); prev,cur=start,nxt
+            for _ in range(len(active)+1):
+                if cur in nodes and cur!=start: break
+                choices=[p for p in adj(cur) if p!=prev and edge(cur,p) not in visited]
+                if not choices: break
+                new=choices[0]
+                visited.add(edge(cur,new)); path.append(new)
+                prev,cur=cur,new
+                if cur==start: break
+            if len(path)>2:
+                result.append(path)
+    # Extract cycles not reached from junctions.
+    for start in sorted(active):
+        for nxt in adj(start):
+            if edge(start,nxt) in visited: continue
+            path=[start,nxt]; visited.add(edge(start,nxt));prev,cur=start,nxt
+            for _ in range(len(active)+1):
+                choices=[p for p in adj(cur) if p!=prev and edge(cur,p) not in visited]
+                if not choices: break
+                new=choices[0]; visited.add(edge(cur,new));path.append(new);prev,cur=cur,new
+                if cur==start: break
+            if len(path)>2: result.append(path)
+    if not result: raise InvalidGeometry("no centerline segments extracted")
+    return result, ndi.distance_transform_edt(solid)
+
+
+def point_line_distance(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    v = b - a
+    if np.linalg.norm(v) < 1e-9:
+        return np.linalg.norm(p-a, axis=1)
+    return np.abs(v[0]*(p-a)[:,1]-v[1]*(p-a)[:,0]) / np.linalg.norm(v)
+
+
+def rdp(points: np.ndarray, tol: float) -> np.ndarray:
+    if len(points) <= 2: return points
+    distances = point_line_distance(points[1:-1],points[0],points[-1])
+    idx = int(np.argmax(distances))+1
+    if distances[idx-1] <= tol: return points[[0,-1]]
+    return np.vstack((rdp(points[:idx+1],tol)[:-1],rdp(points[idx:],tol)))
+
+
+def controls(points: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+    d = np.linalg.norm(np.diff(points,axis=0),axis=1)
+    t=np.insert(np.cumsum(d),0,0)
+    if t[-1] <= 1e-6: raise InvalidGeometry("degenerate centerline")
+    t/=t[-1]
+    a=3*(1-t)**2*t
+    b=3*(1-t)*t**2
+    rhs=points - ((1-t)**3)[:,None]*points[0] - (t**3)[:,None]*points[-1]
+    m=np.stack((a,b),axis=1)
+    ctrl=np.linalg.lstsq(m,rhs,rcond=None)[0]
+    fit=((1-t)**3)[:,None]*points[0]+a[:,None]*ctrl[0]+b[:,None]*ctrl[1]+(t**3)[:,None]*points[-1]
+    return ctrl[0], ctrl[1], float(np.max(np.linalg.norm(fit-points,axis=1)))
+
+
+def svg_commands(points: np.ndarray, tol: float, depth: int=0) -> tuple[str,int]:
+    if len(points)<2: raise InvalidGeometry("zero length segment")
+    if np.max(point_line_distance(points, points[0], points[-1])) <= tol:
+        x,y=points[-1]; return f"L{x:.2f} {y:.2f}",1
+    if depth < 12 and len(points)>3:
+        a,b,err=controls(points)
+        if err <= tol:
+            x,y=a; u,v=b; px,py=points[-1]
+            return f"C{x:.2f} {y:.2f} {u:.2f} {v:.2f} {px:.2f} {py:.2f}",1
+        cut=max(2,min(len(points)-2,len(points)//2))
+        s,n=svg_commands(points[:cut+1],tol,depth+1)
+        q,m=svg_commands(points[cut:],tol,depth+1)
+        return s+' '+q,n+m
+    commands=[]
+    for x,y in points[1:]: commands.append(f"L{x:.2f} {y:.2f}")
+    return ' '.join(commands),len(commands)
+
+
+def synthesize(original: np.ndarray, rng: random.Random, cfg: dict, attempt: int) -> tuple[list[str], float, int]:
+    paths,edt=graph_paths(original,cfg["max_spur_prune"] if attempt%5==4 else 0)
+    height,width=original.shape
+    sampled=[np.asarray([(x*400/width,680-y*740/height) for y,x in p],dtype=float) for p in paths]
+    # Free graph-edge deformation; no glyph templates, fixed motifs, or Latin seeds.
+    strength=cfg["perturbation"]*(attempt%5)/4
+    if strength:
+        for i,p in enumerate(sampled):
+            if len(p)<3: continue
+            delta=np.asarray([(rng.uniform(-strength,strength), rng.uniform(-strength,strength)) for _ in range(4)])
+            t=np.linspace(0,1,len(p))
+            tt=np.linspace(0,1,4)
+            p[:,0]+=np.interp(t,tt,delta[:,0])
+            p[:,1]+=np.interp(t,tt,delta[:,1])
+    tol=cfg["fit_tolerances"][attempt%len(cfg["fit_tolerances"])]
+    out=[]; segments=0
+    distances=[]
+    for path,p in zip(paths,sampled):
+        if len(p)<2: continue
+        # A redundant short spur is allowed to disappear, but only when later screen passes.
+        if attempt%7==6 and np.linalg.norm(p[-1]-p[0]) < tol*4: continue
+        simpler=rdp(p,tol/2)
+        x,y=simpler[0]
+        tail,n=svg_commands(simpler,tol)
+        segments+=n
+        out.append(f"M{x:.2f} {y:.2f} {tail}")
+        distances.extend(float(edt[iy,ix]) for iy,ix in path)
+    if not out: raise InvalidGeometry("all segments vanished")
+    diameter=2*np.median(distances)*(400/width)
+    width_units=max(cfg["min_stroke"],min(cfg["max_stroke"],diameter))
+    return out,float(width_units),segments
+
+
+def replace_glyph(tree: ET.ElementTree, c: str, commands: list[str], width: float) -> ET.ElementTree:
+    t=copy.deepcopy(tree)
+    g=groups(t)[c]
+    for child in list(g): g.remove(child)
+    for d in commands:
+        ET.SubElement(g,Q('path'),{"d":d,"fill":"none","stroke":FILL,
+                                   "stroke-width":f"{width:.2f}","stroke-linecap":"round",
+                                   "stroke-linejoin":"round", "data-auto-skeleton":"1"})
+    return t
+
+
+def estimate_complexity(g: ET.Element) -> int:
+    return sum(sum(1 for c in child.get('d','') if c in 'MLQCZ') for child in g)
+
+
+def audit(tree: ET.ElementTree, cfg: dict) -> dict:
+    sig=signatures(tree,cfg)
+    structure=pair_scores(sig,cfg)
+    native=native_signatures(tree,cfg)
+    native_pairs={a+b:native_similarity(native[a],native[b]) for a,b in itertools.combinations(CHARS,2)}
+    composite=composite_pairs(structure,native_pairs,cfg)
+    return {'composite':global_metrics(composite,cfg),
+            'structural':global_metrics(structure,cfg),
+            'native':global_metrics(native_pairs,{'collision_threshold':cfg['native_collision_threshold']})}
+
+
+
+def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals: int, max_changes: int, out: Path) -> dict:
+    reference=load_svg(HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+    verify_identity(tree,reference)
+    rng=random.Random(seed)
+    sig=signatures(tree,cfg)
+    native=native_signatures(tree,cfg)
+    structural=pair_scores(sig,cfg)
+    native_pairs={a+b:native_similarity(native[a],native[b]) for a,b in itertools.combinations(CHARS,2)}
+    pairs=composite_pairs(structural,native_pairs,cfg)
+    original=global_metrics(pairs,cfg)
+    attempts=[]; completed=[]
+    for i in range(max_evals):
+        current=global_metrics(pairs,cfg)
+        if current["collision_count"]==0: break
+        choices=current["top"][:cfg["focus_pairs"]]
+        unlocked=[v for pair,_ in choices for v in pair if v not in cfg["locked_glyphs"]]
+        if target is not None and target in cfg["locked_glyphs"]:
+            raise InvalidGeometry(f"locked glyph {target} cannot be modified")
+        if not unlocked:
+            attempts.append({'trial':i,'outcome':'blocked','reason':'top collisions involve only locked glyphs'})
+            break
+        label=target or unlocked[i%len(unlocked)]
+        if label not in CHARS: raise ValueError("target not in 36-character inventory")
+        old=groups(tree)[label]
+        try:
+            vec,width,segments=synthesize(render(old,cfg["analysis_px"]),rng,cfg,i)
+            trial=replace_glyph(tree,label,vec,width)
+            changed=groups(trial)[label]
+            new_sig=describe(render(changed,cfg["analysis_px"]),cfg)
+            new_native=native_descriptor(changed,cfg)
+            fidelity=similarity(new_sig,sig[label],cfg)
+            source_ink=float(render(old,14).sum())
+            output_ink=float(render(changed,14).sum())
+            ink_ratio=output_ink/max(source_ink,1e-8)
+            if fidelity < cfg['min_source_fidelity']:
+                raise InvalidGeometry(f"source fidelity {fidelity:.3f} below provisional floor")
+            if not cfg['min_ink_ratio'] <= ink_ratio <= cfg['max_ink_ratio']:
+                raise InvalidGeometry(f"ink ratio {ink_ratio:.3f} outside provisional range")
+            revised={k:similarity(new_sig,sig[k],cfg) for k in CHARS if k!=label}
+            revised_native={k:native_similarity(new_native,native[k]) for k in CHARS if k!=label}
+            next_pairs=pairs.copy()
+            for k,v in revised.items():
+                key=''.join(sorted((label,k),key=CHARS.index))
+                next_pairs[key]=max(v,revised_native[k]*(cfg['collision_threshold']/cfg['native_collision_threshold']))
+            next_metrics=global_metrics(next_pairs,cfg)
+            # Require non-regression in the global collision excess and worst pair.
+            improvement=next_metrics['collision_excess'] < current['collision_excess']-cfg['min_improvement']
+            if improvement and next_metrics['worst'][1] <= current['worst'][1]+cfg['max_worst_regression']:
+                tree=trial; sig[label]=new_sig; native[label]=new_native; pairs=next_pairs
+                completed.append({'trial':i,'label':label,'complexity':segments,'metrics':next_metrics})
+                outcome='improved'
+            else:
+                outcome='rejected'
+            attempts.append({'trial':i,'label':label,'outcome':outcome,'new_worst':next_metrics['worst'],
+                             'new_collision_excess':next_metrics['collision_excess'], 'segments':segments})
+        except (InvalidGeometry,ValueError, FloatingPointError) as exc:
+            attempts.append({'trial':i,'label':label,'outcome':'invalid','reason':str(exc)})
+        if len(completed)>=max_changes: break
+    final=global_metrics(pairs,cfg)
+    out.mkdir(parents=True,exist_ok=True)
+    if completed:
+        svg=ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True)
+        (out/'provisional.svg').write_bytes(svg)
+    report={'status':'provisional_screen_pass' if final['collision_count']==0 else ('partial_improvement' if completed else 'no_improvement'),
+            'human_validated':False,'original':original,'final':final,
+            'accepted_steps':completed,'attempts':attempts,
+            'seed':seed,'max_evals':max_evals,'max_changes':max_changes,
+            'source_sha256':sha(ET.tostring(reference.getroot())),
+            'config_sha256':sha(json.dumps(cfg,sort_keys=True).encode()),
+            'notes':'Only fixed proxy gates passed or failed. Not independent human evidence. No Git push or research admission.'}
+    (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+    return report
+
+
+def main(argv=None) -> int:
+    parser=argparse.ArgumentParser(description='Local-only automatic SVG skeleton experiment')
+    parser.add_argument('command',choices=['audit','run','verify'])
+    parser.add_argument('--input',type=Path,default=HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+    parser.add_argument('--config',type=Path,default=HERE/'config.json')
+    parser.add_argument('--out',type=Path,default=Path('.ci-work/skeleton'))
+    parser.add_argument('--target',choices=list(CHARS))
+    parser.add_argument('--seed',type=int,default=0)
+    parser.add_argument('--max-evals',type=int,default=48)
+    parser.add_argument('--max-changes',type=int,default=1)
+    args=parser.parse_args(argv)
+    try:
+        cfg=json.loads(args.config.read_text())
+        if args.max_evals<1 or args.max_evals>100000 or args.max_changes<1 or args.max_changes>36:
+            raise ValueError('invalid bounded-work controls')
+        tree=load_svg(args.input)
+        baseline=load_svg(HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        verify_identity(tree,baseline)
+        if args.command=='verify':
+            prov=json.loads((HERE/'baseline'/'provenance.json').read_text())
+            unpatched=gzip.decompress((HERE/'baseline'/'T021_G6_original.svg.gz').read_bytes())
+            patched=gzip.decompress((HERE/'baseline'/'T021_G6_approved_123.svg.gz').read_bytes())
+            if sha(unpatched)!=prov['source_sha256'] or sha(patched)!=prov['approved_sha256']:
+                raise InvalidGeometry('baseline SHA mismatch')
+            old=groups(ET.ElementTree(ET.fromstring(unpatched)))
+            new=groups(ET.ElementTree(ET.fromstring(patched)))
+            for c in CHARS:
+                if c not in '123' and ET.tostring(old[c])!=ET.tostring(new[c]):
+                    raise InvalidGeometry(f'unapproved baseline change {c}')
+            print('baseline verified: 33 unchanged, approved 1/2/3, 26 uppercase definitions')
+            return 0
+        if args.command=='audit':
+            result=audit(tree,cfg);args.out.mkdir(parents=True,exist_ok=True)
+            (args.out/'audit.json').write_text(json.dumps(result,indent=2)+'\n')
+            print(f"audit: {result['composite']['collision_count']} flagged pairs; worst {result['composite']['worst']}; report {args.out/'audit.json'}")
+            return 0
+        report=run(tree,cfg,args.target,args.seed,args.max_evals,args.max_changes,args.out)
+        print(f"{report['status']}: {len(report['accepted_steps'])} local steps; {report['final']['collision_count']} flagged pairs; {args.out}")
+        return 0 if report['status']=='provisional_screen_pass' else 3
+    except (OSError,ValueError, ET.ParseError, KeyError, InvalidGeometry) as exc:
+        print(f"auto-skeleton: {exc}",file=sys.stderr)
+        return 2
+
+
+if __name__=='__main__':
+    sys.exit(main())
