@@ -111,6 +111,68 @@ class SimilarityTests(unittest.TestCase):
         self.assertGreater(score,C['collision_threshold'])
 
 
+class ObserverScaleSkeletonTests(unittest.TestCase):
+    def test_one_pixel_boundary_squiggle_is_not_an_independent_feature(self):
+        clean=np.zeros((140,75),dtype=np.float32)
+        clean[18:121,30:43]=1
+        small=clean.copy()
+        small[30:36,29]=1   # An analysis-space pixel is subpixel at 18px.
+        first=engine.canonical_skeleton_masks(clean,C)
+        second=engine.canonical_skeleton_masks(small,C)
+        self.assertTrue(all(np.array_equal(a,b) for a,b in zip(first,second)))
+
+    def test_large_crossbar_survives_optical_filter(self):
+        straight=np.zeros((140,75),dtype=np.float32)
+        straight[18:121,30:43]=1
+        cross=straight.copy()
+        cross[23:37,30:65]=1
+        plain=engine.canonical_skeleton_masks(straight,C)
+        feature=engine.canonical_skeleton_masks(cross,C)
+        self.assertTrue(any(not np.array_equal(a,b) for a,b in zip(plain,feature)))
+
+    def test_single_pixel_centerline_wiggles_become_a_straight_segment(self):
+        import skeleton_geometry
+        points=[(20+(i%2),5+i) for i in range(22)]
+        mask=np.zeros((64,64),dtype=bool)
+        for y,x in points: mask[y,x]=True
+        simplified=skeleton_geometry.simplify(mask,2.0)
+        self.assertTrue(simplified[points[0]])
+        self.assertTrue(simplified[points[-1]])
+        self.assertTrue(np.all(np.nonzero(simplified)[0]>=20))
+        self.assertTrue(np.all(np.nonzero(simplified)[0]<=21))
+        self.assertEqual(skeleton_geometry.topology(mask),
+                         skeleton_geometry.topology(simplified))
+
+    def test_closed_counter_and_crossing_remain_connected(self):
+        import skeleton_geometry
+        from skimage.draw import circle_perimeter, line
+        ring=np.zeros((64,64),dtype=bool)
+        rr,cc=circle_perimeter(32,32,15,shape=ring.shape)
+        ring[rr,cc]=True
+        crossed=np.zeros((64,64),dtype=bool)
+        for y0,x0,y1,x1 in ((30,8,30,55),(10,32,55,32)):
+            rr,cc=line(y0,x0,y1,x1)
+            crossed[rr,cc]=True
+        for original in (ring,crossed):
+            revised=skeleton_geometry.simplify(original,3.5)
+            self.assertEqual(skeleton_geometry.topology(original),
+                             skeleton_geometry.topology(revised))
+            self.assertGreater(np.count_nonzero(revised),10)
+
+    def test_u_observer_stages_drive_the_score(self):
+        import skeleton_geometry
+        baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        u=engine.groups(baseline)['u']
+        mask=engine.render(u,C['analysis_px'])
+        stages=engine.observer_skeleton_stages(mask,C)
+        final=engine.canonical_skeleton_masks(mask,C)
+        self.assertEqual(len(stages),3)
+        for (before,after),scored in zip(stages,final):
+            np.testing.assert_array_equal(after,scored)
+            self.assertEqual(skeleton_geometry.topology(before),
+                             skeleton_geometry.topology(after))
+
+
 class FittingTests(unittest.TestCase):
     def sample_commands(self, points, tolerance):
         commands, _ = engine.svg_commands(points, tolerance)
