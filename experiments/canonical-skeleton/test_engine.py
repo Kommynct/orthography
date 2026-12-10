@@ -122,6 +122,19 @@ class MinimumDescriptionTests(unittest.TestCase):
         self.assertEqual(models[0].kind,"line")
         self.assertLessEqual(models[0].max_error,4.0)
 
+    def test_robust_axis_ignores_large_optional_terminal_flourish(self):
+        import description_models
+        chain=[(8,25),(9,24),(10,17),(11,21),(12,20)]
+        chain += [(y,20) for y in range(13,48)]
+        choices=description_models.describe_chain(
+            chain,True,False,max_deviation=2.5,max_terminal_move=2.,
+            terminal_run=15.,terminal_tolerance=5.)
+        self.assertTrue(choices)
+        self.assertEqual(choices[0].kind,"line")
+        self.assertGreaterEqual(choices[0].end,18)
+        self.assertLessEqual(abs(choices[0].coordinates[0,1]-20),1.5)
+
+
     def test_large_smooth_bowl_cannot_be_flattened(self):
         import description_models
         angles=np.linspace(0,np.pi,39)
@@ -349,6 +362,20 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
             engine.render(glyph,C['analysis_px']),C)[1]
         self.assertGreater(np.count_nonzero(raw^modeled),0,
                            "all-or-nothing geometry rejection left the ornamental hook unchanged")
+
+
+    def test_reference_upper_ornament_reduces_in_complexity(self):
+        baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        glyph=engine.groups(baseline)['u']
+        source,modeled=engine.observer_skeleton_stages(
+            engine.render(glyph,C['analysis_px']),C)[1]
+        yy=np.nonzero(source)[0]
+        upper=int(yy.min()+.30*(yy.max()-yy.min()))
+        original_x=np.nonzero(source[:upper+1])[1]
+        modeled_x=np.nonzero(modeled[:upper+1])[1]
+        self.assertTrue(len(original_x)>3 and len(modeled_x)>3)
+        self.assertLess(int(np.ptp(modeled_x)),int(np.ptp(original_x)),
+                        "optical u terminal still carries unnecessary hooked curvature")
 
 
     def test_u_observer_stages_drive_the_score(self):
