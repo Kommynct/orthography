@@ -481,111 +481,217 @@ def audit(tree: ET.ElementTree, cfg: dict) -> dict:
 
 
 
-def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals: int, max_changes: int, out: Path) -> dict:
+def priority_pairs(pairs: dict[str, float], cfg: dict, target: str | None = None) -> list[str]:
+    """Reviewed risks are explicit triage, never fabricated collision measurements."""
+    watched = cfg.get("review_pairs", [])
+    if len(watched) != len(set(watched)):
+        raise ValueError("duplicate reviewed pairs")
+    for pair in watched:
+        if pair not in pairs or len(pair) != 2:
+            raise ValueError(f"unknown or noncanonical reviewed pair {pair}")
+    if target is not None and (target not in CHARS or target in cfg["locked_glyphs"]):
+        raise InvalidGeometry(f"unknown or locked target {target}")
+    eligible = lambda pair: any(c not in cfg["locked_glyphs"] and
+                                (target is None or c == target) for c in pair)
+    review = [pair for pair in watched if eligible(pair)]
+    flagged = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
+               if pair not in review and pairs[p] >= cfg["collision_threshold"] and eligible(pair)]
+    if target is not None and not (review or flagged):
+        flagged = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
+                   if pair not in review and target in pair and eligible(pair)]
+    return review + flagged
+
+
+def plan_pair_trials(pairs: dict[str, float], cfg: dict, count: int,
+                     target: str | None = None, offset: int = 0) -> list[dict]:
+    priorities = priority_pairs(pairs, cfg, target)
+    if not priorities:
+        return []
+    # Give top two distinct problems a fair share of the bounded budget.
+    focus = priorities[:2]
+    steps = []
+    for i in range(count):
+        absolute = offset + i
+        pair = focus[absolute % len(focus)]
+        local_attempt = absolute // len(focus)
+        available = [c for c in pair if c not in cfg["locked_glyphs"] and
+                     (target is None or c == target)]
+        label = available[local_attempt % len(available)]
+        steps.append({"pair": pair, "label": label, "operator_index": local_attempt})
+    return steps
+
+
+def assess_focused_transaction(before: dict[str, float], after: dict[str, float],
+                               cfg: dict, focus_pair: str) -> dict:
+    """Require progress on selected risk; maintain all existing collision gates."""
+    result = assess_transaction(before, after, cfg)
+    if focus_pair not in before:
+        raise ValueError("focus pair missing from full inventory")
+    improvement = before[focus_pair] - after[focus_pair]
+    result["focus_pair"] = focus_pair
+    result["focus_improvement"] = improvement
+    result["focus_reviewed"] = focus_pair in cfg.get("review_pairs", [])
+    if improvement < cfg["min_focus_improvement"]:
+        result["reasons"].append("selected pair not sufficiently improved")
+    # A reviewed pair below the threshold is explicitly a human-flagged concern,
+    # not a new machine collision. Its improvement may be provisionally retained
+    # only without any degradation of aggregate collision excess.
+    if (result["focus_reviewed"] and improvement >= cfg["min_focus_improvement"]
+            and result["collision_excess_reduction"] >= 0):
+        result["reasons"] = [reason for reason in result["reasons"]
+                             if reason != "insufficient global collision-excess improvement"]
+    if result["collision_excess_reduction"] < 0:
+        result["reasons"].append("global collision excess increased")
+    review_regressions = [p for p in cfg.get("review_pairs", [])
+                          if after[p] > before[p]]
+    if review_regressions:
+        result["reasons"].append("visually reviewed pair worsened: " +
+                                 ",".join(review_regressions))
+    result["review_regressions"] = review_regressions
+    result["accepted"] = not result["reasons"]
+    return result
+
+
+def candidate_rank(attempt: dict) -> tuple:
+    """Prefer meaningful selected-pair gains, never first-acceptable wins."""
+    assessment = attempt["assessment"]
+    return (assessment["focus_improvement"],
+            assessment["collision_excess_reduction"],
+            -attempt["contour_preservation"]["max_native_pixel_change"],
+            -attempt["trial"])
+
+
+def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
+        max_evals: int, max_changes: int, out: Path) -> dict:
     reference=load_svg(HERE/'baseline'/'T021_G6_approved_123.svg.gz')
     verify_identity(tree,reference)
-    for c, baseline_glyph in groups(reference).items():
-        input_glyph = groups(tree)[c]
-        if c in cfg["locked_glyphs"] and ET.tostring(input_glyph) != ET.tostring(baseline_glyph):
+    baseline_groups=groups(reference)
+    for c, input_glyph in groups(tree).items():
+        baseline_glyph=baseline_groups[c]
+        if c in cfg["locked_glyphs"] and ET.tostring(input_glyph)!=ET.tostring(baseline_glyph):
             raise InvalidGeometry(f"locked baseline glyph {c} modified")
-        if ET.tostring(input_glyph) != ET.tostring(baseline_glyph):
-            validate_contour_shape(input_glyph, baseline_glyph, cfg)
+        if ET.tostring(input_glyph)!=ET.tostring(baseline_glyph):
+            validate_contour_shape(input_glyph,baseline_glyph,cfg)
     rng=random.Random(seed)
     sig=signatures(tree,cfg)
     native=native_signatures(tree,cfg)
     structural=pair_scores(sig,cfg)
-    native_pairs={a+b:native_similarity(native[a],native[b]) for a,b in itertools.combinations(CHARS,2)}
+    native_pairs={a+b:native_similarity(native[a],native[b])
+                  for a,b in itertools.combinations(CHARS,2)}
     pairs=composite_pairs(structural,native_pairs,cfg)
     original=global_metrics(pairs,cfg)
     attempts=[]; completed=[]
-    for i in range(max_evals):
-        current=global_metrics(pairs,cfg)
-        if current["collision_count"]==0: break
-        choices=current["top"][:cfg["focus_pairs"]]
-        unlocked=[v for pair,_ in choices for v in pair if v not in cfg["locked_glyphs"]]
-        if target is not None and target in cfg["locked_glyphs"]:
-            raise InvalidGeometry(f"locked glyph {target} cannot be modified")
-        if not unlocked:
-            attempts.append({'trial':i,'outcome':'blocked','reason':'top collisions involve only locked glyphs'})
+    # No accepted edit until its peers in the bounded batch were compared.
+    cursor=0
+    while cursor<max_evals and len(completed)<max_changes:
+        remaining=max_evals-cursor
+        remaining_rounds=max_changes-len(completed)
+        batch_size=max(1,math.ceil(remaining/remaining_rounds))
+        trial_plan=plan_pair_trials(pairs,cfg,batch_size,target,offset=cursor)
+        if not trial_plan:
+            attempts.append({"trial":cursor,"outcome":"blocked",
+                             "reason":"no eligible reviewed or collision pairs"})
             break
-        label=target or unlocked[i%len(unlocked)]
-        if label not in CHARS: raise ValueError("target not in 36-character inventory")
-        old=groups(tree)[label]
-        try:
-            trial=copy.deepcopy(tree)
-            changed=groups(trial)[label]
-            segments=vector_proposals.propose(changed,rng,cfg,i)
-            preservation=validate_contour_shape(changed, old, cfg)
-            validate_ink_bounds(changed, old, cfg)
-            validate_contour_shape(changed, groups(reference)[label], cfg)
-            new_sig=describe(render(changed,cfg["analysis_px"]),cfg)
-            new_native=native_descriptor(changed,cfg)
-            fidelity=similarity(new_sig,sig[label],cfg)
-            source_ink=float(render(old,14).sum())
-            output_ink=float(render(changed,14).sum())
-            ink_ratio=output_ink/max(source_ink,1e-8)
-            if fidelity < cfg['min_source_fidelity']:
-                raise InvalidGeometry(f"source fidelity {fidelity:.3f} below provisional floor")
-            if not cfg['min_ink_ratio'] <= ink_ratio <= cfg['max_ink_ratio']:
-                raise InvalidGeometry(f"ink ratio {ink_ratio:.3f} outside provisional range")
-            revised={k:similarity(new_sig,sig[k],cfg) for k in CHARS if k!=label}
-            revised_native={k:native_similarity(new_native,native[k]) for k in CHARS if k!=label}
-            next_structural=structural.copy()
-            next_native=native_pairs.copy()
-            for k,v in revised.items():
-                key=''.join(sorted((label,k),key=CHARS.index))
-                next_structural[key]=v
-                next_native[key]=revised_native[k]
-            next_pairs=composite_pairs(next_structural,next_native,cfg)
-            next_metrics=global_metrics(next_pairs,cfg)
-            assessment=assess_transaction(pairs,next_pairs,cfg)
-            channel_regressions={}
-            for channel,old_scores,new_scores,limit in (
-                    ('structural',structural,next_structural,cfg['collision_threshold']),
-                    ('native',native_pairs,next_native,cfg['native_collision_threshold'])):
-                bad=sorted(p for p in old_scores if new_scores[p] >= limit
-                           and new_scores[p] > old_scores[p])
-                if bad:
-                    channel_regressions[channel]=bad
-                    assessment['reasons'].append(channel+' collision regressions: '+','.join(bad))
-            assessment['accepted']=not assessment['reasons']
-            changes=[{'pair':p,'before':pairs[p],'after':next_pairs[p],
-                      'structural_before':structural[p],'structural_after':next_structural[p],
-                      'native_before':native_pairs[p],'native_after':next_native[p]}
-                     for p in pairs if structural[p]!=next_structural[p] or native_pairs[p]!=next_native[p]]
-            if assessment['accepted']:
-                tree=trial; sig[label]=new_sig; native[label]=new_native; pairs=next_pairs
-                structural=next_structural; native_pairs=next_native
-                completed.append({'trial':i,'label':label,'complexity':segments,'metrics':next_metrics})
-                outcome='improved'
-                reason='collision excess reduced; no new or worsened flagged pairs'
-            else:
-                outcome='rejected'
-                reason='; '.join(assessment['reasons'])
-            attempts.append({'trial':i,'label':label,'outcome':outcome,'reason':reason,
-                             'new_worst':next_metrics['worst'],
-                             'new_collision_count':next_metrics['collision_count'],
-                             'new_collision_excess':next_metrics['collision_excess'],
-                             'segments':segments,'source_fidelity':fidelity,'ink_ratio':ink_ratio,
-                             'contour_preservation':preservation,
-                             'assessment':assessment,'channel_regressions':channel_regressions,
-                             'pair_changes':changes})
-        except (InvalidGeometry,ValueError, FloatingPointError) as exc:
-            attempts.append({'trial':i,'label':label,'outcome':'invalid','reason':str(exc)})
-        if len(completed)>=max_changes: break
+        eligible=[]
+        for plan in trial_plan:
+            # Trial identities follow deterministic plan positions, never retries.
+            i=cursor+trial_plan.index(plan)
+            pair,label,op_index=plan["pair"],plan["label"],plan["operator_index"]
+            old=groups(tree)[label]
+            try:
+                trial=copy.deepcopy(tree)
+                changed=groups(trial)[label]
+                segments=vector_proposals.propose(changed,rng,cfg,op_index)
+                preservation=validate_contour_shape(changed,old,cfg)
+                validate_ink_bounds(changed,old,cfg)
+                validate_contour_shape(changed,baseline_groups[label],cfg)
+                new_sig=describe(render(changed,cfg["analysis_px"]),cfg)
+                new_native=native_descriptor(changed,cfg)
+                fidelity=similarity(new_sig,sig[label],cfg)
+                ink_ratio=float(render(changed,14).sum())/max(float(render(old,14).sum()),1e-8)
+                if fidelity<cfg["min_source_fidelity"]:
+                    raise InvalidGeometry(f"source fidelity {fidelity:.3f} below provisional floor")
+                if not cfg["min_ink_ratio"]<=ink_ratio<=cfg["max_ink_ratio"]:
+                    raise InvalidGeometry(f"ink ratio {ink_ratio:.3f} outside provisional range")
+                next_structural=structural.copy()
+                next_native=native_pairs.copy()
+                for rival in CHARS:
+                    if rival==label:
+                        continue
+                    key="".join(sorted((label,rival),key=CHARS.index))
+                    next_structural[key]=similarity(new_sig,sig[rival],cfg)
+                    next_native[key]=native_similarity(new_native,native[rival])
+                next_pairs=composite_pairs(next_structural,next_native,cfg)
+                next_metrics=global_metrics(next_pairs,cfg)
+                assessment=assess_focused_transaction(pairs,next_pairs,cfg,pair)
+                channel_regressions={}
+                for channel,old_scores,new_scores,limit in (
+                        ("structural",structural,next_structural,cfg["collision_threshold"]),
+                        ("native",native_pairs,next_native,cfg["native_collision_threshold"])):
+                    bad=sorted(p for p in old_scores if new_scores[p]>=limit
+                               and new_scores[p]>old_scores[p])
+                    if bad:
+                        channel_regressions[channel]=bad
+                        assessment["reasons"].append(channel+" collision regressions: "+",".join(bad))
+                assessment["accepted"]=not assessment["reasons"]
+                changes=[{"pair":p,"before":pairs[p],"after":next_pairs[p],
+                          "structural_before":structural[p],"structural_after":next_structural[p],
+                          "native_before":native_pairs[p],"native_after":next_native[p]}
+                         for p in pairs if structural[p]!=next_structural[p]
+                                      or native_pairs[p]!=next_native[p]]
+                record={"trial":i,"label":label,"focus_pair":pair,"operator_index":op_index,
+                        "outcome":"eligible" if assessment["accepted"] else "rejected",
+                        "reason":"passed all source and collision checks" if assessment["accepted"]
+                                 else "; ".join(assessment["reasons"]),
+                        "new_worst":next_metrics["worst"],
+                        "new_collision_count":next_metrics["collision_count"],
+                        "new_collision_excess":next_metrics["collision_excess"],
+                        "segments":segments,"source_fidelity":fidelity,"ink_ratio":ink_ratio,
+                        "contour_preservation":preservation,"assessment":assessment,
+                        "channel_regressions":channel_regressions,"pair_changes":changes}
+                attempts.append(record)
+                if assessment["accepted"]:
+                    eligible.append((record,trial,new_sig,new_native,next_structural,next_native,next_pairs))
+            except (InvalidGeometry,ValueError,FloatingPointError) as exc:
+                attempts.append({"trial":i,"label":label,"focus_pair":pair,
+                                 "operator_index":op_index,"outcome":"invalid","reason":str(exc)})
+        cursor+=len(trial_plan)
+        if not eligible:
+            continue
+        winner=max(eligible,key=lambda item:candidate_rank(item[0]))
+        record,tree,new_sig,new_native,structural,native_pairs,pairs=winner
+        label=record["label"]
+        sig[label]=new_sig
+        native[label]=new_native
+        record["outcome"]="improved"
+        record["reason"]="best full-batch focused reduction without gate regressions"
+        for other,*_ in eligible:
+            if other is not record:
+                other["outcome"]="eligible_not_selected"
+                other["reason"]="valid but smaller selected-pair improvement than batch winner"
+        completed.append({"trial":record["trial"],"label":label,
+                          "focus_pair":record["focus_pair"],
+                          "focus_reduction":record["assessment"]["focus_improvement"],
+                          "review_only":record["assessment"]["focus_reviewed"]
+                                        and original["collision_excess"]==global_metrics(pairs,cfg)["collision_excess"],
+                          "metrics":global_metrics(pairs,cfg)})
     final=global_metrics(pairs,cfg)
     out.mkdir(parents=True,exist_ok=True)
     if completed:
-        svg=ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True)
-        (out/'provisional.svg').write_bytes(svg)
-    report={'status':'provisional_screen_pass' if final['collision_count']==0 else ('partial_improvement' if completed else 'no_improvement'),
-            'human_validated':False,'original':original,'final':final,
-            'accepted_steps':completed,'attempts':attempts,
-            'seed':seed,'max_evals':max_evals,'max_changes':max_changes,
-            'source_sha256':sha(ET.tostring(reference.getroot())),
-            'config_sha256':sha(json.dumps(cfg,sort_keys=True).encode()),
-            'notes':'Only fixed proxy gates passed or failed. Not independent human evidence. No Git push or research admission.'}
-    (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+        svg=ET.tostring(tree.getroot(),encoding="utf-8",xml_declaration=True)
+        (out/"provisional.svg").write_bytes(svg)
+    report={"status":"provisional_screen_pass" if final["collision_count"]==0
+            else ("partial_improvement" if completed else "no_improvement"),
+            "human_validated":False,"original":original,"final":final,
+            "review_pairs":cfg.get("review_pairs",[]),
+            "review_pair_changes":{p:{"before":None,"after":pairs[p]}
+                                   for p in cfg.get("review_pairs",[])},
+            "accepted_steps":completed,"attempts":attempts,
+            "seed":seed,"max_evals":max_evals,"max_changes":max_changes,
+            "source_sha256":sha(ET.tostring(reference.getroot())),
+            "config_sha256":sha(json.dumps(cfg,sort_keys=True).encode()),
+            "notes":"Reviewed risks are not validated human confusion probabilities. No research admission."}
+    (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
 
 
