@@ -279,6 +279,60 @@ class AcceptanceTests(unittest.TestCase):
             engine.assess_transaction({'ab':.9},{'ac':.8},C)
 
 
+class RiskQueueTests(unittest.TestCase):
+    def test_reviewed_pairs_precede_threshold_ranking(self):
+        pairs={"iz":.881445,"m0":.877869,"t1":.790078,
+               "at":.788501,"p4":.788055,"c7":.692518}
+        self.assertEqual(engine.priority_pairs(pairs,C)[:2], ["m0","c7"])
+        plan=engine.plan_pair_trials(pairs,C,8)
+        self.assertEqual([p["pair"] for p in plan], ["m0","c7"]*4)
+        self.assertEqual([p["label"] for p in plan], ["m","c","0","7","m","c","0","7"])
+        self.assertEqual([p["operator_index"] for p in plan], [0,0,1,1,2,2,3,3])
+        self.assertNotIn("t", [p["label"] for p in plan])
+
+    def test_explicit_target_selects_its_most_relevant_pair(self):
+        pairs={"iz":.88,"m0":.877,"at":.78,"c7":.69}
+        plan=engine.plan_pair_trials(pairs,C,4,target="7")
+        self.assertEqual([p["pair"] for p in plan], ["c7"]*4)
+        self.assertEqual([p["label"] for p in plan], ["7"]*4)
+
+    def test_below_threshold_visual_risk_can_improve_without_faking_collision(self):
+        old={"m0":.88,"c7":.69,"at":.78}
+        new={"m0":.88,"c7":.67,"at":.78}
+        result=engine.assess_focused_transaction(old,new,C,"c7")
+        self.assertTrue(result["accepted"],result["reasons"])
+        self.assertEqual(result["collision_excess_reduction"],0)
+        self.assertTrue(result["focus_reviewed"])
+
+    def test_unrelated_easy_win_does_not_count_as_target_progress(self):
+        old={"m0":.88,"c7":.69,"at":.79}
+        new={"m0":.88,"c7":.69,"at":.73}
+        result=engine.assess_focused_transaction(old,new,C,"m0")
+        self.assertFalse(result["accepted"])
+        self.assertIn("selected pair not sufficiently improved",result["reasons"])
+
+    def test_review_pair_cannot_worsen_below_machine_threshold(self):
+        old={"m0":.88,"c7":.69,"at":.79}
+        new={"m0":.86,"c7":.70,"at":.75}
+        result=engine.assess_focused_transaction(old,new,C,"m0")
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["review_regressions"],["c7"])
+
+    def test_candidate_order_not_early_accept(self):
+        def record(trial,gain,excess,native):
+            return {"trial":trial,"assessment":{"focus_improvement":gain,
+                    "collision_excess_reduction":excess},
+                    "contour_preservation":{"max_native_pixel_change":native}}
+        first=record(1,.015,.003,.02)
+        second=record(4,.045,.002,.05)
+        self.assertGreater(engine.candidate_rank(second),engine.candidate_rank(first))
+
+    def test_unknown_reviewed_pair_fails_closed(self):
+        cfg=dict(C,review_pairs=["xx"])
+        with self.assertRaisesRegex(ValueError,"unknown or noncanonical"):
+            engine.priority_pairs({"m0":.88},cfg)
+
+
 class TransactionTests(unittest.TestCase):
     def test_no_identity_reassignment_or_case_change(self):
         old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
