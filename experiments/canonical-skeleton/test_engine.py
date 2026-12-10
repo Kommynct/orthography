@@ -185,6 +185,16 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
                          skeleton_geometry.topology(reduced))
 
 
+    def test_line_collapsed_before_terminal_fitting(self):
+        import skeleton_geometry
+        mask=np.zeros((64,64),dtype=bool)
+        mask[26,8:55]=True
+        result=skeleton_geometry.simplify(mask,3.0,terminal_deviation=4.0,terminal_run=15.0)
+        self.assertTrue(result[26,8] and result[26,54])
+        self.assertEqual(skeleton_geometry.topology(mask),
+                         skeleton_geometry.topology(result))
+
+
     def test_terminal_squiggle_replaced_with_coherent_axis(self):
         import skeleton_geometry
         chain=[(y,20+offset) for y,offset in
