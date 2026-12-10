@@ -259,16 +259,35 @@ def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
 
 
 
+def _translated_references(reference: np.ndarray, radius: int) -> np.ndarray:
+    """Allow subpixel-at-native misalignment without relabeling geometric identities."""
+    h,w=reference.shape
+    vectors=[]
+    for dy in range(-radius,radius+1):
+        for dx in range(-radius,radius+1):
+            shifted=np.zeros_like(reference)
+            y0,y1=max(0,-dy),h-max(0,dy)
+            x0,x1=max(0,-dx),w-max(0,dx)
+            shifted[max(0,dy):h-max(0,-dy), max(0,dx):w-max(0,-dx)] = reference[y0:y1,x0:x1]
+            norm=max(1e-10,float(np.linalg.norm(shifted)))
+            vectors.append((shifted/norm).ravel())
+    return np.stack(vectors,axis=1).astype(np.float32)
+
+
 def describe(mask: np.ndarray, cfg: dict) -> dict:
     originals = []
+    translations = []
     families = []
     pixel_counts = []
     for skeleton in canonical_skeleton_masks(mask, cfg):
         arr = skeleton.astype(np.float32)
         pixel_counts.append(int(skeleton.sum()))
-        reference = ndi.gaussian_filter(arr, cfg["skeleton_softness"]).ravel()
+        filtered = ndi.gaussian_filter(arr, cfg["skeleton_softness"])
+        reference = filtered.ravel()
         reference /= max(1e-10, np.linalg.norm(reference))
         originals.append(reference)
+        translations.append(_translated_references(filtered,
+                                                    cfg["skeleton_translation_tolerance_px"]))
         transformed = []
         for v in variants(arr, cfg["reflect_invariant"], cfg["rotate_invariant"],
                           tuple(cfg["scale_factors"])):
@@ -276,14 +295,16 @@ def describe(mask: np.ndarray, cfg: dict) -> dict:
             item /= max(1e-10, np.linalg.norm(item))
             transformed.append(item)
         families.append(np.stack(transformed).astype(np.float32))
-    return {"original": originals, "variants": families, "pixels": pixel_counts}
+    return {"original": originals, "shifted": translations,
+            "variants": families, "pixels": pixel_counts}
 
 
 def similarity(a: dict, b: dict, cfg: dict) -> float:
     """Maximum coarse resemblance across scales, reflections and rotations."""
     value=0.0
-    for a0,av,b0,bv in zip(a["original"],a["variants"],b["original"],b["variants"]):
-        value=max(value,float(np.max(bv@a0)),float(np.max(av@b0)))
+    for ash,av,bsh,bv in zip(a["shifted"],a["variants"],
+                               b["shifted"],b["variants"]):
+        value=max(value,float(np.max(bv@ash)),float(np.max(av@bsh)))
     return min(1.0,value)
 
 
