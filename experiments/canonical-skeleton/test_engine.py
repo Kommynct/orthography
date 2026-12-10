@@ -1,6 +1,8 @@
 from __future__ import annotations
 import copy
 import json
+import random
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -82,7 +84,7 @@ class SimilarityTests(unittest.TestCase):
         commands,_=engine.svg_commands(points,7.0)
         self.assertNotIn("-744",commands)
         import re
-        for match in re.finditer(r"C(-?\\d+(?:\\.\\d+)?) (-?\\d+(?:\\.\\d+)?) (-?\\d+(?:\\.\\d+)?) (-?\\d+(?:\\.\\d+)?)",commands):
+        for match in re.finditer(r"C(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)",commands):
             values=[float(s) for s in match.groups()]
             self.assertGreaterEqual(min(values),-170)
             self.assertLessEqual(max(values),820)
@@ -92,6 +94,61 @@ class SimilarityTests(unittest.TestCase):
         z=glyph([('M80 577 L324 577 L324 345 L171 345 L171 103 Q172 36 314 -24',51)])
         score=engine.similarity(engine.describe(engine.render(w),C),engine.describe(engine.render(z),C),C)
         self.assertGreater(score,C['collision_threshold'])
+
+
+class FittingTests(unittest.TestCase):
+    def sample_commands(self, points, tolerance):
+        commands, _ = engine.svg_commands(points, tolerance)
+        tokens = iter(re.findall(r"[LC]|[-+]?\d+(?:\.\d+)?", commands))
+        current = points[0]
+        samples = [current[None, :]]
+        for token in tokens:
+            if token == "L":
+                current = np.array([float(next(tokens)), float(next(tokens))])
+                samples.append(current[None, :])
+            elif token == "C":
+                a, b, end = np.array([float(next(tokens)) for _ in range(6)]).reshape(3, 2)
+                u = np.linspace(0, 1, 1001)[:, None]
+                samples.append((1-u)**3*current+3*(1-u)**2*u*a+3*(1-u)*u**2*b+u**3*end)
+                current = end
+            else:
+                self.fail("unexpected fitted command")
+        return np.concatenate(samples)
+
+    def test_sparse_sample_fit_cannot_overshoot_between_samples(self):
+        points = np.array([[0., 0.], [1., 0.], [1., 1.], [0., 1.]])
+        samples = self.sample_commands(points, .01)
+        self.assertTrue(np.all(samples >= -.01))
+        self.assertTrue(np.all(samples <= 1.01))
+
+    def test_collinear_backtracking_retains_extremum(self):
+        points = np.array([[0., 0.], [2., 0.], [1., 0.]])
+        samples = self.sample_commands(points, .01)
+        self.assertAlmostEqual(float(samples[:, 0].max()), 2.)
+
+    def test_recorded_clipped_i_is_rejected(self):
+        baseline = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        path = ('M288 647.83 C140.44 507.05 424.90 188.02 277.33 47.25 '
+                'L277.33 25.80 L266.67 15.07 '
+                'C191.48 35.92 449.32 -744.17 69.33 9.71 L64 4.35 L58.67 4.35')
+        trial = engine.replace_glyph(baseline, 'i', [path], 65)
+        with self.assertRaisesRegex(engine.InvalidGeometry, "added clipped ink"):
+            engine.validate_ink_bounds(engine.groups(trial)['i'], engine.groups(baseline)['i'], C)
+
+    def test_stroke_caps_checked_before_scoring(self):
+        source = glyph([('M100 500 L200 100', 40)])
+        clipped = glyph([('M10 500 L10 100', 40)])
+        engine.validate_ink_bounds(source, source, C)
+        with self.assertRaisesRegex(engine.InvalidGeometry, "added clipped ink"):
+            engine.validate_ink_bounds(clipped, source, C)
+
+    def test_dense_unperturbed_i_does_not_add_clipped_ink(self):
+        baseline = engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        source = engine.groups(baseline)['i']
+        commands, width, _ = engine.synthesize(engine.render(source, C['analysis_px']),
+                                               random.Random(1), C, 0)
+        trial = engine.replace_glyph(baseline, 'i', commands, width)
+        engine.validate_ink_bounds(engine.groups(trial)['i'], source, C)
 
 
 class AcceptanceTests(unittest.TestCase):

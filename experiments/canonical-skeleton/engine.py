@@ -67,19 +67,49 @@ def verify_identity(tree: ET.ElementTree, reference: ET.ElementTree) -> None:
         raise InvalidGeometry("capitalization definitions changed")
 
 
-def render(g: ET.Element, body_px: int = 120, phase: float = 0.0) -> np.ndarray:
+def render(g: ET.Element, body_px: int = 120, phase: float = 0.0, padding: int = 0) -> np.ndarray:
     """Rasterize a glyph alone; glyph coordinates remain in its source 400x740 cell."""
     w = max(1, round(body_px * 400 / 600))
     h = max(1, round(body_px * 740 / 600))
-    root = ET.Element(Q("svg"), {"viewBox": "0 0 400 740", "width": str(w), "height": str(h)})
+    viewbox = "0 0 400 740"
+    if padding:
+        dx, dy = padding*400/w, padding*740/h
+        viewbox = f"{-dx} {-dy} {400+2*dx} {740+2*dy}"
+    root = ET.Element(Q("svg"), {"viewBox": viewbox,
+                                "width": str(w+2*padding), "height": str(h+2*padding)})
     layer = ET.SubElement(root, Q("g"), {"transform": f"translate({phase*400/w:.5f} {680+phase*740/h:.5f}) scale(1 -1)"})
     for child in g:
         layer.append(copy.deepcopy(child))
-    png = cairosvg.svg2png(bytestring=ET.tostring(root), output_width=w, output_height=h)
+    png = cairosvg.svg2png(bytestring=ET.tostring(root), output_width=w+2*padding, output_height=h+2*padding)
     alpha = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"), dtype=np.uint8)[:, :, 3]
     if alpha.max() < 32:
         raise InvalidGeometry(f"empty raster: {g.get('data-label')}")
     return alpha.astype(np.float32) / 255.0
+
+
+def validate_ink_bounds(candidate: ET.Element, source: ET.Element, cfg: dict) -> None:
+    """Do not gain score by adding ink that the scoring cell clips."""
+    sizes = dict.fromkeys([cfg["analysis_px"], *cfg["native_sizes"]])
+    for px in sizes:
+        pad = math.ceil(px*(cfg["perturbation"]+max(cfg["fit_tolerances"])
+                            +cfg["max_stroke"])/600)+4
+        for phase in cfg["native_phases"]:
+            footprints = []
+            for glyph in (source, candidate):
+                raster = render(glyph, px, phase, padding=pad)
+                rows, cols = np.nonzero(raster)
+                extent = (max(0, pad-int(rows.min())),
+                          max(0, int(rows.max())-(raster.shape[0]-pad-1)),
+                          max(0, pad-int(cols.min())),
+                          max(0, int(cols.max())-(raster.shape[1]-pad-1)))
+                edges = (raster[:pad], raster[-pad:],
+                         raster[pad:-pad, :pad], raster[pad:-pad, -pad:])
+                ink = tuple(float(edge.sum(dtype=np.float64)) for edge in edges)
+                footprints.append((extent, ink))
+            before, after = footprints
+            if (any(a > b for a, b in zip(after[0], before[0]))
+                    or any(a > b+1/255 for a, b in zip(after[1], before[1]))):
+                raise InvalidGeometry(f"added clipped ink at {px}px phase {phase:g}")
 
 
 def center_shape(mask: np.ndarray, canvas: int, occupied: int) -> np.ndarray:
@@ -283,16 +313,18 @@ def graph_paths(mask: np.ndarray, prune: int) -> tuple[list[list[tuple[int,int]]
     return result, ndi.distance_transform_edt(solid)
 
 
-def point_line_distance(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
+def point_segment_distance(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
     v = b - a
-    if np.linalg.norm(v) < 1e-9:
+    length2 = float(v @ v)
+    if length2 < 1e-18:
         return np.linalg.norm(p-a, axis=1)
-    return np.abs(v[0]*(p-a)[:,1]-v[1]*(p-a)[:,0]) / np.linalg.norm(v)
+    t = np.clip(((p-a) @ v)/length2, 0, 1)
+    return np.linalg.norm(p-(a+t[:, None]*v), axis=1)
 
 
 def rdp(points: np.ndarray, tol: float) -> np.ndarray:
     if len(points) <= 2: return points
-    distances = point_line_distance(points[1:-1],points[0],points[-1])
+    distances = point_segment_distance(points[1:-1],points[0],points[-1])
     idx = int(np.argmax(distances))+1
     if distances[idx-1] <= tol: return points[[0,-1]]
     return np.vstack((rdp(points[:idx+1],tol)[:-1],rdp(points[idx:],tol)))
@@ -314,17 +346,14 @@ def controls(points: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
 
 def svg_commands(points: np.ndarray, tol: float, depth: int=0) -> tuple[str,int]:
     if len(points)<2: raise InvalidGeometry("zero length segment")
-    if np.max(point_line_distance(points, points[0], points[-1])) <= tol:
+    if np.max(point_segment_distance(points, points[0], points[-1])) <= tol:
         x,y=points[-1]; return f"L{x:.2f} {y:.2f}",1
     if depth < 12 and len(points)>3:
         a,b,err=controls(points)
         # Sampled-point error alone misses cubic excursions between sparse knots.
-        lo = points.min(axis=0)
-        hi = points.max(axis=0)
-        pad = np.maximum(tol, 0.25 * (hi - lo))
-        handles = np.stack((a, b))
-        bounded = bool(np.all(handles >= lo - pad) and np.all(handles <= hi + pad))
-        if err <= tol and bounded:
+        low, high = points.min(axis=0)-tol, points.max(axis=0)+tol
+        hull = np.stack((a, b))
+        if err <= tol and np.all(hull >= low) and np.all(hull <= high):
             x,y=a; u,v=b; px,py=points[-1]
             return f"C{x:.2f} {y:.2f} {u:.2f} {v:.2f} {px:.2f} {py:.2f}",1
         cut=max(2,min(len(points)-2,len(points)//2))
@@ -357,9 +386,8 @@ def synthesize(original: np.ndarray, rng: random.Random, cfg: dict, attempt: int
         if len(p)<2: continue
         # A redundant short spur is allowed to disappear, but only when later screen passes.
         if attempt%7==6 and np.linalg.norm(p[-1]-p[0]) < tol*4: continue
-        simpler=rdp(p,tol/2)
-        x,y=simpler[0]
-        tail,n=svg_commands(simpler,tol)
+        x,y=p[0]
+        tail,n=svg_commands(p,tol)
         segments+=n
         out.append(f"M{x:.2f} {y:.2f} {tail}")
         distances.extend(float(edt[iy,ix]) for iy,ix in path)
@@ -424,6 +452,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals:
             vec,width,segments=synthesize(render(old,cfg["analysis_px"]),rng,cfg,i)
             trial=replace_glyph(tree,label,vec,width)
             changed=groups(trial)[label]
+            validate_ink_bounds(changed, old, cfg)
             new_sig=describe(render(changed,cfg["analysis_px"]),cfg)
             new_native=native_descriptor(changed,cfg)
             fidelity=similarity(new_sig,sig[label],cfg)
