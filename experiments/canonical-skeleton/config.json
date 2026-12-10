@@ -3,9 +3,9 @@
   "canonical_canvas": 64,
   "threshold": 0.35,
   "simplification_blurs": [
-    0,
-    1.2,
-    3.5
+    0.55,
+    0.85,
+    1.3
   ],
   "skeleton_softness": 1.4,
   "reflect_invariant": true,
@@ -51,5 +51,8 @@
     "m0",
     "c7"
   ],
-  "min_focus_improvement": 0.005
+  "min_focus_improvement": 0.005,
+  "skeleton_observer_px": 18,
+  "skeleton_path_tolerance_native_px": 1,
+  "skeleton_representation": "native-raster-optical-rdp-v1"
 }
