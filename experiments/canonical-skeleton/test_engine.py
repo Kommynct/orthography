@@ -75,6 +75,18 @@ class SimilarityTests(unittest.TestCase):
         score=engine.similarity(engine.describe(engine.render(w),C),engine.describe(engine.render(v),C),C)
         self.assertGreater(score,C['collision_threshold'])
 
+    def test_cubic_handles_do_not_escape_source_envelope(self):
+        # Sparse least-squares knots once created a -744-unit handle on glyph i.
+        points=np.asarray([[288.,648.],[277.,47.],[277.,26.],
+                           [267.,15.],[69.,10.],[64.,4.],[59.,4.]])
+        commands,_=engine.svg_commands(points,7.0)
+        self.assertNotIn("-744",commands)
+        import re
+        for match in re.finditer(r"C(-?\\d+(?:\\.\\d+)?) (-?\\d+(?:\\.\\d+)?) (-?\\d+(?:\\.\\d+)?) (-?\\d+(?:\\.\\d+)?)",commands):
+            values=[float(s) for s in match.groups()]
+            self.assertGreaterEqual(min(values),-170)
+            self.assertLessEqual(max(values),820)
+
     def test_known_w_z_regression(self):
         w=glyph([('M89 368 C43 482 129 566 208 451 C275 583 353 476 307 376 C278 308 197 288 173 201',51),('M173 201 Q130 105 218 4',49.98)])
         z=glyph([('M80 577 L324 577 L324 345 L171 345 L171 103 Q172 36 314 -24',51)])
