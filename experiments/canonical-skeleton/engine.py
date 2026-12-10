@@ -242,7 +242,9 @@ def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarr
             raise InvalidGeometry(f"feature vanished at {observer_px}px reading scale")
         span=float(np.max(np.ptp(foreground,axis=0)+1))*observer_px/cfg["analysis_px"]
         magnification=(canvas-16)/max(1.0,span)
-        occupied=center_shape(solid.astype(np.float32),canvas,canvas-16)>0.5
+        # Normalize the optically filtered grayscale mask BEFORE hard thresholding.
+        # Early binarization converts subpixel boundary ripples into permanent steps.
+        occupied=center_shape(visible.astype(np.float32),canvas,canvas-16)>cfg["threshold"]
         tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
         spur=cfg["skeleton_spur_tolerance_native_px"]*magnification
         skeleton,straight=skeleton_geometry.equivariant_thinning(occupied,tolerance,spur)
