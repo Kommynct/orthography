@@ -113,14 +113,19 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
             if end-start>=4:
                 attempts.append(("quadratic",_curve_controls(section,t),curve_cost))
             for kind,controls,base_cost in attempts:
-                if kind=="quadratic":
-                    margin=max_deviation*2
-                    if (np.any(controls[1]<section.min(axis=0)-margin) or
-                            np.any(controls[1]>section.max(axis=0)+margin)):
-                        continue
                 prediction=_evaluate(kind,controls,t)
                 errors=np.linalg.norm(prediction-section,axis=1)
                 peak=float(errors.max())
+                if kind=="quadratic":
+                    # Bézier handles may extend beyond the visible curve to
+                    # represent a legitimate round bowl. Check dense evaluated
+                    # geometry instead of unjustified control-point bounds.
+                    dense=np.linspace(0.0,1.0,max(12,4*len(section)))
+                    evaluated=_evaluate(kind,controls,dense)
+                    reference=np.column_stack((
+                        np.interp(dense,t,section[:,0]),
+                        np.interp(dense,t,section[:,1])))
+                    peak=max(peak,float(np.linalg.norm(evaluated-reference,axis=1).max()))
                 if peak>max_deviation+1e-9:
                     continue
                 # A long bowed stroke must remain a curve even when its
