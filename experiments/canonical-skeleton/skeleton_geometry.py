@@ -289,6 +289,7 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
         all_points=np.asarray(chain,dtype=float)
         path_length=np.insert(np.cumsum(np.linalg.norm(
             np.diff(all_points,axis=0),axis=1)),0,0)
+        local_terminal_span=min(terminal_span,.28*path_length[-1])
         strict=max(1.4,.55*max_deviation)
         for segment in fitted:
             piece=description_models.rasterize(chain,[segment],source.shape)
@@ -301,8 +302,8 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
             accepted=True
             for index,(y,x) in enumerate(section):
                 full=index+segment.start
-                is_terminal=((end0 and path_length[full]<=terminal_span)
-                             or (end1 and path_length[-1]-path_length[full]<=terminal_span))
+                is_terminal=((end0 and path_length[full]<=local_terminal_span)
+                             or (end1 and path_length[-1]-path_length[full]<=local_terminal_span))
                 limit=max_deviation+.75 if is_terminal else strict
                 if source_distance[y,x]>limit:
                     accepted=False
@@ -311,9 +312,9 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                 ys,xs=np.nonzero(piece)
                 for y,x in zip(ys,xs):
                     near_terminal=((end0 and np.hypot(y-all_points[0,0],
-                                                        x-all_points[0,1])<=terminal_span)
+                                                        x-all_points[0,1])<=local_terminal_span)
                                    or (end1 and np.hypot(y-all_points[-1,0],
-                                                         x-all_points[-1,1])<=terminal_span))
+                                                         x-all_points[-1,1])<=local_terminal_span))
                     if output_distance[y,x]>(max_deviation+.75 if near_terminal else strict):
                         accepted=False
                         break
@@ -329,8 +330,11 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
     # A model may preserve topology while erasing an entire long stem.
     # Permit only short TRUE-terminal moves, not loss of core geometry.
     protected=source.copy()
-    terminal_span=max(3.0,terminal_span,terminal_move*2)
+    global_terminal_span=max(3.0,terminal_span,terminal_move*2)
     for chain in chains:
+        path_steps=np.asarray(chain,dtype=float)
+        max_core_exemption=min(global_terminal_span,
+                                .28*float(np.linalg.norm(np.diff(path_steps,axis=0),axis=1).sum()))
         for forward in (True,False):
             ordered=chain if forward else chain[::-1]
             if degree[ordered[0]]!=1 or len(ordered)<2:
@@ -339,19 +343,23 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
             for i,point in enumerate(ordered):
                 if i:
                     walked+=float(np.linalg.norm(np.subtract(point,ordered[i-1])))
-                if walked>terminal_span:
+                if walked>max_core_exemption:
                     break
                 protected[point]=False
     forward_distance=ndi.distance_transform_edt(~output)
     backward_distance=ndi.distance_transform_edt(~source)
     strict_limit=max(1.4,0.55*max_deviation)
     output_protected=output.copy()
-    if terminal_span:
-        endpoints=[chain[0] for chain in chains if degree[chain[0]]==1]
-        endpoints += [chain[-1] for chain in chains if degree[chain[-1]]==1]
-        for y,x in endpoints:
-            yy,xx=np.ogrid[:output.shape[0],:output.shape[1]]
-            output_protected &= (yy-y)**2+(xx-x)**2>terminal_span**2
+    yy,xx=np.ogrid[:output.shape[0],:output.shape[1]]
+    for chain in chains:
+        path_steps=np.asarray(chain,dtype=float)
+        length=float(np.linalg.norm(np.diff(path_steps,axis=0),axis=1).sum())
+        radius=min(global_terminal_span,.28*length)
+        for endpoint in (chain[0],chain[-1]):
+            if degree[endpoint]!=1:
+                continue
+            y,x=endpoint
+            output_protected &= (yy-y)**2+(xx-x)**2>radius**2
     if ((protected.any() and float(forward_distance[protected].max())>strict_limit)
             or float(forward_distance[source].max())>max_deviation+0.75
             or (output_protected.any() and
