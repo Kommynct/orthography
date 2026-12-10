@@ -289,6 +289,31 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
         output[y,x]=True
     if not output.any() or topology(output)!=topology(original):
         return original.copy()
+    # A model may match sparse samples and preserve topology while erasing
+    # an entire long stem. Keep hard bidirectional centerline coverage.
+    # Only short neighborhoods of TRUE terminals get the larger displacement
+    # allowance needed for ornamental-tip removal.
+    protected=source.copy()
+    terminal_span=max(3.0,terminal_move*2)
+    for chain in chains:
+        for forward in (True,False):
+            ordered=chain if forward else chain[::-1]
+            if degree[ordered[0]]!=1 or len(ordered)<2:
+                continue
+            walked=0.0
+            for i,point in enumerate(ordered):
+                if i:
+                    walked+=float(np.linalg.norm(np.subtract(point,ordered[i-1])))
+                if walked>terminal_span:
+                    break
+                protected[point]=False
+    forward_distance=ndi.distance_transform_edt(~output)
+    backward_distance=ndi.distance_transform_edt(~source)
+    strict_limit=max(1.4,0.55*max_deviation)
+    if ((protected.any() and float(forward_distance[protected].max())>strict_limit)
+            or float(forward_distance[source].max())>max_deviation+0.75
+            or float(backward_distance[output].max())>strict_limit):
+        return original.copy()
     return output
 
 
