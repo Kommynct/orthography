@@ -130,9 +130,9 @@ def simplify(skeleton: np.ndarray, tolerance: float) -> np.ndarray:
             rr,cc=line(y0,x0,y1,x1)
             output[rr,cc]=True
     # Isolated pixels and exact shared junctions are retained.
-    for y,x in points:
-        if sum((y,x) in edge for edge in chains)==0:
-            output[y,x]=True
+    covered={point for chain in chains for point in chain}
+    for y,x in points-covered:
+        output[y,x]=True
     if not output.any() or topology(source)!=topology(output):
         return source.copy()
     return output
