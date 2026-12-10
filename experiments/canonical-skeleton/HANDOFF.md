@@ -22,7 +22,7 @@ Two bounded tests demonstrated limits: `opt-contours-20261210-01` (broad warp, 0
 ## Latest verified provisional result
 
 - Latest test: `smoke-extremity-20261210-01`, successful Actions run `48648635887`.
-- Source commit for next optimization: `8623ae5cc0da2495f4b6f411aa9f448846f9c24a`.
+- Source commit of the verified provisional run: `8623ae5cc0da2495f4b6f411aa9f448846f9c24a` (for the **next** request, resolve the new exact branch HEAD before committing).
 - Request commit: `c21566a1fe3b63e55c1032363c319660ed3a94e2`, run `48648839208`, result `opt-extremity-20261210-01`, archived at evidence commit `06bf6830e9c45ed34a6a6811859b21f2a88bd215`.
 - One accepted edit to **t** only: existing left crossbar endpoint x=50 shortened to ~74.30, same filled path/contour topology. Source overlap 0.968689, worst native relative ink change 0.0337063.
 - Nine to **eight** flagged collisions. `a/t` 0.788501 -> 0.732771 (unflagged); `t/1` 0.790078 -> 0.780618 (still flagged); collision excess 0.0471269 -> 0.0439166. Worst `i/z` stays 0.881445, `m/0` 0.877869. No reported new/worsening flagged pairs.
