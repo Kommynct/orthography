@@ -72,7 +72,7 @@ def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
             for blur_index, blur in enumerate(blurs):
                 for j, name in enumerate(pair):
                     left, top = (2 * blur_index + j)*cell_w, row*cell_h
-                    draw.text((left+12, top+7), f"{name}   blur {blur:g}",
+                    draw.text((left+12, top+7), f"{name}  {cfg['skeleton_observer_sizes_px'][blur_index]}px",
                               fill="black", font=font)
                     x, y = left+13, top+35
                     mask = Image.fromarray(np.where(masks[name][blur_index], 0, 255)
@@ -95,7 +95,7 @@ def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
                                       .astype("uint8"),"L")
                 image.paste(mask.convert("RGB"),(x,y))
                 draw.rectangle((x-1,y-1,x+64,y+64),outline="#cccccc",width=1)
-                draw.text((x+7,top+111),f"{blur:g}",fill="black",font=font)
+                draw.text((x+7,top+111),f"{cfg['skeleton_observer_sizes_px'][blur_index]}px",fill="black",font=font)
             draw.rectangle((left,top,left+cell_w-1,top+cell_h-1),
                            outline="#e6e6e6",width=1)
     image.save(output,optimize=True)
@@ -108,7 +108,7 @@ def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict
     legacy=engine.legacy_canonical_skeleton_masks(image,cfg)
     stages=engine.observer_skeleton_stages(image,cfg)
     rows=(legacy,[x for x,_ in stages],[y for _,y in stages])
-    names=("Old: 112px thinning","18px optical thinning","18px + chain straightening")
+    names=("Old high-res thinning","Native-size thinning","Straightened centerline")
     font=ImageFont.load_default(size=16)
     card_w,card_h=180,186
     out=Image.new("RGB",(card_w*3,card_h*3),"white")
@@ -118,8 +118,9 @@ def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict
             x,y=column*card_w,row*card_h
             level=(0.,1.2,3.5)[column] if row==0 else cfg["simplification_blurs"][column]
             draw.text((x+8,y+8),name,fill="black",font=font)
-            draw.text((x+8,y+29),f"sigma {level:g} {'source' if row==0 else 'native'} px",
-                      fill="black")
+            title=(f"112px  sigma {level:g}" if row==0 else
+                   f"{cfg['skeleton_observer_sizes_px'][column]}px  sigma {level:g}")
+            draw.text((x+8,y+29),title,fill="black")
             pixels=Image.fromarray(np.where(mask,0,255).astype("uint8"),"L")
             out.paste(pixels.resize((128,128),Image.Resampling.NEAREST).convert("RGB"),
                       (x+26,y+47))
@@ -134,8 +135,8 @@ def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict
         "observer_simplified_pixels":[int(y.sum()) for _,y in stages],
         "pixel_changes_from_straightening":[int(np.count_nonzero(a!=b)) for a,b in stages],
         "pre_post_topology_equal":[topology(a)==topology(b) for a,b in stages],
-        "blur_units":"legacy: analysis pixels; new: observer pixels",
-        "observer_px":cfg["skeleton_observer_px"],
+        "blur_units":"legacy analysis pixels; new observer pixels",
+        "observer_sizes_px":cfg["skeleton_observer_sizes_px"],
         "centerline_tolerance_native_px":cfg["skeleton_path_tolerance_native_px"],
         "note":"Not a validated human feature-visibility model."
     }
