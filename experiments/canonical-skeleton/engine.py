@@ -414,13 +414,18 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int, max_evals:
             next_metrics=global_metrics(next_pairs,cfg)
             # Require non-regression in the global collision excess and worst pair.
             improvement=next_metrics['collision_excess'] < current['collision_excess']-cfg['min_improvement']
-            if improvement and next_metrics['worst'][1] <= current['worst'][1]+cfg['max_worst_regression']:
+            worst_ok=next_metrics['worst'][1] <= current['worst'][1]+cfg['max_worst_regression']
+            if improvement and worst_ok:
                 tree=trial; sig[label]=new_sig; native[label]=new_native; pairs=next_pairs
                 completed.append({'trial':i,'label':label,'complexity':segments,'metrics':next_metrics})
                 outcome='improved'
+                reason='global collision excess reduced without worst-pair regression'
             else:
                 outcome='rejected'
-            attempts.append({'trial':i,'label':label,'outcome':outcome,'new_worst':next_metrics['worst'],
+                reason=('insufficient global collision-excess improvement' if not improvement
+                        else 'worst-pair regression exceeds configured limit')
+            attempts.append({'trial':i,'label':label,'outcome':outcome,'reason':reason,
+                             'new_worst':next_metrics['worst'],
                              'new_collision_excess':next_metrics['collision_excess'], 'segments':segments})
         except (InvalidGeometry,ValueError, FloatingPointError) as exc:
             attempts.append({'trial':i,'label':label,'outcome':'invalid','reason':str(exc)})

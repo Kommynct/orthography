@@ -1,0 +1,84 @@
+name: Canonical skeleton (explicit public runner)
+run-name: Skeleton request at ${{ github.sha }}
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/run-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: canonical-skeleton-public-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  run:
+    # No runner allocation, private-repo minutes, or paid execution.
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[skeleton-run]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Validate explicit latest-source request without dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/experiment/canonical-skeleton-local-v1'
+          remote_head=$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)
+          test -n "$remote_head"
+          test "$remote_head" = "$GITHUB_SHA"
+          python3 experiments/canonical-skeleton/cloud_request.py --check-commit --branch "$GITHUB_REF_NAME"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install verified small CPU and Cairo runtime
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 -c "import ctypes; ctypes.CDLL('libcairo.so.2')"; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libcairo2
+          fi
+          python3 -m venv "$RUNNER_TEMP/skeleton-python"
+          "$RUNNER_TEMP/skeleton-python/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/skeleton-python/bin/python" -m pip check
+          "$RUNNER_TEMP/skeleton-python/bin/python" -c "import numpy,scipy,skimage,PIL,cairosvg,cairocffi"
+      - name: Execute bounded request and persist compact immutable evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          request_id=$(python3 -c "import json; print(json.load(open('experiments/canonical-skeleton/run-request.json'))['id'])")
+          out="experiments/canonical-skeleton/results/cloud/runs/$request_id"
+          status=0
+          "$RUNNER_TEMP/skeleton-python/bin/python" experiments/canonical-skeleton/cloud_runner.py --out "$out" || status=$?
+          if test ! -s "$out/manifest.json" || test ! -s "$out/summary.json"; then
+            echo 'cloud runner failed before producing valid evidence' >&2
+            exit 2
+          fi
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,sys
+          folder=pathlib.Path(sys.argv[1])
+          manifest=json.loads((folder/'manifest.json').read_text())
+          for name,expected in manifest['outputs_sha256'].items():
+              path=folder/name
+              assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==expected, name
+          assert manifest["request_commit"]==__import__("os").environ["GITHUB_SHA"]
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- "$out"
+          git diff --cached --quiet && { echo 'missing new evidence' >&2; exit 2; }
+          git commit -m "Archive isolated skeleton request $request_id (nonqualifying)"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$status"

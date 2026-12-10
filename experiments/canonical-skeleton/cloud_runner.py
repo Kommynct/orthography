@@ -1,0 +1,180 @@
+"""Isolated bounded renderer and provenance packer; no research qualification."""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import importlib.metadata
+import json
+import os
+import platform
+import subprocess
+import sys
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import cloud_request
+import engine
+
+HERE = Path(__file__).resolve().parent
+Q = engine.Q
+CHARS = engine.CHARS
+LINES = ("quick nymph bugs vex fjord waltz",
+         "QUICK NYMPH BUGS VEX FJORD WALTZ", "0123456789")
+
+
+def filehash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", *args], text=True).strip()
+
+
+def chart(tree: ET.ElementTree, output: Path) -> None:
+    root = ET.Element(Q("svg"), {"viewBox": "0 0 1080 1080",
+                                   "width": "1080", "height": "1080"})
+    ET.SubElement(root, Q("rect"), {"width": "1080", "height": "1080", "fill": "white"})
+    for i, (letter, glyph) in enumerate(engine.groups(tree).items()):
+        x, y = (i % 6)*180, (i//6)*180
+        ET.SubElement(root, Q("text"), {"x": str(x+14), "y": str(y+25),
+                                         "font-size": "22", "fill": "#000"}).text = letter
+        ink = ET.SubElement(root, Q("g"),
+                {"transform": f"translate({x+48} {y+157}) scale(.19 -.19)"})
+        for part in glyph:
+            ink.append(copy.deepcopy(part))
+        ET.SubElement(root, Q("rect"), {"x": str(x+1), "y": str(y+1),
+                "width": "178", "height": "178", "fill": "none",
+                "stroke": "#ddd", "stroke-width": "1"})
+    ET.ElementTree(root).write(output, encoding="utf-8", xml_declaration=True)
+    import cairosvg
+    cairosvg.svg2png(url=str(output), write_to=str(output.with_suffix(".png")))
+
+
+def specimens(tree: ET.ElementTree, output: Path, sizes: list[int], phases: list[float]) -> None:
+    glyphs=engine.groups(tree)
+    for px in sizes:
+        for phase in phases:
+            char_w=max(1, round(px*400/600))
+            char_h=max(1, round(px*740/600))
+            margin=12
+            width=margin*2+max(len(t) for t in LINES)*char_w
+            height=margin*2+3*(char_h+10)
+            img=Image.new("RGB", (width,height), "white")
+            for row,text in enumerate(LINES):
+                y=margin+row*(char_h+10)
+                for index,ch in enumerate(text):
+                    if ch==" ":continue
+                    alpha=engine.render(glyphs[ch.lower()],px,phase)
+                    rgba=Image.new("RGB",(alpha.shape[1],alpha.shape[0]),"#111111")
+                    mask=Image.fromarray(np.clip(alpha*255,0,255).astype("uint8"),"L")
+                    img.paste(rgba,(margin+index*char_w,y),mask)
+                    if ch.isupper() and ch.isalpha():
+                        draw=ImageDraw.Draw(img)
+                        # Generic upper-case indicator; display-only, not a redefinition.
+                        draw.line((margin+index*char_w,y,margin+(index+1)*char_w-1,y), fill="#111",width=1)
+            name=f"native_{px}px_phase_{str(phase).replace('.','p')}"
+            img.save(output/(name+".png"),optimize=True)
+            img.filter(ImageFilter.GaussianBlur(.65)).save(output/(name+"_blur.png"),optimize=True)
+
+
+def runtime() -> dict:
+    versions={}
+    for package in ("numpy","scipy","scikit-image","pillow","cairosvg","cairocffi"):
+        versions[package]=importlib.metadata.version(package)
+    cairo=subprocess.run(["dpkg-query","-W","-f=${Version}","libcairo2"],
+                         capture_output=True,text=True,check=False)
+    return {"python":sys.version.split()[0], "platform":platform.platform(),
+            "packages":versions, "libcairo2":cairo.stdout if cairo.returncode==0 else "unknown"}
+
+
+def main(argv: list[str] | None = None) -> int:
+    p=argparse.ArgumentParser()
+    p.add_argument("--out",type=Path,required=True)
+    args=p.parse_args(argv)
+    request=cloud_request.parse_request()
+    if request["state"] != "requested":
+        raise ValueError("idle request cannot execute")
+    output=args.out
+    output.mkdir(parents=True,exist_ok=False)
+    # Request commit and exact source parent are recorded separately.
+    source_commit=request["source_commit"]
+    cfg=json.loads((HERE/"config.json").read_text())
+    approved=HERE/"baseline"/"T021_G6_approved_123.svg.gz"
+    source=approved if request["resume_from"] is None else (
+        cloud_request.RUNS/request["resume_from"]/"candidate.svg")
+    candidate=output/"candidate.svg"
+    if request["kind"]=="smoke":
+        if engine.main(["verify"]) != 0:
+            raise RuntimeError("baseline verification failed")
+        subprocess.run([sys.executable,"-m","unittest","-q",
+                        "test_cloud_request",
+                        "test_engine.BaselineTests.test_integrity",
+                        "test_engine.BaselineTests.test_only_approved_baseline_changes",
+                        "test_engine.SimilarityTests.test_known_w_z_regression"],
+                       cwd=HERE,check=True,timeout=120,
+                       env={**os.environ,"OPENBLAS_NUM_THREADS":"1",
+                            "OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1"})
+        tree=engine.load_svg(source)
+        status="smoke_pass"
+        result={"status":status,"human_validated":False,"accepted_steps":[],
+                "attempts":[],"notes":"Unit tests only, no optimization performed."}
+    else:
+        tree=engine.load_svg(source)
+        result=engine.run(tree,cfg,request["target"],request["seed"],
+                          request["max_evals"],request["max_changes"],output)
+        provisional=output/"provisional.svg"
+        if provisional.is_file():
+            tree=engine.load_svg(provisional)
+        status=result["status"]
+    engine.verify_identity(tree,engine.load_svg(approved))
+    tree.write(candidate,encoding="utf-8",xml_declaration=True)
+    # Keep all 630 pair diagnostics in every execution; machine heuristics only.
+    sig=engine.signatures(tree,cfg)
+    structure=engine.pair_scores(sig,cfg)
+    natives=engine.native_signatures(tree,cfg)
+    pairs_native={a+b:engine.native_similarity(natives[a],natives[b])
+                  for i,a in enumerate(CHARS) for b in CHARS[i+1:]}
+    pairs=engine.composite_pairs(structure,pairs_native,cfg)
+    if request["kind"] == "smoke":
+        metrics=engine.global_metrics(pairs,cfg)
+        result.update({"original":metrics,"final":metrics})
+    (output/"all_pairs.json").write_text(json.dumps({
+        "structural":structure,"native":pairs_native,"composite":pairs,
+        "thresholds":{"structural":cfg["collision_threshold"],
+                      "native":cfg["native_collision_threshold"]}},sort_keys=True))
+    chart(tree,output/"chart.svg")
+    specimens(tree,output,cfg["native_sizes"],cfg["native_phases"])
+    manifest={"schema":1,"request":request,"request_commit":git("rev-parse","HEAD"),
+              "source_commit":source_commit,
+              "source_tree":git("rev-parse",source_commit+"^{tree}"),
+              "engine_sha256":filehash(HERE/"engine.py"),
+              "config_sha256":filehash(HERE/"config.json"),
+              "approved_svg_sha256":filehash(approved),
+              "original_svg_sha256":filehash(HERE/"baseline"/"T021_G6_original.svg.gz"),
+              "input_svg_sha256":filehash(source),"runtime":runtime(),
+              "status":status,"human_validated":False,
+              "qualification":"not research evidence; Phase186 stop unchanged"}
+    (output/"summary.json").write_text(json.dumps({
+        "schema":1,"id":request["id"],"kind":request["kind"],
+        "status":status,"human_validated":False,
+        "accepted_changes":len(result["accepted_steps"]),
+        "initial":result.get("original"),"final":result.get("final"),
+        "failures":[a for a in result["attempts"] if a.get("outcome")!="improved"][-16:]},
+        indent=2)+"\n")
+    outputs={p.name:filehash(p) for p in sorted(output.iterdir()) if p.is_file()}
+    manifest["outputs_sha256"]=outputs
+    (output/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+    return 0 if status in ("smoke_pass","provisional_screen_pass") else 3
+
+
+if __name__=="__main__":
+    try:
+        sys.exit(main())
+    except (RuntimeError,ValueError,OSError,subprocess.CalledProcessError,
+            subprocess.TimeoutExpired,engine.InvalidGeometry) as exc:
+        print(f"cloud-runner: {exc}",file=sys.stderr)
+        sys.exit(2)

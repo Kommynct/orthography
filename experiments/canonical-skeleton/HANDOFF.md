@@ -25,3 +25,11 @@ Run `nix develop --command python experiments/canonical-skeleton/engine.py verif
 ## Release criteria for a future qualified design (NOT met)
 
 Do not claim a strict upgrade to Latin or human-readable superiority until blinded, preregistered, fully learned, independent reader results on reading speed, accuracy, comprehension and comfort qualify against the best relevant typography. A high machine score is only evidence that one modeled defect was avoided, not proof of aesthetic quality or fluency. Retain unfavorable outcomes and all original SVGs.
+
+## Cloud-only continuation (newer authorization)
+
+User requires no desktop and absolutely no spending. Run-request and public-only GitHub Actions infrastructure is staged separately from research main. Exact new files: .github/workflows/canonical-skeleton.yml, experiments/canonical-skeleton/{cloud_request.py,cloud_runner.py,test_cloud_request.py,cloud.lock,run-request.json}. Start by reading README cloud section plus compact summary.json for the latest run. Do not read full history.
+
+Workflow can start only on a public standard GitHub-hosted runner after an explicit request-only commit with [skeleton-run]. Commit the request via GitHub connector; never manually trigger Actions or install on the user's computer. A private repo produces no job. Creation of a separate public experiment-only repo is preferable to making private research history public if public execution is wanted. No run, no admission, no synthetic success until a real smoke result verifies runtime and publication.
+
+Current engine still lacks joint reversible multi-glyph proposals and a validated human confusion observer. The T030 w/z test is a development negative fixture, not sufficient evidence of human reading advantage. Preserve Phase186 research stop.
