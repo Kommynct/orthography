@@ -167,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
         "status":status,"human_validated":False,
         "accepted_changes":len(result["accepted_steps"]),
         "initial":result.get("original"),"final":result.get("final"),
+        "review_pair_changes":result.get("review_pair_changes"),
+        "chosen_focus_pairs":[s.get("focus_pair") for s in result["accepted_steps"]],
         "failures":[a for a in result["attempts"] if a.get("outcome")!="improved"][-16:]},
         indent=2)+"\n")
     files=[p for p in sorted(output.iterdir()) if p.is_file()]
