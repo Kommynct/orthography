@@ -159,6 +159,7 @@ def simplify(skeleton: np.ndarray, tolerance: float,
     original=np.asarray(skeleton,dtype=bool)
     source=_prune_subvisual_terminal_branches(original,spur_tolerance)
     chains,points=_chains(source)
+    degree={p:len(_neighbors(p,points)) for p in points}
     output=np.zeros_like(source)
     for chain in chains:
         if chain[0]==chain[-1] or len(chain)<4:
@@ -180,10 +181,18 @@ def simplify(skeleton: np.ndarray, tolerance: float,
                 samples=curve[[0,-1]]
             else:
                 # Smooth high-frequency kinks while retaining broad continuous arcs.
-                samples=ndi.gaussian_filter1d(curve,sigma=max(.5,tolerance*.65),
+                samples=ndi.gaussian_filter1d(curve,sigma=max(.5,tolerance),
                                              axis=0,mode="nearest")
-                samples[0]=curve[0]
-                samples[-1]=curve[-1]
+                for index in (0,-1):
+                    if degree[chain[index]]==1:
+                        # A terminal is not an immutable ornament. Permit only a
+                        # sub-visibility move toward the local coherent tangent.
+                        shift=samples[index]-curve[index]
+                        distance=float(np.linalg.norm(shift))
+                        if distance>tolerance:
+                            samples[index]=curve[index]+shift*tolerance/distance
+                    else:
+                        samples[index]=curve[index]
         sampled=np.rint(samples).astype(int)
         for (y0,x0),(y1,x1) in zip(sampled,sampled[1:]):
             rr,cc=line(y0,x0,y1,x1)
