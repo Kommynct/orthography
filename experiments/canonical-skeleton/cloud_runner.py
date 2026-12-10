@@ -14,7 +14,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import cloud_request
 import engine
@@ -52,6 +52,53 @@ def chart(tree: ET.ElementTree, output: Path) -> None:
     ET.ElementTree(root).write(output, encoding="utf-8", xml_declaration=True)
     import cairosvg
     cairosvg.svg2png(url=str(output), write_to=str(output.with_suffix(".png")))
+
+
+def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
+                              focus: bool = False) -> None:
+    """Show exactly the skeleton masks used by the optimizer before invariance transforms."""
+    names = ("m", "0", "c", "7") if focus else tuple(CHARS)
+    glyphs = engine.groups(tree)
+    masks = {name: engine.canonical_skeleton_masks(
+        engine.render(glyphs[name], cfg["analysis_px"]), cfg) for name in names}
+    blurs = cfg["simplification_blurs"]
+    font = ImageFont.load_default(size=17 if focus else 14)
+    if focus:
+        # Compare each reviewed pair at the identical blur, side-by-side.
+        cell_w, cell_h, scale = 155, 195, 2
+        image = Image.new("RGB", (cell_w * 6, cell_h * 2), "white")
+        draw = ImageDraw.Draw(image)
+        for row, pair in enumerate((("m", "0"), ("c", "7"))):
+            for blur_index, blur in enumerate(blurs):
+                for j, name in enumerate(pair):
+                    left, top = (2 * blur_index + j)*cell_w, row*cell_h
+                    draw.text((left+12, top+7), f"{name}   blur {blur:g}",
+                              fill="black", font=font)
+                    x, y = left+13, top+35
+                    mask = Image.fromarray(np.where(masks[name][blur_index], 0, 255)
+                                           .astype("uint8"), "L")
+                    image.paste(mask.resize((128,128), Image.Resampling.NEAREST)
+                                .convert("RGB"), (x,y))
+                    draw.rectangle((x-1,y-1,x+128,y+128),outline="#cccccc",width=1)
+                    draw.rectangle((left,top,left+cell_w-1,top+cell_h-1),
+                                   outline="#e6e6e6",width=1)
+    else:
+        cell_w, cell_h = 258, 132
+        image = Image.new("RGB", (cell_w*6, cell_h*6), "white")
+        draw = ImageDraw.Draw(image)
+        for index,name in enumerate(names):
+            left,top=(index%6)*cell_w,(index//6)*cell_h
+            draw.text((left+11,top+6),name,fill="black",font=font)
+            for blur_index,blur in enumerate(blurs):
+                x,y=left+35+blur_index*73,top+39
+                mask=Image.fromarray(np.where(masks[name][blur_index],0,255)
+                                      .astype("uint8"),"L")
+                image.paste(mask.convert("RGB"),(x,y))
+                draw.rectangle((x-1,y-1,x+64,y+64),outline="#cccccc",width=1)
+                draw.text((x+7,top+111),f"{blur:g}",fill="black",font=font)
+            draw.rectangle((left,top,left+cell_w-1,top+cell_h-1),
+                           outline="#e6e6e6",width=1)
+    image.save(output,optimize=True)
 
 
 def specimens(tree: ET.ElementTree, output: Path, sizes: list[int], phases: list[float]) -> None:
@@ -106,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     approved=HERE/"baseline"/"T021_G6_approved_123.svg.gz"
     source=approved if request["resume_from"] is None else (
         cloud_request.RUNS/request["resume_from"]/"candidate.svg")
+    before_tree=engine.load_svg(source)
     candidate=output/"candidate.svg"
     if request["kind"]=="smoke":
         if engine.main(["verify"]) != 0:
@@ -151,6 +199,9 @@ def main(argv: list[str] | None = None) -> int:
         "thresholds":{"structural":cfg["collision_threshold"],
                       "native":cfg["native_collision_threshold"]}},sort_keys=True))
     chart(tree,output/"chart.svg")
+    canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
+    canonical_skeleton_figure(before_tree,cfg,output/"canonical_focus_before.png",focus=True)
+    canonical_skeleton_figure(tree,cfg,output/"canonical_focus_after.png",focus=True)
     specimens(tree,output,cfg["native_sizes"],cfg["native_phases"])
     manifest={"schema":1,"request":request,"request_commit":git("rev-parse","HEAD"),
               "source_commit":source_commit,
