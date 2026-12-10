@@ -257,7 +257,8 @@ def simplify(skeleton: np.ndarray, tolerance: float,
 def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                  terminal_move: float, spur_tolerance: float = 0.0,
                                  curve_cost: float = 1.5,
-                                 error_weight: float = 0.45) -> np.ndarray:
+                                 error_weight: float = 0.45,
+                                 terminal_span: float = 0.0) -> np.ndarray:
     """Minimize lines/curves for every path, not special cases for glyph identities.
 
     Distance is measured against the original centerline. Preserve junction
@@ -283,18 +284,52 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
         fitted=description_models.describe_chain(
             chain,end0,end1,max_deviation,terminal_move,
             error_weight=error_weight,curve_cost=curve_cost)
-        output |= description_models.rasterize(chain,fitted,source.shape)
+        # Validate each primitive independently. A bad bowl fit cannot erase a
+        # good stem fit on the same long, unbranched skeleton chain.
+        all_points=np.asarray(chain,dtype=float)
+        path_length=np.insert(np.cumsum(np.linalg.norm(
+            np.diff(all_points,axis=0),axis=1)),0,0)
+        strict=max(1.4,.55*max_deviation)
+        for segment in fitted:
+            piece=description_models.rasterize(chain,[segment],source.shape)
+            section=chain[segment.start:segment.end+1]
+            mask=np.zeros_like(source)
+            for y,x in section:
+                mask[y,x]=True
+            source_distance=ndi.distance_transform_edt(~piece)
+            output_distance=ndi.distance_transform_edt(~mask)
+            accepted=True
+            for index,(y,x) in enumerate(section):
+                full=index+segment.start
+                is_terminal=((end0 and path_length[full]<=terminal_span)
+                             or (end1 and path_length[-1]-path_length[full]<=terminal_span))
+                limit=max_deviation+.75 if is_terminal else strict
+                if source_distance[y,x]>limit:
+                    accepted=False
+                    break
+            if accepted:
+                ys,xs=np.nonzero(piece)
+                for y,x in zip(ys,xs):
+                    near_terminal=((end0 and np.hypot(y-all_points[0,0],
+                                                        x-all_points[0,1])<=terminal_span)
+                                   or (end1 and np.hypot(y-all_points[-1,0],
+                                                         x-all_points[-1,1])<=terminal_span))
+                    if output_distance[y,x]>(max_deviation+.75 if near_terminal else strict):
+                        accepted=False
+                        break
+            if accepted:
+                output |= piece
+            else:
+                output |= mask
     covered={p for chain in chains for p in chain}
     for y,x in points-covered:
         output[y,x]=True
     if not output.any() or topology(output)!=topology(original):
         return original.copy()
-    # A model may match sparse samples and preserve topology while erasing
-    # an entire long stem. Keep hard bidirectional centerline coverage.
-    # Only short neighborhoods of TRUE terminals get the larger displacement
-    # allowance needed for ornamental-tip removal.
+    # A model may preserve topology while erasing an entire long stem.
+    # Permit only short TRUE-terminal moves, not loss of core geometry.
     protected=source.copy()
-    terminal_span=max(3.0,terminal_move*2)
+    terminal_span=max(3.0,terminal_span,terminal_move*2)
     for chain in chains:
         for forward in (True,False):
             ordered=chain if forward else chain[::-1]
@@ -310,9 +345,18 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
     forward_distance=ndi.distance_transform_edt(~output)
     backward_distance=ndi.distance_transform_edt(~source)
     strict_limit=max(1.4,0.55*max_deviation)
+    output_protected=output.copy()
+    if terminal_span:
+        endpoints=[chain[0] for chain in chains if degree[chain[0]]==1]
+        endpoints += [chain[-1] for chain in chains if degree[chain[-1]]==1]
+        for y,x in endpoints:
+            yy,xx=np.ogrid[:output.shape[0],:output.shape[1]]
+            output_protected &= (yy-y)**2+(xx-x)**2>terminal_span**2
     if ((protected.any() and float(forward_distance[protected].max())>strict_limit)
             or float(forward_distance[source].max())>max_deviation+0.75
-            or float(backward_distance[output].max())>strict_limit):
+            or (output_protected.any() and
+                float(backward_distance[output_protected].max())>strict_limit)
+            or float(backward_distance[output].max())>max_deviation+0.75):
         return original.copy()
     return output
 
@@ -346,7 +390,8 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
     else:
         simplified=minimum_description_skeleton(
             raw,model_max_deviation,model_terminal_move,spur_tolerance,
-            curve_cost=model_curve_cost,error_weight=model_error_weight)
+            curve_cost=model_curve_cost,error_weight=model_error_weight,
+            terminal_span=terminal_run)
 
     def undo(mask):
         aligned=np.rot90(mask,-quarter_turns)
