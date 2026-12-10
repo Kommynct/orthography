@@ -222,25 +222,26 @@ def legacy_canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndar
 
 
 def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarray, np.ndarray]]:
-    """Expose optical-thinned and path-simplified centerlines for the same input."""
+    """Native-size visibility, then medial axis, then topology-preserving straightening."""
     import skeleton_geometry
 
-    # Input can be either a full glyph render or a synthetic diagnostic mask.
-    # Preserve its aspect ratio while mapping analysis pixels to observer pixels.
-    scale=cfg["skeleton_observer_px"]/cfg["analysis_px"]
-    height=max(2,round(mask.shape[0]*scale))
-    width=max(2,round(mask.shape[1]*scale))
-    im=Image.fromarray(np.clip(mask*255,0,255).astype(np.uint8),"L")
-    native=np.asarray(im.resize((width,height),Image.Resampling.LANCZOS),
-                      dtype=np.float32)/255.0
-    result=[]
+    sizes=cfg["skeleton_observer_sizes_px"]
+    blurs=cfg["simplification_blurs"]
+    if len(sizes)!=len(blurs) or not sizes or any(px<=0 for px in sizes):
+        raise ValueError("observer sizes and optical blur scales must correspond")
     canvas=cfg["canonical_canvas"]
-    for blur in cfg["simplification_blurs"]:
-        visible=ndi.gaussian_filter(native,blur)
-        solid=visible>cfg["threshold"]
+    image=Image.fromarray(np.clip(mask*255,0,255).astype(np.uint8),"L")
+    result=[]
+    for observer_px,blur in zip(sizes,blurs):
+        ratio=observer_px/cfg["analysis_px"]
+        height=max(2,round(mask.shape[0]*ratio))
+        width=max(2,round(mask.shape[1]*ratio))
+        native=np.asarray(image.resize((width,height),Image.Resampling.LANCZOS),
+                          dtype=np.float32)/255.0
+        solid=ndi.gaussian_filter(native,blur)>cfg["threshold"]
         foreground=np.argwhere(solid)
         if len(foreground)<2:
-            raise InvalidGeometry("feature vanished at observer scale")
+            raise InvalidGeometry(f"feature vanished at {observer_px}px reading scale")
         span=int(np.max(np.ptp(foreground,axis=0)+1))
         magnification=(canvas-16)/max(1,span)
         occupied=center_shape(solid.astype(np.float32),canvas,canvas-16)>0.5
@@ -250,6 +251,7 @@ def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarr
         tolerance=cfg["skeleton_path_tolerance_native_px"]*magnification
         result.append((skeleton,skeleton_geometry.simplify(skeleton,tolerance)))
     return result
+
 
 def canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndarray]:
     """Only the optically filtered AND geometrically simplified skeletons."""
