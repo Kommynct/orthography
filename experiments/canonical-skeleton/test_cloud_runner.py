@@ -40,13 +40,19 @@ class CloudEvidence(unittest.TestCase):
             self.assertTrue((output/"chart.png").is_file())
             for name in ("canonical_skeletons.png",
                          "canonical_focus_before.png",
-                         "canonical_focus_after.png"):
+                         "canonical_focus_after.png",
+                         "u_skeleton_stages.png","skeleton_diagnostics.json"):
                 self.assertTrue((output/name).is_file(), name)
             from PIL import Image
             self.assertEqual(Image.open(output/"canonical_skeletons.png").size,
                              (1548,792))
             self.assertEqual(Image.open(output/"canonical_focus_before.png").size,
                              (930,390))
+            self.assertEqual(Image.open(output/"u_skeleton_stages.png").size,
+                             (540,558))
+            diagnostics=json.loads((output/"skeleton_diagnostics.json").read_text())
+            self.assertEqual(diagnostics["glyph"],"u")
+            self.assertTrue(all(diagnostics["pre_post_topology_equal"]))
             self.assertEqual((output/"canonical_focus_before.png").read_bytes(),
                              (output/"canonical_focus_after.png").read_bytes())
             self.assertEqual(len(json.loads((output/"all_pairs.json").read_text())["composite"]),630)
