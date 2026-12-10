@@ -579,6 +579,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
     native_pairs={a+b:native_similarity(native[a],native[b])
                   for a,b in itertools.combinations(CHARS,2)}
     pairs=composite_pairs(structural,native_pairs,cfg)
+    original_pairs=pairs.copy()
     original=global_metrics(pairs,cfg)
     attempts=[]; completed=[]
     # No accepted edit until its peers in the bounded batch were compared.
@@ -684,7 +685,9 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
             else ("partial_improvement" if completed else "no_improvement"),
             "human_validated":False,"original":original,"final":final,
             "review_pairs":cfg.get("review_pairs",[]),
-            "review_pair_changes":{p:{"before":None,"after":pairs[p]}
+            "review_pair_changes":{p:{"before":original_pairs[p],
+                                      "after":pairs[p],
+                                      "improvement":original_pairs[p]-pairs[p]}
                                    for p in cfg.get("review_pairs",[])},
             "accepted_steps":completed,"attempts":attempts,
             "seed":seed,"max_evals":max_evals,"max_changes":max_changes,
