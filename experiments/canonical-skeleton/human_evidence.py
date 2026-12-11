@@ -139,9 +139,17 @@ def _scored_rows(rows: list[dict],top_k: int,min_pair_opportunities: int) -> dic
     predicted_sorted=sorted(eligible,key=lambda x:(-x[3]/x[2],x[0]))
     actual_head=actual_sorted[:top_k]
     predicted_head=predicted_sorted[:top_k]
+    # With fewer observed erroneous pairs than k, the empirical top-k is
+    # underidentified. Reporting 100% recall on one observed error is invalid.
+    sufficient_tail=len(actual_sorted)>=top_k
     recall=(len({row[0] for row in actual_head}
-                &{row[0] for row in predicted_head})/len(actual_head)
-            if actual_head else None)
+                &{row[0] for row in predicted_head})/top_k
+            if sufficient_tail else None)
+    outside={row[0] for row in actual_head}
+    max_outside_upper=max((row[5] for row in eligible if row[0] not in outside),
+                          default=0.)
+    tail_separated=(min(row[4] for row in actual_head)>max_outside_upper
+                    if sufficient_tail else None)
     def record(item):
         (family,target,rival),wrong,n,predicted,low,high=item
         return {"family":family,"target":target,"chosen":rival,
@@ -189,6 +197,7 @@ def _scored_rows(rows: list[dict],top_k: int,min_pair_opportunities: int) -> dic
             "No observed wrong-identity pairs" if not actual_sorted else
             "Fewer observed wrong-identity pairs than requested top_k"
             if len(actual_sorted)<top_k else None),
+        "tail_separated_at_marginal_95":tail_separated,
         "k":top_k,
         "actual_wrong_pair_counts":[record(row) for row in actual_head],
         "predicted_wrong_pair_counts":[record(row) for row in predicted_head],
