@@ -302,18 +302,66 @@ class SequenceAndValidationTests(unittest.TestCase):
         self.assertEqual(report["choice_set_sizes"]["braille"],26)
         self.assertEqual(report["actual_wrong_pair_counts"][0]["family"],"braille")
 
-    def test_family_choice_set_mismatch_and_duplicate_trials_are_rejected(self):
+    def test_reused_trial_design_is_valid_across_readers_only(self):
         first={"family":"old","reader":"r0","target":"a","chosen":"a",
                "predicted":{"a":.7,"b":.2,"c":.1},"trial_id":"t1"}
         held={"family":"new","reader":"r1","target":"a","chosen":"b",
-              "predicted":{"a":.7,"b":.2,"c":.1},"trial_id":"t2"}
-        with self.assertRaisesRegex(ValueError,"repeated trial id"):
-            human_evidence.wrong_identity_report(
-                [first],[dict(held,trial_id="t1")])
-        with self.assertRaisesRegex(ValueError,"inconsistent choice"):
-            human_evidence.wrong_identity_report(
-                [first],[held,dict(held,predicted={"a":.7,"c":.2,"d":.1},chosen="c",
-                                   trial_id="t3")])
+              "predicted":{"a":.7,"b":.2,"c":.1},"trial_id":"t1"}
+        human_evidence.validate_unseen([first],[held])
+        with self.assertRaisesRegex(ValueError,"duplicate reader/trial"):
+            human_evidence.validate_unseen(
+                [first],[held,dict(held,chosen="c")])
+        human_evidence.validate_unseen(
+            [first],[held,dict(held,reader="r2")])
+
+    def test_variable_offered_rivals_use_their_own_opportunity_counts(self):
+        dev=[{"family":"dev","reader":"dev-reader","target":"a","chosen":"a",
+              "predicted":{"a":.5,"b":.25,"c":.25}}]
+        held=[{"family":"new","reader":"r1","target":"a","chosen":"b",
+               "predicted":{"a":.7,"b":.2,"c":.1}},
+              {"family":"new","reader":"r2","target":"a","chosen":"a",
+               "predicted":{"a":.7,"c":.2,"d":.1}},
+              {"family":"new","reader":"r3","target":"a","chosen":"a",
+               "predicted":{"a":.7,"c":.2,"d":.1}}]
+        result=human_evidence.wrong_identity_report(dev,held,top_k=4)
+        observed=result["actual_wrong_pair_counts"][0]
+        self.assertEqual(observed["chosen"],"b")
+        self.assertEqual(observed["count"],1)
+        self.assertEqual(observed["opportunities"],1)
+        self.assertEqual(observed["observed_risk"],1.0)
+        self.assertEqual(result["ranked_pair_count"],3)
+        self.assertEqual(result["choice_set_sizes"]["new"],3)
+        limited=human_evidence.wrong_identity_report(
+            dev,held,top_k=4,min_pair_opportunities=2)
+        self.assertEqual(limited["ranked_pair_count"],2)
+        self.assertIsNone(limited["worst_pair_recall_at_k"])
+
+    def test_abstention_is_not_mislabeled_as_wrong_identity(self):
+        probs={"a":.55,"b":.15,"c":.10,"unsure":.20}
+        dev=[{"family":"dev","reader":"old","target":"a","chosen":"a",
+              "predicted":probs,"non_identity_choices":["unsure"]}]
+        held=[{"family":"new","reader":"r1","target":"a","chosen":"unsure",
+               "predicted":probs,"non_identity_choices":["unsure"]},
+              {"family":"new","reader":"r2","target":"a","chosen":"b",
+               "predicted":probs,"non_identity_choices":["unsure"]}]
+        result=human_evidence.wrong_identity_report(dev,held)
+        self.assertEqual(result["wrong_choices"],1)
+        self.assertEqual(result["abstentions"],1)
+        self.assertAlmostEqual(result["predicted_wrong_rate"],.25)
+        self.assertAlmostEqual(result["predicted_abstention_rate"],.2)
+        self.assertAlmostEqual(result["observed_abstention_rate"],.5)
+        self.assertEqual(result["actual_wrong_pair_counts"][0]["opportunities"],2)
+        with self.assertRaisesRegex(ValueError,"nonidentity"):
+            human_evidence.validate_unseen(
+                dev,[dict(held[0],non_identity_choices=["a","unsure"])])
+
+    def test_wilson_interval_tracks_opportunity_uncertainty(self):
+        lower1,upper1=human_evidence._wilson_bounds(1,2)
+        lower2,upper2=human_evidence._wilson_bounds(50,100)
+        self.assertLess(upper2-lower2,upper1-lower1)
+        self.assertEqual(human_evidence._wilson_bounds(0,10)[0],0)
+        with self.assertRaisesRegex(ValueError,"opportunities"):
+            human_evidence._wilson_bounds(2,1)
 
     def test_independent_human_trial_validator_is_conservative(self):
         probs={c:0. for c in human_evidence.CHARS}
