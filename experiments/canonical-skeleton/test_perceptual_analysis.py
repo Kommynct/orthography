@@ -2,6 +2,7 @@
 import copy
 import json
 import unittest
+from unittest import mock
 from xml.etree import ElementTree as ET
 
 import numpy as np
@@ -90,6 +91,23 @@ class DirectedGeometryTests(unittest.TestCase):
         self.assertNotEqual(before,after)
         self.assertEqual(path[0].get("fill"),original[0].get("fill"))
 
+    def test_backtracking_does_not_bypass_failed_source_validation(self):
+        source=ET.Element(engine.Q("g"))
+        ET.SubElement(source,engine.Q("path"),{
+            "d":"M100 100 L200 100 L200 200 L100 200 Z"})
+        guidance={"point_svg":[100,100],
+                  "directions_svg":[[1,0],[-1,0],[0,1],[0,-1]]}
+        good={"min_direct_overlap":1.0,"max_native_pixel_change":0.0}
+        with mock.patch.object(engine,"validate_contour_shape",
+                side_effect=[engine.InvalidGeometry("deliberate first rejection"),good,good]):
+            with mock.patch.object(engine,"validate_ink_bounds"):
+                candidate,preservation,fraction,moved=engine.bounded_guided_contour(
+                    source,source,guidance,C,0)
+        self.assertEqual(fraction,.5)
+        self.assertGreater(moved,0)
+        self.assertEqual(preservation,good)
+        self.assertNotEqual(ET.tostring(candidate),ET.tostring(source))
+
     def test_reverse_direction_reverses_local_motion(self):
         original=ET.Element(engine.Q("g"))
         ET.SubElement(original,engine.Q("path"),{
@@ -132,6 +150,19 @@ class SequenceAndValidationTests(unittest.TestCase):
         swapped={c:c for c in reading.CHARS}
         swapped["b"],swapped["z"]=swapped["z"],swapped["b"]
         self.assertLess(reading.mapping_cost(pairs,"aaaa b",swapped),identity)
+
+    def test_exhaustive_trigram_comparison_covers_digit_contexts(self):
+        one=np.zeros((16,10),dtype=np.float32)
+        two=np.zeros_like(one)
+        one[4:12,4]=1.
+        two[4:12,7]=1.
+        rasters={c:one for c in reading.CHARS}
+        rasters["b"]=two
+        result=reading.ExhaustiveTrigramContrast(rasters,.85).compare("a","b")
+        self.assertEqual(result["evaluated_trigrams"],36*36)
+        self.assertLessEqual(result["worst_similarity"],1.)
+        self.assertGreaterEqual(result["worst_similarity"],result["mean_similarity"])
+        self.assertTrue(all(c in "0123456789" for c in result["worst_digit_neighbors"]))
 
     def test_crowded_similarity_resolves_changed_center(self):
         a=np.zeros((20,12),dtype=float)
