@@ -270,7 +270,7 @@ def evaluate_prescore(bundle: dict, results: dict) -> dict:
     largest_pair = observed_pairs[0] if wrong else None
     reader_presentations = reader_opportunities.sum(axis=1)
     reader_selected = reader_obs.sum(axis=(1,2))
-    reader_correct = np.trace(reader_obs,axis1=1,axis2=2).sum(axis=1)
+    reader_correct = np.trace(reader_obs,axis1=1,axis2=2)
     reader_wrong = reader_selected - reader_correct
     reader_fractions = reader_wrong/reader_presentations
     # Reader bootstrap resamples whole people, never individual trials as if
