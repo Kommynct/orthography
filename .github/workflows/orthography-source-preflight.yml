@@ -83,7 +83,7 @@ jobs:
                       width,height,bit_depth,color=struct.unpack(">IIBB",b[16:26])
                       fmt=(width,height,bit_depth,color)
                       formats[str(fmt)]=formats.get(str(fmt),0)+1
-                      fingerprint.update((name+"\\t"+hashlib.sha256(b).hexdigest()+"\\n").encode("ascii"))
+                      fingerprint.update((name+"\t"+hashlib.sha256(b).hexdigest()+"\n").encode("ascii"))
                   print("EXPERIMENT2_320_SOURCE_IMAGES",json.dumps({"count":len(experimental),"sha256_of_sorted_paths_and_per_file_sha256":fingerprint.hexdigest(),"canvas_formats":formats,"response_values_accessed":False}))
                   paths=experimental
                   for name in [next((n for n in paths if pathlib.PurePosixPath(n).name.startswith(str(i)+"-")),None) for i in (1,2,3,4)]:
