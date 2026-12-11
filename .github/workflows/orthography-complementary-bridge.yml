@@ -1,0 +1,138 @@
+name: Orthography complementary decision bridge (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/evidence/acquisition/complementary-evidence-bridge-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-complementary-bridge-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[complementary-bridge]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Additional public metadata only, no participant payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, pathlib, urllib.error, urllib.parse, urllib.request, subprocess, re
+          rel = 'experiments/canonical-skeleton/evidence/acquisition/complementary-evidence-bridge-request.json'
+          req = json.loads(pathlib.Path(rel).read_text())
+          assert set(req) == {'schema','mode','nodes','hf','source_commit','protected'}
+          assert req['schema']==1 and req['mode']=='metadata-only' and req['protected']=='never_read'
+          assert req['nodes']==['d2b9v','s46pr','afh7q']
+          assert req['hf']==[]
+          def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+          assert git('rev-parse','HEAD^') == req['source_commit']
+          assert git('diff','--name-only','HEAD^','HEAD') == rel
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          opener=urllib.request.build_opener(NoRedirect)
+          def get(url,kind):
+              u=urllib.parse.urlparse(url)
+              assert u.scheme=='https' and not u.username and not u.password
+              if kind=='osf':
+                  if u.netloc!='api.osf.io' or not re.fullmatch(r'/v2/(nodes/[a-z0-9]+/(?:children/|files/(?:[a-z0-9_-]+/(?:[a-f0-9]{24}/)?)?|)|files/[a-f0-9]{24}/)',u.path):
+                      print(json.dumps({'status':'metadata_url_outside_allowlist','host':u.netloc,'path':u.path}),flush=True)
+                      return {}
+              else:
+                  assert u.netloc=='huggingface.co' and u.path=='/api/datasets/majapavlo/image-level-soft-label-digits'
+              try:
+                  rq=urllib.request.Request(url,headers={'User-Agent':'orthography-public-metadata/1.0','Accept':'application/json'})
+                  with opener.open(rq,timeout=10) as f:
+                      raw=f.read(1000001)
+                      if len(raw)>1000000: raise ValueError('metadata exceeds bound')
+                      return json.loads(raw)
+              except (urllib.error.URLError,TimeoutError,ValueError) as exc:
+                  print(json.dumps({'status':'unavailable','url':url,'error':str(exc)[:120]}),flush=True)
+                  return {}
+          def href(obj,relation):
+              v=obj.get('relationships',{}).get(relation,{}).get('links',{}).get('related',{})
+              return v.get('href') if isinstance(v,dict) else v
+          def file_meta(root,component,f):
+              a=f.get('attributes',{})
+              l=f.get('links',{})
+              print(json.dumps({'root':root,'component':component,'name':a.get('name'),
+                  'kind':a.get('kind'),'size':a.get('size'),'id':f.get('id'),
+                  'hashes':a.get('extra',{}).get('hashes'),'download_url':l.get('download')}),flush=True)
+          for root in req['nodes']:
+              nodes=[root]; visited=set(); pages=0
+              while nodes and len(visited)<12 and pages<45:
+                  node=nodes.pop(0)
+                  if node in visited: continue
+                  visited.add(node)
+                  info=get(f'https://api.osf.io/v2/nodes/{node}/','osf')
+                  a=info.get('data',{}).get('attributes',{})
+                  print(json.dumps({'root':root,'node':node,'title':a.get('title'),'public':a.get('public'),'license':a.get('license')}),flush=True)
+                  if a.get('public') is not True: continue
+                  children=get(f'https://api.osf.io/v2/nodes/{node}/children/','osf')
+                  nodes.extend(c['id'] for c in children.get('data',[]) if c.get('attributes',{}).get('public') is True)
+                  if children.get('links',{}).get('next'): print('CHILDREN_TRUNCATED',node,flush=True)
+                  providers=get(f'https://api.osf.io/v2/nodes/{node}/files/','osf')
+                  pending=[u for f in providers.get('data',[]) if (u:=href(f,'files'))]
+                  visited_urls=set()
+                  while pending and pages<45:
+                      url=pending.pop(0)
+                      if url in visited_urls: continue
+                      visited_urls.add(url); pages+=1
+                      folder=get(url,'osf')
+                      for f in folder.get('data',[]):
+                          file_meta(root,node,f)
+                          if f.get('attributes',{}).get('kind')=='folder' and (u:=href(f,'files')): pending.append(u)
+                      nxt=folder.get('links',{}).get('next')
+                      if nxt: pending.append(nxt)
+                  if pending: print('FILE_PAGES_TRUNCATED',node,flush=True)
+              if nodes: print('NODE_LIMIT',root,flush=True)
+              print('END_OSF_ROOT',root,'pages',pages,flush=True)
+          for dataset in req['hf']:
+              d=get('https://huggingface.co/api/datasets/'+dataset,'hf')
+              print(json.dumps({'hf':dataset,'sha':d.get('sha'),'private':d.get('private'),'gated':d.get('gated'),
+                  'siblings':[s.get('rfilename') for s in d.get('siblings',[])],
+                  'license':d.get('cardData',{}).get('license')}),flush=True)
+          PY
+      - name: RTNet checksum and schema-only verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv, hashlib, io, json, pathlib, subprocess, tempfile, zipfile, xml.etree.ElementTree as ET
+          specs = [
+              ('codebook','nm8uk',14160,'02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b'),
+              ('images','h6gr7',56891868,'ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd'),
+              ('behavior','9k7aq',4070306,'f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451'),
+          ]
+          with tempfile.TemporaryDirectory() as tmp:
+              for name,ident,size,expected in specs:
+                  path=pathlib.Path(tmp)/name
+                  subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--max-time','90','--max-filesize',str(size),'--output',str(path),f'https://osf.io/download/{ident}/'],check=True)
+                  with path.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+                  assert path.stat().st_size==size and digest==expected
+                  print('VERIFIED',name,size,digest,flush=True)
+                  if name=='codebook':
+                      with zipfile.ZipFile(path) as z:
+                          info=z.getinfo('word/document.xml')
+                          assert info.file_size<100000
+                          root=ET.fromstring(z.read(info))
+                          ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+                          paragraphs=[''.join(t.text or '' for t in para.findall('.//w:t',ns)) for para in root.findall('.//w:p',ns)]
+                          print('CODEBOOK',json.dumps(paragraphs,ensure_ascii=True),flush=True)
+                  elif name=='images':
+                      with path.open('rb') as f: header=f.read(128)
+                      print('MAT_HEADER',json.dumps(header[:116].decode('ascii','replace')),flush=True)
+                  else:
+                      with path.open('r',encoding='utf-8-sig',newline='') as f:
+                          header=next(csv.reader([f.readline(8192)]))
+                      assert 1<len(header)<100
+                      print('CSV_HEADER',json.dumps(header),flush=True)
+          print('NO PARTICIPANT ROWS DECODED; NO PROTECTED DATA FETCHED',flush=True)
+          PY
