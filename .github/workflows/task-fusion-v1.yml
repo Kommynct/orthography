@@ -1,0 +1,50 @@
+name: Task-aware fusion v1 exposed-only
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/task_fusion_v1.py'
+      - 'experiments/canonical-skeleton/task_fusion_eval_v1.py'
+      - 'experiments/canonical-skeleton/test_task_fusion_v1.py'
+      - 'experiments/canonical-skeleton/TASK_FUSION_V1_PROTOCOL.json'
+      - 'experiments/canonical-skeleton/task-fusion-run-request.json'
+      - '.github/workflows/task-fusion-v1.yml'
+permissions:
+  contents: read
+jobs:
+  exposed-evidence:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing locked CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fusion-env"
+          "$RUNNER_TEMP/fusion-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/fusion-env/bin/python" -m pip check
+      - name: Test source and measurement guards
+        run: |
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/fusion-env/bin/python" -m unittest test_task_fusion_v1 -v
+      - name: Explicit exposed-only request and crossfit
+        run: |
+          python3 -c 'import json; p="experiments/canonical-skeleton/task-fusion-run-request.json"; assert json.load(open(p)) == {"schema":1,"status":"evaluate_exposed","id":"task-fusion-v1-first-dev","protected_outcomes":"never_read"}'
+          "$RUNNER_TEMP/fusion-env/bin/python" experiments/canonical-skeleton/task_fusion_eval_v1.py --evaluate-exposed --output "$RUNNER_TEMP/task-fusion-exposed.json"
+      - name: Archive exposed-only result
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: task-fusion-v1-exposed-only
+          path: ${{ runner.temp }}/task-fusion-exposed.json
+          retention-days: 7
+          if-no-files-found: error
