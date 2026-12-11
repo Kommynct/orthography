@@ -91,6 +91,8 @@ def _scored_rows(rows: list[dict],top_k: int,min_pair_opportunities: int) -> dic
     choice_sizes: defaultdict[str,set[int]]=defaultdict(set)
     full_nll=0.
     wrong_nll=0.
+    uniform_full_nll=0.
+    uniform_wrong_nll=0.
     n_wrong=n_abstain=0
     predicted_wrong=predicted_abstain=0.
     for row in rows:
@@ -101,6 +103,7 @@ def _scored_rows(rows: list[dict],top_k: int,min_pair_opportunities: int) -> dic
         target_offers[(family,target)]+=1
         choice_sizes[family].add(len(probabilities)-len(excluded))
         full_nll-=math.log(max(1e-12,probabilities[chosen]))
+        uniform_full_nll+=math.log(len(probabilities))
         wrong_mass=math.fsum(probabilities[choice] for choice in probabilities
                             if choice!=target and choice not in excluded)
         abstain_mass=math.fsum(probabilities[choice] for choice in excluded)
@@ -123,6 +126,7 @@ def _scored_rows(rows: list[dict],top_k: int,min_pair_opportunities: int) -> dic
             n_wrong+=1
             wrong_nll-=math.log(max(1e-12,
                                    probabilities[chosen]/max(1e-12,wrong_mass)))
+            uniform_wrong_nll+=math.log(len(probabilities)-len(excluded)-1)
     eligible=[]
     for key,n in opportunities.items():
         if n<min_pair_opportunities:
@@ -166,8 +170,14 @@ def _scored_rows(rows: list[dict],top_k: int,min_pair_opportunities: int) -> dic
         "predicted_abstention_rate":round(predicted_abstain/count,7),
         "absolute_wrong_risk_error":round(abs(n_wrong-predicted_wrong)/count,7),
         "full_choice_logloss":round(full_nll/count,7),
+        "uniform_full_choice_logloss":round(uniform_full_nll/count,7),
+        "full_choice_logloss_gain_vs_uniform":round((uniform_full_nll-full_nll)/count,7),
         "conditional_wrong_identity_logloss":(
             round(wrong_nll/n_wrong,7) if n_wrong else None),
+        "uniform_conditional_wrong_identity_logloss":(
+            round(uniform_wrong_nll/n_wrong,7) if n_wrong else None),
+        "conditional_wrong_logloss_gain_vs_uniform":(
+            round((uniform_wrong_nll-wrong_nll)/n_wrong,7) if n_wrong else None),
         "directed_offdiagonal_l1_per_trial":round(l1,7),
         "worst_pair_recall_at_k":round(recall,7) if recall is not None else None,
         "ranking_method":"observed Wilson 95% lower bound of directed wrong-identity risk versus predicted risk per offered rival",
