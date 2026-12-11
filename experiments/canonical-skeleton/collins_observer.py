@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 import engine
+import geometry_observer
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "evidence/development/collins_2024_confusions.csv"
@@ -215,13 +216,8 @@ def scaled_distances(raw: np.ndarray) -> np.ndarray:
 
 
 def optical_distance(masks: dict[str, np.ndarray]) -> np.ndarray:
-    """Native-pose image evidence: retain scale, handedness and orientation."""
-    arrays = []
-    for sigma in (0.85, 1.8, 3.2):
-        vectors = np.stack([ndi.gaussian_filter(masks[k], sigma).ravel() for k in IDS])
-        vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), SMALL)
-        arrays.append(np.maximum(0.0, 1.0 - vectors @ vectors.T))
-    return scaled_distances(np.mean(arrays, axis=0))
+    """Collins choice order adapter to the label-independent optical candidate."""
+    return geometry_observer.optical_distances(masks, labels=IDS)
 
 
 def anchored_skeleton_similarity(a: dict, b: dict) -> float:
@@ -288,13 +284,9 @@ def off_target_prior(train: np.ndarray) -> np.ndarray:
 
 def probabilities(distance: np.ndarray, beta: float, lapse: float,
                   bias: float, prior: np.ndarray) -> np.ndarray:
-    n = len(prior)
-    scores = -beta * distance + bias * np.log(prior*n)[None,:]
-    scores -= scores.max(axis=1, keepdims=True)
-    weights = np.exp(scores)
-    p = (1.0-lapse) * weights/weights.sum(axis=1,keepdims=True) + lapse/n
-    p = np.maximum(p, SMALL)
-    return p / p.sum(axis=1, keepdims=True)
+    """Retain Collins calibration while sharing the general geometric likelihood."""
+    return geometry_observer.choice_probabilities(
+        distance, beta, lapse, response_prior=prior, bias_weight=bias)
 
 
 def fit_fold(train: np.ndarray, distance: np.ndarray) -> tuple[np.ndarray, dict]:
@@ -621,7 +613,11 @@ def write_outputs(out: Path, request: dict) -> dict:
         "source_sha256":sha256(DATA),
         "config_sha256":sha256(HERE/"config.json"),
         "script_sha256":sha256(Path(__file__)),
+        "geometry_observer_sha256":sha256(HERE/"geometry_observer.py"),
+        "sensitivity_script_sha256":sha256(HERE/"collins_sensitivity.py"),
         "test_sha256":sha256(HERE/"test_collins_observer.py"),
+        "sensitivity_test_sha256":sha256(HERE/"test_collins_sensitivity.py"),
+        "geometry_test_sha256":sha256(HERE/"test_geometry_observer.py"),
         "human_validation":"exposed development only; not a qualified observer",
         "source_display_pixels_available":False,
         "outputs_sha256":{p.name:sha256(p) for p in files},
