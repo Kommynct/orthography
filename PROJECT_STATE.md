@@ -1,15 +1,18 @@
-# Phase186 — candidate factorized wrong-choice observer; independent gate blocked
+# Phase186 — factorized observer v2; independent qualification blocked
 
-**No admitted observer, no synthesis, no accepted glyph changes.** Frozen `ci/protocols/acceptance-v1.json`, `INDEPENDENT_PRESCORE_V1.json`, original `geometry_observer.py`, reserves and negative fixtures remain unchanged.
+**No admitted observer, no synthesis, no glyph changes.** Preserve `ci/protocols/acceptance-v1.json`, frozen `INDEPENDENT_PRESCORE_V1.json` and `geometry_observer.py`, reserves, negative fixtures, accepted inventory and `history/DATA.md`.
 
-## Exposed human evidence
-- Collins 2024: 11 readers, 9 unfamiliar radial shapes, 15,840 presentations and 8,732 selected mistakes. Same-family reader-held-out optical NLL 1.7207, top-ten recall 90%; original displayed pixels missing. Beta=9.6/lapse=.4 sit at tested grid maxima. **Exposed development only.**
-- Auckland Hamm 2018: original ten SVGs verified at upstream commit 6ac435c63893ddb6706ec08dfdc1a6bf381a8d39. Rounded pooled human matrix is already exposed; original deployed pixels and reader-level raw counts absent. Original transfer gives 99.04–99.81% predicted wrong mass from uniform lapse, max rival 11.49% at 128px. [Verified prior Actions](https://github.com/Kommynct/orthography/actions/runs/48843751179).
+## Exposed human-data development
 
-## New unqualified diagnostic
-[`factorized_observer_v2.py`](experiments/canonical-skeleton/factorized_observer_v2.py) separates absolute error risk from conditional wrong-choice identity and removes the forced global uniform-error floor. [Exploratory source-only sensitivity report](experiments/canonical-skeleton/FACTORIZED_V2_DIAGNOSTIC.md) shows potential for concentrated wrong distributions across three Auckland raster sizes; its parameters are **illustrative, not fitted or validated**. Tests cover normalization, parameter separation, label permutation and invalid inputs. Never interpret more concentrated predictions as better human fit without independent human chosen-choice outcomes.
+- **Collins 2024:** 11 readers ×9 unfamiliar radial symbols; 15,840 presentations, 8,732 wrong selections, 161 omissions. Original deployed pixels missing; geometry approximated.
+- **Frozen v1 pose-sensitive optical:** leave-reader-out full-choice NLL **1.7207**; conditional wrong NLL **1.8617**; top-ten directed recall **90%**. Collins fit beta/lapse at old grid boundaries.
+- **New [v2](experiments/canonical-skeleton/factorized_observer_v2.py):** separates absolute error risk and wrong-rival selection. Collins LOOR full NLL **1.6959**, conditional-wrong NLL **1.8049**, top-ten **90%**. Worse **Brier 0.7461 vs 0.7407**, absolute wrong MAE **0.1505 vs 0.1441**, asymmetry signs **71.4% vs 80%**. Worst directed pair 476 observed vs v2 expected 285. **Not admitted.**
+- **Auckland original SVGs, exposed source-only:** transfer *Collins-fitted* v2 mean (temp 1.334, wrong-guess 0), not illustrative temperature 6. Largest wrong rival at 128px **19.25%** vs old v1 **11.49%**; wrong-choice entropy **0.9834** (1 = uniform), mean-error hypothesis **2.43%**. No Auckland human outcomes scored; original presentation pixels/conditions and per-reader counts absent.
 
-## Unresolved qualification blocker
-No verified new publicly downloadable dataset found with unrelated unfamiliar visual glyph family, original displayed rasters, per-reader complete offered sets/presentation counts and actual chosen wrong identities. Search notes in [ONLINE_EVIDENCE_AUDIT_20261211.md](experiments/canonical-skeleton/ONLINE_EVIDENCE_AUDIT_20261211.md); exposure ledger `history/DATA.md` authoritative. No preserved reserve spent. Any new dataset: verify provenance and source hashes; freeze calibrated observer and predictions *before* accessing outcomes; only then score. No claims about superiority to Latin.
+[11 tests passed on public GitHub Actions](https://github.com/Kommynct/orthography/actions/runs/48845704968). [Numeric results, failures and provenance](experiments/canonical-skeleton/results/factorized-v2/exposed-collins-auckland-20261211/REPORT.md).
 
-[Active handoff](experiments/canonical-skeleton/HANDOFF.md).
+## Gate still blocked
+
+No verified independent unfamiliar visual-symbol family with exact displayed pixels, multiway actual chosen identities, full offered alternatives/opportunities and per-reader counts. Lupker 1979 has 12 printed line symbols and published pooled confusion, but no verified original pixels/per-reader raw counts, and outcome pattern is qualitatively exposed. [Current audit](experiments/canonical-skeleton/ONLINE_EVIDENCE_AUDIT_20261211.md), [handoff](experiments/canonical-skeleton/HANDOFF.md).
+
+Before opening any new family outcomes: verify source pixels/hashes and source/reader disjointness, commit fixed model/predictions/calibration and negative controls under independent prescore. No reserve use, retroactive pass, synthesis or Latin superiority claim.

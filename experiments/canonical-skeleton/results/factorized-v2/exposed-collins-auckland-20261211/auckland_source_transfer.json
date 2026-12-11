@@ -1,0 +1,93 @@
+{
+  "by_render_px": {
+    "64": {
+      "max_conditional_wrong_share": 0.19756906463465013,
+      "mean_error_probability_hypothesis": 0.03590789055467318,
+      "mean_wrong_entropy": 0.9808178982071751,
+      "most_concentrated_targets": [
+        {
+          "rival": "flower",
+          "share": 0.19756906463465013,
+          "target": "heart"
+        },
+        {
+          "rival": "flower",
+          "share": 0.19250668070525273,
+          "target": "tree"
+        },
+        {
+          "rival": "car",
+          "share": 0.18318027524660258,
+          "target": "rocket"
+        }
+      ],
+      "v1_max_rival_share": 0.11931908
+    },
+    "128": {
+      "max_conditional_wrong_share": 0.1925282088322898,
+      "mean_error_probability_hypothesis": 0.024344431490324937,
+      "mean_wrong_entropy": 0.9833583599338859,
+      "most_concentrated_targets": [
+        {
+          "rival": "flower",
+          "share": 0.1925282088322898,
+          "target": "heart"
+        },
+        {
+          "rival": "flower",
+          "share": 0.17813307739376982,
+          "target": "tree"
+        },
+        {
+          "rival": "car",
+          "share": 0.17649433136466663,
+          "target": "rocket"
+        }
+      ],
+      "v1_max_rival_share": 0.11492799
+    },
+    "256": {
+      "max_conditional_wrong_share": 0.18713894873662668,
+      "mean_error_probability_hypothesis": 0.02135033257797756,
+      "mean_wrong_entropy": 0.9851928001854364,
+      "most_concentrated_targets": [
+        {
+          "rival": "flower",
+          "share": 0.18713894873662668,
+          "target": "heart"
+        },
+        {
+          "rival": "car",
+          "share": 0.17236393199580122,
+          "target": "rocket"
+        },
+        {
+          "rival": "flower",
+          "share": 0.1712837010954541,
+          "target": "tree"
+        }
+      ],
+      "v1_max_rival_share": 0.11443368
+    }
+  },
+  "calibration": "arithmetic mean of 11 Collins exposed LOOR fits, zero Auckland human fits",
+  "claims_excluded": [
+    "human error calibration",
+    "independent qualification",
+    "exact deployed pixel parity",
+    "reader response bias transfer",
+    "superiority to existing orthographies"
+  ],
+  "collins_source_sha256": "fccbaff571899f0c0c1685c71db0b171299034ef50bb08421b71b4183f4117ab",
+  "human_auckland_outcomes": null,
+  "original_upstream_git_commit": "6ac435c63893ddb6706ec08dfdc1a6bf381a8d39",
+  "parameters": {
+    "error_intercept": 0.9977275134383539,
+    "error_slope": 7.029742910330697,
+    "rival_temperature": 1.3342449492791977,
+    "wrong_guess": 0
+  },
+  "source_run": "tao-realvectors-20261211-03",
+  "status": "EXPOSED_SOURCE_ONLY_UNVALIDATED_TRANSFER",
+  "tao_source_result_sha256": "f798ca85a0a117a621b28c6f244fe98e4bece8b2034b51f8bf9e5460131c51e5"
+}

@@ -21,3 +21,7 @@ Auckland publication reports **rounded pooled target→chosen** human probabilit
 The `.github/workflows/tao-exposed-probe.yml` is also inert except on explicit source-pinned `[tao-run]` request.
 
 The `.github/workflows/collins-observer.yml` is inert on ordinary commits and runs only with explicit source-pinned `[collins-run]` request. No synthetic fixture can count as human evidence. The blocker is still verified independent unfamiliar-alphabet visual human target→chosen identity data.
+
+### Factorized v2 exposed development (2026-12-11)
+
+[Completed 11-test hosted CI](https://github.com/Kommynct/orthography/actions/runs/48845704968); [archived model comparisons + transfer failure analysis](results/factorized-v2/exposed-collins-auckland-20261211/REPORT.md). Collins LOOR human results and Auckland source-only projections are **exposed, not independent human qualification**. Frozen optical observer, prescore gates, protected reserves and synthesis halt unchanged.
