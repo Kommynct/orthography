@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "status": "EXPOSED_POSTHOC_STRUCTURAL_BOUND_NOT_INDEPENDENT",
+  "scope": "Every conditional rival distribution paired with the unchanged task-fusion v1-v3 Sable error event. Does not bound other models or true human probability.",
+  "proof": "For d_min>=0 and slope>=0, P(chosen j|target i,offered)=sigmoid(intercept-slope*d_min)*P(j|error,offered)<=sigmoid(intercept). Max across five fixed reader folds bounds every actual offer and every rival. Counts bound is opportunities*maximum; no independence assumption for expectation.",
+  "coefficients": [
+    [
+      -3.8780135119979295,
+      0.3936933556952988
+    ],
+    [
+      -3.7936138343764747,
+      0.10405611281727481
+    ],
+    [
+      -3.8441574027154037,
+      0
+    ],
+    [
+      -3.9983879150779007,
+      0
+    ],
+    [
+      -3.880626152206016,
+      0
+    ]
+  ],
+  "max_error_probability_by_fold": [
+    0.020272414038292108,
+    0.022018368865420287,
+    0.020955880614434885,
+    0.018014705880963086,
+    0.020220588218681158
+  ],
+  "maximum_possible_wrong_probability": 0.022018368865420287,
+  "supported_pairs_min_opportunities": 10,
+  "supported_pairs": 499,
+  "supported_nonzero_wrong_pairs": 24,
+  "empirical_pair_rate_above_model_bound": 24,
+  "descriptive_wilson_lower_above_model_bound": 7,
+  "uncertainty": "Observed rates are finite-sample estimates. Wilson lower bands are descriptive only; ignore reader clustering, prior fitting and selection/multiplicity. Not a confidence proof of true pair probability or independent qualification.",
+  "nonzero_supported_pairs": [
+    {
+      "target": 16,
+      "rival": 8,
+      "observed": 9,
+      "opportunities": 26,
+      "observed_rate": 0.34615384615384615,
+      "maximum_model_expected_count": 0.5724775905009275,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.19412014972852126
+    },
+    {
+      "target": 19,
+      "rival": 2,
+      "observed": 9,
+      "opportunities": 42,
+      "observed_rate": 0.21428571428571427,
+      "maximum_model_expected_count": 0.9247714923476521,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.11705668531051237
+    },
+    {
+      "target": 2,
+      "rival": 19,
+      "observed": 7,
+      "opportunities": 37,
+      "observed_rate": 0.1891891891891892,
+      "maximum_model_expected_count": 0.8146796480205506,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.09479858757337126
+    },
+    {
+      "target": 3,
+      "rival": 13,
+      "observed": 6,
+      "opportunities": 32,
+      "observed_rate": 0.1875,
+      "maximum_model_expected_count": 0.7045878036934492,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.08889423936162782
+    },
+    {
+      "target": 8,
+      "rival": 16,
+      "observed": 6,
+      "opportunities": 32,
+      "observed_rate": 0.1875,
+      "maximum_model_expected_count": 0.7045878036934492,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.08889423936162782
+    },
+    {
+      "target": 42,
+      "rival": 56,
+      "observed": 5,
+      "opportunities": 29,
+      "observed_rate": 0.1724137931034483,
+      "maximum_model_expected_count": 0.6385326970971883,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.07597745271479928
+    },
+    {
+      "target": 55,
+      "rival": 11,
+      "observed": 2,
+      "opportunities": 25,
+      "observed_rate": 0.08,
+      "maximum_model_expected_count": 0.5504592216355072,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.02221993369109193
+    },
+    {
+      "target": 17,
+      "rival": 18,
+      "observed": 2,
+      "opportunities": 37,
+      "observed_rate": 0.05405405405405406,
+      "maximum_model_expected_count": 0.8146796480205506,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.01495066277053994
+    },
+    {
+      "target": 18,
+      "rival": 15,
+      "observed": 2,
+      "opportunities": 45,
+      "observed_rate": 0.044444444444444446,
+      "maximum_model_expected_count": 0.9908265989439129,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.012273869040444335
+    },
+    {
+      "target": 21,
+      "rival": 19,
+      "observed": 1,
+      "opportunities": 22,
+      "observed_rate": 0.045454545454545456,
+      "maximum_model_expected_count": 0.4844041150392463,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.008069219301147859
+    },
+    {
+      "target": 56,
+      "rival": 42,
+      "observed": 1,
+      "opportunities": 23,
+      "observed_rate": 0.043478260869565216,
+      "maximum_model_expected_count": 0.5064224839046666,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.0077164669621267445
+    },
+    {
+      "target": 20,
+      "rival": 0,
+      "observed": 1,
+      "opportunities": 24,
+      "observed_rate": 0.041666666666666664,
+      "maximum_model_expected_count": 0.5284408527700869,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.007393265354805126
+    },
+    {
+      "target": 1,
+      "rival": 35,
+      "observed": 1,
+      "opportunities": 26,
+      "observed_rate": 0.038461538461538464,
+      "maximum_model_expected_count": 0.5724775905009275,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.0068218089769898765
+    },
+    {
+      "target": 48,
+      "rival": 20,
+      "observed": 1,
+      "opportunities": 26,
+      "observed_rate": 0.038461538461538464,
+      "maximum_model_expected_count": 0.5724775905009275,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.0068218089769898765
+    },
+    {
+      "target": 18,
+      "rival": 61,
+      "observed": 1,
+      "opportunities": 28,
+      "observed_rate": 0.03571428571428571,
+      "maximum_model_expected_count": 0.616514328231768,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.00633235649754188
+    },
+    {
+      "target": 4,
+      "rival": 54,
+      "observed": 1,
+      "opportunities": 30,
+      "observed_rate": 0.03333333333333333,
+      "maximum_model_expected_count": 0.6605510659626086,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.0059084379948573795
+    },
+    {
+      "target": 15,
+      "rival": 61,
+      "observed": 1,
+      "opportunities": 30,
+      "observed_rate": 0.03333333333333333,
+      "maximum_model_expected_count": 0.6605510659626086,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.0059084379948573795
+    },
+    {
+      "target": 53,
+      "rival": 66,
+      "observed": 1,
+      "opportunities": 30,
+      "observed_rate": 0.03333333333333333,
+      "maximum_model_expected_count": 0.6605510659626086,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.0059084379948573795
+    },
+    {
+      "target": 21,
+      "rival": 2,
+      "observed": 1,
+      "opportunities": 31,
+      "observed_rate": 0.03225806451612903,
+      "maximum_model_expected_count": 0.6825694348280289,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.00571707408694444
+    },
+    {
+      "target": 16,
+      "rival": 63,
+      "observed": 1,
+      "opportunities": 32,
+      "observed_rate": 0.03125,
+      "maximum_model_expected_count": 0.7045878036934492,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.005537717362550945
+    },
+    {
+      "target": 51,
+      "rival": 30,
+      "observed": 1,
+      "opportunities": 41,
+      "observed_rate": 0.024390243902439025,
+      "maximum_model_expected_count": 0.9027531234822318,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.00431842027071648
+    },
+    {
+      "target": 61,
+      "rival": 15,
+      "observed": 1,
+      "opportunities": 42,
+      "observed_rate": 0.023809523809523808,
+      "maximum_model_expected_count": 0.9247714923476521,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.00421529549910029
+    },
+    {
+      "target": 66,
+      "rival": 8,
+      "observed": 1,
+      "opportunities": 42,
+      "observed_rate": 0.023809523809523808,
+      "maximum_model_expected_count": 0.9247714923476521,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.00421529549910029
+    },
+    {
+      "target": 61,
+      "rival": 8,
+      "observed": 1,
+      "opportunities": 44,
+      "observed_rate": 0.022727272727272728,
+      "maximum_model_expected_count": 0.9688082300784926,
+      "maximum_model_probability": 0.022018368865420287,
+      "descriptive_wilson_lower95": 0.004023148385637013
+    }
+  ],
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "alphabet_synthesis_paused": true,
+  "provenance": {
+    "experiments/canonical-skeleton/results/task-fusion-v2/fusion-v2-exposed-iqr-20261211/results.json": "8a1312ac265c5b32efd6ad2d6f25bb23361a05a2",
+    "experiments/canonical-skeleton/results/task-fusion-v3/fusion-v3-matched-20261211/results.json": "e353d8c6d247552c5c66cb7f017a72576fb7add5",
+    "phase164/results.json": "d8040017c847eb15df99dc5e9997c2998f301c99"
+  },
+  "verification": "Pure computation and fail-closed check executed in ChatGPT connector ECMAScript against exact fetched exposed result blobs; Node CLI wrapper not separately run."
+}
