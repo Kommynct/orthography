@@ -140,3 +140,48 @@ def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
     for element, commands in zip(paths, parsed):
         element.set("d", format_path(commands))
     return sum(len(commands) for commands in parsed)
+
+
+def guided_deform(glyph: ET.Element, guidance: dict, cfg: dict, attempt: int) -> int:
+    """Local finite-displacement proposal around structurally ambiguous core.
+
+    The guidance originates in multiscale skeleton correspondence. Both
+    directions of the local normal and radial alternatives are evaluated in
+    separate bounded trials; only the full 630-pair acceptance gate may accept.
+    No pair identities, hand-designed motifs, or new contour primitives.
+    """
+    ns = "http://www.w3.org/2000/svg"
+    paths = [child for child in glyph if child.tag == f"{{{ns}}}path"]
+    if not paths or len(paths) != len(glyph):
+        raise ValueError("guided contour deformation needs path-only glyph")
+    parsed = [parse_path(path.attrib["d"]) for path in paths]
+    location = guidance["point_svg"]
+    directions = guidance["directions_svg"]
+    if len(directions) != 4:
+        raise ValueError("expected normal and radial bidirectional guidance")
+    direction = directions[attempt % len(directions)]
+    amount = float(cfg["perturbation"]) * (0.5 if attempt % 8 < 4 else 0.9)
+    radius = float(cfg.get("repulsion_radius_svg", 100.0))
+    if amount <= 0 or radius <= 0:
+        raise ValueError("invalid directed repulsion controls")
+    moved = 0
+    for path, commands in zip(paths, parsed):
+        updated = []
+        for op, args in commands:
+            values = args.copy()
+            coords = {"M": (0,), "L": (0,), "C": (0, 2, 4),
+                      "Q": (0, 2), "A": (5,), "Z": ()}[op]
+            for index in coords:
+                dx = values[index]-location[0]
+                dy = values[index+1]-location[1]
+                falloff = math.exp(-.5*(dx*dx+dy*dy)/(radius*radius))
+                displacement = amount*falloff
+                if displacement >= .0001:
+                    values[index] += displacement*direction[0]
+                    values[index+1] += displacement*direction[1]
+                    moved += 1
+            updated.append((op, values))
+        path.set("d", format_path(updated))
+    if moved == 0:
+        raise ValueError("repulsion site cannot influence editable contour")
+    return moved
