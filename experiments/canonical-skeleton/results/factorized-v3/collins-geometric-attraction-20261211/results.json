@@ -1,0 +1,89 @@
+{
+  "attraction": "mean exp(-optical distance) to all other offered options, log standardized",
+  "attraction_weight_by_reader": [
+    0.20234863751405088,
+    0.19088201349624156,
+    0.2129712897527274,
+    0.18682274729769416,
+    0.21493308408156372,
+    0.17859421613036472,
+    0.1876372457118655,
+    0.19443136163555347,
+    0.1820043850298217,
+    0.20176935455523662,
+    0.1808321556159284
+  ],
+  "counts_sha256": "fccbaff571899f0c0c1685c71db0b171299034ef50bb08421b71b4183f4117ab",
+  "fit": "10 training readers per fold; 1 hub weight, base v2 parameters fixed to train-only fit",
+  "independent_qualified": false,
+  "models": {
+    "v1_optical_bias": {
+      "absolute_wrong_mae_reader_target": 0.14410023232085187,
+      "absolute_wrong_mae_target_pooled": 0.038600075251335776,
+      "asymmetry_mae": 0.02842665228873119,
+      "asymmetry_sign": 0.8,
+      "brier": 0.7406959386140527,
+      "conditional_wrong_nll": 1.8616995106435004,
+      "directed_top10_recall": 0.9,
+      "full_choice_nll": 1.7207113473325493,
+      "largest_observed_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 434.61,
+        "expected_reverse": 264
+      },
+      "top10_count_coverage": 0.9847218218506775
+    },
+    "v2_factorized": {
+      "absolute_wrong_mae_reader_target": 0.15046246759258083,
+      "absolute_wrong_mae_target_pooled": 0.05076475292911338,
+      "asymmetry_mae": 0.03179869505600097,
+      "asymmetry_sign": 0.7142857142857143,
+      "brier": 0.7460520887149537,
+      "conditional_wrong_nll": 1.8048983870588817,
+      "directed_top10_recall": 0.9,
+      "full_choice_nll": 1.6958981304802285,
+      "largest_observed_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 284.92,
+        "expected_reverse": 264.15
+      },
+      "top10_count_coverage": 0.9631017584318248
+    },
+    "v3_geometric_attraction": {
+      "absolute_wrong_mae_reader_target": 0.15046246759258083,
+      "absolute_wrong_mae_target_pooled": 0.05076475292911338,
+      "asymmetry_mae": 0.03130517140101735,
+      "asymmetry_sign": 0.6571428571428571,
+      "brier": 0.7440505960157567,
+      "conditional_wrong_nll": 1.7878744373643427,
+      "directed_top10_recall": 0.7,
+      "full_choice_nll": 1.6864170966940994,
+      "full_nll_delta_vs_v2_reader_ci95": [
+        -0.01621885712191752,
+        -0.001743561117724668
+      ],
+      "largest_observed_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 355.57,
+        "expected_reverse": 304.73
+      },
+      "top10_count_coverage": 0.874315364658403,
+      "wrong_nll_delta_vs_v2_reader_ci95": [
+        -0.03122981337531792,
+        -0.003068979076825842
+      ]
+    }
+  },
+  "no_new_human_data": true,
+  "source": "Collins 2024 11 readers, 9 line-circle symbols, hypothesized raster",
+  "status": "EXPOSED_SAME_FAMILY_ONLY_NOT_QUALIFIED"
+}

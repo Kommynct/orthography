@@ -25,3 +25,7 @@ The `.github/workflows/collins-observer.yml` is inert on ordinary commits and ru
 ### Factorized v2 exposed development (2026-12-11)
 
 [Completed 11-test hosted CI](https://github.com/Kommynct/orthography/actions/runs/48845704968); [archived model comparisons + transfer failure analysis](results/factorized-v2/exposed-collins-auckland-20261211/REPORT.md). Collins LOOR human results and Auckland source-only projections are **exposed, not independent human qualification**. Frozen optical observer, prescore gates, protected reserves and synthesis halt unchanged.
+
+### Geometric response attraction v3: rejected exposed hypothesis
+
+[20-test hosted CI](https://github.com/Kommynct/orthography/actions/runs/48848074423), [predeclared development protocol](EXPOSED_GEOMETRIC_V3_PROTOCOL.md), [archived report/results](results/factorized-v3/collins-geometric-attraction-20261211/REPORT.md). Source-agnostic geometric response affinity reduces Collins NLL but worsens severe-tail recall and asymmetry; **predeclared advancement FAILS**. No independent family scored, no observer gate passed and synthesis remains halted.
