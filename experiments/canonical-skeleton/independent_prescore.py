@@ -292,22 +292,49 @@ def evaluate_prescore(bundle: dict, results: dict) -> dict:
     }
 
 
+def require_committed_prescore(bundle_path: Path, commit: str) -> None:
+    """Score only a byte-identical prescore committed strictly before this commit."""
+    if not isinstance(commit, str) or re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+        raise ValueError("score needs a pinned prior full commit SHA")
+    root = HERE.parent.parent
+    rel = bundle_path.resolve()
+    if not rel.is_relative_to(root.resolve()):
+        raise ValueError("prescore packet must be an existing repository file")
+    relative = rel.relative_to(root.resolve()).as_posix()
+    # Signed source must exist in an earlier git state, not just be written
+    # next to the outcomes during the same evaluation job.
+    try:
+        previous = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", commit, "HEAD^"],
+            cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if previous.returncode != 0:
+            raise ValueError("prescore commit is not an earlier ancestor")
+        older = subprocess.check_output(["git", "show", f"{commit}:{relative}"],
+                                        cwd=root, stderr=subprocess.PIPE)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ValueError("cannot verify historical prescore blob") from exc
+    if older != bundle_path.read_bytes():
+        raise ValueError("current prescore differs from byte-identical previous commit")
+
+
 def main(argv: list[str] | None = None) -> int:
     p=argparse.ArgumentParser()
     p.add_argument("operation",choices=("prescore","score"))
     p.add_argument("--manifest",type=Path)
     p.add_argument("--bundle",type=Path)
     p.add_argument("--outcomes",type=Path)
+    p.add_argument("--prescore-commit",type=str)
     p.add_argument("--output",type=Path,required=True)
     args=p.parse_args(argv)
     try:
         if args.operation == "prescore":
-            if args.manifest is None or args.bundle is not None or args.outcomes is not None:
+            if args.manifest is None or args.bundle is not None or args.outcomes is not None or args.prescore_commit is not None:
                 raise ValueError("prescore takes ONLY a source manifest and original PNGs")
             output = build_prescore(args.manifest.parent,args.manifest)
         else:
-            if args.manifest is not None or args.bundle is None or args.outcomes is None:
-                raise ValueError("score requires an earlier committed prescore and separate outcomes")
+            if args.manifest is not None or args.bundle is None or args.outcomes is None or args.prescore_commit is None:
+                raise ValueError("score requires prescore commit SHA, frozen packet and separate outcomes")
+            require_committed_prescore(args.bundle,args.prescore_commit)
             output = evaluate_prescore(
                 json.loads(args.bundle.read_text()),json.loads(args.outcomes.read_text()))
         if args.output.exists():
