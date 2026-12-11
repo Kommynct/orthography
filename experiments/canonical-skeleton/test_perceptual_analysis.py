@@ -123,6 +123,29 @@ class DirectedGeometryTests(unittest.TestCase):
         self.assertGreater(x1,100)
         self.assertLess(x2,100)
 
+    def test_compensation_selects_rejected_hard_collision_not_largest_delta(self):
+        before={"iz":.90,"bz":.80,"uz":.72}
+        after={"iz":.88,"bz":.805,"uz":.76}
+        selected=engine.select_blocking_collision(
+            "z","iz",before,after,None,None,None,None,C)
+        self.assertEqual(selected,"bz")
+
+    def test_compensation_prioritizes_native_hard_collision(self):
+        before={"iz":.90,"bz":.70,"uz":.72}
+        after={"iz":.88,"bz":.705,"uz":.77}
+        old_native={"iz":.8,"bz":.92,"uz":.3}
+        new_native={"iz":.8,"bz":.96,"uz":.3}
+        selected=engine.select_blocking_collision(
+            "z","iz",before,after,None,None,old_native,new_native,C)
+        self.assertEqual(selected,"bz")
+
+    def test_compensation_abstains_on_locked_hard_rival(self):
+        before={"t1":.76,"tx":.71}
+        after={"t1":.78,"tx":.73}
+        selected=engine.select_blocking_collision(
+            "t","tf",before,after,None,None,None,None,C)
+        self.assertIsNone(selected)
+
     def test_coupled_repairs_never_edit_locked_rival(self):
         result=engine.compensate_collision(
             None,None,"t","tf",0,None,None,None,None,
