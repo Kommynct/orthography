@@ -44,8 +44,10 @@ def inventory(*, max_requests: int = 8, max_entries: int = 160,
         raise ValueError("invalid bounded metadata limits")
     fetch = getter or _fetch_json
     initial = f"https://{ALLOWED_HOST}/v2/nodes/{SOURCE_NODE}/files/"
-    pending = [initial]
-    queued = {initial}
+    # Probe both standard node listing and provider folder metadata endpoint.
+    provider = initial + "osfstorage/"
+    pending = [initial, provider]
+    queued = {initial, provider}
     seen = set()
     entries = []
     failures = []
