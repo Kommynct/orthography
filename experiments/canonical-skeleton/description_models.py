@@ -206,17 +206,25 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                 if (np.any(errors>limits+1e-9)
                         or (terminal_count==0 and peak>max_deviation+1e-9)):
                     continue
-                # A broad arc must not turn into angular straight segments.
-                # Optional terminal deviations do not exempt the long core.
+                # A long quarter-arc can have only ~11% excess arclength.
+                # Preserve broad curvature by its sagitta relative to chord,
+                # ignoring only a bounded ornament near a TRUE endpoint.
                 if kind=="line" and len(section)>=6:
                     core=(section[max(0,terminal_count-1):] if terminal_count>0
                           else section[:min(len(section),terminal_count+1)]
                           if terminal_count<0 else section)
                     if len(core)>=6:
-                        chord=float(np.linalg.norm(core[-1]-core[0]))
+                        chord_vector=core[-1]-core[0]
+                        chord=float(np.linalg.norm(chord_vector))
                         length=float(np.linalg.norm(np.diff(core,axis=0),axis=1).sum())
-                        if chord<1e-10 or (
-                                length>1.12*chord+max_deviation*.25):
+                        if chord<1e-10:
+                            continue
+                        fractions=np.clip((core-core[0])@chord_vector
+                                          /(chord*chord),0.0,1.0)
+                        residual=core-core[0]-fractions[:,None]*chord_vector
+                        sagitta=float(np.linalg.norm(residual,axis=1).max())
+                        if (length>1.1*chord+max_deviation*.1
+                                or sagitta>max(1.4,.09*chord)):
                             continue
                 mean_square=float(np.mean((errors/limits)**2))
                 cost=base_cost+error_weight*mean_square
