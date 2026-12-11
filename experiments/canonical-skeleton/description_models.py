@@ -206,14 +206,18 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                 if (np.any(errors>limits+1e-9)
                         or (terminal_count==0 and peak>max_deviation+1e-9)):
                     continue
-                # A long bowed stroke must remain a curve even when its
-                # straight chord barely falls inside the tolerance.
-                if kind=="line" and terminal_count==0 and len(section)>=6:
-                    chord=float(np.linalg.norm(section[-1]-section[0]))
-                    length=float(np.linalg.norm(np.diff(section,axis=0),axis=1).sum())
-                    if (chord>1e-10 and length>1.2*chord and
-                            peak>.5*max_deviation):
-                        continue
+                # A broad arc must not turn into angular straight segments.
+                # Optional terminal deviations do not exempt the long core.
+                if kind=="line" and len(section)>=6:
+                    core=(section[max(0,terminal_count-1):] if terminal_count>0
+                          else section[:min(len(section),terminal_count+1)]
+                          if terminal_count<0 else section)
+                    if len(core)>=6:
+                        chord=float(np.linalg.norm(core[-1]-core[0]))
+                        length=float(np.linalg.norm(np.diff(core,axis=0),axis=1).sum())
+                        if chord<1e-10 or (
+                                length>1.12*chord+max_deviation*.25):
+                            continue
                 mean_square=float(np.mean((errors/limits)**2))
                 cost=base_cost+error_weight*mean_square
                 total=best[si]+cost+_smooth_joint_penalty(points,start)
