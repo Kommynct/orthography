@@ -1,0 +1,3351 @@
+{
+  "status": "RTNET_CLEAN_PRIOR_DEVELOPMENT_ONLY",
+  "sources": {
+    "behavior": {
+      "bytes": 4070306,
+      "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+    },
+    "images": {
+      "bytes": 56891868,
+      "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+    },
+    "codebook": {
+      "bytes": 14160,
+      "sha256": "02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b"
+    },
+    "train_images": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+      "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+      "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "bytes": 9912422
+    },
+    "train_labels": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+      "md5": "d53e105ee54ea40749a09fcbcd1e9432",
+      "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "bytes": 28881
+    }
+  },
+  "protected_outcomes_read": false,
+  "alphabet_synthesis_paused": true,
+  "independent_qualified": false,
+  "clean_test_images_read": false,
+  "exact_physical_transform_verified": false,
+  "background_diagnostics": {
+    "difficult_accuracy_focus": {
+      "columns": [
+        "min",
+        "max",
+        "mean",
+        "std",
+        "std_over_range",
+        "saturation"
+      ],
+      "quantiles": [
+        [
+          0.0,
+          0.8784313725490196,
+          0.43699276194852943,
+          0.2526305363916195,
+          0.2869512234479465,
+          0.0
+        ],
+        [
+          0.0,
+          0.8784313725490196,
+          0.4390336100260417,
+          0.25353757377047137,
+          0.28829616430118676,
+          0.0
+        ],
+        [
+          0.0,
+          0.8784313725490196,
+          0.44014830346200984,
+          0.25393874572635955,
+          0.2886868470798385,
+          0.0
+        ],
+        [
+          0.0,
+          0.8823529411764706,
+          0.44157547296262256,
+          0.25464662890272094,
+          0.2890813936368577,
+          0.0
+        ],
+        [
+          0.0,
+          0.8980392156862745,
+          0.44875124463848043,
+          0.25809620593689303,
+          0.29040615204439785,
+          0.0
+        ]
+      ]
+    },
+    "difficult_speed_focus": {
+      "columns": [
+        "min",
+        "max",
+        "mean",
+        "std",
+        "std_over_range",
+        "saturation"
+      ],
+      "quantiles": [
+        [
+          0.0,
+          0.8784313725490196,
+          0.43586741727941175,
+          0.2525581377574735,
+          0.2871148318799827,
+          0.0
+        ],
+        [
+          0.0,
+          0.8784313725490196,
+          0.4389136460248162,
+          0.2535276195715344,
+          0.28839676519338525,
+          0.0
+        ],
+        [
+          0.0,
+          0.8784313725490196,
+          0.43998946844362746,
+          0.25408970001563713,
+          0.28889648329229717,
+          0.0
+        ],
+        [
+          0.0,
+          0.8823529411764706,
+          0.4412317373238358,
+          0.25457303966963385,
+          0.28925673508251804,
+          0.0
+        ],
+        [
+          0.0,
+          0.8941176470588236,
+          0.44847129672181374,
+          0.25816580453907917,
+          0.2908986005414233,
+          0.0
+        ]
+      ]
+    },
+    "easy_accuracy_focus": {
+      "columns": [
+        "min",
+        "max",
+        "mean",
+        "std",
+        "std_over_range",
+        "saturation"
+      ],
+      "quantiles": [
+        [
+          0.0,
+          0.8196078431372549,
+          0.40725758272058826,
+          0.23519305905473456,
+          0.2869580385596044,
+          0.0
+        ],
+        [
+          0.0,
+          0.8196078431372549,
+          0.40921334060968134,
+          0.23620224866911743,
+          0.2879901891539628,
+          0.0
+        ],
+        [
+          0.0,
+          0.8196078431372549,
+          0.41031063304227944,
+          0.2366957240906438,
+          0.288482828557148,
+          0.0
+        ],
+        [
+          0.0,
+          0.8196078431372549,
+          0.4111502374387255,
+          0.23731843450386433,
+          0.28902544020714044,
+          0.0
+        ],
+        [
+          0.0,
+          0.8352941176470589,
+          0.4198568665747549,
+          0.24120538419189982,
+          0.2903108313844046,
+          0.0
+        ]
+      ]
+    },
+    "easy_speed_focus": {
+      "columns": [
+        "min",
+        "max",
+        "mean",
+        "std",
+        "std_over_range",
+        "saturation"
+      ],
+      "quantiles": [
+        [
+          0.0,
+          0.8196078431372549,
+          0.4065554151348039,
+          0.23548982653370854,
+          0.2873201232827544,
+          0.0
+        ],
+        [
+          0.0,
+          0.8196078431372549,
+          0.4091030943627451,
+          0.23618745198062882,
+          0.28807085295630563,
+          0.0
+        ],
+        [
+          0.0,
+          0.8196078431372549,
+          0.4098072246476716,
+          0.23678798169484847,
+          0.288428997670188,
+          0.0
+        ],
+        [
+          0.0,
+          0.8235294117647058,
+          0.4114621869255515,
+          0.23737291624072276,
+          0.28897616157430683,
+          0.0
+        ],
+        [
+          0.0,
+          0.8392156862745098,
+          0.42006960401348037,
+          0.2422639013295434,
+          0.29005597722042936,
+          0.0
+        ]
+      ]
+    }
+  },
+  "sensory_diagnostics": {
+    "clean_centroid": {
+      "top1_accuracy": 0.5916666666666667,
+      "margin_quantiles": [
+        0.00035711244824909727,
+        0.016890002859797,
+        0.04047886348124591,
+        0.08459050274904051,
+        0.23356697450907427
+      ]
+    },
+    "clean_exemplar": {
+      "top1_accuracy": 0.8520833333333333,
+      "margin_quantiles": [
+        7.237147780170261e-05,
+        0.04790520980444507,
+        0.09960469783860004,
+        0.15444179812843778,
+        0.3457166910053997
+      ]
+    },
+    "recovered_exemplar": {
+      "top1_accuracy": 0.8729166666666667,
+      "margin_quantiles": [
+        0.0006941754077068873,
+        0.09108908399980098,
+        0.16979099630703937,
+        0.2568899473693867,
+        0.48463486459916116
+      ]
+    },
+    "deformation_exemplar": {
+      "top1_accuracy": 0.9020833333333333,
+      "margin_quantiles": [
+        0.0005077705375474695,
+        0.09356805848664129,
+        0.16714190020173472,
+        0.24390204333577192,
+        0.4576840101105326
+      ]
+    },
+    "clean_ridge": {
+      "top1_accuracy": 0.65,
+      "margin_quantiles": [
+        0.00010149171534967749,
+        0.09705110410285114,
+        0.2096469507506291,
+        0.3871923180559903,
+        0.8194208933720495
+      ]
+    },
+    "noise_ridge": {
+      "top1_accuracy": 0.6770833333333334,
+      "margin_quantiles": [
+        0.0014045138194892504,
+        0.09843546741819084,
+        0.24093980793142944,
+        0.3774560271018512,
+        0.7842596042392069
+      ]
+    },
+    "noise_structural_ridge": {
+      "top1_accuracy": 0.7375,
+      "margin_quantiles": [
+        0.0015507531768526595,
+        0.12071255209175683,
+        0.2798676033789812,
+        0.4718739252889827,
+        1.0959948305720268
+      ]
+    },
+    "permuted_structural": {
+      "top1_accuracy": 0.15208333333333332,
+      "margin_quantiles": [
+        0.0015507531768526595,
+        0.12071255209175683,
+        0.2798676033789812,
+        0.4718739252889827,
+        1.0959948305720268
+      ]
+    }
+  },
+  "cohorts": {
+    "published_zero_exclusions": {
+      "folds": 25,
+      "lead": "noise_structural_ridge/factorial",
+      "lead_criteria": {
+        "multiscale_ridge/factorial": {
+          "full_nll": true,
+          "wrong_nll": true,
+          "brier": true,
+          "severe_recall": true,
+          "worst_pair": false,
+          "max_pair": false
+        },
+        "multiscale_centroid/factorial": {
+          "full_nll": true,
+          "wrong_nll": true,
+          "brier": true,
+          "severe_recall": true,
+          "worst_pair": false,
+          "max_pair": false
+        }
+      },
+      "wrong_below_uniform": false,
+      "development_success": false,
+      "inclusion": {
+        "archive_readers": 64,
+        "speed_instruction_exclusions": 2,
+        "accuracy_exclusions": 0,
+        "literal_accuracy_violations_after_speed": 3,
+        "accuracy_policy": "published_zero_exclusions",
+        "confidence_floor_exclusions": 0,
+        "confidence_ceiling_exclusions": 2,
+        "included_readers": 60,
+        "included_trials": 57600
+      },
+      "sample_summary": {
+        "noise0_speed0": {
+          "n": 14400,
+          "accuracy": 0.8255555555555556,
+          "mean_response_rt_archive_units": 0.9955660985975,
+          "mean_confidence": 3.491736111111111,
+          "mean_confidence_rt_archive_units": 0.5518382667919444
+        },
+        "noise0_speed1": {
+          "n": 14400,
+          "accuracy": 0.7966666666666666,
+          "mean_response_rt_archive_units": 0.8170304429006946,
+          "mean_confidence": 3.4391666666666665,
+          "mean_confidence_rt_archive_units": 0.5080965294585417
+        },
+        "noise1_speed0": {
+          "n": 14400,
+          "accuracy": 0.599375,
+          "mean_response_rt_archive_units": 1.1163413361222223,
+          "mean_confidence": 3.0761805555555557,
+          "mean_confidence_rt_archive_units": 0.5745632425875695
+        },
+        "noise1_speed1": {
+          "n": 14400,
+          "accuracy": 0.5901388888888889,
+          "mean_response_rt_archive_units": 0.8994987167896529,
+          "mean_confidence": 3.125,
+          "mean_confidence_rt_archive_units": 0.5211311071208333
+        }
+      },
+      "models": {
+        "uniform": {
+          "full_nll": 2.0794415416798353,
+          "wrong_nll": 1.9459101490553135,
+          "brier": 0.875,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.875,
+          "top10_recall": 0.1,
+          "top10_error_coverage": 0.19805972766056923,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 900.0,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.125,
+            "abs_error": 0.03708333333333333
+          },
+          "max_pair_abs_error": 0.1125,
+          "directional_asymmetry_mae": 0.02359623015873016,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.125,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.109375,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.5779340277777778,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.875,
+              0.875,
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.5792534722222222,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.875,
+              0.875,
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.5779340277777778,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.875,
+              0.875,
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.561485223303994,
+                0.6493704123272893
+              ],
+              "wrong_nll_delta_ci": [
+                -0.11412292760199767,
+                -0.07506513982928398
+              ],
+              "brier_delta_ci": [
+                0.2186113644740037,
+                0.25495654555318514
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5474897104593508,
+                0.6682194800860962
+              ],
+              "wrong_nll_delta_ci": [
+                -0.14291536673101146,
+                -0.051623491487385355
+              ],
+              "brier_delta_ci": [
+                0.2105463154250436,
+                0.26554072267903267
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5341037532363864,
+                0.6776700412895862
+              ],
+              "wrong_nll_delta_ci": [
+                -0.14499050629654522,
+                -0.043691243662697894
+              ],
+              "brier_delta_ci": [
+                0.2059245172771572,
+                0.2686288704358656
+              ]
+            }
+          }
+        },
+        "clean_centroid/factorial": {
+          "full_nll": 1.5410414166401227,
+          "wrong_nll": 2.073646613826049,
+          "brier": 0.6680299644146922,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.6207752220639249,
+          "top10_recall": 0.2,
+          "top10_error_coverage": 0.19092981123254046,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 301.94970121756023,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.04193745850243892,
+            "abs_error": 0.12014587483089441
+          },
+          "max_pair_abs_error": 0.24177200225548118,
+          "directional_asymmetry_mae": 0.05934631710232904,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.31874550978241156,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.11973016649486652,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.32370924984170274,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.6191062461044784,
+              0.6192682757690003,
+              0.6202508425450702,
+              0.6208044687173878,
+              0.6244462771836875
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.33742113826510345,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.2035324963920616,
+              0.4257997469262593,
+              0.6557895907323295,
+              0.8322267851104801,
+              0.9708887020561913
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.32370924984170263,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.4927498596772172,
+              0.5588249568791168,
+              0.6352407960248531,
+              0.6971910612096612,
+              0.7198694365287762
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.05741644352018443,
+                0.0822997702900074
+              ],
+              "wrong_nll_delta_ci": [
+                0.012211124395049705,
+                0.05308749564094847
+              ],
+              "brier_delta_ci": [
+                0.02480559874624418,
+                0.03625004928555554
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.03076627081827503,
+                0.11461367284124856
+              ],
+              "wrong_nll_delta_ci": [
+                -0.006022103741526897,
+                0.07033541791294035
+              ],
+              "brier_delta_ci": [
+                0.010985638299251317,
+                0.05192738723183036
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.029772134322146777,
+                0.11562505745095612
+              ],
+              "wrong_nll_delta_ci": [
+                -0.012593257561875354,
+                0.07595728418046689
+              ],
+              "brier_delta_ci": [
+                0.01043715341261498,
+                0.05278120671191323
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.03239951867517671
+        },
+        "clean_exemplar/factorial": {
+          "full_nll": 1.178211367838341,
+          "wrong_nll": 1.8578218922980394,
+          "brier": 0.5054537585288238,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.3827875568444845,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.22809888375898546,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 204.40618857540346,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.028389748413250482,
+            "abs_error": 0.13369358492008285
+          },
+          "max_pair_abs_error": 0.13369358492008285,
+          "directional_asymmetry_mae": 0.025771530940145115,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.4946607729848529,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.06115781385217425,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.10729879686949256,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.3788622660993336,
+              0.3799702240524558,
+              0.38230109210954416,
+              0.3845251805282332,
+              0.3882790214328555
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.1679036881631967,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.15858919058759052,
+              0.18539396402358682,
+              0.29359242390899903,
+              0.530930269235705,
+              0.9661949252447225
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.08572158462226223,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.2964976829441344,
+              0.31798649630513326,
+              0.3878699463904455,
+              0.45267100692979667,
+              0.4589126516529125
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3108326658737588,
+                -0.27226513030565896
+              ],
+              "wrong_nll_delta_ci": [
+                -0.20393662156358494,
+                -0.16338347272905565
+              ],
+              "brier_delta_ci": [
+                -0.1401615450081845,
+                -0.12202724675172838
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3316076431563524,
+                -0.25262160141281453
+              ],
+              "wrong_nll_delta_ci": [
+                -0.21870528954134646,
+                -0.1488419415605002
+              ],
+              "brier_delta_ci": [
+                -0.15142536374999846,
+                -0.11149656183242497
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3363737290545723,
+                -0.2470382797662998
+              ],
+              "wrong_nll_delta_ci": [
+                -0.2280020878363585,
+                -0.14315232375515052
+              ],
+              "brier_delta_ci": [
+                -0.15304918664749595,
+                -0.11009612872912486
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.031886931957985476
+        },
+        "recovered_exemplar/factorial": {
+          "full_nll": 1.1685166027752436,
+          "wrong_nll": 1.8569542974571185,
+          "brier": 0.500295378085121,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.37318693601817116,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.22809888375898546,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 207.12354095184696,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.0287671584655343,
+            "abs_error": 0.13331617486779904
+          },
+          "max_pair_abs_error": 0.13331617486779904,
+          "directional_asymmetry_mae": 0.027285533970485113,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.49880856834871967,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.05771126870962488,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.100584675647149,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.3691489242419613,
+              0.3704254221352728,
+              0.3726806937539469,
+              0.3748468783717672,
+              0.3788327615879075
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.16327016636270625,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.16199580059084823,
+              0.18622532413693127,
+              0.2919222733455072,
+              0.500461124039387,
+              0.9683194039766588
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.07612096379594896,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.28970635244611,
+              0.3091181584213495,
+              0.37947722760321523,
+              0.44354600520003695,
+              0.4440869364201443
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3209176037340157,
+                -0.28108779707213327
+              ],
+              "wrong_nll_delta_ci": [
+                -0.20402458418261132,
+                -0.16468219619671973
+              ],
+              "brier_delta_ci": [
+                -0.14582138890584365,
+                -0.12686973563514395
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3427743101249008,
+                -0.26158543730657124
+              ],
+              "wrong_nll_delta_ci": [
+                -0.2197431279667829,
+                -0.14910306515381466
+              ],
+              "brier_delta_ci": [
+                -0.1569802219975768,
+                -0.11638215790369232
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3466432115990264,
+                -0.25704712437263055
+              ],
+              "wrong_nll_delta_ci": [
+                -0.22796538945639083,
+                -0.14395372766445397
+              ],
+              "brier_delta_ci": [
+                -0.15903085704916917,
+                -0.11445993620156188
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.029499967709909727
+        },
+        "deformation_exemplar/factorial": {
+          "full_nll": 1.1212077534975218,
+          "wrong_nll": 1.8175471154653413,
+          "brier": 0.47876088801034,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.3452576152417479,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.22809888375898546,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 253.41463217896333,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.035196476691522684,
+            "abs_error": 0.12688685664181065
+          },
+          "max_pair_abs_error": 0.12688685664181065,
+          "directional_asymmetry_mae": 0.025037337616338785,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.5200353409741875,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.0481754723051047,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.08231240505347497,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.3412604890650887,
+              0.34191549749895456,
+              0.34492787262201785,
+              0.34686823586736504,
+              0.35131598115531343
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.13866879528606704,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.14548321196683808,
+              0.1653365244094748,
+              0.2705118503154211,
+              0.4598537847388462,
+              0.9629066370866043
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.0481916430195257,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.2529402408097146,
+              0.2636706465447542,
+              0.3481234534929444,
+              0.4297104221899381,
+              0.43184331317138835
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.37136666087067843,
+                -0.3241449600546385
+              ],
+              "wrong_nll_delta_ci": [
+                -0.24592418603708352,
+                -0.20064130788440093
+              ],
+              "brier_delta_ci": [
+                -0.16850604493934357,
+                -0.14679952753315864
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.39189871987362107,
+                -0.30612213337685723
+              ],
+              "wrong_nll_delta_ci": [
+                -0.2574127441817845,
+                -0.18713200980349415
+              ],
+              "brier_delta_ci": [
+                -0.1793003154386763,
+                -0.13699201112245243
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.39696852260194604,
+                -0.2972300973068841
+              ],
+              "wrong_nll_delta_ci": [
+                -0.2681405124617612,
+                -0.1803308194391415
+              ],
+              "brier_delta_ci": [
+                -0.1819620937140921,
+                -0.133773003006422
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.029517016509169672
+        },
+        "clean_ridge/factorial": {
+          "full_nll": 1.5034037998109422,
+          "wrong_nll": 2.048662289295002,
+          "brier": 0.6434170900551994,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.5793174854276115,
+          "top10_recall": 0.1,
+          "top10_error_coverage": 0.16165040032727485,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 375.57114323373946,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.05216265878246382,
+            "abs_error": 0.10992067455086951
+          },
+          "max_pair_abs_error": 0.14318260048463347,
+          "directional_asymmetry_mae": 0.05159012860089744,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.34734389098121127,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.106792625305115,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.2826460698541622,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.577380033859697,
+              0.5777466338701464,
+              0.5784715114600364,
+              0.5789739975133392,
+              0.5840152504348385
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.3066222813211958,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.21925850263997898,
+              0.3359460710960226,
+              0.5525602957073771,
+              0.8281930472407649,
+              0.9683728042380922
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.2822515132053893,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.4804102607323648,
+              0.5078816828701685,
+              0.5833806533827763,
+              0.6548164559402194,
+              0.6700983742125287
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.027422352039497794,
+                0.037348031226622794
+              ],
+              "wrong_nll_delta_ci": [
+                -0.003317454559338248,
+                0.01818007549846722
+              ],
+              "brier_delta_ci": [
+                0.004436519739254326,
+                0.007934501893760385
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.005472218193409579,
+                0.07203578234869612
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0288837568687653,
+                0.04554557725937499
+              ],
+              "brier_delta_ci": [
+                -0.013483064554975875,
+                0.025319399683300773
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.006169119806236613,
+                0.07197002064666617
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0292385995220745,
+                0.04895177840993634
+              ],
+              "brier_delta_ci": [
+                -0.013440788206686195,
+                0.02570507209975538
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.02848887959067484
+        },
+        "noise_ridge/factorial": {
+          "full_nll": 1.4467151329414678,
+          "wrong_nll": 2.0100920632624732,
+          "brier": 0.6208465784000551,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.5466454754791769,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.20571562153000994,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 288.87312204510374,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.040121266950708855,
+            "abs_error": 0.12196206638262447
+          },
+          "max_pair_abs_error": 0.12196206638262447,
+          "directional_asymmetry_mae": 0.03768886250957953,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.37328891336980796,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.10149664175259385,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.251058916352992,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.5443124228116178,
+              0.5452009404522132,
+              0.5458640395577441,
+              0.5467630737207525,
+              0.5510869008535566
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.28122701507276704,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.20074939175585774,
+              0.2982389421022596,
+              0.4935870691276045,
+              0.8033880180266448,
+              0.96942382526022
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.24957950325695463,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.4425290788526539,
+              0.5014338890201304,
+              0.5662070228562033,
+              0.6114186093152496,
+              0.6116387773516471
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.029077864430005453,
+                -0.01966291918469558
+              ],
+              "wrong_nll_delta_ci": [
+                -0.03963506727921415,
+                -0.02343200263238925
+              ],
+              "brier_delta_ci": [
+                -0.01862321101709175,
+                -0.014172620502355172
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.0638451831330048,
+                0.01685984851513889
+              ],
+              "wrong_nll_delta_ci": [
+                -0.06370660816159665,
+                0.0005489511831363777
+              ],
+              "brier_delta_ci": [
+                -0.03729396113677538,
+                0.0033796676127317384
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.06643674867643069,
+                0.01619133030056215
+              ],
+              "wrong_nll_delta_ci": [
+                -0.06505554470995428,
+                0.0022619830516376104
+              ],
+              "brier_delta_ci": [
+                -0.03759683578595646,
+                0.0038810976262793184
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.02716957706406879
+        },
+        "noise_structural_ridge/factorial": {
+          "full_nll": 1.354256565565082,
+          "wrong_nll": 1.9587811478093102,
+          "brier": 0.579810239079884,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.4909665955342006,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.2205014318274794,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 260.91381958852486,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.03623803049840623,
+            "abs_error": 0.1258453028349271
+          },
+          "max_pair_abs_error": 0.1258453028349271,
+          "directional_asymmetry_mae": 0.034634398660091416,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.41717855507795043,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.08943479165194189,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.1978894310105779,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.48813397637787304,
+              0.4890881680585423,
+              0.4902059343168023,
+              0.491454882011831,
+              0.495950016905954
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.23982260966801824,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.1831833332888764,
+              0.23991826574305591,
+              0.4108978191126268,
+              0.7365946230533387,
+              0.9720171523011477
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.19390062331197833,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.39302622391175307,
+              0.4416999019929861,
+              0.5043816925634154,
+              0.5536483861046297,
+              0.5620767730982185
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.12433141388826394,
+                -0.10777885505205842
+              ],
+              "wrong_nll_delta_ci": [
+                -0.09191014253316568,
+                -0.07345753279983357
+              ],
+              "brier_delta_ci": [
+                -0.061439039932635206,
+                -0.05271306656077216
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.15446941039231757,
+                -0.07756177579206194
+              ],
+              "wrong_nll_delta_ci": [
+                -0.11632009624023852,
+                -0.050719797669573775
+              ],
+              "brier_delta_ci": [
+                -0.07664522811622143,
+                -0.03760102970460736
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.15622178786091337,
+                -0.07729732377077497
+              ],
+              "wrong_nll_delta_ci": [
+                -0.11900410525903114,
+                -0.04797135235654209
+              ],
+              "brier_delta_ci": [
+                -0.07764690135771139,
+                -0.037538030322714355
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.02921327660819964
+        },
+        "permuted_structural/factorial": {
+          "full_nll": 2.0805888442044593,
+          "wrong_nll": 1.9460745539882573,
+          "brier": 0.8752969024057207,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.8751513208865422,
+          "top10_recall": 0.2,
+          "top10_error_coverage": 0.15136461925077435,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 899.377599858676,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.12491355553592723,
+            "abs_error": 0.0371697777974061
+          },
+          "max_pair_abs_error": 0.11200784001843946,
+          "directional_asymmetry_mae": 0.023642777832649092,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.12503459997966698,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.10944433630972887,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.57808534866432,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.8751456241874522,
+              0.8751483476951188,
+              0.8751507105507469,
+              0.8751534993728697,
+              0.8751584226265234
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.5794044661344111,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.8606269725023422,
+              0.8749752125878564,
+              0.8750095772018038,
+              0.8750687148496108,
+              0.8874947803743247
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.57808534866432,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.8750008056263655,
+              0.8750030346499972,
+              0.8750045683594452,
+              0.8751528545959902,
+              0.8755953412009133
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5626182924188766,
+                0.6505310771220779
+              ],
+              "wrong_nll_delta_ci": [
+                -0.11392438058195166,
+                -0.07486143120208535
+              ],
+              "brier_delta_ci": [
+                0.21890659916763233,
+                0.255264720604692
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5487925594841595,
+                0.6692119330662638
+              ],
+              "wrong_nll_delta_ci": [
+                -0.1428290690082189,
+                -0.051372029574588675
+              ],
+              "brier_delta_ci": [
+                0.21077924046088226,
+                0.2658601757865886
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5349547635038691,
+                0.6791501752288095
+              ],
+              "wrong_nll_delta_ci": [
+                -0.14525687707580914,
+                -0.043486541292487725
+              ],
+              "brier_delta_ci": [
+                0.2062592393533768,
+                0.26901222968976546
+              ]
+            }
+          },
+          "boundary_fits": 11,
+          "min_fisher_eigenvalue": 2.9267487519213066e-14
+        },
+        "multiscale_centroid/factorial": {
+          "full_nll": 1.440024832373164,
+          "wrong_nll": 1.9930360443126738,
+          "brier": 0.6235198884359686,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.5616381396590882,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.2109753959441295,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 312.4309009678038,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.04339318068997275,
+            "abs_error": 0.11869015264336058
+          },
+          "max_pair_abs_error": 0.11869015264336058,
+          "directional_asymmetry_mae": 0.0321709326786062,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.3593396513444857,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.10629416820952413,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.26556135266500347,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.5595349812040261,
+              0.5599077764892082,
+              0.5612078882523266,
+              0.5619447382917937,
+              0.5655953140580863
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.29342832216929,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.20614568964025745,
+              0.3247388985780723,
+              0.5408757737624403,
+              0.7936329991751392,
+              0.9706025625339303
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.26457216743686596,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.49923824183510973,
+              0.5112001984032656,
+              0.5600967948230509,
+              0.6105347360788733,
+              0.6271207271551413
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.035404788472630004,
+                -0.026715400023975707
+              ],
+              "wrong_nll_delta_ci": [
+                -0.05794072372064325,
+                -0.0397284549525148
+              ],
+              "brier_delta_ci": [
+                -0.015165324893696888,
+                -0.012355716649921578
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.05356095563323303,
+                -0.0076645378571613835
+              ],
+              "wrong_nll_delta_ci": [
+                -0.07136380572213162,
+                -0.027934040579164696
+              ],
+              "brier_delta_ci": [
+                -0.024940021179393094,
+                -0.0018502308909745275
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.05424544417291352,
+                -0.007917977715168419
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0733958866040839,
+                -0.025152796703036443
+              ],
+              "brier_delta_ci": [
+                -0.02480151566935771,
+                -0.0016584377412758044
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.03083210560651041
+        },
+        "multiscale_ridge/factorial": {
+          "full_nll": 1.4708585554533402,
+          "wrong_nll": 2.0418239054990854,
+          "brier": 0.6372030935298162,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.5562922118444188,
+          "top10_recall": 0.1,
+          "top10_error_coverage": 0.131202150663316,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 324.89916038523006,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.04512488338683751,
+            "abs_error": 0.11695844994649582
+          },
+          "max_pair_abs_error": 0.11695844994649582,
+          "directional_asymmetry_mae": 0.0423085650830377,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.37616700074674275,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.11175686797371431,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 60,
+            "mean_abs_error": 0.2603883677081556,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.24166666666666667,
+              0.2640625,
+              0.33281249999999996,
+              0.5895833333333333
+            ],
+            "predicted_quantiles": [
+              0.5542109830720768,
+              0.5547194907545595,
+              0.5556222825227384,
+              0.5561194220146723,
+              0.5607888808580466
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.29315603797973017,
+            "observed_quantiles": [
+              0.008333333333333333,
+              0.125,
+              0.23333333333333334,
+              0.41875,
+              0.9583333333333334
+            ],
+            "predicted_quantiles": [
+              0.17336501236591317,
+              0.29993644554966004,
+              0.543975463875601,
+              0.8141252323735828,
+              0.9749150408048127
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.25922623962219654,
+            "observed_quantiles": [
+              0.17444444444444446,
+              0.19611111111111112,
+              0.3019791666666667,
+              0.40293402777777776,
+              0.4098611111111111
+            ],
+            "predicted_quantiles": [
+              0.4948093052702452,
+              0.49504983908385763,
+              0.5523402441896653,
+              0.6135826169502264,
+              0.6256790537280992
+            ]
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.022810893709200055
+        }
+      }
+    },
+    "literal_preregistered_thresholds": {
+      "folds": 25,
+      "lead": "noise_structural_ridge/factorial",
+      "lead_criteria": {
+        "multiscale_ridge/factorial": {
+          "full_nll": true,
+          "wrong_nll": true,
+          "brier": true,
+          "severe_recall": true,
+          "worst_pair": false,
+          "max_pair": false
+        },
+        "multiscale_centroid/factorial": {
+          "full_nll": true,
+          "wrong_nll": true,
+          "brier": true,
+          "severe_recall": true,
+          "worst_pair": false,
+          "max_pair": false
+        }
+      },
+      "wrong_below_uniform": false,
+      "development_success": false,
+      "inclusion": {
+        "archive_readers": 64,
+        "speed_instruction_exclusions": 2,
+        "accuracy_exclusions": 3,
+        "literal_accuracy_violations_after_speed": 3,
+        "accuracy_policy": "literal_preregistered_thresholds",
+        "confidence_floor_exclusions": 0,
+        "confidence_ceiling_exclusions": 2,
+        "included_readers": 57,
+        "included_trials": 54720
+      },
+      "sample_summary": {
+        "noise0_speed0": {
+          "n": 13680,
+          "accuracy": 0.8309210526315789,
+          "mean_response_rt_archive_units": 1.0013838274563598,
+          "mean_confidence": 3.4778508771929824,
+          "mean_confidence_rt_archive_units": 0.5485237140048246
+        },
+        "noise0_speed1": {
+          "n": 13680,
+          "accuracy": 0.8154239766081871,
+          "mean_response_rt_archive_units": 0.8291620652246344,
+          "mean_confidence": 3.4296783625730995,
+          "mean_confidence_rt_archive_units": 0.5078305114082603
+        },
+        "noise1_speed0": {
+          "n": 13680,
+          "accuracy": 0.6066520467836257,
+          "mean_response_rt_archive_units": 1.124373389583041,
+          "mean_confidence": 3.062280701754386,
+          "mean_confidence_rt_archive_units": 0.5717394008971491
+        },
+        "noise1_speed1": {
+          "n": 13680,
+          "accuracy": 0.6054093567251462,
+          "mean_response_rt_archive_units": 0.9146940130864034,
+          "mean_confidence": 3.1062134502923975,
+          "mean_confidence_rt_archive_units": 0.5213743940449561
+        }
+      },
+      "models": {
+        "uniform": {
+          "full_nll": 2.079441541679835,
+          "wrong_nll": 1.9459101490553146,
+          "brier": 0.875,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.875,
+          "top10_recall": 0.1,
+          "top10_error_coverage": 0.19677274764679517,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 855.0,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.125,
+            "abs_error": 0.028801169590643272
+          },
+          "max_pair_abs_error": 0.11257309941520469,
+          "directional_asymmetry_mae": 0.02274958228905597,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.125,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.109375,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.5896016081871346,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.875,
+              0.875,
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.5908717105263157,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.875,
+              0.875,
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.5896016081871345,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.875,
+              0.875,
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5947492056179642,
+                0.666033391973414
+              ],
+              "wrong_nll_delta_ci": [
+                -0.11912796300436986,
+                -0.07923610580038754
+              ],
+              "brier_delta_ci": [
+                0.23194736110679426,
+                0.2617847244961087
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5651543187606795,
+                0.6935518507300805
+              ],
+              "wrong_nll_delta_ci": [
+                -0.14882826922458442,
+                -0.051659012811909044
+              ],
+              "brier_delta_ci": [
+                0.21696247729354093,
+                0.2765307098626108
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5528300090453723,
+                0.7072976153064287
+              ],
+              "wrong_nll_delta_ci": [
+                -0.1531430861021722,
+                -0.04634701577169474
+              ],
+              "brier_delta_ci": [
+                0.2105391813791415,
+                0.2809515518864999
+              ]
+            }
+          }
+        },
+        "clean_centroid/factorial": {
+          "full_nll": 1.5196689210449568,
+          "wrong_nll": 2.075812297749828,
+          "brier": 0.6595980479451007,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.6154075513163667,
+          "top10_recall": 0.2,
+          "top10_error_coverage": 0.19433950182493437,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 275.75049658406573,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.04031440008538972,
+            "abs_error": 0.11348676950525355
+          },
+          "max_pair_abs_error": 0.24489801073377057,
+          "directional_asymmetry_mae": 0.059515733287166306,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.326846304464773,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.1215099951459277,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.3300091595035012,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.6132524671647802,
+              0.6141093590076454,
+              0.6162604275580833,
+              0.6166231001970092,
+              0.6168565887221183
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.34406420227577755,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.19220096306693443,
+              0.42002072539916296,
+              0.6509713938306867,
+              0.8313166152167077,
+              0.9725075099651214
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.33000915950350107,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.48434483160589503,
+              0.5533908877542979,
+              0.6299753469139833,
+              0.691992010476052,
+              0.7173346798316051
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.059694865403611845,
+                0.08442605010406808
+              ],
+              "wrong_nll_delta_ci": [
+                0.010114755867687425,
+                0.0519764971076681
+              ],
+              "brier_delta_ci": [
+                0.026223743160839093,
+                0.0379378890195995
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.025344316283820664,
+                0.11578421480865803
+              ],
+              "wrong_nll_delta_ci": [
+                -0.009851788236771792,
+                0.07389945621323588
+              ],
+              "brier_delta_ci": [
+                0.01009433440866086,
+                0.05294994222686504
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.02340325791466558,
+                0.11798162573259817
+              ],
+              "wrong_nll_delta_ci": [
+                -0.014098982744000241,
+                0.07700277715961094
+              ],
+              "brier_delta_ci": [
+                0.009451951462254474,
+                0.05425023133797091
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.03237546308585575
+        },
+        "clean_exemplar/factorial": {
+          "full_nll": 1.1433910514843046,
+          "wrong_nll": 1.8479516658896682,
+          "brier": 0.49036533193226667,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.3727089181756847,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.23448805788563745,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 181.67511711529914,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.026560689636739642,
+            "abs_error": 0.12724047995390364
+          },
+          "max_pair_abs_error": 0.12724047995390364,
+          "directional_asymmetry_mae": 0.025096848781228028,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5093943300292614,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.06160094735091112,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.09788875188063846,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.3677862683246697,
+              0.3708215002249373,
+              0.37359424002550934,
+              0.37574602751769604,
+              0.37576796755915703
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.16953532438160723,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.14699433031370768,
+              0.17348500862660363,
+              0.2834525693544926,
+              0.5242201316851698,
+              0.968378865224524
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.08731052636281922,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.2852751521656252,
+              0.30908072295435907,
+              0.3803879973135554,
+              0.44401619253488106,
+              0.44478452591000295
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.317653765890661,
+                -0.2879634999314626
+              ],
+              "wrong_nll_delta_ci": [
+                -0.2155494750101199,
+                -0.17693202190538107
+              ],
+              "brier_delta_ci": [
+                -0.14361179510843947,
+                -0.13024392705031781
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3469015218217152,
+                -0.26106439745188115
+              ],
+              "wrong_nll_delta_ci": [
+                -0.23366563114855138,
+                -0.15926749722161632
+              ],
+              "brier_delta_ci": [
+                -0.15778125204048132,
+                -0.11609843425648618
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3500946833095361,
+                -0.2576539471622786
+              ],
+              "wrong_nll_delta_ci": [
+                -0.24143722366646367,
+                -0.1540212213632931
+              ],
+              "brier_delta_ci": [
+                -0.15915681651979943,
+                -0.11479392936014134
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.03370383818103974
+        },
+        "recovered_exemplar/factorial": {
+          "full_nll": 1.1332011468129657,
+          "wrong_nll": 1.847166653958383,
+          "brier": 0.4849287537088152,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.36279956561570526,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.23448805788563745,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 184.23857673723867,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.026935464435268813,
+            "abs_error": 0.12686570515537446
+          },
+          "max_pair_abs_error": 0.12686570515537446,
+          "directional_asymmetry_mae": 0.026572467878964556,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5138281515234202,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.058041639965803006,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.09007042697531664,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.3578262710994337,
+              0.36073686512896974,
+              0.36359798223013795,
+              0.3658750162570751,
+              0.3661126239269985
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.1645051455589103,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.15092550809174168,
+              0.174600490949316,
+              0.27796553194134066,
+              0.48786785709532404,
+              0.9704207341529395
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.07740117380283974,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.27850511459888416,
+              0.3001035571371445,
+              0.3682527647827722,
+              0.43094877326133296,
+              0.4361876182983925
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3283666705930596,
+                -0.2977374671610692
+              ],
+              "wrong_nll_delta_ci": [
+                -0.216454401923699,
+                -0.1788630587306763
+              ],
+              "brier_delta_ci": [
+                -0.14911335929793426,
+                -0.13556865687228306
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.35701376351479125,
+                -0.2703903336472914
+              ],
+              "wrong_nll_delta_ci": [
+                -0.23497051946458847,
+                -0.15831057148268618
+              ],
+              "brier_delta_ci": [
+                -0.1630287519667546,
+                -0.12145392080995186
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.3622084691382205,
+                -0.26745823668001745
+              ],
+              "wrong_nll_delta_ci": [
+                -0.24248078243927068,
+                -0.1538772158095106
+              ],
+              "brier_delta_ci": [
+                -0.16392071635482516,
+                -0.11984822180701785
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.031397407759655785
+        },
+        "deformation_exemplar/factorial": {
+          "full_nll": 1.0840533263134136,
+          "wrong_nll": 1.8044227940504758,
+          "brier": 0.46260845823451435,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.33426112818533127,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.23448805788563745,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 227.6787348813522,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.033286364748735704,
+            "abs_error": 0.12051480484190757
+          },
+          "max_pair_abs_error": 0.12051480484190757,
+          "directional_asymmetry_mae": 0.024271780518481823,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5358891653244771,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.0482474104887744,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.07070749164858572,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.3293605542143254,
+              0.33219353102543625,
+              0.33507411610922616,
+              0.33730772411513427,
+              0.33753825892082556
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.13931370858096487,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.13435457081089852,
+              0.1529145675116689,
+              0.25905142552878524,
+              0.4467022585099789,
+              0.9655168728197535
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.04886273637246579,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.24104599542362265,
+              0.2538152073784015,
+              0.3371768172693171,
+              0.4176227380762469,
+              0.42164488277906836
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.38023738071498403,
+                -0.3443010610657573
+              ],
+              "wrong_nll_delta_ci": [
+                -0.26125759776118745,
+                -0.2193711996750583
+              ],
+              "brier_delta_ci": [
+                -0.17241301460843653,
+                -0.15687394894741297
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.4124245522009087,
+                -0.31466350673635074
+              ],
+              "wrong_nll_delta_ci": [
+                -0.2799419249987088,
+                -0.20016758503444407
+              ],
+              "brier_delta_ci": [
+                -0.187609561495163,
+                -0.14127719847599957
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.41693238376308495,
+                -0.31073308885401335
+              ],
+              "wrong_nll_delta_ci": [
+                -0.28945401258304576,
+                -0.1955901203432286
+              ],
+              "brier_delta_ci": [
+                -0.18900001215312792,
+                -0.139656079309982
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.030646799921414305
+        },
+        "clean_ridge/factorial": {
+          "full_nll": 1.4809922800713438,
+          "wrong_nll": 2.051329108553172,
+          "brier": 0.6338118655230871,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.5731772037674536,
+          "top10_recall": 0.1,
+          "top10_error_coverage": 0.1667413715822501,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 345.8861786198232,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.05056815476898,
+            "abs_error": 0.10323301482166328
+          },
+          "max_pair_abs_error": 0.14422325163009894,
+          "directional_asymmetry_mae": 0.051799994795387716,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.35650296876317783,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.1082428498500351,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.287778811954588,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.5702374214605475,
+              0.5715440870259734,
+              0.5744323807838716,
+              0.5744487589016015,
+              0.5752978386160308
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.31208680604859407,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.20790347449844732,
+              0.326110899223956,
+              0.5445013670658319,
+              0.8273287013706303,
+              0.9699348849276282
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.2877788119545881,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.4717272576872324,
+              0.5014351801225597,
+              0.5786983358794174,
+              0.6504403595243113,
+              0.6635848856237471
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.028559516715248135,
+                0.03866166478648046
+              ],
+              "wrong_nll_delta_ci": [
+                -0.006061377138557598,
+                0.01795397567814037
+              ],
+              "brier_delta_ci": [
+                0.00452723859276616,
+                0.008151614093452345
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.008695977174658658,
+                0.07506614909241752
+              ],
+              "wrong_nll_delta_ci": [
+                -0.028950180188015824,
+                0.04580533223213382
+              ],
+              "brier_delta_ci": [
+                -0.013469766055147903,
+                0.026119314993361217
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.008701260827286877,
+                0.07524994773144125
+              ],
+              "wrong_nll_delta_ci": [
+                -0.03432674103971547,
+                0.050290156499948245
+              ],
+              "brier_delta_ci": [
+                -0.013410845316111133,
+                0.026131008758365756
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.028517932536339115
+        },
+        "noise_ridge/factorial": {
+          "full_nll": 1.4223011741970544,
+          "wrong_nll": 2.0107743755610805,
+          "brier": 0.6104967409252449,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.5398743273496442,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.21169238650188896,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 262.5956872123804,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.038391182340991294,
+            "abs_error": 0.11540998724965199
+          },
+          "max_pair_abs_error": 0.11540998724965199,
+          "directional_asymmetry_mae": 0.03728316841118371,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.3834512161569685,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.10283062492430929,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.25447593553677866,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.5363890859510908,
+              0.5380439055494092,
+              0.5409994060679524,
+              0.5415258023530847,
+              0.5424922811534768
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.28590059804056633,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.18814129744763494,
+              0.2843012682772917,
+              0.4890689232372344,
+              0.8021176687615852,
+              0.9712803975778127
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.2544759355367787,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.43311627332624786,
+              0.49493594591083767,
+              0.5595898638875509,
+              0.6045282453263575,
+              0.607201308297227
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.02956366173381854,
+                -0.020271250963520338
+              ],
+              "wrong_nll_delta_ci": [
+                -0.04277169144887184,
+                -0.025179317878931445
+              ],
+              "brier_delta_ci": [
+                -0.01905608176328786,
+                -0.014738893788806778
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.06713978187708959,
+                0.015925439096616787
+              ],
+              "wrong_nll_delta_ci": [
+                -0.06611522702944886,
+                0.001854178720180227
+              ],
+              "brier_delta_ci": [
+                -0.03812461806781416,
+                0.003879952565038734
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.06675501556940537,
+                0.01626053037896064
+              ],
+              "wrong_nll_delta_ci": [
+                -0.06870329153301759,
+                0.0030613722938895873
+              ],
+              "brier_delta_ci": [
+                -0.037754784735998616,
+                0.003517215715810308
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.026484671958772632
+        },
+        "noise_structural_ridge/factorial": {
+          "full_nll": 1.3259305144470754,
+          "wrong_nll": 1.955975611957891,
+          "brier": 0.5676438303240409,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.48307282007258984,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.2261637958634821,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 235.4423073977954,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.03442138997043792,
+            "abs_error": 0.11937977962020535
+          },
+          "max_pair_abs_error": 0.11937977962020535,
+          "directional_asymmetry_mae": 0.03417447722457904,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.4291454699042971,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.09056441831823475,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.19767442825972426,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.4790493963889197,
+              0.48119019337641483,
+              0.48423070535227636,
+              0.4849349331051372,
+              0.4860536531082057
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.24326788974074423,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.17000592011888038,
+              0.22744378358172868,
+              0.3995969497014653,
+              0.7328775898079858,
+              0.9736744330233515
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.19767442825972426,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.38275283209654926,
+              0.43406488941113275,
+              0.4984508952549782,
+              0.5474588259164352,
+              0.5526366576838534
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.12790139322890737,
+                -0.1145618282711785
+              ],
+              "wrong_nll_delta_ci": [
+                -0.09807704129617689,
+                -0.0784911721132212
+              ],
+              "brier_delta_ci": [
+                -0.06318196121493061,
+                -0.056544073682681335
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.16062453568279686,
+                -0.0805563113857024
+              ],
+              "wrong_nll_delta_ci": [
+                -0.12408383497402316,
+                -0.0532421801532571
+              ],
+              "brier_delta_ci": [
+                -0.08057038701026893,
+                -0.038264907870699055
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.16019583933845136,
+                -0.07898273257161839
+              ],
+              "wrong_nll_delta_ci": [
+                -0.12593765294178078,
+                -0.0498702856831503
+              ],
+              "brier_delta_ci": [
+                -0.07962328037974646,
+                -0.03897647310716261
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.028634287785545325
+        },
+        "permuted_structural/factorial": {
+          "full_nll": 2.080598745301996,
+          "wrong_nll": 1.9460536840435554,
+          "brier": 0.8752993295119322,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.8751513903096685,
+          "top10_recall": 0.2,
+          "top10_error_coverage": 0.15278222449894346,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 854.4177692198876,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.12491487854091925,
+            "abs_error": 0.028886291049724025
+          },
+          "max_pair_abs_error": 0.11248081423271375,
+          "directional_asymmetry_mae": 0.022844677771716965,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.12503477815098527,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.10944451364658783,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.589752998496803,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.8751378275510497,
+              0.8751462949673587,
+              0.875154844824242,
+              0.8751571892981914,
+              0.8751617138387773
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.591022773105718,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.8605311864828813,
+              0.8749749900899918,
+              0.875010861338697,
+              0.8750734605589388,
+              0.8874923164196507
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.589752998496803,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.8750009034169933,
+              0.8750029547876719,
+              0.8750044008573827,
+              0.8751528363793794,
+              0.8755958561069151
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5958822595274368,
+                0.6672695812408396
+              ],
+              "wrong_nll_delta_ci": [
+                -0.11901335667522144,
+                -0.07904730220234268
+              ],
+              "brier_delta_ci": [
+                0.23225186840715636,
+                0.26208285588463953
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.566450721603839,
+                0.6946855673120995
+              ],
+              "wrong_nll_delta_ci": [
+                -0.148717535922438,
+                -0.051572530855420615
+              ],
+              "brier_delta_ci": [
+                0.21740673682265713,
+                0.27677217013240735
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.5544605210666084,
+                0.7084297719381694
+              ],
+              "wrong_nll_delta_ci": [
+                -0.15300089086420382,
+                -0.046518705044363576
+              ],
+              "brier_delta_ci": [
+                0.21090946180976608,
+                0.2814764407859777
+              ]
+            }
+          },
+          "boundary_fits": 13,
+          "min_fisher_eigenvalue": 2.9617881775772454e-14
+        },
+        "multiscale_centroid/factorial": {
+          "full_nll": 1.415447920186576,
+          "wrong_nll": 1.9922683078367356,
+          "brier": 0.6131402185546263,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.5551890906606729,
+          "top10_recall": 0.3,
+          "top10_error_coverage": 0.21361337004546327,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 285.4514243335192,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.041732664376245496,
+            "abs_error": 0.11206850521439778
+          },
+          "max_pair_abs_error": 0.11206850521439778,
+          "directional_asymmetry_mae": 0.03205870551112043,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.36882015260706086,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.10771878854731182,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.2697906988478074,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.5519881750453617,
+              0.5541211457102072,
+              0.555920020083145,
+              0.5568167338207733,
+              0.5572069309465526
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.29822458750766134,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.19576811181852613,
+              0.31411159567321867,
+              0.5316197441954815,
+              0.792162527622221,
+              0.9720881942124121
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.2697906988478074,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.4906120269175211,
+              0.5050226700852545,
+              0.5554452596142565,
+              0.6056116801896749,
+              0.6192538164966573
+            ]
+          },
+          "paired_vs_conventional": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.036451217949965115,
+                -0.027578419981735207
+              ],
+              "wrong_nll_delta_ci": [
+                -0.06187705973729406,
+                -0.04203907970830226
+              ],
+              "brier_delta_ci": [
+                -0.015786544523722704,
+                -0.012947645701713605
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.055081423446191234,
+                -0.009109347440507513
+              ],
+              "wrong_nll_delta_ci": [
+                -0.07429193321057076,
+                -0.02928092070571665
+              ],
+              "brier_delta_ci": [
+                -0.025877721870958017,
+                -0.0019443574215763724
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.05615361332776344,
+                -0.008581471115972478
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0762063091030076,
+                -0.02621965933712794
+              ],
+              "brier_delta_ci": [
+                -0.02602664292976793,
+                -0.0015484987337163341
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.032091904429337584
+        },
+        "multiscale_ridge/factorial": {
+          "full_nll": 1.4475639086460497,
+          "wrong_nll": 2.0444909590746008,
+          "brier": 0.6275842361757662,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.5498311316722116,
+          "top10_recall": 0.1,
+          "top10_error_coverage": 0.13267593007619902,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 297.1225102702268,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.04343896348979925,
+            "abs_error": 0.11036220610084402
+          },
+          "max_pair_abs_error": 0.11101361603694274,
+          "directional_asymmetry_mae": 0.04181054341674973,
+          "zero_observed_expected_errors": 0.0,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.3862788720286938,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.11350239580810464,
+            "incomplete_pairs": 0
+          },
+          "reader_calibration": {
+            "groups": 57,
+            "mean_abs_error": 0.2644327398593461,
+            "observed_quantiles": [
+              0.19583333333333333,
+              0.23854166666666668,
+              0.26145833333333335,
+              0.33125,
+              0.4479166666666667
+            ],
+            "predicted_quantiles": [
+              0.5464262811638123,
+              0.5485428578283341,
+              0.5508940109352459,
+              0.5514228306237489,
+              0.5519835365074747
+            ]
+          },
+          "base_calibration": {
+            "groups": 480,
+            "mean_abs_error": 0.2980441494131429,
+            "observed_quantiles": [
+              0.0,
+              0.11403508771929824,
+              0.21929824561403508,
+              0.4057017543859649,
+              0.956140350877193
+            ],
+            "predicted_quantiles": [
+              0.16176829724747657,
+              0.28816245952832864,
+              0.5359006276657582,
+              0.8127088207339415,
+              0.9765510792026497
+            ]
+          },
+          "condition_calibration": {
+            "groups": 4,
+            "mean_abs_error": 0.2644327398593461,
+            "observed_quantiles": [
+              0.16907894736842105,
+              0.18070175438596492,
+              0.2889619883040936,
+              0.3936586257309942,
+              0.3945906432748538
+            ],
+            "predicted_quantiles": [
+              0.48606079234435706,
+              0.48854893280937,
+              0.5476301186070969,
+              0.6089123174699385,
+              0.6180034971302958
+            ]
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.022300331462191614
+        }
+      }
+    }
+  },
+  "result_sha256": "827f18918b6e6413fba83513f0459bc1bcf5ead65198906c0177ba646a3645a6"
+}
