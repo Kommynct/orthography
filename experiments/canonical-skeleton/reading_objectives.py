@@ -92,10 +92,10 @@ def _normalize(v: np.ndarray) -> np.ndarray:
 def crowded_pair(a: np.ndarray, b: np.ndarray,
                  left: np.ndarray | None, right: np.ndarray | None,
                  sigma: float = .85) -> float:
-    """Physical raster surrogate: compare changed center against fixed neighbors.
+    """Raw contextual cosine for debugging only, NOT perceptual confusability.
 
-    Crop a fixed central window so shared neighbor ink cannot drown a weak
-    difference. This deliberately does not model learned feature ownership.
+    Shared neighbors increase cosine without altering the informative
+    difference under linear blur. Never use this as a contextual risk score.
     """
     if a.shape != b.shape:
         raise ValueError("different central raster shapes")
@@ -123,10 +123,11 @@ def crowded_pair(a: np.ndarray, b: np.ndarray,
 
 
 class ExhaustiveTrigramContrast:
-    """Vectorized all 36x36 neighbor backgrounds around a substituted center.
+    """Vectorized 36x36 context audit, NOT a learned crowding observer.
 
-    Gaussian filtering is linear. Cache contributions and evaluate cosine
-    similarity algebraically instead of allocating 1,296 image pairs per rival.
+    In a linear optical model with the SAME neighbors, their shared signal
+    cancels from the changed-center difference. The old whole-image cosine
+    conflated neighbor ink with central-letter similarity.
     """
 
     def __init__(self, rasters: dict[str,np.ndarray], sigma: float):
@@ -164,12 +165,17 @@ class ExhaustiveTrigramContrast:
         index=np.unravel_index(int(np.argmax(score)),score.shape)
         digits=score[26:,26:]
         digit_index=np.unravel_index(int(np.argmax(digits)),digits.shape)
+        difference=aa-bb
+        center_cosine=float(np.clip(_normalize(aa) @ _normalize(bb),0.,1.))
         return {"evaluated_trigrams":1296,
-                "worst_neighbors":CHARS[index[0]]+CHARS[index[1]],
-                "worst_similarity":round(float(score[index]),6),
-                "mean_similarity":round(float(score.mean()),6),
-                "worst_digit_neighbors":CHARS[digit_index[0]+26]+CHARS[digit_index[1]+26],
-                "worst_digit_similarity":round(float(digits[digit_index]),6)}
+                "optical_difference_l2":round(float(np.linalg.norm(difference)),6),
+                "center_only_cosine":round(center_cosine,6),
+                "shared_neighbor_difference_invariant":True,
+                "raw_shared_ink_cosine_max_not_confusability":round(float(score[index]),6),
+                "raw_shared_ink_cosine_mean_not_confusability":round(float(score.mean()),6),
+                "max_raw_background_neighbors":CHARS[index[0]]+CHARS[index[1]],
+                "raw_digit_neighbor_cosine_not_confusability":round(float(digits[digit_index]),6),
+                "crowding_prediction":"unavailable; requires validated nonlinear or learned observer"}
 
 
 def context_diagnostic(tree, cfg: dict, pairs: dict[str,float],
@@ -182,8 +188,7 @@ def context_diagnostic(tree, cfg: dict, pairs: dict[str,float],
     groups=engine.groups(tree)
     px=cfg["native_sizes"][len(cfg["native_sizes"])//2]
     rasters={c:engine.render(g,px) for c,g in groups.items()}
-    masks={c:ndi.gaussian_filter(r,cfg["native_blur"]) for c,r in rasters.items()}
-    exhaustive=ExhaustiveTrigramContrast(masks,cfg["native_blur"])
+    exhaustive=ExhaustiveTrigramContrast(rasters,cfg["native_blur"])
     output=[]
     for pair in ranked:
         contexts=sorted({(a,c) for a,b,c,_ in trigrams if b in pair})
@@ -191,20 +196,20 @@ def context_diagnostic(tree, cfg: dict, pairs: dict[str,float],
             contexts=[(" "," ")]
         context_scores=[]
         for left,right in contexts[:context_limit]:
-            score=crowded_pair(masks[pair[0]],masks[pair[1]],
-                               masks.get(left),masks.get(right))
+            score=crowded_pair(rasters[pair[0]],rasters[pair[1]],
+                               rasters.get(left),rasters.get(right),cfg["native_blur"])
             context_scores.append({"neighbors":left+right,
-                                   "similarity":round(score,6)})
-        context_scores.sort(key=lambda r:-r["similarity"])
+                                   "shared_ink_cosine_not_confusability":round(score,6)})
+        context_scores.sort(key=lambda r:-r["shared_ink_cosine_not_confusability"])
         output.append({"pair":pair, "isolated_similarity":round(pairs[pair],6),
-                       "worst_context":context_scores[0],
+                       "highest_raw_cosine_context":context_scores[0],
                        "observed_contexts":len(contexts),
                        "exhaustive":exhaustive.compare(pair[0],pair[1])})
     widths={}
     for c, mask in rasters.items():
         ys,xs=np.nonzero(mask>.5)
         widths[c]=int(xs.max()-xs.min()+1) if len(xs) else 0
-    return {"method":"native raster center-field proxy; all 1296 left/right neighbor pairs per high-risk rivalry; specimen contexts separately tagged",
+    return {"method":"linear optical context audit: shared neighbor ink cancels from discriminative signal; no calibrated contextual confusion risk",
             "human_validated":False,"native_size_px":px,
             "observed_distinct_trigrams":len(trigrams),
             "pairs":output,
