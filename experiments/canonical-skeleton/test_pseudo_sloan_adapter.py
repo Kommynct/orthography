@@ -112,33 +112,33 @@ class PseudoSloanAdapterTests(unittest.TestCase):
                                "correct":correct})
             return record
 
-        below=[make_row(i,i<4,2) for i in range(44)]
+        below=[make_row(i,i<4,2) for i in range(24)]
         audit=adapter.audit_default_session(below,"r1")
-        self.assertEqual(audit["easy_trials"],44)
+        self.assertEqual(audit["easy_trials"],24)
         self.assertEqual(audit["easy_correct"],4)
         self.assertEqual(audit["conditional_trials"],0)
-        self.assertEqual(audit["completed_test_trials"],44)
+        self.assertEqual(audit["completed_test_trials"],24)
         self.assertFalse(audit["deployed_version_verified"])
         self.assertFalse(audit["human_validated"])
 
-        at_gate=[make_row(i,i<5,2) for i in range(44)]
+        at_gate=[make_row(i,i<5,2) for i in range(24)]
         with self.assertRaisesRegex(ValueError,"conditional-stage"):
             adapter.audit_default_session(at_gate,"r1")
-        complete=at_gate+[make_row(i,False,4) for i in range(44,60)]
+        complete=at_gate+[make_row(i,False,4) for i in range(24,40)]
         audit=adapter.audit_default_session(complete,"r2")
         self.assertEqual(audit["easy_correct"],5)
         self.assertEqual(audit["conditional_trials"],16)
-        self.assertEqual(audit["completed_test_trials"],60)
+        self.assertEqual(audit["completed_test_trials"],40)
         self.assertTrue(audit["verified_against_published_stage_counts"])
         self.assertFalse(audit["matched_trial_rows_to_source_csv"])
 
         with self.assertRaisesRegex(ValueError,"conditional-stage"):
             adapter.audit_default_session(
-                below+[make_row(44,False,4)],"r1")
+                below+[make_row(24,False,4)],"r1")
         with self.assertRaisesRegex(ValueError,"easy-stage"):
             adapter.audit_default_session(below[:-1],"r1")
         premature=[dict(row) for row in complete]
-        premature[44]["trial_index"]=19*7+1
+        premature[24]["trial_index"]=19*7+1
         with self.assertRaisesRegex(ValueError,"precede easy"):
             adapter.audit_default_session(premature,"r2")
 
