@@ -20,7 +20,7 @@ def _check_row(row: dict) -> frozenset[str]:
         if not isinstance(row[field], str) or not row[field]:
             raise ValueError(f"invalid {field}")
     probs = row["predicted"]
-    if (not isinstance(probs, dict) or len(probs) < 2
+    if (not isinstance(probs, dict) or len(probs) < 3
             or not all(isinstance(choice, str) and choice for choice in probs)):
         raise ValueError("need an explicit multiclass choice set")
     labels = frozenset(probs)
