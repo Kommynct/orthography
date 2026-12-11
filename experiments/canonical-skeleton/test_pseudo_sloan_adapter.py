@@ -99,20 +99,26 @@ class PseudoSloanAdapterTests(unittest.TestCase):
         self.assertEqual(adapter.LOADED_LENGTHS,(2,4))
 
     def test_default_session_respects_conditional_four_element_gate(self):
-        def make_row(i,correct,stage):
+        design=adapter.pinned_default_design()
+        self.assertEqual(len(design),40)
+        self.assertEqual(design[0]["stimulus_string"],"H+F")
+        self.assertEqual(design[0]["target"],"F")
+
+        def make_row(i,correct):
+            expected=design[i]
+            correct_index=adapter.CHOICES.index(expected["target"])
             record=fixture()
-            record["trial_index"]=i*7
-            if stage==2:
-                record.update({"stimulusString":"H+F","cueLocationIdx":2,
-                               "correctResponse":"F","correctResponseIdx":3,
-                               "response":3 if correct else 4,
-                               "correct":correct})
-            else:
-                record.update({"response":2 if correct else 4,
-                               "correct":correct})
+            record.update({
+                "trial_index":i*7,
+                "stimulusString":expected["stimulus_string"],
+                "cueLocationIdx":expected["cue_index"],
+                "correctResponse":expected["target"],
+                "correctResponseIdx":correct_index,
+                "response":correct_index if correct else (correct_index+1)%6,
+                "correct":correct})
             return record
 
-        below=[make_row(i,i<4,2) for i in range(24)]
+        below=[make_row(i,i<4) for i in range(24)]
         audit=adapter.audit_default_session(below,"r1")
         self.assertEqual(audit["easy_trials"],24)
         self.assertEqual(audit["easy_correct"],4)
@@ -121,20 +127,25 @@ class PseudoSloanAdapterTests(unittest.TestCase):
         self.assertFalse(audit["deployed_version_verified"])
         self.assertFalse(audit["human_validated"])
 
-        at_gate=[make_row(i,i<5,2) for i in range(24)]
+        at_gate=[make_row(i,i<5) for i in range(24)]
         with self.assertRaisesRegex(ValueError,"conditional-stage"):
             adapter.audit_default_session(at_gate,"r1")
-        complete=at_gate+[make_row(i,False,4) for i in range(24,40)]
+        complete=at_gate+[make_row(i,False) for i in range(24,40)]
         audit=adapter.audit_default_session(complete,"r2")
         self.assertEqual(audit["easy_correct"],5)
         self.assertEqual(audit["conditional_trials"],16)
         self.assertEqual(audit["completed_test_trials"],40)
         self.assertTrue(audit["verified_against_published_stage_counts"])
-        self.assertFalse(audit["matched_trial_rows_to_source_csv"])
+        self.assertTrue(audit["matched_trial_rows_to_source_csv"])
 
+        altered=[dict(row) for row in complete]
+        altered[0]["stimulusString"]="F+H"
+        altered[0]["cueLocationIdx"]=0
+        with self.assertRaisesRegex(ValueError,"pinned published CSV"):
+            adapter.audit_default_session(altered,"r2")
         with self.assertRaisesRegex(ValueError,"conditional-stage"):
             adapter.audit_default_session(
-                below+[make_row(24,False,4)],"r1")
+                below+[make_row(24,False)],"r1")
         with self.assertRaisesRegex(ValueError,"easy-stage"):
             adapter.audit_default_session(below[:-1],"r1")
         premature=[dict(row) for row in complete]
