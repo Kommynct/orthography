@@ -1,0 +1,56 @@
+name: Orthography public archive entry inventory (one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - experiments/canonical-skeleton/evidence/acquisition/zip-index-request.json
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[zip-index]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Verify public ZIP SHA256 and list entry metadata, without opening any entry
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import collections, hashlib, json, pathlib, tempfile, urllib.request, zipfile
+          p = pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/zip-index-request.json")
+          req = json.loads(p.read_text())
+          assert req["schema"] == 1 and req["mode"] == "zip-directory-only"
+          assert req["url"] == "https://osf.io/download/fhdy6/"
+          assert req["expected_sha256"] == "3d25f662a879795c6b1a0c6eaa8acb782bc19e2c537c525e217ae8dc09587609"
+          assert req["max_bytes"] == 100000000
+          with tempfile.TemporaryFile() as f:
+              n = 0; h = hashlib.sha256()
+              with urllib.request.urlopen(urllib.request.Request(req["url"],headers={"User-Agent":"orthography-public-source-archive/1.0"}),timeout=40) as response:
+                  print("public_archive_http", response.status, "final_host", urllib.request.urlparse(response.url).hostname)
+                  while True:
+                      chunk = response.read(1048576)
+                      if not chunk: break
+                      n += len(chunk)
+                      if n > req["max_bytes"]: raise RuntimeError("size cap exceeded")
+                      h.update(chunk); f.write(chunk)
+              digest = h.hexdigest()
+              print("public_zip_size_bytes", n)
+              print("public_zip_sha256", digest)
+              if digest != req["expected_sha256"]: raise RuntimeError("source hash does not match OSF metadata")
+              f.seek(0)
+              with zipfile.ZipFile(f) as z:
+                  entries = z.infolist()
+                  print("entry_count",len(entries))
+                  ext = collections.Counter(pathlib.PurePosixPath(i.filename).suffix.lower() for i in entries if not i.is_dir())
+                  print("extension_counts", json.dumps(ext.most_common(25)))
+                  dirs = collections.Counter(i.filename.split("/")[0] for i in entries)
+                  print("top_level_directories",json.dumps(dirs.most_common(25)))
+                  print("BEGIN_ARCHIVE_DIRECTORY_METADATA_ONLY")
+                  for i in entries[:350]:
+                      print(json.dumps({"entry":i.filename[:250],"size":i.file_size,"crc32":format(i.CRC,"08x")},sort_keys=True))
+                  print("END_ARCHIVE_DIRECTORY_METADATA_ONLY")
+          PY
