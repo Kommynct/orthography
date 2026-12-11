@@ -122,8 +122,58 @@ def crowded_pair(a: np.ndarray, b: np.ndarray,
     return float(np.clip(_normalize(x.ravel()) @ _normalize(y.ravel()),0.,1.))
 
 
+class ExhaustiveTrigramContrast:
+    """Vectorized all 36x36 neighbor backgrounds around a substituted center.
+
+    Gaussian filtering is linear. Cache contributions and evaluate cosine
+    similarity algebraically instead of allocating 1,296 image pairs per rival.
+    """
+
+    def __init__(self, rasters: dict[str,np.ndarray], sigma: float):
+        if set(rasters)!=set(CHARS):
+            raise ValueError("all 36 raster identities required")
+        shape=rasters[CHARS[0]].shape
+        if any(array.shape!=shape for array in rasters.values()):
+            raise ValueError("inconsistent raster dimensions")
+        h,w=shape
+        margin=max(1,int(math.ceil(2*sigma)))
+        start=max(0,w-margin)
+        stop=min(3*w,2*w+margin)
+
+        def contribution(glyph,slot):
+            canvas=np.zeros((h,3*w),dtype=np.float32)
+            canvas[:,slot*w:(slot+1)*w]=glyph
+            return ndi.gaussian_filter(canvas,sigma)[:,start:stop].ravel()
+
+        self.left=np.stack([contribution(rasters[c],0) for c in CHARS])
+        self.center=np.stack([contribution(rasters[c],1) for c in CHARS])
+        self.right=np.stack([contribution(rasters[c],2) for c in CHARS])
+        self.background_energy=(np.sum(self.left*self.left,axis=1)[:,None]
+                                +np.sum(self.right*self.right,axis=1)[None,:]
+                                +2*self.left@self.right.T)
+
+    def compare(self, a: str, b: str) -> dict:
+        aa,bb=self.center[CHARS.index(a)],self.center[CHARS.index(b)]
+        energy_a=(self.left@aa)[:,None]+(self.right@aa)[None,:]
+        energy_b=(self.left@bb)[:,None]+(self.right@bb)[None,:]
+        base=self.background_energy
+        top=(base+energy_a+energy_b+float(aa@bb))
+        n_a=base+2*energy_a+float(aa@aa)
+        n_b=base+2*energy_b+float(bb@bb)
+        score=np.clip(top/np.sqrt(np.maximum(n_a*n_b,1e-20)),0.,1.)
+        index=np.unravel_index(int(np.argmax(score)),score.shape)
+        digits=score[26:,26:]
+        digit_index=np.unravel_index(int(np.argmax(digits)),digits.shape)
+        return {"evaluated_trigrams":1296,
+                "worst_neighbors":CHARS[index[0]]+CHARS[index[1]],
+                "worst_similarity":round(float(score[index]),6),
+                "mean_similarity":round(float(score.mean()),6),
+                "worst_digit_neighbors":CHARS[digit_index[0]+26]+CHARS[digit_index[1]+26],
+                "worst_digit_similarity":round(float(digits[digit_index]),6)}
+
+
 def context_diagnostic(tree, cfg: dict, pairs: dict[str,float],
-                       text: str = SPECIMEN, pair_count: int = 12,
+                       text: str = SPECIMEN, pair_count: int = 60,
                        context_limit: int = 24) -> dict:
     """Exhaust observed specimen contexts, separately preserving digit identities."""
     import engine
@@ -133,6 +183,7 @@ def context_diagnostic(tree, cfg: dict, pairs: dict[str,float],
     px=cfg["native_sizes"][len(cfg["native_sizes"])//2]
     rasters={c:engine.render(g,px) for c,g in groups.items()}
     masks={c:ndi.gaussian_filter(r,cfg["native_blur"]) for c,r in rasters.items()}
+    exhaustive=ExhaustiveTrigramContrast(masks,cfg["native_blur"])
     output=[]
     for pair in ranked:
         contexts=sorted({(a,c) for a,b,c,_ in trigrams if b in pair})
@@ -147,12 +198,13 @@ def context_diagnostic(tree, cfg: dict, pairs: dict[str,float],
         context_scores.sort(key=lambda r:-r["similarity"])
         output.append({"pair":pair, "isolated_similarity":round(pairs[pair],6),
                        "worst_context":context_scores[0],
-                       "observed_contexts":len(contexts)})
+                       "observed_contexts":len(contexts),
+                       "exhaustive":exhaustive.compare(pair[0],pair[1])})
     widths={}
     for c, mask in rasters.items():
         ys,xs=np.nonzero(mask>.5)
         widths[c]=int(xs.max()-xs.min()+1) if len(xs) else 0
-    return {"method":"raster context proxy, specimen not representative corpus",
+    return {"method":"native raster center-field proxy; all 1296 left/right neighbor pairs per high-risk rivalry; specimen contexts separately tagged",
             "human_validated":False,"native_size_px":px,
             "observed_distinct_trigrams":len(trigrams),
             "pairs":output,
