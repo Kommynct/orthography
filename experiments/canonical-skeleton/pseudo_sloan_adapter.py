@@ -15,7 +15,10 @@ EXPECTED_TASK = "test_response"
 # Exact default pipeline at SOURCE_REVISION: corpus.js imports n2a/n2b/n4a/n4b,
 # not the two published nchar-6 CSVs. index.js gates n4a/n4b after easy trials.
 LOADED_LENGTHS = (2, 4)
-EASY_TRIALS = 24 + 20
+# nchar-2 CSVs contain 12 and 8 comma-only placeholder rows, respectively.
+# Papa Parse v5.3.2 dynamicTyping turns empty string cells into null;
+# corpus.js transformCSV skips rows with string === null.
+EASY_TRIALS = 12 + 12
 CONDITIONAL_TRIALS = 8 + 8
 MIN_EASY_CORRECT_FOR_CONDITIONAL = 5
 
@@ -111,7 +114,7 @@ def audit_default_session(records: list[Mapping],
     """Validate complete default pseudo-Sloan session's staged trial counts.
 
     No six-element trials are loaded by this source revision. Four-element
-    blocks are conditional on >4 correct among 44 two-element responses.
+    blocks are conditional on >4 correct among 24 two-element responses.
     This checks stage structure, NOT the exact per-trial CSV target order,
     deployment equivalence, participant independence, or source authenticity.
     """
