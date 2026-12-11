@@ -1,0 +1,80 @@
+{
+  "schema": 2,
+  "id": "task-fusion-transfer-v2",
+  "status": "EXPOSED_DEVELOPMENT_ONLY",
+  "frozen_start": "f4eeed900db9e71b9b1d66e711cf29644a32ef5a",
+  "sources": {
+    "collins": {
+      "family": "collins_radial_2024",
+      "task": "nine_way_identification",
+      "readers": 11,
+      "identity_count": 9
+    },
+    "sable": {
+      "family": "sable_meyer_2022",
+      "task": "six_way_delayed_matching",
+      "readers": 50,
+      "identity_count": 68,
+      "protection": "only Phase160 DEV 50; never HOLD 75"
+    }
+  },
+  "source_only_feature": {
+    "raw": "use preexisting median-normalized distances exactly as v1",
+    "iqr": "divide each source's distances by median over unique target+offered-rival configurations of Q75-Q25 among actual offered wrong distances; no outcomes used",
+    "rank": "within each actually offered wrong set rank distances 0..1 with average ties; no response information used"
+  },
+  "estimands": {
+    "shared": "single conditional wrong-rival softmax beta; error risk/omission likelihood ALWAYS task-specific",
+    "full_identification": "correct/incorrect response conditional on selection, directed chosen identity and distinct omission"
+  },
+  "folds": "five reader index modulo 5, held-reader outcomes never used for fit",
+  "models": [
+    "raw_separate",
+    "iqr_separate",
+    "iqr_shared",
+    "iqr_equal_family",
+    "iqr_transfer_collins_to_sable",
+    "iqr_transfer_sable_to_collins",
+    "rank_separate",
+    "rank_shared",
+    "uniform_wrong"
+  ],
+  "pooling": "iqr_shared fits sum of actual training wrong-choice likelihoods; iqr_equal_family fits arithmetic mean of each family's per-wrong-choice NLL as sensitivity, not certified population weighting",
+  "beta_bounds": [
+    0,
+    30
+  ],
+  "metrics": [
+    "full_choice_nll",
+    "conditional_wrong_nll",
+    "multiclass_brier",
+    "reader_wrong_rate_mae",
+    "directed_pair_l1",
+    "top10_directed_recall",
+    "wrong_rate_observed_predicted",
+    "explicit_omission_nll",
+    "foldwise_beta",
+    "familywise reader-cluster paired bootstrap delta"
+  ],
+  "bootstrap": {
+    "seed": 18602,
+    "resamples": 2000,
+    "unit": "reader within each exposed source; conditional on fitted fold parameters; NOT source-family uncertainty"
+  },
+  "negative_controls": [
+    "uniform_wrong",
+    "rank control",
+    "full-shared vs separate",
+    "source-only geometry metric normalization"
+  ],
+  "blockers": [
+    "no novel human source-family qualification",
+    "no stimulus pixel parity for Collins",
+    "no calibrated physical visual angle",
+    "not a learned-reading task for Sable",
+    "Sable 65 errors limit tail",
+    "German human outcomes sealed",
+    "never opening Sable HOLD"
+  ],
+  "accept": "DO NOT promote even if task score improves. Fully shared beta accepted as credible development lead only if neither task conditional wrong NLL, Brier, directed pair coverage or reader uncertainty meaningfully worsens; frozen acceptance unchanged."
+}
