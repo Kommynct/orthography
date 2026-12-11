@@ -1,0 +1,59 @@
+name: Orthography public OSF source metadata (explicit one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - experiments/canonical-skeleton/evidence/acquisition/osf-metadata-request.json
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[osf-metadata-probe]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Fetch public metadata ONLY, never participant files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, urllib.error, urllib.parse, urllib.request
+          request = json.loads(pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/osf-metadata-request.json").read_text())
+          assert request["schema"] == 1 and request["mode"] == "metadata-only"
+          assert request["nodes"] == ["a2893", "mhgfv"]
+          count = 0
+          def get(url):
+              parsed = urllib.parse.urlparse(url)
+              assert parsed.scheme == "https" and parsed.netloc == "api.osf.io"
+              req = urllib.request.Request(url, headers={"User-Agent":"orthography-public-evidence-metadata/1.0", "Accept":"application/vnd.api+json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=12) as f:
+                      raw = f.read(350001)
+                      if len(raw) > 350000:
+                          print(json.dumps({"url":url,"status":"metadata_too_large"})); return None
+                      print(json.dumps({"url":url,"http":f.status,"bytes":len(raw)}))
+                      return json.loads(raw)
+              except (urllib.error.URLError, TimeoutError, ValueError) as ex:
+                  print(json.dumps({"url":url,"failure":str(ex)[:200]})); return None
+          for node in request["nodes"]:
+              print(json.dumps({"node":node,"phase":"public metadata only; no files opened"}))
+              info = get(f"https://api.osf.io/v2/nodes/{node}/")
+              if info:
+                  attr = info.get("data",{}).get("attributes",{})
+                  print(json.dumps({"project":node,"title":attr.get("title"),"public":attr.get("public"),"license":attr.get("license"),"date_modified":attr.get("date_modified")}))
+              listing = get(f"https://api.osf.io/v2/nodes/{node}/files/")
+              for provider in (listing or {}).get("data", []):
+                  url = provider.get("relationships",{}).get("files",{}).get("links",{}).get("related",{}).get("href")
+                  if not url: continue
+                  for depth in range(3):
+                      if not url or count >= 120: break
+                      folder = get(url); count += 1
+                      if not folder: break
+                      for f in folder.get("data", []):
+                          a=f.get("attributes",{}); l=f.get("links",{})
+                          print(json.dumps({"file_id":f.get("id"),"name":a.get("name"),"kind":a.get("kind"),"size":a.get("size"),"hashes":a.get("extra",{}).get("hashes"),"download_url":l.get("download")},sort_keys=True))
+                      url = folder.get("links",{}).get("next")
+          PY
