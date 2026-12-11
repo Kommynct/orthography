@@ -147,7 +147,7 @@ def compute(dataset: dict, svg_bytes: dict[str, bytes], protocol: dict) -> dict:
 
 def report(result: dict) -> str:
     rows = [
-        "# Auckland pictogram source-only probe (EXPOSED; NOT HUMAN-QUALIFIED)",
+        "# Auckland pictogram source-only probe (EXPOSED; NONQUALIFYING; NOT HUMAN-QUALIFIED)",
         "",
         "Authoritative sources: [Hamm et al. (2018)](https://doi.org/10.1167/18.3.13) and",
         "[original 10 SVG outlines](https://github.com/dakinlab/OpenOptotypes/tree/"
