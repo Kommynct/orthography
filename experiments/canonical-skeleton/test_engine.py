@@ -274,6 +274,31 @@ class CrossViewConsensusTests(unittest.TestCase):
             [14,18,24],48,2.25)
         self.assertIsNone(result["chosen"])
 
+    def test_one_scale_tiny_spur_not_a_new_identity(self):
+        import consensus
+        base=np.zeros((64,64),dtype=bool)
+        base[8:54,30]=True
+        optical=base.copy()
+        optical[30,31:35]=True
+        trace={"chains":[{"steps":[{"accepted":True,"cost":1.0}]}]}
+        chosen=consensus.choose(
+            [base,base,optical],[base]*3,[trace]*3,
+            [14,18,24],48,2.25,graph_spur_native_px=2.25)
+        self.assertIsNotNone(chosen["chosen"],chosen)
+
+    def test_large_terminal_branch_never_pruned_to_force_consensus(self):
+        import consensus
+        base=np.zeros((64,64),dtype=bool)
+        base[8:54,30]=True
+        different=base.copy()
+        different[30,31:42]=True
+        trace={"chains":[{"steps":[{"accepted":True,"cost":1.0}]}]}
+        chosen=consensus.choose(
+            [base,base,different],[base]*3,[trace]*3,
+            [14,18,24],48,2.25,graph_spur_native_px=2.25)
+        self.assertIsNone(chosen["chosen"],chosen)
+
+
     def test_prefers_simplest_valid_cross_view_model(self):
         import consensus
         reference=np.zeros((64,64),dtype=bool)
