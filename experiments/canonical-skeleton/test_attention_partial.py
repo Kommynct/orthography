@@ -6,9 +6,9 @@ from attention_partial import glimpse,parse_set,set_likelihood,masked_geometry
 class PartialEvidence(unittest.TestCase):
     def test_set(self):
         letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        for s in ("AB","A, B","['A', 'B']","{A,B}"):
+        for s in ("A_B","B_A"):
             self.assertEqual(np.flatnonzero(parse_set(s,letters)).tolist(),[0,1])
-        for s in ("","A,A","a","A1"):
+        for s in ("","A_A","a","A1","AB","A,B","A_","_A"):
             with self.assertRaises(ValueError): parse_set(s,letters)
     def test_patch(self):
         self.assertEqual(glimpse("1","1").sum(),9)

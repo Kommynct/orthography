@@ -1,5 +1,5 @@
 """Conditional nonempty-set prediction of retained AttentionMNIST letter sequences."""
-import ast, hashlib, io, json, re, tempfile, zipfile
+import hashlib, io, json, re, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 import numpy as np
 from PIL import Image
@@ -18,28 +18,10 @@ MODELS=("history","centroid","exemplar","exemplar_feedback")
 LEAD="exemplar_feedback"
 
 def parse_set(raw,letters):
-    if not isinstance(raw,str) or not raw.strip() or len(raw)>512:
-        raise ValueError("candidate set type")
-    s=raw.strip()
-    # Exact one-character alphabet tokens; delimiters have no identity meaning.
-    # Accept literal list/tuple/set of strings, or concatenated/delimited symbols.
-    vals=None
-    if s[0] in "[{(":
-        try:
-            v=ast.literal_eval(s)
-            if isinstance(v,(list,tuple,set)):
-                vals=list(v)
-        except (ValueError,SyntaxError): pass
-        if vals is None:
-            if s[-1]!={"[":"]","{":"}","(":")"}[s[0]]: raise ValueError("unmatched set delimiter")
-            s=s[1:-1]
-    if vals is None:
-        if not re.fullmatch(r"["+letters+r"\s,;|'\"]+",s):
-            raise ValueError("unverified candidate-set grammar")
-        vals=[v for v in s if v in letters]
-    if (not vals or any(not isinstance(v,str) or len(v)!=1 or v not in letters for v in vals)
-            or len(set(vals))!=len(vals)):
-        raise ValueError("invalid candidate members")
+    if not isinstance(raw,str) or not re.fullmatch(r"["+letters+r"](?:_["+letters+r"])*",raw):
+        raise ValueError("unverified candidate-set grammar")
+    vals=raw.split("_")
+    if len(set(vals))!=len(vals): raise ValueError("duplicate candidate member")
     out=np.zeros(K,dtype=bool)
     out[[letters.index(v) for v in vals]]=True
     return out

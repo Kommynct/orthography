@@ -1,0 +1,79 @@
+name: Human-aligned sensory and partial evidence (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/human-aligned-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-human-aligned-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[human-aligned]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh explicit request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/human-aligned-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='development-only' and req['protected']=='never_read'
+          assert re.fullmatch(r'human-aligned-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/human-aligned')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install pinned CPU environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/ambiguity-env"
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock -r experiments/canonical-skeleton/ambiguity-parquet.lock
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip check
+      - name: Test and archive source-only evidence
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          py="$RUNNER_TEMP/ambiguity-env/bin/python"
+          "$py" -m unittest test_ambiguity_lineage test_soft_digits_transfer test_attention_partial test_learned_ambiguity -v
+          id=$(python3 -c 'import json;print(json.load(open("human-aligned-request.json"))["id"])')
+          out="results/human-aligned/$id"
+          mkdir -p "$out/learned" "$out/attention"
+          lstatus=0
+          astatus=0
+          "$py" learned_ambiguity.py "$out/learned/results.json" || lstatus=$?
+          if test "$lstatus" -ne 0; then printf '{"status":"FAILED","protected_outcomes_read":false}\n' > "$out/learned/failure.json"; fi
+          "$py" attention_partial.py "$out/attention/results.json" || astatus=$?
+          if test "$astatus" -ne 0; then printf '{"status":"FAILED","protected_outcomes_read":false}\n' > "$out/attention/failure.json"; fi
+          printf '{"learned_exit":%s,"attention_exit":%s,"protected_outcomes_read":false}\n' "$lstatus" "$astatus" > "$out/status.json"
+          sha256sum "$out"/*.json "$out"/*/*.json
+          status=0
+          if test "$lstatus" -ne 0 || test "$astatus" -ne 0; then status=1; fi
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive learned ambiguity and repaired partial-evidence results'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$status"
