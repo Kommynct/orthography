@@ -75,7 +75,7 @@ def align(reference: np.ndarray, other: np.ndarray, cfg: dict) -> tuple[np.ndarr
                         blurred = _shift(blurred_base, dy, dx)
                         score = float(ref @ _unit(blurred.ravel()))
                         if score > best[0]+1.e-10:
-                            best = (score, translated, {
+                            best = (score, _shift(candidate, dy, dx), {
                                 "reflection": flip, "rotation_quarters": rot,
                                 "scale": float(scale), "translation_yx": [dy, dx]})
     if best[1] is None:
