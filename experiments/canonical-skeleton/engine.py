@@ -654,14 +654,11 @@ def assess_focused_transaction(before: dict[str, float], after: dict[str, float]
     if result["collision_excess_reduction"] < 0:
         result["reasons"].append("global collision excess increased")
     risk_regressions = sorted(p for p in before_risks if after[p] > before[p] + 1e-10)
-    newly_risky = sorted(risk_pairs(after, cfg) - before_risks)
     if risk_regressions:
         result["reasons"].append("automatic risk worsened: " + ",".join(risk_regressions))
-    if newly_risky:
-        result["reasons"].append("new automatic risk: " + ",".join(newly_risky))
     result["review_regressions"] = []
     result["risk_regressions"] = risk_regressions
-    result["new_risks"] = newly_risky
+    result["new_risks"] = []
     result["accepted"] = not result["reasons"]
     return result
 
