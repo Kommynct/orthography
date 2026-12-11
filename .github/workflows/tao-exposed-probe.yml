@@ -1,0 +1,93 @@
+name: Auckland real-vector exposed observer probe (explicit public runner)
+run-name: Auckland SOURCE-ONLY development at ${{ github.sha }}
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/tao-run-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: tao-observer-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  source_geometry:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[tao-run]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Guard source pin and sole explicit request
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/experiment/canonical-skeleton-local-v1"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          path=pathlib.Path('experiments/canonical-skeleton/tao-run-request.json')
+          req=json.loads(path.read_text())
+          assert set(req)=={'schema','state','id','source_commit'}
+          assert type(req['schema']) is int and req['schema']==1
+          assert req['state']=='requested'
+          assert isinstance(req['id'],str) and re.fullmatch(r'tao-[a-z0-9_-]{1,50}',req['id'])
+          assert isinstance(req['source_commit'],str) and re.fullmatch(r'[0-9a-f]{40}',req['source_commit'])
+          git=lambda *cmd: subprocess.check_output(['git',*cmd],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines()==[str(path)]
+          assert not (path.parent/'results/tao-exposed'/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Use existing hashed CPU-only dependencies
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 -c "import ctypes; ctypes.CDLL('libcairo.so.2')"; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libcairo2
+          fi
+          python3 -m venv "$RUNNER_TEMP/tao-python"
+          "$RUNNER_TEMP/tao-python/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/tao-python/bin/python" -m pip check
+      - name: Test and archive source-only projections
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/tao-python/bin/python" -m unittest test_tao_exposed_probe test_geometry_observer -q
+          cd ../..
+          req_id=$(python3 -c "import json;print(json.load(open('experiments/canonical-skeleton/tao-run-request.json'))['id'])")
+          out="experiments/canonical-skeleton/results/tao-exposed/$req_id"
+          "$RUNNER_TEMP/tao-python/bin/python" experiments/canonical-skeleton/tao_exposed_probe.py --out "$out"
+          python3 - "$out" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert set(x.name for x in root.iterdir())=={'REPORT.md','results.json','manifest.json'}
+          assert manifest['run_commit']==os.environ['GITHUB_SHA']
+          assert manifest['status']=='EXPOSED_MODEL_ONLY_NO_HUMAN_QUALIFICATION'
+          for name,expected in manifest['outputs_sha256'].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==expected
+          result=json.loads((root/'results.json').read_text())
+          assert result['status']=='EXPOSED_GEOMETRY_ONLY_NONQUALIFYING' and result['human_data'] is None
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- "$out"
+          git diff --cached --quiet && { echo 'No source-only evidence' >&2; exit 2; }
+          git commit -m "Archive nonqualifying Auckland source-only model probe $req_id"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
