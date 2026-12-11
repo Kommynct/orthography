@@ -5,6 +5,12 @@
 
 **Isolation:** This experiment does not modify or qualify the accepted `Kommynct/orthography` research inventory. The research `AGENTS.md`, `PROJECT_STATE.md`, `docs/CONTRACT.md`, `ci/research_state.json`, `ci/protocols/acceptance-v1.json`, reserves, and negative fixtures remain authoritative for the main project. The owner separately authorized *this isolated branch* to develop generator code without lifting the main Phase186 stop.
 
+## Current measured result (2026-12-11)
+
+**Development infrastructure is verified; an improved orthography is NOT available.** Latest public GitHub Actions smoke `smoke-coupled-20261211-01` passed 113 tests (run `48694033460`). The latest bounded atomic two-glyph optimization `opt-coupled-20261211-01` (run `48694449937`) archived all eight scored trial outcomes at evidence commit `bc29b3aed07798a43ef8da390a35c95f034ba343` and accepted **zero changes**. The output chart is the unchanged T021 experimental baseline. Negative results and red Actions for status `no_improvement` are intentional, nonqualifying evidence, not permission to relax safeguards.
+
+Identity-blind score/rank and 14/18/24px minimum-description skeleton comparisons, structural feature correspondence, line-search contour edits, coupled two-glyph collision compensation, exhaustive 1,296-neighbor contextual raster diagnostics, read-only mapping/width analysis and independent-human-evidence preflight are implemented in their focused modules. These are **uncalibrated proxies**; no new fully learned alphabet or human-confusion observer has passed qualification. Do not initiate blind new runs of unchanged optimizer, synthesize into the protected main branch, claim text-reading superiority, or inspect frozen reserves. The live exact evidence, unresolved algorithmic conflicts, cloud run protocol and next decision are in [HANDOFF.md](HANDOFF.md).
+
 ## Verified source
 
 - `baseline/T021_G6_original.svg.gz`: exact SVG from the originally attached `T021_O10_circular_contour_study(1).zip`, `T021_G6.svg`.
