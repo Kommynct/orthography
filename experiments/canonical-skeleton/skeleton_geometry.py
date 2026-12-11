@@ -299,7 +299,9 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
         path_length=np.insert(np.cumsum(np.linalg.norm(
             np.diff(all_points,axis=0),axis=1)),0,0)
         local_terminal_span=min(terminal_span,.28*path_length[-1])
-        strict=max(1.4,.55*max_deviation)
+        # Raster centerlines can shift by one cell relative to fitted curves.
+        # Retain an observer-scale fit bound, with quantization allowance.
+        strict=max(1.4,.85*max_deviation+.75)
         for segment in fitted:
             piece=description_models.rasterize(chain,[segment],source.shape)
             section=chain[segment.start:segment.end+1]
@@ -309,6 +311,7 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
             source_distance=ndi.distance_transform_edt(~piece)
             output_distance=ndi.distance_transform_edt(~mask)
             accepted=True
+            rejection=None
             for index,(y,x) in enumerate(section):
                 full=index+segment.start
                 is_terminal=((end0 and path_length[full]<=local_terminal_span)
@@ -316,6 +319,7 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                 limit=max(max_deviation,terminal_tolerance)+.75 if is_terminal else strict
                 if source_distance[y,x]>limit:
                     accepted=False
+                    rejection=f"source-to-model {source_distance[y,x]:.3f}>{limit:.3f} at {index}"
                     break
             if accepted:
                 ys,xs=np.nonzero(piece)
@@ -324,16 +328,18 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                                         x-all_points[0,1])<=local_terminal_span)
                                    or (end1 and np.hypot(y-all_points[-1,0],
                                                          x-all_points[-1,1])<=local_terminal_span))
-                    if output_distance[y,x]>(max(max_deviation,terminal_tolerance)+.75 if near_terminal else strict):
+                    bound=max(max_deviation,terminal_tolerance)+.75 if near_terminal else strict
+                    if output_distance[y,x]>bound:
                         accepted=False
+                        rejection=f"model-to-source {output_distance[y,x]:.3f}>{bound:.3f} at {(int(y),int(x))}"
                         break
             if model_trace is not None:
                 chain_trace["steps"].append({"kind":segment.kind,
                     "start":segment.start,"end":segment.end,
                     "cost":round(float(segment.cost),4),
                     "fit_error":round(float(segment.max_error),3),
-                    "accepted":accepted,"source_ink":len(section),
-                    "model_ink":int(piece.sum())})
+                    "accepted":accepted,"rejection":rejection,
+                    "source_ink":len(section),"model_ink":int(piece.sum())})
             if accepted:
                 output |= piece
             else:
@@ -366,7 +372,7 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                 protected[point]=False
     forward_distance=ndi.distance_transform_edt(~output)
     backward_distance=ndi.distance_transform_edt(~source)
-    strict_limit=max(1.4,0.55*max_deviation)
+    strict_limit=max(1.4,0.85*max_deviation+.75)
     output_protected=output.copy()
     yy,xx=np.ogrid[:output.shape[0],:output.shape[1]]
     for chain in chains:
