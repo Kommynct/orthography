@@ -157,6 +157,31 @@ class MinimumDescriptionTests(unittest.TestCase):
                         f"broad terminal-to-terminal arc collapsed into lines: {models}")
 
 
+    def test_broad_quarter_arc_retained_with_permissive_terminal_tolerance(self):
+        import description_models
+        angles=np.linspace(0,np.pi/2,39)
+        curve=np.stack((20+18*np.sin(angles),20+18*np.cos(angles)),axis=1)
+        chain=[tuple(np.rint(p).astype(int)) for p in curve]
+        steps=description_models.describe_chain(
+            chain,True,False,max_deviation=4.5,max_terminal_move=3.,
+            terminal_run=23.,terminal_tolerance=10.)
+        self.assertTrue(any(s.kind=="quadratic" for s in steps),
+                        f"quarter circle polygonized: {steps}")
+
+    def test_real_three_branch_cup_remains_curved_at_14px(self):
+        import engine
+        baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        glyph=engine.groups(baseline)['q']
+        trace=[]
+        engine.observer_skeleton_stages(
+            engine.render(glyph,C['analysis_px']),C,model_traces=trace)
+        curved=[step for chain in trace[0]['chains']
+                for step in chain['steps']
+                if step['accepted'] and step['kind']=='quadratic']
+        self.assertTrue(curved,
+                        f"three-branch rounded cup became straight fork: {trace[0]['chains']}")
+
+
     def test_junction_branch_tangent_is_not_rotated_into_an_angular_fork(self):
         import skeleton_geometry
         import description_models
