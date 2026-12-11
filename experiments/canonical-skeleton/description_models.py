@@ -128,8 +128,8 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
                    terminal_end: bool, max_deviation: float,
                    max_terminal_move: float, error_weight: float = 0.45,
                    curve_cost: float = 1.5,
-                   terminal_run: float = 0.0,
-                   terminal_tolerance: float = 0.0) -> list[Primitive]:
+                   terminal_run: float | None = None,
+                   terminal_tolerance: float | None = None) -> list[Primitive]:
     """DP over every segment/primitive, complexity first, bounded fit error.
 
     The curve candidate has 1 additional fitted control point; a line is
@@ -137,6 +137,14 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
     """
     if max_deviation<=0 or max_terminal_move<0 or curve_cost<=1:
         raise ValueError("invalid description length constraints")
+    # Unspecified ornament settings inherit the generic permitted endpoint
+    # mobility. Explicit zero still disables ornament removal.
+    if terminal_run is None:
+        terminal_run=4.0*max_terminal_move
+    if terminal_tolerance is None:
+        terminal_tolerance=max_terminal_move
+    if terminal_run<0 or terminal_tolerance<0:
+        raise ValueError("invalid terminal ornament limits")
     points=np.asarray(chain,dtype=np.float64)
     n=len(points)
     if n<2:
