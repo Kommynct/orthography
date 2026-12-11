@@ -2,6 +2,18 @@
 
 Updated 2026-12-11. Repo `Kommynct/orthography`, public branch `experiment/canonical-skeleton-local-v1`. This is a **separately authorized, isolated** generator experiment. No main-branch edits, no accepted font/inventory changes, no independent-reserve access, no research qualification, no owner computer, no paid/self-hosted runner. Phase186 human-confusion observer remains blocked.
 
+## Verified pseudo-Sloan data-readiness increment — 2026-12-11
+
+**Newest verified experiment:** `smoke-pseudofont-trials-20261211-02` Actions `48815444773`, **145 tests passed**, immutable 32-file result commit `2559197bc5f0644dffac1bc5988ea4b94537d72f`. The first retry with the same code passed 145 tests but its archival push was rejected because the branch moved concurrently; the second run was held branch-stable and archived successfully. All 630 pair baseline, 60 provisional high-risk pairs and accepted SVGs **unchanged**.
+
+**New implemented code:** `pseudo_sloan_adapter.py` and `test_pseudo_sloan_adapter.py` (synthetic fixtures only) validate an **already authorized, de-identified** six-way pseudo-Sloan `jsPsychHtmlButtonResponse` trial record from public `yeatmanlab/roar-mep`. Parse 0-based `data.response` through six ordered choices `KDPFGH`, cross-check `stimulusString`, `cueLocationIdx`, `correctResponse` and index, reject practice/Latin/generic-dot/invalid trials, and never copy raw `pid` or student/school fields. **No actual human response source was acquired or evaluated.** This converter does not invent predictions or qualify an observer.
+
+**Exact external public source pin:** [PSEUDOSLOAN_PUBLIC_SOURCE_PIN.json](PSEUDOSLOAN_PUBLIC_SOURCE_PIN.json) records upstream `yeatmanlab/roar-mep@34d10909676796ff14d9a55b5fa21fba45d8c889`, Git blob IDs for all six pseudo glyph SVGs, six published 2/4/6-character trial templates and the three relevant JS source files. Each was directly verified via GitHub. Git SHA-1 blob IDs are not SHA-256 file hashes; these are source-geometry metadata, not participant records. Deployed version and physical sizes have NOT been confirmed.
+
+**Authorized data request prepared but NOT sent:** [PSEUDOSLOAN_ACCESS_REQUEST.md](PSEUDOSLOAN_ACCESS_REQUEST.md) requests the minimal privacy-safe de-identified `reader × trial × target × actual chosen` export or per-reader directional 6x6 counts, with option/condition/version metadata. Publication lists Maha Ramamurthy as lead contact. The study's OSF `85h6e` anonymous API endpoints returned HTTP **401**, while the GitHub analysis files expose only participant-level aggregates. Historical MEP source uses `@bdelab/roar-firekit` `writeTrial` (Firebase); current ROAR Postgres docs do NOT prove the historical data's backend path. No outreach conducted and no restricted records obtained.
+
+**Gate remains BLOCKED:** A six-symbol briefly unfamiliar postcue task might help one observer generalization check if outcomes are ethically released and prescored, but does not supply several source-/reader-disjoint families or fully trained English reading. The frozen Phase186 observer qualification and synthesis stop remain unchanged; avoid blind geometry reoptimization, source leakage, reserve access or claiming completion.
+
 ## Online human glyph evidence search — 2026-12-11
 
 See [ONLINE_EVIDENCE_AUDIT_20261211.md](ONLINE_EVIDENCE_AUDIT_20261211.md) for the source-by-source audit, exact accessible archive links, inspected schemas, exposure and task mismatches.
