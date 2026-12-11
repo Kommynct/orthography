@@ -214,10 +214,10 @@ def main(output):
                 "parameter_median":np.median([f["parameters"] for f in m["fold_fits"]],axis=0).tolist()}
         compact["models"][name]=entry
     (output.parent/"summary.json").write_text(json.dumps(compact,indent=2,allow_nan=False)+"\n")
-    lines=["# RTNet crossed development evaluation — nonqualifying","",f"60 readers, {out[\"trial_count\"]} actual choices, {out[\"folds\"]} crossed folds. No protected outcomes; synthesis paused.","",
+    lines=["# RTNet crossed development evaluation — nonqualifying","",f"60 readers, {out['trial_count']} actual choices, {out['folds']} crossed folds. No protected outcomes; synthesis paused.","",
            "Full results SHA256: "+digest,"","| Model | Full NLL | Wrong NLL | Brier | Top10 recall | Worst pair abs. error | Max pair error |","|---|---:|---:|---:|---:|---:|---:|"]
     for name,m in compact["models"].items():
-        lines.append(f"| {name} | {m[\"full_nll\"]:.6f} | {m[\"wrong_nll\"]:.6f} | {m[\"brier\"]:.6f} | {m[\"top10_recall\"]:.3f} | {m[\"worst_observed_pair\"][\"abs_error\"]:.6f} | {m[\"max_pair_abs_error\"]:.6f} |")
+        lines.append(f"| {name} | {m['full_nll']:.6f} | {m['wrong_nll']:.6f} | {m['brier']:.6f} | {m['top10_recall']:.3f} | {m['worst_observed_pair']['abs_error']:.6f} | {m['max_pair_abs_error']:.6f} |")
     lines.extend(["","Fixed lead success: "+str(out["lead_comparison"]["development_success"]),"",
                   "All fit diagnostics, directed risks and condition results in summary.json/results.json. Familiar digits; no independent qualification."])
     (output.parent/"REPORT.md").write_text("\n".join(lines)+"\n")
