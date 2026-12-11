@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import cloud_request
+import consensus
 import engine
 
 HERE = Path(__file__).resolve().parent
@@ -55,12 +56,16 @@ def chart(tree: ET.ElementTree, output: Path) -> None:
 
 
 def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
-                              focus: bool = False, raw: bool = False) -> None:
+                              focus: bool = False, raw: bool = False,
+                              precomputed: dict | None = None) -> None:
     """Plot original or minimized skeletons with identical identity/size/layout."""
     names = ("m", "0", "c", "7") if focus else tuple(CHARS)
     glyphs = engine.groups(tree)
     masks = {}
     for name in names:
+        if precomputed is not None:
+            masks[name]=precomputed[name]
+            continue
         image=engine.render(glyphs[name],cfg["analysis_px"])
         if raw:
             masks[name]=[before for before,_ in engine.observer_skeleton_stages(image,cfg)]
@@ -252,9 +257,13 @@ def main(argv: list[str] | None = None) -> int:
     chart(tree,output/"chart.svg")
     canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
     canonical_skeleton_figure(tree,cfg,output/"raw_optical_skeletons.png",raw=True)
+    shared_masks,shared_info=consensus.inventory(tree,cfg)
+    canonical_skeleton_figure(tree,cfg,output/"consensus_skeletons.png",
+                              precomputed=shared_masks)
     u_traces=[]
     details=skeleton_stage_diagnostic(tree,cfg,output/"u_skeleton_stages.png","u",u_traces)
     details["model_traces"]=u_traces
+    details["cross_view_consensus"]=shared_info
     (output/"skeleton_diagnostics.json").write_text(json.dumps(details,indent=2)+"\n")
     cup_traces=[]
     cup_details=skeleton_stage_diagnostic(tree,cfg,output/"q_skeleton_stages.png",
