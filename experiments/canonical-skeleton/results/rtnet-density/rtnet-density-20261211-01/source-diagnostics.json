@@ -1,0 +1,1566 @@
+{
+  "status": "SOURCE_DIAGNOSTICS_ONLY",
+  "protected_outcomes_read": false,
+  "physical": {
+    "sources": {
+      "behavior": {
+        "bytes": 4070306,
+        "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+      },
+      "images": {
+        "bytes": 56891868,
+        "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+      },
+      "test_images": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-images-idx3-ubyte.gz",
+        "md5": "9fb629c4189551a2d022fa330f9573f3",
+        "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+        "bytes": 1648877
+      },
+      "test_labels": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-labels-idx1-ubyte.gz",
+        "md5": "ec29112dd5afa0611ce80d1b7f02629c",
+        "sha256": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+        "bytes": 4542
+      }
+    },
+    "conditions": {
+      "difficult_accuracy_focus": {
+        "0": {
+          "slope_quantiles": [
+            0.07903175079076463,
+            0.10501863485500088,
+            0.1104538454330993,
+            0.11679613461921393,
+            0.14329311781683698
+          ],
+          "slope_over_headroom_quantiles": [
+            0.6717698817214992,
+            0.8769316120036091,
+            0.935189858324661,
+            0.9743632734122507,
+            1.1790660276333158
+          ],
+          "residual_rms_mean": 0.2545102764790751,
+          "headroom_model_rms_mean": 0.25454594705556555,
+          "residual_sd_over_background_mean": 1.0010153235454782,
+          "residual_signal_correlation_mean": -0.0022919160132246763,
+          "observed_center_saturation_fraction": 0.0002610071806500378,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8784313725490196,
+              0.43699276194852943,
+              0.2526305363916195,
+              0.2869512234479465,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.4390336100260417,
+              0.25353757377047137,
+              0.28829616430118676,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.44014830346200984,
+              0.25393874572635955,
+              0.2886868470798385,
+              0.0
+            ],
+            [
+              0.0,
+              0.8823529411764706,
+              0.44157547296262256,
+              0.25464662890272094,
+              0.2890813936368577,
+              0.0
+            ],
+            [
+              0.0,
+              0.8980392156862745,
+              0.44875124463848043,
+              0.25809620593689303,
+              0.29040615204439785,
+              0.0
+            ]
+          ]
+        },
+        "1": {
+          "slope_quantiles": [
+            0.0819189167061938,
+            0.11364466557126598,
+            0.12108013249775662,
+            0.1270098130566739,
+            0.1512341026325518
+          ],
+          "slope_over_headroom_quantiles": [
+            0.6963107920026472,
+            0.9471371952662092,
+            1.002836598275263,
+            1.0640847773453168,
+            1.2916373465576059
+          ],
+          "residual_rms_mean": 0.2543635829317206,
+          "headroom_model_rms_mean": 0.25438389691443125,
+          "residual_sd_over_background_mean": 1.000453086671357,
+          "residual_signal_correlation_mean": -0.00047347648797284867,
+          "observed_center_saturation_fraction": 0.0002610071806500378,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8784313725490196,
+              0.43699276194852943,
+              0.2526305363916195,
+              0.2869512234479465,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.4390336100260417,
+              0.25353757377047137,
+              0.28829616430118676,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.44014830346200984,
+              0.25393874572635955,
+              0.2886868470798385,
+              0.0
+            ],
+            [
+              0.0,
+              0.8823529411764706,
+              0.44157547296262256,
+              0.25464662890272094,
+              0.2890813936368577,
+              0.0
+            ],
+            [
+              0.0,
+              0.8980392156862745,
+              0.44875124463848043,
+              0.25809620593689303,
+              0.29040615204439785,
+              0.0
+            ]
+          ]
+        },
+        "3": {
+          "slope_quantiles": [
+            0.08117229726588883,
+            0.11078004567991726,
+            0.1166014929350134,
+            0.12323633464815852,
+            0.14875454607358757
+          ],
+          "slope_over_headroom_quantiles": [
+            0.6899645267600549,
+            0.9211037202896222,
+            0.9767946509655359,
+            1.0305034005982823,
+            1.2402523111298303
+          ],
+          "residual_rms_mean": 0.25436884368275875,
+          "headroom_model_rms_mean": 0.2543911872585356,
+          "residual_sd_over_background_mean": 1.0004714056942239,
+          "residual_signal_correlation_mean": -0.0010045169546584814,
+          "observed_center_saturation_fraction": 0.0002610071806500378,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8784313725490196,
+              0.43699276194852943,
+              0.2526305363916195,
+              0.2869512234479465,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.4390336100260417,
+              0.25353757377047137,
+              0.28829616430118676,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.44014830346200984,
+              0.25393874572635955,
+              0.2886868470798385,
+              0.0
+            ],
+            [
+              0.0,
+              0.8823529411764706,
+              0.44157547296262256,
+              0.25464662890272094,
+              0.2890813936368577,
+              0.0
+            ],
+            [
+              0.0,
+              0.8980392156862745,
+              0.44875124463848043,
+              0.25809620593689303,
+              0.29040615204439785,
+              0.0
+            ]
+          ]
+        }
+      },
+      "difficult_speed_focus": {
+        "0": {
+          "slope_quantiles": [
+            0.08157210078603151,
+            0.104931592777711,
+            0.11292804821328216,
+            0.11876715068052528,
+            0.13734675204727018
+          ],
+          "slope_over_headroom_quantiles": [
+            0.6967899530772018,
+            0.8828734613190976,
+            0.9343965939085415,
+            0.9827883523252422,
+            1.235010196458327
+          ],
+          "residual_rms_mean": 0.2545185093083304,
+          "headroom_model_rms_mean": 0.25455475452212667,
+          "residual_sd_over_background_mean": 1.0011966634083198,
+          "residual_signal_correlation_mean": -0.0020744734517478807,
+          "observed_center_saturation_fraction": 0.00028462773998488286,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8784313725490196,
+              0.43586741727941175,
+              0.2525581377574735,
+              0.2871148318799827,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.4389136460248162,
+              0.2535276195715344,
+              0.28839676519338525,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.43998946844362746,
+              0.25408970001563713,
+              0.28889648329229717,
+              0.0
+            ],
+            [
+              0.0,
+              0.8823529411764706,
+              0.4412317373238358,
+              0.25457303966963385,
+              0.28925673508251804,
+              0.0
+            ],
+            [
+              0.0,
+              0.8941176470588236,
+              0.44847129672181374,
+              0.25816580453907917,
+              0.2908986005414233,
+              0.0
+            ]
+          ]
+        },
+        "1": {
+          "slope_quantiles": [
+            0.08885285519806103,
+            0.11359155502178803,
+            0.1208736691109806,
+            0.12728585727402714,
+            0.14853668854905186
+          ],
+          "slope_over_headroom_quantiles": [
+            0.7576840749313919,
+            0.9565237776198262,
+            0.9996641528113079,
+            1.0533985534868844,
+            1.3663039802933623
+          ],
+          "residual_rms_mean": 0.25437278014958287,
+          "headroom_model_rms_mean": 0.2543924457059038,
+          "residual_sd_over_background_mean": 1.0006370694840747,
+          "residual_signal_correlation_mean": -0.0001883461579825878,
+          "observed_center_saturation_fraction": 0.00028462773998488286,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8784313725490196,
+              0.43586741727941175,
+              0.2525581377574735,
+              0.2871148318799827,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.4389136460248162,
+              0.2535276195715344,
+              0.28839676519338525,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.43998946844362746,
+              0.25408970001563713,
+              0.28889648329229717,
+              0.0
+            ],
+            [
+              0.0,
+              0.8823529411764706,
+              0.4412317373238358,
+              0.25457303966963385,
+              0.28925673508251804,
+              0.0
+            ],
+            [
+              0.0,
+              0.8941176470588236,
+              0.44847129672181374,
+              0.25816580453907917,
+              0.2908986005414233,
+              0.0
+            ]
+          ]
+        },
+        "3": {
+          "slope_quantiles": [
+            0.08777725808118204,
+            0.11022812235605876,
+            0.11806985954690692,
+            0.12349348462010012,
+            0.13901500794869692
+          ],
+          "slope_over_headroom_quantiles": [
+            0.728457339194644,
+            0.9254142300563908,
+            0.9790296253187856,
+            1.0228836461232778,
+            1.3027069838792487
+          ],
+          "residual_rms_mean": 0.25438392093744994,
+          "headroom_model_rms_mean": 0.2544053035884951,
+          "residual_sd_over_background_mean": 1.0006783366304766,
+          "residual_signal_correlation_mean": -0.0007586589476543393,
+          "observed_center_saturation_fraction": 0.00028462773998488286,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8784313725490196,
+              0.43586741727941175,
+              0.2525581377574735,
+              0.2871148318799827,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.4389136460248162,
+              0.2535276195715344,
+              0.28839676519338525,
+              0.0
+            ],
+            [
+              0.0,
+              0.8784313725490196,
+              0.43998946844362746,
+              0.25408970001563713,
+              0.28889648329229717,
+              0.0
+            ],
+            [
+              0.0,
+              0.8823529411764706,
+              0.4412317373238358,
+              0.25457303966963385,
+              0.28925673508251804,
+              0.0
+            ],
+            [
+              0.0,
+              0.8941176470588236,
+              0.44847129672181374,
+              0.25816580453907917,
+              0.2908986005414233,
+              0.0
+            ]
+          ]
+        }
+      },
+      "easy_accuracy_focus": {
+        "0": {
+          "slope_quantiles": [
+            0.1397582028156311,
+            0.15885093916542348,
+            0.16667106941035342,
+            0.1737012598920477,
+            0.19190792572209212
+          ],
+          "slope_over_headroom_quantiles": [
+            0.7837384319343915,
+            0.8875201905743623,
+            0.93383696307288,
+            0.9695678627873061,
+            1.0869167652066438
+          ],
+          "residual_rms_mean": 0.2381204088724136,
+          "headroom_model_rms_mean": 0.23817413616793554,
+          "residual_sd_over_background_mean": 1.0050868031183113,
+          "residual_signal_correlation_mean": -0.0033881981951721335,
+          "observed_center_saturation_fraction": 0.0002928949357520786,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8196078431372549,
+              0.40725758272058826,
+              0.23519305905473456,
+              0.2869580385596044,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.40921334060968134,
+              0.23620224866911743,
+              0.2879901891539628,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.41031063304227944,
+              0.2366957240906438,
+              0.288482828557148,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4111502374387255,
+              0.23731843450386433,
+              0.28902544020714044,
+              0.0
+            ],
+            [
+              0.0,
+              0.8352941176470589,
+              0.4198568665747549,
+              0.24120538419189982,
+              0.2903108313844046,
+              0.0
+            ]
+          ]
+        },
+        "1": {
+          "slope_quantiles": [
+            0.15898278036480734,
+            0.17414771234157736,
+            0.17975134724144992,
+            0.1861125819601195,
+            0.20653461774725065
+          ],
+          "slope_over_headroom_quantiles": [
+            0.8892331213071911,
+            0.9683041399895326,
+            1.0018731495996822,
+            1.0428863658372665,
+            1.1602214413652132
+          ],
+          "residual_rms_mean": 0.2377656693842366,
+          "headroom_model_rms_mean": 0.23778301633824211,
+          "residual_sd_over_background_mean": 1.0036242429230127,
+          "residual_signal_correlation_mean": -0.00043402569062850013,
+          "observed_center_saturation_fraction": 0.0002928949357520786,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8196078431372549,
+              0.40725758272058826,
+              0.23519305905473456,
+              0.2869580385596044,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.40921334060968134,
+              0.23620224866911743,
+              0.2879901891539628,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.41031063304227944,
+              0.2366957240906438,
+              0.288482828557148,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4111502374387255,
+              0.23731843450386433,
+              0.28902544020714044,
+              0.0
+            ],
+            [
+              0.0,
+              0.8352941176470589,
+              0.4198568665747549,
+              0.24120538419189982,
+              0.2903108313844046,
+              0.0
+            ]
+          ]
+        },
+        "3": {
+          "slope_quantiles": [
+            0.15060203636317404,
+            0.1676854243770896,
+            0.17479304791612651,
+            0.18090039033633545,
+            0.20022756177649337
+          ],
+          "slope_over_headroom_quantiles": [
+            0.8598101604434675,
+            0.9350173606108703,
+            0.9721404787109735,
+            1.0132811488308904,
+            1.1346228500667954
+          ],
+          "residual_rms_mean": 0.23779112854679038,
+          "headroom_model_rms_mean": 0.237813931800905,
+          "residual_sd_over_background_mean": 1.0037269762276213,
+          "residual_signal_correlation_mean": -0.0013285125226000292,
+          "observed_center_saturation_fraction": 0.0002928949357520786,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8196078431372549,
+              0.40725758272058826,
+              0.23519305905473456,
+              0.2869580385596044,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.40921334060968134,
+              0.23620224866911743,
+              0.2879901891539628,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.41031063304227944,
+              0.2366957240906438,
+              0.288482828557148,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4111502374387255,
+              0.23731843450386433,
+              0.28902544020714044,
+              0.0
+            ],
+            [
+              0.0,
+              0.8352941176470589,
+              0.4198568665747549,
+              0.24120538419189982,
+              0.2903108313844046,
+              0.0
+            ]
+          ]
+        }
+      },
+      "easy_speed_focus": {
+        "0": {
+          "slope_quantiles": [
+            0.13423955288359904,
+            0.15659607911156756,
+            0.16563531140099674,
+            0.17454290708845804,
+            0.1935812704249865
+          ],
+          "slope_over_headroom_quantiles": [
+            0.7441540431590815,
+            0.8779536671206958,
+            0.9214579237038196,
+            0.9743355228051251,
+            1.073113564312425
+          ],
+          "residual_rms_mean": 0.23803156998179903,
+          "headroom_model_rms_mean": 0.23809191172252384,
+          "residual_sd_over_background_mean": 1.0044553971313457,
+          "residual_signal_correlation_mean": -0.0037769949299370177,
+          "observed_center_saturation_fraction": 0.0002763605442176871,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8196078431372549,
+              0.4065554151348039,
+              0.23548982653370854,
+              0.2873201232827544,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4091030943627451,
+              0.23618745198062882,
+              0.28807085295630563,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4098072246476716,
+              0.23678798169484847,
+              0.288428997670188,
+              0.0
+            ],
+            [
+              0.0,
+              0.8235294117647058,
+              0.4114621869255515,
+              0.23737291624072276,
+              0.28897616157430683,
+              0.0
+            ],
+            [
+              0.0,
+              0.8392156862745098,
+              0.42006960401348037,
+              0.2422639013295434,
+              0.29005597722042936,
+              0.0
+            ]
+          ]
+        },
+        "1": {
+          "slope_quantiles": [
+            0.15124638071266336,
+            0.17238186075119138,
+            0.17967748300024022,
+            0.1869829877187562,
+            0.2059860870294501
+          ],
+          "slope_over_headroom_quantiles": [
+            0.8385180427512378,
+            0.9634335870859758,
+            1.0013165940018482,
+            1.0423906815320143,
+            1.1593141363585748
+          ],
+          "residual_rms_mean": 0.23768445674153496,
+          "headroom_model_rms_mean": 0.23770412065255184,
+          "residual_sd_over_background_mean": 1.0030305753975959,
+          "residual_signal_correlation_mean": -0.0008487900801697532,
+          "observed_center_saturation_fraction": 0.0002763605442176871,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8196078431372549,
+              0.4065554151348039,
+              0.23548982653370854,
+              0.2873201232827544,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4091030943627451,
+              0.23618745198062882,
+              0.28807085295630563,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4098072246476716,
+              0.23678798169484847,
+              0.288428997670188,
+              0.0
+            ],
+            [
+              0.0,
+              0.8235294117647058,
+              0.4114621869255515,
+              0.23737291624072276,
+              0.28897616157430683,
+              0.0
+            ],
+            [
+              0.0,
+              0.8392156862745098,
+              0.42006960401348037,
+              0.2422639013295434,
+              0.29005597722042936,
+              0.0
+            ]
+          ]
+        },
+        "3": {
+          "slope_quantiles": [
+            0.14078391040770666,
+            0.16673584979226852,
+            0.1734141498844483,
+            0.18260027728642547,
+            0.20049236926529562
+          ],
+          "slope_over_headroom_quantiles": [
+            0.7804325468253303,
+            0.9350357269668625,
+            0.9682478366995853,
+            1.0170630048761693,
+            1.1114250904923995
+          ],
+          "residual_rms_mean": 0.23770617711821748,
+          "headroom_model_rms_mean": 0.23773285784458367,
+          "residual_sd_over_background_mean": 1.0031151818556119,
+          "residual_signal_correlation_mean": -0.00173074767315723,
+          "observed_center_saturation_fraction": 0.0002763605442176871,
+          "background_quantiles": [
+            [
+              0.0,
+              0.8196078431372549,
+              0.4065554151348039,
+              0.23548982653370854,
+              0.2873201232827544,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4091030943627451,
+              0.23618745198062882,
+              0.28807085295630563,
+              0.0
+            ],
+            [
+              0.0,
+              0.8196078431372549,
+              0.4098072246476716,
+              0.23678798169484847,
+              0.288428997670188,
+              0.0
+            ],
+            [
+              0.0,
+              0.8235294117647058,
+              0.4114621869255515,
+              0.23737291624072276,
+              0.28897616157430683,
+              0.0
+            ],
+            [
+              0.0,
+              0.8392156862745098,
+              0.42006960401348037,
+              0.2422639013295434,
+              0.29005597722042936,
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    "test_images_diagnostic_only": true,
+    "participant_responses_decoded": false,
+    "background_columns": [
+      "low",
+      "high",
+      "mean",
+      "std",
+      "sd_over_span",
+      "saturated_fraction"
+    ]
+  },
+  "word_superiority_crowding": {
+    "sources": {
+      "stimulus_code": {
+        "bytes": 29422,
+        "sha256": "c966c88fe5c0f47a1a81b64c5d857af24f0c5f51f90601b82804ba0cc0380ff0"
+      },
+      "included_archive": {
+        "bytes": 154120,
+        "sha256": "395211f9099a5b3cc89353bc67054c4a3e7ecefd22073a12eb9e78533029df5c"
+      },
+      "single_letter_workbook": {
+        "bytes": 14434,
+        "sha256": "3e9847c54850a8a8740f7b30f71e439deb0aaea4f077ad2c346185904c7b1aa8"
+      }
+    },
+    "participant_responses_decoded": false,
+    "zip_members_opened": false,
+    "code_lines": 996,
+    "source_code_matches": [
+      {
+        "line": 12,
+        "code": "int font_pointer=0, font_size=85, test_trial=0;"
+      },
+      {
+        "line": 13,
+        "code": "int sep_num=0, nonword_form=0, vert=-14, eye_movement;"
+      },
+      {
+        "line": 14,
+        "code": "int old_version, old_the_word, old_wordtype, old_side;"
+      },
+      {
+        "line": 15,
+        "code": "int wordtype=0; // word=0, nonword=1, single=2"
+      },
+      {
+        "line": 16,
+        "code": "int version=0;  // word1=0, word2=1"
+      },
+      {
+        "line": 17,
+        "code": "int the_word=0;  // which word to use"
+      },
+      {
+        "line": 19,
+        "code": "short fontnumber;"
+      },
+      {
+        "line": 20,
+        "code": "char Word[96][5] = \t\t  { 'A','X','I','E','S',"
+      },
+      {
+        "line": 117,
+        "code": "char *Font_name[] = {\"Courier\",\"Geneva\",\"Helvetica\",\"Arial\",\"Monaco\",\"Arial Black\",\"Palatino\",\"Trebuchet MS\",\"Verdana\"};"
+      },
+      {
+        "line": 118,
+        "code": "const unsigned char *Font_name_CUC[] = {\"\\pCourier\",\"\\pGeneva\",\"\\pHelvetica\",\"\\pArial\",\"\\pMonaco\",\"\\pArial Black\",\"\\pPalatino\",\"\\pTrebuchet MS\",\"\\pVerdana\"};"
+      },
+      {
+        "line": 120,
+        "code": "char *Versions[] = {\"Word 1\",\"Word 2\"};"
+      },
+      {
+        "line": 121,
+        "code": "char *WordTypes[] = {\"Word\",\"NonWord\",\"Single\"};"
+      },
+      {
+        "line": 128,
+        "code": "2 word types: word vs nonword  -- run in separate sessions"
+      },
+      {
+        "line": 130,
+        "code": "2 versions: word1, word2"
+      },
+      {
+        "line": 134,
+        "code": "all words are different (96 words)"
+      },
+      {
+        "line": 135,
+        "code": "each word is made into a non-word for the same separation and version"
+      },
+      {
+        "line": 136,
+        "code": "resp[][][][][4] records response letter, correct or not"
+      },
+      {
+        "line": 137,
+        "code": "trial_lists hold the values of word#, separation, wordversion, side"
+      },
+      {
+        "line": 141,
+        "code": "char group[1]; // each group starts the assignment of words to trial order at the next word, 16 groups to counterbalance all"
+      },
+      {
+        "line": 142,
+        "code": "int group_num, key='\\0', wait_for_response=0;"
+      },
+      {
+        "line": 143,
+        "code": "int exper=0, response='\\0';"
+      },
+      {
+        "line": 145,
+        "code": "int trial_list[240][4]; // randomly order trial parameters: word, separation, version (word1 vs 2), side"
+      },
+      {
+        "line": 149,
+        "code": "int resp[4][2][2][6][3]; // sep, word1.2 (version), side, rep number, responses: correct or not, word, response letter "
+      },
+      {
+        "line": 154,
+        "code": "28 round response frame"
+      },
+      {
+        "line": 155,
+        "code": "30 red line pointing at target letter"
+      },
+      {
+        "line": 157,
+        "code": "32 the test letters"
+      },
+      {
+        "line": 159,
+        "code": "34 letters in response circle"
+      },
+      {
+        "line": 185,
+        "code": "\t// draw the red  markers aligned to the center test letter"
+      },
+      {
+        "line": 201,
+        "code": "\t// draw the 4 test letters"
+      },
+      {
+        "line": 203,
+        "code": "\tfor (i = 0;i<4;i++)  // if non-word, shuffle positions"
+      },
+      {
+        "line": 207,
+        "code": "\t\tTextFont(fontnumber/*font*/);"
+      },
+      {
+        "line": 208,
+        "code": "\t\tTextSize(font_size);"
+      },
+      {
+        "line": 209,
+        "code": "\t\tarect.left = x - font_size/3;"
+      },
+      {
+        "line": 210,
+        "code": "\t\tarect.right = x + font_size/3;"
+      },
+      {
+        "line": 211,
+        "code": "\t\tarect.top = y - font_size/2;"
+      },
+      {
+        "line": 212,
+        "code": "\t\tarect.bottom = y + font_size/2;"
+      },
+      {
+        "line": 213,
+        "code": "\t\tif (wordtype==0) // word trials"
+      },
+      {
+        "line": 215,
+        "code": "\t\t\tif (i<2) the_char = Word[the_word][i];"
+      },
+      {
+        "line": 216,
+        "code": "\t\t\tif ((i==2)&&(version==0)) the_char = Word[the_word][2];"
+      },
+      {
+        "line": 217,
+        "code": "\t\t\tif ((i==2)&&(version==1)) the_char = Word[the_word][3];"
+      },
+      {
+        "line": 218,
+        "code": "\t\t\tif (i==3) the_char = Word[the_word][4];"
+      },
+      {
+        "line": 220,
+        "code": "\t\tif (wordtype==1) // nonword trials"
+      },
+      {
+        "line": 222,
+        "code": "\t\t\tif (i==0) the_char = Word[the_word][4];"
+      },
+      {
+        "line": 223,
+        "code": "\t\t\tif ((i==1)&&(nonword_form==0)) the_char = Word[the_word][0];"
+      },
+      {
+        "line": 224,
+        "code": "\t\t\tif ((i==1)&&(nonword_form==1)) the_char = Word[the_word][1];"
+      },
+      {
+        "line": 225,
+        "code": "\t\t\tif ((i==2)&&(version==0)) the_char = Word[the_word][2];"
+      },
+      {
+        "line": 226,
+        "code": "\t\t\tif ((i==2)&&(version==1)) the_char = Word[the_word][3];"
+      },
+      {
+        "line": 227,
+        "code": "\t\t\tif ((i==3)&&(nonword_form==0)) the_char = Word[the_word][1];"
+      },
+      {
+        "line": 228,
+        "code": "\t\t\tif ((i==3)&&(nonword_form==1)) the_char = Word[the_word][0];"
+      },
+      {
+        "line": 230,
+        "code": "\t\tif (wordtype==2) // single letter trials"
+      },
+      {
+        "line": 232,
+        "code": "\t\t\tif ((i==2)&&(version==0)) the_char = Word[the_word][2];"
+      },
+      {
+        "line": 233,
+        "code": "\t\t\tif ((i==2)&&(version==1)) the_char = Word[the_word][3];"
+      },
+      {
+        "line": 235,
+        "code": "\t\tif ((wordtype<2)||(i==2)) // post the letters except for single letter condition, then just the target letter"
+      },
+      {
+        "line": 240,
+        "code": "\t\t\tMoveTo(x-CharWidth(the_char)/2,y+font_size/3);"
+      },
+      {
+        "line": 271,
+        "code": "\tprintf(\"\\n   4 Letter  WSE and Crowding  Experiment\\n\\n\");"
+      },
+      {
+        "line": 282,
+        "code": "\tprintf(\"Font %s, font size %2d, vertical shift of letters %d\\n\", Font_name[font_pointer],font_size, vert);"
+      },
+      {
+        "line": 284,
+        "code": "\tprintf(\"Letter lum %d, background %d, marker bars %s\\n\", let_lum, background, Show_lines[show_line]);"
+      },
+      {
+        "line": 285,
+        "code": "\tprintf(\"Nonword format %s, background %d\\n\", Forms[nonword_form], background);"
+      },
+      {
+        "line": 286,
+        "code": "\tprintf(\"Pretest delay %4.0f, test duration %4.0f, response delay %4.0f\\n\\n\", start_dur, test_dur, wait_resp_dur);"
+      },
+      {
+        "line": 289,
+        "code": "\tif (wordtype<2) printf(\"This session is for %s trials only\\n\", WordTypes[wordtype]);"
+      },
+      {
+        "line": 290,
+        "code": "\telse printf(\"This session is for Single Letter trials only\\n\");"
+      },
+      {
+        "line": 292,
+        "code": "\tif (wordtype<2) separations = 4;"
+      },
+      {
+        "line": 297,
+        "code": "\t\t\tfor (j=0;j<2;j++)  //  word 1 vs word 2"
+      },
+      {
+        "line": 304,
+        "code": "\t\t\t\tif (wordtype<2) seps = mn_sep + k*(mx_sep-mn_sep)/3.;"
+      },
+      {
+        "line": 321,
+        "code": "/* accept letter and record response  */"
+      },
+      {
+        "line": 322,
+        "code": "static int record_response(void)"
+      },
+      {
+        "line": 325,
+        "code": "\tshort bye_fontnumber;"
+      },
+      {
+        "line": 337,
+        "code": "\t\twordtype = old_wordtype;"
+      },
+      {
+        "line": 339,
+        "code": "\t\tthe_word = old_the_word;"
+      },
+      {
+        "line": 354,
+        "code": "\t// save the answer test word and the response letter"
+      },
+      {
+        "line": 355,
+        "code": "\tif (((version==0)&&(response == Word[the_word][2]))|| ((version==1)&&(response == Word[the_word][3]))) /* Correct letter response */"
+      },
+      {
+        "line": 357,
+        "code": "\telse resp[sep_num][version][side][num[sep_num][version][side]][0] = 0; /* Incorrect letter response */"
+      },
+      {
+        "line": 358,
+        "code": "\tresp[sep_num][version][side][num[sep_num][version][side]][1] = the_word; // word number"
+      },
+      {
+        "line": 359,
+        "code": "\tresp[sep_num][version][side][num[sep_num][version][side]][2] = response; // the letter response"
+      },
+      {
+        "line": 364,
+        "code": "\tif (((wordtype<2)&&(trial_num<16*trial_max))||((wordtype==2)&&(trial_num<(4*trial_max)))) return (0);"
+      },
+      {
+        "line": 374,
+        "code": "\tGetFNum(\"\\pArial Black\", &bye_fontnumber);"
+      },
+      {
+        "line": 375,
+        "code": "\tTextFont(bye_fontnumber/*font*/);"
+      },
+      {
+        "line": 393,
+        "code": "\twordtype = old_wordtype;"
+      },
+      {
+        "line": 394,
+        "code": "\tthe_word = old_the_word;"
+      },
+      {
+        "line": 396,
+        "code": "\tTextFont(fontnumber/*font*/);"
+      },
+      {
+        "line": 397,
+        "code": "\tTextSize(font_size);"
+      },
+      {
+        "line": 407,
+        "code": "/* put up the response letter */"
+      },
+      {
+        "line": 408,
+        "code": "static int show_responses(void)"
+      },
+      {
+        "line": 410,
+        "code": " \tint x, y, old_response='>', go_break=0;"
+      },
+      {
+        "line": 413,
+        "code": "\t// draw response circle"
+      },
+      {
+        "line": 415,
+        "code": "\tarect.left = xcenter - font_size/1.5;"
+      },
+      {
+        "line": 416,
+        "code": "\tarect.right = xcenter + font_size/1.5;"
+      },
+      {
+        "line": 417,
+        "code": "\tarect.top = ycenter + vert/2 - font_size/1.5;"
+      },
+      {
+        "line": 418,
+        "code": "\tarect.bottom = ycenter + vert/2 + font_size/1.5;"
+      },
+      {
+        "line": 426,
+        "code": "\t// draw response letter in circle, get responses"
+      },
+      {
+        "line": 429,
+        "code": "\t\tresponse=getkey(); //get response"
+      },
+      {
+        "line": 430,
+        "code": "\t\tif ((response == ' ') && (old_response != '>')) // if it is a space bar and there is already a response, go to record response"
+      },
+      {
+        "line": 432,
+        "code": "\t\t\tresponse = old_response;"
+      },
+      {
+        "line": 437,
+        "code": "\t\tif (response!='\\0') // if response is a key and not space bar"
+      },
+      {
+        "line": 439,
+        "code": "\t\t\tresponse = response - 32; // transpose responses to captial letters"
+      },
+      {
+        "line": 440,
+        "code": "\t\t\tif ((response<65)||(response>90)) /* check if eye movement key pushed: any non letter*/"
+      },
+      {
+        "line": 443,
+        "code": "\t\t\t\tresponse = '!'; // code for eye movement"
+      },
+      {
+        "line": 457,
+        "code": "\t\t\t// show response"
+      },
+      {
+        "line": 460,
+        "code": "\t\t\tTextFont(fontnumber/*font*/);"
+      },
+      {
+        "line": 461,
+        "code": "\t\t\tTextSize(font_size);"
+      },
+      {
+        "line": 462,
+        "code": "\t\t\tlet_rect.left = x - font_size/2;"
+      },
+      {
+        "line": 463,
+        "code": "\t\t\tlet_rect.right = x + font_size/2;"
+      },
+      {
+        "line": 464,
+        "code": "\t\t\tlet_rect.top = y - font_size/2;"
+      },
+      {
+        "line": 465,
+        "code": "\t\t\tlet_rect.bottom = y + font_size/2;"
+      },
+      {
+        "line": 468,
+        "code": "\t\t\tMoveTo(x-CharWidth(response)/2,y+font_size/3);  // subtract 32 from response to make it a capital letter"
+      },
+      {
+        "line": 469,
+        "code": "\t\t\tDrawChar(response);"
+      },
+      {
+        "line": 471,
+        "code": "\t\t\told_response = response;"
+      },
+      {
+        "line": 477,
+        "code": "\trecord_response();"
+      },
+      {
+        "line": 488,
+        "code": "static int update_font(int x, int y, float val)"
+      },
+      {
+        "line": 490,
+        "code": "\tfont_pointer = val; "
+      },
+      {
+        "line": 491,
+        "code": "\tGetFNum(Font_name_CUC[font_pointer], &fontnumber);"
+      },
+      {
+        "line": 496,
+        "code": "/* set the central letter to be normal or reversed */"
+      },
+      {
+        "line": 504,
+        "code": "/* show the marker line aligned to taret letter */"
+      },
+      {
+        "line": 526,
+        "code": "/* Nonword has only first and last letter exchanged, or is all reversed */"
+      },
+      {
+        "line": 527,
+        "code": "static int set_nonword_form(int x, int y, float val)"
+      },
+      {
+        "line": 529,
+        "code": "\tnonword_form = val; "
+      },
+      {
+        "line": 534,
+        "code": "/* set the word to be shown */"
+      },
+      {
+        "line": 535,
+        "code": "static int set_the_word(int x, int y, float val)"
+      },
+      {
+        "line": 537,
+        "code": "\tthe_word = val; "
+      },
+      {
+        "line": 542,
+        "code": "/* set the test to be word or nonword */"
+      },
+      {
+        "line": 543,
+        "code": "static int set_wordtype(int x, int y, float val)"
+      },
+      {
+        "line": 545,
+        "code": "\twordtype = val; "
+      },
+      {
+        "line": 572,
+        "code": "static int set_font_size(int x, int y, float val)"
+      },
+      {
+        "line": 574,
+        "code": "\tfont_size = val; "
+      },
+      {
+        "line": 580,
+        "code": "/* set the radii of the test centre letter */"
+      },
+      {
+        "line": 590,
+        "code": "/* set the vertical position of the letters */"
+      },
+      {
+        "line": 600,
+        "code": "/* set the letter brightnesses */"
+      },
+      {
+        "line": 624,
+        "code": "\tprintf(\"\\nRAW DATA for %s trials\\n\\n\", WordTypes[wordtype]);"
+      },
+      {
+        "line": 625,
+        "code": "\tif (wordtype<2) printf(\" Separation  Version    Side   Word  Correct Word# Response\\n\");"
+      },
+      {
+        "line": 626,
+        "code": "\telse printf(\"   Version    Side  Letter  Correct Word# Response\\n\");"
+      },
+      {
+        "line": 627,
+        "code": "\tif (wordtype<2) separations = 4;"
+      },
+      {
+        "line": 631,
+        "code": "\t\t\tfor (j=0;j<2;j++) // word version"
+      },
+      {
+        "line": 634,
+        "code": "\t\t\t\t\tif (wordtype==0) "
+      },
+      {
+        "line": 638,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][0],Word[resp[k][j][i][m][1]][1],"
+      },
+      {
+        "line": 639,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][2],Word[resp[k][j][i][m][1]][4], "
+      },
+      {
+        "line": 643,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][0],Word[resp[k][j][i][m][1]][1],"
+      },
+      {
+        "line": 644,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][3],Word[resp[k][j][i][m][1]][4], "
+      },
+      {
+        "line": 647,
+        "code": "\t\t\t\t\tif (wordtype==1) "
+      },
+      {
+        "line": 649,
+        "code": "\t\t\t\t\t\tif (nonword_form==0)"
+      },
+      {
+        "line": 653,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][0],"
+      },
+      {
+        "line": 654,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][2],Word[resp[k][j][i][m][1]][1], "
+      },
+      {
+        "line": 658,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][0],"
+      },
+      {
+        "line": 659,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][3],Word[resp[k][j][i][m][1]][1], "
+      },
+      {
+        "line": 666,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][1],"
+      },
+      {
+        "line": 667,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][2],Word[resp[k][j][i][m][1]][0], "
+      },
+      {
+        "line": 671,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][1],"
+      },
+      {
+        "line": 672,
+        "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][3],Word[resp[k][j][i][m][1]][0], "
+      },
+      {
+        "line": 676,
+        "code": "\t\t\t\t\tif (wordtype==2) "
+      },
+      {
+        "line": 679,
+        "code": "\t\t\t\t\t\t\t\t\t\tVersions[j],  Sides[i], Word[resp[k][j][i][m][1]][2],\t\t\t\t\t\t\t\t\t\t "
+      },
+      {
+        "line": 682,
+        "code": "\t\t\t\t\t\t\t\t\t\tVersions[j],  Sides[i], Word[resp[k][j][i][m][1]][3],\t\t\t\t\t\t\t\t\t\t "
+      },
+      {
+        "line": 695,
+        "code": "\told_wordtype = wordtype;"
+      },
+      {
+        "line": 696,
+        "code": "\told_the_word = the_word;"
+      },
+      {
+        "line": 700,
+        "code": "\tif (buttonnum==1) wordtype = 0; // words only"
+      },
+      {
+        "line": 701,
+        "code": "\tif (buttonnum==2) wordtype = 1; // nonwords only"
+      },
+      {
+        "line": 702,
+        "code": "\tif (buttonnum==3) wordtype = 2; // single letter only"
+      },
+      {
+        "line": 709,
+        "code": "\tprintf(\"Test Letter\\n\");"
+      },
+      {
+        "line": 719,
+        "code": "\t\t\t\t\ttrial_list[trial_numb][0] = random(0,95); //the word"
+      },
+      {
+        "line": 743,
+        "code": "\told_wordtype = wordtype;"
+      },
+      {
+        "line": 744,
+        "code": "\told_the_word = the_word;"
+      },
+      {
+        "line": 747,
+        "code": "\tif (buttonnum==5) wordtype = 0; // words only"
+      },
+      {
+        "line": 748,
+        "code": "\tif (buttonnum==6) wordtype = 1; // nonwords only"
+      },
+      {
+        "line": 749,
+        "code": "\tif (buttonnum==7) wordtype = 2; // single letter only"
+      },
+      {
+        "line": 752,
+        "code": "\t\t\twordtype = old_wordtype; // revert"
+      },
+      {
+        "line": 754,
+        "code": "\t\t\tthe_word = old_the_word;"
+      },
+      {
+        "line": 784,
+        "code": "\t\t\t\t\t\t\tfor (n=0;n<3;n++) // responses correct or not, the word"
+      },
+      {
+        "line": 785,
+        "code": "\t\t\t\t\t\t\t\tresp[i][j][k][m][n] = 0; /* zero the response matrix */"
+      },
+      {
+        "line": 788,
+        "code": "\t\t\t/* generate trial_max trials: 4 separations, 2 versions, 2 sides, trial_max repetitions, for single letter tests, 1 separation, 2 versions, 2 sides, 6 repetitions  */"
+      },
+      {
+        "line": 790,
+        "code": "\t\t\tif (wordtype<2) separations = 4; // when only a single letter, separations do not vary"
+      },
+      {
+        "line": 798,
+        "code": "\t\t\t\t\t\t\ttrial_list[trial_numb][0] = (trial_numb+(group_num-1))%96; // the word in order from the 96 words, step ahead by 1 for each group"
+      },
+      {
+        "line": 799,
+        "code": "\t\t\t\t\t\t\ttrial_list[trial_numb][1] = j; //separation for this trial; separation of 0 only for single letter tests"
+      },
+      {
+        "line": 800,
+        "code": "\t\t\t\t\t\t\ttrial_list[trial_numb][2] = k; // version, 0 is word, 1 is non word"
+      },
+      {
+        "line": 805,
+        "code": "\t\t\tif (wordtype<2) conditions = 16*trial_max; // for word trials, 16 conditions with trial_max repetitions"
+      },
+      {
+        "line": 806,
+        "code": "\t\t\telse conditions = 4*trial_max; // for single letter trials, 4 conditions with trial_max repetitions"
+      },
+      {
+        "line": 853,
+        "code": "\taddbutton(1,\"Test Word\",Test_now);"
+      },
+      {
+        "line": 854,
+        "code": "\taddbutton(2,\"Test Nonword\",Test_now);"
+      },
+      {
+        "line": 856,
+        "code": "\taddbutton(5,\"Exp Word\",experiment);"
+      },
+      {
+        "line": 857,
+        "code": "\taddbutton(6,\"Exp Nonword\",experiment);"
+      },
+      {
+        "line": 864,
+        "code": "\taddlistparameter(0,0,\"Font\", font_pointer, 9, Font_name,"
+      },
+      {
+        "line": 865,
+        "code": "\t\t\t\t\t\tNULL,update_font,NULL,NULL);"
+      },
+      {
+        "line": 866,
+        "code": "\taddintparameter(1,0,\"Font Size\",font_size,10,200,"
+      }
+    ],
+    "match_count": 200,
+    "included_archive": {
+      "files": 163,
+      "uncompressed_bytes": 526533,
+      "extensions": {
+        "": 34,
+        ".ds_store": 1,
+        ".txt": 128
+      },
+      "workbook_sheet_xml_count": 0
+    },
+    "single_letter_workbook": {
+      "files": 11,
+      "uncompressed_bytes": 51943,
+      "extensions": {
+        ".xml": 9,
+        "": 1,
+        ".rels": 1
+      },
+      "workbook_sheet_xml_count": 1
+    }
+  }
+}
