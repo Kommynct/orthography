@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "tao_exposed_dev",
+  "status": "EXPOSED_POOLED_HUMAN_OUTCOMES_ALREADY_PUBLISHED_NONQUALIFYING",
+  "upstream_repository": "dakinlab/OpenOptotypes",
+  "upstream_commit": "6ac435c63893ddb6706ec08dfdc1a6bf381a8d39",
+  "license": "CC BY-NC-SA 4.0; source images not redistributed",
+  "paper_doi": "10.1167/18.3.13",
+  "source_limiter": "original vector geometry; exact pixels, scaled retinal sizes and anti-aliasing at presentation unavailable",
+  "response_limiter": "Figure 5: 10x10 pooled rounded response proportions, no independently checked full per-reader target-to-chosen raw counts; human outcomes exposed before probe",
+  "source_root": "TheAucklandOptotypes_TAO/svg-stroke/",
+  "svg_git_blob_sha1": {
+    "butterfly": "b370fe167a0bdf638a103b972aa0830f81cb7f64",
+    "car": "f73488e8b366ad2f41593bdd9aa986730791ff81",
+    "duck": "fa4d418a1d4b59047622756300b54a63470d639f",
+    "flower": "a4dcca3ebe1bc4ff147a0c1dc56441337776afcf",
+    "heart": "a678d827367b26a3a1a74855b0111b258e98749b",
+    "house": "afe6ebf88b4812e3f1d445d6f125548866a6a9b5",
+    "moon": "aa4184597ae60e5cd709ba7ced1a89b8aff6cec9",
+    "rabbit": "49f84c44b16194ba22ecdcaf2f060d997b4e3390",
+    "rocket": "28d712735f432f8ef2f201af93b50dae2829fa30",
+    "tree": "f64fe22f9dacce3de18814f41363d043b6b99271"
+  },
+  "fixed_render_sizes_px": [
+    64,
+    128,
+    256
+  ],
+  "baseline_render_size_px": 128,
+  "opaque_background": "none; use SVG alpha as foreground",
+  "frozen_model": "geometry_observer.py referenced by INDEPENDENT_PRESCORE_V1.json; do not alter",
+  "reporting_policy": "MODEL-ONLY geometry/probability rankings; no human accuracy estimate or gate promotion without authenticated full multiclass responses with presentation counts"
+}
