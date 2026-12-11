@@ -5,6 +5,8 @@
 
 **Isolation:** This experiment does not modify or qualify the accepted `Kommynct/orthography` research inventory. The research `AGENTS.md`, `PROJECT_STATE.md`, `docs/CONTRACT.md`, `ci/research_state.json`, `ci/protocols/acceptance-v1.json`, reserves, and negative fixtures remain authoritative for the main project. The owner separately authorized *this isolated branch* to develop generator code without lifting the main Phase186 stop.
 
+**Latest verified source fidelity smoke:** `smoke-pseudofont-executable-schedule-20261211-02` on public GitHub Actions [run 48819042151](https://github.com/Kommynct/orthography/actions/runs/48819042151), **147 tests passed**, 32 checksummed output files, immutable evidence commit `5a3fe053a485c6ab720f9453ce636cf73571e6d4`. The 24/40-trial session validator enforces exact stimulus and target/cue sequence from [source-pinned CSVs](PSEUDOSLOAN_LOADED_DESIGN.json), not just aggregate counts. No independent human confusion data were accessed and no glyphs were changed.
+
 ## Pinned pseudo-Sloan schedule correction
 
 Upstream `roar-mep` source executes **24** easy two-character test trials (20 of 44 physical CSV data lines are empty placeholders), then up to **16** four-character trials only after at least five correct easy responses; the six-character CSVs in the repository are **not imported** by that code revision. The version-locked Papa Parse 5.3.2 conversion and original 40 trial templates were audited without accessing human choices. See [40-trial design](PSEUDOSLOAN_LOADED_DESIGN.json), [source pins](PSEUDOSLOAN_PUBLIC_SOURCE_PIN.json), and [audit](ONLINE_EVIDENCE_AUDIT_20261211.md). Published task metadata conflict with this implementation; actual experiment deployment remains unverified.
