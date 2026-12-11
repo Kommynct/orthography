@@ -374,6 +374,21 @@ def composite_pairs(structural: dict, native: dict, cfg: dict) -> dict:
     ratio=cfg["collision_threshold"]/cfg["native_collision_threshold"]
     return {pair:max(structural[pair], native[pair]*ratio) for pair in structural}
 
+def risk_ranking(pairs: dict[str, float], cfg: dict) -> list[dict]:
+    """Inventory-relative proxy screening; not human probabilities."""
+    ranked = sorted(pairs.items(), key=lambda item: (-item[1], item[0]))
+    tail = max(1, math.ceil(len(ranked) * cfg.get("risk_tail_fraction", 0.10)))
+    floor = cfg.get("risk_similarity_floor", 0.70)
+    return [{"pair": pair, "similarity": score, "rank": i + 1,
+             "grade": "fail" if i < tail and score >= floor else "screen"}
+            for i, (pair, score) in enumerate(ranked)]
+
+
+def risk_pairs(pairs: dict[str, float], cfg: dict) -> set[str]:
+    return {row["pair"] for row in risk_ranking(pairs, cfg)
+            if row["grade"] == "fail"}
+
+
 def global_metrics(pairs: dict[str, float], cfg: dict) -> dict:
     limit = cfg["collision_threshold"]
     ranked = sorted(pairs.items(), key=lambda x: x[1], reverse=True)
@@ -381,7 +396,12 @@ def global_metrics(pairs: dict[str, float], cfg: dict) -> dict:
             "collision_count": sum(s >= limit for s in pairs.values()),
             "collision_excess": round(sum(max(0, s-limit)**2 for s in pairs.values()), 7),
             "top": [[a, round(v, 6)] for a, v in ranked[:30]],
-            "threshold": limit}
+            "threshold": limit,
+            "risk_count": len(risk_pairs(pairs, cfg)),
+            "risk_top": risk_ranking(pairs, cfg)[:60],
+            "risk_policy": {"tail_fraction": cfg.get("risk_tail_fraction", 0.10),
+                            "similarity_floor": cfg.get("risk_similarity_floor", 0.70),
+                            "human_validated": False}}
 
 
 def assess_transaction(before: dict, after: dict, cfg: dict) -> dict:
@@ -581,24 +601,17 @@ def audit(tree: ET.ElementTree, cfg: dict) -> dict:
 
 
 def priority_pairs(pairs: dict[str, float], cfg: dict, target: str | None = None) -> list[str]:
-    """Reviewed risks are explicit triage, never fabricated collision measurements."""
-    watched = cfg.get("review_pairs", [])
-    if len(watched) != len(set(watched)):
-        raise ValueError("duplicate reviewed pairs")
-    for pair in watched:
-        if pair not in pairs or len(pair) != 2:
-            raise ValueError(f"unknown or noncanonical reviewed pair {pair}")
+    """Rank measured weak separations, without per-identity priority overrides."""
     if target is not None and (target not in CHARS or target in cfg["locked_glyphs"]):
         raise InvalidGeometry(f"unknown or locked target {target}")
     eligible = lambda pair: any(c not in cfg["locked_glyphs"] and
                                 (target is None or c == target) for c in pair)
-    review = [pair for pair in watched if eligible(pair)]
-    flagged = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
-               if pair not in review and pairs[pair] >= cfg["collision_threshold"] and eligible(pair)]
-    if target is not None and not (review or flagged):
-        flagged = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
-                   if pair not in review and target in pair and eligible(pair)]
-    return review + flagged
+    ranked = [row["pair"] for row in risk_ranking(pairs, cfg)
+              if row["grade"] == "fail" and eligible(row["pair"])]
+    if target is not None and not ranked:
+        ranked = [pair for pair in sorted(pairs, key=lambda p: (-pairs[p], p))
+                  if target in pair and eligible(pair)]
+    return ranked
 
 
 def plan_pair_trials(pairs: dict[str, float], cfg: dict, count: int,
@@ -622,31 +635,33 @@ def plan_pair_trials(pairs: dict[str, float], cfg: dict, count: int,
 
 def assess_focused_transaction(before: dict[str, float], after: dict[str, float],
                                cfg: dict, focus_pair: str) -> dict:
-    """Require progress on selected risk; maintain all existing collision gates."""
+    """Improve automatic risk ranking without worsening competing high-risk pairs."""
     result = assess_transaction(before, after, cfg)
     if focus_pair not in before:
         raise ValueError("focus pair missing from full inventory")
     improvement = before[focus_pair] - after[focus_pair]
+    before_risks = risk_pairs(before, cfg)
     result["focus_pair"] = focus_pair
     result["focus_improvement"] = improvement
-    result["focus_reviewed"] = focus_pair in cfg.get("review_pairs", [])
+    result["focus_reviewed"] = False
+    result["focus_auto_risk"] = focus_pair in before_risks
     if improvement < cfg["min_focus_improvement"]:
         result["reasons"].append("selected pair not sufficiently improved")
-    # A reviewed pair below the threshold is explicitly a human-flagged concern,
-    # not a new machine collision. Its improvement may be provisionally retained
-    # only without any degradation of aggregate collision excess.
-    if (result["focus_reviewed"] and improvement >= cfg["min_focus_improvement"]
-            and result["collision_excess_reduction"] >= 0):
+    if result["focus_auto_risk"] and improvement >= cfg["min_focus_improvement"] and (
+            result["collision_excess_reduction"] >= 0):
         result["reasons"] = [reason for reason in result["reasons"]
                              if reason != "insufficient global collision-excess improvement"]
     if result["collision_excess_reduction"] < 0:
         result["reasons"].append("global collision excess increased")
-    review_regressions = [p for p in cfg.get("review_pairs", [])
-                          if after[p] > before[p]]
-    if review_regressions:
-        result["reasons"].append("visually reviewed pair worsened: " +
-                                 ",".join(review_regressions))
-    result["review_regressions"] = review_regressions
+    risk_regressions = sorted(p for p in before_risks if after[p] > before[p] + 1e-10)
+    newly_risky = sorted(risk_pairs(after, cfg) - before_risks)
+    if risk_regressions:
+        result["reasons"].append("automatic risk worsened: " + ",".join(risk_regressions))
+    if newly_risky:
+        result["reasons"].append("new automatic risk: " + ",".join(newly_risky))
+    result["review_regressions"] = []
+    result["risk_regressions"] = risk_regressions
+    result["new_risks"] = newly_risky
     result["accepted"] = not result["reasons"]
     return result
 
