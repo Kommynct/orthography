@@ -8,3 +8,6 @@ Next: clean MNIST training-split exemplar recognition, actual noisy query + cond
 
 
 RTNet clean-prior result: b232b33e0d7dc94b6cc6c4b3efd17f084276a724, run 48895568563, [report](results/rtnet-noise/rtnet-noise-20261211-01/REPORT.md). Deformation exemplar substantially improves mean likelihood and beats uniform wrong choice but worsens worst directed error; preregistered lead fails. No qualification. Yeaton outcome comparison locked in YEATON_OUTCOME_PROTOCOL.md before first response decode; schedule cohort, not exact published cohort. Execute fresh explicit public request, archive all outcomes only in aggregate, then inspect results and identifiability before integration.
+
+
+Yeaton binding succeeded ec5c2ebb28254f04179c0e4c056750c01510051b; [report](results/yeaton-binding/yeaton-binding-20261211-01/REPORT.md). All Yeaton responses now DEVELOPMENT EXPOSED. Simple binding strongly improves wrong-choice NLL; more complex joint fits trade away wrong-choice accuracy, no independent qualification. See COMPLEMENTARY_OBSERVER_REPORT.md. Next frozen RTNET_LOCAL_PROTOCOL.md; run local correspondence + latent missing-feature mixture versus deformation and conventional baselines. Preserve all protected sources and no synthesis.
