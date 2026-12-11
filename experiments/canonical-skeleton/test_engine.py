@@ -371,40 +371,17 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
             engine.render(glyph,C['analysis_px']),C)[1]
         yy=np.nonzero(source)[0]
         upper=int(yy.min()+.30*(yy.max()-yy.min()))
-        original_x=np.nonzero(source[:upper+1])[1]
-        modeled_x=np.nonzero(modeled[:upper+1])[1]
-        self.assertTrue(len(original_x)>3 and len(modeled_x)>3)
-        if int(np.ptp(modeled_x))>=int(np.ptp(original_x)):
-            import skeleton_geometry
-            import description_models
-            chains,points=skeleton_geometry._chains(source)
-            degree={p:len(skeleton_geometry._neighbors(p,points)) for p in points}
-            diagnostics=[]
-            for chain in sorted(chains,key=len,reverse=True)[:4]:
-                endpoints=(chain[0],chain[-1])
-                starts=(degree[endpoints[0]]==1,degree[endpoints[1]]==1)
-                examples=[]
-                for count in (16,24,32,48,len(chain)):
-                    if count>len(chain) or count<9:
-                        continue
-                    part=np.asarray(chain[:count],dtype=float)
-                    proposal=description_models._terminal_axis_candidate(
-                        part,True,terminal_run=24.,terminal_tolerance=12.)
-                    if proposal is not None:
-                        controls,skip=proposal
-                        axis=controls[1]-controls[0]
-                        t=np.clip((part-controls[0])@axis/max(1.,axis@axis),0.,1.)
-                        errors=np.linalg.norm(
-                            description_models._evaluate("line",controls,t)-part,axis=1)
-                        examples.append((count,skip,round(float(errors.max()),2),
-                                         round(float(errors[skip:].max()),2)))
-                    else:
-                        examples.append((count,None,None,None))
-                diagnostics.append({"endpoints":endpoints,"terminal":starts,
-                                    "length":len(chain),"first":chain[:12],
-                                    "proposals":examples})
-            self.fail(f"u hook unchanged: {int(np.ptp(original_x))} -> "
-                      f"{int(np.ptp(modeled_x))}; {diagnostics}")
+        def straightness(skeleton):
+            points=np.argwhere(skeleton[:upper+1]).astype(float)
+            self.assertGreater(len(points),5)
+            origin=points.mean(axis=0)
+            _,_,axes=np.linalg.svd(points-origin,full_matrices=False)
+            direction=axes[0]
+            residual=points-origin-((points-origin)@direction)[:,None]*direction
+            return float(np.sqrt(np.mean(np.sum(residual**2,axis=1))))
+        before,after=straightness(source),straightness(modeled)
+        self.assertLess(after,before,
+                        f"u terminal retained geometric wiggle: RMS {before:.3f} -> {after:.3f}")
 
 
     def test_u_observer_stages_drive_the_score(self):
