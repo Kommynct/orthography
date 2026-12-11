@@ -688,6 +688,25 @@ def candidate_rank(attempt: dict) -> tuple:
             -attempt["trial"])
 
 
+def bounded_guided_contour(source: ET.Element, baseline: ET.Element,
+                           guidance: dict, cfg: dict,
+                           operator_index: int) -> tuple[ET.Element, dict, float, int]:
+    """Backtrack an informed edit until all original geometry gates pass."""
+    failures=[]
+    for fraction in (1.0, .5, .25, .125, .0625):
+        candidate=copy.deepcopy(source)
+        try:
+            moved=vector_proposals.guided_deform(
+                candidate,guidance,cfg,operator_index,step_fraction=fraction)
+            preservation=validate_contour_shape(candidate,source,cfg)
+            validate_ink_bounds(candidate,source,cfg)
+            validate_contour_shape(candidate,baseline,cfg)
+            return candidate,preservation,fraction,moved
+        except (InvalidGeometry,ValueError,FloatingPointError) as exc:
+            failures.append(f"{fraction:g}:{str(exc)}")
+    raise InvalidGeometry("no source-safe directed step: "+"; ".join(failures))
+
+
 def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
         max_evals: int, max_changes: int, out: Path) -> dict:
     reference=load_svg(HERE/'baseline'/'T021_G6_approved_123.svg.gz')
@@ -733,17 +752,20 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                     rival = pair[0] if pair[1] == label else pair[1]
                     source_raster = render(old, cfg["analysis_px"])
                     guidance = perceptual_analysis.repulsion_guidance(
-                        sig[label]["masks"][1], sig[rival]["masks"][1],
+                        sig[label]["masks"], sig[rival]["masks"],
                         source_raster, cfg)
-                    segments = vector_proposals.guided_deform(
-                        changed, guidance, cfg, op_index)
-                    proposal_kind = "skeleton-guided-contour-deformation"
+                    proposed, preservation, step_fraction, segments = (
+                        bounded_guided_contour(old, baseline_groups[label],
+                                               guidance, cfg, op_index))
+                    changed[:] = [copy.deepcopy(child) for child in proposed]
+                    proposal_kind = "feature-survival-directed-deformation"
                 else:
                     segments = vector_proposals.propose(changed, rng, cfg, op_index)
+                    preservation = validate_contour_shape(changed, old, cfg)
+                    validate_ink_bounds(changed, old, cfg)
+                    validate_contour_shape(changed, baseline_groups[label], cfg)
+                    step_fraction = 1.0
                     proposal_kind = "legacy-contour-perturbation"
-                preservation=validate_contour_shape(changed,old,cfg)
-                validate_ink_bounds(changed,old,cfg)
-                validate_contour_shape(changed,baseline_groups[label],cfg)
                 new_sig=describe(render(changed,cfg["analysis_px"]),cfg)
                 new_native=native_descriptor(changed,cfg)
                 fidelity=similarity(new_sig,sig[label],cfg)
@@ -786,6 +808,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                         "new_collision_count":next_metrics["collision_count"],
                         "new_collision_excess":next_metrics["collision_excess"],
                         "segments":segments,"proposal_kind":proposal_kind,
+                        "step_fraction":step_fraction,
                         "source_fidelity":fidelity,"ink_ratio":ink_ratio,
                         "contour_preservation":preservation,"assessment":assessment,
                         "channel_regressions":channel_regressions,"pair_changes":changes}
