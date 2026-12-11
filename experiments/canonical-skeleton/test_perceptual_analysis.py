@@ -269,9 +269,25 @@ class SequenceAndValidationTests(unittest.TestCase):
         self.assertAlmostEqual(report["observed_wrong_rate"],.5)
         self.assertAlmostEqual(report["predicted_wrong_rate"],.2)
         self.assertAlmostEqual(report["absolute_wrong_risk_error"],.3)
-        self.assertAlmostEqual(report["worst_pair_recall_at_k"],1.)
+        self.assertIsNone(report["worst_pair_recall_at_k"])
+        self.assertEqual(report["ranking_sparsity_warning"],
+                         "Fewer observed wrong-identity pairs than requested top_k")
+        self.assertIsNone(report["tail_separated_at_marginal_95"])
+        top_one=human_evidence.wrong_identity_report(dev,held,top_k=1)
+        self.assertEqual(top_one["worst_pair_recall_at_k"],1.)
         self.assertEqual(report["actual_wrong_pair_counts"][0]["opportunities"],2)
         self.assertFalse(report["human_validated"])
+
+    def test_sparse_errors_cannot_fake_perfect_top_ten_recall(self):
+        dev=[{"family":"dev","reader":"rd","target":"a","chosen":"a",
+              "predicted":{"a":.6,"b":.2,"c":.2}}]
+        held=[{"family":"held","reader":"rh","target":"a","chosen":"b",
+               "predicted":{"a":.6,"b":.2,"c":.2}}]
+        result=human_evidence.wrong_identity_report(dev,held,top_k=10)
+        self.assertEqual(result["observed_nonzero_ranked_pairs"],1)
+        self.assertIsNone(result["worst_pair_recall_at_k"])
+        self.assertIsNone(result["tail_separated_at_marginal_95"])
+        self.assertFalse(result["human_validated"])
 
     def test_uniform_baseline_is_explicit_and_untuned(self):
         probs={"a":.6,"b":.3,"c":.1}
