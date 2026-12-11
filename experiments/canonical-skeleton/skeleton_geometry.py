@@ -206,8 +206,6 @@ def simplify(skeleton: np.ndarray, tolerance: float,
     chains,points=_chains(source)
     degree={p:len(_neighbors(p,points)) for p in points}
     output=np.zeros_like(source)
-    if model_trace is not None:
-        model_trace["chains"]=[]
     for chain in chains:
         if chain[0]==chain[-1] or len(chain)<4:
             samples=np.asarray(chain,dtype=np.float64)
@@ -278,6 +276,8 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
     chains,points=_chains(source)
     degree={p:len(_neighbors(p,points)) for p in points}
     output=np.zeros_like(source)
+    if model_trace is not None:
+        model_trace["chains"]=[]
     for chain in chains:
         if chain[0]==chain[-1] or len(chain)<5:
             for y,x in chain:
