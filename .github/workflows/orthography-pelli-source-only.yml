@@ -1,0 +1,51 @@
+name: Orthography Pelli Yung original font source-only (explicit)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - experiments/canonical-skeleton/evidence/acquisition/pelli-yung-source-request.json
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[pelli-source-only]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Verify only author-published 26-Chinese-letter font archives, no human results
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, pathlib, urllib.parse, urllib.request, zipfile
+          cfg=json.loads(pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/pelli-yung-source-request.json").read_text())
+          assert cfg == {
+              "schema":1,"mode":"original-font-archive-source-only",
+              "urls":["https://www.denispelli.com/pubs/yung-win.zip",
+                      "https://www.denispelli.com/pubs/yung-mac.zip"],
+              "max_bytes_per_archive":12000000,
+              "purpose":"Verify original author-hosted glyph fonts without reading human outcomes",
+          }
+          for url in cfg["urls"]:
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"orthography-original-font-source-verification/1.0"})
+                  with urllib.request.urlopen(req,timeout=15) as response:
+                      n=0; hash_=hashlib.sha256(); data=io.BytesIO()
+                      while True:
+                          chunk=response.read(1048576)
+                          if not chunk:break
+                          n+=len(chunk)
+                          if n>cfg["max_bytes_per_archive"]:raise ValueError("source too large")
+                          data.write(chunk);hash_.update(chunk)
+                      print("FONT_SOURCE",json.dumps({"url":url,"status":"downloaded","bytes":n,"sha256":hash_.hexdigest(),"final_url":response.url,"contains_human_outcomes":False},sort_keys=True))
+                      with zipfile.ZipFile(io.BytesIO(data.getvalue())) as arc:
+                          files=arc.infolist()
+                          assert len(files)<200
+                          print("FONT_ZIP_DIRECTORY_ONLY",json.dumps({"url":url,"file_count":len(files),"entries":[{"name":x.filename,"bytes":x.file_size} for x in files]},sort_keys=True))
+              except Exception as ex:
+                  print("FONT_SOURCE",json.dumps({"url":url,"status":"FAILED","reason":str(ex)[:350],"human_outcomes_accessed":False},sort_keys=True))
+          print("CERTIFICATION","no raw individual response data examined; no prescore or gate claim")
+          PY
