@@ -1,0 +1,68 @@
+name: Orthography source-only archive preflight (explicit)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - experiments/canonical-skeleton/evidence/acquisition/source-preflight-request.json
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[source-preflight]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Validate exact archive and inspect only methodological files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, struct, tempfile, urllib.request, zipfile
+          p=pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/source-preflight-request.json")
+          cfg=json.loads(p.read_text())
+          assert cfg=={"schema":1,"mode":"source-code-only","url":"https://osf.io/download/fhdy6/","sha256":"3d25f662a879795c6b1a0c6eaa8acb782bc19e2c537c525e217ae8dc09587609"}
+          with tempfile.TemporaryFile() as tmp:
+              h=hashlib.sha256(); size=0
+              with urllib.request.urlopen(urllib.request.Request(cfg["url"],headers={"User-Agent":"orthography-public-source-only/1.0"}),timeout=40) as response:
+                  assert response.status==200
+                  while True:
+                      chunk=response.read(1048576)
+                      if not chunk: break
+                      size+=len(chunk); assert size <= 80000000
+                      tmp.write(chunk); h.update(chunk)
+              assert h.hexdigest()==cfg["sha256"]
+              print(json.dumps({"zip_sha256":h.hexdigest(),"verified_size":size,"access":"public","outcomes_opened":False}))
+              tmp.seek(0)
+              with zipfile.ZipFile(tmp) as z:
+                  files=z.namelist()
+                  safe_codes=sorted(n for n in files if n.startswith("runtime_learning_code/") and n.endswith(".py") and n.count("/")==1)
+                  docs=["runtime_learning_code/README.txt"]
+                  for name in docs+safe_codes:
+                      info=z.getinfo(name)
+                      assert info.file_size < 50000
+                      raw=z.read(name)
+                      print(json.dumps({"source_file":name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}))
+                      txt=raw.decode("utf-8",errors="replace").splitlines()
+                      if name.endswith("README.txt"):
+                          for ln, line in enumerate(txt[:70],1):
+                              print("README",ln,line[:220])
+                      else:
+                          needles=("deva","stim","choice","response","answer","trial","reader","subject","file","image","mask","participant","raw_data","numpy","load(","group","train","test","original")
+                          displayed=0
+                          for ln,line in enumerate(txt,1):
+                              if any(w in line.lower() for w in needles):
+                                  print("SOURCE",name,ln,line[:210])
+                                  displayed+=1
+                                  if displayed==75:break
+                  print("SEAL_CATEGORIES",json.dumps({"opened":["README.txt","root-level *.py","PNG file headers only"],"never_opened":["raw_data/*","data/*","*.npy","*.pyc","human outcomes"]}))
+                  paths=sorted(n for n in files if n.startswith("runtime_learning_code/images/deva_2/") and n.endswith(".png"))
+                  for name in [next((n for n in paths if pathlib.PurePosixPath(n).name.startswith(str(i)+"-")),None) for i in (1,2,3,4)]:
+                      if name is None:continue
+                      b=z.read(name)
+                      assert len(b)<5000 and b[:8]==bytes.fromhex("89504e470d0a1a0a") and b[12:16]==b"IHDR"
+                      width,height,bit_depth,color=struct.unpack(">IIBB",b[16:26])
+                      print(json.dumps({"image":name,"sha256":hashlib.sha256(b).hexdigest(),"width":width,"height":height,"bit_depth":bit_depth,"color_type":color}))
+          PY
