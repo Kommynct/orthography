@@ -33,8 +33,8 @@ class StructuralCorrespondenceTests(unittest.TestCase):
         self.assertEqual(report["topology_a"],report["topology_b"])
 
     def test_macro_geometry_change_survives_registration(self):
-        a=segment()
-        b=segment(y0=12,y1=48,x0=32,x1=32)
+        a=segment(y0=32,x0=14,y1=32,x1=49)
+        b=segment(y0=14,x0=31,y1=49,x1=31)
         report=pa.compare_skeletons(a,b,C)
         self.assertEqual(report["topology_a"],[1,0])
         self.assertEqual(report["topology_b"],[1,0])
