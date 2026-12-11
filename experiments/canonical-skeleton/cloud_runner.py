@@ -257,9 +257,14 @@ def main(argv: list[str] | None = None) -> int:
     chart(tree,output/"chart.svg")
     canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
     canonical_skeleton_figure(tree,cfg,output/"raw_optical_skeletons.png",raw=True)
-    shared_masks,shared_info=consensus.inventory(tree,cfg)
-    canonical_skeleton_figure(tree,cfg,output/"consensus_skeletons.png",
-                              precomputed=shared_masks)
+    # Keep the immutable 32-file budget in optimization/failure archives.
+    # Cross-view consensus remains research diagnostics, not the scorer.
+    shared_info={"algorithm":"diagnostic only",
+                 "status":"not generated in optimization request"}
+    if request["kind"]=="smoke":
+        shared_masks,shared_info=consensus.inventory(tree,cfg)
+        canonical_skeleton_figure(tree,cfg,output/"consensus_skeletons.png",
+                                  precomputed=shared_masks)
     u_traces=[]
     details=skeleton_stage_diagnostic(tree,cfg,output/"u_skeleton_stages.png","u",u_traces)
     details["model_traces"]=u_traces
