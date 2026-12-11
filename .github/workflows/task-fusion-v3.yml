@@ -1,0 +1,96 @@
+name: Task-fusion v3 matched geometry control (public)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/task-fusion-v3-run-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-task-fusion-v3-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  explicit-exposed-run:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[fusion-v3-run]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify one-shot request before any source acquisition
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/task-fusion-v3-run-request.json'
+          item=json.loads(pathlib.Path(rel).read_text())
+          assert set(item)=={'schema','state','id','source_commit','protected'}
+          assert item['schema']==3 and item['state']=='requested' and item['protected']=='never_read'
+          assert re.fullmatch('fusion-v3-[a-z0-9_-]{4,35}',item['id'])
+          assert re.fullmatch('[0-9a-f]{40}',item['source_commit'])
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==item['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines()==[rel]
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/task-fusion-v3')/item['id']).exists()
+          assert os.environ['GITHUB_REF_NAME']=='experiment/canonical-skeleton-local-v1'
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing verified CPU-only dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/fusion-v3-env"
+          "$RUNNER_TEMP/fusion-v3-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/fusion-v3-env/bin/python" -m pip check
+      - name: Source-only regressions
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/fusion-v3-env/bin/python" -m unittest test_task_fusion_matched_v3 test_task_fusion_transfer_v2 test_task_fusion_v1 -v
+      - name: Execute matched geometry exposed-only comparison and archive results
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=$(python3 -c 'import json;print(json.load(open("experiments/canonical-skeleton/task-fusion-v3-run-request.json"))["id"])')
+          out="experiments/canonical-skeleton/results/task-fusion-v3/$run_id"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/fusion-v3-env/bin/python" experiments/canonical-skeleton/task_fusion_matched_v3.py --exposed-development --output "$out/results.json"
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1]); f=p/'results.json'
+          d=json.loads(f.read_text())
+          assert d['status']=='EXPOSED_ONLY_MATCHED_GEOMETRY_CONTROL'
+          assert d['independent_qualified'] is False and d['solver_qualified'] is False
+          assert d['protected_outcomes_read'] is False and d['alphabet_synthesis_paused'] is True
+          assert d['design_identifiability']['actual']['additive_rank']==2
+          models=d['comparisons']
+          assert set(models)=={'prior_separate','optical_separate','optical_shared','optical_C_to_S','optical_S_to_C','pixel_separate','pixel_shared','pixel_C_to_S','pixel_S_to_C','uniform_wrong'}
+          digest=hashlib.sha256(f.read_bytes()).hexdigest()
+          lines=['# Matched geometry v3 — exposed development only','','No observer or solver qualification; synthesis paused. German sealed and former Sable HOLD not reread.','','Result SHA256: '+digest,'','| Model | Collins wrong NLL | Sable-Meyer wrong NLL | Collins Brier | Sable-Meyer Brier |','|---|---:|---:|---:|---:|']
+          for name,by in models.items():
+              a,b=by['collins'],by['sable']
+              lines.append(f"| {name} | {a['conditional_wrong_nll']:.6f} | {b['conditional_wrong_nll']:.6f} | {a['multiclass_brier']:.6f} | {b['multiclass_brier']:.6f} |")
+          lines+=['','Source raster/matrix hashes, parity checks, reader intervals and pair-risk tails are preserved in results.json. The two observed task-family cells remain rank-deficient. A common image pipeline does not establish physical viewing parity or independent validation.']
+          (p/'REPORT.md').write_text('\n'.join(lines)+'\n')
+          print('RESULT_SHA256',digest)
+          PY
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/results.json" "$out/REPORT.md"
+          git diff --cached --quiet && { echo 'missing new result' >&2; exit 2; }
+          git commit -m 'Archive matched geometry exposed task-fusion v3 result (nonqualifying)'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
