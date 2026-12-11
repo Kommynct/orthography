@@ -8,8 +8,8 @@ def fixture():
     return {
         "task":"test_response",
         "isPseudoSloan":True, "isGeneric":False,
-        "stimulusString":"HDK+PFG", "choicesString":"KDPFGH",
-        "cueLocationIdx":4, "correctResponse":"P",
+        "stimulusString":"FG+PK", "choicesString":"KDPFGH",
+        "cueLocationIdx":3, "correctResponse":"P",
         "correctResponseIdx":2, "response":4,
         "correct":False, "trial_index":12,
         "pid":"TEST-SCHOOL-CHILD-ID-MUST-NOT-SURVIVE"
@@ -77,7 +77,7 @@ class PseudoSloanAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"correctness conflicts"):
             adapter.decode_trial(row,"r")
         row=fixture()
-        row["stimulusString"]="HDK+PPG"
+        row["stimulusString"]="FG+PP"
         with self.assertRaisesRegex(ValueError,"geometry"):
             adapter.decode_trial(row,"r")
 
@@ -89,6 +89,58 @@ class PseudoSloanAdapterTests(unittest.TestCase):
             adapter.decode_reader_trials([],"r")
         with self.assertRaisesRegex(ValueError,"reader_token"):
             adapter.decode_trial(row,"")
+
+    def test_unloaded_six_character_template_is_not_admitted(self):
+        record=fixture()
+        record["stimulusString"]="HDK+PFG"
+        record["cueLocationIdx"]=4
+        with self.assertRaisesRegex(ValueError,"geometry"):
+            adapter.decode_trial(record,"reader")
+        self.assertEqual(adapter.LOADED_LENGTHS,(2,4))
+
+    def test_default_session_respects_conditional_four_element_gate(self):
+        def make_row(i,correct,stage):
+            record=fixture()
+            record["trial_index"]=i*7
+            if stage==2:
+                record.update({"stimulusString":"H+F","cueLocationIdx":2,
+                               "correctResponse":"F","correctResponseIdx":3,
+                               "response":3 if correct else 4,
+                               "correct":correct})
+            else:
+                record.update({"response":2 if correct else 4,
+                               "correct":correct})
+            return record
+
+        below=[make_row(i,i<4,2) for i in range(44)]
+        audit=adapter.audit_default_session(below,"r1")
+        self.assertEqual(audit["easy_trials"],44)
+        self.assertEqual(audit["easy_correct"],4)
+        self.assertEqual(audit["conditional_trials"],0)
+        self.assertEqual(audit["completed_test_trials"],44)
+        self.assertFalse(audit["deployed_version_verified"])
+        self.assertFalse(audit["human_validated"])
+
+        at_gate=[make_row(i,i<5,2) for i in range(44)]
+        with self.assertRaisesRegex(ValueError,"conditional-stage"):
+            adapter.audit_default_session(at_gate,"r1")
+        complete=at_gate+[make_row(i,False,4) for i in range(44,60)]
+        audit=adapter.audit_default_session(complete,"r2")
+        self.assertEqual(audit["easy_correct"],5)
+        self.assertEqual(audit["conditional_trials"],16)
+        self.assertEqual(audit["completed_test_trials"],60)
+        self.assertTrue(audit["verified_against_published_stage_counts"])
+        self.assertFalse(audit["matched_trial_rows_to_source_csv"])
+
+        with self.assertRaisesRegex(ValueError,"conditional-stage"):
+            adapter.audit_default_session(
+                below+[make_row(44,False,4)],"r1")
+        with self.assertRaisesRegex(ValueError,"easy-stage"):
+            adapter.audit_default_session(below[:-1],"r1")
+        with self.assertRaisesRegex(ValueError,"precede easy"):
+            adapter.audit_default_session(
+                complete[:20]+[complete[44]]+complete[20:44]+complete[45:],
+                "r2")
 
     def test_source_revision_is_pinned_and_all_glyph_ids_available(self):
         self.assertEqual(len(adapter.SOURCE_REVISION),40)
