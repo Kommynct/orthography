@@ -142,7 +142,8 @@ def propose(glyph: ET.Element, rng, cfg: dict, attempt: int) -> int:
     return sum(len(commands) for commands in parsed)
 
 
-def guided_deform(glyph: ET.Element, guidance: dict, cfg: dict, attempt: int) -> int:
+def guided_deform(glyph: ET.Element, guidance: dict, cfg: dict, attempt: int,
+                  step_fraction: float = 1.0) -> int:
     """Local finite-displacement proposal around structurally ambiguous core.
 
     The guidance originates in multiscale skeleton correspondence. Both
@@ -160,7 +161,10 @@ def guided_deform(glyph: ET.Element, guidance: dict, cfg: dict, attempt: int) ->
     if len(directions) != 4:
         raise ValueError("expected normal and radial bidirectional guidance")
     direction = directions[attempt % len(directions)]
-    amount = float(cfg["perturbation"]) * (0.5 if attempt % 8 < 4 else 0.9)
+    if not 0 < step_fraction <= 1:
+        raise ValueError("invalid backtracked displacement fraction")
+    amount = (float(cfg["perturbation"]) *
+              (0.5 if attempt % 8 < 4 else 0.9) * step_fraction)
     radius = float(cfg.get("repulsion_radius_svg", 100.0))
     if amount <= 0 or radius <= 0:
         raise ValueError("invalid directed repulsion controls")
