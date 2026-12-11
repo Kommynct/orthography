@@ -101,12 +101,13 @@ def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
     image.save(output,optimize=True)
 
 
-def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict:
-    """One glyph, three stages; all centerlines derive from the exact scoring mask."""
-    glyph=engine.groups(tree)["u"]
+def skeleton_stage_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path,
+                              glyph_label: str, trace: list[dict] | None = None) -> dict:
+    """Any glyph, three stages derived from the exact scoring mask."""
+    glyph=engine.groups(tree)[glyph_label]
     image=engine.render(glyph,cfg["analysis_px"])
     legacy=engine.legacy_canonical_skeleton_masks(image,cfg)
-    stages=engine.observer_skeleton_stages(image,cfg)
+    stages=engine.observer_skeleton_stages(image,cfg,model_traces=trace)
     rows=(legacy,[x for x,_ in stages],[y for _,y in stages])
     names=("Old high-res thinning","Optically visible centerline","Minimum-description model")
     font=ImageFont.load_default(size=16)
@@ -129,7 +130,7 @@ def u_skeleton_diagnostic(tree: ET.ElementTree, cfg: dict, output: Path) -> dict
     out.save(output,optimize=True)
     from skeleton_geometry import topology
     return {
-        "glyph":"u",
+        "glyph":glyph_label,
         "legacy_skeleton_pixels":[int(x.sum()) for x in legacy],
         "observer_raw_pixels":[int(x.sum()) for x,_ in stages],
         "observer_simplified_pixels":[int(y.sum()) for _,y in stages],
@@ -245,8 +246,13 @@ def main(argv: list[str] | None = None) -> int:
                       "native":cfg["native_collision_threshold"]}},sort_keys=True))
     chart(tree,output/"chart.svg")
     canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
-    details=u_skeleton_diagnostic(tree,cfg,output/"u_skeleton_stages.png")
+    details=skeleton_stage_diagnostic(tree,cfg,output/"u_skeleton_stages.png","u")
     (output/"skeleton_diagnostics.json").write_text(json.dumps(details,indent=2)+"\n")
+    cup_traces=[]
+    cup_details=skeleton_stage_diagnostic(tree,cfg,output/"q_skeleton_stages.png",
+                                           "q",cup_traces)
+    (output/"junction_diagnostics.json").write_text(
+        json.dumps({"summary":cup_details,"model_traces":cup_traces},indent=2)+"\n")
     canonical_skeleton_figure(before_tree,cfg,output/"canonical_focus_before.png",focus=True)
     canonical_skeleton_figure(tree,cfg,output/"canonical_focus_after.png",focus=True)
     specimens(tree,output,cfg["native_sizes"],cfg["native_phases"])
