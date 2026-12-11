@@ -135,6 +135,7 @@ def build_prescore(root: Path, manifest_path: Path) -> dict:
         "source_manifest_sha256": sha(raw),
         "source_images_sha256": {item["id"]: item["sha256"] for item in source["stimuli"]},
         "observer_sha256": config["source_models"]["sha256"],
+        "prescore_scorer_sha256": sha(Path(__file__).read_bytes()),
         "protocol_sha256": sha(PROTOCOL_PATH.read_bytes()),
         "calibration": {k: params[k] for k in ("beta","lapse","bias_weight","omission_rate")},
         "offered_ids": labels,
@@ -163,6 +164,7 @@ def verify_prescore(bundle: dict) -> None:
     if (original.get("schema") != 1 or
             original.get("status") != "PRE-SCORE_DIAGNOSTIC_ONLY_NOT_QUALIFIED" or
             original.get("observer_sha256") != model["source_models"]["sha256"] or
+            original.get("prescore_scorer_sha256") != sha(Path(__file__).read_bytes()) or
             original.get("protocol_sha256") != sha(PROTOCOL_PATH.read_bytes())):
         raise ValueError("prescore does not match still-frozen observer/protocol")
     ids = original["offered_ids"]
