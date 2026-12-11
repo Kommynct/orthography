@@ -273,6 +273,22 @@ class SequenceAndValidationTests(unittest.TestCase):
         self.assertEqual(report["actual_wrong_pair_counts"][0]["opportunities"],2)
         self.assertFalse(report["human_validated"])
 
+    def test_uniform_baseline_is_explicit_and_untuned(self):
+        probs={"a":.6,"b":.3,"c":.1}
+        dev=[{"family":"dev","reader":"rd","target":"a","chosen":"a",
+              "predicted":probs}]
+        held=[{"family":"held","reader":"rh","target":"a","chosen":"b",
+               "predicted":probs}]
+        report=human_evidence.wrong_identity_report(dev,held)
+        self.assertAlmostEqual(report["uniform_full_choice_logloss"],np.log(3),places=6)
+        self.assertAlmostEqual(report["uniform_conditional_wrong_identity_logloss"],
+                               np.log(2),places=6)
+        self.assertAlmostEqual(report["conditional_wrong_identity_logloss"],
+                               -np.log(.3/.4),places=6)
+        self.assertAlmostEqual(report["conditional_wrong_logloss_gain_vs_uniform"],
+                               np.log(2)+np.log(.3/.4),places=6)
+        self.assertFalse(report["human_validated"])
+
     def test_no_actual_wrong_choices_stays_unscored_not_zero_loss(self):
         probabilities={"a":.9,"b":.07,"c":.03}
         dev=[{"family":"dev","reader":"r0","target":"a","chosen":"a",
