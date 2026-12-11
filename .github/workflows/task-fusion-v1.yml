@@ -10,7 +10,7 @@ on:
       - 'experiments/canonical-skeleton/task-fusion-run-request.json'
       - '.github/workflows/task-fusion-v1.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   exposed-evidence:
     if: github.event.repository.private == false
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.13.5'
@@ -48,3 +48,32 @@ jobs:
           path: ${{ runner.temp }}/task-fusion-exposed.json
           retention-days: 7
           if-no-files-found: error
+
+      - name: Commit strict exposed-only results after successful verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          out='experiments/canonical-skeleton/results/task-fusion-v1'
+          mkdir -p "$out"
+          cp "$RUNNER_TEMP/task-fusion-exposed.json" "$out/exposed-comparison.json"
+          "$RUNNER_TEMP/fusion-env/bin/python" - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('experiments/canonical-skeleton/results/task-fusion-v1/exposed-comparison.json')
+          d=json.loads(p.read_text())
+          assert d['schema']==1 and d['status']=='EXPOSED_DEVELOPMENT_ONLY_NOT_INDEPENDENT'
+          assert d['qualified'] is False and d['synthesis_paused'] is True
+          assert {x['source'] for x in d['family_measurements']}=={'collins','sable'}
+          print('EXPOSED_RESULT_SHA256',hashlib.sha256(p.read_bytes()).hexdigest())
+          for task in ('collins','sable'):
+              print('EXPOSED_TASK',task)
+              for name,sub in d['models'].items():
+                  m=sub[task]
+                  print(name,'full',round(m['full_choice_nll'],7),'wrong',round(m['conditional_wrong_nll'],7),'brier',round(m['brier'],7),'reader_mae',round(m['reader_wrong_rate_mae'],7),'pair_l1',round(m['pair_l1_per_response'],7))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/exposed-comparison.json"
+          git diff --cached --quiet && { echo 'no new frozen exposed result' >&2; exit 2; }
+          git commit -m 'Archive bounded task-aware exposed fusion evaluation (not qualifying)'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
