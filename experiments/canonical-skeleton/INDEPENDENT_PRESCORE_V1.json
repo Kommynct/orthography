@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "independent-optical-prescore-v1",
+  "status": "PREDECLARED_DIAGNOSTIC_ONLY_NOT_QUALIFIED",
+  "source_models": {
+    "implementation": "geometry_observer.py",
+    "sha256": "876815992bb841ebd5f64694baa05e8cd16d6f1fc67f41a3e012502849214505",
+    "blurs_px": [
+      0.85,
+      1.8,
+      3.2
+    ],
+    "distance": "foreground registered canvas multiscale normalized cosine / median(offdiagonal)",
+    "alignment": "no registration, rotation, reflection, scale or translation search",
+    "unknown_size_policy": "do not resize or assume native-pixel scale transfers"
+  },
+  "calibration": {
+    "source": "Collins 2024 eleven reader nine-way exposed development",
+    "source_sha256": "fccbaff571899f0c0c1685c71db0b171299034ef50bb08421b71b4183f4117ab",
+    "beta": 9.6,
+    "lapse": 0.4,
+    "bias_weight": 0,
+    "prior": "uniform on unseen identities",
+    "omission_rate": 0.010164141414141414,
+    "warning": "beta and lapse are at the largest fitted grid values; not reliable across families"
+  },
+  "metrics": [
+    "full_choice_nll",
+    "wrong_choice_conditional_nll",
+    "directed_top10_recall",
+    "top10_error_coverage",
+    "absolute_wrong_mae_by_target",
+    "directional_asymmetry",
+    "reader_variability",
+    "worst_observed_pair"
+  ],
+  "admission": "NEVER AUTOMATIC; untouched ci/protocols/acceptance-v1.json governs positive+negative unseen source-family observer witnesses and all human/solver gates",
+  "source_requirements": [
+    "original displayed glyph pixel files; no approximate redrawing",
+    "verifiable per-file sha256",
+    "exact grayscale polarity and unmodified common raster registration",
+    "provenance and participant/source family disjointness",
+    "complete offered alternatives with n>2",
+    "human target to actual chosen identity counts and presentations including omissions",
+    "prescore predictions committed before evaluating human choices"
+  ],
+  "exposed_families": [
+    "collins_2024_circle_radial",
+    "loomis_1982_latin_braille",
+    "alexeeva_russian_cyrillic",
+    "sable_meyer_68_shapes",
+    "tiedemann_oneshot",
+    "sloan_latin_crowding",
+    "rastle_pseudowords",
+    "vbt_strings",
+    "hooper_ziggerins_greebles"
+  ],
+  "reserve_policy": "Morgenstern and Alexeeva withheld readers remain sealed; never spend to bypass the gate",
+  "evidence_policy": "No synthetic confusion scores, no outcome-driven image recovery, no fabricated missing responses"
+}
