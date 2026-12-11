@@ -1,0 +1,1325 @@
+{
+  "status": "YEATON_SCHEDULE_ONLY_DEVELOPMENT",
+  "participant_response_values_examined": false,
+  "demographics_examined": false,
+  "protected_outcomes_read": false,
+  "alphabet_synthesis_paused": true,
+  "author_commit": "589f28ad2779e6ba18db8fa1f5c70cf9774aaaaa",
+  "sources": {
+    "strings": {
+      "bytes": 600,
+      "sha256": "9c2422286ea05df2feaf6b58c09f1740a70f8f5d199c64d5a7033b30b2ceb3f6"
+    },
+    "1A": {
+      "bytes": 13125521,
+      "sha256": "d21c5efffd534dc724b583be1c730bf95210b66c228ce7ed844652c5df867277"
+    },
+    "1B": {
+      "bytes": 13451565,
+      "sha256": "a2dca121176c0dde7eb9b5fab2c47f23035d8eab4782a98639e2c46b08e78912"
+    },
+    "2": {
+      "bytes": 13094832,
+      "sha256": "710f998c166505c2a37ffec155d7e69bce966021b23b688d11ef45b0585013e3"
+    },
+    "3": {
+      "bytes": 6792928,
+      "sha256": "2f2586c5f1569d8291a12acbe06e1c2ec12161963fb8b815d9dd411bef29d7bc"
+    }
+  },
+  "experiments": {
+    "1A": {
+      "header": [
+        "Block_Nr",
+        "Block_Name",
+        "Task_Nr",
+        "Task_Name",
+        "Trial_Nr",
+        "Trial_Id",
+        "age",
+        "check_consent",
+        "Condition_Id",
+        "corrrectnessIdx",
+        "cueChar",
+        "gender",
+        "ListOfLanguages",
+        "repCorr_selected_Maj",
+        "repCorr_selected_Min",
+        "SideExpeSelected",
+        "startTime",
+        "StimExpeSelected",
+        "Studies",
+        "subjectInput",
+        "xVal",
+        "completed",
+        "crowdsourcing_code",
+        "crowdsourcing_subj_id",
+        "end_time",
+        "exp_subject_id",
+        "group_name",
+        "rec_session_id",
+        "session_name",
+        "session_nr",
+        "start_time",
+        "subj_counter_global",
+        "subj_counter_per_group",
+        "subject_code",
+        "time_delay_offset",
+        "time_measure_std",
+        "unlocked"
+      ],
+      "projected_fields": [
+        "completed",
+        "exp_subject_id",
+        "Task_Name",
+        "Block_Nr",
+        "Trial_Nr",
+        "Trial_Id",
+        "Condition_Id",
+        "cueChar",
+        "StimExpeSelected",
+        "xVal"
+      ],
+      "counts": {
+        "archive_rows": 44649,
+        "empty_stimulus": 1089,
+        "selected_design_rows": 39600,
+        "valid_design_rows": 39600,
+        "nonexperimental_task": 3960
+      },
+      "issues": {},
+      "readers": 99,
+      "reader_trial_count_histogram": {
+        "400": 99
+      },
+      "reader_string_count_histogram": {
+        "100": 99
+      },
+      "tasks": {
+        "varPre": 9900,
+        "fixPost": 9900,
+        "varPost": 9900,
+        "fixPre": 9900
+      },
+      "target_positions": {
+        "3": 7920,
+        "4": 7920,
+        "2": 7920,
+        "1": 7920,
+        "5": 7920
+      },
+      "displacements": {
+        "-2": 6534,
+        "2": 6534,
+        "0": 26532
+      },
+      "design_cells": [
+        {
+          "task": "fixPost",
+          "position": 1,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPost",
+          "position": 2,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPost",
+          "position": 3,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPost",
+          "position": 4,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPost",
+          "position": 5,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPre",
+          "position": 1,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPre",
+          "position": 2,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPre",
+          "position": 3,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPre",
+          "position": 4,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixPre",
+          "position": 5,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "varPost",
+          "position": 1,
+          "displacement": -2,
+          "n": 990
+        },
+        {
+          "task": "varPost",
+          "position": 1,
+          "displacement": 0,
+          "n": 495
+        },
+        {
+          "task": "varPost",
+          "position": 1,
+          "displacement": 2,
+          "n": 495
+        },
+        {
+          "task": "varPost",
+          "position": 2,
+          "displacement": -2,
+          "n": 594
+        },
+        {
+          "task": "varPost",
+          "position": 2,
+          "displacement": 0,
+          "n": 297
+        },
+        {
+          "task": "varPost",
+          "position": 2,
+          "displacement": 2,
+          "n": 1089
+        },
+        {
+          "task": "varPost",
+          "position": 3,
+          "displacement": -2,
+          "n": 594
+        },
+        {
+          "task": "varPost",
+          "position": 3,
+          "displacement": 0,
+          "n": 891
+        },
+        {
+          "task": "varPost",
+          "position": 3,
+          "displacement": 2,
+          "n": 495
+        },
+        {
+          "task": "varPost",
+          "position": 4,
+          "displacement": -2,
+          "n": 594
+        },
+        {
+          "task": "varPost",
+          "position": 4,
+          "displacement": 0,
+          "n": 792
+        },
+        {
+          "task": "varPost",
+          "position": 4,
+          "displacement": 2,
+          "n": 594
+        },
+        {
+          "task": "varPost",
+          "position": 5,
+          "displacement": -2,
+          "n": 495
+        },
+        {
+          "task": "varPost",
+          "position": 5,
+          "displacement": 0,
+          "n": 891
+        },
+        {
+          "task": "varPost",
+          "position": 5,
+          "displacement": 2,
+          "n": 594
+        },
+        {
+          "task": "varPre",
+          "position": 1,
+          "displacement": -2,
+          "n": 990
+        },
+        {
+          "task": "varPre",
+          "position": 1,
+          "displacement": 0,
+          "n": 495
+        },
+        {
+          "task": "varPre",
+          "position": 1,
+          "displacement": 2,
+          "n": 495
+        },
+        {
+          "task": "varPre",
+          "position": 2,
+          "displacement": -2,
+          "n": 594
+        },
+        {
+          "task": "varPre",
+          "position": 2,
+          "displacement": 0,
+          "n": 297
+        },
+        {
+          "task": "varPre",
+          "position": 2,
+          "displacement": 2,
+          "n": 1089
+        },
+        {
+          "task": "varPre",
+          "position": 3,
+          "displacement": -2,
+          "n": 594
+        },
+        {
+          "task": "varPre",
+          "position": 3,
+          "displacement": 0,
+          "n": 891
+        },
+        {
+          "task": "varPre",
+          "position": 3,
+          "displacement": 2,
+          "n": 495
+        },
+        {
+          "task": "varPre",
+          "position": 4,
+          "displacement": -2,
+          "n": 594
+        },
+        {
+          "task": "varPre",
+          "position": 4,
+          "displacement": 0,
+          "n": 792
+        },
+        {
+          "task": "varPre",
+          "position": 4,
+          "displacement": 2,
+          "n": 594
+        },
+        {
+          "task": "varPre",
+          "position": 5,
+          "displacement": -2,
+          "n": 495
+        },
+        {
+          "task": "varPre",
+          "position": 5,
+          "displacement": 0,
+          "n": 891
+        },
+        {
+          "task": "varPre",
+          "position": 5,
+          "displacement": 2,
+          "n": 594
+        }
+      ],
+      "target_letters": {
+        "H": 2772,
+        "B": 3564,
+        "R": 3960,
+        "N": 2772,
+        "M": 4356,
+        "G": 3168,
+        "D": 1980,
+        "L": 2772,
+        "S": 3564,
+        "T": 2376,
+        "P": 3960,
+        "C": 2376,
+        "K": 1584,
+        "F": 396
+      },
+      "unique_strings": 100,
+      "trial_id_string_count_histogram": {
+        "1": 100
+      },
+      "exact_design_verified": true
+    },
+    "1B": {
+      "header": [
+        "Block_Nr",
+        "Block_Name",
+        "Task_Nr",
+        "Task_Name",
+        "Trial_Nr",
+        "Trial_Id",
+        "age",
+        "check_consent",
+        "Condition_Id",
+        "copy_of_cueChar",
+        "corrrectnessIdx",
+        "cueChar",
+        "gender",
+        "ListOfLanguages",
+        "repCorr_selected_Maj",
+        "repCorr_selected_Min",
+        "SideExpeSelected",
+        "startTime",
+        "StimExpeSelected",
+        "Studies",
+        "subjectInput",
+        "xVal",
+        "completed",
+        "crowdsourcing_code",
+        "crowdsourcing_subj_id",
+        "end_time",
+        "exp_subject_id",
+        "group_name",
+        "rec_session_id",
+        "session_name",
+        "session_nr",
+        "start_time",
+        "subj_counter_global",
+        "subj_counter_per_group",
+        "subject_code",
+        "time_delay_offset",
+        "time_measure_std",
+        "unlocked"
+      ],
+      "projected_fields": [
+        "completed",
+        "exp_subject_id",
+        "Task_Name",
+        "Block_Nr",
+        "Trial_Nr",
+        "Trial_Id",
+        "Condition_Id",
+        "cueChar",
+        "StimExpeSelected",
+        "xVal"
+      ],
+      "counts": {
+        "archive_rows": 45100,
+        "empty_stimulus": 1100,
+        "selected_design_rows": 40000,
+        "valid_design_rows": 40000,
+        "nonexperimental_task": 4000
+      },
+      "issues": {},
+      "readers": 100,
+      "reader_trial_count_histogram": {
+        "400": 100
+      },
+      "reader_string_count_histogram": {
+        "100": 100
+      },
+      "tasks": {
+        "fixPre": 10000,
+        "varPre": 10000,
+        "varPost": 10000,
+        "fixPost": 10000
+      },
+      "target_positions": {
+        "1": 8000,
+        "4": 8000,
+        "5": 8000,
+        "2": 8000,
+        "3": 8000
+      },
+      "displacements": {
+        "0": 26800,
+        "-4": 6600,
+        "4": 6600
+      },
+      "design_cells": [
+        {
+          "task": "fixPost",
+          "position": 1,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPost",
+          "position": 2,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPost",
+          "position": 3,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPost",
+          "position": 4,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPost",
+          "position": 5,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPre",
+          "position": 1,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPre",
+          "position": 2,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPre",
+          "position": 3,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPre",
+          "position": 4,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "fixPre",
+          "position": 5,
+          "displacement": 0,
+          "n": 2000
+        },
+        {
+          "task": "varPost",
+          "position": 1,
+          "displacement": -4,
+          "n": 1000
+        },
+        {
+          "task": "varPost",
+          "position": 1,
+          "displacement": 0,
+          "n": 500
+        },
+        {
+          "task": "varPost",
+          "position": 1,
+          "displacement": 4,
+          "n": 500
+        },
+        {
+          "task": "varPost",
+          "position": 2,
+          "displacement": -4,
+          "n": 600
+        },
+        {
+          "task": "varPost",
+          "position": 2,
+          "displacement": 0,
+          "n": 300
+        },
+        {
+          "task": "varPost",
+          "position": 2,
+          "displacement": 4,
+          "n": 1100
+        },
+        {
+          "task": "varPost",
+          "position": 3,
+          "displacement": -4,
+          "n": 600
+        },
+        {
+          "task": "varPost",
+          "position": 3,
+          "displacement": 0,
+          "n": 900
+        },
+        {
+          "task": "varPost",
+          "position": 3,
+          "displacement": 4,
+          "n": 500
+        },
+        {
+          "task": "varPost",
+          "position": 4,
+          "displacement": -4,
+          "n": 600
+        },
+        {
+          "task": "varPost",
+          "position": 4,
+          "displacement": 0,
+          "n": 800
+        },
+        {
+          "task": "varPost",
+          "position": 4,
+          "displacement": 4,
+          "n": 600
+        },
+        {
+          "task": "varPost",
+          "position": 5,
+          "displacement": -4,
+          "n": 500
+        },
+        {
+          "task": "varPost",
+          "position": 5,
+          "displacement": 0,
+          "n": 900
+        },
+        {
+          "task": "varPost",
+          "position": 5,
+          "displacement": 4,
+          "n": 600
+        },
+        {
+          "task": "varPre",
+          "position": 1,
+          "displacement": -4,
+          "n": 1000
+        },
+        {
+          "task": "varPre",
+          "position": 1,
+          "displacement": 0,
+          "n": 500
+        },
+        {
+          "task": "varPre",
+          "position": 1,
+          "displacement": 4,
+          "n": 500
+        },
+        {
+          "task": "varPre",
+          "position": 2,
+          "displacement": -4,
+          "n": 600
+        },
+        {
+          "task": "varPre",
+          "position": 2,
+          "displacement": 0,
+          "n": 300
+        },
+        {
+          "task": "varPre",
+          "position": 2,
+          "displacement": 4,
+          "n": 1100
+        },
+        {
+          "task": "varPre",
+          "position": 3,
+          "displacement": -4,
+          "n": 600
+        },
+        {
+          "task": "varPre",
+          "position": 3,
+          "displacement": 0,
+          "n": 900
+        },
+        {
+          "task": "varPre",
+          "position": 3,
+          "displacement": 4,
+          "n": 500
+        },
+        {
+          "task": "varPre",
+          "position": 4,
+          "displacement": -4,
+          "n": 600
+        },
+        {
+          "task": "varPre",
+          "position": 4,
+          "displacement": 0,
+          "n": 800
+        },
+        {
+          "task": "varPre",
+          "position": 4,
+          "displacement": 4,
+          "n": 600
+        },
+        {
+          "task": "varPre",
+          "position": 5,
+          "displacement": -4,
+          "n": 500
+        },
+        {
+          "task": "varPre",
+          "position": 5,
+          "displacement": 0,
+          "n": 900
+        },
+        {
+          "task": "varPre",
+          "position": 5,
+          "displacement": 4,
+          "n": 600
+        }
+      ],
+      "target_letters": {
+        "R": 4000,
+        "N": 2800,
+        "L": 2800,
+        "H": 2800,
+        "T": 2400,
+        "P": 4000,
+        "C": 2400,
+        "B": 3600,
+        "K": 1600,
+        "D": 2000,
+        "G": 3200,
+        "M": 4400,
+        "S": 3600,
+        "F": 400
+      },
+      "unique_strings": 100,
+      "trial_id_string_count_histogram": {
+        "1": 100
+      },
+      "exact_design_verified": true
+    },
+    "2": {
+      "header": [
+        "Block_Nr",
+        "Block_Name",
+        "Task_Nr",
+        "Task_Name",
+        "Trial_Nr",
+        "Trial_Id",
+        "age",
+        "check_consent",
+        "Condition_Id",
+        "copy_of_cueChar",
+        "corrrectnessIdx",
+        "cueChar",
+        "gender",
+        "ListOfLanguages",
+        "repCorr_selected_Maj",
+        "repCorr_selected_Min",
+        "SideExpeSelected",
+        "startTime",
+        "StimExpeSelected",
+        "Studies",
+        "subjectInput",
+        "xVal",
+        "completed",
+        "crowdsourcing_code",
+        "crowdsourcing_subj_id",
+        "end_time",
+        "exp_subject_id",
+        "group_name",
+        "rec_session_id",
+        "session_name",
+        "session_nr",
+        "start_time",
+        "subj_counter_global",
+        "subj_counter_per_group",
+        "subject_code",
+        "time_delay_offset",
+        "time_measure_std",
+        "unlocked"
+      ],
+      "projected_fields": [
+        "completed",
+        "exp_subject_id",
+        "Task_Name",
+        "Block_Nr",
+        "Trial_Nr",
+        "Trial_Id",
+        "Condition_Id",
+        "cueChar",
+        "StimExpeSelected",
+        "xVal"
+      ],
+      "counts": {
+        "archive_rows": 43747,
+        "empty_stimulus": 1067,
+        "selected_design_rows": 38800,
+        "valid_design_rows": 38800,
+        "nonexperimental_task": 3880
+      },
+      "issues": {},
+      "readers": 97,
+      "reader_trial_count_histogram": {
+        "400": 97
+      },
+      "reader_string_count_histogram": {
+        "100": 97
+      },
+      "tasks": {
+        "fixOrd": 9700,
+        "varMask": 9700,
+        "varOrd": 9700,
+        "fixMask": 9700
+      },
+      "target_positions": {
+        "4": 7760,
+        "2": 7760,
+        "3": 7760,
+        "1": 7760,
+        "5": 7760
+      },
+      "displacements": {
+        "0": 25996,
+        "-4": 6402,
+        "4": 6402
+      },
+      "design_cells": [
+        {
+          "task": "fixMask",
+          "position": 1,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixMask",
+          "position": 2,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixMask",
+          "position": 3,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixMask",
+          "position": 4,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixMask",
+          "position": 5,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixOrd",
+          "position": 1,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixOrd",
+          "position": 2,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixOrd",
+          "position": 3,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixOrd",
+          "position": 4,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "fixOrd",
+          "position": 5,
+          "displacement": 0,
+          "n": 1940
+        },
+        {
+          "task": "varMask",
+          "position": 1,
+          "displacement": -4,
+          "n": 970
+        },
+        {
+          "task": "varMask",
+          "position": 1,
+          "displacement": 0,
+          "n": 485
+        },
+        {
+          "task": "varMask",
+          "position": 1,
+          "displacement": 4,
+          "n": 485
+        },
+        {
+          "task": "varMask",
+          "position": 2,
+          "displacement": -4,
+          "n": 582
+        },
+        {
+          "task": "varMask",
+          "position": 2,
+          "displacement": 0,
+          "n": 291
+        },
+        {
+          "task": "varMask",
+          "position": 2,
+          "displacement": 4,
+          "n": 1067
+        },
+        {
+          "task": "varMask",
+          "position": 3,
+          "displacement": -4,
+          "n": 582
+        },
+        {
+          "task": "varMask",
+          "position": 3,
+          "displacement": 0,
+          "n": 873
+        },
+        {
+          "task": "varMask",
+          "position": 3,
+          "displacement": 4,
+          "n": 485
+        },
+        {
+          "task": "varMask",
+          "position": 4,
+          "displacement": -4,
+          "n": 582
+        },
+        {
+          "task": "varMask",
+          "position": 4,
+          "displacement": 0,
+          "n": 776
+        },
+        {
+          "task": "varMask",
+          "position": 4,
+          "displacement": 4,
+          "n": 582
+        },
+        {
+          "task": "varMask",
+          "position": 5,
+          "displacement": -4,
+          "n": 485
+        },
+        {
+          "task": "varMask",
+          "position": 5,
+          "displacement": 0,
+          "n": 873
+        },
+        {
+          "task": "varMask",
+          "position": 5,
+          "displacement": 4,
+          "n": 582
+        },
+        {
+          "task": "varOrd",
+          "position": 1,
+          "displacement": -4,
+          "n": 970
+        },
+        {
+          "task": "varOrd",
+          "position": 1,
+          "displacement": 0,
+          "n": 485
+        },
+        {
+          "task": "varOrd",
+          "position": 1,
+          "displacement": 4,
+          "n": 485
+        },
+        {
+          "task": "varOrd",
+          "position": 2,
+          "displacement": -4,
+          "n": 582
+        },
+        {
+          "task": "varOrd",
+          "position": 2,
+          "displacement": 0,
+          "n": 291
+        },
+        {
+          "task": "varOrd",
+          "position": 2,
+          "displacement": 4,
+          "n": 1067
+        },
+        {
+          "task": "varOrd",
+          "position": 3,
+          "displacement": -4,
+          "n": 582
+        },
+        {
+          "task": "varOrd",
+          "position": 3,
+          "displacement": 0,
+          "n": 873
+        },
+        {
+          "task": "varOrd",
+          "position": 3,
+          "displacement": 4,
+          "n": 485
+        },
+        {
+          "task": "varOrd",
+          "position": 4,
+          "displacement": -4,
+          "n": 582
+        },
+        {
+          "task": "varOrd",
+          "position": 4,
+          "displacement": 0,
+          "n": 776
+        },
+        {
+          "task": "varOrd",
+          "position": 4,
+          "displacement": 4,
+          "n": 582
+        },
+        {
+          "task": "varOrd",
+          "position": 5,
+          "displacement": -4,
+          "n": 485
+        },
+        {
+          "task": "varOrd",
+          "position": 5,
+          "displacement": 0,
+          "n": 873
+        },
+        {
+          "task": "varOrd",
+          "position": 5,
+          "displacement": 4,
+          "n": 582
+        }
+      ],
+      "target_letters": {
+        "L": 2716,
+        "P": 3880,
+        "S": 3492,
+        "N": 2716,
+        "D": 1940,
+        "B": 3492,
+        "G": 3104,
+        "T": 2328,
+        "F": 388,
+        "M": 4268,
+        "C": 2328,
+        "K": 1552,
+        "H": 2716,
+        "R": 3880
+      },
+      "unique_strings": 100,
+      "trial_id_string_count_histogram": {
+        "1": 100
+      },
+      "exact_design_verified": true
+    },
+    "3": {
+      "header": [
+        "Block_Nr",
+        "Block_Name",
+        "Task_Nr",
+        "Task_Name",
+        "Trial_Nr",
+        "Trial_Id",
+        "age",
+        "check_consent",
+        "Condition_Id",
+        "copy_of_cueChar",
+        "corrrectnessIdx",
+        "cueChar",
+        "gender",
+        "ListOfLanguages",
+        "repCorr_selected_Maj",
+        "repCorr_selected_Min",
+        "SideExpeSelected",
+        "startTime",
+        "StimExpeSelected",
+        "Studies",
+        "subjectInput",
+        "xVal",
+        "completed",
+        "crowdsourcing_code",
+        "crowdsourcing_subj_id",
+        "end_time",
+        "exp_subject_id",
+        "group_name",
+        "rec_session_id",
+        "session_name",
+        "session_nr",
+        "start_time",
+        "subj_counter_global",
+        "subj_counter_per_group",
+        "subject_code",
+        "time_delay_offset",
+        "time_measure_std",
+        "unlocked"
+      ],
+      "projected_fields": [
+        "completed",
+        "exp_subject_id",
+        "Task_Name",
+        "Block_Nr",
+        "Trial_Nr",
+        "Trial_Id",
+        "Condition_Id",
+        "cueChar",
+        "StimExpeSelected",
+        "xVal"
+      ],
+      "counts": {
+        "archive_rows": 22572,
+        "empty_stimulus": 693,
+        "selected_design_rows": 19800,
+        "valid_design_rows": 19800,
+        "nonexperimental_task": 1980,
+        "undefined_trial_101": 99
+      },
+      "issues": {},
+      "readers": 99,
+      "reader_trial_count_histogram": {
+        "200": 99
+      },
+      "reader_string_count_histogram": {
+        "100": 99
+      },
+      "tasks": {
+        "fixMask_long": 9900,
+        "varMask_long": 9900
+      },
+      "target_positions": {
+        "2": 4059,
+        "4": 4059,
+        "1": 3762,
+        "5": 3861,
+        "3": 4059
+      },
+      "displacements": {
+        "0": 13167,
+        "-4": 3366,
+        "4": 3267
+      },
+      "design_cells": [
+        {
+          "task": "fixMask_long",
+          "position": 1,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixMask_long",
+          "position": 2,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixMask_long",
+          "position": 3,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixMask_long",
+          "position": 4,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "fixMask_long",
+          "position": 5,
+          "displacement": 0,
+          "n": 1980
+        },
+        {
+          "task": "varMask_long",
+          "position": 1,
+          "displacement": -4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 1,
+          "displacement": 0,
+          "n": 594
+        },
+        {
+          "task": "varMask_long",
+          "position": 1,
+          "displacement": 4,
+          "n": 495
+        },
+        {
+          "task": "varMask_long",
+          "position": 2,
+          "displacement": -4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 2,
+          "displacement": 0,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 2,
+          "displacement": 4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 3,
+          "displacement": -4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 3,
+          "displacement": 0,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 3,
+          "displacement": 4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 4,
+          "displacement": -4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 4,
+          "displacement": 0,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 4,
+          "displacement": 4,
+          "n": 693
+        },
+        {
+          "task": "varMask_long",
+          "position": 5,
+          "displacement": -4,
+          "n": 594
+        },
+        {
+          "task": "varMask_long",
+          "position": 5,
+          "displacement": 0,
+          "n": 594
+        },
+        {
+          "task": "varMask_long",
+          "position": 5,
+          "displacement": 4,
+          "n": 693
+        }
+      ],
+      "target_letters": {
+        "G": 1485,
+        "T": 1287,
+        "B": 1683,
+        "H": 1287,
+        "M": 1782,
+        "P": 1881,
+        "C": 1287,
+        "N": 1089,
+        "R": 1782,
+        "S": 1683,
+        "D": 1287,
+        "L": 1089,
+        "K": 1188,
+        "F": 990
+      },
+      "unique_strings": 100,
+      "trial_id_string_count_histogram": {
+        "1": 100
+      },
+      "exact_design_verified": true
+    }
+  },
+  "reader_identifier_overlap": {
+    "1A-1B": 0,
+    "1A-2": 0,
+    "1A-3": 0,
+    "1B-2": 0,
+    "1B-3": 0,
+    "2-3": 0
+  },
+  "all_designs_verified": true,
+  "limitations": [
+    "Identifier overlap is not proof of cohort overlap or independence.",
+    "Intended CSS font is not exact deployed glyph geometry.",
+    "Free typed letter response, not a displayed choice list.",
+    "Raw response schema and invalid/omission domain not yet decoded."
+  ]
+}
