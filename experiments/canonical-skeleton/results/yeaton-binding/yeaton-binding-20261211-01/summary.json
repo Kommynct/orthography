@@ -1,0 +1,3639 @@
+{
+  "status": "YEATON_CONTEXTUAL_DEVELOPMENT_ONLY",
+  "participant_response_values_examined": true,
+  "demographics_examined": false,
+  "protected_outcomes_read": false,
+  "alphabet_synthesis_paused": true,
+  "independent_qualified": false,
+  "published_membership_verified": false,
+  "sources": {
+    "strings": {
+      "bytes": 600,
+      "sha256": "9c2422286ea05df2feaf6b58c09f1740a70f8f5d199c64d5a7033b30b2ceb3f6"
+    },
+    "1A": {
+      "bytes": 13125521,
+      "sha256": "d21c5efffd534dc724b583be1c730bf95210b66c228ce7ed844652c5df867277"
+    },
+    "1B": {
+      "bytes": 13451565,
+      "sha256": "a2dca121176c0dde7eb9b5fab2c47f23035d8eab4782a98639e2c46b08e78912"
+    },
+    "2": {
+      "bytes": 13094832,
+      "sha256": "710f998c166505c2a37ffec155d7e69bce966021b23b688d11ef45b0585013e3"
+    },
+    "3": {
+      "bytes": 6792928,
+      "sha256": "2f2586c5f1569d8291a12acbe06e1c2ec12161963fb8b815d9dd411bef29d7bc"
+    }
+  },
+  "sample": {
+    "n": 138200,
+    "readers": 395,
+    "strings": 100,
+    "design_cells": 1400,
+    "response_categories": {
+      "0": 84,
+      "1": 11702,
+      "2": 9520,
+      "3": 7586,
+      "4": 488,
+      "5": 4652,
+      "6": 11896,
+      "7": 12779,
+      "8": 104,
+      "9": 233,
+      "10": 5427,
+      "11": 9373,
+      "12": 13004,
+      "13": 7830,
+      "14": 90,
+      "15": 10784,
+      "16": 19,
+      "17": 13143,
+      "18": 11898,
+      "19": 7187,
+      "20": 64,
+      "21": 92,
+      "22": 43,
+      "23": 21,
+      "24": 82,
+      "25": 8,
+      "27": 4,
+      "28": 87
+    }
+  },
+  "recovery": {
+    "recovery": [
+      {
+        "true_gate": 0.05,
+        "fitted_gate": 0.051328912368762136,
+        "absolute_gate_error": 0.0013289123687621335,
+        "q_rmse": 0.0028510033553543887,
+        "fit": {
+          "iterations": 16,
+          "converged": true,
+          "train_nll": 1.6985938131326197,
+          "penalized_nll": 1.709536612078059,
+          "gates": [
+            0.051328912368762136
+          ],
+          "gate_support": [
+            42000
+          ],
+          "active_gate_groups": 1,
+          "active_q_groups": 1
+        }
+      },
+      {
+        "true_gate": 0.2,
+        "fitted_gate": 0.1992520812728782,
+        "absolute_gate_error": 0.0007479187271218213,
+        "q_rmse": 0.0032713845840272033,
+        "fit": {
+          "iterations": 13,
+          "converged": true,
+          "train_nll": 1.9952773432993078,
+          "penalized_nll": 2.006162588707751,
+          "gates": [
+            0.1992520812728782
+          ],
+          "gate_support": [
+            42000
+          ],
+          "active_gate_groups": 1,
+          "active_q_groups": 1
+        }
+      },
+      {
+        "true_gate": 0.45,
+        "fitted_gate": 0.4535104379069244,
+        "absolute_gate_error": 0.003510437906924402,
+        "q_rmse": 0.003922416846232602,
+        "fit": {
+          "iterations": 27,
+          "converged": true,
+          "train_nll": 2.2849323748725148,
+          "penalized_nll": 2.2959047091891964,
+          "gates": [
+            0.4535104379069244
+          ],
+          "gate_support": [
+            42000
+          ],
+          "active_gate_groups": 1,
+          "active_q_groups": 1
+        }
+      }
+    ],
+    "identical_q_negative_control_max_difference": 6.938893903907228e-18
+  },
+  "transfer": {
+    "1A": {
+      "eligible": 39600,
+      "scheduled": 39600,
+      "models": {
+        "identity": {
+          "full_nll": 1.6430249447756295,
+          "wrong_nll": 2.786834922674011,
+          "brier": 0.5772171120985786,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.6758657282280292,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.0936897879669311,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.21966921828258487,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.009877401343030426,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 5.3576117893711364e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 9.28776280409438e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.0007514104334897186,
+              "count": 18
+            }
+          }
+        },
+        "cue_identity": {
+          "full_nll": 1.649969350200785,
+          "wrong_nll": 2.821974675427992,
+          "brier": 0.5765810337447205,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.5817449338431199,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.12117069236505482,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.2792946698356813,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.015586131412534423,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0004972438536632479,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.0005780297810805767,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.0011282989088657644,
+              "count": 18
+            }
+          }
+        },
+        "simple": {
+          "full_nll": 1.4540598007473295,
+          "wrong_nll": 2.262081290275383,
+          "brier": 0.566873954280023,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.6721912951159059,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.20989482939661686,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.10710715947957966,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.009908352799194301,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.891433188430619e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 9.120340026992402e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.0007582454765491475,
+              "count": 18
+            }
+          }
+        },
+        "cue": {
+          "full_nll": 1.441749338922354,
+          "wrong_nll": 2.2692566982491114,
+          "brier": 0.5618013926726436,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.6103514303137048,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.27133051003402564,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.10738206081987475,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.010043478839121813,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.877655434843218e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 9.443369188530246e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.0007493097470393717,
+              "count": 18
+            }
+          }
+        },
+        "displacement": {
+          "full_nll": 1.452128838566156,
+          "wrong_nll": 2.338380512193505,
+          "brier": 0.5571077805072328,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.6049415749430069,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.26478147085199305,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.11923260898711542,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.0101288474095623,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.8377595622910966e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 9.29282918911511e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.0007741919208082316,
+              "count": 18
+            }
+          }
+        },
+        "joint": {
+          "full_nll": 1.4607470285840758,
+          "wrong_nll": 2.3430191301049383,
+          "brier": 0.5589329873688738,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.5755371648755393,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.24468291111380577,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.1662112847767977,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.012280950920229372,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.00018016683820429053,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.00026275003142505447,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.0008447714439985388,
+              "count": 18
+            }
+          }
+        },
+        "far_control": {
+          "full_nll": 1.5283213436537324,
+          "wrong_nll": 2.562056260697461,
+          "brier": 0.565080100626294,
+          "categories": {
+            "correct": {
+              "observed": 0.6472222222222223,
+              "predicted": 0.610029709640331,
+              "count": 25630
+            },
+            "wrong_in_string": {
+              "observed": 0.24265151515151515,
+              "predicted": 0.24569636440110434,
+              "count": 9609
+            },
+            "absent_inventory": {
+              "observed": 0.09974747474747475,
+              "predicted": 0.13311934871847614,
+              "count": 3950
+            },
+            "outside_inventory": {
+              "observed": 0.009924242424242424,
+              "predicted": 0.010245943554173177,
+              "count": 393
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.8916980532249895e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 9.42040245376373e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00045454545454545455,
+              "predicted": 0.000765512680845414,
+              "count": 18
+            }
+          }
+        }
+      }
+    },
+    "1B": {
+      "eligible": 40000,
+      "scheduled": 40000,
+      "models": {
+        "identity": {
+          "full_nll": 1.8634121991776482,
+          "wrong_nll": 2.796328902078215,
+          "brier": 0.6574843493998858,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.6994097328847058,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.08746596408517808,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.20259762577424276,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.009641708984246029,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 5.3772228233515664e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 6.072167436544347e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0007704743690283639,
+              "count": 17
+            }
+          }
+        },
+        "cue_identity": {
+          "full_nll": 1.851184453959517,
+          "wrong_nll": 2.851564313860772,
+          "brier": 0.6429351902409376,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.623072890974748,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.11043464228652065,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.24879396199385811,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.015502706068195562,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0004988584562773184,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 0.0004988584562773184,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0011980817641229365,
+              "count": 17
+            }
+          }
+        },
+        "simple": {
+          "full_nll": 1.6638534500454327,
+          "wrong_nll": 2.328066036510892,
+          "brier": 0.645414561100639,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.6965005171776918,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.19908815823055484,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.09384630710555304,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.009688314384359237,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.935266333592279e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 5.760486123332962e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0007697455772717794,
+              "count": 17
+            }
+          }
+        },
+        "cue": {
+          "full_nll": 1.6374377793195323,
+          "wrong_nll": 2.3400736561459023,
+          "brier": 0.6313425064007276,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.6487009744317686,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.24609374946794596,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.0944905236137334,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.009843736560176711,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.929010129947656e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 5.777471112727217e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0007639511139485374,
+              "count": 17
+            }
+          }
+        },
+        "displacement": {
+          "full_nll": 1.6453624445660524,
+          "wrong_nll": 2.421070869509398,
+          "brier": 0.6206071780873941,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.6444680963325032,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.23924769861476608,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.10543651678120831,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.009946261092665028,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.891757623506838e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 5.815277241108476e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0007943568302112164,
+              "count": 17
+            }
+          }
+        },
+        "joint": {
+          "full_nll": 1.6412650963776476,
+          "wrong_nll": 2.42011510605519,
+          "brier": 0.6178235068324207,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.6208138725648845,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.2256592104253784,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.139815958294924,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.012425628118242738,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0001842108497114189,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 0.0001842108497114189,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0009169088971474974,
+              "count": 17
+            }
+          }
+        },
+        "far_control": {
+          "full_nll": 1.7068145336200384,
+          "wrong_nll": 2.563335799451652,
+          "brier": 0.6283699803915852,
+          "categories": {
+            "correct": {
+              "observed": 0.589125,
+              "predicted": 0.6531255489384599,
+              "count": 23565
+            },
+            "wrong_in_string": {
+              "observed": 0.277375,
+              "predicted": 0.21310726932473753,
+              "count": 11095
+            },
+            "absent_inventory": {
+              "observed": 0.122575,
+              "predicted": 0.12288462473737669,
+              "count": 4903
+            },
+            "outside_inventory": {
+              "observed": 0.010425,
+              "predicted": 0.0099732824867881,
+              "count": 417
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.9397972968423076e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.5e-05,
+              "predicted": 6.0798524484743765e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.000425,
+              "predicted": 0.0007990780151846556,
+              "count": 17
+            }
+          }
+        }
+      }
+    },
+    "2": {
+      "eligible": 19400,
+      "scheduled": 38800,
+      "models": {
+        "identity": {
+          "full_nll": 1.5520101501259982,
+          "wrong_nll": 2.8313845299282905,
+          "brier": 0.5407651236992539,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6496794427413921,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.1017511757025227,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.23747207271325646,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.010495728086839297,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 5.31885146706915e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.531178008237615e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.0004630804612364602,
+              "count": 27
+            }
+          }
+        },
+        "cue_identity": {
+          "full_nll": 1.5674327372572903,
+          "wrong_nll": 2.87230882350671,
+          "brier": 0.5406235706671891,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6932753146874826,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.08769209115128958,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.20426037254151927,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.013019689949792187,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0004330507458336345,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.0004330507458336345,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.0008864301782491644,
+              "count": 27
+            }
+          }
+        },
+        "simple": {
+          "full_nll": 1.395341105992706,
+          "wrong_nll": 2.364282119926319,
+          "brier": 0.532056339954557,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6461381731617908,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.23078926972593453,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.11188477994535033,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.010591999586055029,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.8151841129741474e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.176277113676026e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.0004658629686027989,
+              "count": 27
+            }
+          }
+        },
+        "cue": {
+          "full_nll": 1.3972565348871986,
+          "wrong_nll": 2.3752144342131314,
+          "brier": 0.5300317750774904,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6850119523338353,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.192154683051541,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.1117989618854287,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.01043333556377553,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.788118811527135e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.34774288675573e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.00046970854843671363,
+              "count": 27
+            }
+          }
+        },
+        "displacement": {
+          "full_nll": 1.391665836106387,
+          "wrong_nll": 2.494949660299003,
+          "brier": 0.5107332549002856,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6762182518052883,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.18599814500385614,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.12668576439616358,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.010496851604197258,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.772434453006875e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.189732806186682e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.00047136551790286253,
+              "count": 27
+            }
+          }
+        },
+        "joint": {
+          "full_nll": 1.3924317705927047,
+          "wrong_nll": 2.50033927303398,
+          "brier": 0.5106909560644108,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6854105478555451,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.18754911425876605,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.11640497140866458,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.009801413244367837,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.00012518747923814772,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.00012518747923814772,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.0005835782741801121,
+              "count": 27
+            }
+          }
+        },
+        "far_control": {
+          "full_nll": 1.4294729738052279,
+          "wrong_nll": 2.605196607424876,
+          "brier": 0.5148656955585621,
+          "categories": {
+            "correct": {
+              "observed": 0.6786082474226804,
+              "predicted": 0.6726442145479151,
+              "count": 13165
+            },
+            "wrong_in_string": {
+              "observed": 0.22618556701030929,
+              "predicted": 0.16203119539408975,
+              "count": 4388
+            },
+            "absent_inventory": {
+              "observed": 0.08597938144329897,
+              "predicted": 0.15409461768022034,
+              "count": 1668
+            },
+            "outside_inventory": {
+              "observed": 0.007835051546391752,
+              "predicted": 0.01062712640482839,
+              "count": 152
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.8269580175582965e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.142525851198638e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.0013917525773195875,
+              "predicted": 0.00047315113425886585,
+              "count": 27
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "eligible": 0,
+      "scheduled": 19800,
+      "models": {}
+    }
+  },
+  "simple_gate_profile": [
+    {
+      "fixed_gate": 0,
+      "iterations": 2,
+      "converged": true,
+      "train_nll": 1.476421841969272,
+      "penalized_nll": 1.4808285349790753,
+      "gates": [
+        0.0
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    },
+    {
+      "fixed_gate": 0.05,
+      "iterations": 8,
+      "converged": true,
+      "train_nll": 1.4367198110418153,
+      "penalized_nll": 1.441215476437912,
+      "gates": [
+        0.05
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    },
+    {
+      "fixed_gate": 0.1,
+      "iterations": 10,
+      "converged": true,
+      "train_nll": 1.4076448317356929,
+      "penalized_nll": 1.4122182702831536,
+      "gates": [
+        0.1
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    },
+    {
+      "fixed_gate": 0.2,
+      "iterations": 17,
+      "converged": true,
+      "train_nll": 1.3838122156766963,
+      "penalized_nll": 1.3884919706657208,
+      "gates": [
+        0.2
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    },
+    {
+      "fixed_gate": 0.35,
+      "iterations": 31,
+      "converged": true,
+      "train_nll": 1.4151680795398447,
+      "penalized_nll": 1.419959030256401,
+      "gates": [
+        0.35
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    },
+    {
+      "fixed_gate": 0.5,
+      "iterations": 43,
+      "converged": true,
+      "train_nll": 1.5117245426068584,
+      "penalized_nll": 1.5166111608346429,
+      "gates": [
+        0.5
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    },
+    {
+      "fixed_gate": 0.7,
+      "iterations": 52,
+      "converged": true,
+      "train_nll": 1.7653279674791693,
+      "penalized_nll": 1.7702793619169677,
+      "gates": [
+        0.7
+      ],
+      "gate_support": [
+        138200
+      ],
+      "active_gate_groups": 1,
+      "active_q_groups": 1
+    }
+  ],
+  "models": {
+    "identity": {
+      "n": 138200,
+      "full_nll": 1.5868927411491136,
+      "wrong_nll": 2.8146341078583643,
+      "brier": 0.5542042360749048,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.666776294282714,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.09699721601262298,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.2254057867363883,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.010024328992998424,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 5.0385476284488194e-05,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 7.840876515605736e-05,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.0006675797338356656,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 687.610475337445
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 1391.7408112864541
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 1823.6921399887615
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 2976.5060712968125
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 2583.110856534122
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 1966.186236241796
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 1254.7342393359932
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 721.4344229231122
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 117788,
+          "observed": 0.33148538051414406,
+          "predicted": 0.3138906472032865
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 20412,
+          "observed": 0.34778561630413485,
+          "predicted": 0.44478564458887904
+        }
+      ],
+      "max_directed_pair_error": 0.046750716814946434,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.15653391915933246,
+        "abs_error": 0.02199644448006169
+      },
+      "modeled_off_target_source_intrusion_probability": 0.0,
+      "modeled_target_source_intrusion_probability": 0.096997216012623,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.4875892476747803,
+          "wrong_nll": 2.82372046092294,
+          "brier": 0.5171972315547181,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6675583558233523,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.09683818554246389,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.22487888593269678,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.009924761614142096,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.9565307993382186e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.746432468376287e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.0006727814546677133,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 2.0380023413135926,
+          "wrong_nll": 2.7777606174307308,
+          "brier": 0.7229044570401106,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.6677148839219897,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.09679161398947432,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.22474822811510956,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.009944360063219342,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.956544186200241e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 7.678879042673684e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.000674559677918315,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.3045105521394331,
+          "wrong_nll": 2.839347374670704,
+          "brier": 0.4503200509247037,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.667237231167385,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.09693372924395795,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.22514693650692214,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.00988455448665372,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.956503335569738e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 7.885021455126985e-05,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0006691333471742111,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.2537017913471977,
+          "wrong_nll": 2.9012403767797235,
+          "brier": 0.4275324716857011,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.6620997242619274,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.09794818609680671,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.22855654709785678,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.010619721803937278,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 5.52899169747383e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.405632838432334e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006364744941127132,
+              "count": 7
+            }
+          }
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.0
+      ]
+    },
+    "cue_identity": {
+      "n": 138200,
+      "full_nll": 1.5861058339593577,
+      "wrong_nll": 2.859412214052185,
+      "brier": 0.5470237194230761,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.6580708937039397,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.09852533283448099,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.22697009018248926,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.014447034819183812,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 0.0004446895980256106,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 0.00047222505174087634,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.0010697338101397615,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 703.8252066611889
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 1402.833874902695
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 1813.384674303711
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 3151.5617705837776
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 2601.978510216498
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 2009.1785699177528
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 1207.2097604198284
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 726.22863071982
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0.05,
+          "hi": 0.1,
+          "n": 1164,
+          "observed": 0.06786941580756013,
+          "predicted": 0.07984250206956822
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 11868,
+          "observed": 0.2846309403437816,
+          "predicted": 0.17659392734479706
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 89634,
+          "observed": 0.30422607492692505,
+          "predicted": 0.29365235487392105
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 29062,
+          "observed": 0.41714266051889065,
+          "predicted": 0.49152400274528424
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 5288,
+          "observed": 0.49508320726172467,
+          "predicted": 0.6534298946331225
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.000001,
+          "n": 1184,
+          "observed": 0.5717905405405406,
+          "predicted": 0.8484848484848485
+        }
+      ],
+      "max_directed_pair_error": 0.055261453622745045,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.1848489591924543,
+        "abs_error": 0.05031148451318354
+      },
+      "modeled_off_target_source_intrusion_probability": 0.0,
+      "modeled_target_source_intrusion_probability": 0.09852533283448098,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.5026653082733301,
+          "wrong_nll": 2.8621156311859672,
+          "brier": 0.5185316990526969,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6855602165409689,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.09073482433934829,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.20897893716035437,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.012700270598127594,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.00041251398603132076,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.00041251398603132076,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.0012007233891382627,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 2.0141670493620025,
+          "wrong_nll": 2.806571059406583,
+          "brier": 0.7081374902075129,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.5244165626157048,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.1396036228379892,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.3170717830621911,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.017059957266934125,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0004657463064827383,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 0.0005433747819811228,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.0008389531287169889,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.3077199647603075,
+          "wrong_nll": 2.9196346101475705,
+          "brier": 0.44143274069958427,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.7379118224016238,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.07311146944703519,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.17081102767004694,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.015311666332086613,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0006366153739455912,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 0.0006735115790287886,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0015438871962330267,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.2479002082042645,
+          "wrong_nll": 2.997633237056817,
+          "brier": 0.41181485659184464,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.7663113204021493,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.06414710609148495,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.1546728525582284,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.013570281138161153,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0003105168293700881,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.0003105168293700881,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006774061512360113,
+              "count": 7
+            }
+          }
+        }
+      },
+      "paired_vs_identity": {
+        "reader": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.0061545884509530465,
+            0.004638738944938962
+          ],
+          "wrong_nll_delta_ci": [
+            0.04013825481781334,
+            0.04977091667464066
+          ],
+          "brier_delta_ci": [
+            -0.009349291607169153,
+            -0.00497952281514923
+          ]
+        },
+        "base": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.008821943501955015,
+            0.0076237652516222285
+          ],
+          "wrong_nll_delta_ci": [
+            0.03470739230876488,
+            0.05717248101971536
+          ],
+          "brier_delta_ci": [
+            -0.011202101341720552,
+            -0.0025031324608338363
+          ]
+        },
+        "crossed": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.010915496124221935,
+            0.008781867538164517
+          ],
+          "wrong_nll_delta_ci": [
+            0.03324320763717735,
+            0.05822505368036617
+          ],
+          "brier_delta_ci": [
+            -0.01211070764856977,
+            -0.0022944896864172904
+          ]
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.0
+      ]
+    },
+    "simple": {
+      "n": 138200,
+      "full_nll": 1.4101822835133564,
+      "wrong_nll": 2.3025657354487428,
+      "brier": 0.5439299645281429,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.6635746892504695,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.21663741251787288,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.10886309870043834,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.010136420527289278,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 4.4086440362399226e-05,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 7.430126581805484e-05,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.0006699912977496289,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 443.97860094815053
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 1255.4946768983987
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 3254.2202711077925
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 10013.61541327355
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 9768.977826463266
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 3347.262585369204
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 1355.1453525027914
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 500.59568340687736
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 123390,
+          "observed": 0.32918388848366964,
+          "predicted": 0.32489589598722046
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 14810,
+          "observed": 0.3731262660364619,
+          "predicted": 0.43248300740864204
+        }
+      ],
+      "max_directed_pair_error": 0.03949054228372879,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.14793534571725914,
+        "abs_error": 0.013397871037988368
+      },
+      "modeled_off_target_source_intrusion_probability": 0.17872708963257797,
+      "modeled_target_source_intrusion_probability": 0.0379103228852949,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.3292965996618296,
+          "wrong_nll": 2.3218046487568094,
+          "brier": 0.5087929618881438,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6641526368593079,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.21653051324602218,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.10850874835185507,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.010016369048290017,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.386419742406954e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.395410999484123e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.0006739141871059023,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 1.8012943802958747,
+          "wrong_nll": 2.2877423178589535,
+          "brier": 0.7074180657672827,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.664311627610135,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.21634500766263542,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.10851423457627203,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.010036292164554822,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.386739945285632e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 7.323694259228946e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.0006757336443576602,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.1875024391798734,
+          "wrong_nll": 2.3973036410093855,
+          "brier": 0.4445153467600798,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.6638264599581268,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.21691108655626926,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.10849749310794805,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.009975495851004493,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.385762831346575e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 7.54254121918289e-05,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0006701814861461106,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.0840287487727374,
+          "wrong_nll": 2.1872901972144887,
+          "brier": 0.41776469744080025,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.6601186793067082,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.21727664856772733,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.11098204219903726,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.010854304118880812,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.5415408236047395e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.637718750838267e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006465332119020145,
+              "count": 7
+            }
+          }
+        }
+      },
+      "paired_vs_identity": {
+        "reader": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.18540817226302592,
+            -0.1683684898663341
+          ],
+          "wrong_nll_delta_ci": [
+            -0.537554275773002,
+            -0.48714045675777057
+          ],
+          "brier_delta_ci": [
+            -0.010931499013442663,
+            -0.009598898557178263
+          ]
+        },
+        "base": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.20866448743751073,
+            -0.1460061553344185
+          ],
+          "wrong_nll_delta_ci": [
+            -0.563628037324401,
+            -0.45939258299615515
+          ],
+          "brier_delta_ci": [
+            -0.013745498335349441,
+            -0.006789449338060563
+          ]
+        },
+        "crossed": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.20841786134400372,
+            -0.14546600844009558
+          ],
+          "wrong_nll_delta_ci": [
+            -0.5695495687733463,
+            -0.4544701857337771
+          ],
+          "brier_delta_ci": [
+            -0.013815965530582343,
+            -0.006811473960625614
+          ]
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.20677613524798408
+      ]
+    },
+    "cue": {
+      "n": 138200,
+      "full_nll": 1.3996522651225565,
+      "wrong_nll": 2.3168463128257413,
+      "brier": 0.5367705229557789,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.6600371418044433,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.21967759277285534,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.10935954134029034,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.01013963530745281,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 4.3898836774262e-05,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 7.589111528527747e-05,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.0006662988228986801,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 448.9939304378702
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 1268.1382732499642
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 3294.9032834179948
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 10180.126275013614
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 9906.96142538093
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 3384.4983559649154
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 1373.1739469903446
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 502.6478307529708
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 2046,
+          "observed": 0.27370478983382207,
+          "predicted": 0.18824720859778654
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 97774,
+          "observed": 0.2987194959805265,
+          "predicted": 0.3019683340086584
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 38380,
+          "observed": 0.4267066180302241,
+          "predicted": 0.44484266087733976
+        }
+      ],
+      "max_directed_pair_error": 0.037493977294428375,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.15614717004585169,
+        "abs_error": 0.021609695366580917
+      },
+      "modeled_off_target_source_intrusion_probability": 0.1818573639781444,
+      "modeled_target_source_intrusion_probability": 0.03782022879471095,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.329968749674947,
+          "wrong_nll": 2.329086296938325,
+          "brier": 0.5075146113175182,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6843229670486417,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.1961579833574784,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.10879445778189051,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.009933072256893499,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.363138945160179e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.545157205621572e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.0006724365935881073,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 1.7691870326054013,
+          "wrong_nll": 2.2962148550530017,
+          "brier": 0.6923667357918887,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.5649004073226344,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.3146267476674676,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.10935228145429891,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.010335872932573301,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.3816741719240086e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 7.508785060416558e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.0006657860307023169,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.179590908919491,
+          "wrong_nll": 2.424505629788426,
+          "brier": 0.4356205145978821,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.7283645725496295,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.152514891353569,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.10857442693348585,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.009754391420853546,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.355275759364054e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 7.684439595548484e-05,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0006713205889129732,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.0808124004266322,
+          "wrong_nll": 2.2385793380333947,
+          "brier": 0.4105852128674486,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.711712344908627,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.1649473362132038,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.11183293071462043,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.010740241697015497,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.5202584289181876e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.788592581389796e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006440579564301897,
+              "count": 7
+            }
+          }
+        }
+      },
+      "paired_vs_identity": {
+        "reader": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.1965398132493631,
+            -0.17866005097985815
+          ],
+          "wrong_nll_delta_ci": [
+            -0.5238864022582322,
+            -0.47346636219298377
+          ],
+          "brier_delta_ci": [
+            -0.01887208845875387,
+            -0.016023971322684145
+          ]
+        },
+        "base": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.22289189043710658,
+            -0.1528318928207537
+          ],
+          "wrong_nll_delta_ci": [
+            -0.5503193444159203,
+            -0.4453811607679689
+          ],
+          "brier_delta_ci": [
+            -0.023307765432498375,
+            -0.011885788900124638
+          ]
+        },
+        "crossed": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.22115505112234118,
+            -0.1519818191015111
+          ],
+          "wrong_nll_delta_ci": [
+            -0.5562943455338725,
+            -0.43994929948810113
+          ],
+          "brier_delta_ci": [
+            -0.023307280426377083,
+            -0.011576469650047992
+          ]
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.18201484398683906,
+        0.3274245749921257,
+        0.1288450539083054,
+        0.14372586697227147
+      ]
+    },
+    "displacement": {
+      "n": 138200,
+      "full_nll": 1.3956494998844013,
+      "wrong_nll": 2.4097752347950396,
+      "brier": 0.5221127124914675,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.6503938716774182,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.2166951809197831,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.12184649437975355,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.010259684437100597,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 4.363808264493204e-05,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 7.504444008966985e-05,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.0006860860632098472,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 465.55696557633485
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 1317.4637471132658
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 3367.1255371099464
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 9896.604831397071
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 9226.69161137257
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 3624.4178028045176
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 1454.88552412635
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 594.5279836139655
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0.05,
+          "hi": 0.1,
+          "n": 720,
+          "observed": 0.07777777777777778,
+          "predicted": 0.08947044425300514
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 15431,
+          "observed": 0.13842265569308534,
+          "predicted": 0.1642545130600847
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 67893,
+          "observed": 0.2681572474334615,
+          "predicted": 0.30085872098329863
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 53746,
+          "observed": 0.4724072489115469,
+          "predicted": 0.4658328781735952
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 410,
+          "observed": 0.8682926829268293,
+          "predicted": 0.61873612012517
+        }
+      ],
+      "max_directed_pair_error": 0.0420582292701542,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.15056448673575543,
+        "abs_error": 0.016027012056484657
+      },
+      "modeled_off_target_source_intrusion_probability": 0.17530625684928824,
+      "modeled_target_source_intrusion_probability": 0.04138892407049483,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.3286549942905008,
+          "wrong_nll": 2.450856012168546,
+          "brier": 0.49148041488875444,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6760826113746417,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.19177144429496273,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.12128101249199018,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.010055341072038678,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.332036838543402e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.439278715658444e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.0006918776108247377,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 1.7865799932488113,
+          "wrong_nll": 2.3425258640489215,
+          "brier": 0.6906144408311657,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.5634769824428696,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.303919193573162,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.12139946461646402,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.010403044005635157,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.357101405369384e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 7.455141644288258e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.0006831929313726987,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.0912377396517514,
+          "wrong_nll": 2.5711615254685665,
+          "brier": 0.38148835939887354,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.6911739815046798,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.1768014894958188,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.12127767525733868,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.009937978129105449,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.313512360611361e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 7.562842871063827e-05,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0006901120607405199,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.108408552599998,
+          "wrong_nll": 2.3496505735828683,
+          "brier": 0.4127781508832324,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.7083425924254256,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.15497331820310592,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.12499313091052963,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.010897690435034725,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.5215629081631025e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.741165299542762e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006706407438271168,
+              "count": 7
+            }
+          }
+        }
+      },
+      "paired_vs_identity": {
+        "reader": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.19872466947412867,
+            -0.18394976744605404
+          ],
+          "wrong_nll_delta_ci": [
+            -0.4286027513033265,
+            -0.3812810783957317
+          ],
+          "brier_delta_ci": [
+            -0.03398279224603215,
+            -0.03001356117216079
+          ]
+        },
+        "base": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.23007355749759537,
+            -0.15551214018368614
+          ],
+          "wrong_nll_delta_ci": [
+            -0.45851119047654615,
+            -0.34782297427844244
+          ],
+          "brier_delta_ci": [
+            -0.04167958179835108,
+            -0.02280390682700588
+          ]
+        },
+        "crossed": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.23022170392365726,
+            -0.15468243571365586
+          ],
+          "wrong_nll_delta_ci": [
+            -0.46456427741557016,
+            -0.3428110363414377
+          ],
+          "brier_delta_ci": [
+            -0.04191121828637069,
+            -0.02234147688100187
+          ]
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.07606662093882037,
+        0.5,
+        0.16983294059044393,
+        0.32543190502841424,
+        0.2891613401705039,
+        0.5,
+        0.29621430295279244,
+        0.36284034370475643,
+        0.0016862855574158926,
+        0.5,
+        0.049451334750064184,
+        0.4439823218636073,
+        0.1512931770201327,
+        0.5,
+        0.1319438381034514,
+        0.09355300483450346
+      ]
+    },
+    "joint": {
+      "n": 138200,
+      "full_nll": 1.394680005811151,
+      "wrong_nll": 2.416118745311686,
+      "brier": 0.520638149427222,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.650129973170043,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.2092284546180954,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.127635264301425,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.01177802193002724,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 0.00017571515605524824,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 0.00020565913490543566,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.000846911689448716,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 488.4756331180747
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 1305.5619254280318
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 3264.5055841857393
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 9471.056313089852
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 8816.390765992726
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 3539.0809489425683
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 1423.9576119624123
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 606.3436455013798
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0,
+          "hi": 0.05,
+          "n": 40,
+          "observed": 0.1,
+          "predicted": 0.048844030072721104
+        },
+        {
+          "lo": 0.05,
+          "hi": 0.1,
+          "n": 2211,
+          "observed": 0.05110809588421529,
+          "predicted": 0.07921837026222966
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 20482,
+          "observed": 0.15149887706278684,
+          "predicted": 0.16121439853246
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 60195,
+          "observed": 0.2797408422626464,
+          "predicted": 0.2890911582726023
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 51863,
+          "observed": 0.46377957310606793,
+          "predicted": 0.48792082938756265
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 3344,
+          "observed": 0.5894138755980861,
+          "predicted": 0.6320334456775062
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.000001,
+          "n": 65,
+          "observed": 0.9384615384615385,
+          "predicted": 0.80828815713042
+        }
+      ],
+      "max_directed_pair_error": 0.05144247823307058,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.15347688491700137,
+        "abs_error": 0.018939410237730603
+      },
+      "modeled_off_target_source_intrusion_probability": 0.166579681053958,
+      "modeled_target_source_intrusion_probability": 0.0426487735641374,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.3341951046954303,
+          "wrong_nll": 2.465518949929148,
+          "brier": 0.49239884944922513,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6768563733805063,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.19097058515964818,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.12152112717668907,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.009523815046472163,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0001052845370472353,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.0001052845370472353,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.000917530162589759,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 1.781594932209124,
+          "wrong_nll": 2.3325666386595842,
+          "brier": 0.6884212264843156,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.5248106348988515,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.2794091251890583,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.18087338675975004,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.013977532743768322,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.00014941423478497212,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 0.00022903165285075323,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.0005508745209361209,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.0992034898772298,
+          "wrong_nll": 2.646842177569883,
+          "brier": 0.3800053383417209,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.7099645106196619,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.17773700933778974,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.09780783397414515,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.012397622530603787,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.00031786372982041313,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 0.0003678371647728775,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0014073226432061282,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.0872929595752625,
+          "wrong_nll": 2.3159928719991236,
+          "brier": 0.40560161543145534,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.7634995057059712,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.15360265773191784,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.06812676896265007,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.013489550489036366,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 0.0002998862156909633,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 0.0002998862156909633,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006817446790425409,
+              "count": 7
+            }
+          }
+        }
+      },
+      "paired_vs_identity": {
+        "reader": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.20016297121811613,
+            -0.18438657702107433
+          ],
+          "wrong_nll_delta_ci": [
+            -0.42226982463337565,
+            -0.3754977250860759
+          ],
+          "brier_delta_ci": [
+            -0.035916851403949276,
+            -0.0311309607873064
+          ]
+        },
+        "base": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.2305384557549466,
+            -0.15582458380644826
+          ],
+          "wrong_nll_delta_ci": [
+            -0.4514021131153027,
+            -0.34454218094628314
+          ],
+          "brier_delta_ci": [
+            -0.04331994948773944,
+            -0.02368343787673446
+          ]
+        },
+        "crossed": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.23201984642703669,
+            -0.154991464276827
+          ],
+          "wrong_nll_delta_ci": [
+            -0.4567081926391341,
+            -0.33861431116404017
+          ],
+          "brier_delta_ci": [
+            -0.043923655309420745,
+            -0.023064338875563726
+          ]
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.07521382163401177,
+        0.5,
+        0.16915791326696897,
+        0.3246528608122235,
+        0.2624544588046463,
+        0.5,
+        0.2651199216724362,
+        0.3368451490023218,
+        0.0031811675987100324,
+        0.5,
+        0.060257746129724545,
+        0.46087366436071414,
+        0.16668675665935748,
+        0.5,
+        0.14724010865428772,
+        0.109927797665423
+      ]
+    },
+    "far_control": {
+      "n": 138200,
+      "full_nll": 1.452900394556492,
+      "wrong_nll": 2.5749173219696124,
+      "brier": 0.5287875253678836,
+      "categories": {
+        "correct": {
+          "observed": 0.6661070911722142,
+          "predicted": 0.6513790319310621,
+          "count": 92056
+        },
+        "wrong_in_string": {
+          "observed": 0.23249638205499276,
+          "predicted": 0.1963141929782566,
+          "count": 32131
+        },
+        "absent_inventory": {
+          "observed": 0.0911287988422576,
+          "predicted": 0.14116883264376606,
+          "count": 12594
+        },
+        "outside_inventory": {
+          "observed": 0.009609261939218523,
+          "predicted": 0.01033558898544926,
+          "count": 1328
+        },
+        "nonsingle": {
+          "observed": 0.0,
+          "predicted": 4.405149098853667e-05,
+          "count": 0
+        },
+        "omission": {
+          "observed": 2.8943560057887122e-05,
+          "predicted": 7.662626463190226e-05,
+          "count": 4
+        },
+        "invalid": {
+          "observed": 0.0006295224312590448,
+          "predicted": 0.0006816757058455129,
+          "count": 87
+        }
+      },
+      "intrusion_distances": {
+        "-4": {
+          "opportunities": 27541,
+          "observed_count": 818,
+          "predicted_count": 2388.7258588476448
+        },
+        "-3": {
+          "opportunities": 55280,
+          "observed_count": 2004,
+          "predicted_count": 3649.2250004345346
+        },
+        "-2": {
+          "opportunities": 83019,
+          "observed_count": 4535,
+          "predicted_count": 3629.463342206751
+        },
+        "-1": {
+          "opportunities": 110758,
+          "observed_count": 9953,
+          "predicted_count": 3724.96457586455
+        },
+        "1": {
+          "opportunities": 110659,
+          "observed_count": 9579,
+          "predicted_count": 3334.180693104915
+        },
+        "2": {
+          "opportunities": 82920,
+          "observed_count": 3656,
+          "predicted_count": 4034.3613901628105
+        },
+        "3": {
+          "opportunities": 55181,
+          "observed_count": 1258,
+          "predicted_count": 3614.881988321387
+        },
+        "4": {
+          "opportunities": 27442,
+          "observed_count": 328,
+          "predicted_count": 2754.8186206524697
+        }
+      },
+      "calibration": [
+        {
+          "lo": 0.05,
+          "hi": 0.1,
+          "n": 156,
+          "observed": 0.057692307692307696,
+          "predicted": 0.0941874625289263
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 17460,
+          "observed": 0.1420389461626575,
+          "predicted": 0.1651056221619186
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 70595,
+          "observed": 0.2830512075926057,
+          "predicted": 0.3080536373713523
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 48678,
+          "observed": 0.46407001109330703,
+          "predicted": 0.46665062560799075
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "n": 1311,
+          "observed": 0.8260869565217391,
+          "predicted": 0.6249540018682056
+        }
+      ],
+      "max_directed_pair_error": 0.03748313198624045,
+      "worst_observed_pair": {
+        "target": "K",
+        "response": "H",
+        "n": 5924,
+        "observed": 0.13453747467927077,
+        "predicted": 0.13769062798595785,
+        "abs_error": 0.0031531533066870843
+      },
+      "modeled_off_target_source_intrusion_probability": 0.14672143537421148,
+      "modeled_target_source_intrusion_probability": 0.04959275760404512,
+      "cue_metrics": {
+        "ordinal_pre": {
+          "n": 59200,
+          "full_nll": 1.371301862595885,
+          "wrong_nll": 2.5905627863809895,
+          "brier": 0.4954825042965237,
+          "categories": {
+            "correct": {
+              "observed": 0.6950675675675676,
+              "predicted": 0.6752155710901184,
+              "count": 41148
+            },
+            "wrong_in_string": {
+              "observed": 0.2160304054054054,
+              "predicted": 0.17366665296326703,
+              "count": 12789
+            },
+            "absent_inventory": {
+              "observed": 0.07996621621621622,
+              "predicted": 0.1401572269117015,
+              "count": 4734
+            },
+            "outside_inventory": {
+              "observed": 0.008158783783783784,
+              "predicted": 0.010152546736089216,
+              "count": 483
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.3662916137769206e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 7.484229758842013e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.000777027027027027,
+              "predicted": 0.0006894970850976818,
+              "count": 46
+            }
+          }
+        },
+        "mask_post": {
+          "n": 39800,
+          "full_nll": 1.8769431114320863,
+          "wrong_nll": 2.5366280585261247,
+          "brier": 0.7005341865570313,
+          "categories": {
+            "correct": {
+              "observed": 0.532964824120603,
+              "predicted": 0.57681244461689,
+              "count": 21212
+            },
+            "wrong_in_string": {
+              "observed": 0.3091206030150754,
+              "predicted": 0.27035360858543284,
+              "count": 12303
+            },
+            "absent_inventory": {
+              "observed": 0.14540201005025125,
+              "predicted": 0.1415703376161902,
+              "count": 5787
+            },
+            "outside_inventory": {
+              "observed": 0.012035175879396984,
+              "predicted": 0.010460482626626407,
+              "count": 479
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.419428028055516e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 7.537688442211056e-05,
+              "predicted": 7.66426993701825e-05,
+              "count": 3
+            },
+            "invalid": {
+              "observed": 0.0004020100502512563,
+              "predicted": 0.0006822895752099144,
+              "count": 16
+            }
+          }
+        },
+        "mask_pre": {
+          "n": 19400,
+          "full_nll": 1.1138777239299669,
+          "wrong_nll": 2.619051759125032,
+          "brier": 0.39005951563113467,
+          "categories": {
+            "correct": {
+              "observed": 0.7487113402061856,
+              "predicted": 0.6747169396435386,
+              "count": 14525
+            },
+            "wrong_in_string": {
+              "observed": 0.17391752577319589,
+              "predicted": 0.17391655259910702,
+              "count": 3374
+            },
+            "absent_inventory": {
+              "observed": 0.06819587628865979,
+              "predicted": 0.14047393136612918,
+              "count": 1323
+            },
+            "outside_inventory": {
+              "observed": 0.008195876288659793,
+              "predicted": 0.010087328199739119,
+              "count": 159
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.349308626641848e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 5.154639175257732e-05,
+              "predicted": 7.559422165844523e-05,
+              "count": 1
+            },
+            "invalid": {
+              "observed": 0.0009278350515463917,
+              "predicted": 0.0006861608835611978,
+              "count": 18
+            }
+          }
+        },
+        "absolute_pre": {
+          "n": 19800,
+          "full_nll": 1.176676797110728,
+          "wrong_nll": 2.6211764544389795,
+          "brier": 0.4190634607713869,
+          "categories": {
+            "correct": {
+              "observed": 0.7662121212121212,
+              "predicted": 0.7071301252273183,
+              "count": 15171
+            },
+            "wrong_in_string": {
+              "observed": 0.1851010101010101,
+              "predicted": 0.13714650868923003,
+              "count": 3665
+            },
+            "absent_inventory": {
+              "observed": 0.03787878787878788,
+              "predicted": 0.14406722891759932,
+              "count": 750
+            },
+            "outside_inventory": {
+              "observed": 0.010454545454545454,
+              "predicted": 0.010875063403936175,
+              "count": 207
+            },
+            "nonsingle": {
+              "observed": 0.0,
+              "predicted": 4.547339346086947e-05,
+              "count": 0
+            },
+            "omission": {
+              "observed": 0.0,
+              "predicted": 8.293830402966262e-05,
+              "count": 0
+            },
+            "invalid": {
+              "observed": 0.00035353535353535354,
+              "predicted": 0.0006526620644255199,
+              "count": 7
+            }
+          }
+        }
+      },
+      "paired_vs_identity": {
+        "reader": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.14074528806953823,
+            -0.1269641047276895
+          ],
+          "wrong_nll_delta_ci": [
+            -0.25665117829374773,
+            -0.2230602864543119
+          ],
+          "brier_delta_ci": [
+            -0.027386445443406685,
+            -0.02334828642228522
+          ]
+        },
+        "base": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.16380216505719555,
+            -0.10849536876697877
+          ],
+          "wrong_nll_delta_ci": [
+            -0.2844390462802348,
+            -0.19888798915178268
+          ],
+          "brier_delta_ci": [
+            -0.033768313665836255,
+            -0.017865422979236174
+          ]
+        },
+        "crossed": {
+          "valid": 1000,
+          "draws": 1000,
+          "full_nll_delta_ci": [
+            -0.16348659056376713,
+            -0.10751024555755845
+          ],
+          "wrong_nll_delta_ci": [
+            -0.28744039420750234,
+            -0.19303387363061417
+          ],
+          "brier_delta_ci": [
+            -0.03404744790250568,
+            -0.017348304150271325
+          ]
+        }
+      },
+      "capped_folds": 0,
+      "mean_gate_by_context": [
+        0.05106280619993368,
+        0.5,
+        0.1493905988755295,
+        0.29734452411237666,
+        0.24619305174658299,
+        0.5,
+        0.264890068296602,
+        0.3274217086724771,
+        0.0004365715542735506,
+        0.5,
+        0.03183924436038842,
+        0.4359403122682633,
+        0.11745061172155884,
+        0.5,
+        0.12113679274709233,
+        0.060555600241730435
+      ]
+    }
+  },
+  "result_sha256": "f5f06f695c6b9427c97115702176ea4bebdd8b1d3a7f3015b474b8039f752930"
+}
