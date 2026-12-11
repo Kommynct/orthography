@@ -34,7 +34,21 @@ jobs:
           test "$GITHUB_REF" = 'refs/heads/experiment/canonical-skeleton-local-v1'
           remote_head=$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)
           test "$remote_head" = "$GITHUB_SHA"
-          python3 experiments/canonical-skeleton/collins_observer.py --check-commit --branch "$GITHUB_REF_NAME"
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          path = pathlib.Path("experiments/canonical-skeleton/collins-run-request.json")
+          item = json.loads(path.read_text())
+          assert set(item) == {"schema", "state", "id", "source_commit"}
+          assert type(item["schema"]) is int and item["schema"] == 1
+          assert item["state"] == "requested"
+          assert isinstance(item["id"], str) and re.fullmatch(r"collins-[a-z0-9_-]{1,40}", item["id"])
+          assert isinstance(item["source_commit"], str) and re.fullmatch(r"[0-9a-f]{40}", item["source_commit"])
+          git = lambda *args: subprocess.check_output(["git", *args], text=True).strip()
+          assert git("rev-parse", "HEAD^") == item["source_commit"]
+          assert git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").splitlines() == [str(path)]
+          assert not (path.parent / "results/collins" / item["id"]).exists()
+          assert os.environ["GITHUB_REF_NAME"] == "experiment/canonical-skeleton-local-v1"
+          PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13.5'
