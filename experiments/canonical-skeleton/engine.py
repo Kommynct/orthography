@@ -20,6 +20,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 from skimage.morphology import skeletonize
 import vector_proposals
+import perceptual_analysis
 
 HERE = Path(__file__).resolve().parent
 NS = "http://www.w3.org/2000/svg"
@@ -313,6 +314,8 @@ def describe(mask: np.ndarray, cfg: dict) -> dict:
     raw_translations=[]
     raw_families=[]
     pixel_counts=[]
+    masks=[]
+    raw_masks=[]
     for raw,minimum in observer_skeleton_stages(mask,cfg):
         original,shifted,transforms=_shape_descriptor_arrays(minimum,cfg)
         _,raw_shifted,raw_transforms=_shape_descriptor_arrays(raw,cfg)
@@ -322,9 +325,12 @@ def describe(mask: np.ndarray, cfg: dict) -> dict:
         raw_translations.append(raw_shifted)
         raw_families.append(raw_transforms)
         pixel_counts.append(int(minimum.sum()))
+        masks.append(minimum)
+        raw_masks.append(raw)
     return {"original":originals,"shifted":translations,
             "variants":families,"pixels":pixel_counts,
-            "raw_shifted":raw_translations,"raw_variants":raw_families}
+            "raw_shifted":raw_translations,"raw_variants":raw_families,
+            "masks":masks,"raw_masks":raw_masks}
 
 
 def similarity(a: dict, b: dict, cfg: dict) -> float:
@@ -395,6 +401,8 @@ def global_metrics(pairs: dict[str, float], cfg: dict) -> dict:
     return {"worst": [ranked[0][0], round(ranked[0][1], 6)],
             "collision_count": sum(s >= limit for s in pairs.values()),
             "collision_excess": round(sum(max(0, s-limit)**2 for s in pairs.values()), 7),
+            "risk_energy": round(sum(max(0, s-cfg.get("risk_similarity_floor",.70))**2
+                                     for s in pairs.values()), 7),
             "top": [[a, round(v, 6)] for a, v in ranked[:30]],
             "threshold": limit,
             "risk_count": len(risk_pairs(pairs, cfg)),
@@ -413,18 +421,24 @@ def assess_transaction(before: dict, after: dict, cfg: dict) -> dict:
     reduction = (math.fsum(max(0.0, v-limit)**2 for v in before.values())
                  - math.fsum(max(0.0, v-limit)**2 for v in after.values()))
     worst_delta = max(after.values()) - max(before.values())
+    risk_floor = cfg.get("risk_similarity_floor", .70)
+    risk_reduction = (math.fsum(max(0, v-risk_floor)**2 for v in before.values())
+                      - math.fsum(max(0, v-risk_floor)**2 for v in after.values()))
     reasons = []
     if reduction <= cfg["min_improvement"]:
         reasons.append("insufficient global collision-excess improvement")
     if worst_delta > cfg["max_worst_regression"]:
         reasons.append("worst-pair regression exceeds configured limit")
+    if risk_reduction < -1e-10:
+        reasons.append("global high-risk energy increased")
     if new:
         reasons.append("new collisions: " + ",".join(new))
     if worsened:
         reasons.append("existing collisions worsened: " + ",".join(worsened))
     return {"accepted": not reasons, "reasons": reasons,
             "new_collisions": new, "worsened_collisions": worsened,
-            "collision_excess_reduction": reduction, "worst_delta": worst_delta}
+            "collision_excess_reduction": reduction, "risk_energy_reduction": risk_reduction,
+            "worst_delta": worst_delta}
 
 
 def graph_paths(mask: np.ndarray, prune: int) -> tuple[list[list[tuple[int,int]]], np.ndarray]:
@@ -668,6 +682,7 @@ def candidate_rank(attempt: dict) -> tuple:
     assessment = attempt["assessment"]
     return (-attempt["new_collision_count"],
             assessment["collision_excess_reduction"],
+            assessment.get("risk_energy_reduction", 0.0),
             assessment["focus_improvement"],
             -attempt["contour_preservation"]["max_native_pixel_change"],
             -attempt["trial"])
@@ -714,7 +729,18 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
             try:
                 trial=copy.deepcopy(tree)
                 changed=groups(trial)[label]
-                segments=vector_proposals.propose(changed,rng,cfg,op_index)
+                if cfg.get("guided_repulsion", False):
+                    rival = pair[0] if pair[1] == label else pair[1]
+                    source_raster = render(old, cfg["analysis_px"])
+                    guidance = perceptual_analysis.repulsion_guidance(
+                        sig[label]["masks"][1], sig[rival]["masks"][1],
+                        source_raster, cfg)
+                    segments = vector_proposals.guided_deform(
+                        changed, guidance, cfg, op_index)
+                    proposal_kind = "skeleton-guided-contour-deformation"
+                else:
+                    segments = vector_proposals.propose(changed, rng, cfg, op_index)
+                    proposal_kind = "legacy-contour-perturbation"
                 preservation=validate_contour_shape(changed,old,cfg)
                 validate_ink_bounds(changed,old,cfg)
                 validate_contour_shape(changed,baseline_groups[label],cfg)
@@ -759,7 +785,8 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                         "new_worst":next_metrics["worst"],
                         "new_collision_count":next_metrics["collision_count"],
                         "new_collision_excess":next_metrics["collision_excess"],
-                        "segments":segments,"source_fidelity":fidelity,"ink_ratio":ink_ratio,
+                        "segments":segments,"proposal_kind":proposal_kind,
+                        "source_fidelity":fidelity,"ink_ratio":ink_ratio,
                         "contour_preservation":preservation,"assessment":assessment,
                         "channel_regressions":channel_regressions,"pair_changes":changes}
                 attempts.append(record)
@@ -793,12 +820,13 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
     if completed:
         svg=ET.tostring(tree.getroot(),encoding="utf-8",xml_declaration=True)
         (out/"provisional.svg").write_bytes(svg)
-    report={"status":"provisional_screen_pass" if final["collision_count"]==0
+    report={"status":"provisional_screen_pass" if (final["collision_count"]==0
+            and final["risk_count"]==0)
             else ("partial_improvement" if completed and
                   final["collision_excess"] < original["collision_excess"]
                   else "review_only_improvement" if completed else "no_improvement"),
             "human_validated":False,"original":original,"final":final,
-            "review_pairs":cfg.get("review_pairs",[]),
+            "review_pairs":[],
             "review_pair_changes":{p:{"before":original_pairs[p],
                                       "after":pairs[p],
                                       "improvement":original_pairs[p]-pairs[p]}
@@ -807,7 +835,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
             "seed":seed,"max_evals":max_evals,"max_changes":max_changes,
             "source_sha256":sha(ET.tostring(reference.getroot())),
             "config_sha256":sha(json.dumps(cfg,sort_keys=True).encode()),
-            "notes":"Reviewed risks are not validated human confusion probabilities. No research admission."}
+            "notes":"Similarity and repulsion are uncalibrated engineering proxies. No research admission."}
     (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
 
