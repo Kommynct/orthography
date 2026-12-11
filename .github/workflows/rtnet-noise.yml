@@ -1,0 +1,70 @@
+name: RTNet noise-eval preflight (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/rtnet-noise-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-rtnet-noise-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  noise-eval:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[rtnet-noise]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh explicit noise-eval request
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess
+          rel='experiments/canonical-skeleton/rtnet-noise-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='noise-eval' and req['protected']=='never_read'
+          assert re.fullmatch(r'rtnet-noise-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/rtnet-noise')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Existing pinned CPU dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/rtnet-env"
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m pip check
+      - name: Verified-source tests and RTNet development evaluation
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton/
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m unittest test_rtnet_source_audit test_rtnet_schedule_audit test_rtnet_choice test_rtnet_evaluate test_rtnet_geometry_audit test_rtnet_run test_rtnet_noise -v
+          id=$(python3 -c 'import json;print(json.load(open("rtnet-noise-request.json"))["id"])')
+          out="results/rtnet-noise/$id"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/rtnet-env/bin/python" rtnet_noise_run.py "$out/results.json"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/results.json" "$out/summary.json" "$out/REPORT.md"
+          git commit -m 'Archive RTNet clean-prior development-only results'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
