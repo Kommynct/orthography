@@ -28,16 +28,15 @@
     "accuracy_max_inclusive": 0.95,
     "confidence_mean_lower_inclusive": 1.3,
     "confidence_mean_upper_inclusive": 3.85,
-    "expected_speed_removed": 2,
-    "expected_accuracy_removed": 0,
-    "expected_confidence_floor_removed": 0,
-    "expected_confidence_ceiling_removed": 2,
-    "expected_readers": 60,
-    "expected_trials": 57600
+    "primary_accuracy_policy": "published_zero_exclusions",
+    "sensitivity_accuracy_policy": "literal_preregistered_thresholds",
+    "expected_primary_readers": 60,
+    "expected_sensitivity_readers": 57
   },
-  "accuracy_rule": "Original public preregistration kmraq: exclude accuracy <.55 or >.95; published report zero. Confidence floor <1.3, published modified ceiling >3.85. Validate counts before fitting.",
+  "accuracy_rule": "Source-reported zero removals conflicts with literal .55-.95 rule: run 48893795319 yielded 3 extra removals and stopped before model fitting. Primary reconstructs reported zero removals plus two RT and two confidence exclusions. Sensitivity applies literal accuracy thresholds with published confidence ceiling. No model changes or performance-selected sample; exact published reader membership not confirmed.",
   "method_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261928/",
   "preregistration": "https://osf.io/kmraq",
   "physical": "21.5 inch Dell P2217H, 1920x1080, 60 Hz, viewing distance 60 cm, 6.06-degree 256px field; MATLAB imresize 28 to84 then centered padding; keyboard choice digits 1–8.",
-  "choice_rows": "All valid selected identity trials after reader exclusions; no RT trimming for choice-only risk. Descriptive RT untrimmed and not represented as published RT statistic reproduction."
+  "choice_rows": "All valid selected identity trials after reader exclusions; no RT trimming for choice-only risk. Descriptive RT untrimmed and not represented as published RT statistic reproduction.",
+  "exposure": "All RTNet archived choice, RT, confidence and correctness values decoded by failed run 48893795319; only aggregate inclusion counts exposed, no model fit or held predictions. Development only."
 }

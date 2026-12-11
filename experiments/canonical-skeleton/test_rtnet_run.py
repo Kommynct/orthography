@@ -17,6 +17,21 @@ class TestPublishedSample(unittest.TestCase):
         self.assertEqual(info["accuracy_exclusions"],1)
         self.assertEqual(info["confidence_floor_exclusions"],1)
         self.assertEqual(info["confidence_ceiling_exclusions"],1)
+    def test_reported_zero_accuracy_policy(self):
+        subjects=np.repeat(np.arange(1,4),10)
+        speed=np.tile([0,1],15)
+        rt=np.tile([2.,1.],15)
+        confidence=np.repeat([3,3,4],10)
+        correct=np.tile([1]*8+[0]*2,3)
+        correct[10:20]=0
+        primary,a=published_sample(subjects,speed,rt,confidence,correct,apply_accuracy=False)
+        strict,b=published_sample(subjects,speed,rt,confidence,correct,apply_accuracy=True)
+        self.assertEqual(set(subjects[primary]),{1,2})
+        self.assertEqual(set(subjects[strict]),{1})
+        self.assertEqual(a["literal_accuracy_violations_after_speed"],1)
+        self.assertEqual(a["accuracy_exclusions"],0)
+        self.assertEqual(b["accuracy_exclusions"],1)
+
     def test_threshold_boundaries(self):
         subjects=np.ones(20)
         speed=np.tile([0,1],10)

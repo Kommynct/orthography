@@ -39,8 +39,9 @@ def gate():
     if cfg["effective_inclusion"]!={"speed_mean_rt_strictly_faster":True,
            "accuracy_min_inclusive":0.55,"accuracy_max_inclusive":0.95,
            "confidence_mean_lower_inclusive":1.3,"confidence_mean_upper_inclusive":3.85,
-           "expected_speed_removed":2,"expected_accuracy_removed":0,"expected_confidence_floor_removed":0,
-           "expected_confidence_ceiling_removed":2,"expected_readers":60,"expected_trials":57600}:
+           "primary_accuracy_policy":"published_zero_exclusions",
+           "sensitivity_accuracy_policy":"literal_preregistered_thresholds",
+           "expected_primary_readers":60,"expected_sensitivity_readers":57}:
         raise ValueError("unexpected published inclusion rule")
     if cfg.get("design_verified") is not True:
         raise ValueError("physical design source verification incomplete")
@@ -125,8 +126,8 @@ def read_choices(path,key_map,y,bases,d,s):
         raise ValueError("unexpected reader trial count")
     return a
 
-def published_sample(subject,speed,rt,confidence,correct):
-    """Published effective exclusion, not threshold selected to fit outcomes."""
+def published_sample(subject,speed,rt,confidence,correct,*,apply_accuracy=True):
+    """Two locked cohorts: literal thresholds or reported zero accuracy removals."""
     unique=np.unique(subject)
     rt_excluded=[]
     acc_excluded=[]
@@ -143,7 +144,8 @@ def published_sample(subject,speed,rt,confidence,correct):
         rows=(subject==reader)&remaining
         if rows.any() and not 0.55<=correct[rows].mean()<=0.95:
             acc_excluded.append(reader)
-    remaining &= ~np.isin(subject,acc_excluded)
+    if apply_accuracy:
+        remaining &= ~np.isin(subject,acc_excluded)
     for reader in unique:
         rows=(subject==reader)&remaining
         if not rows.any(): continue
@@ -152,7 +154,9 @@ def published_sample(subject,speed,rt,confidence,correct):
         elif avg>3.85: conf_high.append(reader)
     keep=remaining&~np.isin(subject,conf_low+conf_high)
     return keep,{"archive_readers":len(unique),"speed_instruction_exclusions":len(rt_excluded),
-                 "accuracy_exclusions":len(acc_excluded),
+                 "accuracy_exclusions":len(acc_excluded) if apply_accuracy else 0,
+                 "literal_accuracy_violations_after_speed":len(acc_excluded),
+                 "accuracy_policy":"literal_preregistered_thresholds" if apply_accuracy else "published_zero_exclusions",
                  "confidence_floor_exclusions":len(conf_low),
                  "confidence_ceiling_exclusions":len(conf_high),
                  "included_readers":int(len(np.unique(subject[keep]))),
@@ -180,31 +184,57 @@ def main(output):
             paths[name],sources[name]=download(root,name,ident,size,sha)
         images,y,bases,d,s,key_map=source_images(paths)
         a=read_choices(paths["behavior"],key_map,y,bases,d,s)
-        keep,summary=published_sample(a["subject"],s[a["image"]],a["rt"],a["confidence"],a["response"]==y[a["image"]])
-        print("INCLUSION_COUNTS",json.dumps(summary),flush=True)
-        if (summary["speed_instruction_exclusions"]!=2 or summary["accuracy_exclusions"]!=0
-                or summary["confidence_floor_exclusions"]!=0 or summary["confidence_ceiling_exclusions"]!=2
-                or summary["included_readers"]!=60 or summary["included_trials"]!=57600):
-            raise ValueError("published inclusion count mismatch; no model fitting")
-        a={k:v[keep] for k,v in a.items()}
-        sample=sample_summary(a,y,d,s)
-        print("SAMPLE_SUMMARY",json.dumps(sample),flush=True)
-        out=evaluate(images,y,bases,d,s,a["image"],a["subject"],a["response"],a["repeat"])
-        out.update({"sources":sources,"source_manifest":cfg,"inclusion":summary,
-                    "sample_summary":sample,"method_extra":method_extra,"selected_identity_rows":len(a["image"]),
-                    "omissions":0,"participant_response_values_examined":True,
-                    "protected_outcomes_read":False})
+        args=(a["subject"],s[a["image"]],a["rt"],a["confidence"],a["response"]==y[a["image"]])
+        primary,summary=published_sample(*args,apply_accuracy=False)
+        sensitivity,strict=published_sample(*args,apply_accuracy=True)
+        print("INCLUSION_COUNTS",json.dumps({"published_rule_reconstruction":summary,
+                                            "literal_threshold_sensitivity":strict}),flush=True)
+        for cohort,expected_n,expected_acc in ((summary,60,0),(strict,57,3)):
+            if (cohort["speed_instruction_exclusions"]!=2
+                or cohort["accuracy_exclusions"]!=expected_acc
+                or cohort["literal_accuracy_violations_after_speed"]!=3
+                or cohort["confidence_floor_exclusions"]!=0
+                or cohort["confidence_ceiling_exclusions"]!=2
+                or cohort["included_readers"]!=expected_n
+                or cohort["included_trials"]!=expected_n*960):
+                raise ValueError("locked cohort reconstruction mismatch; no model fitting")
+        if np.any(sensitivity&~primary):
+            raise ValueError("sensitivity cohort not subset of primary")
+        def evaluate_cohort(keep,cohort):
+            sub={k:v[keep] for k,v in a.items()}
+            sample=sample_summary(sub,y,d,s)
+            print("SAMPLE_SUMMARY",json.dumps({"cohort":cohort["accuracy_policy"],"conditions":sample}),flush=True)
+            result=evaluate(images,y,bases,d,s,sub["image"],sub["subject"],sub["response"],sub["repeat"])
+            result.update({"inclusion":cohort,"sample_summary":sample,
+                           "selected_identity_rows":len(sub["image"]),"omissions":0})
+            return result
+        out=evaluate_cohort(primary,summary)
+        print("PRIMARY_COMPLETE",json.dumps(out["lead_comparison"]),flush=True)
+        other=evaluate_cohort(sensitivity,strict)
+        out.update({"sources":sources,"source_manifest":cfg,
+                    "method_extra":method_extra,"participant_response_values_examined":True,
+                    "protected_outcomes_read":False,"sensitivity":other,
+                    "cohort_limitations":{
+                        "published_membership_verified":False,
+                        "primary":"Source-reported zero accuracy removals; reproduces counts, not certified identical reader membership.",
+                        "sensitivity":"Literal preregistered accuracy thresholds, published modified confidence ceiling; not a fully original preregistered sample.",
+                        "overlap_readers":int(len(np.unique(a["subject"][primary&sensitivity]))),
+                        "folds":"Hash-balanced reader folds recomputed within each cohort. Cohort differences are descriptive, not paired.",
+                        "selection":"No model-performance-based cohort selection."}})
     output=Path(output)
     output.write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
     digest=hashlib.sha256(output.read_bytes()).hexdigest()
     compact={"status":out["status"],"inclusion":out["inclusion"],"sample_summary":out["sample_summary"],
              "lead_comparison":out["lead_comparison"],"folds":out["folds"],"result_sha256":digest,
-             "method_extra":out["method_extra"],"models":{}}
+             "method_extra":out["method_extra"],"cohort_limitations":out["cohort_limitations"],"models":{},
+             "sensitivity":{"inclusion":out["sensitivity"]["inclusion"],"sample_summary":out["sensitivity"]["sample_summary"],
+                            "lead_comparison":out["sensitivity"]["lead_comparison"],"models":{}}}
     keys=("full_nll","wrong_nll","brier","observed_error","predicted_error","top10_recall",
           "top10_error_coverage","worst_observed_pair","max_pair_abs_error","pair_l1",
           "zero_observed_expected_errors","directional_asymmetry_mae","repeat",
           "reader_calibration","base_calibration","target_calibration","condition_calibration")
-    for name,m in out["models"].items():
+    for cohort,destination in ((out,compact),(out["sensitivity"],compact["sensitivity"])):
+      for name,m in cohort["models"].items():
         entry={k:m[k] for k in keys}
         entry["conditions"]={c:{k:v[k] for k in keys[:12]} for c,v in m["conditions"].items()}
         if "paired_vs_conventional" in m: entry["paired_vs_conventional"]=m["paired_vs_conventional"]
@@ -212,14 +242,19 @@ def main(output):
             entry["fit_diagnostics"]={"boundary_fits":sum(f["boundary"] for f in m["fold_fits"]),
                 "min_fisher_eigenvalue":min(min(f["fisher_eigenvalues"]) for f in m["fold_fits"]),
                 "parameter_median":np.median([f["parameters"] for f in m["fold_fits"]],axis=0).tolist()}
-        compact["models"][name]=entry
+        destination["models"][name]=entry
     (output.parent/"summary.json").write_text(json.dumps(compact,indent=2,allow_nan=False)+"\n")
     lines=["# RTNet crossed development evaluation — nonqualifying","",f"60 readers, {out['trial_count']} actual choices, {out['folds']} crossed folds. No protected outcomes; synthesis paused.","",
            "Full results SHA256: "+digest,"","| Model | Full NLL | Wrong NLL | Brier | Top10 recall | Worst pair abs. error | Max pair error |","|---|---:|---:|---:|---:|---:|---:|"]
     for name,m in compact["models"].items():
         lines.append(f"| {name} | {m['full_nll']:.6f} | {m['wrong_nll']:.6f} | {m['brier']:.6f} | {m['top10_recall']:.3f} | {m['worst_observed_pair']['abs_error']:.6f} | {m['max_pair_abs_error']:.6f} |")
     lines.extend(["","Fixed lead success: "+str(out["lead_comparison"]["development_success"]),"",
-                  "All fit diagnostics, directed risks and condition results in summary.json/results.json. Familiar digits; no independent qualification."])
+                  "Primary membership is a published-rule reconstruction, not independently confirmed exact reader membership.",
+                  "Literal accuracy-threshold sensitivity: 57 readers, 54,720 choices; no cohort chosen based on performance.","",
+                  "| Sensitivity model | Full NLL | Wrong NLL | Brier | Top10 recall | Max pair error |","|---|---:|---:|---:|---:|---:|"])
+    for name,m in compact["sensitivity"]["models"].items():
+        lines.append(f"| {name} | {m['full_nll']:.6f} | {m['wrong_nll']:.6f} | {m['brier']:.6f} | {m['top10_recall']:.3f} | {m['max_pair_abs_error']:.6f} |")
+    lines.extend(["","All fit diagnostics, directed risks and condition results in summary.json/results.json. Familiar digits; no independent qualification."])
     (output.parent/"REPORT.md").write_text("\n".join(lines)+"\n")
     print("RESULT_SHA256",digest)
 
