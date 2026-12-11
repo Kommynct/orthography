@@ -746,20 +746,28 @@ def select_blocking_collision(label: str, focus_pair: str,
     risk=risk_pairs(before,cfg)
     blockers=[]
     for pair in before:
-        if pair==focus_pair or label not in pair or after[pair]<=before[pair]+1e-10:
+        if pair==focus_pair or label not in pair:
+            continue
+        delta=after[pair]-before[pair]
+        excess=[]
+        if delta>1e-10 and after[pair]>=limit:
+            excess.append((after[pair]-limit)/(1-limit))
+        if (before_structural is not None and after_structural is not None
+                and after_structural[pair]>=limit
+                and after_structural[pair]>before_structural[pair]+1e-10):
+            excess.append((after_structural[pair]-limit)/(1-limit))
+        if (before_native is not None and after_native is not None
+                and after_native[pair]>=native_limit
+                and after_native[pair]>before_native[pair]+1e-10):
+            excess.append((after_native[pair]-native_limit)/(1-native_limit))
+        flagged=pair in risk and delta>1e-10
+        if not excess and not flagged:
             continue
         other=pair[0] if pair[1]==label else pair[1]
-        hard=(after[pair]>=limit
-              or (before_structural is not None and after_structural is not None
-                  and after_structural[pair]>=limit
-                  and after_structural[pair]>before_structural[pair]+1e-10)
-              or (before_native is not None and after_native is not None
-                  and after_native[pair]>=native_limit
-                  and after_native[pair]>before_native[pair]+1e-10))
-        flagged=pair in risk
-        if not hard and not flagged:
-            continue
-        priority=(int(hard),int(flagged),after[pair],after[pair]-before[pair])
+        # Normalize excess by remaining headroom; do not favor one channel's
+        # numeric scale or a low-severity pair with a larger raw delta.
+        priority=(int(bool(excess)),max(excess,default=0.),
+                  int(flagged),after[pair],delta)
         blockers.append((priority,pair,other))
     if not blockers:
         return None
