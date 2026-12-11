@@ -157,6 +157,19 @@ class MinimumDescriptionTests(unittest.TestCase):
                         f"broad terminal-to-terminal arc collapsed into lines: {models}")
 
 
+    def test_junction_branch_tangent_is_not_rotated_into_an_angular_fork(self):
+        import skeleton_geometry
+        import description_models
+        chain=[(34,32),(32,29),(29,27),(25,26),(21,26),
+               (17,27),(13,28),(11,29)]
+        piece=description_models.Primitive(
+            0,len(chain)-1,"line",
+            np.asarray([chain[0],chain[-1]],dtype=float),1.,3.5)
+        angle=skeleton_geometry._junction_direction_error(
+            chain,piece,terminal_start=False,terminal_end=True)
+        self.assertGreater(angle,np.deg2rad(32))
+
+
     def test_minimum_description_skeleton_preserves_cross_and_counter(self):
         import skeleton_geometry
         from skimage.draw import circle_perimeter
