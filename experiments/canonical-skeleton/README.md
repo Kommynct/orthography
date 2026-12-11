@@ -1,16 +1,15 @@
 # Canonical skeleton — isolated human-confusion observer
 
-**No qualifying alphabet.** Preserve Phase186's stop, accepted inventory, independent reserves, negative fixtures and immutable acceptance protocol.
+**No qualified human observer, approved alphabet, or synthesis authorization.** Root startup: `AGENTS.md` → `PROJECT_STATE.md` → [active handoff](HANDOFF.md), then [evidence audit](ONLINE_EVIDENCE_AUDIT_20261211.md).
 
-Read `AGENTS.md` → `PROJECT_STATE.md` → [active handoff](HANDOFF.md) → [human evidence audit](ONLINE_EVIDENCE_AUDIT_20261211.md).
+## Reproducible development (all exposed)
 
-## Collins directed-choice development
+- [Collins 2024 human counts](evidence/development/collins_2024_confusions.csv): 11 readers ×9×9 circles/radial lines, 15,840 presentations, 8,732 wrong selections/161 omissions, no original deployed raster.
+- `collins_observer.py` + `test_collins_observer.py`: per-reader directed probability/error, lapse and response-bias baselines.
+- `collins_sensitivity.py` + `test_collins_sensitivity.py`: 14 fixed reconstruction perturbations with baseline calibration held fixed, no post-hoc source-render selection.
+- `geometry_observer.py` + `test_geometry_observer.py`: **unqualified** label-independent, registered-pixel pose-aware multiscale optical comparator and chosen-identity distribution. Collins trained parameters not universally transferable.
+- **New frozen independent adapter:** [INDEPENDENT_PRESCORE_V1.json](INDEPENDENT_PRESCORE_V1.json), `independent_prescore.py`, `test_independent_prescore.py`. Only reads named original grayscale PNG source images with SHA256, source ID/provenance/viewing geometry; produces outcome-blind immutable probabilities and file hashes. Evaluation later requires a prior committed byte-identical prescore plus actual participant-target-opportunity and all chosen-rival cells. Stores reader-level uncertainty, omissions, directed top-10 and absolute error diagnostics, but **never automatic human qualification**.
 
-- [Original counts](evidence/development/collins_2024_confusions.csv): 11 readers ×9 targets ×9 choices, 15,840 presentations, 15,679 chosen responses, 8,732 wrong, 161 missing. Single exposed nonletter family; exact displayed pixels unavailable.
-- `collins_observer.py`, `test_collins_observer.py`: original reader-held-out probabilities, calibration, tail retrieval, absolute errors and response-bias baselines.
-- `collins_sensitivity.py`, `test_collins_sensitivity.py`: fixed 14-condition stroke/anchor/size/contrast/polarity stress grid, locked baseline calibrations, optic/bias decomposition and inspector gallery. Unverified 0.6-cm schematic stroke. Contrast/polarity normalization gives no human perceptual evidence.
-- **Reusable candidate:** `geometry_observer.py` and `test_geometry_observer.py`. Identity-neutral arbitrary registered foreground-mask optical cosine similarity at 0.85/1.8/3.2px. Pose preserved, generic probability calculation provided. Collins-specific response priors must not transfer to unseen alphabets.
-- [GitHub Actions success, 23 tests](https://github.com/Kommynct/orthography/actions/runs/48839292842); [full report](results/collins/collins-general-20261211-01/REPORT.md), [sensitivity report](results/collins/collins-general-20261211-01/SENSITIVITY.md), [machine-readable outputs](results/collins/collins-general-20261211-01/sensitivity.json), [gallery](results/collins/collins-general-20261211-01/sensitivity_figure.png), [SHA256 provenance](results/collins/collins-general-20261211-01/manifest.json). Archive commit `6fa512ae662ae7fa5951a95c019f17a87a986099`.
-- Original optical baseline exact replay: full NLL 1.7207, wrong NLL 1.8617, directed top-10 90%; invariant skeleton 0%. Optical 90% within predefined reconstructions, skeleton highly unstable across widths. None independently validated outside Collins.
+[Final 36-test public Actions success](https://github.com/Kommynct/orthography/actions/runs/48841143032), [compact Collins report](results/collins/collins-freeze-verified-20261211/REPORT.md), [nuisance report](results/collins/collins-freeze-verified-20261211/SENSITIVITY.md), [hash manifest](results/collins/collins-freeze-verified-20261211/manifest.json). All baselines, accepted inventory, freeze contracts, independent reserves and original `engine.similarity` preserved.
 
-`.github/workflows/collins-observer.yml` runs only on a sole-file source-pinned update to `collins-run-request.json` with `[collins-run]`, public runners, bounded time, no ordinary-push allocation. Current request ID consumed; future runs require deliberate new pinned request and unique ID. No automatic model admission. Existing accepted glyphs and legacy engine similarity unchanged.
+The `.github/workflows/collins-observer.yml` is inert on ordinary commits and runs only with explicit source-pinned `[collins-run]` request. No synthetic fixture can count as human evidence. The blocker is still verified independent unfamiliar-alphabet visual human target→chosen identity data.
