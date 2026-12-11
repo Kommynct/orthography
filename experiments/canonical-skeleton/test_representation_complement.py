@@ -1,4 +1,5 @@
 import unittest
+import json
 import numpy as np
 import representation_complement as r
 
@@ -53,5 +54,16 @@ class ComplementTests(unittest.TestCase):
         a=np.array([[0.,1.,2.]])
         self.assertEqual(len(list(r.bank({"a":a},("a",)))),70)
         self.assertEqual(len(list(r.bank({"a":a,"b":a},("a","b","energy")))),350)
+
+    def test_result_serialization(self):
+        result={"checks":{"pass":np.bool_(True),"fail":np.bool_(False)},
+                "count":np.int64(65),"risk":np.float64(.25),
+                "protected_outcomes_read":False}
+        self.assertEqual(json.loads(r.encode_result(result)),
+                         {"checks":{"pass":True,"fail":False},"count":65,"risk":.25,
+                          "protected_outcomes_read":False})
+        for value in (np.float64(float("nan")),np.float64(float("inf")),np.float32(float("inf"))):
+            with self.assertRaises(ValueError):r.encode_result({"value":value})
+        with self.assertRaises(TypeError):r.encode_result({"unsupported":np.zeros(2)})
 
 if __name__=="__main__":unittest.main()
