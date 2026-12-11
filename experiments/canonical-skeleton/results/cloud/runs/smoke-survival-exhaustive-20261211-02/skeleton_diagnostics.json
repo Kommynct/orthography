@@ -1,0 +1,1815 @@
+{
+  "glyph": "u",
+  "legacy_skeleton_pixels": [
+    87,
+    85,
+    82
+  ],
+  "observer_raw_pixels": [
+    74,
+    74,
+    83
+  ],
+  "observer_simplified_pixels": [
+    78,
+    86,
+    92
+  ],
+  "pixel_changes_from_straightening": [
+    126,
+    84,
+    61
+  ],
+  "pre_post_topology_equal": [
+    true,
+    true,
+    true
+  ],
+  "blur_units": "legacy analysis pixels; new observer pixels",
+  "observer_sizes_px": [
+    14,
+    18,
+    24
+  ],
+  "centerline_tolerance_native_px": 1.25,
+  "algorithm": "mdl-physical-core-fidelity-v3",
+  "objective": "Fewest line/quadratic primitives subject to bounded fit and graph topology",
+  "description_max_error_native_px": 0.95,
+  "description_terminal_move_native_px": 2,
+  "note": "Not a validated human feature-visibility model.",
+  "model_traces": [
+    {
+      "chains": [
+        {
+          "start": [
+            23,
+            12
+          ],
+          "end": [
+            41,
+            26
+          ],
+          "length": 74,
+          "terminal": [
+            true,
+            true
+          ],
+          "steps": [
+            {
+              "kind": "line",
+              "start": 0,
+              "end": 34,
+              "cost": 1.2023,
+              "fit_error": 6.395,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 35,
+              "model_ink": 38
+            },
+            {
+              "kind": "quadratic",
+              "start": 34,
+              "end": 73,
+              "cost": 1.6464,
+              "fit_error": 2.849,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 40,
+              "model_ink": 41
+            }
+          ]
+        }
+      ],
+      "fidelity": {
+        "source_core_to_model": 2.23606797749979,
+        "source_to_model": 6.0,
+        "model_core_to_source": 2.23606797749979,
+        "model_to_source": 6.0
+      },
+      "fallback": null
+    },
+    {
+      "chains": [
+        {
+          "start": [
+            23,
+            28
+          ],
+          "end": [
+            40,
+            12
+          ],
+          "length": 74,
+          "terminal": [
+            true,
+            true
+          ],
+          "steps": [
+            {
+              "kind": "quadratic",
+              "start": 0,
+              "end": 34,
+              "cost": 1.58,
+              "fit_error": 1.801,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 35,
+              "model_ink": 40
+            },
+            {
+              "kind": "quadratic",
+              "start": 34,
+              "end": 62,
+              "cost": 1.5475,
+              "fit_error": 1.568,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 29,
+              "model_ink": 33
+            },
+            {
+              "kind": "line",
+              "start": 62,
+              "end": 73,
+              "cost": 1.0846,
+              "fit_error": 2.828,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 12,
+              "model_ink": 15
+            }
+          ]
+        }
+      ],
+      "fidelity": {
+        "source_core_to_model": 1.4142135623730951,
+        "source_to_model": 2.8284271247461903,
+        "model_core_to_source": 1.4142135623730951,
+        "model_to_source": 2.0
+      },
+      "fallback": null
+    },
+    {
+      "chains": [
+        {
+          "start": [
+            22,
+            26
+          ],
+          "end": [
+            22,
+            48
+          ],
+          "length": 23,
+          "terminal": [
+            true,
+            false
+          ],
+          "steps": [
+            {
+              "kind": "line",
+              "start": 0,
+              "end": 22,
+              "cost": 1.0,
+              "fit_error": 0.0,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 23,
+              "model_ink": 23
+            }
+          ]
+        },
+        {
+          "start": [
+            22,
+            48
+          ],
+          "end": [
+            41,
+            10
+          ],
+          "length": 58,
+          "terminal": [
+            false,
+            true
+          ],
+          "steps": [
+            {
+              "kind": "line",
+              "start": 0,
+              "end": 14,
+              "cost": 1.0378,
+              "fit_error": 1.106,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 15,
+              "model_ink": 17
+            },
+            {
+              "kind": "quadratic",
+              "start": 14,
+              "end": 44,
+              "cost": 1.62,
+              "fit_error": 1.842,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 31,
+              "model_ink": 35
+            },
+            {
+              "kind": "quadratic",
+              "start": 44,
+              "end": 57,
+              "cost": 1.5447,
+              "fit_error": 1.126,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 14,
+              "model_ink": 17
+            }
+          ]
+        }
+      ],
+      "fidelity": {
+        "source_core_to_model": 1.4142135623730951,
+        "source_to_model": 1.4142135623730951,
+        "model_core_to_source": 2.0,
+        "model_to_source": 2.0
+      },
+      "fallback": null
+    }
+  ],
+  "cross_view_consensus": {
+    "algorithm": "diagnostic cross-view MDL selection, not scoring",
+    "tolerance_native_px": 2.25,
+    "graph_spur_native_px": 2,
+    "qualified": 25,
+    "glyphs": {
+      "a": {
+        "chosen": null,
+        "reason": "no candidate preserves all viewing scales",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            1
+          ]
+        ],
+        "eligible": []
+      },
+      "b": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "eligible": []
+      },
+      "c": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 3.0478,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.4125,
+              0.8385,
+              1.118
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 3.1012,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.6522,
+              0.75,
+              1.0
+            ]
+          }
+        ]
+      },
+      "d": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            4,
+            2
+          ],
+          [
+            1,
+            0,
+            4,
+            2
+          ],
+          [
+            1,
+            0,
+            4,
+            2
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 6.1397,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.4125,
+              1.0607,
+              1.5
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 6.201,
+            "max_native_error": 1.4142,
+            "native_errors": [
+              0.6522,
+              0.5303,
+              1.4142
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 6.3197,
+            "max_native_error": 1.0607,
+            "native_errors": [
+              0.875,
+              1.0607,
+              0.7071
+            ]
+          }
+        ]
+      },
+      "e": {
+        "chosen": 1,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 1,
+            "description_cost": 1.0047,
+            "max_native_error": 2.2361,
+            "native_errors": [
+              1.4872,
+              1.1859,
+              2.2361
+            ]
+          }
+        ]
+      },
+      "f": {
+        "chosen": null,
+        "reason": "no candidate preserves all viewing scales",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": []
+      },
+      "g": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 1.008,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.2917,
+              0.375,
+              1.0
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 1.014,
+            "max_native_error": 0.5,
+            "native_errors": [
+              0.2917,
+              0.375,
+              0.5
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 1.0219,
+            "max_native_error": 0.5833,
+            "native_errors": [
+              0.5833,
+              0.5303,
+              0.5
+            ]
+          }
+        ]
+      },
+      "h": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            3,
+            3
+          ],
+          [
+            1,
+            1,
+            3,
+            3
+          ],
+          [
+            1,
+            1,
+            3,
+            3
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 8.7062,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.5833,
+              0.8385,
+              1.5
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 8.7814,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.6522,
+              0.8385,
+              1.5
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 10.3683,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.9223,
+              0.5303,
+              1.0
+            ]
+          }
+        ]
+      },
+      "i": {
+        "chosen": 2,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 2.5767,
+            "max_native_error": 1.125,
+            "native_errors": [
+              0.5833,
+              1.125,
+              1.118
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 2.1535,
+            "max_native_error": 0.7071,
+            "native_errors": [
+              0.4125,
+              0.375,
+              0.7071
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 2.1319,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.2917,
+              0.75,
+              1.0
+            ]
+          }
+        ]
+      },
+      "j": {
+        "chosen": 2,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 2,
+            "description_cost": 5.281,
+            "max_native_error": 1.5,
+            "native_errors": [
+              1.4583,
+              1.5,
+              0.7071
+            ]
+          }
+        ]
+      },
+      "k": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 1.6158,
+            "max_native_error": 0.7071,
+            "native_errors": [
+              0.5833,
+              0.5303,
+              0.7071
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 2.5647,
+            "max_native_error": 0.5,
+            "native_errors": [
+              0.2917,
+              0.375,
+              0.5
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 2.6168,
+            "max_native_error": 0.5,
+            "native_errors": [
+              0.4125,
+              0.375,
+              0.5
+            ]
+          }
+        ]
+      },
+      "l": {
+        "chosen": 2,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 4.7714,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.5833,
+              0.75,
+              1.0
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 5.1265,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.5833,
+              0.75,
+              1.0
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 4.7307,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.5833,
+              0.75,
+              1.0
+            ]
+          }
+        ]
+      },
+      "m": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 5.0764,
+            "max_native_error": 2.0616,
+            "native_errors": [
+              0.4125,
+              0.75,
+              2.0616
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 5.1812,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.5833,
+              0.5303,
+              1.118
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 5.2179,
+            "max_native_error": 1.1667,
+            "native_errors": [
+              1.1667,
+              0.75,
+              0.7071
+            ]
+          }
+        ]
+      },
+      "n": {
+        "chosen": null,
+        "reason": "no candidate preserves all viewing scales",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": []
+      },
+      "o": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            2
+          ]
+        ],
+        "eligible": []
+      },
+      "p": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 3.5755,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.5833,
+              1.3521,
+              1.5
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 3.6334,
+            "max_native_error": 1.5811,
+            "native_errors": [
+              0.6522,
+              0.75,
+              1.5811
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 4.6235,
+            "max_native_error": 0.8385,
+            "native_errors": [
+              0.5833,
+              0.8385,
+              0.5
+            ]
+          }
+        ]
+      },
+      "q": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 5.5487,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.4125,
+              0.75,
+              1.118
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 5.5663,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.2917,
+              0.5303,
+              1.0
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 5.6699,
+            "max_native_error": 0.6522,
+            "native_errors": [
+              0.6522,
+              0.5303,
+              0.5
+            ]
+          }
+        ]
+      },
+      "r": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            2
+          ]
+        ],
+        "eligible": []
+      },
+      "s": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            4,
+            2
+          ],
+          [
+            1,
+            0,
+            4,
+            2
+          ],
+          [
+            1,
+            0,
+            5,
+            2
+          ]
+        ],
+        "eligible": []
+      },
+      "t": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 3.0181,
+            "max_native_error": 0.8385,
+            "native_errors": [
+              0.2917,
+              0.8385,
+              0.5
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 3.0431,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.6522,
+              0.375,
+              1.118
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 3.0524,
+            "max_native_error": 0.8385,
+            "native_errors": [
+              0.2917,
+              0.8385,
+              0.5
+            ]
+          }
+        ]
+      },
+      "u": {
+        "chosen": 2,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 2,
+            "description_cost": 5.2025,
+            "max_native_error": 1.3521,
+            "native_errors": [
+              1.2374,
+              1.3521,
+              1.0
+            ]
+          }
+        ]
+      },
+      "v": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": []
+      },
+      "w": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 5.0754,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.5833,
+              0.8385,
+              1.118
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 5.0908,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.6522,
+              0.5303,
+              1.118
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 5.2236,
+            "max_native_error": 0.75,
+            "native_errors": [
+              0.6522,
+              0.75,
+              0.7071
+            ]
+          }
+        ]
+      },
+      "x": {
+        "chosen": 1,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 1,
+            "description_cost": 4.2317,
+            "max_native_error": 2.0,
+            "native_errors": [
+              0.875,
+              1.5,
+              2.0
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 4.7646,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.4125,
+              1.125,
+              1.5
+            ]
+          }
+        ]
+      },
+      "y": {
+        "chosen": 2,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 1,
+            "description_cost": 5.7416,
+            "max_native_error": 1.4142,
+            "native_errors": [
+              0.6522,
+              0.75,
+              1.4142
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 5.3451,
+            "max_native_error": 1.0516,
+            "native_errors": [
+              1.0516,
+              0.8385,
+              1.0
+            ]
+          }
+        ]
+      },
+      "z": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 3.5619,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.5833,
+              1.0607,
+              1.118
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 4.1139,
+            "max_native_error": 0.5833,
+            "native_errors": [
+              0.5833,
+              0.375,
+              0.5
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 4.6049,
+            "max_native_error": 0.5833,
+            "native_errors": [
+              0.5833,
+              0.375,
+              0.5
+            ]
+          }
+        ]
+      },
+      "0": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 5.1102,
+            "max_native_error": 0.75,
+            "native_errors": [
+              0.4125,
+              0.75,
+              0.7071
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 5.3512,
+            "max_native_error": 0.8385,
+            "native_errors": [
+              0.5833,
+              0.8385,
+              0.7071
+            ]
+          }
+        ]
+      },
+      "1": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            2,
+            0,
+            4,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "eligible": []
+      },
+      "2": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            3,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            2
+          ]
+        ],
+        "eligible": []
+      },
+      "3": {
+        "chosen": 1,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            3,
+            0,
+            6,
+            0
+          ],
+          [
+            3,
+            0,
+            6,
+            0
+          ],
+          [
+            3,
+            0,
+            6,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 3.6787,
+            "max_native_error": 2.2361,
+            "native_errors": [
+              0.5833,
+              1.1859,
+              2.2361
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 3.3369,
+            "max_native_error": 1.8028,
+            "native_errors": [
+              0.9223,
+              0.75,
+              1.8028
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 4.5764,
+            "max_native_error": 1.3521,
+            "native_errors": [
+              0.825,
+              1.3521,
+              0.5
+            ]
+          }
+        ]
+      },
+      "4": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 5.7001,
+            "max_native_error": 1.8028,
+            "native_errors": [
+              0.5833,
+              1.0607,
+              1.8028
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 6.2023,
+            "max_native_error": 1.8028,
+            "native_errors": [
+              0.4125,
+              0.75,
+              1.8028
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 6.8043,
+            "max_native_error": 1.125,
+            "native_errors": [
+              0.875,
+              1.125,
+              1.0
+            ]
+          }
+        ]
+      },
+      "5": {
+        "chosen": null,
+        "reason": "raw graph disagrees across sizes",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "eligible": []
+      },
+      "6": {
+        "chosen": 2,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 1.0042,
+            "max_native_error": 1.0,
+            "native_errors": [
+              0.2917,
+              0.5303,
+              1.0
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 1.0195,
+            "max_native_error": 0.5,
+            "native_errors": [
+              0.4125,
+              0.375,
+              0.5
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 1.0,
+            "max_native_error": 0.6522,
+            "native_errors": [
+              0.6522,
+              0.5303,
+              0.0
+            ]
+          }
+        ]
+      },
+      "7": {
+        "chosen": 1,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 1,
+            "description_cost": 3.6577,
+            "max_native_error": 1.4142,
+            "native_errors": [
+              0.6522,
+              0.8385,
+              1.4142
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 4.229,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.6522,
+              0.8385,
+              1.118
+            ]
+          }
+        ]
+      },
+      "8": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 4.0771,
+            "max_native_error": 1.8028,
+            "native_errors": [
+              0.5833,
+              1.0607,
+              1.8028
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 4.2207,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.2917,
+              0.75,
+              1.5
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 5.2311,
+            "max_native_error": 0.8385,
+            "native_errors": [
+              0.825,
+              0.8385,
+              0.5
+            ]
+          }
+        ]
+      },
+      "9": {
+        "chosen": 0,
+        "reason": "cross-view fit and topology verified",
+        "raw_graphs": [
+          [
+            1,
+            0,
+            5,
+            2
+          ],
+          [
+            1,
+            0,
+            5,
+            2
+          ],
+          [
+            1,
+            0,
+            5,
+            2
+          ]
+        ],
+        "eligible": [
+          {
+            "index": 0,
+            "description_cost": 6.1012,
+            "max_native_error": 1.5,
+            "native_errors": [
+              0.6522,
+              1.125,
+              1.5
+            ]
+          },
+          {
+            "index": 1,
+            "description_cost": 6.2334,
+            "max_native_error": 1.118,
+            "native_errors": [
+              0.875,
+              0.75,
+              1.118
+            ]
+          },
+          {
+            "index": 2,
+            "description_cost": 6.2298,
+            "max_native_error": 0.875,
+            "native_errors": [
+              0.875,
+              0.5303,
+              0.7071
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
