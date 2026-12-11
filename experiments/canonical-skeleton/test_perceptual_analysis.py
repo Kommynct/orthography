@@ -234,6 +234,59 @@ class SequenceAndValidationTests(unittest.TestCase):
         _,contexts=reading.text_contexts("a7a 777")
         self.assertTrue(any(center=="7" for _,center,_,_ in contexts))
 
+    def test_wrong_identity_nll_is_conditioned_on_actual_errors(self):
+        probabilities={"a":.8,"b":.1,"c":.06,"d":.04}
+        dev=[{"family":"development","reader":"r0","target":"a",
+              "chosen":"a","predicted":probabilities}]
+        held=[{"family":"new","reader":"r1","target":"a",
+               "chosen":"b","predicted":probabilities},
+              {"family":"new","reader":"r1","target":"a",
+               "chosen":"a","predicted":probabilities}]
+        report=human_evidence.wrong_identity_report(dev,held)
+        self.assertEqual(report["wrong_choices"],1)
+        self.assertAlmostEqual(report["conditional_wrong_identity_logloss"],
+                               -np.log(.1/.2),places=6)
+        self.assertAlmostEqual(report["observed_wrong_rate"],.5)
+        self.assertAlmostEqual(report["predicted_wrong_rate"],.2)
+        self.assertAlmostEqual(report["absolute_wrong_risk_error"],.3)
+        self.assertAlmostEqual(report["worst_pair_recall_at_k"],1.)
+        self.assertEqual(report["actual_wrong_pair_counts"][0]["opportunities"],2)
+        self.assertFalse(report["human_validated"])
+
+    def test_no_actual_wrong_choices_stays_unscored_not_zero_loss(self):
+        probabilities={"a":.9,"b":.1}
+        dev=[{"family":"dev","reader":"r0","target":"a","chosen":"a",
+              "predicted":probabilities}]
+        held=[{"family":"held","reader":"r1","target":"a","chosen":"a",
+               "predicted":probabilities}]
+        report=human_evidence.wrong_identity_report(dev,held)
+        self.assertIsNone(report["conditional_wrong_identity_logloss"])
+        self.assertIsNone(report["worst_pair_recall_at_k"])
+
+    def test_external_benchmark_supports_independent_26_choice_families(self):
+        latin={c:1/26 for c in "abcdefghijklmnopqrstuvwxyz"}
+        braille={c:1/26 for c in "abcdefghijklmnopqrstuvwxyz"}
+        dev=[{"family":"latin","reader":"r0","target":"a",
+              "chosen":"a","predicted":latin}]
+        held=[{"family":"braille","reader":"r1","target":"a",
+               "chosen":"b","predicted":braille}]
+        report=human_evidence.wrong_identity_report(dev,held)
+        self.assertEqual(report["choice_set_sizes"]["braille"],26)
+        self.assertEqual(report["actual_wrong_pair_counts"][0]["family"],"braille")
+
+    def test_family_choice_set_mismatch_and_duplicate_trials_are_rejected(self):
+        first={"family":"old","reader":"r0","target":"a","chosen":"a",
+               "predicted":{"a":.7,"b":.3},"trial_id":"t1"}
+        held={"family":"new","reader":"r1","target":"a","chosen":"b",
+              "predicted":{"a":.7,"b":.3},"trial_id":"t2"}
+        with self.assertRaisesRegex(ValueError,"repeated trial id"):
+            human_evidence.wrong_identity_report(
+                [first],[dict(held,trial_id="t1")])
+        with self.assertRaisesRegex(ValueError,"inconsistent choice"):
+            human_evidence.wrong_identity_report(
+                [first],[held,dict(held,predicted={"a":.7,"c":.3},chosen="c",
+                                   trial_id="t3")])
+
     def test_independent_human_trial_validator_is_conservative(self):
         probs={c:0. for c in human_evidence.CHARS}
         probs["a"]=.9
