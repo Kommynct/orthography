@@ -219,6 +219,16 @@ def main_run():
             "protected_outcomes_read":False,"independent_qualified":False,"solver_qualified":False,"alphabet_synthesis_paused":True}
 
 
+def json_scalar(value):
+    if isinstance(value, (np.bool_, np.integer, np.floating)):
+        return value.item()
+    raise TypeError(f"unsupported result type: {type(value).__name__}")
+
+
+def encode_result(result):
+    return json.dumps(result,separators=(",",":"),allow_nan=False,default=json_scalar)+"\n"
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--exposed-development",action="store_true")
@@ -227,4 +237,4 @@ if __name__=="__main__":
     if not args.exposed_development:parser.error("explicit exposed-only request required")
     d=main_run()
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(d,separators=(",",":"),allow_nan=False)+"\n")
+    args.output.write_text(encode_result(d))
