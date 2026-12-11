@@ -726,6 +726,53 @@ def screen_candidate_transaction(before: dict, after: dict,
     return global_metrics(after,cfg),assessment,channel_regressions
 
 
+def select_blocking_collision(label: str, focus_pair: str,
+                              before: dict[str,float], after: dict[str,float],
+                              before_structural: dict | None,
+                              after_structural: dict | None,
+                              before_native: dict | None,
+                              after_native: dict | None,
+                              cfg: dict) -> str | None:
+    """Repair the most consequential ACCEPTANCE violation, not the biggest delta.
+
+    Absolute collision regressions take precedence over lower-scoring increases.
+    Do not waste a coupled trial when a blocking pair contains a locked rival.
+    """
+    if before.keys()!=after.keys():
+        raise ValueError("pair inventory changed during repair selection")
+    locked=set(cfg["locked_glyphs"])
+    limit=cfg["collision_threshold"]
+    native_limit=cfg["native_collision_threshold"]
+    risk=risk_pairs(before,cfg)
+    blockers=[]
+    for pair in before:
+        if pair==focus_pair or label not in pair or after[pair]<=before[pair]+1e-10:
+            continue
+        other=pair[0] if pair[1]==label else pair[1]
+        hard=(after[pair]>=limit
+              or (before_structural is not None and after_structural is not None
+                  and after_structural[pair]>=limit
+                  and after_structural[pair]>before_structural[pair]+1e-10)
+              or (before_native is not None and after_native is not None
+                  and after_native[pair]>=native_limit
+                  and after_native[pair]>before_native[pair]+1e-10))
+        flagged=pair in risk
+        if not hard and not flagged:
+            continue
+        priority=(int(hard),int(flagged),after[pair],after[pair]-before[pair])
+        blockers.append((priority,pair,other))
+    if not blockers:
+        return None
+    blockers.sort(key=lambda x:x[0],reverse=True)
+    # No candidate may be accepted while a hard locked collision worsens.
+    if any(other in locked and priority[0] for priority,_,other in blockers):
+        return None
+    for _,pair,other in blockers:
+        if other not in locked:
+            return pair
+    return None
+
+
 def compensate_collision(tree: ET.ElementTree, trial: ET.ElementTree,
                          label: str, focus_pair: str, operator_index: int,
                          new_sig: dict, new_native: list,
@@ -734,20 +781,13 @@ def compensate_collision(tree: ET.ElementTree, trial: ET.ElementTree,
                          before_structural: dict, after_structural: dict,
                          before_native: dict, after_native: dict,
                          baseline_groups: dict, cfg: dict) -> tuple | None:
-    """Counter-move worst new conflicting rival as one atomic two-glyph proposal.
-
-    No direct pair ID rules. Only previously worsening high-risk edges are
-    eligible. Both original contours and entire inventory must pass as a unit.
-    """
-    worsening=[p for p in before if (after[p]>before[p]+1e-10
-                                    and max(before[p],after[p])>=cfg.get("risk_similarity_floor",.70)
-                                    and label in p and p!=focus_pair)]
-    if not worsening:
+    """Counter-move the actual full-inventory rejection source atomically."""
+    blocking=select_blocking_collision(
+        label,focus_pair,before,after,before_structural,after_structural,
+        before_native,after_native,cfg)
+    if blocking is None:
         return None
-    blocking=max(worsening,key=lambda p:(after[p]-before[p],after[p],p))
     other=blocking[0] if blocking[1]==label else blocking[1]
-    if other in cfg["locked_glyphs"]:
-        return None
     old=groups(tree)[other]
     guide=perceptual_analysis.repulsion_guidance(
         old_sig[other]["masks"],new_sig["masks"],
