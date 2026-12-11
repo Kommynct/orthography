@@ -43,14 +43,15 @@ jobs:
                   for raw_name in ("raw_deva_stims.npy","raw_deva_choices.npy","deva_answers.npy","raw_deva_rtimes.npy"):
                       filename="runtime_learning_code/raw_data/"+raw_name
                       with z.open(filename) as source:
-                          lead=source.read(2048)
-                      assert lead[:6]==bytes.fromhex("934e554d5059")
-                      ver=lead[6]
-                      assert ver in (1,2)
-                      length=struct.unpack("<H" if ver==1 else "<I",lead[8:10] if ver==1 else lead[8:12])[0]
-                      start=10 if ver==1 else 12
-                      assert length<1900
-                      header=ast.literal_eval(lead[start:start+length].decode("latin-1"))
+                          lead=source.read(10)
+                          assert lead[:6]==bytes.fromhex("934e554d5059")
+                          ver=lead[6]
+                          assert ver in (1,2)
+                          length=struct.unpack("<H" if ver==1 else "<I",lead[8:10] if ver==1 else lead[8:10]+source.read(2))[0]
+                          assert 1<=length<=1800
+                          header_bytes=source.read(length)
+                          assert len(header_bytes)==length
+                      header=ast.literal_eval(header_bytes.decode("latin-1"))
                       print("NUMPY_HEADER_ONLY",json.dumps({"filename":filename,"dtype":header["descr"],"shape":header["shape"],"fortran":header["fortran_order"],"data_values_opened":False}))
                   safe_codes=sorted(n for n in files if n.startswith("runtime_learning_code/") and n.endswith(".py") and n.count("/")==1)
                   docs=["runtime_learning_code/README.txt"]
