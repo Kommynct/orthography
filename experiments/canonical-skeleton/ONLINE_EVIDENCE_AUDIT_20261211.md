@@ -49,3 +49,12 @@ No **new** directly verifiable archive met all conditions: unfamiliar visual gly
 ## Still required to lift gate
 
 Unseen source/family + disjoint readers; actual presented unfamiliar alphabet glyph pixels and identities; **real target→chosen rival** with complete offered sets and exposure; enough mistakes to test worst pairs and absolute risk; predictions frozen before outcome evaluation; credible learned reading. A reader split of Collins is NOT an independent glyph-family test. Maintain [global exposure ledger](../../history/DATA.md), [frozen acceptance protocol](../../ci/protocols/acceptance-v1.json), and unchanged research inventory.
+
+## 2026-12-11 follow-up search (new candidates screened; no qualification)
+- [Alphabetic letter identification: effects of perceivability, similarity, and bias](https://pmc.ncbi.nlm.nih.gov/articles/PMC3271710/): familiar Latin; principal fitted method has 2-AFC target/foil trials (650 directed off-diagonal cells), not novel multiway wrong-identity responses. Useful conceptual separation of perceivability/similarity/bias only.
+- [Wiens 2026 NEMAR nm001132](https://data.nemar.org/nm001132/v1.0.3/): directly discoverable EEG task/dataset, but stimuli are **digits and Latin letters**, not independent unfamiliar glyph family; do not spend as new-glyph qualification.
+- [2026 visual ambiguity resolution study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13143824/): object identification using two-tone Mooney images and noun labels; natural-object identity learning, not tested unfamiliar script. Not direct orthographic shape-family validation.
+- [2025 VR glyph legibility](https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2025.1579525/full): actual left/right matching and invisible responses, but primarily binary discrimination of known writing-system glyphs; no verified multiway chosen-glyph outcomes.
+- [Zhang et al. 2012 multiway character crowding](https://psy.pku.edu.cn/static/main/uploads/faculty/zhang_jun_yun/%285%29%20Zhang%20et%20al.%2C%20JOV%202012.pdf): ten-option character report under visual crowding described; original per-reader chosen-choice source archive and unfamiliar novel glyph conditions not verified. No qualification claimed.
+
+**Outcome:** no directly verified downloadable new qualifying unfamiliar visual-symbol multiclass human-choice archive. No access-control bypass or researcher contact attempted. New v2 exposed-source-only diagnostic is **not independent human evidence**.
