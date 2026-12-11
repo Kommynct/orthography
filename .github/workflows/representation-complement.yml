@@ -1,0 +1,100 @@
+name: Representation complementarity diagnostic (public)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/representation-complement-run-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-representation-complement-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  explicit-exposed-run:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[representation-complement-run]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify one-shot request before any source acquisition
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/representation-complement-run-request.json'
+          item=json.loads(pathlib.Path(rel).read_text())
+          assert set(item)=={'schema','state','id','source_commit','protected'}
+          assert item['schema']==1 and item['state']=='requested' and item['protected']=='never_read'
+          assert re.fullmatch('representation-complement-[a-z0-9_-]{4,35}',item['id'])
+          assert re.fullmatch('[0-9a-f]{40}',item['source_commit'])
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==item['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines()==[rel]
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/representation-complement')/item['id']).exists()
+          assert os.environ['GITHUB_REF_NAME']=='experiment/canonical-skeleton-local-v1'
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing verified CPU-only dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/representation-complement-env"
+          "$RUNNER_TEMP/representation-complement-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/representation-complement-env/bin/python" -m pip check
+      - name: Source-only regressions
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/representation-complement-env/bin/python" -m unittest test_representation_complement test_structured_choice test_task_fusion_matched_v3 test_task_fusion_transfer_v2 test_task_fusion_v1 -v
+      - name: Execute crossed-fold exposed-only diagnostic and archive results
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=$(python3 -c 'import json;print(json.load(open("experiments/canonical-skeleton/representation-complement-run-request.json"))["id"])')
+          out="experiments/canonical-skeleton/results/representation-complement/$run_id"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/representation-complement-env/bin/python" experiments/canonical-skeleton/representation_complement.py --exposed-development --output "$out/results.json"
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1]); f=p/'results.json'
+          d=json.loads(f.read_text())
+          assert d['status']=='EXPOSED_REPRESENTATION_DIAGNOSTIC'
+          assert d['independent_qualified'] is False and d['solver_qualified'] is False
+          assert d['protected_outcomes_read'] is False and d['alphabet_synthesis_paused'] is True
+          assert set(d['results'])=={'reader','crossed'}
+          digest=hashlib.sha256(f.read_bytes()).hexdigest()
+          lines=['# Representation complementarity — exposed development only','','Sable original 50 DEV readers, exact offers; no new outcomes or source-family qualification.','', 'Result SHA256: '+digest,'','Strong complementary lead: '+str(d['strong_lead']),'','| Folds | Model | Full NLL | Wrong NLL | Brier | Top10 recall | Worst predicted risk |','|---|---|---:|---:|---:|---:|---:|']
+          for kind,source in d['results'].items():
+              for model,m in source['metrics'].items():
+                  t=m['tail']['worst_observed_pair']
+                  lines.append(f"| {kind} | {model} | {m['full_choice_nll']:.6f} | {m['conditional_wrong_nll']:.6f} | {m['multiclass_brier']:.6f} | {m['tail']['top10_recall']:.3f} | {t['predicted_risk']:.6f} |")
+          lines+=['','## Actual offered wrong-rival disagreement','', '| Representation | Stratum | Opportunities | Errors | Risk |','|---|---|---:|---:|---:|']
+          for model,s in d['disagreement'].items():
+              for k in ('neither','structural_only','dino_only','both'):
+                  v=s[k]
+                  lines.append(f"| {model} | {k} | {v['opportunities']} | {v['errors']} | {v['risk']} |")
+          lines+=['','All fits, directed pairs, calibration and reader intervals in results.json. No claim about internal DINO features, independent validation or synthesis.']
+          (p/'REPORT.md').write_text('\n'.join(lines)+'\n')
+          print('RESULT_SHA256',digest)
+          PY
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/results.json" "$out/REPORT.md"
+          git diff --cached --quiet && { echo 'missing new result' >&2; exit 2; }
+          git commit -m 'Archive representation complementarity exposed results (nonqualifying)'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
