@@ -822,8 +822,11 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
             break
         eligible=[]
         for plan in trial_plan:
-            # Trial identities follow deterministic plan positions, never retries.
-            i=cursor+trial_plan.index(plan)
+            if cursor>=max_evals:
+                break
+            # Every scored primary or coupled candidate consumes one evaluation.
+            i=cursor
+            cursor+=1
             pair,label,op_index=plan["pair"],plan["label"],plan["operator_index"]
             old=groups(tree)[label]
             try:
@@ -891,7 +894,10 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                                      next_structural,next_native,next_pairs))
                 elif (cfg.get("coupled_collision_repairs",False) and
                       max_changes-changed_count>=2 and target is None and
-                      cfg.get("guided_repulsion",False)):
+                      cursor<max_evals and cfg.get("guided_repulsion",False)):
+                    # This compensation consumes an independent bounded evaluation.
+                    joint_trial=cursor
+                    cursor+=1
                     try:
                         coupled=compensate_collision(
                             tree,trial,label,pair,op_index,new_sig,new_native,sig,native,
@@ -904,7 +910,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                              second_fraction,second_segments,second_selection,
                              second_fidelity,second_ink_ratio)=coupled
                             joint_record={
-                                **record,"variant":"coupled","labels":[label,other],
+                                **record,"trial":joint_trial,"variant":"coupled","labels":[label,other],
                                 "blocking_pair":blocking,
                                 "proposal_kind":"coupled-feature-survival-repair",
                                 "second_step_fraction":second_fraction,
@@ -937,14 +943,13 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                                                  joint_native,joint_structure,
                                                  joint_native_scores,joint_pairs))
                     except (InvalidGeometry,ValueError,FloatingPointError) as exc:
-                        attempts.append({"trial":i,"variant":"coupled","label":label,
+                        attempts.append({"trial":joint_trial,"variant":"coupled","label":label,
                                          "focus_pair":pair,"outcome":"invalid",
                                          "reason":str(exc)})
 
             except (InvalidGeometry,ValueError,FloatingPointError) as exc:
                 attempts.append({"trial":i,"label":label,"focus_pair":pair,
                                  "operator_index":op_index,"outcome":"invalid","reason":str(exc)})
-        cursor+=len(trial_plan)
         if not eligible:
             continue
         winner=max(eligible,key=lambda item:candidate_rank(item[0]))
