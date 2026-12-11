@@ -218,11 +218,22 @@ class SequenceAndValidationTests(unittest.TestCase):
         two[4:12,7]=1.
         rasters={c:one for c in reading.CHARS}
         rasters["b"]=two
-        result=reading.ExhaustiveTrigramContrast(rasters,.85).compare("a","b")
+        observer=reading.ExhaustiveTrigramContrast(rasters,.85)
+        result=observer.compare("a","b")
         self.assertEqual(result["evaluated_trigrams"],36*36)
-        self.assertLessEqual(result["worst_similarity"],1.)
-        self.assertGreaterEqual(result["worst_similarity"],result["mean_similarity"])
-        self.assertTrue(all(c in "0123456789" for c in result["worst_digit_neighbors"]))
+        self.assertTrue(result["shared_neighbor_difference_invariant"])
+        self.assertLessEqual(result["raw_shared_ink_cosine_max_not_confusability"],1.)
+        self.assertGreaterEqual(result["raw_shared_ink_cosine_max_not_confusability"],
+                                result["raw_shared_ink_cosine_mean_not_confusability"])
+        # Same neighbors cancel exactly, regardless of amount of surrounding ink.
+        baseline=observer.center[0]-observer.center[1]
+        for left,right in ((0,1),(35,35),(5,19)):
+            image_a=observer.left[left]+observer.center[0]+observer.right[right]
+            image_b=observer.left[left]+observer.center[1]+observer.right[right]
+            np.testing.assert_allclose(image_a-image_b,baseline,rtol=1e-5,atol=1e-6)
+        self.assertAlmostEqual(result["optical_difference_l2"],
+                               float(np.linalg.norm(baseline)),places=6)
+        self.assertEqual(result["crowding_prediction"][:11],"unavailable")
 
     def test_crowded_similarity_resolves_changed_center(self):
         a=np.zeros((20,12),dtype=float)
