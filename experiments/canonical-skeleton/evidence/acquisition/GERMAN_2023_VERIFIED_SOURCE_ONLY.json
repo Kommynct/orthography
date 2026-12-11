@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "VERIFIED_PUBLIC_SOURCE_ARCHIVE__HUMAN_OUTCOMES_SEALED__NOT_ADMITTED",
+  "study": "German, Cui, Xu & Jacobs (2023), Rapid runtime learning, Experiment 2",
+  "doi": "10.1371/journal.pcbi.1011445",
+  "source": {
+    "osf_project": "https://osf.io/mhgfv/",
+    "osf_component": "https://osf.io/dut9k/",
+    "public_download": "https://osf.io/download/fhdy6/",
+    "osf_file_id": "64c6aeb3a2be6b1184314872",
+    "archive_name": "runtime_learning_code.zip",
+    "archive_bytes": 76157542,
+    "archive_sha256": "3d25f662a879795c6b1a0c6eaa8acb782bc19e2c537c525e217ae8dc09587609",
+    "root": "runtime_learning_code/",
+    "entries": 80583,
+    "pngs": 80477,
+    "npy_arrays": 24,
+    "experiment2_source_png_directory": "runtime_learning_code/images/devanagari/",
+    "experiment2_source_png_count": 320,
+    "experiment2_source_png_canvas": {
+      "width": 105,
+      "height": 105,
+      "bit_depth": 8,
+      "png_color_type": 0
+    },
+    "experiment2_canonical_manifest_sha256": "f027ed1a516217eeba3f74365aac779f2a9e50c32b7686d4581d66b5381f1e9e",
+    "canonical_manifest_construction": "sort UTF-8 source paths; for each exact original PNG, append ASCII path + TAB + lowercase SHA256(original PNG bytes) + LF; SHA256 concatenated records",
+    "verified_png_sha256_samples": {
+      "runtime_learning_code/images/devanagari/1-12941.png": "bf764c8f6c8e614205097589eb93b13db1c28fbce48e82dab46ba339ec55e8ae",
+      "runtime_learning_code/images/devanagari/2-11498.png": "fe4cbf0a4bf1a2b62c76bdda5592115dc97d1e3702b28a3f1860df",
+      "runtime_learning_code/images/devanagari/3-11687.png": "80a238ea518f2f2841e4ef719c01ebc73067aa1c0bd35540dd7783143d4b15f5",
+      "runtime_learning_code/images/devanagari/4-13239.png": "0179ffcf6e5bf161fb1ff69b044749cf2e10d3207e9c99122e2cd34c01b70f53"
+    },
+    "source_readme_sha256": "44d914b08c7780a4daa204bcb21c1e838c428478b16e055a9cab9e319999c687",
+    "license_status": {
+      "source_uci_dataset": "CC BY 4.0 https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset",
+      "paper": "CC BY 4.0",
+      "osf_project_license": "null (not specified in OSF metadata); do not automatically infer derivative archive redistribution rights"
+    }
+  },
+  "experimental_design": {
+    "participants_published": 123,
+    "task": "Four-identity handwritten Devanagari key-choice after training; 160 test presentations per reader; 4 labels 1,2,3,4",
+    "nominal_trial_positions": 19680,
+    "published_image_inventory": "Four exemplar sets, four categories, 20 exemplars per category per set; 320 total",
+    "test_display_ms": 100,
+    "forward_backward_noise_mask_ms": 100,
+    "training_display_ms": 500,
+    "training_trials_per_reader": 160,
+    "reader_group_and_image_assignments": "Unopened; published trial design describes distinct train and test exemplar groups",
+    "arrays_numpy_headers_only": {
+      "raw_data/raw_deva_stims.npy": {
+        "dtype": "<U7",
+        "shape": [
+          123,
+          160
+        ]
+      },
+      "raw_data/raw_deva_choices.npy": {
+        "dtype": "<U1",
+        "shape": [
+          123,
+          160
+        ]
+      },
+      "raw_data/deva_answers.npy": {
+        "dtype": "<U1",
+        "shape": [
+          123,
+          160
+        ]
+      },
+      "raw_data/raw_deva_rtimes.npy": {
+        "dtype": "<i8",
+        "shape": [
+          123,
+          160
+        ]
+      }
+    }
+  },
+  "outcome_blindness": {
+    "human_response_values_read": false,
+    "raw_numpy_payload_read": false,
+    "metadata_and_source_readme_and_python_only": true,
+    "participant_omissions_known": false,
+    "wrong_identity_count_known": false
+  },
+  "unresolved": {
+    "exact_browser_display_scale_and_physical_viewing_geometry": "Not documented, cannot truthfully populate independent_prescore.py viewing_geometry fields",
+    "multi_exemplar_protocol": "Frozen v1 prescore requires one exact raster per offered identity; 320 distinct original exemplars across four identities; no authorized extension to per-exemplar predictions",
+    "exposure_overlap": "Earlier Phase124 de4n7 human Devanagari 8-typeface triplet source is exposed; German handwritten dataset is separate source collection/readers but shared script-family, disjointness at family level not yet certified",
+    "licenses": "OSF analysis ZIP displays no license in public metadata; underlying UCI image license CC BY 4.0 separately verified",
+    "completeness": "Array headers show opportunities slots but omissions, valid responses, severe wrong-identity counts and participant dataset matching not assessed until legally frozen outcome-blind predictions"
+  },
+  "verification": {
+    "osf_component_metadata_actions_run": 48865499360,
+    "zip_hash_and_directory_actions_runs": [
+      48865654098,
+      48865769139
+    ],
+    "source_only_header_actions_run": 48866161127,
+    "all_source_png_hash_actions_run": 48866332864
+  },
+  "admission": "NOT human-validated, NOT an independent prescore, NOT a reason to resume synthesis. Do not open choices until frozen preregistered source-appropriate prescore has been committed and source family independence resolved."
+}
