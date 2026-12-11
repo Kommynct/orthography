@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "EXPOSED_DEV_ONLY",
+  "id": "task-fusion-v1",
+  "fold": "reader id modulo 5; four folds train one fold test within each exposed family",
+  "comparisons": [
+    "separate",
+    "shared",
+    "partial_sigma_1",
+    "partial_sigma_4",
+    "uniform_wrong",
+    "shuffled_geometry"
+  ],
+  "sharing": "conditional rival distance beta only; task-specific error rate intercept and slope",
+  "partial_prior": "sigma 1/4 sensitivity, not empirically identified",
+  "forbidden": [
+    "Sable-Meyer HOLD 75 readers",
+    "German human choices",
+    "Phase186 protected reserves",
+    "synthesis",
+    "frozen modules"
+  ]
+}
