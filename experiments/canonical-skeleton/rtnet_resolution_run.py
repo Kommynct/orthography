@@ -81,6 +81,10 @@ def evaluate(y,bases,d,s,sub,visual):
               **{f"joint_vs_{n}":q["pair_nll"]<out[n]["pair_nll"] for n in (BASE,"deformation_exchangeable","resolution_independent","resolution_exchangeable")}}
     return {"models":out,"pairs":len(a),"folds":len(parts),"lead_criteria":criteria,"development_success":all(criteria.values())}
 
+def json_scalar(value):
+    if isinstance(value,np.generic): return value.item()
+    raise TypeError(f"Unsupported JSON value: {type(value).__name__}")
+
 def main(output):
     gate()
     with tempfile.TemporaryDirectory() as t:
@@ -118,7 +122,7 @@ def main(output):
                    name+"_max":q["max_pair_abs_error"]<=c["max_pair_abs_error"]})
             z["development_success"]=all(z["lead_criteria"].values())
             result["cohorts"][meta["accuracy_policy"]]=z
-    output=Path(output); output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+    output=Path(output); output.write_text(json.dumps(result,indent=2,allow_nan=False,default=json_scalar)+"\n")
     sha=hashlib.sha256(output.read_bytes()).hexdigest()
     compact={k:v for k,v in result.items() if k!="cohorts"}; compact["cohorts"]={}
     lines=["# RTNet resolution and repeat dependence — development only","","Full result SHA256: "+sha,
@@ -141,7 +145,7 @@ def main(output):
             lines.append(f"| {m} | {v['full_nll']:.6f} | {v['wrong_nll']:.6f} | {v['pair_nll']:.6f} | {v['top10_recall']:.3f} | {v['max_pair_abs_error']:.6f} |")
         lines.extend(["","Fixed lead success: "+str(z["development_success"])])
     compact["result_sha256"]=sha
-    (output.parent/"summary.json").write_text(json.dumps(compact,indent=2,allow_nan=False)+"\n")
+    (output.parent/"summary.json").write_text(json.dumps(compact,indent=2,allow_nan=False,default=json_scalar)+"\n")
     (output.parent/"REPORT.md").write_text("\n".join(lines)+"\n")
     print("RESULT_SHA256",sha)
 

@@ -1,0 +1,72 @@
+name: Human ambiguity source and repeat repair (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/human-ambiguity-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-human-ambiguity-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  source-repeat:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[human-ambiguity]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh explicit source-repeat request
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess
+          rel='experiments/canonical-skeleton/human-ambiguity-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='source-repeat' and req['protected']=='never_read'
+          assert re.fullmatch(r'human-ambiguity-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/human-ambiguity')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Existing pinned CPU dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/rtnet-env"
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m pip check
+      - name: Verified-source tests and RTNet development evaluation
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton/
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m unittest test_rtnet_source_audit test_rtnet_schedule_audit test_rtnet_choice test_rtnet_evaluate test_rtnet_geometry_audit test_rtnet_run test_rtnet_noise test_rtnet_local test_rtnet_density test_rtnet_resolution test_human_ambiguity_source -v
+          id=$(python3 -c 'import json;print(json.load(open("human-ambiguity-request.json"))["id"])')
+          out="results/human-ambiguity/$id"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/rtnet-env/bin/python" human_ambiguity_source_audit.py "$out/source-preflight.json"
+          "$RUNNER_TEMP/rtnet-env/bin/python" rtnet_resolution_run.py "$out/results.json" || printf '{"status":"FAILED","protected_outcomes_read":false}\n' > "$out/repeat-failure.json"
+          "$RUNNER_TEMP/rtnet-env/bin/python" wse_schedule_audit.py "$out/wse-schedule.json" || printf '{"status":"FAILED","protected_outcomes_read":false,"participant_response_values_examined":false}\n' > "$out/wse-schedule.json"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive verified human ambiguity sources and repaired repeat evaluation'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

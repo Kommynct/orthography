@@ -7,3 +7,5 @@ RTNet provides exact stored noisy images, known response alternatives, familiar-
 Local correspondence test failed: missing-feature mixture is effectively null with nonidentifiable gate, despite small top1 and severe recall gains. [Report](results/rtnet-local/rtnet-local-20261211-01/REPORT.md). Next [normalized class likelihood and response competition](RTNET_DENSITY_PROTOCOL.md) plus isolated physical and WSE source-only checks.
 
 Normalized density and response bias show complementary tradeoffs but no successful lead. [Density report](results/rtnet-density/rtnet-density-20261211-01/REPORT.md). [Resolution protocol](RTNET_RESOLUTION_PROTOCOL.md) tests the latent-state interpretation using joint repeat likelihood and a generic dependence control, rather than claiming cross-task parameter transfer.
+
+Original repeat evaluation completed fits but failed serialization; generic exchangeable deformation outperforms shared resolution in run logs. New [human ambiguity source protocol](HUMAN_AMBIGUITY_SOURCE_PROTOCOL.md) seeks human partial-evidence and ambiguity judgments, not further arbitrary visual fusion.
