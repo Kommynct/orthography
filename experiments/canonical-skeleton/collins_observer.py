@@ -228,6 +228,11 @@ def anchored_skeleton_similarity(a: dict, b: dict) -> float:
 
 def geometry_models() -> tuple[dict[str, np.ndarray], dict]:
     cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
+    # This synthetic stroke is subpixel at the project's 14px observer scale.
+    # Preserve the project config; use an explicitly separate nonletter visibility
+    # threshold so geometric information is not discarded before comparison.
+    # The threshold is set by raster geometry only, never human confusion counts.
+    cfg["threshold"] = 0.05
     masks = {name: image_mask(name) for name in IDS}
     if len({mask.tobytes() for mask in masks.values()}) != len(IDS):
         raise ValueError("schematic identities rasterized identically")
@@ -258,8 +263,8 @@ def geometry_models() -> tuple[dict[str, np.ndarray], dict]:
     return distances, {
         "masks": "centered hypothetical circles plus diametric strokes, antialiased 128px",
         "native_pose": "same-coordinate Gaussian-filtered normalized pixel cosine",
-        "canonical_invariant": "unaltered engine.describe and engine.similarity; D4, scale and translation invariance",
-        "canonical_pose": "same extracted canonical centerlines; translation, no D4/scale",
+        "canonical_invariant": "engine.describe and unaltered engine.similarity; D4, scale and translation invariance, with synthetic thin-stroke visibility threshold 0.05",
+        "canonical_pose": "same extracted canonical centerlines; translation, no D4/scale; synthetic thin-stroke visibility threshold 0.05",
         "parameter_geometry": "squared relative step in orientation (10deg) and radius (0.4cm); generating-parameter baseline, not a transferable image observer",
         "distance_normalization": "median of 36 off-diagonal geometric distances; no human labels used",
         "unverified": ["actual deployed raster", "line anchor convention", "stroke width",
