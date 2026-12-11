@@ -707,6 +707,86 @@ def bounded_guided_contour(source: ET.Element, baseline: ET.Element,
     raise InvalidGeometry("no source-safe directed step: "+"; ".join(failures))
 
 
+def screen_candidate_transaction(before: dict, after: dict,
+                                 before_structural: dict, after_structural: dict,
+                                 before_native: dict, after_native: dict,
+                                 cfg: dict, focus_pair: str) -> tuple[dict, dict, dict]:
+    """One all-inventory acceptance gate for single and coupled proposals."""
+    assessment=assess_focused_transaction(before,after,cfg,focus_pair)
+    channel_regressions={}
+    for channel,old_scores,new_scores,limit in (
+            ("structural",before_structural,after_structural,cfg["collision_threshold"]),
+            ("native",before_native,after_native,cfg["native_collision_threshold"])):
+        bad=sorted(p for p in old_scores if new_scores[p]>=limit
+                   and new_scores[p]>old_scores[p]+1e-10)
+        if bad:
+            channel_regressions[channel]=bad
+            assessment["reasons"].append(channel+" collision regressions: "+",".join(bad))
+    assessment["accepted"]=not assessment["reasons"]
+    return global_metrics(after,cfg),assessment,channel_regressions
+
+
+def compensate_collision(tree: ET.ElementTree, trial: ET.ElementTree,
+                         label: str, focus_pair: str, operator_index: int,
+                         new_sig: dict, new_native: list,
+                         old_sig: dict, old_native: dict,
+                         before: dict, after: dict,
+                         before_structural: dict, after_structural: dict,
+                         before_native: dict, after_native: dict,
+                         baseline_groups: dict, cfg: dict) -> tuple | None:
+    """Counter-move worst new conflicting rival as one atomic two-glyph proposal.
+
+    No direct pair ID rules. Only previously worsening high-risk edges are
+    eligible. Both original contours and entire inventory must pass as a unit.
+    """
+    worsening=[p for p in before if (after[p]>before[p]+1e-10
+                                    and before[p]>=cfg.get("risk_similarity_floor",.70)
+                                    and label in p and p!=focus_pair)]
+    if not worsening:
+        return None
+    blocking=max(worsening,key=lambda p:(after[p]-before[p],after[p],p))
+    other=blocking[0] if blocking[1]==label else blocking[1]
+    if other in cfg["locked_glyphs"]:
+        return None
+    old=groups(tree)[other]
+    guide=perceptual_analysis.repulsion_guidance(
+        old_sig[other]["masks"],new_sig["masks"],
+        render(old,cfg["analysis_px"]),cfg)
+    proposed,preservation,fraction,segments=bounded_guided_contour(
+        old,baseline_groups[other],guide,cfg,(operator_index+2)%4)
+    revised=copy.deepcopy(trial)
+    groups(revised)[other][:]=[copy.deepcopy(child) for child in proposed]
+    sig2=describe(render(groups(revised)[other],cfg["analysis_px"]),cfg)
+    native2=native_descriptor(groups(revised)[other],cfg)
+    fidelity=similarity(sig2,old_sig[other],cfg)
+    ink_ratio=float(render(groups(revised)[other],14).sum())/max(
+        float(render(old,14).sum()),1e-8)
+    if fidelity<cfg["min_source_fidelity"]:
+        raise InvalidGeometry(f"coupled source fidelity {fidelity:.3f} below floor")
+    if not cfg["min_ink_ratio"]<=ink_ratio<=cfg["max_ink_ratio"]:
+        raise InvalidGeometry(f"coupled ink ratio {ink_ratio:.3f} outside range")
+    next_structural=after_structural.copy()
+    next_native=after_native.copy()
+    for rival in CHARS:
+        if rival==other:
+            continue
+        key="".join(sorted((other,rival),key=CHARS.index))
+        partner_sig=new_sig if rival==label else old_sig[rival]
+        partner_native=new_native if rival==label else old_native[rival]
+        next_structural[key]=similarity(sig2,partner_sig,cfg)
+        next_native[key]=native_similarity(native2,partner_native)
+    next_pairs=composite_pairs(next_structural,next_native,cfg)
+    metrics,assessment,channels=screen_candidate_transaction(
+        before,next_pairs,before_structural,next_structural,
+        before_native,next_native,cfg,focus_pair)
+    return (revised,{label:new_sig,other:sig2},
+            {label:new_native,other:native2},
+            next_structural,next_native,next_pairs,
+            metrics,assessment,channels,other,blocking,
+            preservation,fraction,segments,guide["selection"],
+            fidelity,ink_ratio)
+
+
 def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
         max_evals: int, max_changes: int, out: Path) -> dict:
     reference=load_svg(HERE/'baseline'/'T021_G6_approved_123.svg.gz')
@@ -730,9 +810,10 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
     attempts=[]; completed=[]
     # No accepted edit until its peers in the bounded batch were compared.
     cursor=0
-    while cursor<max_evals and len(completed)<max_changes:
+    changed_count=0
+    while cursor<max_evals and changed_count<max_changes:
         remaining=max_evals-cursor
-        remaining_rounds=max_changes-len(completed)
+        remaining_rounds=max_changes-changed_count
         batch_size=max(1,math.ceil(remaining/remaining_rounds))
         trial_plan=plan_pair_trials(pairs,cfg,batch_size,target,offset=cursor)
         if not trial_plan:
@@ -783,18 +864,9 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                     next_structural[key]=similarity(new_sig,sig[rival],cfg)
                     next_native[key]=native_similarity(new_native,native[rival])
                 next_pairs=composite_pairs(next_structural,next_native,cfg)
-                next_metrics=global_metrics(next_pairs,cfg)
-                assessment=assess_focused_transaction(pairs,next_pairs,cfg,pair)
-                channel_regressions={}
-                for channel,old_scores,new_scores,limit in (
-                        ("structural",structural,next_structural,cfg["collision_threshold"]),
-                        ("native",native_pairs,next_native,cfg["native_collision_threshold"])):
-                    bad=sorted(p for p in old_scores if new_scores[p]>=limit
-                               and new_scores[p]>old_scores[p])
-                    if bad:
-                        channel_regressions[channel]=bad
-                        assessment["reasons"].append(channel+" collision regressions: "+",".join(bad))
-                assessment["accepted"]=not assessment["reasons"]
+                next_metrics,assessment,channel_regressions=screen_candidate_transaction(
+                    pairs,next_pairs,structural,next_structural,
+                    native_pairs,next_native,cfg,pair)
                 changes=[{"pair":p,"before":pairs[p],"after":next_pairs[p],
                           "structural_before":structural[p],"structural_after":next_structural[p],
                           "native_before":native_pairs[p],"native_after":next_native[p]}
@@ -815,7 +887,60 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                         "channel_regressions":channel_regressions,"pair_changes":changes}
                 attempts.append(record)
                 if assessment["accepted"]:
-                    eligible.append((record,trial,new_sig,new_native,next_structural,next_native,next_pairs))
+                    eligible.append((record,trial,{label:new_sig},{label:new_native},
+                                     next_structural,next_native,next_pairs))
+                elif (cfg.get("coupled_collision_repairs",False) and
+                      max_changes-changed_count>=2 and target is None and
+                      cfg.get("guided_repulsion",False)):
+                    try:
+                        coupled=compensate_collision(
+                            tree,trial,label,pair,op_index,new_sig,new_native,sig,native,
+                            pairs,next_pairs,structural,next_structural,native_pairs,
+                            next_native,baseline_groups,cfg)
+                        if coupled is not None:
+                            (joint_tree,joint_sig,joint_native,joint_structure,
+                             joint_native_scores,joint_pairs,joint_metrics,joint_assessment,
+                             joint_channels,other,blocking,second_preservation,
+                             second_fraction,second_segments,second_selection,
+                             second_fidelity,second_ink_ratio)=coupled
+                            joint_record={
+                                **record,"variant":"coupled","labels":[label,other],
+                                "blocking_pair":blocking,
+                                "proposal_kind":"coupled-feature-survival-repair",
+                                "second_step_fraction":second_fraction,
+                                "second_segments":second_segments,
+                                "second_guidance_selection":second_selection,
+                                "new_worst":joint_metrics["worst"],
+                                "new_collision_count":joint_metrics["collision_count"],
+                                "new_collision_excess":joint_metrics["collision_excess"],
+                                "source_fidelity":min(fidelity,second_fidelity),
+                                "ink_ratio":max(ink_ratio,second_ink_ratio),
+                                "contour_preservation":{
+                                    "min_direct_overlap":min(
+                                        preservation["min_direct_overlap"],
+                                        second_preservation["min_direct_overlap"]),
+                                    "max_native_pixel_change":max(
+                                        preservation["max_native_pixel_change"],
+                                        second_preservation["max_native_pixel_change"])},
+                                "assessment":joint_assessment,
+                                "channel_regressions":joint_channels,
+                                "outcome":"eligible" if joint_assessment["accepted"] else "rejected",
+                                "reason":("coupled transaction passed global gates"
+                                          if joint_assessment["accepted"]
+                                          else "; ".join(joint_assessment["reasons"])),
+                                "pair_changes":[{"pair":p,"before":pairs[p],
+                                                 "after":joint_pairs[p]}
+                                                for p in pairs if joint_pairs[p]!=pairs[p]]}
+                            attempts.append(joint_record)
+                            if joint_assessment["accepted"]:
+                                eligible.append((joint_record,joint_tree,joint_sig,
+                                                 joint_native,joint_structure,
+                                                 joint_native_scores,joint_pairs))
+                    except (InvalidGeometry,ValueError,FloatingPointError) as exc:
+                        attempts.append({"trial":i,"variant":"coupled","label":label,
+                                         "focus_pair":pair,"outcome":"invalid",
+                                         "reason":str(exc)})
+
             except (InvalidGeometry,ValueError,FloatingPointError) as exc:
                 attempts.append({"trial":i,"label":label,"focus_pair":pair,
                                  "operator_index":op_index,"outcome":"invalid","reason":str(exc)})
@@ -823,10 +948,11 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
         if not eligible:
             continue
         winner=max(eligible,key=lambda item:candidate_rank(item[0]))
-        record,tree,new_sig,new_native,structural,native_pairs,pairs=winner
+        record,tree,changed_signatures,changed_natives,structural,native_pairs,pairs=winner
         label=record["label"]
-        sig[label]=new_sig
-        native[label]=new_native
+        sig.update(changed_signatures)
+        native.update(changed_natives)
+        changed_count+=len(changed_signatures)
         record["outcome"]="improved"
         record["reason"]="best full-batch focused reduction without gate regressions"
         for other,*_ in eligible:
@@ -834,6 +960,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                 other["outcome"]="eligible_not_selected"
                 other["reason"]="valid but smaller selected-pair improvement than batch winner"
         completed.append({"trial":record["trial"],"label":label,
+                          "labels":sorted(changed_signatures,key=CHARS.index),
                           "focus_pair":record["focus_pair"],
                           "focus_reduction":record["assessment"]["focus_improvement"],
                           "review_only":record["assessment"]["focus_reviewed"]
@@ -850,6 +977,7 @@ def run(tree: ET.ElementTree, cfg: dict, target: str|None, seed: int,
                   final["collision_excess"] < original["collision_excess"]
                   else "review_only_improvement" if completed else "no_improvement"),
             "human_validated":False,"original":original,"final":final,
+            "accepted_glyph_changes":changed_count,
             "review_pairs":[],
             "review_pair_changes":{p:{"before":original_pairs[p],
                                       "after":pairs[p],
