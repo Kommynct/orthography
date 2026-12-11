@@ -740,7 +740,7 @@ def compensate_collision(tree: ET.ElementTree, trial: ET.ElementTree,
     eligible. Both original contours and entire inventory must pass as a unit.
     """
     worsening=[p for p in before if (after[p]>before[p]+1e-10
-                                    and before[p]>=cfg.get("risk_similarity_floor",.70)
+                                    and max(before[p],after[p])>=cfg.get("risk_similarity_floor",.70)
                                     and label in p and p!=focus_pair)]
     if not worsening:
         return None
