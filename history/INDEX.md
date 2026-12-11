@@ -6,6 +6,7 @@ Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical ins
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
+| Separate canonical-skeleton/Collins observer development | `experiments/canonical-skeleton/README.md`, `experiments/canonical-skeleton/HANDOFF.md`; exposed, nonqualifying human choices |
 | Current experiment / decisive recent findings | PROJECT_STATE.md; phase186/REPORT.md (registration and independent evidence blocker); [180–185 causal ledger](sections/180-185.md); [178–179 causal ledger](sections/178-179.md); [169–177](sections/169-177.md) (exact replay routes inside) |
 | Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
 | Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
