@@ -99,6 +99,11 @@ class IndependentPrescoreTests(unittest.TestCase):
         self.assertIsNone(scored["directed_top10_recall"])
         self.assertFalse(scored["top10_sufficient_events"])
         self.assertIsNotNone(scored["conditional_wrong_nll"])
+        self.assertEqual(scored["reader_wrong_fraction_sd"],0)
+        self.assertEqual(scored["reader_wrong_fraction_range"],[8/30,8/30])
+        self.assertEqual(len(scored["reader_wrong_fraction_values_unlabeled"]),2)
+        self.assertEqual(len(scored["reader_bootstrap_95pct_full_nll"]),2)
+        self.assertEqual(len(scored["reader_bootstrap_95pct_absolute_wrong_mae"]),2)
 
     def test_missing_response_cells_never_auto_filled(self):
         bad=json.loads(json.dumps(self.outcome))
@@ -119,6 +124,10 @@ class IndependentPrescoreTests(unittest.TestCase):
             altered[field]=value
             with self.assertRaises(ValueError):
                 p.evaluate_prescore(packet,altered)
+
+    def test_scoring_requires_earlier_commit_pin(self):
+        with self.assertRaisesRegex(ValueError,"prior full commit SHA"):
+            p.require_committed_prescore(self.path, "not-a-commit")
 
     def test_past_exposed_family_cannot_qualify(self):
         self.source["family_id"]="collins_2024_circle_radial"
