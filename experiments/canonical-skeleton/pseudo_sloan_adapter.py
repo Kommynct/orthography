@@ -7,6 +7,8 @@ supplies an independent prediction. It is not a research acceptance gate.
 from __future__ import annotations
 
 from collections.abc import Mapping
+import json
+from pathlib import Path
 
 SOURCE_REPOSITORY = "https://github.com/yeatmanlab/roar-mep"
 SOURCE_REVISION = "34d10909676796ff14d9a55b5fa21fba45d8c889"
@@ -109,14 +111,36 @@ def decode_reader_trials(records: list[Mapping], reader_token: str) -> list[dict
     return sorted(parsed, key=lambda row:int(row["trial_id"]))
 
 
+def pinned_default_design() -> list[dict]:
+    """Return the exact imported trial sequence, excluding null CSV rows."""
+    path=Path(__file__).with_name("PSEUDOSLOAN_LOADED_DESIGN.json")
+    manifest=json.loads(path.read_text(encoding="utf-8"))
+    trials=manifest.get("trials")
+    if (manifest.get("schema")!=1 or
+            manifest.get("source_commit")!=SOURCE_REVISION or
+            not isinstance(trials,list) or
+            len(trials)!=EASY_TRIALS+CONDITIONAL_TRIALS):
+        raise ValueError("invalid pinned pseudo-Sloan trial manifest")
+    if ([len(t["stimulus_string"])-1 for t in trials]
+            != [2]*EASY_TRIALS+[4]*CONDITIONAL_TRIALS):
+        raise ValueError("pinned design has incorrect stage lengths")
+    for t in trials:
+        word=t["stimulus_string"]
+        if (t["cue_index"]<0 or t["cue_index"]>=len(word) or
+                word[t["cue_index"]]!=t["target"]):
+            raise ValueError("pinned design has inconsistent target cue")
+    return trials
+
+
 def audit_default_session(records: list[Mapping],
                           reader_token: str) -> dict:
     """Validate complete default pseudo-Sloan session's staged trial counts.
 
     No six-element trials are loaded by this source revision. Four-element
     blocks are conditional on >4 correct among 24 two-element responses.
-    This checks stage structure, NOT the exact per-trial CSV target order,
-    deployment equivalence, participant independence, or source authenticity.
+    This checks the original imported CSV's exact stage and stimulus order,
+    NOT actual deployed-version equivalence, independent reader identity,
+    physical display conditions, or original collection provenance.
     """
     trials=decode_reader_trials(records,reader_token)
     sizes=[len(row["stimulus_string"])-1 for row in trials]
@@ -131,6 +155,11 @@ def audit_default_session(records: list[Mapping],
                    easy_correct>=MIN_EASY_CORRECT_FOR_CONDITIONAL else 0)
     if len(four)!=required_four:
         raise ValueError("conditional-stage trial count contradicts published gate")
+    for observed,expected in zip(trials,pinned_default_design()):
+        if (observed["stimulus_string"]!=expected["stimulus_string"] or
+                observed["cue_index"]!=expected["cue_index"] or
+                observed["target"]!=expected["target"]):
+            raise ValueError("trial differs from pinned published CSV stimulus order")
     return {
         "reader":reader_token,
         "source_revision":SOURCE_REVISION,
@@ -141,7 +170,7 @@ def audit_default_session(records: list[Mapping],
         "completed_test_trials":len(trials),
         "test_identity_errors":sum(row["actual_wrong_identity"] for row in trials),
         "verified_against_published_stage_counts":True,
-        "matched_trial_rows_to_source_csv":False,
+        "matched_trial_rows_to_source_csv":True,
         "deployed_version_verified":False,
         "human_validated":False
     }
