@@ -256,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     # They are neither observer calibration nor independent research evidence.
     structure_evidence=perceptual_analysis.inventory_pairs(sig,pairs,cfg,count=12)
     context_evidence=reading_objectives.context_diagnostic(
-        tree,cfg,pairs,text=reading_objectives.SPECIMEN,pair_count=8)
+        tree,cfg,pairs,text=reading_objectives.SPECIMEN,pair_count=60)
     mapping_evidence=reading_objectives.mapping_swap_diagnostic(
         pairs,reading_objectives.SPECIMEN,max_swaps=2)
     (output/"all_pairs.json").write_text(json.dumps({
