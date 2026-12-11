@@ -36,6 +36,7 @@ READERS = (1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
 ANGLES = (35.0, 45.0, 55.0)
 RADII = (2.4, 2.8, 3.2)
 LINE_CM = 5.7
+SCHEMATIC_STROKE_CM = 0.6  # Display artwork unavailable; deliberate thick diagnostic only.
 TRIALS_PER_TARGET = 160
 GRID_BETA = (0.0, 0.3, 0.6, 1.2, 2.4, 4.8, 9.6)
 GRID_LAPSE = (0.0, 0.03, 0.10, 0.25, 0.40)
@@ -140,7 +141,7 @@ def image_mask(label: str, side: int = 128, supersample: int = 4) -> np.ndarray:
     rad = math.radians(angle)
     dx, dy = math.cos(rad) * LINE_CM * unit / 2, math.sin(rad) * LINE_CM * unit / 2
     r = radius * unit
-    width = max(1, round(0.15 * unit))  # Unverified stroke, kept constant across stimuli.
+    width = max(1, round(SCHEMATIC_STROKE_CM * unit))
     bitmap = Image.new("L", (side * supersample, side * supersample), 0)
     draw = ImageDraw.Draw(bitmap)
     draw.ellipse((center-r, center-r, center+r, center+r),
@@ -164,6 +165,7 @@ def write_figure(directory: Path) -> None:
         col, row = idx % 3, idx // 3
         x, y = col*cell, row*cell
         cx, cy, scale = x+121.0, y+128.0, 27.0
+        stroke = SCHEMATIC_STROKE_CM * scale
         r = radius * scale
         theta = math.radians(angle)
         dx = LINE_CM * scale * math.cos(theta)/2
@@ -171,16 +173,16 @@ def write_figure(directory: Path) -> None:
         svg.extend([
             f'<rect x="{x+5}" y="{y+5}" width="232" height="232" rx="9" fill="#808080"/>',
             f'<circle cx="{cx:.3f}" cy="{cy:.3f}" r="{r:.3f}" '
-            'fill="none" stroke="#101010" stroke-width="3.5"/>',
+            f'fill="none" stroke="#101010" stroke-width="{stroke:.2f}"/>',
             f'<line x1="{cx-dx:.3f}" y1="{cy+dy:.3f}" '
-            f'x2="{cx+dx:.3f}" y2="{cy-dy:.3f}" stroke="#101010" stroke-width="3.5"/>',
+            f'x2="{cx+dx:.3f}" y2="{cy-dy:.3f}" stroke="#101010" stroke-width="{stroke:.2f}"/>',
             f'<rect x="{x+14}" y="{y+14}" width="213" height="36" fill="#e7e7e7"/>',
             f'<text x="{x+21}" y="{y+39}" font-family="sans-serif" font-size="18" '
             f'fill="#111">{escape(label)}  {angle:g}° / {radius:g}cm</text>',
         ])
         draw.rounded_rectangle((x+5, y+5, x+237, y+237), radius=9, fill="#808080")
-        draw.ellipse((cx-r, cy-r, cx+r, cy+r), outline="#101010", width=4)
-        draw.line((cx-dx, cy+dy, cx+dx, cy-dy), fill="#101010", width=4)
+        draw.ellipse((cx-r, cy-r, cx+r, cy+r), outline="#101010", width=round(stroke))
+        draw.line((cx-dx, cy+dy, cx+dx, cy-dy), fill="#101010", width=round(stroke))
         draw.rectangle((x+14, y+14, x+227, y+50), fill="#e7e7e7")
         draw.text((x+21,y+24), f"{label}  {angle:g}deg / {radius:g}cm",
                   fill="#111111")
@@ -228,11 +230,6 @@ def anchored_skeleton_similarity(a: dict, b: dict) -> float:
 
 def geometry_models() -> tuple[dict[str, np.ndarray], dict]:
     cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
-    # This synthetic stroke is subpixel at the project's 14px observer scale.
-    # Preserve the project config; use an explicitly separate nonletter visibility
-    # threshold so geometric information is not discarded before comparison.
-    # The threshold is set by raster geometry only, never human confusion counts.
-    cfg["threshold"] = 0.05
     masks = {name: image_mask(name) for name in IDS}
     if len({mask.tobytes() for mask in masks.values()}) != len(IDS):
         raise ValueError("schematic identities rasterized identically")
@@ -261,13 +258,13 @@ def geometry_models() -> tuple[dict[str, np.ndarray], dict]:
     dist["canonical_invariant"] = scaled_distances(canonical_invariant)
     distances = {name: scaled_distances(d) for name,d in dist.items()}
     return distances, {
-        "masks": "centered hypothetical circles plus diametric strokes, antialiased 128px",
+        "masks": "centered hypothetical circles plus diametric strokes, antialiased 128px; unverified visible-stroke width 0.6cm selected for observer compatibility, not fitted to human outcomes",
         "native_pose": "same-coordinate Gaussian-filtered normalized pixel cosine",
-        "canonical_invariant": "engine.describe and unaltered engine.similarity; D4, scale and translation invariance, with synthetic thin-stroke visibility threshold 0.05",
-        "canonical_pose": "same extracted canonical centerlines; translation, no D4/scale; synthetic thin-stroke visibility threshold 0.05",
+        "canonical_invariant": "unaltered engine.describe and engine.similarity; D4, scale and translation invariance",
+        "canonical_pose": "same extracted canonical centerlines; translation, no D4/scale; unchanged observer configuration",
         "parameter_geometry": "squared relative step in orientation (10deg) and radius (0.4cm); generating-parameter baseline, not a transferable image observer",
         "distance_normalization": "median of 36 off-diagonal geometric distances; no human labels used",
-        "unverified": ["actual deployed raster", "line anchor convention", "stroke width",
+        "unverified": ["actual deployed raster", "line anchor convention", "source stroke width (schematic 0.6cm, unverified)",
                        "polarity and contrast", "anti-aliasing", "pixel angular size"],
     }
 
@@ -570,7 +567,7 @@ def markdown_report(data: dict, report: dict) -> str:
         "## What remains unverified",
         "",
         "1. Reconstructed schematic is not original deployed stimulus pixels; viewing conditions and "
-        "stroke geometry uncertain. Differences are hypotheses, not physical-ground-truth parity.",
+        "stroke geometry uncertain (0.6cm illustrative width). Differences are hypotheses, not physical-ground-truth parity.",
         "2. Single nine-shape circle/line family; all eleven reader folds share identities and display. "
         "No source-family transfer, trained unfamiliar alphabet, text speed or crowding inference.",
         "3. Aggregate confusion matrices omit trial order, exposure effects, RT, and actual omitted-choice identity. "
