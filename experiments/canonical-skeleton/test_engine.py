@@ -367,8 +367,9 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
     def test_reference_upper_ornament_reduces_in_complexity(self):
         baseline=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
         glyph=engine.groups(baseline)['u']
+        traces=[]
         source,modeled=engine.observer_skeleton_stages(
-            engine.render(glyph,C['analysis_px']),C)[1]
+            engine.render(glyph,C['analysis_px']),C,model_traces=traces)[1]
         yy=np.nonzero(source)[0]
         upper=int(yy.min()+.30*(yy.max()-yy.min()))
         def straightness(skeleton):
@@ -381,7 +382,9 @@ class ObserverScaleSkeletonTests(unittest.TestCase):
             return float(np.sqrt(np.mean(np.sum(residual**2,axis=1))))
         before,after=straightness(source),straightness(modeled)
         self.assertLess(after,before,
-                        f"u terminal retained geometric wiggle: RMS {before:.3f} -> {after:.3f}")
+                        f"u terminal RMS {before:.3f}->{after:.3f}; "
+                        f"fallback={traces[1].get('fallback')}; "
+                        f"model={traces[1].get('chains')}")
 
 
     def test_u_observer_stages_drive_the_score(self):
