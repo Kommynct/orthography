@@ -86,8 +86,14 @@ def wse(root):
 def main(output):
     with tempfile.TemporaryDirectory() as t:
         root=Path(t)
-        result={"status":"SOURCE_DIAGNOSTICS_ONLY","protected_outcomes_read":False,
-                "physical":physical(root),"word_superiority_crowding":wse(root)}
+        result={"status":"SOURCE_DIAGNOSTICS_ONLY","protected_outcomes_read":False}
+        for name,fn in (("physical",physical),("word_superiority_crowding",wse)):
+            try:
+                result[name]=fn(root)
+            except Exception as exc:
+                # Preserve other independently completed diagnostics.
+                result[name]={"status":"FAILED","exception_type":type(exc).__name__}
+                print("SOURCE_DIAGNOSTIC_FAILED",name,type(exc).__name__)
     out=Path(output); out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print("SOURCE_DIAGNOSTICS_SHA256",hashlib.sha256(out.read_bytes()).hexdigest())
 
