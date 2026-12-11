@@ -1,0 +1,32 @@
+{
+  "status": "RTNET_DEVELOPMENT_ONLY_PENDING_DESIGN_AUDIT",
+  "protected": "never_read",
+  "orientation": "F",
+  "mnist_index": "test-one-based",
+  "design_verified": false,
+  "manifests": {
+    "schedule": {
+      "path": "results/rtnet-schedule/rtnet-schedule-20261211-02/results.json",
+      "sha256": "22e6592a01880dc78324ceab603a03fa3eea3e38e0a2c8e439da671d772ca443"
+    },
+    "geometry": {
+      "path": "results/rtnet-geometry/rtnet-geometry-20261211-01/results.json",
+      "sha256": "01736a36d92e4d684897b18b84faea38d0b262ea6a8adc7125eba6182de6da11"
+    },
+    "methods": {
+      "path": "results/rtnet-methods/rtnet-methods-20261211-01/results.json",
+      "sha256": "1f3dd08b3f8087ef5c5def241f91995624473139ce6bdd260f8445904b02067a"
+    }
+  },
+  "effective_inclusion": {
+    "speed_mean_rt_strictly_faster": true,
+    "confidence_mean_upper_inclusive": 3.85,
+    "expected_speed_removed": 2,
+    "expected_confidence_removed": 2,
+    "expected_readers": 60,
+    "expected_trials": 57600
+  },
+  "accuracy_rule": "Published report states no accuracy floor/ceiling exclusions. Recover original preregistration before unlocking.",
+  "method_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261928/",
+  "preregistration": "https://osf.io/kmraq"
+}
