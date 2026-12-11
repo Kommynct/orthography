@@ -206,6 +206,8 @@ def simplify(skeleton: np.ndarray, tolerance: float,
     chains,points=_chains(source)
     degree={p:len(_neighbors(p,points)) for p in points}
     output=np.zeros_like(source)
+    if model_trace is not None:
+        model_trace["chains"]=[]
     for chain in chains:
         if chain[0]==chain[-1] or len(chain)<4:
             samples=np.asarray(chain,dtype=np.float64)
@@ -259,7 +261,8 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                  curve_cost: float = 1.5,
                                  error_weight: float = 0.45,
                                  terminal_span: float = 0.0,
-                                 terminal_tolerance: float = 0.0) -> np.ndarray:
+                                 terminal_tolerance: float = 0.0,
+                                 model_trace: dict | None = None) -> np.ndarray:
     """Minimize lines/curves for every path, not special cases for glyph identities.
 
     Distance is measured against the original centerline. Preserve junction
@@ -282,6 +285,10 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
             continue
         end0=degree[chain[0]]==1
         end1=degree[chain[-1]]==1
+        chain_trace={"start":chain[0],"end":chain[-1],
+                     "length":len(chain),"terminal":[end0,end1],"steps":[]}
+        if model_trace is not None:
+            model_trace["chains"].append(chain_trace)
         fitted=description_models.describe_chain(
             chain,end0,end1,max_deviation,terminal_move,
             error_weight=error_weight,curve_cost=curve_cost,
@@ -320,6 +327,13 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                     if output_distance[y,x]>(max(max_deviation,terminal_tolerance)+.75 if near_terminal else strict):
                         accepted=False
                         break
+            if model_trace is not None:
+                chain_trace["steps"].append({"kind":segment.kind,
+                    "start":segment.start,"end":segment.end,
+                    "cost":round(float(segment.cost),4),
+                    "fit_error":round(float(segment.max_error),3),
+                    "accepted":accepted,"source_ink":len(section),
+                    "model_ink":int(piece.sum())})
             if accepted:
                 output |= piece
             else:
@@ -328,6 +342,8 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
     for y,x in points-covered:
         output[y,x]=True
     if not output.any() or topology(output)!=topology(original):
+        if model_trace is not None:
+            model_trace["fallback"]="topology"
         return original.copy()
     # A model may preserve topology while erasing an entire long stem.
     # Permit only short TRUE-terminal moves, not loss of core geometry.
@@ -362,12 +378,22 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                 continue
             y,x=endpoint
             output_protected &= (yy-y)**2+(xx-x)**2>radius**2
-    if ((protected.any() and float(forward_distance[protected].max())>strict_limit)
-            or float(forward_distance[source].max())>max(max_deviation,terminal_tolerance)+0.75
-            or (output_protected.any() and
-                float(backward_distance[output_protected].max())>strict_limit)
-            or float(backward_distance[output].max())>max(max_deviation,terminal_tolerance)+0.75):
+    distances={"source_core_to_model":
+                    float(forward_distance[protected].max()) if protected.any() else 0.,
+               "source_to_model":float(forward_distance[source].max()),
+               "model_core_to_source":
+                    float(backward_distance[output_protected].max()) if output_protected.any() else 0.,
+               "model_to_source":float(backward_distance[output].max())}
+    if model_trace is not None:
+        model_trace["fidelity"]=distances
+    if (max(distances["source_core_to_model"],distances["model_core_to_source"])>strict_limit
+            or max(distances["source_to_model"],distances["model_to_source"])
+               >max(max_deviation,terminal_tolerance)+0.75):
+        if model_trace is not None:
+            model_trace["fallback"]="fidelity"
         return original.copy()
+    if model_trace is not None:
+        model_trace["fallback"]=None
     return output
 
 
@@ -379,7 +405,8 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
                          model_terminal_move: float = 0.0,
                          model_curve_cost: float = 1.5,
                          model_error_weight: float = 0.45,
-                         model_terminal_tolerance: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
+                         model_terminal_tolerance: float = 0.0,
+                         model_trace: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Thin in canonical D4 orientation, avoiding orientation-specific thinning bias."""
     source=np.asarray(solid,dtype=bool)
     if source.shape[0]!=source.shape[1]:
@@ -403,7 +430,8 @@ def equivariant_thinning(solid: np.ndarray, tolerance: float,
             raw,model_max_deviation,model_terminal_move,spur_tolerance,
             curve_cost=model_curve_cost,error_weight=model_error_weight,
             terminal_span=terminal_run,
-            terminal_tolerance=model_terminal_tolerance)
+            terminal_tolerance=model_terminal_tolerance,
+            model_trace=model_trace)
 
     def undo(mask):
         aligned=np.rot90(mask,-quarter_turns)
