@@ -12,6 +12,12 @@ SOURCE_REPOSITORY = "https://github.com/yeatmanlab/roar-mep"
 SOURCE_REVISION = "34d10909676796ff14d9a55b5fa21fba45d8c889"
 CHOICES = "KDPFGH"
 EXPECTED_TASK = "test_response"
+# Exact default pipeline at SOURCE_REVISION: corpus.js imports n2a/n2b/n4a/n4b,
+# not the two published nchar-6 CSVs. index.js gates n4a/n4b after easy trials.
+LOADED_LENGTHS = (2, 4)
+EASY_TRIALS = 24 + 20
+CONDITIONAL_TRIALS = 8 + 8
+MIN_EASY_CORRECT_FOR_CONDITIONAL = 5
 
 
 def _flag(value: object, field: str) -> bool:
@@ -33,10 +39,12 @@ def _integer(value: object, field: str) -> int:
 
 
 def decode_trial(record: Mapping, reader_token: str) -> dict:
-    """Decode one actual jsPsych test_response into directed identity choices.
+    """Decode one pinned-revision default jsPsych test_response.
 
-    The caller supplies an independently generated de-identified reader token.
-    Raw pid/school/class fields are never copied to returned evidence.
+    Six-character CSVs exist upstream but are NOT imported by corpus.js
+    in this revision. Do not assume the source tag matches deployed study
+    versions. Caller supplies a de-identified reader token. Raw identifiers
+    are not copied into returned evidence.
     """
     if not isinstance(reader_token, str) or not reader_token:
         raise ValueError("de-identified reader_token required")
@@ -55,7 +63,7 @@ def decode_trial(record: Mapping, reader_token: str) -> dict:
     if (not isinstance(stimulus, str)
             or stimulus.count("+") != 1
             or stimulus.index("+") != len(stimulus) // 2
-            or len(stimulus)-1 not in (2, 4, 6)
+            or len(stimulus)-1 not in LOADED_LENGTHS
             or any(ch not in CHOICES+"+" for ch in stimulus)
             or len(set(stimulus.replace("+", ""))) != len(stimulus)-1):
         raise ValueError("invalid pseudo-Sloan string geometry/labels")
@@ -96,3 +104,41 @@ def decode_reader_trials(records: list[Mapping], reader_token: str) -> list[dict
     if len(indices) != len(set(indices)):
         raise ValueError("duplicate trial_index for same reader")
     return sorted(parsed, key=lambda row:int(row["trial_id"]))
+
+
+def audit_default_session(records: list[Mapping],
+                          reader_token: str) -> dict:
+    """Validate complete default pseudo-Sloan session's staged trial counts.
+
+    No six-element trials are loaded by this source revision. Four-element
+    blocks are conditional on >4 correct among 44 two-element responses.
+    This checks stage structure, NOT the exact per-trial CSV target order,
+    deployment equivalence, participant independence, or source authenticity.
+    """
+    trials=decode_reader_trials(records,reader_token)
+    sizes=[len(row["stimulus_string"])-1 for row in trials]
+    two=[row for row in trials if len(row["stimulus_string"])-1==2]
+    four=[row for row in trials if len(row["stimulus_string"])-1==4]
+    if len(two)!=EASY_TRIALS:
+        raise ValueError("incomplete or incorrect easy-stage trial count")
+    if sizes != sorted(sizes):
+        raise ValueError("four-character trials precede easy-stage completion")
+    easy_correct=sum(not row["actual_wrong_identity"] for row in two)
+    required_four=(CONDITIONAL_TRIALS if
+                   easy_correct>=MIN_EASY_CORRECT_FOR_CONDITIONAL else 0)
+    if len(four)!=required_four:
+        raise ValueError("conditional-stage trial count contradicts published gate")
+    return {
+        "reader":reader_token,
+        "source_revision":SOURCE_REVISION,
+        "easy_trials":len(two),
+        "easy_correct":easy_correct,
+        "conditional_trials":len(four),
+        "conditional_expected":required_four,
+        "completed_test_trials":len(trials),
+        "test_identity_errors":sum(row["actual_wrong_identity"] for row in trials),
+        "verified_against_published_stage_counts":True,
+        "matched_trial_rows_to_source_csv":False,
+        "deployed_version_verified":False,
+        "human_validated":False
+    }
