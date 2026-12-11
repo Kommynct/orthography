@@ -248,6 +248,45 @@ class MinimumDescriptionTests(unittest.TestCase):
                         actual)
 
 
+class CrossViewConsensusTests(unittest.TestCase):
+    def test_refuses_different_connected_and_counter_structure(self):
+        import consensus
+        from skimage.draw import circle_perimeter
+        line=np.zeros((64,64),dtype=bool)
+        line[9:54,30]=True
+        loop=np.zeros((64,64),dtype=bool)
+        rr,cc=circle_perimeter(32,32,14,shape=loop.shape)
+        loop[rr,cc]=True
+        result=consensus.choose(
+            [line,loop,line],[line,loop,line],[{}, {}, {}],
+            [14,18,24],48,2.25)
+        self.assertIsNone(result["chosen"])
+
+    def test_refuses_low_complexity_model_when_core_is_displaced(self):
+        import consensus
+        reference=np.zeros((64,64),dtype=bool)
+        reference[10:54,28]=True
+        shifted=np.zeros_like(reference)
+        shifted[10:54,41]=True
+        trace={"chains":[{"steps":[{"accepted":True,"cost":1.0}]}]}
+        result=consensus.choose(
+            [reference]*3,[shifted]*3,[trace]*3,
+            [14,18,24],48,2.25)
+        self.assertIsNone(result["chosen"])
+
+    def test_prefers_simplest_valid_cross_view_model(self):
+        import consensus
+        reference=np.zeros((64,64),dtype=bool)
+        reference[10:54,28]=True
+        first={"chains":[{"steps":[{"accepted":True,"cost":3.0}]}]}
+        second={"chains":[{"steps":[{"accepted":True,"cost":1.0}]}]}
+        third={"chains":[{"steps":[{"accepted":True,"cost":2.0}]}]}
+        result=consensus.choose(
+            [reference]*3,[reference]*3,[first,second,third],
+            [14,18,24],48,2.25)
+        self.assertEqual(result["chosen"],1)
+
+
 class ObserverScaleSkeletonTests(unittest.TestCase):
     def test_one_pixel_boundary_squiggle_is_not_an_independent_feature(self):
         clean=np.zeros((140,75),dtype=np.float32)
