@@ -1,0 +1,907 @@
+{
+  "calibration": "optical beta/lapse/global choice prior fitted on other ten Collins readers at schematic baseline once; never refitted per rendering. No-bias version separately fitted at baseline.",
+  "fixed_grid_prior_to_run": [
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "baseline",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "stroke_0.3",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.3
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "stroke_0.45",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.45
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "stroke_0.9",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.9
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "stroke_1.2",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 1.2
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "offset_-0.35",
+      "offset_cm": -0.35,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "offset_+0.35",
+      "offset_cm": 0.35,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 0.8,
+      "name": "scale_0.8",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.2,
+      "name": "scale_1.2",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 0.35,
+      "magnification": 1.0,
+      "name": "contrast_0.35",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 0.65,
+      "magnification": 1.0,
+      "name": "contrast_0.65",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "magnification": 1.0,
+      "name": "light_polarity",
+      "offset_cm": 0.0,
+      "polarity": "light",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 0.35,
+      "magnification": 0.8,
+      "name": "joint_low",
+      "offset_cm": 0.35,
+      "polarity": "dark",
+      "stroke_cm": 0.3
+    },
+    {
+      "contrast": 0.65,
+      "magnification": 1.2,
+      "name": "joint_high",
+      "offset_cm": -0.35,
+      "polarity": "light",
+      "stroke_cm": 1.2
+    }
+  ],
+  "limitations": [
+    "No exact displayed original raster; contrast polarity and orientation convention unknown.",
+    "All predictions share one source stimulus family and published confusion table.",
+    "Cannot infer human performance at altered display contrast or size.",
+    "No independent unfamiliar-glyph observer qualification or alphabet synthesis permission."
+  ],
+  "n_conditions": 14,
+  "observed_human_wrong": 8732,
+  "optical": [
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.1441,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720711,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 434.61,
+          "expected_reverse": 264.0
+        },
+        "predicted_wrong_fraction": 0.561734,
+        "reader_absolute_mae_max": 0.161801,
+        "wrong_nll": 1.8617
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.142475,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725172,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 360.8,
+          "expected_reverse": 313.53
+        },
+        "predicted_wrong_fraction": 0.554592,
+        "reader_absolute_mae_max": 0.168622,
+        "wrong_nll": 1.865563
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.0,
+      "name": "baseline",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.147725,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.725845,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 345.72,
+          "expected_reverse": 218.66
+        },
+        "predicted_wrong_fraction": 0.519852,
+        "reader_absolute_mae_max": 0.203605,
+        "wrong_nll": 1.866686
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.149841,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.732258,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 284.42,
+          "expected_reverse": 260.98
+        },
+        "predicted_wrong_fraction": 0.514475,
+        "reader_absolute_mae_max": 0.208717,
+        "wrong_nll": 1.87378
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.4757139,
+      "name": "stroke_0.3",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.3
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.14447,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.721775,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 393.74,
+          "expected_reverse": 243.42
+        },
+        "predicted_wrong_fraction": 0.542425,
+        "reader_absolute_mae_max": 0.181068,
+        "wrong_nll": 1.863183
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.145105,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.727245,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 325.2,
+          "expected_reverse": 290.02
+        },
+        "predicted_wrong_fraction": 0.536156,
+        "reader_absolute_mae_max": 0.187048,
+        "wrong_nll": 1.868651
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.2812861,
+      "name": "stroke_0.45",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.45
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.145533,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.724146,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 485.52,
+          "expected_reverse": 294.69
+        },
+        "predicted_wrong_fraction": 0.592987,
+        "reader_absolute_mae_max": 0.192659,
+        "wrong_nll": 1.862831
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.14357,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.727053,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 407.67,
+          "expected_reverse": 347.61
+        },
+        "predicted_wrong_fraction": 0.585057,
+        "reader_absolute_mae_max": 0.185315,
+        "wrong_nll": 1.865341
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.541543,
+      "name": "stroke_0.9",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.9
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.153528,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.734404,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 509.09,
+          "expected_reverse": 321.44
+        },
+        "predicted_wrong_fraction": 0.623542,
+        "reader_absolute_mae_max": 0.223262,
+        "wrong_nll": 1.867548
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.149885,
+        "asymmetry_sign_agreement": 0.77143,
+        "directed_top10_coverage": 0.95013,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.736628,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 432.66,
+          "expected_reverse": 376.38
+        },
+        "predicted_wrong_fraction": 0.616247,
+        "reader_absolute_mae_max": 0.216482,
+        "wrong_nll": 1.871273
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.72742,
+      "name": "stroke_1.2",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 1.2
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.144054,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720498,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 432.02,
+          "expected_reverse": 262.61
+        },
+        "predicted_wrong_fraction": 0.559752,
+        "reader_absolute_mae_max": 0.163782,
+        "wrong_nll": 1.861589
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.142431,
+        "asymmetry_sign_agreement": 0.71429,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725043,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 358.54,
+          "expected_reverse": 311.91
+        },
+        "predicted_wrong_fraction": 0.552656,
+        "reader_absolute_mae_max": 0.170556,
+        "wrong_nll": 1.865539
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.0045446,
+      "name": "offset_-0.35",
+      "offset_cm": -0.35,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.144054,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720498,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 432.02,
+          "expected_reverse": 262.61
+        },
+        "predicted_wrong_fraction": 0.559752,
+        "reader_absolute_mae_max": 0.163782,
+        "wrong_nll": 1.861589
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.142431,
+        "asymmetry_sign_agreement": 0.71429,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725043,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 358.54,
+          "expected_reverse": 311.91
+        },
+        "predicted_wrong_fraction": 0.552656,
+        "reader_absolute_mae_max": 0.170556,
+        "wrong_nll": 1.865539
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.0045446,
+      "name": "offset_+0.35",
+      "offset_cm": 0.35,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.144034,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720466,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 429.2,
+          "expected_reverse": 259.68
+        },
+        "predicted_wrong_fraction": 0.556652,
+        "reader_absolute_mae_max": 0.166884,
+        "wrong_nll": 1.861377
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.143077,
+        "asymmetry_sign_agreement": 0.71429,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.724998,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 355.71,
+          "expected_reverse": 308.61
+        },
+        "predicted_wrong_fraction": 0.54939,
+        "reader_absolute_mae_max": 0.173821,
+        "wrong_nll": 1.864987
+      },
+      "magnification": 0.8,
+      "max_geometry_distance_change": 0.1238997,
+      "name": "scale_0.8",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.143932,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720332,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 425.88,
+          "expected_reverse": 258.44
+        },
+        "predicted_wrong_fraction": 0.55418,
+        "reader_absolute_mae_max": 0.16935,
+        "wrong_nll": 1.861448
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.143005,
+        "asymmetry_sign_agreement": 0.71429,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725031,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 352.92,
+          "expected_reverse": 307.17
+        },
+        "predicted_wrong_fraction": 0.547089,
+        "reader_absolute_mae_max": 0.176121,
+        "wrong_nll": 1.865387
+      },
+      "magnification": 1.2,
+      "max_geometry_distance_change": 0.0704856,
+      "name": "scale_1.2",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 0.35,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.1441,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720711,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 434.61,
+          "expected_reverse": 264.0
+        },
+        "predicted_wrong_fraction": 0.561734,
+        "reader_absolute_mae_max": 0.161801,
+        "wrong_nll": 1.8617
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.142475,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725172,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 360.8,
+          "expected_reverse": 313.53
+        },
+        "predicted_wrong_fraction": 0.554592,
+        "reader_absolute_mae_max": 0.168622,
+        "wrong_nll": 1.865563
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.0,
+      "name": "contrast_0.35",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 0.65,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.1441,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720711,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 434.61,
+          "expected_reverse": 264.0
+        },
+        "predicted_wrong_fraction": 0.561734,
+        "reader_absolute_mae_max": 0.161801,
+        "wrong_nll": 1.8617
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.142475,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725172,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 360.8,
+          "expected_reverse": 313.53
+        },
+        "predicted_wrong_fraction": 0.554592,
+        "reader_absolute_mae_max": 0.168622,
+        "wrong_nll": 1.865563
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.0,
+      "name": "contrast_0.65",
+      "offset_cm": 0.0,
+      "polarity": "dark",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 1.0,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.1441,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.720711,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 434.61,
+          "expected_reverse": 264.0
+        },
+        "predicted_wrong_fraction": 0.561734,
+        "reader_absolute_mae_max": 0.161801,
+        "wrong_nll": 1.8617
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.142475,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.725172,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 360.8,
+          "expected_reverse": 313.53
+        },
+        "predicted_wrong_fraction": 0.554592,
+        "reader_absolute_mae_max": 0.168622,
+        "wrong_nll": 1.865563
+      },
+      "magnification": 1.0,
+      "max_geometry_distance_change": 0.0,
+      "name": "light_polarity",
+      "offset_cm": 0.0,
+      "polarity": "light",
+      "stroke_cm": 0.6
+    },
+    {
+      "contrast": 0.35,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.145431,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.723231,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 369.32,
+          "expected_reverse": 232.37
+        },
+        "predicted_wrong_fraction": 0.535596,
+        "reader_absolute_mae_max": 0.18788,
+        "wrong_nll": 1.865006
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.146329,
+        "asymmetry_sign_agreement": 0.68571,
+        "directed_top10_coverage": 0.95244,
+        "directed_top10_recall": 0.8,
+        "full_nll": 1.729172,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 304.62,
+          "expected_reverse": 277.19
+        },
+        "predicted_wrong_fraction": 0.52993,
+        "reader_absolute_mae_max": 0.19327,
+        "wrong_nll": 1.87165
+      },
+      "magnification": 0.8,
+      "max_geometry_distance_change": 0.3940822,
+      "name": "joint_low",
+      "offset_cm": 0.35,
+      "polarity": "dark",
+      "stroke_cm": 0.3
+    },
+    {
+      "contrast": 0.65,
+      "geometry_plus_global_choice_bias": {
+        "absolute_wrong_mae": 0.151838,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.98472,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.731314,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 498.23,
+          "expected_reverse": 313.76
+        },
+        "predicted_wrong_fraction": 0.613956,
+        "reader_absolute_mae_max": 0.213679,
+        "wrong_nll": 1.866167
+      },
+      "geometry_without_choice_bias": {
+        "absolute_wrong_mae": 0.147507,
+        "asymmetry_sign_agreement": 0.8,
+        "directed_top10_coverage": 0.95013,
+        "directed_top10_recall": 0.9,
+        "full_nll": 1.733875,
+        "high_asymmetry": {
+          "a": "O1S2",
+          "actual_forward": 476,
+          "actual_reverse": 202,
+          "b": "O2S2",
+          "expected_forward": 422.21,
+          "expected_reverse": 368.12
+        },
+        "predicted_wrong_fraction": 0.606721,
+        "reader_absolute_mae_max": 0.206963,
+        "wrong_nll": 1.870077
+      },
+      "magnification": 1.2,
+      "max_geometry_distance_change": 0.6364652,
+      "name": "joint_high",
+      "offset_cm": -0.35,
+      "polarity": "light",
+      "stroke_cm": 1.2
+    }
+  ],
+  "provenance": {
+    "contrast_polarity": "algebraically recovered foreground from modeled luminance, no optical noise or human contrast threshold; insensitivity NOT perceptual evidence",
+    "geometry": "hypothetical 128px antialiased circles plus displaced diametric lines",
+    "magnification": "common source physical scale on same 128px canvas",
+    "offset": "perpendicular to line; not verified from original stimuli",
+    "selection": "no nuisance parameter chosen based on human outcomes",
+    "split": "reader-held-out but all nine identities exposed",
+    "width_origin": "illustrative, original thickness not measured"
+  },
+  "ranges_with_bias": {
+    "absolute_wrong_mae": [
+      0.143932,
+      0.153528
+    ],
+    "directed_top10_recall": [
+      0.9,
+      0.9
+    ],
+    "full_nll": [
+      1.720332,
+      1.734404
+    ],
+    "wrong_nll": [
+      1.861377,
+      1.867548
+    ]
+  },
+  "ranges_without_bias": {
+    "absolute_wrong_mae": [
+      0.142431,
+      0.149885
+    ],
+    "directed_top10_recall": [
+      0.8,
+      0.9
+    ],
+    "full_nll": [
+      1.724998,
+      1.736628
+    ],
+    "wrong_nll": [
+      1.864987,
+      1.87378
+    ]
+  },
+  "reference_pinned": true,
+  "skeleton": [
+    {
+      "absolute_wrong_mae": 0.151457,
+      "asymmetry_sign_agreement": 0.74286,
+      "directed_top10_coverage": 0.60536,
+      "directed_top10_recall": 0.2,
+      "full_nll": 1.746917,
+      "high_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 228.26,
+        "expected_reverse": 118.24
+      },
+      "predicted_wrong_fraction": 0.589754,
+      "reader_absolute_mae_max": 0.18925,
+      "setting": "baseline",
+      "status": "valid",
+      "wrong_nll": 1.89334
+    },
+    {
+      "absolute_wrong_mae": 0.147773,
+      "asymmetry_sign_agreement": 0.71429,
+      "directed_top10_coverage": 0.48227,
+      "directed_top10_recall": 0.0,
+      "full_nll": 1.838068,
+      "high_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 165.21,
+        "expected_reverse": 95.71
+      },
+      "predicted_wrong_fraction": 0.556753,
+      "reader_absolute_mae_max": 0.166494,
+      "setting": "stroke_0.45",
+      "status": "valid",
+      "wrong_nll": 2.066082
+    },
+    {
+      "absolute_wrong_mae": 0.148031,
+      "asymmetry_sign_agreement": 0.74286,
+      "directed_top10_coverage": 0.79792,
+      "directed_top10_recall": 0.5,
+      "full_nll": 1.695172,
+      "high_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 266.55,
+        "expected_reverse": 131.61
+      },
+      "predicted_wrong_fraction": 0.539874,
+      "reader_absolute_mae_max": 0.183621,
+      "setting": "stroke_0.9",
+      "status": "valid",
+      "wrong_nll": 1.811387
+    },
+    {
+      "absolute_wrong_mae": 0.144016,
+      "asymmetry_sign_agreement": 0.74286,
+      "directed_top10_coverage": 0.73451,
+      "directed_top10_recall": 0.4,
+      "full_nll": 1.713557,
+      "high_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 263.33,
+        "expected_reverse": 130.12
+      },
+      "predicted_wrong_fraction": 0.518884,
+      "reader_absolute_mae_max": 0.204635,
+      "setting": "offset_+0.35",
+      "status": "valid",
+      "wrong_nll": 1.843686
+    },
+    {
+      "absolute_wrong_mae": 0.147661,
+      "asymmetry_sign_agreement": 0.77143,
+      "directed_top10_coverage": 0.60507,
+      "directed_top10_recall": 0.2,
+      "full_nll": 1.730734,
+      "high_asymmetry": {
+        "a": "O1S2",
+        "actual_forward": 476,
+        "actual_reverse": 202,
+        "b": "O2S2",
+        "expected_forward": 252.19,
+        "expected_reverse": 137.96
+      },
+      "predicted_wrong_fraction": 0.58232,
+      "reader_absolute_mae_max": 0.181799,
+      "setting": "scale_0.8",
+      "status": "valid",
+      "wrong_nll": 1.873371
+    }
+  ],
+  "skeleton_calibration": "baseline pose-sensitive skeleton separately fitted on other ten readers; no nuisance-specific refits",
+  "status": "exposed development; NOT source-family validation"
+}
