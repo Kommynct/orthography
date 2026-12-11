@@ -45,7 +45,7 @@ class SourceProbeTests(unittest.TestCase):
                     "https://api.osf.io/v2/nodes/OTHER/files/"):
             with self.assertRaisesRegex(ValueError,"unapproved"):
                 probe._fetch_json(url)
-        with self.assertRaisesRegex(ValueError,"bounds"):
+        with self.assertRaisesRegex(ValueError,"bounded metadata limits"):
             probe.inventory(max_requests=1000)
 
     def test_file_count_never_exceeds_metadata_cap(self):
