@@ -189,7 +189,7 @@ def sable_evidence() -> Evidence:
             seen_targets.add(i)
             counts = tuple(int(k == j) for k in opts)
             records.append(Episode(r, i, opts, counts))
-            key = str(i * 69 + j)
+            key = str(i * 68 + j)
             observed[key] = observed.get(key, 0) + 1
         if len(seen_targets) != 68:
             raise ValueError("incomplete Sable development reader schedule")
