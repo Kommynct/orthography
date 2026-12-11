@@ -6,7 +6,8 @@
   "code_files": {
     "src/utils.js": "d2f64c86d069236969787ebdb86b15f04c1c979c",
     "src/index.js": "4ce9d9d39016d2afa69e92d84518c399d2d22a47",
-    "src/corpus.js": "4fce89ffbd84234d531b981e1f353c25cd8ddf55"
+    "src/corpus.js": "4fce89ffbd84234d531b981e1f353c25cd8ddf55",
+    "package-lock.json": "9e3347267c075a2a889c90aacc65e44161c404c8"
   },
   "svg_files": {
     "K": "69f0411769d2dafca9811e4f0314ad46b3aca1cf",
@@ -29,5 +30,46 @@
   "reader_level_confusion_data_accessed": false,
   "experimental_deployment_equivalence_unverified": true,
   "research_qualification": false,
-  "note": "Public source-code integrity pins only; no data acquisition or inference of human errors."
+  "note": "Source-pinned executable schedule excludes 20 empty CSV records and both unused six-character CSVs; neither study deployment version nor any human responses verified.",
+  "executable_source_manifest": "PSEUDOSLOAN_LOADED_DESIGN.json",
+  "source_parser": {
+    "package": "papaparse",
+    "version": "5.3.2",
+    "source_tag": "5.3.2",
+    "source_blob_git_sha1": "1b9ea513d233ae08bf3317bf3a2e28116bb01d12",
+    "lockfile_version": 2,
+    "empty_field_behavior": "dynamicTyping converts empty string to null; corpus.js excludes row.string === null"
+  },
+  "default_run": {
+    "loaded_files": [
+      "nchar-2_block-1.csv",
+      "nchar-2_block-2.csv",
+      "nchar-4_block-1.csv",
+      "nchar-4_block-2.csv"
+    ],
+    "raw_rows_by_file": [
+      24,
+      20,
+      8,
+      8
+    ],
+    "empty_placeholder_rows_by_file": [
+      12,
+      8,
+      0,
+      0
+    ],
+    "executable_rows_by_file": [
+      12,
+      12,
+      8,
+      8
+    ],
+    "test_trials_without_conditional": 24,
+    "test_trials_with_conditional": 40,
+    "additional_conditional_trials": 16,
+    "conditional_rule": "four-character blocks run only if >4 correct among 24 two-character test responses",
+    "six_character_csvs_imported": false,
+    "metadata_disagrees_with_loaded_timeline": true
+  }
 }
