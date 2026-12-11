@@ -12,6 +12,8 @@ See [ONLINE_EVIDENCE_AUDIT_20261211.md](ONLINE_EVIDENCE_AUDIT_20261211.md) for t
 
 **Consequence:** source search narrowed the missing artifact to an actual **per-trial chosen-response export** for the promising six-way unfamiliar task (with exact stimuli), not merely new image sets. No qualified independent directed wrong-identity evidence yet. Phase186 observer and acceptance-v1 synthesis stop remain in force; do not begin alphabet generation.
 
+**Latest read-only online audit:** GitHub Actions `48771936085` passed **138 tests**, archived `smoke-osf-probe-20261211-02` (all_pairs.json `external_source_metadata_only`). Both anonymous OSF 85h6e node and osfstorage file-listing API endpoints returned **401 Unauthorized**, so the paper's advertised de-identified Pseudo-Sloan trial-level response files remain unverified and no outcomes were downloaded. `public_source_probe.py` is host/path allowlisted and bounded; it only requests file metadata. Do NOT infer missing files from HTTP401. Actual pseudo-font SVG paths `latinSmallH.svg` etc were traced from `yeatmanlab/roar-mep/src/corpus.js`, with six-label stimulus trials in the repository; deployed-version parity remains unverified. See [source audit](ONLINE_EVIDENCE_AUDIT_20261211.md). Code validation progress does NOT clear Phase186 observer or synthesis stop.
+
 ## Current experiment status (2026-12-11)
 
 **Scientific gate:** Phase186 independent unseen-family actual wrong-identity observer remains unqualified. **NO alphabet synthesis or accepted glyph change is authorized** by this experiment. Main branch, frozen benchmarks, reserves and acceptance-v1 have not been changed. Work was GitHub-only on free public Actions under the separately authorized isolated experiment.
