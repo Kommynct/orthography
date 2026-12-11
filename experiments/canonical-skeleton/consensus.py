@@ -35,6 +35,15 @@ def model_cost(trace: dict) -> float:
     )
 
 
+def optical_graph_fingerprint(mask: np.ndarray, native_px: int, normalized_height: int,
+                              max_spur_native_px: float) -> tuple:
+    # A tiny terminal twig present only at one raster scale must not define
+    # a new graph identity. This changes graph COMPARISON, never scoring ink.
+    limit=max_spur_native_px*normalized_height/native_px
+    canonical=graph._prune_subvisual_terminal_branches(mask,limit)
+    return fingerprint(canonical)
+
+
 def directed_chamfer(a: np.ndarray, b: np.ndarray) -> float:
     if not a.any() or not b.any():
         return float("inf")
@@ -46,7 +55,8 @@ def directed_chamfer(a: np.ndarray, b: np.ndarray) -> float:
 
 def choose(raw: list[np.ndarray], modeled: list[np.ndarray],
            traces: list[dict], observer_px: list[int],
-           normalized_height: int, tolerance_native_px: float) -> dict:
+           normalized_height: int, tolerance_native_px: float,
+           graph_spur_native_px: float = 0.0) -> dict:
     """Select simplest fully cross-view-consistent candidate, else abstain.
 
     This is a diagnostic comparison. Do not average scale-specific masks or
@@ -56,13 +66,17 @@ def choose(raw: list[np.ndarray], modeled: list[np.ndarray],
         raise ValueError("all observers and traces must correspond")
     if not raw or normalized_height<=0 or tolerance_native_px<=0:
         raise ValueError("invalid consensus configuration")
-    base=fingerprint(raw[0])
-    if any(fingerprint(r)!=base for r in raw[1:]):
+    signatures=[optical_graph_fingerprint(r,px,normalized_height,
+                                           graph_spur_native_px)
+                for r,px in zip(raw,observer_px)]
+    base=signatures[0]
+    if any(signature!=base for signature in signatures[1:]):
         return {"chosen":None,"reason":"raw graph disagrees across sizes",
-                "eligible":[]}
+                "raw_graphs":signatures,"eligible":[]}
     eligible=[]
     for index,candidate in enumerate(modeled):
-        if fingerprint(candidate)!=base:
+        if optical_graph_fingerprint(candidate,observer_px[index],
+                                     normalized_height,graph_spur_native_px)!=base:
             continue
         errors=[directed_chamfer(candidate,r)*px/normalized_height
                 for r,px in zip(raw,observer_px)]
@@ -76,11 +90,11 @@ def choose(raw: list[np.ndarray], modeled: list[np.ndarray],
                          "native_errors":[round(x,4) for x in errors]})
     if not eligible:
         return {"chosen":None,"reason":"no candidate preserves all viewing scales",
-                "eligible":[]}
+                "raw_graphs":signatures,"eligible":[]}
     best=min(eligible,key=lambda x:(x["description_cost"],
                                     x["max_native_error"],x["index"]))
     return {"chosen":best["index"],"reason":"cross-view fit and topology verified",
-            "eligible":eligible}
+            "raw_graphs":signatures,"eligible":eligible}
 
 
 def inventory(tree, cfg: dict) -> tuple[dict[str,list[np.ndarray]],dict]:
@@ -95,13 +109,15 @@ def inventory(tree, cfg: dict) -> tuple[dict[str,list[np.ndarray]],dict]:
         modeled=[b for _,b in stages]
         decision=choose(raw,modeled,traces,cfg["skeleton_observer_sizes_px"],
                         cfg["canonical_canvas"]-16,
-                        cfg["consensus_max_deviation_native_px"])
+                        cfg["consensus_max_deviation_native_px"],
+                        cfg["consensus_graph_spur_native_px"])
         index=decision["chosen"]
         by_label[name]=modeled if index is None else [modeled[index].copy()
                                                      for _ in modeled]
         provenance[name]=decision
     return by_label,{"algorithm":"diagnostic cross-view MDL selection, not scoring",
                      "tolerance_native_px":cfg["consensus_max_deviation_native_px"],
+                     "graph_spur_native_px":cfg["consensus_graph_spur_native_px"],
                      "qualified":sum(x["chosen"] is not None
                                      for x in provenance.values()),
                      "glyphs":provenance}
