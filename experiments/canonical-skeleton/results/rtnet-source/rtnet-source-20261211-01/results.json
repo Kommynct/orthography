@@ -1,0 +1,152 @@
+{
+  "status": "RTNET_SOURCE_ONLY",
+  "development_only": true,
+  "participant_rows_decoded": false,
+  "protected_outcomes_read": false,
+  "alphabet_synthesis_paused": true,
+  "sources": {
+    "behavior": {
+      "bytes": 4070306,
+      "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+    },
+    "images": {
+      "bytes": 56891868,
+      "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+    },
+    "codebook": {
+      "bytes": 14160,
+      "sha256": "02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b"
+    }
+  },
+  "csv_header": [
+    "difficulty",
+    "sat",
+    "image_index",
+    "subject",
+    "stim",
+    "response",
+    "confidence",
+    "correct",
+    "resp_rt",
+    "conf_rt",
+    "repeat",
+    "mnist_index"
+  ],
+  "codebook": [
+    "Column",
+    "info",
+    "difficulty",
+    "image difficulty ",
+    "(categorical; difficult vs. easy)",
+    "sat",
+    "speed-accuracy trade-off. Instruction given to the subject to adjust responding policy ",
+    "(categorical; accuracy focus vs. speed focus)",
+    "image_index",
+    "index of the image in experiment_images.mat file",
+    "(an integer between 1-120)",
+    "subject",
+    "subject index",
+    "(an integer between 1-64)",
+    "stim",
+    "stimulus ",
+    "(an integer between 1-8)",
+    "response",
+    "subject\u2019s response ",
+    "(an integer between 1-8)",
+    "confidence",
+    "subjects\u2019 reported confidence ",
+    "(an integer between 1-4)",
+    "correct",
+    "response accuracy ",
+    "(binary; 1: correct, 0: wrong)",
+    "resp_rt",
+    "response RT. Elapsed time between the stimulus appearance on screen and subject\u2019s response",
+    "(double)",
+    "conf_rt",
+    "confidence RT. Elapsed time between the subject\u2019s response and confidence report",
+    "(double)",
+    "repeat",
+    "Whether the stimulus appears for the first time or second time ",
+    "(binary; 0: first appearance, 1: second appearance)",
+    "mnist_index",
+    "index of the image in the mnist dataset",
+    "(integer)",
+    ""
+  ],
+  "mat_headers": [
+    [
+      "mnist",
+      [
+        1,
+        1
+      ],
+      "struct"
+    ]
+  ],
+  "mat_arrays": {
+    "mnist": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "[('difficult_accuracy_focus', 'O'), ('difficult_accuracy_focus_label', 'O'), ('difficult_speed_focus', 'O'), ('difficult_speed_focus_label', 'O'), ('easy_accuracy_focus', 'O'), ('img_height', 'O'), ('img_width', 'O'), ('easy_accuracy_focus_label', 'O'), ('easy_speed_focus', 'O'), ('easy_speed_focus_label', 'O'), ('training_difficult', 'O'), ('training_easy', 'O'), ('training_no_noise', 'O'), ('training_label', 'O')]",
+      "struct_fields": [
+        "difficult_accuracy_focus",
+        "difficult_accuracy_focus_label",
+        "difficult_speed_focus",
+        "difficult_speed_focus_label",
+        "easy_accuracy_focus",
+        "img_height",
+        "img_width",
+        "easy_accuracy_focus_label",
+        "easy_speed_focus",
+        "easy_speed_focus_label",
+        "training_difficult",
+        "training_easy",
+        "training_no_noise",
+        "training_label"
+      ]
+    }
+  },
+  "author_code": {
+    "README": {
+      "bytes": 1211,
+      "sha256": "3c842dea22b6b9b3891c79f2e84efa4e12b4b5032b0cebf2a276846cb67234de",
+      "text": "# RTNet: A neural network that exhibits the signatures of human perceptual decision making\nThe preprint of the paper is avilable [here](https://www.biorxiv.org/content/10.1101/2022.08.23.505015v2.abstract).\n\n## Requirments\nThe files in this repository should be run on Google Colab. All dependencies will be automatically taken care of when running the code on Colab. \n\n## Run the code\nThe instructions to run the simulations are given at the begining of each notebook. In summary, all you need to do is to provide the path for pretrained models and output path to save the resulting simulations. Once that is done, you are all set. Press Run button. \n\nIn case you want to train a model from scratch, please use the *train* notebook. Don't forget to save the trained model. You can later use the saved model to run simulations. \n\nFor two levels of noise and two threshold levels, simulation results for each model will be ready in less than 5 minutes for the whole MNIST dataset. Expected example output is provided [here](https://github.com/frafiei3/RTNet/blob/main/RTNet_simulation_example.csv).\n\n## Pretrained models\nTo download the pretrained models, you can go to our [OSF page](https://osf.io/akwty/). \n\n\n"
+    },
+    "RTNet": {
+      "bytes": 24196,
+      "sha256": "5e98a80c6b80de481706ec2e36565d5844de4bbb04a03fddc4a98d07d0019018",
+      "relevant_code_cells": [
+        "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom scipy.io import loadmat\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport torch.optim as optim\nimport torchvision\nfrom torchvision import datasets, transforms\nfrom torch.utils.data import DataLoader\n\nimport pyro\nfrom pyro.distributions import Normal, Categorical\nfrom pyro.infer import SVI, Trace_ELBO\nfrom pyro.optim import Adam\n\n%matplotlib inline",
+        "AlexTransform = transforms.Compose([\n    transforms.Resize((227, 227)),\n    transforms.ToTensor(),\n    transforms.Normalize((0.1307,), (0.3081,))\n])\n\ntrain_loader = torch.utils.data.DataLoader(\n        datasets.MNIST('mnist-data/', train=True, download=True, transform=AlexTransform),\n        batch_size=500, shuffle=True)\n\ntest_loader = torch.utils.data.DataLoader(\n        datasets.MNIST('mnist-data/', train=False, download=True, transform=AlexTransform),\n        batch_size=1, shuffle=False)",
+        "# AlexNet\nclass alexnet(nn.Module):  \n    def __init__(self):\n        super().__init__()\n        self.conv1 = nn.Sequential(\n            nn.Conv2d(in_channels=1, out_channels=96, kernel_size=11, stride=4, padding=0),\n            nn.ReLU(),\n            nn.MaxPool2d(kernel_size=3, stride=2)\n        )\n        self.conv2 = nn.Sequential(\n            nn.Conv2d(96, 256, 5, 1, 2),\n            nn.ReLU(),\n            nn.MaxPool2d(3, 2)\n        )\n        self.conv3 = nn.Sequential(\n            nn.Conv2d(256, 384, 3, 1, 1),\n            nn.ReLU()\n        )\n        self.conv4 = nn.Sequential(\n            nn.Conv2d(384, 384, 3, 1, 1),\n            nn.ReLU()\n        )\n        self.conv5 = nn.Sequential(\n            nn.Conv2d(384, 256, 3, 1, 1),\n            nn.ReLU(),\n            nn.MaxPool2d(3, 2)\n        )\n\n        self.fc1 = nn.Linear(256 * 6 * 6, 4096)\n        self.fc2 = nn.Linear(4096, 4096)\n        self.fc3 = nn.Linear(4096, 10)\n\n    def forward(self, x):\n        out = self.conv1(x)\n        out = self.conv2(out)\n        out = self.conv3(out)\n        out = self.conv4(out)\n        out = self.conv5(out)\n        out = out.view(out.size(0), -1)\n\n        out = F.relu(self.fc1(out))  # 256*6*6 -> 4096\n        out = F.dropout(out, 0.5)\n        out = F.relu(self.fc2(out))\n        out = F.dropout(out, 0.5)\n        out = self.fc3(out)\n        # out = F.log_softmax(out, dim=1)\n\n        return out",
+        "def give_uncertainities(x, num_samples=1):\n    sampled_models = [guide(None, None) for _ in range(num_samples)]\n    yhats = [F.log_softmax(model(x).data, dim=1) for model in sampled_models]\n    return yhats[0]\n\ndef compute_evidence(image):\n    # image = image.unsqueeze(dim=0)\n    y = give_uncertainities(image)\n    return y\n\ndef compute_confidence(evidence):\n    conf = torch.exp(evidence)\n    conf = conf / torch.sum(conf)\n    conf_diff = conf.sort().values[0][-1] - conf.sort().values[0][-2]\n    return conf_diff, conf\n\n\ndef decide(image, threshold=10):\n    rt = 0\n    max_evidence, total_evidence = 0, 0\n    while max_evidence < threshold:\n      evidence = torch.exp(compute_evidence(image))\n      total_evidence = total_evidence + evidence\n      max_evidence = torch.max(total_evidence)\n      rt = rt + 1\n    choice = torch.argmax(total_evidence)\n    confidence, confidence_array = compute_confidence(total_evidence)\n    return int(choice.cpu().numpy()), rt, float(confidence.cpu().numpy()), confidence_array.cpu().numpy()\n\ndef save_df(index, Choice, RT, Confidence, Confidence_array, Threshold, Noise, Labels, path):\n    simulations = {'mnist_index': index,\n                   'choice': Choice,\n                   'rt': RT,\n                   'confidence': Confidence,\n                   'confidence array': Confidence_array,\n                   'threshold': Threshold,\n                   'noise': Noise,\n                   'true label': Labels}\n    df = pd.DataFrame(simulations)\n    df.to_csv(path)\n    return df",
+        "threshold_levels = [3, 5]\nnoise_levels = [2.1, 2.9]\nsave_path = 'SAVE_PATH' # path to where you want to save the output\nall_choice, all_rt, all_confidence, all_threshold, all_labels, all_noise = [], [], [], [], [], []\nfor a in threshold_levels:\n  print(\"Set the threshold to {}\".format(str(a)))\n  for noise in noise_levels:\n      print('   Set the noise level to {}'.format(str(noise)))\n      for i, (image, label) in enumerate(test_loader):\n        choice, rt, confidence = decide((image + noise * torch.rand(image.shape)).to(device), threshold=a)\n        all_choice.append(choice)\n        all_rt.append(rt)\n        all_confidence.append(confidence)\n        all_threshold.append(a)\n        all_noise.append(noise)\n        all_labels.append(int(label.cpu().numpy()))\n        if (i%1000)==0:\n          print('           {}'.format(str(i)))\n      save_df(all_choice, all_rt, all_confidence, all_threshold, all_noise, all_labels, save_path)"
+      ]
+    },
+    "Anytime_Prediction": {
+      "bytes": 14748,
+      "sha256": "f8a060906615d796f7b5435104d4876e8e005af614f0c9cadc102cb27943e9bc",
+      "relevant_code_cells": [
+        "batch_size = 500\n\nAlexTransform = transforms.Compose([\n    transforms.Resize((227, 227)),\n    transforms.ToTensor(),\n    transforms.Normalize((0.1307,), (0.3081,))\n])\n\ntrain_loader = torch.utils.data.DataLoader(\n        datasets.MNIST('mnist-data/', train=True, download=True, transform=AlexTransform),\n        batch_size=batch_size, shuffle=True)\n\ntest_loader = torch.utils.data.DataLoader(\n        datasets.MNIST('mnist-data/', train=False, transform=AlexTransform),\n        batch_size=batch_size, shuffle=False)",
+        "# AlexNet\nclass alexnet(nn.Module):  \n    def __init__(self):\n        super().__init__()\n        self.conv1 = nn.Sequential(\n            nn.Conv2d(in_channels=1, out_channels=96, kernel_size=11, stride=4, padding=0),\n            nn.ReLU(),\n            nn.MaxPool2d(kernel_size=3, stride=2)\n        )\n        self.conv2 = nn.Sequential(\n            nn.Conv2d(96, 256, 5, 1, 2),\n            nn.ReLU(),\n            nn.MaxPool2d(3, 2)\n        )\n        self.conv3 = nn.Sequential(\n            nn.Conv2d(256, 384, 3, 1, 1),\n            nn.ReLU()\n        )\n        self.conv4 = nn.Sequential(\n            nn.Conv2d(384, 384, 3, 1, 1),\n            nn.ReLU()\n        )\n        self.conv5 = nn.Sequential(\n            nn.Conv2d(384, 256, 3, 1, 1),\n            nn.ReLU(),\n            nn.MaxPool2d(3, 2)\n        )\n\n        self.fc1 = nn.Linear(27*27*96, 10)\n        self.fc2 = nn.Linear(13*13*256, 10)\n        self.fc3 = nn.Linear(13*13*384, 10)\n        self.fc4 = nn.Linear(13*13*384, 10)\n        self.fc5 = nn.Linear(256 * 6 * 6, 4096)\n        self.fc6 = nn.Linear(4096, 4096)\n        self.fc7 = nn.Linear(4096, 10)\n\n    def forward(self, x):\n        out = self.conv1(x)\n        out1 = out.view(out.size(0), -1)\n        out1 = self.fc1(out1)\n        out1 = F.log_softmax(out1, dim=1)\n\n        out = self.conv2(out)\n        out2 = out.view(out.size(0), -1)\n        out2 = self.fc2(out2)\n        out2 = F.log_softmax(out2, dim=1)\n\n        out = self.conv3(out)\n        out3 = out.view(out.size(0), -1)\n        out3 = self.fc3(out3)\n        out3 = F.log_softmax(out3, dim=1)\n\n        out = self.conv4(out)\n        out4 = out.view(out.size(0), -1)\n        out4 = self.fc4(out4)\n        out4 = F.log_softmax(out4, dim=1)\n\n        out = self.conv5(out)\n        out = out.view(out.size(0), -1)\n\n        out = F.relu(self.fc5(out))  # 256*6*6 -> 4096\n        out = F.dropout(out, 0.5)\n        out = F.relu(self.fc6(out))\n        out = F.dropout(out, 0.5)\n        out = self.fc7(out)\n        out = F.log_softmax(out, dim=1)\n\n        return out1, out2, out3, out4, out",
+        "def test(noise=0):\n\n    # Test the model\n    cnn.eval()\n\n    with torch.no_grad():\n\n        correct = 0\n        total = 0\n        i = 0\n        soft_out1 = torch.zeros((10000,10))\n        soft_out2 = torch.zeros((10000,10))\n        soft_out3 = torch.zeros((10000,10))\n        soft_out4 = torch.zeros((10000,10))\n        soft_out5 = torch.zeros((10000,10))\n\n        for images, labels in test_loader:\n            images = images + noise * torch.rand(images.shape)\n            test_output1, test_output2, test_output3, test_output4, test_output5 = cnn(images.to(device))\n            soft_out1[i*batch_size:(i+1)*batch_size,:] = test_output1\n            soft_out2[i*batch_size:(i+1)*batch_size,:] = test_output2\n            soft_out3[i*batch_size:(i+1)*batch_size,:] = test_output3\n            soft_out4[i*batch_size:(i+1)*batch_size,:] = test_output4\n            soft_out5[i*batch_size:(i+1)*batch_size,:] = test_output5\n            pred_y1 = torch.max(test_output1, 1)[1].data.squeeze()\n            pred_y2 = torch.max(test_output2, 1)[1].data.squeeze()\n            pred_y3 = torch.max(test_output3, 1)[1].data.squeeze()\n            pred_y4 = torch.max(test_output4, 1)[1].data.squeeze()\n            pred_y5 = torch.max(test_output5, 1)[1].data.squeeze()\n            accuracy1 = (pred_y1 == labels.to(device)).sum().item() / float(labels.to(device).size(0))\n            accuracy2 = (pred_y2 == labels.to(device)).sum().item() / float(labels.to(device).size(0))\n            accuracy3 = (pred_y3 == labels.to(device)).sum().item() / float(labels.to(device).size(0))\n            accuracy4 = (pred_y4 == labels.to(device)).sum().item() / float(labels.to(device).size(0))\n            accuracy5 = (pred_y5 == labels.to(device)).sum().item() / float(labels.to(device).size(0))\n\n            i = i + 1\n\n        print('Test Accuracy of the layer1 on the 10000 test images: %.2f' % accuracy1)\n        print('Test Accuracy of the layer2 on the 10000 test images: %.2f' % accuracy2)\n        print('Test Accuracy of the layer3 on the 10000 test images: %.2f' % accuracy3)\n        print('Test Accuracy of the layer4 on the 10000 test images: %.2f' % accuracy4)\n        print('Test Accuracy of the layer5 on the 10000 test images: %.2f' % accuracy5)\n\n    return soft_out1.cpu().numpy(), soft_out2.cpu().numpy(), soft_out3.cpu().numpy(), soft_out4.cpu().numpy(), soft_out5.cpu().numpy()\n",
+        "load_path = 'LOAD_PATH'\nsave_path = 'SAVE_APTH'\nnoise_level = [2, 3]\nfor i in range(61):\n    model_num = str(i).zfill(2)\n    cnn.load_state_dict(torch.load(load_path + '/model_' + model_num))\n    print('################### model ' + model_num + ' ###################')\n    anytime_df = pd.DataFrame(data=[])\n    for noise in noise_level:\n        out1, out2, out3, out4, out5 = np.exp(test(noise)) # converting log softmax into softmax by exp\n        out_dict = {'noise': noise,\n                    'Layer1 resp': out1.argmax(axis=1),\n                    'Layer1 conf': out1.max(axis=1),\n                    'Layer2 resp': out2.argmax(axis=1),\n                    'Layer2 conf': out2.max(axis=1),\n                    'Layer3 resp': out3.argmax(axis=1),\n                    'Layer3 conf': out3.max(axis=1),\n                    'Layer4 resp': out4.argmax(axis=1),\n                    'Layer4 conf': out4.max(axis=1),\n                    'Layer5 resp': out5.argmax(axis=1),\n                    'Layer5 conf': out5.max(axis=1)}\n        df = pd.DataFrame(data=out_dict)\n        anytime_df = anytime_df.append(df)\n\n    anytime_df = anytime_df.reset_index()\n    anytime_df.rename(columns={'index':'image_index'}, inplace=True)\n    anytime_df['image_index'] = anytime_df['image_index'] + 1\n    anytime_df.to_csv(save_path + '/anytime_prediction_' + model_num +'.csv')"
+      ]
+    },
+    "train": {
+      "bytes": 22349,
+      "sha256": "0e73768a8e2eab7e4102c56e890da9f293c3c1583947785c30e9385f254df1bd",
+      "relevant_code_cells": [
+        "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom scipy.io import loadmat\n\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport torch.optim as optim\nimport torchvision\nfrom torchvision import datasets, transforms\nfrom torch.utils.data import DataLoader\n\nimport pyro\nfrom pyro.distributions import Normal, Categorical\nfrom pyro.infer import SVI, Trace_ELBO\nfrom pyro.optim import Adam\n\n%matplotlib inline",
+        "AlexTransform = transforms.Compose([\n    transforms.Resize((227, 227)),\n    transforms.ToTensor(),\n    transforms.Normalize((0.1307,), (0.3081,))\n])\n\ntrain_loader = torch.utils.data.DataLoader(\n        datasets.MNIST('mnist-data/', train=True, download=True, transform=AlexTransform),\n        batch_size=500, shuffle=True)\n\ntest_loader = torch.utils.data.DataLoader(\n        datasets.MNIST('mnist-data/', train=False, download=True, transform=AlexTransform),\n        batch_size=1, shuffle=False)",
+        "# AlexNet\nclass alexnet(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.conv1 = nn.Sequential(\n            nn.Conv2d(in_channels=1, out_channels=96, kernel_size=11, stride=4, padding=0),\n            nn.ReLU(),\n            nn.MaxPool2d(kernel_size=3, stride=2)\n        )\n        self.conv2 = nn.Sequential(\n            nn.Conv2d(96, 256, 5, 1, 2),\n            nn.ReLU(),\n            nn.MaxPool2d(3, 2)\n        )\n        self.conv3 = nn.Sequential(\n            nn.Conv2d(256, 384, 3, 1, 1),\n            nn.ReLU()\n        )\n        self.conv4 = nn.Sequential(\n            nn.Conv2d(384, 384, 3, 1, 1),\n            nn.ReLU()\n        )\n        self.conv5 = nn.Sequential(\n            nn.Conv2d(384, 256, 3, 1, 1),\n            nn.ReLU(),\n            nn.MaxPool2d(3, 2)\n        )\n\n        self.fc1 = nn.Linear(256 * 6 * 6, 4096)\n        self.fc2 = nn.Linear(4096, 4096)\n        self.fc3 = nn.Linear(4096, 10)\n\n    def forward(self, x):\n        out = self.conv1(x)\n        out = self.conv2(out)\n        out = self.conv3(out)\n        out = self.conv4(out)\n        out = self.conv5(out)\n        out = out.view(out.size(0), -1)\n\n        out = F.relu(self.fc1(out))  # 256*6*6 -> 4096\n        out = F.dropout(out, 0.5)\n        out = F.relu(self.fc2(out))\n        out = F.dropout(out, 0.5)\n        out = self.fc3(out)\n        # out = F.log_softmax(out, dim=1)\n\n        return out"
+      ]
+    }
+  },
+  "paper": {
+    "status": "unavailable",
+    "error": "The read operation timed out"
+  }
+}
