@@ -47,10 +47,6 @@
   "max_ink_ratio": 1.65,
   "min_direct_overlap": 0.9,
   "max_native_pixel_change": 0.25,
-  "review_pairs": [
-    "m0",
-    "c7"
-  ],
   "min_focus_improvement": 0.005,
   "skeleton_path_tolerance_native_px": 1.25,
   "skeleton_representation": "mdl-physical-core-fidelity-v3",
@@ -69,5 +65,7 @@
   "description_error_weight": 0.45,
   "description_terminal_ornament_error_native_px": 2.25,
   "consensus_max_deviation_native_px": 2.25,
-  "consensus_graph_spur_native_px": 2
+  "consensus_graph_spur_native_px": 2,
+  "risk_tail_fraction": 0.1,
+  "risk_similarity_floor": 0.7
 }
