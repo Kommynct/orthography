@@ -1,0 +1,1545 @@
+{
+  "alphabet_synthesis_paused": true,
+  "comparisons": {
+    "optical_C_to_S": {
+      "collins": {
+        "conditional_wrong_nll": 1.8034414560986203,
+        "directed_pair_l1_per_response": 0.22621312264447352,
+        "full_choice_nll": 1.6962622163178098,
+        "multiclass_brier": 0.7465773501230765,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.16437438533144996,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.1965648196437981,
+        "directed_pair_l1_per_response": 0.03547100872339826,
+        "full_choice_nll": 0.11876215314838004,
+        "multiclass_brier": 0.03776508343443377,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.19225195421717964,
+            0.07796245479693402
+          ],
+          "full_nll_delta_ci95": [
+            -0.0037647101582332404,
+            0.0013230325147772642
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.016097389972231327,
+            0.09312883855568728
+          ],
+          "full_nll_delta_ci95": [
+            -0.00024931523509443573,
+            0.0020187639404278387
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.12244897959183673,
+          "top10_recall": 0.1,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.015904650354342315,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "optical_S_to_C": {
+      "collins": {
+        "conditional_wrong_nll": 1.825591516880325,
+        "directed_pair_l1_per_response": 0.25153331462320183,
+        "full_choice_nll": 1.7085981006692255,
+        "multiclass_brier": 0.7477986872891877,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0033800925930955257,
+            0.04078019892551255
+          ],
+          "full_nll_delta_ci95": [
+            0.001812893667036601,
+            0.023198875378372643
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0033800925930955257,
+            0.04078019892551255
+          ],
+          "full_nll_delta_ci95": [
+            0.001812893667036601,
+            0.023198875378372643
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.13504724520168457,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.1539133477527692,
+        "directed_pair_l1_per_response": 0.03564900593935293,
+        "full_choice_nll": 0.11794675736222802,
+        "multiclass_brier": 0.037764081039535435,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.23164227006789256,
+            0.032945540576659424
+          ],
+          "full_nll_delta_ci95": [
+            -0.004962593924145732,
+            0.0005423665688127138
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.12244897959183673,
+          "top10_recall": 0.1,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.013142706518615906,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "optical_separate": {
+      "collins": {
+        "conditional_wrong_nll": 1.8034414560986203,
+        "directed_pair_l1_per_response": 0.22621312264447352,
+        "full_choice_nll": 1.6962622163178098,
+        "multiclass_brier": 0.7465773501230765,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.16437438533144996,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.1539133477527692,
+        "directed_pair_l1_per_response": 0.03564900593935293,
+        "full_choice_nll": 0.11794675736222802,
+        "multiclass_brier": 0.037764081039535435,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.23164227006789256,
+            0.032945540576659424
+          ],
+          "full_nll_delta_ci95": [
+            -0.004962593924145732,
+            0.0005423665688127138
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.12244897959183673,
+          "top10_recall": 0.1,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.013142706518615906,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "optical_shared": {
+      "collins": {
+        "conditional_wrong_nll": 1.803472670661365,
+        "directed_pair_l1_per_response": 0.22644128264123567,
+        "full_choice_nll": 1.6962796004342644,
+        "multiclass_brier": 0.7465715039764768,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.00025757481762269773,
+            0.00031417525793119
+          ],
+          "full_nll_delta_ci95": [
+            -0.00013538812515808115,
+            0.00017751073322702952
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.00025757481762269773,
+            0.00031417525793119
+          ],
+          "full_nll_delta_ci95": [
+            -0.00013538812515808115,
+            0.00017751073322702952
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.16390754311043143,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.1954957974114495,
+        "directed_pair_l1_per_response": 0.03547300981004581,
+        "full_choice_nll": 0.11874171595864397,
+        "multiclass_brier": 0.03776496418751453,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.19258085997392305,
+            0.07674415516899902
+          ],
+          "full_nll_delta_ci95": [
+            -0.0037938795582118314,
+            0.0012963243771100857
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.016360975074855767,
+            0.0914516134691277
+          ],
+          "full_nll_delta_ci95": [
+            -0.00025752770787193253,
+            0.0019814126406808644
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.12244897959183673,
+          "top10_recall": 0.1,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.015872119081152672,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "pixel_C_to_S": {
+      "collins": {
+        "conditional_wrong_nll": 1.8268338574610297,
+        "directed_pair_l1_per_response": 0.2479052490640178,
+        "full_choice_nll": 1.709289989051821,
+        "multiclass_brier": 0.7474543196443678,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.018006066209589947,
+            0.027989518265030662
+          ],
+          "full_nll_delta_ci95": [
+            0.009933700068221503,
+            0.015952367955987014
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.16614319146031398,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.2596263510137669,
+        "directed_pair_l1_per_response": 0.03598052048135997,
+        "full_choice_nll": 0.11996774124810003,
+        "multiclass_brier": 0.03775139330297576,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.044110150275316604,
+            0.036487617485436816
+          ],
+          "full_nll_delta_ci95": [
+            -0.0007061897755228004,
+            0.0008159641653713881
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.044110148225512597,
+            0.036487618522412224
+          ],
+          "full_nll_delta_ci95": [
+            -0.0007061897778511775,
+            0.0008159641808972825
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.30612244897959184,
+          "top10_recall": 0.2,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.01619191621212515,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "pixel_S_to_C": {
+      "collins": {
+        "conditional_wrong_nll": 1.8412833911764885,
+        "directed_pair_l1_per_response": 0.25951308164707027,
+        "full_choice_nll": 1.7173372706643846,
+        "multiclass_brier": 0.7485299491527438,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.021693906301860594,
+            0.0532928375737844
+          ],
+          "full_nll_delta_ci95": [
+            0.011500089335934922,
+            0.03075951605801012
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0011010487363434527,
+            0.027969313193260077
+          ],
+          "full_nll_delta_ci95": [
+            0.0006307808867869447,
+            0.01596573340981056
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.1446664492790281,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.2599468812434826,
+        "directed_pair_l1_per_response": 0.036061275578692535,
+        "full_choice_nll": 0.11997386903190341,
+        "multiclass_brier": 0.037757638829873576,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -1.7270454122786503e-09,
+            8.513294773527722e-10
+          ],
+          "full_nll_delta_ci95": [
+            -2.94378687831449e-11,
+            1.6998730005301397e-11
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.30612244897959184,
+          "top10_recall": 0.2,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.014475618656543256,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "pixel_separate": {
+      "collins": {
+        "conditional_wrong_nll": 1.8268338574610297,
+        "directed_pair_l1_per_response": 0.2479052490640178,
+        "full_choice_nll": 1.709289989051821,
+        "multiclass_brier": 0.7474543196443678,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.018006066209589947,
+            0.027989518265030662
+          ],
+          "full_nll_delta_ci95": [
+            0.009933700068221503,
+            0.015952367955987014
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.16614319146031398,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.2599468812434826,
+        "directed_pair_l1_per_response": 0.036061275578692535,
+        "full_choice_nll": 0.11997386903190341,
+        "multiclass_brier": 0.037757638829873576,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -1.7270454122786503e-09,
+            8.513294773527722e-10
+          ],
+          "full_nll_delta_ci95": [
+            -2.94378687831449e-11,
+            1.6998730005301397e-11
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.30612244897959184,
+          "top10_recall": 0.2,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.014475618656543256,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "pixel_shared": {
+      "collins": {
+        "conditional_wrong_nll": 1.8268750044085367,
+        "directed_pair_l1_per_response": 0.24799217530437334,
+        "full_choice_nll": 1.7093129047445073,
+        "multiclass_brier": 0.747456981834727,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.017976262080757914,
+            0.02812664221442222
+          ],
+          "full_nll_delta_ci95": [
+            0.009924541189413147,
+            0.016009543199619263
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.00010278629823406092,
+            0.00018473663649692162
+          ],
+          "full_nll_delta_ci95": [
+            -5.392404385340329e-05,
+            0.00010419150662997668
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.1658788645412146,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.2595352239963447,
+        "directed_pair_l1_per_response": 0.03598130971716875,
+        "full_choice_nll": 0.11996599911394344,
+        "multiclass_brier": 0.03775142808654039,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.04374062400118795,
+            0.036038152900729925
+          ],
+          "full_nll_delta_ci95": [
+            -0.000701211796805048,
+            0.0008045897765845379
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "paired_vs_same_feature_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            -0.043740621951383944,
+            0.03603815393880115
+          ],
+          "full_nll_delta_ci95": [
+            -0.0007012117991334252,
+            0.0008045898104523031
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.30612244897959184,
+          "top10_recall": 0.2,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.016175195813543833,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "prior_separate": {
+      "collins": {
+        "conditional_wrong_nll": 1.8034414560986203,
+        "directed_pair_l1_per_response": 0.22621312264447352,
+        "full_choice_nll": 1.6962622163178098,
+        "multiclass_brier": 0.7465773501230765,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.9631017584318248,
+          "top10_recall": 0.9,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.16437438533144996,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.2599468816415307,
+        "directed_pair_l1_per_response": 0.036061275578357845,
+        "full_choice_nll": 0.11997386903951315,
+        "multiclass_brier": 0.03775763882986185,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "full_nll_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.30612244897959184,
+          "top10_recall": 0.2,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.014475618648097755,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    },
+    "uniform_wrong": {
+      "collins": {
+        "conditional_wrong_nll": 2.0794415416798357,
+        "directed_pair_l1_per_response": 0.40807552925450774,
+        "full_choice_nll": 1.8499730873743296,
+        "multiclass_brier": 0.7677960099468374,
+        "observed_wrong_rate": 0.5569232731679317,
+        "omission_nll_per_presentation": 0.060026835143528814,
+        "omissions": 161,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.2207362398589558,
+            0.33273959522096186
+          ],
+          "full_nll_delta_ci95": [
+            0.11740814394071758,
+            0.19097136552277025
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.5600309719646038,
+        "presentations": 15840,
+        "reader_wrong_rate_mae": 0.09599911355975933,
+        "responses": 15679,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 72,
+          "supported_pairs": 72,
+          "top10_count_coverage": 0.35399250504468144,
+          "top10_recall": 0.1,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "O2S2",
+            "count": 476,
+            "marginal_wilson95": [
+              0.25269131798605926,
+              0.2944914374509534
+            ],
+            "observed_risk": 0.27309236947791166,
+            "opportunities": 1743,
+            "predicted_risk": 0.07367474204686321,
+            "target": "O1S2"
+          }
+        },
+        "wrong": 8732
+      },
+      "sable": {
+        "conditional_wrong_nll": 1.6094379124340998,
+        "directed_pair_l1_per_response": 0.03651775553213507,
+        "full_choice_nll": 0.12665531521642992,
+        "multiclass_brier": 0.037848948637317414,
+        "observed_wrong_rate": 0.01911764705882353,
+        "omission_nll_per_presentation": 0.00018377285726626353,
+        "omissions": 0,
+        "paired_vs_prior_separate": {
+          "conditional_wrong_nll_delta_ci95": [
+            0.12789833482466173,
+            0.5909019852149676
+          ],
+          "full_nll_delta_ci95": [
+            0.002598418876120216,
+            0.01025477945229409
+          ],
+          "interval_scope": "exposed source readers conditional on fixed folds, never new source families"
+        },
+        "predicted_wrong_rate": 0.01912228038313093,
+        "presentations": 3400,
+        "reader_wrong_rate_mae": 0.017137402670202286,
+        "responses": 3400,
+        "tail": {
+          "min_directed_pair_opportunities": 10,
+          "supported_nonzero_wrong_pairs": 24,
+          "supported_pairs": 499,
+          "top10_count_coverage": 0.0,
+          "top10_recall": 0.0,
+          "uncertainty_note": "Marginal Wilson bands ignore reader clustering and simultaneous pair selection; top10 descriptive, not frozen acceptance.",
+          "worst_observed_pair": {
+            "chosen": "1610555740.77UueVziDbaXyRR4OcVJIIZyzOfAzN51bj",
+            "count": 9,
+            "marginal_wilson95": [
+              0.19412014972852126,
+              0.5377977099036699
+            ],
+            "observed_risk": 0.34615384615384615,
+            "opportunities": 26,
+            "predicted_risk": 0.003775252306929782,
+            "target": "1610555740.87GOYQUJKpkynIS2lFqppYK4b32ol7NeGh"
+          }
+        },
+        "wrong": 65
+      }
+    }
+  },
+  "design_identifiability": {
+    "actual": {
+      "additive_rank": 2,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "interaction_rank": 2
+    },
+    "hypothetical_additive_bridge": {
+      "additive_rank": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "interaction_rank": 3
+    },
+    "hypothetical_crossed": {
+      "additive_rank": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "interaction_rank": 4
+    },
+    "note": "Same feature extraction removes one methodological difference; no observed new task/family cell. A third cell identifies additive terms only under no interaction; 2x2 identifies interaction in this limited design."
+  },
+  "error_event": "fixed task-specific v2 baseline, not transferred",
+  "fold_parameters": [
+    {
+      "betas": {
+        "optical_C_to_S": [
+          1.264910031468981,
+          1.264910031468981
+        ],
+        "optical_S_to_C": [
+          0.9569723391502648,
+          0.9569723391502648
+        ],
+        "optical_separate": [
+          1.264910031468981,
+          0.9569723391502648
+        ],
+        "optical_shared": [
+          1.2606461324641272,
+          1.2606461324641272
+        ],
+        "pixel_C_to_S": [
+          0.8613074271121901,
+          0.8613074271121901
+        ],
+        "pixel_S_to_C": [
+          0.6990730787564996,
+          0.6990730787564996
+        ],
+        "pixel_separate": [
+          0.8613074271121901,
+          0.6990730787564996
+        ],
+        "pixel_shared": [
+          0.859552465633376,
+          0.859552465633376
+        ],
+        "prior_separate": [
+          1.264910031468981,
+          0.6990730787183611
+        ],
+        "uniform_wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "held_fold": 0,
+      "task_error": [
+        [
+          1.170694605430064,
+          7.571062485269813
+        ],
+        [
+          -3.8780135119979295,
+          0.3936933556952988
+        ]
+      ],
+      "task_omission": [
+        0.012976304140265602,
+        0.00018375597206909226
+      ]
+    },
+    {
+      "betas": {
+        "optical_C_to_S": [
+          1.2673502934579541,
+          1.2673502934579541
+        ],
+        "optical_S_to_C": [
+          0.8478343526113349,
+          0.8478343526113349
+        ],
+        "optical_separate": [
+          1.2673502934579541,
+          0.8478343526113349
+        ],
+        "optical_shared": [
+          1.260226008305986,
+          1.260226008305986
+        ],
+        "pixel_C_to_S": [
+          0.8641476856978451,
+          0.8641476856978451
+        ],
+        "pixel_S_to_C": [
+          0.6457877278801186,
+          0.6457877278801186
+        ],
+        "pixel_separate": [
+          0.8641476856978451,
+          0.6457877278801186
+        ],
+        "pixel_shared": [
+          0.8615104895801002,
+          0.8615104895801002
+        ],
+        "prior_separate": [
+          1.2673502934579541,
+          0.6457877278736582
+        ],
+        "uniform_wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "held_fold": 1,
+      "task_error": [
+        [
+          1.1666826049238042,
+          8.15834523262493
+        ],
+        [
+          -3.7936138343764747,
+          0.10405611281727481
+        ]
+      ],
+      "task_omission": [
+        0.010145822081629504,
+        0.00018375597206909226
+      ]
+    },
+    {
+      "betas": {
+        "optical_C_to_S": [
+          1.2594648537034643,
+          1.2594648537034643
+        ],
+        "optical_S_to_C": [
+          0.8732178755651747,
+          0.8732178755651747
+        ],
+        "optical_separate": [
+          1.2594648537034643,
+          0.8732178755651747
+        ],
+        "optical_shared": [
+          1.2527116344680427,
+          1.2527116344680427
+        ],
+        "pixel_C_to_S": [
+          0.8622908128041145,
+          0.8622908128041145
+        ],
+        "pixel_S_to_C": [
+          0.6242609834210306,
+          0.6242609834210306
+        ],
+        "pixel_separate": [
+          0.8622908128041145,
+          0.6242609834210306
+        ],
+        "pixel_shared": [
+          0.8589168279069388,
+          0.8589168279069388
+        ],
+        "prior_separate": [
+          1.2594648537034643,
+          0.6242609708282956
+        ],
+        "uniform_wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "held_fold": 2,
+      "task_error": [
+        [
+          0.8228129745709947,
+          6.208350363695118
+        ],
+        [
+          -3.8441574027154037,
+          0.0
+        ]
+      ],
+      "task_omission": [
+        0.011766067433068437,
+        0.00018375597206909226
+      ]
+    },
+    {
+      "betas": {
+        "optical_C_to_S": [
+          1.3147945015221694,
+          1.3147945015221694
+        ],
+        "optical_S_to_C": [
+          0.9743708411287639,
+          0.9743708411287639
+        ],
+        "optical_separate": [
+          1.3147945015221694,
+          0.9743708411287639
+        ],
+        "optical_shared": [
+          1.3105067606920342,
+          1.3105067606920342
+        ],
+        "pixel_C_to_S": [
+          0.9032841349110365,
+          0.9032841349110365
+        ],
+        "pixel_S_to_C": [
+          0.8228893727948484,
+          0.8228893727948484
+        ],
+        "pixel_separate": [
+          0.9032841349110365,
+          0.8228893727948484
+        ],
+        "pixel_shared": [
+          0.9025713143581724,
+          0.9025713143581724
+        ],
+        "prior_separate": [
+          1.3147945015221694,
+          0.8228893727947345
+        ],
+        "uniform_wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "held_fold": 3,
+      "task_error": [
+        [
+          1.1994709987462018,
+          8.810739949337231
+        ],
+        [
+          -3.9983879150779007,
+          0.0
+        ]
+      ],
+      "task_omission": [
+        0.005670858730036262,
+        0.00018375597206909226
+      ]
+    },
+    {
+      "betas": {
+        "optical_C_to_S": [
+          1.26556032143962,
+          1.26556032143962
+        ],
+        "optical_S_to_C": [
+          0.8624215782979826,
+          0.8624215782979826
+        ],
+        "optical_separate": [
+          1.26556032143962,
+          0.8624215782979826
+        ],
+        "optical_shared": [
+          1.258787487297597,
+          1.258787487297597
+        ],
+        "pixel_C_to_S": [
+          0.8641696669758622,
+          0.8641696669758622
+        ],
+        "pixel_S_to_C": [
+          0.6498616248896429,
+          0.6498616248896429
+        ],
+        "pixel_separate": [
+          0.8641696669758622,
+          0.6498616248896429
+        ],
+        "pixel_shared": [
+          0.8614011492396862,
+          0.8614011492396862
+        ],
+        "prior_separate": [
+          1.26556032143962,
+          0.6498616378573804
+        ],
+        "uniform_wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "held_fold": 4,
+      "task_error": [
+        [
+          0.655215716690746,
+          4.512536545108924
+        ],
+        [
+          -3.880626152206016,
+          0.0
+        ]
+      ],
+      "task_omission": [
+        0.010763058405987192,
+        0.00018375597206909226
+      ]
+    }
+  ],
+  "historical_hold_note": "75 previously exposed former HOLD files not reread; German outcomes sealed; protected reserves untouched",
+  "independent_qualified": false,
+  "omissions": "distinct task-specific likelihood, not wrong identity",
+  "protected_outcomes_read": false,
+  "protocol_sha256": "687b16dd2a8688264500c34b7814b50541cbaec0d9c2c3cb398658011c13b080",
+  "schema": 3,
+  "solver_qualified": false,
+  "source_geometry": {
+    "collins": {
+      "baseline_distance_max_abs_delta": 0.0,
+      "features": {
+        "optical": {
+          "collapsed_offer_sets": 0,
+          "distance_sha256": "5b878fdda3df5212e41db2b8015e4bf221a267e47cf7307459ec7711ca855a0a",
+          "distinct_offer_sets": 9,
+          "geometry_only": true,
+          "scale": 0.9554280372153905
+        },
+        "pixel": {
+          "collapsed_offer_sets": 0,
+          "distance_sha256": "df134d6fd4b4b83ec6263ea0697703c78d670008e592345f802ff39e887af6cd",
+          "distinct_offer_sets": 9,
+          "geometry_only": true,
+          "scale": 0.6129157119730735
+        },
+        "prior": {
+          "collapsed_offer_sets": 0,
+          "distance_sha256": "5b878fdda3df5212e41db2b8015e4bf221a267e47cf7307459ec7711ca855a0a",
+          "distinct_offer_sets": 9,
+          "geometry_only": true,
+          "scale": 0.9554280372153905
+        }
+      },
+      "raster_sha256": "d1fb8c7a1864ce1505f627b9e3e25e621202640664e4e595b738094290c0a30d",
+      "source_rasters": "existing hypothetical Collins circle/line geometry; exact display pixels unavailable"
+    },
+    "sable": {
+      "archive_bytes": 210683,
+      "baseline_distance_max_abs_delta": 5.995204332975845e-15,
+      "features": {
+        "optical": {
+          "collapsed_offer_sets": 0,
+          "distance_sha256": "385a76e74759fd72c41411a37a190855ba8c947657bd3fbdd3d00c9ff3b78488",
+          "distinct_offer_sets": 3305,
+          "geometry_only": true,
+          "scale": 0.2003414294769248
+        },
+        "pixel": {
+          "collapsed_offer_sets": 0,
+          "distance_sha256": "12eac726604c2b224639bad3a4874ba28d631e45ee73f718b507f9de12c662ff",
+          "distinct_offer_sets": 3305,
+          "geometry_only": true,
+          "scale": 0.16605578054529868
+        },
+        "prior": {
+          "collapsed_offer_sets": 0,
+          "distance_sha256": "182f51f99e957b7bdcbdaaad9921b7eaa1cd4b027fb127428f7e6989f3d3b224",
+          "distinct_offer_sets": 3305,
+          "geometry_only": true,
+          "scale": 0.1660557805452979
+        }
+      },
+      "git_blob": "c765355601ad624a60599c71209d9170ef97c1cc",
+      "original_pngs": 68,
+      "raster_sha256": "6a4d178f4421b334b92b9a8630f4a9be2feea6b34284b49b0a169437b2850f7a",
+      "sha256": "9c0f3ac3564694ac364c60c034c0cae07b877eace0bd6296a29237ca852e8c37",
+      "source_manifest_blob": "a05325fc881410332ff4b26f68c659495c7b4e4e",
+      "source_rasters": "256px original PNG dark ink on white/alpha, integer area-pool to 128px; unknown deployed physical geometry",
+      "source_url": "https://raw.githubusercontent.com/MaxencePajot/geometry_in_neural_networks/204a4d6daa3b09df416aaa78d67d80772b2615f0/2_shape_LoT/stimuli.zip"
+    }
+  },
+  "sources": [
+    {
+      "exposure": "EXPOSED_DEV",
+      "family": "collins_radial_2024",
+      "name": "collins",
+      "readers": 11,
+      "task": "nine_way_identification"
+    },
+    {
+      "exposure": "EXPOSED_DEV",
+      "family": "sable_meyer_2022",
+      "name": "sable",
+      "readers": 50,
+      "task": "six_way_delayed_matching"
+    }
+  ],
+  "status": "EXPOSED_ONLY_MATCHED_GEOMETRY_CONTROL",
+  "v2_result_blob": "8a1312ac265c5b32efd6ad2d6f25bb23361a05a2"
+}
