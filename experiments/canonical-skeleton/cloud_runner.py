@@ -19,6 +19,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import cloud_request
 import consensus
 import engine
+import perceptual_analysis
+import reading_objectives
 
 HERE = Path(__file__).resolve().parent
 Q = engine.Q
@@ -250,8 +252,20 @@ def main(argv: list[str] | None = None) -> int:
     if request["kind"] == "smoke":
         metrics=engine.global_metrics(pairs,cfg)
         result.update({"original":metrics,"final":metrics})
+    # Diagnostics share the existing bounded all-pairs artifact, not new files.
+    # They are neither observer calibration nor independent research evidence.
+    structure_evidence=perceptual_analysis.inventory_pairs(sig,pairs,cfg,count=12)
+    context_evidence=reading_objectives.context_diagnostic(
+        tree,cfg,pairs,text=reading_objectives.SPECIMEN,pair_count=8)
+    mapping_evidence=reading_objectives.mapping_swap_diagnostic(
+        pairs,reading_objectives.SPECIMEN,max_swaps=2)
     (output/"all_pairs.json").write_text(json.dumps({
         "structural":structure,"native":pairs_native,"composite":pairs,
+        "correspondence":structure_evidence,
+        "context_diagnostic":context_evidence,
+        "mapping_diagnostic":mapping_evidence,
+        "human_evidence":{"status":"not_available","qualified":False,
+                          "missing":"source- and reader-disjoint actual wrong-identity trials plus fully learned reading"},
         "thresholds":{"structural":cfg["collision_threshold"],
                       "native":cfg["native_collision_threshold"]}},sort_keys=True))
     chart(tree,output/"chart.svg")
