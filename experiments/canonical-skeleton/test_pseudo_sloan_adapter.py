@@ -137,10 +137,10 @@ class PseudoSloanAdapterTests(unittest.TestCase):
                 below+[make_row(44,False,4)],"r1")
         with self.assertRaisesRegex(ValueError,"easy-stage"):
             adapter.audit_default_session(below[:-1],"r1")
+        premature=[dict(row) for row in complete]
+        premature[44]["trial_index"]=19*7+1
         with self.assertRaisesRegex(ValueError,"precede easy"):
-            adapter.audit_default_session(
-                complete[:20]+[complete[44]]+complete[20:44]+complete[45:],
-                "r2")
+            adapter.audit_default_session(premature,"r2")
 
     def test_source_revision_is_pinned_and_all_glyph_ids_available(self):
         self.assertEqual(len(adapter.SOURCE_REVISION),40)
