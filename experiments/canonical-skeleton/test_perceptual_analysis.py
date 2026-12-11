@@ -265,7 +265,7 @@ class SequenceAndValidationTests(unittest.TestCase):
         self.assertFalse(report["human_validated"])
 
     def test_no_actual_wrong_choices_stays_unscored_not_zero_loss(self):
-        probabilities={"a":.9,"b":.1}
+        probabilities={"a":.9,"b":.07,"c":.03}
         dev=[{"family":"dev","reader":"r0","target":"a","chosen":"a",
               "predicted":probabilities}]
         held=[{"family":"held","reader":"r1","target":"a","chosen":"a",
@@ -273,6 +273,14 @@ class SequenceAndValidationTests(unittest.TestCase):
         report=human_evidence.wrong_identity_report(dev,held)
         self.assertIsNone(report["conditional_wrong_identity_logloss"])
         self.assertIsNone(report["worst_pair_recall_at_k"])
+
+    def test_two_alternative_forced_choice_is_not_multiclass_evidence(self):
+        dev=[{"family":"dev","reader":"r0","target":"a",
+              "chosen":"a","predicted":{"a":.8,"b":.2}}]
+        held=[{"family":"held","reader":"r1","target":"a",
+               "chosen":"b","predicted":{"a":.8,"b":.2}}]
+        with self.assertRaisesRegex(ValueError,"multiclass"):
+            human_evidence.wrong_identity_report(dev,held)
 
     def test_external_benchmark_supports_independent_26_choice_families(self):
         latin={c:1/26 for c in "abcdefghijklmnopqrstuvwxyz"}
@@ -287,15 +295,15 @@ class SequenceAndValidationTests(unittest.TestCase):
 
     def test_family_choice_set_mismatch_and_duplicate_trials_are_rejected(self):
         first={"family":"old","reader":"r0","target":"a","chosen":"a",
-               "predicted":{"a":.7,"b":.3},"trial_id":"t1"}
+               "predicted":{"a":.7,"b":.2,"c":.1},"trial_id":"t1"}
         held={"family":"new","reader":"r1","target":"a","chosen":"b",
-              "predicted":{"a":.7,"b":.3},"trial_id":"t2"}
+              "predicted":{"a":.7,"b":.2,"c":.1},"trial_id":"t2"}
         with self.assertRaisesRegex(ValueError,"repeated trial id"):
             human_evidence.wrong_identity_report(
                 [first],[dict(held,trial_id="t1")])
         with self.assertRaisesRegex(ValueError,"inconsistent choice"):
             human_evidence.wrong_identity_report(
-                [first],[held,dict(held,predicted={"a":.7,"c":.3},chosen="c",
+                [first],[held,dict(held,predicted={"a":.7,"c":.2,"d":.1},chosen="c",
                                    trial_id="t3")])
 
     def test_independent_human_trial_validator_is_conservative(self):
