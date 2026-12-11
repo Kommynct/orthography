@@ -16,6 +16,10 @@ An existing aggregate 6×6 target-by-selected-response table **per condition and
 
 The intended use is prediction of held-family confusion distributions; no new children would be assessed using this dataset.
 
+## Specific deployed-version question
+
+The current pinned public `roar-mep` code imports and executes **24 two-character trials plus 16 conditional four-character trials**, and never loads its published six-character CSVs. The `configTaskInfo()` prose advertises six-character blocks, which does not match the actual imports. Please confirm which experiment revision was deployed for the 2026 cohort, whether six-character trials were administered in that deployment, and whether responses were filtered by the `>4 correct in the initial 24` stopping rule. This determines the correct set of target-response opportunities. No request has been sent.
+
 ## Intake and independent-validation constraints
 
 - A reply or public data link does **not** authorize use of restricted records; obtain explicit terms/IRB permission before importing.
