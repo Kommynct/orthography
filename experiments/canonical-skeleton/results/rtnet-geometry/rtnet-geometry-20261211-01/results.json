@@ -1,0 +1,306 @@
+{
+  "status": "RTNET_GEOMETRY_SOURCE_ONLY",
+  "development_only": true,
+  "protected_outcomes_read": false,
+  "participant_response_values_examined": false,
+  "alphabet_synthesis_paused": true,
+  "sources": {
+    "behavior": {
+      "bytes": 4070306,
+      "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+    },
+    "images": {
+      "bytes": 56891868,
+      "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+    },
+    "codebook": {
+      "bytes": 14160,
+      "sha256": "02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b"
+    },
+    "train-labels-idx1-ubyte.gz": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+      "md5": "d53e105ee54ea40749a09fcbcd1e9432",
+      "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "bytes": 28881
+    },
+    "t10k-labels-idx1-ubyte.gz": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-labels-idx1-ubyte.gz",
+      "md5": "ec29112dd5afa0611ce80d1b7f02629c",
+      "sha256": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+      "bytes": 4542
+    },
+    "t10k-images-idx3-ubyte.gz": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-images-idx3-ubyte.gz",
+      "md5": "9fb629c4189551a2d022fa330f9573f3",
+      "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+      "bytes": 1648877
+    }
+  },
+  "mnist_pin": "https://github.com/pytorch/vision/blob/4174d08e42fb04453a373a1208bb086913347adf/torchvision/datasets/mnist.py",
+  "base_label_matches": [
+    {
+      "split": "train",
+      "offset": 0,
+      "in_range": 480,
+      "matching_labels": 37,
+      "n": 480
+    },
+    {
+      "split": "train",
+      "offset": 1,
+      "in_range": 480,
+      "matching_labels": 43,
+      "n": 480
+    },
+    {
+      "split": "t10k",
+      "offset": 0,
+      "in_range": 480,
+      "matching_labels": 49,
+      "n": 480
+    },
+    {
+      "split": "t10k",
+      "offset": 1,
+      "in_range": 480,
+      "matching_labels": 480,
+      "n": 480
+    }
+  ],
+  "base_index_unique": true,
+  "orientation": {
+    "C_mean": 0.14078199938099745,
+    "F_mean": 0.43494009945588297,
+    "C_fraction_wins": 0.0,
+    "F_fraction_wins": 1.0,
+    "winner": "F",
+    "winner_mean": 0.43494009945588297,
+    "mean_margin": 0.2941581000748855,
+    "winner_fraction": 1.0,
+    "verified": true,
+    "C_by_condition": [
+      0.1048179618781126,
+      0.12142694504540255,
+      0.1693766300195754,
+      0.16750646058089916
+    ],
+    "F_by_condition": [
+      0.3510196041964005,
+      0.3646376156108351,
+      0.5118551119935475,
+      0.5122480660227489
+    ]
+  },
+  "clean_training_support": {
+    "total_nonzero": 285339,
+    "outside_84px_center": 0
+  },
+  "stored_noise_surround": {
+    "difficult_accuracy_focus": {
+      "mean": 112.32543832649338,
+      "std": 64.84864917502114,
+      "min": 0,
+      "max": 229,
+      "intensity_quantiles": [
+        0.0,
+        56.0,
+        112.0,
+        168.0,
+        229.0
+      ]
+    },
+    "difficult_speed_focus": {
+      "mean": 112.24980192658458,
+      "std": 64.82538607318764,
+      "min": 0,
+      "max": 228,
+      "intensity_quantiles": [
+        0.0,
+        56.0,
+        112.0,
+        168.0,
+        228.0
+      ]
+    },
+    "easy_accuracy_focus": {
+      "mean": 104.67997591769266,
+      "std": 60.40476418905736,
+      "min": 0,
+      "max": 213,
+      "intensity_quantiles": [
+        0.0,
+        52.0,
+        105.0,
+        157.0,
+        213.0
+      ]
+    },
+    "easy_speed_focus": {
+      "mean": 104.66596143980848,
+      "std": 60.42988357032905,
+      "min": 0,
+      "max": 214,
+      "intensity_quantiles": [
+        0.0,
+        52.0,
+        105.0,
+        157.0,
+        214.0
+      ]
+    }
+  },
+  "public_methods": [
+    {
+      "url": "https://www.nature.com/articles/s41562-024-01914-8",
+      "final_url": "https://www.nature.com/articles/s41562-024-01914-8",
+      "bytes": 3038,
+      "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+      "kind": "publisher-html",
+      "text_length": 303,
+      "methods_markers": {
+        "exclusion": {
+          "count": 0,
+          "contexts": []
+        },
+        "participants": {
+          "count": 0
+        },
+        "analyzed": {
+          "count": 0
+        },
+        "display": {
+          "count": 0
+        },
+        "resize": {
+          "count": 0
+        },
+        "noise": {
+          "count": 0
+        },
+        "normalize": {
+          "count": 0
+        },
+        "repeat": {
+          "count": 0
+        },
+        "response": {
+          "count": 0
+        }
+      },
+      "title_present": false
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=10.1038%2Fs41562-024-01914-8&format=json",
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=10.1038%2Fs41562-024-01914-8&format=json",
+      "bytes": 430,
+      "sha256": "a015c0e841bc5b577d1602a4914bdace2cf62ebd5bff88a9e1b8400c97f33e85",
+      "kind": "doi-id-converter",
+      "pmcid": "PMC12261928"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261928/",
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261928/",
+      "bytes": 292862,
+      "sha256": "bb1ed0994ec88617fac594a250ccc2083247e65604298d805313686041194f75",
+      "kind": "pmc-html",
+      "text_length": 107028,
+      "methods_markers": {
+        "exclusion": {
+          "count": 12,
+          "contexts": [
+            "he stimulus was a digit between 1 and 8 (the digits 0 and 9 were excluded) superimposed on a noisy background. Subjects\u2019 task was to report the perceived digit using a ",
+            "he data analyses steps outlined in our preregistration. We first excluded subjects who did not follow sufficiently well the speed/accuracy instructions by not providing",
+            "us\u201d compared to the \u201caccuracy focus\u201d condition. This resulted in removing two subjects (out of 64). We preregistered the exclusion of subjects with floor or ceiling eff"
+          ]
+        },
+        "participants": {
+          "count": 0
+        },
+        "analyzed": {
+          "count": 0
+        },
+        "display": {
+          "count": 5,
+          "matched_terms": [
+            "visual angle",
+            "6.06"
+          ]
+        },
+        "resize": {
+          "count": 1,
+          "matched_terms": [
+            "84 \u00d7 84"
+          ]
+        },
+        "noise": {
+          "count": 4,
+          "matched_terms": [
+            "uniform noise"
+          ]
+        },
+        "normalize": {
+          "count": 3,
+          "matched_terms": [
+            "normalized"
+          ]
+        },
+        "repeat": {
+          "count": 4,
+          "matched_terms": [
+            "960 trials",
+            "presented twice"
+          ]
+        },
+        "response": {
+          "count": 1,
+          "matched_terms": [
+            "digits 1\u20138"
+          ]
+        }
+      },
+      "title_present": true
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12261928/fullTextXML",
+      "status": "unavailable",
+      "error": "HTTP Error 500: "
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1038/s41562-024-01914-8",
+      "final_url": "https://api.crossref.org/works/10.1038/s41562-024-01914-8",
+      "bytes": 34556,
+      "sha256": "17311a53e8a3faa805ca5706f48e20d67adff8984b7f5608bfd9e1007fa9631f",
+      "kind": "crossref-metadata",
+      "title": [
+        "The neural network RTNet exhibits the signatures of human perceptual decision-making"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            12
+          ]
+        ]
+      },
+      "public_links": [
+        {
+          "URL": "https://www.nature.com/articles/s41562-024-01914-8.pdf",
+          "content-type": "application/pdf"
+        },
+        {
+          "URL": "https://www.nature.com/articles/s41562-024-01914-8",
+          "content-type": "text/html"
+        },
+        {
+          "URL": "https://www.nature.com/articles/s41562-024-01914-8.pdf",
+          "content-type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.nature.com/articles/s41562-024-01914-8.pdf",
+      "status": "pdftotext unavailable; no new dependency"
+    }
+  ]
+}
