@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           cd experiments/canonical-skeleton/
-          "$RUNNER_TEMP/rtnet-env/bin/python" -m unittest test_rtnet_schedule_audit -v
+          "$RUNNER_TEMP/rtnet-env/bin/python" -m unittest test_rtnet_schedule_audit test_rtnet_choice -v
           id=$(python3 -c 'import json;print(json.load(open("rtnet-schedule-request.json"))["id"])')
           out="results/rtnet-schedule/$id"
           mkdir -p "$out"

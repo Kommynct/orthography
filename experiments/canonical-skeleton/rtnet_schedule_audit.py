@@ -33,16 +33,18 @@ def condition(difficulty, sat):
     return f"{d}_{s}_focus"
 
 def image_array(a, labels, h, w):
-    a = np.asarray(a)
+    a = np.squeeze(np.asarray(a))
     y = np.asarray(labels).reshape(-1)
     if not len(y) or not np.isfinite(y).all() or np.any(y != y.astype(int)):
         raise ValueError("invalid stimulus labels")
     if not set(y.astype(int)).issubset(set(range(1,9))):
         raise ValueError("stimulus labels outside 1-8")
+    # For schedule linkage only, an unambiguous vectorized image axis is
+    # acceptable. No row/column ordering is assumed or reconstructed here.
     axes = [i for i,n in enumerate(a.shape) if n == len(y)
-            and tuple(x for j,x in enumerate(a.shape) if j != i) == (h,w)]
+            and tuple(x for j,x in enumerate(a.shape) if j != i) in ((h,w),(h*w,))]
     if len(axes) != 1:
-        raise ValueError("ambiguous image axis")
+        raise ValueError(f"ambiguous image axis: array {a.shape}, labels {len(y)}, declared {(h,w)}")
     x = np.moveaxis(a, axes[0], 0)
     if not np.isfinite(x).all():
         raise ValueError("nonfinite image")
@@ -214,13 +216,17 @@ def main(out):
         h,w=[int(np.asarray(fields[n]).item()) for n in ("img_height","img_width")]
         result["image_height_width"]=[h,w]
         result["fields"]={n:summarize(a) for n,a in fields.items()}
+        print("MAT_FIELDS",json.dumps({"height_width":[h,w],"fields":result["fields"]}),flush=True)
+        result["public_methods"]=method_audit()
         labels={}; digests={}; seen={}
         for c in CONDITIONS:
             x,y,axis=image_array(fields[c],fields[c+"_label"],h,w)
             if len(y)!=120: raise ValueError("unexpected number of images")
             labels[c]=y
             digests[c]=hashes(x)
-            seen[c]={"image_axis":axis,"unique_image_hashes":len(set(digests[c])),
+            seen[c]={"image_axis":axis,"stored_per_image_shape":list(x.shape[1:]),
+                     "layout_requires_order_verification":x.ndim==2,
+                     "unique_image_hashes":len(set(digests[c])),
                      "label_counts":dict(Counter(map(int,y))),
                      "ordered_hash_digest":hashlib.sha256("".join(digests[c]).encode()).hexdigest()}
         result["conditions"]=seen
@@ -231,7 +237,6 @@ def main(out):
         # Training arrays need not have the same geometry as test images.
         y=np.asarray(fields["training_label"]).reshape(-1)
         result["training_label_histogram"]=dict(Counter(map(int,y)))
-        result["public_methods"]=method_audit()
     Path(out).write_text(json.dumps(result,indent=2)+"\n")
     print("SCHEDULE",json.dumps(result["linkage"]))
     print("RESULT_SHA256",hashlib.sha256(Path(out).read_bytes()).hexdigest())

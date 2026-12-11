@@ -16,6 +16,13 @@ class TestScheduleAudit(unittest.TestCase):
         with self.assertRaises(ValueError):
             image_array(np.ones((3,3,3)),np.array([1,2,3]),3,3)
 
+    def test_flat_storage_not_reconstructed(self):
+        a=np.arange(48).reshape(3,16)
+        x,y,axis=image_array(a,np.array([1,2,3]),4,4)
+        self.assertEqual(x.shape,(3,16))
+        np.testing.assert_array_equal(x,a)
+        self.assertEqual(axis,0)
+
     def test_projection(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"test.csv"
