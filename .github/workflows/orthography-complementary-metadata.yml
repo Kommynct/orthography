@@ -1,0 +1,100 @@
+name: Orthography complementary evidence metadata (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/evidence/acquisition/complementary-evidence-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-complementary-evidence-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[complementary-metadata]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Explicit metadata only, no participant payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, pathlib, urllib.error, urllib.parse, urllib.request, subprocess, re
+          rel = 'experiments/canonical-skeleton/evidence/acquisition/complementary-evidence-request.json'
+          req = json.loads(pathlib.Path(rel).read_text())
+          assert set(req) == {'schema','mode','nodes','hf','source_commit','protected'}
+          assert req['schema']==1 and req['mode']=='metadata-only' and req['protected']=='never_read'
+          assert req['nodes']==['akwty','bx8h3','643b2','d4yue','9678y','ke29n']
+          assert req['hf']==['majapavlo/image-level-soft-label-digits']
+          def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+          assert git('rev-parse','HEAD^') == req['source_commit']
+          assert git('diff','--name-only','HEAD^','HEAD') == rel
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          opener=urllib.request.build_opener(NoRedirect)
+          def get(url,kind):
+              u=urllib.parse.urlparse(url)
+              assert u.scheme=='https' and not u.username and not u.password
+              if kind=='osf':
+                  assert u.netloc=='api.osf.io' and re.fullmatch(r'/v2/(nodes/[a-z0-9]+/(?:children/|files/(?:[^/]+/)?|)|files/[a-zA-Z0-9]+/)',u.path)
+              else:
+                  assert u.netloc=='huggingface.co' and u.path=='/api/datasets/majapavlo/image-level-soft-label-digits'
+              try:
+                  rq=urllib.request.Request(url,headers={'User-Agent':'orthography-public-metadata/1.0','Accept':'application/json'})
+                  with opener.open(rq,timeout=10) as f:
+                      raw=f.read(1000001)
+                      if len(raw)>1000000: raise ValueError('metadata exceeds bound')
+                      return json.loads(raw)
+              except (urllib.error.URLError,TimeoutError,ValueError) as exc:
+                  print(json.dumps({'status':'unavailable','url':url,'error':str(exc)[:120]}),flush=True)
+                  return {}
+          def href(obj,relation):
+              v=obj.get('relationships',{}).get(relation,{}).get('links',{}).get('related',{})
+              return v.get('href') if isinstance(v,dict) else v
+          def file_meta(root,component,f):
+              a=f.get('attributes',{})
+              l=f.get('links',{})
+              print(json.dumps({'root':root,'component':component,'name':a.get('name'),
+                  'kind':a.get('kind'),'size':a.get('size'),'id':f.get('id'),
+                  'hashes':a.get('extra',{}).get('hashes'),'download_url':l.get('download')}),flush=True)
+          for root in req['nodes']:
+              nodes=[root]; visited=set(); pages=0
+              while nodes and len(visited)<12 and pages<45:
+                  node=nodes.pop(0)
+                  if node in visited: continue
+                  visited.add(node)
+                  info=get(f'https://api.osf.io/v2/nodes/{node}/','osf')
+                  a=info.get('data',{}).get('attributes',{})
+                  print(json.dumps({'root':root,'node':node,'title':a.get('title'),'public':a.get('public'),'license':a.get('license')}),flush=True)
+                  if a.get('public') is not True: continue
+                  children=get(f'https://api.osf.io/v2/nodes/{node}/children/','osf')
+                  nodes.extend(c['id'] for c in children.get('data',[]) if c.get('attributes',{}).get('public') is True)
+                  if children.get('links',{}).get('next'): print('CHILDREN_TRUNCATED',node,flush=True)
+                  providers=get(f'https://api.osf.io/v2/nodes/{node}/files/','osf')
+                  pending=[u for f in providers.get('data',[]) if (u:=href(f,'files'))]
+                  visited_urls=set()
+                  while pending and pages<45:
+                      url=pending.pop(0)
+                      if url in visited_urls: continue
+                      visited_urls.add(url); pages+=1
+                      folder=get(url,'osf')
+                      for f in folder.get('data',[]):
+                          file_meta(root,node,f)
+                          if f.get('attributes',{}).get('kind')=='folder' and (u:=href(f,'files')): pending.append(u)
+                      nxt=folder.get('links',{}).get('next')
+                      if nxt: pending.append(nxt)
+                  if pending: print('FILE_PAGES_TRUNCATED',node,flush=True)
+              if nodes: print('NODE_LIMIT',root,flush=True)
+              print('END_OSF_ROOT',root,'pages',pages,flush=True)
+          for dataset in req['hf']:
+              d=get('https://huggingface.co/api/datasets/'+dataset,'hf')
+              print(json.dumps({'hf':dataset,'sha':d.get('sha'),'private':d.get('private'),'gated':d.get('gated'),
+                  'siblings':[s.get('rfilename') for s in d.get('siblings',[])],
+                  'license':d.get('cardData',{}).get('license')}),flush=True)
+          PY
