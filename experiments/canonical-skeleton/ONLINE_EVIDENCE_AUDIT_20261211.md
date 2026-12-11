@@ -25,6 +25,19 @@
 
 Pseudo-Sloan artifacts retained unmodified: [loaded executable 24+conditional16-trial schedule](PSEUDOSLOAN_LOADED_DESIGN.json), [public source pins](PSEUDOSLOAN_PUBLIC_SOURCE_PIN.json), [synthetic adapter](pseudo_sloan_adapter.py). Unsent `PSEUDOSLOAN_ACCESS_REQUEST.md` is purely historical and **not permission to contact** anyone.
 
+## 2026-12-11 independent-family source check (post-observer freeze)
+
+No **new** directly verifiable archive met all conditions: unfamiliar visual glyphs, authentic presented pixels, actual target→chosen multiway human selections, complete opportunities, and unrelated source/readers. Do not mistake other human visual tasks for independent wrong-identity qualification.
+
+- [Omniglot original images](https://github.com/brendenlake/omniglot/): 1,623 glyph identities and handwriting examples; original class labels/drawings are **not** a released human incorrect-choice benchmark.
+- [Özkan et al. 2026 braille study](https://doi.org/10.1186/s41235-025-00690-x): 24 fluent tactile readers, **same/different**, not visual 26-way selected wrong identities, despite open [OSF data](https://osf.io/98ek7/?view_only=89a6a4203f6b4450ae93e4d0033635e3).
+- [Arbel et al. 2020 OVAL](https://doi.org/10.1371/journal.pone.0242619): novel 11-character orthography with a directed confusion figure, but subjects received **auditory sonification**, not sighted glyph-identification. [OSF materials](https://osf.io/fu5tg/) not used for visual evaluation.
+- [Pelli et al. 2006](https://doi.org/10.1016/j.visres.2006.04.023): unfamiliar/foreign alphabets tested, but accessible publication establishes contrast thresholds rather than verified individual full target→choice records with exact source rasters.
+- [Spatial-complexity ordinal symbol learning](https://doi.org/10.6084/m9.figshare.11954514): human judgments of which of two novel symbols is larger; not chosen-wrong identity.
+- [Chinese/synthetic 26-way spatial-frequency study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749648/): human reported identities, but a directly inspectable complete raw target/actual-choice archive was not verified; not presume it exists.
+
+**New reproducible prescore contract:** [INDEPENDENT_PRESCORE_V1.json](INDEPENDENT_PRESCORE_V1.json), [prescore/evaluator](independent_prescore.py). Public [36-test check](https://github.com/Kommynct/orthography/actions/runs/48841143032) verifies geometry-only source manifest, distinct provenance, source hash verification, explicit chosen-response opportunities, strict omission bookkeeping, frozen prior-commit verification and whole-reader uncertainty. Its synthetic unit fixtures are **not human evidence**. Frozen geometry module remains unqualified; Collins beta=9.6/lapse=.4 at original search-grid boundaries. Original `acceptance-v1`, data ledger and untouched reserves remain authoritative.
+
 ## Still required to lift gate
 
 Unseen source/family + disjoint readers; actual presented unfamiliar alphabet glyph pixels and identities; **real target→chosen rival** with complete offered sets and exposure; enough mistakes to test worst pairs and absolute risk; predictions frozen before outcome evaluation; credible learned reading. A reader split of Collins is NOT an independent glyph-family test. Maintain [global exposure ledger](../../history/DATA.md), [frozen acceptance protocol](../../ci/protocols/acceptance-v1.json), and unchanged research inventory.
