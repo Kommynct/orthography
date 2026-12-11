@@ -9,6 +9,10 @@ on:
       - 'experiments/canonical-skeleton/test_factorized_collins_dev.py'
       - 'experiments/canonical-skeleton/exposed_v2_transfer.py'
       - 'experiments/canonical-skeleton/test_exposed_v2_transfer.py'
+      - 'experiments/canonical-skeleton/geometric_attraction_v3.py'
+      - 'experiments/canonical-skeleton/test_geometric_attraction_v3.py'
+      - 'experiments/canonical-skeleton/exposed_geometric_attraction_v3.py'
+      - 'experiments/canonical-skeleton/test_exposed_geometric_attraction_v3.py'
       - '.github/workflows/factorized-observer-v2.yml'
 permissions:
   contents: read
@@ -41,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           cd experiments/canonical-skeleton
-          "$RUNNER_TEMP/observer-v2/bin/python" -m unittest test_factorized_observer_v2 test_factorized_collins_dev test_exposed_v2_transfer -v
+          "$RUNNER_TEMP/observer-v2/bin/python" -m unittest test_factorized_observer_v2 test_factorized_collins_dev test_exposed_v2_transfer test_geometric_attraction_v3 test_exposed_geometric_attraction_v3 -v
       - name: Exposed human Collins leave-reader-out fit (nonqualifying)
         shell: bash
         run: |
@@ -54,3 +58,9 @@ jobs:
           set -euo pipefail
           cd experiments/canonical-skeleton
           "$RUNNER_TEMP/observer-v2/bin/python" exposed_v2_transfer.py
+      - name: Experimental Collins geometric-attraction comparison (exposed only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/observer-v2/bin/python" exposed_geometric_attraction_v3.py
