@@ -123,6 +123,43 @@ class DirectedGeometryTests(unittest.TestCase):
         self.assertGreater(x1,100)
         self.assertLess(x2,100)
 
+    def test_coupled_repairs_never_edit_locked_rival(self):
+        result=engine.compensate_collision(
+            None,None,"t","tf",0,None,None,None,None,
+            {"t1":.71},{"t1":.83},None,None,None,None,None,C)
+        self.assertIsNone(result)
+
+    def test_coupled_repairs_require_real_global_regression(self):
+        result=engine.compensate_collision(
+            None,None,"t","tf",0,None,None,None,None,
+            {"tx":.80},{"tx":.79},None,None,None,None,None,C)
+        self.assertIsNone(result)
+
+    def test_coupled_transaction_uses_same_native_collision_gate(self):
+        before={"ab":.85,"ac":.76}
+        after={"ab":.80,"ac":.76}
+        before_structural={"ab":.85,"ac":.76}
+        after_structural={"ab":.80,"ac":.76}
+        before_native={"ab":.80,"ac":.92}
+        after_native={"ab":.80,"ac":.96}
+        _,assessment,channels=engine.screen_candidate_transaction(
+            before,after,before_structural,after_structural,
+            before_native,after_native,C,"ab")
+        self.assertFalse(assessment["accepted"])
+        self.assertEqual(channels["native"],["ac"])
+
+    def test_joint_optimization_cannot_exceed_explicit_evaluation_cap(self):
+        import tempfile
+        from pathlib import Path
+        old=engine.load_svg(engine.HERE/'baseline'/'T021_G6_approved_123.svg.gz')
+        with tempfile.TemporaryDirectory() as directory:
+            report=engine.run(old,C,None,17,2,2,Path(directory))
+        trials=[record["trial"] for record in report["attempts"]
+                if "trial" in record]
+        self.assertLessEqual(max(trials,default=-1),1)
+        self.assertLessEqual(len(set(trials)),2)
+        self.assertLessEqual(report["accepted_glyph_changes"],2)
+
     def test_risk_energy_protects_whole_inventory(self):
         old={"ab":.91,"ac":.715,"bc":.31}
         new={"ab":.90,"ac":.82,"bc":.31}
