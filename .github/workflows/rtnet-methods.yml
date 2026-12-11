@@ -1,0 +1,50 @@
+name: RTNet published methods (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/rtnet-methods-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-rtnet-methods-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  public-methods:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[rtnet-methods]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify request and inspect published methods only
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/rtnet-methods-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='methods-only' and req['protected']=='never_read'
+          assert re.fullmatch(r'rtnet-methods-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/rtnet-methods')/req['id']).exists()
+          PY
+          cd experiments/canonical-skeleton/
+          id=$(python3 -c 'import json;print(json.load(open("rtnet-methods-request.json"))["id"])')
+          out="results/rtnet-methods/$id"
+          mkdir -p "$out"
+          python3 rtnet_methods_audit.py "$out/results.json"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/results.json"
+          git commit -m 'Archive RTNet published inclusion-rule source audit'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
