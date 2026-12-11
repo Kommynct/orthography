@@ -160,8 +160,8 @@ class MinimumDescriptionTests(unittest.TestCase):
     def test_junction_branch_tangent_is_not_rotated_into_an_angular_fork(self):
         import skeleton_geometry
         import description_models
-        chain=[(34,32),(32,29),(29,27),(25,26),(21,26),
-               (17,27),(13,28),(11,29)]
+        chain=[(34,32),(34,31),(34,30),(34,29),(34,28),
+               (34,27),(30,27),(25,27),(20,27),(15,27)]
         piece=description_models.Primitive(
             0,len(chain)-1,"line",
             np.asarray([chain[0],chain[-1]],dtype=float),1.,3.5)
