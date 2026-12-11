@@ -48,12 +48,20 @@ jobs:
               for provider in (listing or {}).get("data", []):
                   url = provider.get("relationships",{}).get("files",{}).get("links",{}).get("related",{}).get("href")
                   if not url: continue
-                  for depth in range(3):
-                      if not url or count >= 120: break
+                  pending = [url]
+                  visited = set()
+                  while pending and count < 100:
+                      url = pending.pop(0)
+                      if url in visited: continue
+                      visited.add(url)
                       folder = get(url); count += 1
-                      if not folder: break
+                      if not folder: continue
                       for f in folder.get("data", []):
                           a=f.get("attributes",{}); l=f.get("links",{})
-                          print(json.dumps({"file_id":f.get("id"),"name":a.get("name"),"kind":a.get("kind"),"size":a.get("size"),"hashes":a.get("extra",{}).get("hashes"),"download_url":l.get("download")},sort_keys=True))
-                      url = folder.get("links",{}).get("next")
+                          print(json.dumps({"project":node,"file_id":f.get("id"),"name":a.get("name"),"kind":a.get("kind"),"size":a.get("size"),"hashes":a.get("extra",{}).get("hashes"),"download_url":l.get("download")},sort_keys=True))
+                          if a.get("kind") == "folder":
+                              sub = f.get("relationships",{}).get("files",{}).get("links",{}).get("related",{}).get("href")
+                              if sub: pending.append(sub)
+                      next_page = folder.get("links",{}).get("next")
+                      if next_page: pending.append(next_page)
           PY
