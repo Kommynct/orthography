@@ -221,7 +221,8 @@ def legacy_canonical_skeleton_masks(mask: np.ndarray, cfg: dict) -> list[np.ndar
     return result
 
 
-def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarray, np.ndarray]]:
+def observer_skeleton_stages(mask: np.ndarray, cfg: dict,
+                             model_traces: list[dict] | None = None) -> list[tuple[np.ndarray, np.ndarray]]:
     """Native-size visibility, then medial axis, then topology-preserving straightening."""
     import skeleton_geometry
 
@@ -252,13 +253,17 @@ def observer_skeleton_stages(mask: np.ndarray, cfg: dict) -> list[tuple[np.ndarr
         model_error=cfg["description_max_error_native_px"]*magnification
         model_terminal_move=cfg["description_terminal_move_native_px"]*magnification
         terminal_error=cfg["description_terminal_ornament_error_native_px"]*magnification
+        trace={} if model_traces is not None else None
         skeleton,straight=skeleton_geometry.equivariant_thinning(
             occupied,tolerance,spur,terminal_dev,terminal_run,
             model_max_deviation=model_error,
             model_terminal_move=model_terminal_move,
             model_curve_cost=cfg["description_curve_cost"],
             model_error_weight=cfg["description_error_weight"],
-            model_terminal_tolerance=terminal_error)
+            model_terminal_tolerance=terminal_error,
+            model_trace=trace)
+        if model_traces is not None:
+            model_traces.append(trace)
         if not skeleton.any():
             raise InvalidGeometry("empty observer-scale skeleton")
         result.append((skeleton,straight))
