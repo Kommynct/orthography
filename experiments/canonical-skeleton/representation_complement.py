@@ -32,7 +32,8 @@ def choice(d,t):
     if d.ndim<1 or d.shape[-1]<2 or not np.isfinite(d).all() or (d<0).any() or not np.isfinite(t) or t<0:
         raise ValueError("invalid offered distances/temperature")
     if t==0:
-        tie=d==d.min(axis=-1,keepdims=True)
+        minimum=d.min(axis=-1,keepdims=True)
+        tie=np.abs(d-minimum)<=1e-12*np.maximum(1.,np.maximum(np.abs(d),np.abs(minimum)))
         return tie/tie.sum(axis=-1,keepdims=True)
     z=-d/t
     return np.exp(z-logsumexp(z,axis=-1,keepdims=True))
@@ -139,6 +140,10 @@ def summarize(e,counts,p,omissions):
         acc.observe(x,safe[k],omissions[k])
         rec=acc.reader[x.reader]
         rec["loss"]+=nll[k]+np.dot(counts[k],np.log(safe[k]))
+        rec["expected_wrong"]+=counts[k].sum()*(safe[k,correct[k]]-p[k,correct[k]])
+        for j,rival in enumerate(x.offered):
+            if rival!=x.target:
+                acc.expected[x.target,rival]+=counts[k].sum()*(p[k,j]-safe[k,j])
         if w[k]:
             rec["wrong_loss"]+=wrong_nll[k]+np.dot(counts[k]*other[k],np.log(safe[k]/(1-safe[k,correct[k]])))
     m=acc.summary()
