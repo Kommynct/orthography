@@ -102,7 +102,34 @@ def compute(dataset: dict, svg_bytes: dict[str, bytes], protocol: dict) -> dict:
         probabilities = observer.choice_probabilities(
             distances, beta=params["beta"], lapse=params["lapse"],
             bias_weight=0)
+        n = len(labels)
+        off_target = probabilities.copy()
+        np.fill_diagonal(off_target, 0.0)
+        wrong_probability = 1.0-np.diag(probabilities)
+        conditional_wrong = off_target / wrong_probability[:,None]
+        # The lapse mixture has an exactly uniform component of lapse / n
+        # in every response, and therefore nine uniform off-target cells.
+        # This tests whether rankings carry perceptual signal or merely
+        # order almost tied probabilities. It never fits to human answers.
+        uniform_wrong = (n-1)*params["lapse"]/n
+        uniform_fraction = uniform_wrong / wrong_probability
+        normalized_entropy = -np.sum(
+            np.where(conditional_wrong>0, conditional_wrong *
+                     np.log(np.maximum(conditional_wrong, 1.e-12)), 0.0),
+            axis=1) / math.log(n-1)
         outputs[str(side)] = {
+            "wrong_choice_selectivity": {
+                "max_conditional_wrong_share":round(float(conditional_wrong.max()),8),
+                "min_conditional_wrong_share":round(float(
+                    np.min(conditional_wrong[~np.eye(n,dtype=bool)])),8),
+                "uniform_lapse_fraction_of_wrong_mass_range":[
+                    round(float(uniform_fraction.min()),8),
+                    round(float(uniform_fraction.max()),8)],
+                "normalized_wrong_choice_entropy_range":[
+                    round(float(normalized_entropy.min()),8),
+                    round(float(normalized_entropy.max()),8)],
+                "uniform_wrong_floor_per_choice":round(float(params["lapse"]/n),8),
+            },
             "matrix_labels":list(labels),
             "distances":[[round(float(v),8) for v in row] for row in distances],
             "conditional_probabilities":[[round(float(v),8) for v in row] for row in probabilities],
@@ -169,7 +196,25 @@ def report(result: dict) -> str:
                  "---|---:"])
     for scale,count in result["top10_overlap_vs_128px"].items():
         rows.append(f"{scale} px | {count}/10")
+    select = result["geometry_only_by_pixel_size"]["128"]["wrong_choice_selectivity"]
     rows.extend([
+        "",
+        "## Diagnostic: are incorrect identities meaningfully differentiated?",
+        "",
+        f"Model largest rival fraction **conditional on an incorrect response**: "
+        f"{100*select['max_conditional_wrong_share']:.2f}%.",
+        f"Uniform lapse contributes **{100*select['uniform_lapse_fraction_of_wrong_mass_range'][0]:.2f}–"
+        f"{100*select['uniform_lapse_fraction_of_wrong_mass_range'][1]:.2f}%** of predicted wrong-choice mass.",
+        f"Wrong-rival normalized entropy across targets: "
+        f"{select['normalized_wrong_choice_entropy_range'][0]:.6f}–"
+        f"{select['normalized_wrong_choice_entropy_range'][1]:.6f} (1 = uniform).",
+        "A nearly flat confusion ranking cannot validate a model's worst-pair mechanism.",
+        "",
+        "The paper's pooled Figure 5 shows at least one regular-format row with",
+        "correct response ≈0.76 and a single wrong rival ≈0.12, so that rival",
+        "takes ≈50% of *its* observed errors. This descriptive mismatch does not",
+        "constitute exact-pixel, trial-level or prescored human evaluation:",
+        "the row's glyph mapping and varying presentation sizes remain unverified.",
         "",
         "Optical blur uses fixed pixel sigma 0.85/1.8/3.2, not retinal angular size.",
         "The Collins beta/lapse are transferred without human validation and are",
