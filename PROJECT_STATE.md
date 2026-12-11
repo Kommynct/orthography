@@ -12,6 +12,8 @@
 
 ## External blocker
 
-No new publicly verified **independent** unfamiliar visual-symbol family with authentic displayed pixels, complete multiway target→chosen human records and opportunities. Petrov & Popple (2007) Gabor-triplet eight-way study has four printed per-reader confusion matrices, 100 trials/target, but printed results already exposed and original raster files unverified; classify as development lead only. [Live audit](experiments/canonical-skeleton/ONLINE_EVIDENCE_AUDIT_20261211.md), [exposure ledger](history/DATA.md), [handoff](experiments/canonical-skeleton/HANDOFF.md).
+Authentic source-disjoint unfamiliar visual glyph pixels and full participant-level multiway target→chosen responses/opportunities remain unavailable. Frozen outcome-blind prescore before evaluation mandatory. Solver independently blocked. No protected reserve use, observer admission or synthesis.
 
-Find verified source first. Freeze versioned observer, geometric source hashes, full options and prescore predictions in Git **before opening new human outcomes**; score once including uncertainty, worst pairs and negative controls. Do not reinterpret failure as pass.
+## Intensive public acquisition check (2026-12-11)
+
+No independent qualifying raw human multiway glyph-choice archive verified despite source-side GitHub/code and academic/OSF search. Omniglot original glyphs + human 20-way study lack released individual choices; Turoman & Styles 56-script glyph files/choices are 2-AFC sound matching; BACS novel-script experiments use oral or yes/no responses. All statuses/provenance in [live audit](experiments/canonical-skeleton/ONLINE_EVIDENCE_AUDIT_20261211.md). Preserve observer/solver halt.
