@@ -64,4 +64,13 @@ jobs:
                               if sub: pending.append(sub)
                       next_page = folder.get("links",{}).get("next")
                       if next_page: pending.append(next_page)
+              children = get(f"https://api.osf.io/v2/nodes/{node}/children/")
+              for child in (children or {}).get("data", [])[:30]:
+                  ca = child.get("attributes",{})
+                  cid = child.get("id")
+                  print(json.dumps({"parent":node,"component_id":cid,"component_title":ca.get("title"),"public":ca.get("public")}))
+                  listing = get(f"https://api.osf.io/v2/nodes/{cid}/files/osfstorage/")
+                  for f in (listing or {}).get("data", [])[:100]:
+                      a=f.get("attributes",{}); l=f.get("links",{})
+                      print(json.dumps({"component":cid,"file_id":f.get("id"),"name":a.get("name"),"kind":a.get("kind"),"size":a.get("size"),"hashes":a.get("extra",{}).get("hashes"),"download_url":l.get("download")},sort_keys=True))
           PY
