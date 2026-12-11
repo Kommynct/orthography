@@ -1,0 +1,258 @@
+{
+  "status": "SOURCE_ONLY",
+  "protected_outcomes_read": false,
+  "clean_test_images_read": false,
+  "alphabet_synthesis_paused": true,
+  "independent_qualified": false,
+  "sources": {
+    "soft_digits": {
+      "revision": "565c85e74f1a5d44c4c89f2784d6d9c85d5582b5",
+      "sources": {
+        "README.md": {
+          "bytes": 5190,
+          "sha256": "4c2f6465e9787862cf3f7e68db2978ab87a714d2a02694a86348735970588d7c",
+          "git_blob_sha1": "dbe41f5eb107a9ec2917456e481cb4c26beec179"
+        },
+        "croissant.json": {
+          "bytes": 21456,
+          "sha256": "537b203013d798beab9ace3f0dc014ddf5f7a61e8c83fd5db265ab97f6d3d3f2",
+          "git_blob_sha1": "a7d675f00a4af336f2122bfa9c803ec4b61f914f"
+        },
+        "image_level.parquet": {
+          "bytes": 3481291,
+          "sha256": "af7ac3156dd87923e567b30f0e5690f719b32faa924c04761fd16735dcdc372d",
+          "git_blob_sha1": "f3b165ca0047591914dc92582dd0b0e20528984c"
+        }
+      },
+      "row_count": 5530,
+      "schema": "images: list<element: float>\n  child 0, element: float\nindices: int64\noriginal_labels: list<element: float>\n  child 0, element: float\nfile_name: string\nhuman_uncert_mean: double\npct_ann_unsure: double\nsoft_label: string\nsoft_label_argmax: int64\nsoft_label_yes_unc_equal: string\nsoft_label_yes_only: string\nsplit: string\nsource: string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1581",
+      "design_columns": [
+        "images",
+        "indices",
+        "original_labels",
+        "file_name",
+        "source",
+        "split"
+      ],
+      "outcome_values_interpreted": false,
+      "fit_admitted": false,
+      "original_mnist_split_lineage_verified": false,
+      "status": "DESIGN_PROJECTED",
+      "source_split_counts": [
+        {
+          "source": "mnist",
+          "split": "test",
+          "rows": 457
+        },
+        {
+          "source": "mnist",
+          "split": "train",
+          "rows": 2132
+        },
+        {
+          "source": "mnist",
+          "split": "val",
+          "rows": 457
+        },
+        {
+          "source": "mukhoti",
+          "split": "test",
+          "rows": 373
+        },
+        {
+          "source": "mukhoti",
+          "split": "train",
+          "rows": 1738
+        },
+        {
+          "source": "mukhoti",
+          "split": "val",
+          "rows": 373
+        }
+      ],
+      "source_index_ranges": {
+        "mnist": [
+          4,
+          69993
+        ],
+        "mukhoti": [
+          1,
+          11995
+        ]
+      },
+      "original_label_shapes": [
+        {
+          "source": "mnist",
+          "shape": "(10,)",
+          "rows": 3046
+        },
+        {
+          "source": "mukhoti",
+          "shape": "(10,)",
+          "rows": 2484
+        }
+      ],
+      "lineage_counts": [
+        {
+          "source": "mnist",
+          "status": "unique_exact_index_pixel_match",
+          "rows": 2407
+        },
+        {
+          "source": "mnist",
+          "status": "unverified_train_lineage",
+          "rows": 639
+        },
+        {
+          "source": "mukhoti",
+          "status": "excluded_unverified_source",
+          "rows": 2484
+        }
+      ],
+      "candidate_conventions": [
+        {
+          "encoding": "unit",
+          "index_offset": 0,
+          "rows": 2407
+        }
+      ],
+      "documented_count_discrepancy": {
+        "card": 7190,
+        "paper": 5530,
+        "actual": 5530
+      },
+      "individual_annotation_fields_present": []
+    },
+    "attentionmnist": {
+      "status": "ARCHIVE_PROJECTED",
+      "commit": "24e91c2f1abd679013e851a139063a842d50c033",
+      "sources": {
+        "Stimuli.zip": {
+          "bytes": 4368524,
+          "sha256": "a911ac521be1688ff86821def0e90a30700d724b2453c9aba3a98ee7062ae374",
+          "git_blob_sha1": "dc14193728a17274f88bffd8c3fe568f960bb89a"
+        },
+        "Data/mnist.json": {
+          "bytes": 2327010,
+          "sha256": "f328ca4e6dc47fb52ec04190b7db57290ea39f1553eea0c0467bfc1d7aa558ff",
+          "git_blob_sha1": "fb0b56e93c20f3f62bda2cf43da370dc802726e9"
+        },
+        "Data/emnist_uppercase.json": {
+          "bytes": 5939203,
+          "sha256": "ea71c8b436842a149d57bcd4c2d9b9f7fb34a96ede1794fa8a4741320b2a8ad5",
+          "git_blob_sha1": "83a50fd10edba8e0251db76407643191d07d6d31"
+        },
+        "Data/emnist_lowercase.json": {
+          "bytes": 5788873,
+          "sha256": "02e4bc13851efb1c7cebeb14ffdfb97a97fda52b23ddfcda70584cf08df0fa71",
+          "git_blob_sha1": "6c3120d5edc1c7d480a08ec8663b44c70c31ed2c"
+        }
+      },
+      "archive_counts": {
+        "appledouble": 935,
+        "ds_store": 1,
+        "decoded_image": 930
+      },
+      "image_geometry": [
+        {
+          "group": "EMNIST_LOWERCASE",
+          "width": 27,
+          "height": 25,
+          "mode": "L",
+          "format": "JPEG",
+          "count": 390
+        },
+        {
+          "group": "EMNIST_UPPERCASE",
+          "width": 27,
+          "height": 25,
+          "mode": "L",
+          "format": "JPEG",
+          "count": 390
+        },
+        {
+          "group": "MNIST",
+          "width": 27,
+          "height": 25,
+          "mode": "L",
+          "format": "JPEG",
+          "count": 150
+        }
+      ],
+      "unrecognized_images": [],
+      "unmapped_image_directories": {},
+      "native_mnist_pixel_match": {
+        "unverified": 150
+      },
+      "datasets": {
+        "MNIST": {
+          "sequences": 1736,
+          "distinct_stimuli": 150,
+          "counts": {
+            "exact_stem_join": 1736,
+            "twelve_glimpses": 1736,
+            "invalid_coordinate": 20832
+          },
+          "row_schema": {
+            "Data|Label|Stimuli": 1736
+          },
+          "episode_schema": {
+            "Class|Duration (seconds)|x-coordinate|y-coordinate": 20832
+          },
+          "response_types_only": {
+            "str": 20832
+          },
+          "coordinate_ranges": null
+        },
+        "EMNIST_UPPERCASE": {
+          "sequences": 4431,
+          "distinct_stimuli": 390,
+          "counts": {
+            "exact_stem_join": 4431,
+            "twelve_glimpses": 4431,
+            "invalid_coordinate": 53172
+          },
+          "row_schema": {
+            "Data|Label|Stimuli": 4431
+          },
+          "episode_schema": {
+            "Class|Duration (seconds)|x-coordinate|y-coordinate": 53172
+          },
+          "response_types_only": {
+            "str": 53172
+          },
+          "coordinate_ranges": null
+        },
+        "EMNIST_LOWERCASE": {
+          "sequences": 4315,
+          "distinct_stimuli": 390,
+          "counts": {
+            "exact_stem_join": 4315,
+            "twelve_glimpses": 4315,
+            "invalid_coordinate": 51780
+          },
+          "row_schema": {
+            "Data|Label|Stimuli": 4315
+          },
+          "episode_schema": {
+            "Class|Duration (seconds)|x-coordinate|y-coordinate": 51780
+          },
+          "response_types_only": {
+            "str": 51780
+          },
+          "coordinate_ranges": null
+        }
+      },
+      "outcome_values_interpreted": false,
+      "reader_id_verified": false,
+      "fit_admitted": false,
+      "clean_test_images_read": false
+    }
+  },
+  "mnist_train_source": {
+    "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+    "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+    "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "bytes": 9912422
+  }
+}
