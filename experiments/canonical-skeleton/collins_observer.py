@@ -133,20 +133,30 @@ def physical_spec(label: str) -> tuple[float, float]:
     return ANGLES[int(label[1])-1], RADII[int(label[3])-1]
 
 
-def image_mask(label: str, side: int = 128, supersample: int = 4) -> np.ndarray:
-    """Hypothetical centered diametric line; physical ratios retained, pixels NOT sourced."""
+def image_mask(label: str, side: int = 128, supersample: int = 4, *,
+               stroke_cm: float = SCHEMATIC_STROKE_CM,
+               line_shift_cm: float = 0.0,
+               magnification: float = 1.0) -> np.ndarray:
+    """Hypothetical circle and line; reconstruction nuisances are not sourced pixels."""
+    if not (0 < stroke_cm <= 1.5 and -1 <= line_shift_cm <= 1
+            and 0.5 <= magnification <= 1.5):
+        raise ValueError("invalid reconstruction geometry")
     angle, radius = physical_spec(label)
-    unit = side * supersample / 10.5  # cm, generous fixed canvas
+    unit = side * supersample * magnification / 10.5
     center = side * supersample * 0.5
     rad = math.radians(angle)
     dx, dy = math.cos(rad) * LINE_CM * unit / 2, math.sin(rad) * LINE_CM * unit / 2
+    # Signed perpendicular displacement of the full line, not symbol-specific.
+    shift_x = math.sin(rad) * line_shift_cm * unit
+    shift_y = math.cos(rad) * line_shift_cm * unit
     r = radius * unit
-    width = max(1, round(SCHEMATIC_STROKE_CM * unit))
+    width = max(1, round(stroke_cm * unit))
     bitmap = Image.new("L", (side * supersample, side * supersample), 0)
     draw = ImageDraw.Draw(bitmap)
     draw.ellipse((center-r, center-r, center+r, center+r),
                  outline=255, width=width)
-    draw.line((center-dx, center+dy, center+dx, center-dy),
+    draw.line((center-dx+shift_x, center+dy+shift_y,
+               center+dx+shift_x, center-dy+shift_y),
               fill=255, width=width)
     return np.asarray(bitmap.resize((side, side), Image.Resampling.LANCZOS),
                       dtype=np.float32) / 255.0
@@ -591,13 +601,15 @@ def write_outputs(out: Path, request: dict) -> dict:
     out.mkdir(parents=True,exist_ok=False)
     write_figure(out)
     write_predictions(out / "predictions.csv",counts,predictions)
+    import collins_sensitivity
+    collins_sensitivity.write_outputs(out, counts, report)
     (out/"report.json").write_text(json.dumps({
         "schema":1,"source_counts":summary, **report,
     },indent=2,sort_keys=True)+"\n")
     (out/"REPORT.md").write_text(markdown_report(summary,report))
     files=[p for p in sorted(out.iterdir()) if p.is_file()]
-    if len(files)>6 or sum(p.stat().st_size for p in files)>2500000:
-        raise ValueError("Collins development archive exceeded bounded 6-file/2.5MB limit")
+    if len(files)>9 or sum(p.stat().st_size for p in files)>2500000:
+        raise ValueError("Collins development archive exceeded bounded 9-file/2.5MB limit")
     manifest={
         "schema":1,"request":request,
         "run_commit":git("rev-parse","HEAD"),
