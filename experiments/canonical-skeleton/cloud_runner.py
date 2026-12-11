@@ -305,7 +305,8 @@ def main(argv: list[str] | None = None) -> int:
     (output/"summary.json").write_text(json.dumps({
         "schema":1,"id":request["id"],"kind":request["kind"],
         "status":status,"human_validated":False,
-        "accepted_changes":sum(len(step.get("labels",[step["label"]]))\n                               for step in result["accepted_steps"]),
+        "accepted_changes":sum(len(step.get("labels",[step["label"]]))
+                               for step in result["accepted_steps"]),
         "initial":result.get("original"),"final":result.get("final"),
         "review_pair_changes":result.get("review_pair_changes"),
         "chosen_focus_pairs":[s.get("focus_pair") for s in result["accepted_steps"]],
