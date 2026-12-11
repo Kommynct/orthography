@@ -1,0 +1,219 @@
+{
+  "status": "HUMAN_AMBIGUITY_SOURCE_ONLY",
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "alphabet_synthesis_paused": true,
+  "sources": {
+    "attentionmnist": {
+      "status": "FAILED",
+      "exception_type": "UnidentifiedImageError",
+      "detail": "cannot identify image file <_io.BytesIO object at 0x7f451ebea2f0>"
+    },
+    "soft_digits": {
+      "status": "verified_source_preflight",
+      "repository": "majapavlo/image-level-soft-label-digits",
+      "revision": "565c85e74f1a5d44c4c89f2784d6d9c85d5582b5",
+      "metadata_sha256": "5d6566b08a021822c7ae77feef5f08e8bb3a0605bf769ded8c30ce7a92c81f3d",
+      "tree_sha256": "fdef4b3192dab2be53ccb009460b325bd649e0af2757188d52664d08549f811b",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2504,
+          "git_oid": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+          "lfs": {},
+          "status": "metadata_only"
+        },
+        {
+          "path": "README.md",
+          "bytes": 5190,
+          "git_oid": "dbe41f5eb107a9ec2917456e481cb4c26beec179",
+          "lfs": {},
+          "hashes": {
+            "bytes": 5190,
+            "sha256": "4c2f6465e9787862cf3f7e68db2978ab87a714d2a02694a86348735970588d7c",
+            "git_blob_sha1": "dbe41f5eb107a9ec2917456e481cb4c26beec179"
+          },
+          "status": "bytes_verified",
+          "documentation_markers": {
+            "original_labels": true,
+            "indices": true,
+            "mnist": true,
+            "mukhoti": true,
+            "unsure": true,
+            "yes_no": false,
+            "split": true,
+            "license": true
+          }
+        },
+        {
+          "path": "croissant.json",
+          "bytes": 21456,
+          "git_oid": "a7d675f00a4af336f2122bfa9c803ec4b61f914f",
+          "lfs": {},
+          "hashes": {
+            "bytes": 21456,
+            "sha256": "537b203013d798beab9ace3f0dc014ddf5f7a61e8c83fd5db265ab97f6d3d3f2",
+            "git_blob_sha1": "a7d675f00a4af336f2122bfa9c803ec4b61f914f"
+          },
+          "status": "bytes_verified"
+        },
+        {
+          "path": "image_level.parquet",
+          "bytes": 3481291,
+          "git_oid": "af2201c8d419a0bd136a74720a946a6005fdb215",
+          "lfs": {
+            "oid": "af7ac3156dd87923e567b30f0e5690f719b32faa924c04761fd16735dcdc372d",
+            "size": 3481291
+          },
+          "hashes": {
+            "bytes": 3481291,
+            "sha256": "af7ac3156dd87923e567b30f0e5690f719b32faa924c04761fd16735dcdc372d",
+            "git_blob_sha1": "f3b165ca0047591914dc92582dd0b0e20528984c"
+          },
+          "status": "bytes_verified",
+          "parquet_magic_verified": true
+        }
+      ],
+      "fit_admitted": false,
+      "original_mnist_split_lineage_verified": false,
+      "outcome_values_interpreted": false,
+      "card_metadata": {
+        "license": "cc-by-sa-4.0"
+      }
+    },
+    "yeon_rahnev": {
+      "status": "verified_source_preflight",
+      "modeling_files": [
+        {
+          "download_id": "7apk3",
+          "provenance": {
+            "bytes": 1608,
+            "sha256": "9c63bf6483baeca2a9078080fa4c3933801d71df58ec19d3ca1af6199a8a8818"
+          },
+          "mat_headers": [
+            {
+              "name": "data",
+              "shape": [
+                1,
+                1
+              ],
+              "mat_type": "struct"
+            }
+          ]
+        },
+        {
+          "download_id": "dc7m3",
+          "provenance": {
+            "bytes": 231008,
+            "sha256": "a3b55b50e6ba2acce974af6ad5dda3880f772261039d2a8a4f99c4b21c174ab0"
+          },
+          "mat_headers": [
+            {
+              "name": "data",
+              "shape": [
+                1,
+                1
+              ],
+              "mat_type": "struct"
+            }
+          ]
+        },
+        {
+          "download_id": "sdr43",
+          "provenance": {
+            "bytes": 1901,
+            "sha256": "3ddcb8dfbe9c3d1098ac172a107a5ccbdc9851b25e45ea1ff54f192479ffbc86"
+          },
+          "mat_headers": [
+            {
+              "name": "data",
+              "shape": [
+                1,
+                1
+              ],
+              "mat_type": "struct"
+            }
+          ]
+        },
+        {
+          "download_id": "z84xs",
+          "provenance": {
+            "bytes": 1281,
+            "sha256": "c53948e8798da511384b9c490526a613f6c011ee967c8f569adc936edb1793c5"
+          },
+          "mat_headers": [
+            {
+              "name": "data",
+              "shape": [
+                1,
+                1
+              ],
+              "mat_type": "struct"
+            }
+          ]
+        }
+      ],
+      "raw_file_count": 10,
+      "raw_sources": [
+        {
+          "bytes": 34068,
+          "sha256": "b1a671ef28cfef4828ad0445dc0dff8b564552886e1b46f40732610d63b212e3"
+        },
+        {
+          "bytes": 32360,
+          "sha256": "41bd066d6c449a27f0d88baf5fce7009f45564d560a1bbd5c2923d978e814934"
+        },
+        {
+          "bytes": 32121,
+          "sha256": "1632eeb23505da033789f91bac4313b3fe124963035482ae868539235549aad8"
+        },
+        {
+          "bytes": 32440,
+          "sha256": "8dabcad2529fc03906970b40ab33fcbc5898e68ddc99ec59edf08f1a10e00fb7"
+        },
+        {
+          "bytes": 31954,
+          "sha256": "8ff1569884706d257f8250a4f9929b91f9daa62b98a56fc8d1e29c25b5972704"
+        },
+        {
+          "bytes": 31337,
+          "sha256": "fff0ba5c05fd84eb572bd4f5340faeabc5d24125328ed8d00e3ea64bded1cf90"
+        },
+        {
+          "bytes": 35126,
+          "sha256": "c6196e5a45773fa7b8aee1d585d6f9267ab8c3d8ee6e449060914d7e00ad829f"
+        },
+        {
+          "bytes": 34046,
+          "sha256": "8b767c3ea1404324eb762ff33f6a18775c76411a6b42a1e7ac39bf7a43ae91f8"
+        },
+        {
+          "bytes": 32650,
+          "sha256": "5d8a018435336e1492287d23bc19c921573a660ce9a1152686b26fb140c1a20c"
+        },
+        {
+          "bytes": 31175,
+          "sha256": "1a29236af5d76a989cce0c20b26c5bde49c0957fdad0cd2648958afa73e4ed33"
+        }
+      ],
+      "raw_schema_groups": [
+        {
+          "schema": [
+            {
+              "mat_type": "struct",
+              "name": "p",
+              "shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "count": 10
+        }
+      ],
+      "outcome_values_interpreted": false,
+      "schedule_verified": false,
+      "fit_admitted": false
+    }
+  }
+}

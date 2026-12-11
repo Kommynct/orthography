@@ -1,0 +1,1886 @@
+{
+  "status": "RTNET_RESOLUTION_DEVELOPMENT_ONLY",
+  "sources": {
+    "behavior": {
+      "bytes": 4070306,
+      "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+    },
+    "images": {
+      "bytes": 56891868,
+      "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+    },
+    "codebook": {
+      "bytes": 14160,
+      "sha256": "02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b"
+    },
+    "train_images": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+      "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+      "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "bytes": 9912422
+    },
+    "train_labels": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+      "md5": "d53e105ee54ea40749a09fcbcd1e9432",
+      "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "bytes": 28881
+    }
+  },
+  "protected_outcomes_read": false,
+  "clean_test_images_read": false,
+  "alphabet_synthesis_paused": true,
+  "independent_qualified": false,
+  "recovery": {
+    "true_gate_easy": 0.3318122278318339,
+    "true_gate_difficult": 0.5986876601124521,
+    "true_rho": 0.598687660112452,
+    "fit": {
+      "mode": "resolution_shared",
+      "scales": [
+        18.458004141875872,
+        11.506036546081965
+      ],
+      "parameters": [
+        0.6047784258688909,
+        -0.19857089138346495,
+        0.10784801380837518,
+        -2.4704106874874454,
+        -0.013576041041621002,
+        -0.008205168619105427,
+        0.009820515571873405,
+        -0.0323135491757772,
+        0.011384495535576073,
+        -0.029052366434577717,
+        -0.016067602486030966,
+        -0.7694312566881376,
+        1.1165134080546169,
+        0.39575212115218483
+      ],
+      "train_pair_nll": 2.8855593726761275,
+      "train_pairs": 28800,
+      "converged_starts": 2,
+      "fisher_eigenvalues": [
+        0.00031334352091264895,
+        0.0036534046579846176,
+        0.018957284143648483,
+        0.021304861744647415,
+        0.09306564202199909,
+        0.11341729266547272,
+        0.11740894174235982,
+        0.12801124980782036,
+        0.13519558132385529,
+        0.1422227620489005,
+        0.15684558706166912,
+        0.17164053923882908,
+        0.20230969877491722,
+        1.2980529320476384
+      ],
+      "boundary": false,
+      "response_bias": [
+        -0.02189153350366247,
+        -0.002692112139268288,
+        -0.002242584636312798,
+        -0.0202818313777519,
+        0.024350630861411197,
+        -0.017022576180420596,
+        0.02475014109360357,
+        0.015029865882401277
+      ],
+      "gate_easy": 0.3166021497027942,
+      "gate_difficult": 0.5859098298524056,
+      "rho": 0.5976666350807822
+    },
+    "marginal_rmse": 0.0022667643129558406,
+    "joint_rmse": 0.0006966829171999935,
+    "identical_state_negative_max_delta": 3.3306690738754696e-16
+  },
+  "cohorts": {
+    "published_zero_exclusions": {
+      "pairs": 28800,
+      "folds": 25,
+      "lead_criteria": {
+        "full_nll": false,
+        "wrong_nll": false,
+        "brier": false,
+        "severe_recall": true,
+        "worst_pair": true,
+        "max_pair": true,
+        "below_uniform_wrong": true,
+        "joint_vs_deformation_independent": false,
+        "joint_vs_deformation_exchangeable": false,
+        "joint_vs_resolution_independent": true,
+        "joint_vs_resolution_exchangeable": false,
+        "multiscale_ridge/factorial_full": true,
+        "multiscale_ridge/factorial_wrong": true,
+        "multiscale_ridge/factorial_brier": true,
+        "multiscale_ridge/factorial_recall": true,
+        "multiscale_ridge/factorial_worst": true,
+        "multiscale_ridge/factorial_max": true,
+        "multiscale_centroid/factorial_full": true,
+        "multiscale_centroid/factorial_wrong": true,
+        "multiscale_centroid/factorial_brier": true,
+        "multiscale_centroid/factorial_recall": true,
+        "multiscale_centroid/factorial_worst": true,
+        "multiscale_centroid/factorial_max": true
+      },
+      "development_success": false,
+      "inclusion": {
+        "archive_readers": 64,
+        "speed_instruction_exclusions": 2,
+        "accuracy_exclusions": 0,
+        "literal_accuracy_violations_after_speed": 3,
+        "accuracy_policy": "published_zero_exclusions",
+        "confidence_floor_exclusions": 0,
+        "confidence_ceiling_exclusions": 2,
+        "included_readers": 60,
+        "included_trials": 57600
+      },
+      "models": {
+        "deformation_independent": {
+          "full_nll": 1.1097757071871905,
+          "wrong_nll": 1.8069177058747898,
+          "brier": 0.473134470298595,
+          "pair_nll": 2.219551414374381,
+          "pair_brier": 0.652566437568359,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.33976601798508343,
+          "top10_recall": 0.4,
+          "top10_error_coverage": 0.23768336158027,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 366.8954404023723,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.05095770005588504,
+            "abs_error": 0.11112563327744829
+          },
+          "max_pair_abs_error": 0.11112563327744829,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.523503207008609,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.04633815334001352
+          },
+          "predicted_joint_agreement": 0.523503207008609,
+          "predicted_joint_same_wrong": 0.04633815334001352,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.020720882802122868
+        },
+        "fine_independent": {
+          "full_nll": 1.1360591203052968,
+          "wrong_nll": 1.8393425426665313,
+          "brier": 0.4852954305892535,
+          "pair_nll": 2.2721182406105935,
+          "pair_brier": 0.6611653565282114,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.35794860524825267,
+          "top10_recall": 0.4,
+          "top10_error_coverage": 0.23855999064928993,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 439.42805915893337,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.06103167488318519,
+            "abs_error": 0.10105165845014813
+          },
+          "max_pair_abs_error": 0.10105165845014813,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.5190404954321446,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.053825506608125455
+          },
+          "predicted_joint_agreement": 0.5190404954321446,
+          "predicted_joint_same_wrong": 0.053825506608125455,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.022751139075097383,
+                0.029760185610764083
+              ],
+              "wrong_nll_delta_ci": [
+                0.023293215886805236,
+                0.041887767533343535
+              ],
+              "brier_delta_ci": [
+                0.010608069416817604,
+                0.013596079480493345
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.009580083001198522,
+                0.04115886642514021
+              ],
+              "wrong_nll_delta_ci": [
+                0.010480839860416005,
+                0.05798367491065038
+              ],
+              "brier_delta_ci": [
+                0.0027115162928991964,
+                0.020488257058458432
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.009293006866136964,
+                0.04158064005339881
+              ],
+              "wrong_nll_delta_ci": [
+                0.007677317853197294,
+                0.060253996059300215
+              ],
+              "brier_delta_ci": [
+                0.00251173131358053,
+                0.020773218390534736
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.045502278150194794,
+                0.05952037122152818
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.019160166002397044,
+                0.08231773285028042
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.018586013732273934,
+                0.08316128010679763
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.029079274393294684
+        },
+        "coarse_independent": {
+          "full_nll": 1.242075452325713,
+          "wrong_nll": 1.9132160778444876,
+          "brier": 0.5398350837105576,
+          "pair_nll": 2.484150904651426,
+          "pair_brier": 0.711913042059806,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.43345270404022457,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.249956168546549,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 515.3477108214856,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.07157607094742856,
+            "abs_error": 0.09050726238590477
+          },
+          "max_pair_abs_error": 0.09050726238590477,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.46386549722780607,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.07962106896903776
+          },
+          "predicted_joint_agreement": 0.46386549722780607,
+          "predicted_joint_same_wrong": 0.07962106896903776,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.12119894815939895,
+                0.14285602018174395
+              ],
+              "wrong_nll_delta_ci": [
+                0.09461238837446542,
+                0.11847225130914381
+              ],
+              "brier_delta_ci": [
+                0.06123926608727094,
+                0.07174264824849926
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.10764132643740087,
+                0.16127442322774316
+              ],
+              "wrong_nll_delta_ci": [
+                0.07667339002017533,
+                0.1367510138436542
+              ],
+              "brier_delta_ci": [
+                0.05304960782553908,
+                0.08125585485988511
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.10382140789913583,
+                0.16416906625988992
+              ],
+              "wrong_nll_delta_ci": [
+                0.0749403820720263,
+                0.14095237207182937
+              ],
+              "brier_delta_ci": [
+                0.05180120337917959,
+                0.08203599927430724
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.24239789631879788,
+                0.2857120403634879
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.21528265287480178,
+                0.3225488464554862
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.20764281579827165,
+                0.32833813251977984
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.040083577767084794
+        },
+        "deformation_exchangeable": {
+          "full_nll": 1.1096688224330624,
+          "wrong_nll": 1.8058274021457255,
+          "brier": 0.4730739651794235,
+          "pair_nll": 2.158516998503976,
+          "pair_brier": 0.6452920641364133,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.3442107599848051,
+          "top10_recall": 0.4,
+          "top10_error_coverage": 0.2384431067734206,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 361.6294230206436,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.05022630875286717,
+            "abs_error": 0.11185702458046616
+          },
+          "max_pair_abs_error": 0.11185702458046616,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.5172026988900792,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.04630328306116054
+          },
+          "predicted_joint_agreement": 0.6187100384150517,
+          "predicted_joint_same_wrong": 0.10894378048773196,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.0010944733424029462,
+                0.0007481852442247004
+              ],
+              "wrong_nll_delta_ci": [
+                -0.002687227174384132,
+                0.0005183303556149729
+              ],
+              "brier_delta_ci": [
+                -0.00031079381295034085,
+                0.00015661483462192516
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.0008649136919038733,
+                0.0007211002765191412
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0023723085070408343,
+                0.00039234125080337984
+              ],
+              "brier_delta_ci": [
+                -0.000423479046595496,
+                0.00031282910755800025
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.0013371778230957686,
+                0.0010292634353458265
+              ],
+              "wrong_nll_delta_ci": [
+                -0.003333004241133293,
+                0.0011454779404739752
+              ],
+              "brier_delta_ci": [
+                -0.00048284447827763263,
+                0.0003789072411084319
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.07061696016448148,
+                -0.051930425156263046
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.0718965046487948,
+                -0.05097026438481874
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.07627212257534802,
+                -0.047243700568494695
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.017305128370860463,
+          "mean_rho": 0.21016058449215305
+        },
+        "resolution_independent": {
+          "full_nll": 1.13199575002461,
+          "wrong_nll": 1.8350263133194384,
+          "brier": 0.4843856475628097,
+          "pair_nll": 2.26399150004922,
+          "pair_brier": 0.6604469701613604,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.35709296833178983,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.25860557536087897,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 457.75074672618473,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.06357649260085899,
+            "abs_error": 0.09850684073247434
+          },
+          "max_pair_abs_error": 0.09850684073247434,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.5194599747554173,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.05400738238443375
+          },
+          "predicted_joint_agreement": 0.5194599747554173,
+          "predicted_joint_same_wrong": 0.05400738238443375,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.01862571987238172,
+                0.02573366157670595
+              ],
+              "wrong_nll_delta_ci": [
+                0.01987152306179572,
+                0.03692417887808202
+              ],
+              "brier_delta_ci": [
+                0.009683689530007878,
+                0.012738740838625194
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.006389609882069524,
+                0.037592360656599946
+              ],
+              "wrong_nll_delta_ci": [
+                0.006957516383875073,
+                0.052861134190317405
+              ],
+              "brier_delta_ci": [
+                0.002084137968937576,
+                0.019195294213183826
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.005762920435037901,
+                0.03785475460545022
+              ],
+              "wrong_nll_delta_ci": [
+                0.0048793492964291675,
+                0.05341981209176796
+              ],
+              "brier_delta_ci": [
+                0.002060717670657531,
+                0.01935140412837202
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.03725143974476342,
+                0.05146732315341189
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.012779219764139055,
+                0.07518472131319989
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.011525840870075806,
+                0.07570950921090044
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.0012839704838773986,
+          "mean_gate_easy": 0.1340793190778109,
+          "mean_gate_difficult": 0.11989066585437363
+        },
+        "resolution_shared": {
+          "full_nll": 1.1319091330387892,
+          "wrong_nll": 1.8367647866670131,
+          "brier": 0.48434971891727796,
+          "pair_nll": 2.2511564577964425,
+          "pair_brier": 0.6585782359491928,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.35612818065618645,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.25860557536087897,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 467.3421824505902,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.06490863645147087,
+            "abs_error": 0.09717469688186246
+          },
+          "max_pair_abs_error": 0.09717469688186246,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.5208402133576996,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.054277684105450384
+          },
+          "predicted_joint_agreement": 0.531314744371895,
+          "predicted_joint_same_wrong": 0.05897597522279322,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.01850493073237007,
+                0.02569617625806849
+              ],
+              "wrong_nll_delta_ci": [
+                0.021591725480015627,
+                0.03840995219165892
+              ],
+              "brier_delta_ci": [
+                0.00960941333022892,
+                0.012676752553018254
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.006225922790601324,
+                0.037757149727908876
+              ],
+              "wrong_nll_delta_ci": [
+                0.008054727080763572,
+                0.05474483668387502
+              ],
+              "brier_delta_ci": [
+                0.0020394424073962377,
+                0.018974461107769486
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.005684126152079669,
+                0.03791034021718509
+              ],
+              "wrong_nll_delta_ci": [
+                0.007041678636589759,
+                0.0553162957198796
+              ],
+              "brier_delta_ci": [
+                0.0021096893930946845,
+                0.01923077520111502
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.02416870361714589,
+                0.03888073918566794
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.00010293773414696994,
+                0.06296753459552162
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.0019742392377364256,
+                0.06375758282580567
+              ]
+            }
+          },
+          "boundary_fits": 25,
+          "min_fisher_eigenvalue": 1.2735130580291405e-11,
+          "mean_gate_easy": 0.1711327264572662,
+          "mean_gate_difficult": 0.1687964754656183,
+          "mean_rho": 0.9999546021312976
+        },
+        "resolution_exchangeable": {
+          "full_nll": 1.1319187613025938,
+          "wrong_nll": 1.8340254091879076,
+          "brier": 0.48411946143979545,
+          "pair_nll": 2.1931548598879154,
+          "pair_brier": 0.6524296949775725,
+          "observed_error": 0.2970659722222222,
+          "predicted_error": 0.36169463170523436,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.26164455613348137,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 7200,
+            "observed_count": 1167,
+            "expected_count": 450.8560136275224,
+            "observed_risk": 0.16208333333333333,
+            "predicted_risk": 0.06261889078160032,
+            "abs_error": 0.099464442551733
+          },
+          "max_pair_abs_error": 0.099464442551733,
+          "repeat": {
+            "pairs": 28800,
+            "observed_agreement": 0.6410416666666666,
+            "predicted_independent_agreement": 0.5124526852910252,
+            "observed_same_wrong": 0.07131944444444445,
+            "predicted_independent_same_wrong": 0.05374536948277361
+          },
+          "predicted_joint_agreement": 0.6230120970903489,
+          "predicted_joint_same_wrong": 0.12357907974051022,
+          "response_order_marginals": {
+            "first": [
+              0.10395833333333333,
+              0.13371527777777778,
+              0.128125,
+              0.12114583333333333,
+              0.11881944444444445,
+              0.1304861111111111,
+              0.13826388888888888,
+              0.1254861111111111
+            ],
+            "second": [
+              0.08392361111111112,
+              0.13305555555555557,
+              0.13802083333333334,
+              0.11996527777777778,
+              0.11430555555555555,
+              0.12482638888888889,
+              0.1463888888888889,
+              0.13951388888888888
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.0180424296659405,
+                0.026134238281864598
+              ],
+              "wrong_nll_delta_ci": [
+                0.01821125371330565,
+                0.03650146487987803
+              ],
+              "brier_delta_ci": [
+                0.009241134836508324,
+                0.012545783409141895
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.005953511614278877,
+                0.03713336022153534
+              ],
+              "wrong_nll_delta_ci": [
+                0.0059843175627130275,
+                0.05191679092969642
+              ],
+              "brier_delta_ci": [
+                0.0017708856359801954,
+                0.01897198567467018
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.005234417273940842,
+                0.037760971819442934
+              ],
+              "wrong_nll_delta_ci": [
+                0.003921959331390378,
+                0.052107200933766425
+              ],
+              "brier_delta_ci": [
+                0.0015621842983577266,
+                0.01917551096848092
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.038274516558066386,
+                -0.014780289425160815
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.05413483629703126,
+                0.0007469111246856619
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.05716532560940546,
+                0.0043220286284828555
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.0009700937741206853,
+          "mean_gate_easy": 0.12052631616001336,
+          "mean_gate_difficult": 0.11504398673168746,
+          "mean_rho": 0.22665399812472464
+        }
+      }
+    },
+    "literal_preregistered_thresholds": {
+      "pairs": 27360,
+      "folds": 25,
+      "lead_criteria": {
+        "full_nll": false,
+        "wrong_nll": false,
+        "brier": false,
+        "severe_recall": true,
+        "worst_pair": true,
+        "max_pair": true,
+        "below_uniform_wrong": true,
+        "joint_vs_deformation_independent": false,
+        "joint_vs_deformation_exchangeable": false,
+        "joint_vs_resolution_independent": true,
+        "joint_vs_resolution_exchangeable": false,
+        "multiscale_ridge/factorial_full": true,
+        "multiscale_ridge/factorial_wrong": true,
+        "multiscale_ridge/factorial_brier": true,
+        "multiscale_ridge/factorial_recall": true,
+        "multiscale_ridge/factorial_worst": true,
+        "multiscale_ridge/factorial_max": true,
+        "multiscale_centroid/factorial_full": true,
+        "multiscale_centroid/factorial_wrong": true,
+        "multiscale_centroid/factorial_brier": true,
+        "multiscale_centroid/factorial_recall": true,
+        "multiscale_centroid/factorial_worst": true,
+        "multiscale_centroid/factorial_max": true
+      },
+      "development_success": false,
+      "inclusion": {
+        "archive_readers": 64,
+        "speed_instruction_exclusions": 2,
+        "accuracy_exclusions": 3,
+        "literal_accuracy_violations_after_speed": 3,
+        "accuracy_policy": "literal_preregistered_thresholds",
+        "confidence_floor_exclusions": 0,
+        "confidence_ceiling_exclusions": 2,
+        "included_readers": 57,
+        "included_trials": 54720
+      },
+      "models": {
+        "deformation_independent": {
+          "full_nll": 1.0735072241961745,
+          "wrong_nll": 1.79644307045098,
+          "brier": 0.45708172577559897,
+          "pair_nll": 2.147014448392349,
+          "pair_brier": 0.6362640488529128,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.3282294996325569,
+          "top10_recall": 0.4,
+          "top10_error_coverage": 0.2429403854773644,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 315.2072992746657,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.0460829384904482,
+            "abs_error": 0.10771823110019507
+          },
+          "max_pair_abs_error": 0.10771823110019507,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5395339894897869,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.04600529458128005
+          },
+          "predicted_joint_agreement": 0.5395339894897869,
+          "predicted_joint_same_wrong": 0.04600529458128005,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.021291000378061982
+        },
+        "fine_independent": {
+          "full_nll": 1.1004010109908384,
+          "wrong_nll": 1.8302755816451493,
+          "brier": 0.4696228776851444,
+          "pair_nll": 2.2008020219816773,
+          "pair_brier": 0.645292133069785,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.3472525584670793,
+          "top10_recall": 0.4,
+          "top10_error_coverage": 0.2485112377537299,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 387.1219462745957,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.05659677577113972,
+            "abs_error": 0.09720439381950355
+          },
+          "max_pair_abs_error": 0.09720439381950355,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.534250902111284,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.053866587940328135
+          },
+          "predicted_joint_agreement": 0.534250902111284,
+          "predicted_joint_same_wrong": 0.053866587940328135,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.02327182205738511,
+                0.030254182600960505
+              ],
+              "wrong_nll_delta_ci": [
+                0.02460445393994767,
+                0.04259463761481339
+              ],
+              "brier_delta_ci": [
+                0.011010340288651024,
+                0.014129449074266246
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.011045357258645486,
+                0.04276485498955774
+              ],
+              "wrong_nll_delta_ci": [
+                0.010181464520526986,
+                0.05906792513376969
+              ],
+              "brier_delta_ci": [
+                0.0032442077397259327,
+                0.021477328441716126
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.010825601818510002,
+                0.043739859593089854
+              ],
+              "wrong_nll_delta_ci": [
+                0.007872810129917165,
+                0.061453446370833734
+              ],
+              "brier_delta_ci": [
+                0.0030749670360717437,
+                0.022292256289848426
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.046543644114770216,
+                0.060508365201921
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.02209071451729098,
+                0.08552970997911545
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.02165120363702001,
+                0.08747971918617975
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.03032520241627524
+        },
+        "coarse_independent": {
+          "full_nll": 1.2110131057339852,
+          "wrong_nll": 1.9111475144243826,
+          "brier": 0.5264928870402218,
+          "pair_nll": 2.4220262114679705,
+          "pair_brier": 0.6984801829140328,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.42431997760988116,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.2527374015495934,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 455.7903356562009,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.06663601398482469,
+            "abs_error": 0.08716515560581858
+          },
+          "max_pair_abs_error": 0.08716515560581858,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.4768658260598209,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.08017643601393619
+          },
+          "predicted_joint_agreement": 0.4768658260598209,
+          "predicted_joint_same_wrong": 0.08017643601393619,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.1284511122282663,
+                0.14636431149120976
+              ],
+              "wrong_nll_delta_ci": [
+                0.10368406948019718,
+                0.12710504081329985
+              ],
+              "brier_delta_ci": [
+                0.06504230364710106,
+                0.07407221851931413
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.10660852537380111,
+                0.166781195248258
+              ],
+              "wrong_nll_delta_ci": [
+                0.08377113622671752,
+                0.14687333482299983
+              ],
+              "brier_delta_ci": [
+                0.053276381115354,
+                0.0843802588238512
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.10480289476164603,
+                0.16924941700976245
+              ],
+              "wrong_nll_delta_ci": [
+                0.0805361017066048,
+                0.1516432668418826
+              ],
+              "brier_delta_ci": [
+                0.05310877333057508,
+                0.085677101709364
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.25690222445653255,
+                0.29272862298241953
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.21321705074760222,
+                0.333562390496516
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.20960578952329204,
+                0.3384988340195249
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.04166772466081627
+        },
+        "deformation_exchangeable": {
+          "full_nll": 1.0733846774132805,
+          "wrong_nll": 1.7953480606338537,
+          "brier": 0.45702412436264084,
+          "pair_nll": 2.0872745748367145,
+          "pair_brier": 0.629299583596743,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.3324064771772779,
+          "top10_recall": 0.4,
+          "top10_error_coverage": 0.24370877889479414,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 312.672208627071,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.04571231120278815,
+            "abs_error": 0.10808885838785512
+          },
+          "max_pair_abs_error": 0.10808885838785512,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5335922394207584,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.04601011856608673
+          },
+          "predicted_joint_agreement": 0.63151671296413,
+          "predicted_joint_same_wrong": 0.10614502863092766,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.000833255391587513,
+                0.0004893327650088092
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0025344201564601906,
+                0.00011023237081358769
+              ],
+              "brier_delta_ci": [
+                -0.00023704305318077295,
+                0.00011359358896850845
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.0009430289415297997,
+                0.0007043830007055701
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0025947887480179885,
+                0.0002476816157185714
+              ],
+              "brier_delta_ci": [
+                -0.0004396508770498302,
+                0.00030642062772615926
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                -0.0011607936453394553,
+                0.0009264169054696666
+              ],
+              "wrong_nll_delta_ci": [
+                -0.0031349275565857064,
+                0.0008088423827660486
+              ],
+              "brier_delta_ci": [
+                -0.00046901079373102547,
+                0.0003345162116864773
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.0687514730003352,
+                -0.05088278958019785
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.0717406881025724,
+                -0.049651674995136175
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.07465499643910306,
+                -0.045531590372241235
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.01800428444569047,
+          "mean_rho": 0.20996790410601796
+        },
+        "resolution_independent": {
+          "full_nll": 1.0964016079546537,
+          "wrong_nll": 1.8263935868219325,
+          "brier": 0.46874360619394406,
+          "pair_nll": 2.1928032159093074,
+          "pair_brier": 0.644562161168789,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.34634076656902474,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.26599218800025615,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 401.1562787031865,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.05864857875777581,
+            "abs_error": 0.09515259083286746
+          },
+          "max_pair_abs_error": 0.09515259083286746,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5347590316142482,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.05403723585882376
+          },
+          "predicted_joint_agreement": 0.5347590316142482,
+          "predicted_joint_same_wrong": 0.05403723585882376,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.01938093047485085,
+                0.026416297570999496
+              ],
+              "wrong_nll_delta_ci": [
+                0.021708042413391943,
+                0.0387532746827371
+              ],
+              "brier_delta_ci": [
+                0.010139077470262013,
+                0.013285389398754205
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.007508124702796906,
+                0.037942225362542
+              ],
+              "wrong_nll_delta_ci": [
+                0.007517189270989034,
+                0.054964646883159704
+              ],
+              "brier_delta_ci": [
+                0.0031879954683072683,
+                0.020275000613122655
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.006919834755577925,
+                0.038966871296485565
+              ],
+              "wrong_nll_delta_ci": [
+                0.0052911572360523,
+                0.05648163274733673
+              ],
+              "brier_delta_ci": [
+                0.0029064698607670168,
+                0.020933643987232627
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.03876186094970171,
+                0.05283259514199899
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.015016249405593816,
+                0.07588445072508399
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.013839669511155847,
+                0.07793374259297114
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.0013567130425637757,
+          "mean_gate_easy": 0.12905684839306003,
+          "mean_gate_difficult": 0.1180323312935936
+        },
+        "resolution_shared": {
+          "full_nll": 1.0963524518149528,
+          "wrong_nll": 1.8284048442081475,
+          "brier": 0.46869821398398936,
+          "pair_nll": 2.1799350061099863,
+          "pair_brier": 0.6426989270086033,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.3453505079787051,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.26599218800025615,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 408.48366495462363,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.059719834057693516,
+            "abs_error": 0.09408133553294976
+          },
+          "max_pair_abs_error": 0.09408133553294976,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5361455446885073,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.05428527830882277
+          },
+          "predicted_joint_agreement": 0.5466544572291954,
+          "predicted_joint_same_wrong": 0.058997813406462284,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.01918559339991096,
+                0.026417036469815462
+              ],
+              "wrong_nll_delta_ci": [
+                0.02359599306077722,
+                0.040677794597312154
+              ],
+              "brier_delta_ci": [
+                0.010057920317698699,
+                0.013248697686758041
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.0073840554864558865,
+                0.037635632527053146
+              ],
+              "wrong_nll_delta_ci": [
+                0.009384947745922769,
+                0.0571002927687963
+              ],
+              "brier_delta_ci": [
+                0.0032227691134062075,
+                0.020190008503923815
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.006991490919808626,
+                0.0390891120951805
+              ],
+              "wrong_nll_delta_ci": [
+                0.007056316807300864,
+                0.059317181316912056
+              ],
+              "brier_delta_ci": [
+                0.0029637228879321365,
+                0.02069750875785292
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.025205642150359083,
+                0.04060469081418602
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.0009556268852226873,
+                0.06383231502305692
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                0.0010578550458477632,
+                0.06465061482216679
+              ]
+            }
+          },
+          "boundary_fits": 25,
+          "min_fisher_eigenvalue": 1.3728823474182509e-11,
+          "mean_gate_easy": 0.16448249608705878,
+          "mean_gate_difficult": 0.16403208165905425,
+          "mean_rho": 0.9999546021312976
+        },
+        "resolution_exchangeable": {
+          "full_nll": 1.0962676889819434,
+          "wrong_nll": 1.825213310710131,
+          "brier": 0.4684770518391879,
+          "pair_nll": 2.1231009116122688,
+          "pair_brier": 0.6367033485800243,
+          "observed_error": 0.28539839181286547,
+          "predicted_error": 0.3506160699446425,
+          "top10_recall": 0.5,
+          "top10_error_coverage": 0.26599218800025615,
+          "worst_observed_pair": {
+            "target": 1,
+            "rival": 7,
+            "offers": 6840,
+            "observed_count": 1052,
+            "expected_count": 395.7550688115399,
+            "observed_risk": 0.15380116959064327,
+            "predicted_risk": 0.05785892818882162,
+            "abs_error": 0.09594224140182164
+          },
+          "max_pair_abs_error": 0.09594224140182164,
+          "repeat": {
+            "pairs": 27360,
+            "observed_agreement": 0.6521198830409357,
+            "predicted_independent_agreement": 0.5280917346844394,
+            "observed_same_wrong": 0.06904239766081871,
+            "predicted_independent_same_wrong": 0.05376693799664404
+          },
+          "predicted_joint_agreement": 0.6355463407077252,
+          "predicted_joint_same_wrong": 0.12136137226563307,
+          "response_order_marginals": {
+            "first": [
+              0.10657894736842105,
+              0.1337719298245614,
+              0.12821637426900584,
+              0.12145467836257309,
+              0.11900584795321638,
+              0.13121345029239767,
+              0.1355263157894737,
+              0.12423245614035087
+            ],
+            "second": [
+              0.08592836257309941,
+              0.13388157894736843,
+              0.1382309941520468,
+              0.12002923976608187,
+              0.11509502923976608,
+              0.12573099415204678,
+              0.14137426900584796,
+              0.1397295321637427
+            ]
+          },
+          "marginal_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.018711160048979585,
+                0.026624286780038274
+              ],
+              "wrong_nll_delta_ci": [
+                0.019829344918692548,
+                0.03780116102097871
+              ],
+              "brier_delta_ci": [
+                0.009783172789994455,
+                0.013095778291919463
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.007639296191478141,
+                0.03835209233981111
+              ],
+              "wrong_nll_delta_ci": [
+                0.006623962600769265,
+                0.05334295154087399
+              ],
+              "brier_delta_ci": [
+                0.0027351603820189698,
+                0.01997273720853095
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "full_nll_delta_ci": [
+                0.007263510004931302,
+                0.03923613905682702
+              ],
+              "wrong_nll_delta_ci": [
+                0.0041461277496644385,
+                0.05508754341772988
+              ],
+              "brier_delta_ci": [
+                0.0024272812755612304,
+                0.020653442027120276
+              ]
+            }
+          },
+          "joint_vs_deformation": {
+            "reader": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.0359820822488475,
+                -0.011668018150221799
+              ]
+            },
+            "base": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.05151697917815474,
+                0.0033701697904470183
+              ]
+            },
+            "crossed": {
+              "valid": 1000,
+              "draws": 1000,
+              "delta_ci": [
+                -0.05487399411901045,
+                0.005217295301123601
+              ]
+            }
+          },
+          "boundary_fits": 0,
+          "min_fisher_eigenvalue": 0.001049341931944066,
+          "mean_gate_easy": 0.11519946562807334,
+          "mean_gate_difficult": 0.11336157270305998,
+          "mean_rho": 0.227683008924435
+        }
+      }
+    }
+  },
+  "result_sha256": "4037d1a8378792e925b92f1205ac60261f53ee24ee06588e3b3ce72813293d1b"
+}

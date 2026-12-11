@@ -1,0 +1,357 @@
+{
+  "status": "WSE_SCHEDULE_ONLY",
+  "protected_outcomes_read": false,
+  "participant_response_values_examined": false,
+  "sources": {
+    "code": {
+      "bytes": 29422,
+      "sha256": "c966c88fe5c0f47a1a81b64c5d857af24f0c5f51f90601b82804ba0cc0380ff0"
+    },
+    "archive": {
+      "bytes": 154120,
+      "sha256": "395211f9099a5b3cc89353bc67054c4a3e7ecefd22073a12eb9e78533029df5c"
+    }
+  },
+  "source_output_code_lines": [
+    {
+      "line": 620,
+      "code": "static int Print_Raw(int buttonnum)"
+    },
+    {
+      "line": 621,
+      "code": "\t{"
+    },
+    {
+      "line": 622,
+      "code": "\tint i, j, k, m, separations;"
+    },
+    {
+      "line": 623,
+      "code": "\t"
+    },
+    {
+      "line": 624,
+      "code": "\tprintf(\"\\nRAW DATA for %s trials\\n\\n\", WordTypes[wordtype]);"
+    },
+    {
+      "line": 625,
+      "code": "\tif (wordtype<2) printf(\" Separation  Version    Side   Word  Correct Word# Response\\n\");"
+    },
+    {
+      "line": 626,
+      "code": "\telse printf(\"   Version    Side  Letter  Correct Word# Response\\n\");"
+    },
+    {
+      "line": 627,
+      "code": "\tif (wordtype<2) separations = 4;"
+    },
+    {
+      "line": 628,
+      "code": "\telse separations = 1;"
+    },
+    {
+      "line": 629,
+      "code": "\tfor (k=0;k<separations;k++) //sep"
+    },
+    {
+      "line": 630,
+      "code": "\t\tfor (i=0;i<2;i++) // side"
+    },
+    {
+      "line": 631,
+      "code": "\t\t\tfor (j=0;j<2;j++) // word version"
+    },
+    {
+      "line": 632,
+      "code": "\t\t\t\tfor (m=0;m<num[k][j][i];m++) // separate trials in order"
+    },
+    {
+      "line": 633,
+      "code": "\t\t\t\t\t{"
+    },
+    {
+      "line": 634,
+      "code": "\t\t\t\t\tif (wordtype==0) "
+    },
+    {
+      "line": 635,
+      "code": "\t\t\t\t\t\t{"
+    },
+    {
+      "line": 636,
+      "code": "\t\t\t\t\t\tif (j==0) printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+    },
+    {
+      "line": 637,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tmn_sep + k*(mx_sep-mn_sep)/3., Versions[j], Sides[i], "
+    },
+    {
+      "line": 638,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][0],Word[resp[k][j][i][m][1]][1],"
+    },
+    {
+      "line": 639,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][2],Word[resp[k][j][i][m][1]][4], "
+    },
+    {
+      "line": 640,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 641,
+      "code": "\t\t\t\t\t\telse printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+    },
+    {
+      "line": 642,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tmn_sep + k*(mx_sep-mn_sep)/3., Versions[j], Sides[i], "
+    },
+    {
+      "line": 643,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][0],Word[resp[k][j][i][m][1]][1],"
+    },
+    {
+      "line": 644,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][3],Word[resp[k][j][i][m][1]][4], "
+    },
+    {
+      "line": 645,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 646,
+      "code": "\t\t\t\t\t\t}"
+    },
+    {
+      "line": 647,
+      "code": "\t\t\t\t\tif (wordtype==1) "
+    },
+    {
+      "line": 648,
+      "code": "\t\t\t\t\t\t{"
+    },
+    {
+      "line": 649,
+      "code": "\t\t\t\t\t\tif (nonword_form==0)"
+    },
+    {
+      "line": 650,
+      "code": "\t\t\t\t\t\t\t{"
+    },
+    {
+      "line": 651,
+      "code": "\t\t\t\t\t\t\tif (j==0) printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+    },
+    {
+      "line": 652,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tmn_sep + k*(mx_sep-mn_sep)/3., Versions[j], Sides[i], "
+    },
+    {
+      "line": 653,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][0],"
+    },
+    {
+      "line": 654,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][2],Word[resp[k][j][i][m][1]][1], "
+    },
+    {
+      "line": 655,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 656,
+      "code": "\t\t\t\t\t\t\telse printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+    },
+    {
+      "line": 657,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tmn_sep + k*(mx_sep-mn_sep)/3., Versions[j], Sides[i], "
+    },
+    {
+      "line": 658,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][0],"
+    },
+    {
+      "line": 659,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][3],Word[resp[k][j][i][m][1]][1], "
+    },
+    {
+      "line": 660,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 661,
+      "code": "\t\t\t\t\t\t\t}"
+    },
+    {
+      "line": 662,
+      "code": "\t\t\t\t\t\telse"
+    },
+    {
+      "line": 663,
+      "code": "\t\t\t\t\t\t\t{"
+    },
+    {
+      "line": 664,
+      "code": "\t\t\t\t\t\t\tif (j==0) printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+    },
+    {
+      "line": 665,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tmn_sep + k*(mx_sep-mn_sep)/3., Versions[j], Sides[i], "
+    },
+    {
+      "line": 666,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][1],"
+    },
+    {
+      "line": 667,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][2],Word[resp[k][j][i][m][1]][0], "
+    },
+    {
+      "line": 668,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 669,
+      "code": "\t\t\t\t\t\t\telse printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+    },
+    {
+      "line": 670,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tmn_sep + k*(mx_sep-mn_sep)/3., Versions[j], Sides[i], "
+    },
+    {
+      "line": 671,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][4],Word[resp[k][j][i][m][1]][1],"
+    },
+    {
+      "line": 672,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tWord[resp[k][j][i][m][1]][3],Word[resp[k][j][i][m][1]][0], "
+    },
+    {
+      "line": 673,
+      "code": "\t\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 674,
+      "code": "\t\t\t\t\t\t\t}"
+    },
+    {
+      "line": 675,
+      "code": "\t\t\t\t\t\t}"
+    },
+    {
+      "line": 676,
+      "code": "\t\t\t\t\tif (wordtype==2) "
+    },
+    {
+      "line": 677,
+      "code": "\t\t\t\t\t\t{"
+    },
+    {
+      "line": 678,
+      "code": "\t\t\t\t\t\tif (j==0) printf(\" %7s   %5s    %c    %d    %3d     %c\\n\","
+    },
+    {
+      "line": 679,
+      "code": "\t\t\t\t\t\t\t\t\t\tVersions[j],  Sides[i], Word[resp[k][j][i][m][1]][2],\t\t\t\t\t\t\t\t\t\t "
+    },
+    {
+      "line": 680,
+      "code": "\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 681,
+      "code": "\t\t\t\t\t\telse printf(\" %7s   %5s    %c    %d    %3d     %c\\n\","
+    },
+    {
+      "line": 682,
+      "code": "\t\t\t\t\t\t\t\t\t\tVersions[j],  Sides[i], Word[resp[k][j][i][m][1]][3],\t\t\t\t\t\t\t\t\t\t "
+    },
+    {
+      "line": 683,
+      "code": "\t\t\t\t\t\t\t\t\t\tresp[k][j][i][m][0], resp[k][j][i][m][1], resp[k][j][i][m][2]);"
+    },
+    {
+      "line": 684,
+      "code": "\t\t\t\t\t\t}"
+    },
+    {
+      "line": 685,
+      "code": "\t\t\t\t\t}"
+    },
+    {
+      "line": 686,
+      "code": "\tprintf(\"\\n\");"
+    },
+    {
+      "line": 687,
+      "code": "\treturn (0);"
+    },
+    {
+      "line": 688,
+      "code": "\t}"
+    },
+    {
+      "line": 689,
+      "code": ""
+    },
+    {
+      "line": 690,
+      "code": "\t"
+    },
+    {
+      "line": 691,
+      "code": "static int Test_now(int buttonnum)"
+    }
+  ],
+  "counts": {
+    "raw_markers": 95,
+    "context_headers": 66,
+    "context_projected_rows": 6099,
+    "nonrow_or_unrecognized_shape": 31,
+    "single_headers": 29,
+    "single_projected_rows": 676
+  },
+  "declared_conditions": {
+    "nonword": 33,
+    "word": 33,
+    "single": 29
+  },
+  "line_width_histogram": {
+    "8": 6099,
+    "6": 30,
+    "7": 676,
+    "9": 1
+  },
+  "projected_rows_per_file_histogram": {
+    "96": 2,
+    "0": 64,
+    "95": 2,
+    "185": 4,
+    "23": 11,
+    "24": 14,
+    "191": 3,
+    "189": 1,
+    "192": 8,
+    "190": 4,
+    "183": 3,
+    "186": 2,
+    "21": 1,
+    "180": 1,
+    "182": 1,
+    "181": 1,
+    "22": 3,
+    "184": 1,
+    "94": 1,
+    "177": 1
+  },
+  "candidate_parent_group_count": 32,
+  "raw_marker_files_per_parent_histogram": {
+    "2": 28,
+    "3": 2,
+    "1": 2
+  },
+  "exact_trial_schedule_verified": false,
+  "limitations": [
+    "Header/format probe, not cohort or trial-schedule certification.",
+    "No correctness or response values interpreted; no demographic or filename export."
+  ]
+}
