@@ -12,4 +12,12 @@
 
 [Final 36-test public Actions success](https://github.com/Kommynct/orthography/actions/runs/48841143032), [compact Collins report](results/collins/collins-freeze-verified-20261211/REPORT.md), [nuisance report](results/collins/collins-freeze-verified-20261211/SENSITIVITY.md), [hash manifest](results/collins/collins-freeze-verified-20261211/manifest.json). All baselines, accepted inventory, freeze contracts, independent reserves and original `engine.similarity` preserved.
 
+## Auckland ten-pictogram transfer diagnostic (exposed, unqualified)
+
+[Original source SVGs](https://github.com/dakinlab/OpenOptotypes/tree/6ac435c63893ddb6706ec08dfdc1a6bf381a8d39/TheAucklandOptotypes_TAO/svg-stroke), upstream source hashes in [TAO_EXPOSED_SOURCE.json](TAO_EXPOSED_SOURCE.json), [probe code](tao_exposed_probe.py), [tests](test_tao_exposed_probe.py), and explicit [public Actions run](https://github.com/Kommynct/orthography/actions/runs/48843751179) (**12 tests passed**). [Source-only report](results/tao-exposed/tao-realvectors-20261211-03/REPORT.md) and [full model matrices](results/tao-exposed/tao-realvectors-20261211-03/results.json). CC BY-NC-SA 4.0, glyphs not redistributed.
+
+Auckland publication reports **rounded pooled target→chosen** human probabilities, but the exact displayed pixels, raw opportunity counts and reader-level choices were not verified. Frozen Collins model's predicted wrong-identity mass on the original ten vectors is **99.04–99.81% uniform lapse**, with largest wrong rival share only **11.49%** vs equal-rival **11.11%**. Hence stable top-ten ranks across 64/128/256px do not establish useful transfer. No human outcomes were scored or used to recalibrate.
+
+The `.github/workflows/tao-exposed-probe.yml` is also inert except on explicit source-pinned `[tao-run]` request.
+
 The `.github/workflows/collins-observer.yml` is inert on ordinary commits and runs only with explicit source-pinned `[collins-run]` request. No synthetic fixture can count as human evidence. The blocker is still verified independent unfamiliar-alphabet visual human target→chosen identity data.
