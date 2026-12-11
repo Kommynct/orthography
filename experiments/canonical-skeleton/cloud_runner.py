@@ -21,6 +21,7 @@ import consensus
 import engine
 import perceptual_analysis
 import reading_objectives
+import public_source_probe
 
 HERE = Path(__file__).resolve().parent
 Q = engine.Q
@@ -252,6 +253,10 @@ def main(argv: list[str] | None = None) -> int:
     if request["kind"] == "smoke":
         metrics=engine.global_metrics(pairs,cfg)
         result.update({"original":metrics,"final":metrics})
+    # Optional source audit only inventories public file metadata; no outcome bytes.
+    metadata_listing = (public_source_probe.inventory(max_requests=4,max_entries=120)
+                        if request["kind"]=="smoke"
+                        and request["id"].startswith("smoke-osf-probe-") else None)
     # Diagnostics share the existing bounded all-pairs artifact, not new files.
     # They are neither observer calibration nor independent research evidence.
     structure_evidence=perceptual_analysis.inventory_pairs(sig,pairs,cfg,count=12)
@@ -264,6 +269,8 @@ def main(argv: list[str] | None = None) -> int:
         "correspondence":structure_evidence,
         "context_diagnostic":context_evidence,
         "mapping_diagnostic":mapping_evidence,
+        **({"external_source_metadata_only":metadata_listing}
+           if metadata_listing is not None else {}),
         "human_evidence":{"status":"not_available","qualified":False,
                           "missing":"source- and reader-disjoint actual wrong-identity trials plus fully learned reading"},
         "thresholds":{"structural":cfg["collision_threshold"],
