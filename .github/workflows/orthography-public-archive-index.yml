@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import collections, hashlib, json, pathlib, tempfile, urllib.request, zipfile
+          import collections, hashlib, json, pathlib, tempfile, urllib.parse, urllib.request, zipfile
           p = pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/zip-index-request.json")
           req = json.loads(p.read_text())
           assert req["schema"] == 1 and req["mode"] == "zip-directory-only"
@@ -30,7 +30,7 @@ jobs:
           with tempfile.TemporaryFile() as f:
               n = 0; h = hashlib.sha256()
               with urllib.request.urlopen(urllib.request.Request(req["url"],headers={"User-Agent":"orthography-public-source-archive/1.0"}),timeout=40) as response:
-                  print("public_archive_http", response.status, "final_host", urllib.request.urlparse(response.url).hostname)
+                  print("public_archive_http", response.status, "final_host", urllib.parse.urlparse(response.url).hostname)
                   while True:
                       chunk = response.read(1048576)
                       if not chunk: break
