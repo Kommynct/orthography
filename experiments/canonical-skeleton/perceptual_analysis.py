@@ -69,10 +69,10 @@ def align(reference: np.ndarray, other: np.ndarray, cfg: dict) -> tuple[np.ndarr
                 candidate = _fit_canvas(rotated, float(scale))
                 if not candidate.any():
                     continue
+                blurred_base = ndi.gaussian_filter(candidate.astype(float), sigma)
                 for dy in range(-radius, radius+1):
                     for dx in range(-radius, radius+1):
-                        translated = _shift(candidate, dy, dx)
-                        blurred = ndi.gaussian_filter(translated.astype(float), sigma)
+                        blurred = _shift(blurred_base, dy, dx)
                         score = float(ref @ _unit(blurred.ravel()))
                         if score > best[0]+1.e-10:
                             best = (score, translated, {
@@ -175,38 +175,65 @@ def inventory_pairs(signatures: dict, pair_scores: dict[str, float],
             "human_validated": False, "pairs": rows}
 
 
-def repulsion_guidance(model: np.ndarray, opponent: np.ndarray,
+def repulsion_guidance(model: np.ndarray | list[np.ndarray],
+                       opponent: np.ndarray | list[np.ndarray],
                        source_raster: np.ndarray, cfg: dict) -> dict:
-    """Choose high-overlap core location and local normal without glyph IDs.
+    """Prefer reliable distinguishing features over displacing common geometry.
 
-    Directions are symmetric alternatives. The full scorer determines which,
-    if any, reduces ambiguity. A local displacement is never auto-accepted.
+    Compare every available viewing scale. Extend existing distinguishing
+    structure when possible; otherwise examine the ambiguous common core.
+    Direction pairs are symmetric, and full-inventory screening chooses whether
+    any admissible displacement actually improves separation.
     """
-    aligned, spec = align(model, opponent, cfg)
-    model = np.asarray(model, dtype=bool)
-    blurred_a = ndi.gaussian_filter(model.astype(float), 1.25)
-    blurred_b = ndi.gaussian_filter(aligned.astype(float), 1.25)
-    ys, xs = np.nonzero(model)
-    if len(xs) < 3:
+    models = model if isinstance(model,list) else [model]
+    opponents = opponent if isinstance(opponent,list) else [opponent]
+    if len(models)!=len(opponents) or not models:
+        raise ValueError("viewing scales must correspond")
+    center_index=len(models)//2
+    middle=np.asarray(models[center_index],dtype=bool)
+    aligned_views=[]
+    specifications=[]
+    for a,b in zip(models,opponents):
+        aligned,spec=align(a,b,cfg)
+        aligned_views.append(aligned)
+        specifications.append(spec)
+    ys,xs=np.nonzero(middle)
+    if len(xs)<3:
         raise ValueError("insufficient skeleton for directed proposal")
-    center = np.array([ys.mean(), xs.mean()])
-    yy, xx = np.indices(model.shape)
-    radial = np.hypot(yy-center[0], xx-center[1])
-    common = blurred_a*blurred_b*(1 + radial/(radial.max()+1.e-10))
-    cy, cx = np.unravel_index(int(np.argmax(common)), common.shape)
-    focus = np.array([float(cy), float(cx)])
-    neighborhood = np.column_stack((ys, xs)).astype(float)
-    nearby = neighborhood[np.linalg.norm(neighborhood-focus, axis=1) <= 6]
-    if len(nearby) >= 3:
-        _, _, axes = np.linalg.svd(nearby-nearby.mean(axis=0), full_matrices=False)
-        normal = np.array([-axes[0,1], axes[0,0]])
+    center=np.array([ys.mean(),xs.mean()])
+    yy,xx=np.indices(middle.shape)
+    radial=np.hypot(yy-center[0],xx-center[1])
+    unique=np.minimum.reduce([ndi.distance_transform_edt(~v)
+                               for v in aligned_views])
+    unique*=middle
+    robust_unique=unique*(1+radial/(radial.max()+1.e-10))
+    if float(unique[middle].max())>cfg.get("distinguishing_distance_px",2.0):
+        cy,cx=np.unravel_index(int(np.argmax(robust_unique)),middle.shape)
+        selection="surviving-distinctive-feature"
     else:
-        normal = focus-center
-    normal = _unit(normal)
-    radial_direction = _unit(focus-center)
+        common=(ndi.gaussian_filter(middle.astype(float),1.25) *
+                ndi.gaussian_filter(aligned_views[center_index].astype(float),1.25) *
+                (1+radial/(radial.max()+1.e-10)))
+        cy,cx=np.unravel_index(int(np.argmax(common)),middle.shape)
+        selection="ambiguous-common-core"
+    focus=np.array([float(cy),float(cx)])
+    neighborhood=np.column_stack((ys,xs)).astype(float)
+    nearby=neighborhood[np.linalg.norm(neighborhood-focus,axis=1)<=6]
+    if len(nearby)>=3:
+        _,_,axes=np.linalg.svd(nearby-nearby.mean(axis=0),full_matrices=False)
+        tangent=_unit(axes[0])
+    else:
+        tangent=_unit(focus-center)
+    if not np.any(tangent):
+        tangent=np.array([1.,0.])
+    normal=np.array([-tangent[1],tangent[0]])
+    radial_direction=_unit(focus-center)
     if not np.any(radial_direction):
-        radial_direction = np.array([1.,0.])
-    directions = (normal, -normal, radial_direction, -radial_direction)
+        radial_direction=np.array([1.,0.])
+    if selection=="surviving-distinctive-feature":
+        directions=(tangent,-tangent,normal,-normal)
+    else:
+        directions=(normal,-normal,radial_direction,-radial_direction)
     # Invert the same center_shape bbox/rescale rule used for the scored masks.
     # The high-resolution optical field must be used, not a nearest-neighbor
     # enlargement of thresholded target-size pixels.
@@ -232,4 +259,5 @@ def repulsion_guidance(model: np.ndarray, opponent: np.ndarray,
         converted = _unit(np.array([direction[1]*400/w, -direction[0]*740/h]))
         svg_directions.append([float(converted[0]), float(converted[1])])
     return {"point_svg": position, "directions_svg": svg_directions,
-            "alignment": spec, "point_normalized_yx": [cy, cx]}
+            "alignment": specifications[center_index], "selection": selection,
+            "scales":len(models), "point_normalized_yx": [cy, cx]}
