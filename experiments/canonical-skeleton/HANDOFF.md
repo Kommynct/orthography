@@ -2,6 +2,16 @@
 
 Updated 2026-12-11. Repo `Kommynct/orthography`, public branch `experiment/canonical-skeleton-local-v1`. This is a **separately authorized, isolated** generator experiment. No main-branch edits, no accepted font/inventory changes, no independent-reserve access, no research qualification, no owner computer, no paid/self-hosted runner. Phase186 human-confusion observer remains blocked.
 
+## Online human glyph evidence search — 2026-12-11
+
+See [ONLINE_EVIDENCE_AUDIT_20261211.md](ONLINE_EVIDENCE_AUDIT_20261211.md) for the source-by-source audit, exact accessible archive links, inspected schemas, exposure and task mismatches.
+
+**Strongest new lead:** [Ramamurthy et al. 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13633051/) publicly report a six-way unfamiliar Pseudo-Sloan character identification task; actual [roar-mep trial-design CSVs](https://github.com/yeatmanlab/roar-mep/tree/main/src/corpora/characters) are accessible. The open [analysis repo](https://github.com/yeatmanlab/Visual-Tasks-as-Language-agnostic-Early-Identification-Measures-of-Reading-Challenges) has participant-level **aggregate** PSE/LET rows with ability/percent correct, NOT observed `target, chosen, offered` trial-level responses. Authors link [OSF 85h6e](https://osf.io/85h6e/files/osfstorage) for de-identified data, but its file listing could not be accessed by web retrieval or container DNS; **cannot verify whether OSF has missing raw trials**. Actual stimulus bytes/participants and a prescore observer freeze also require audit. Do not claim acquired.
+
+**Concrete exposed auxiliary human confusion evidence:** the [Letter Similarity Archive](https://obereed.net/lettersim/) has genuine 26×26 human target-to-response tables including Fisher–Monty–Glucksberg 1969 200ms integer counts and Gupta–Geyer–Maalouf 1983 stroke conditional rates. Their cells were opened during this research, thus are **EXPOSED**, not fresh independent holdouts. Same familiar Latin family, exact original pixels and reader-level records unverified. Gupta dot-matrix plaintext has probable transcription corruption; do not auto-correct. BACS glyph similarity ratings, Omniglot visual stimuli/task files, Suchow–Pelli eight-alternative glyph identification and the 2026 NEMAR letter/digit EEG triggers were reviewed but no complete independent multiclass glyph-choice archive verified. No protected reserves opened.
+
+**Consequence:** source search narrowed the missing artifact to an actual **per-trial chosen-response export** for the promising six-way unfamiliar task (with exact stimuli), not merely new image sets. No qualified independent directed wrong-identity evidence yet. Phase186 observer and acceptance-v1 synthesis stop remain in force; do not begin alphabet generation.
+
 ## Current experiment status (2026-12-11)
 
 **Scientific gate:** Phase186 independent unseen-family actual wrong-identity observer remains unqualified. **NO alphabet synthesis or accepted glyph change is authorized** by this experiment. Main branch, frozen benchmarks, reserves and acceptance-v1 have not been changed. Work was GitHub-only on free public Actions under the separately authorized isolated experiment.
