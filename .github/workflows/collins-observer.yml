@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           cd experiments/canonical-skeleton
-          "$RUNNER_TEMP/collins-python/bin/python" -m unittest test_collins_observer test_collins_sensitivity test_geometry_observer -q
+          "$RUNNER_TEMP/collins-python/bin/python" -m unittest test_collins_observer test_collins_sensitivity test_geometry_observer test_independent_prescore -q
           cd ../..
           request_id=$(python3 -c "import json; print(json.load(open('experiments/canonical-skeleton/collins-run-request.json'))['id'])")
           out="experiments/canonical-skeleton/results/collins/$request_id"
