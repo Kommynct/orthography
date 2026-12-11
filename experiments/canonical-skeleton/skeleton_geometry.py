@@ -254,6 +254,30 @@ def simplify(skeleton: np.ndarray, tolerance: float,
     return output
 
 
+def _junction_direction_error(chain: list[tuple[int,int]],
+                              step, terminal_start: bool,
+                              terminal_end: bool) -> float:
+    """Maximum rotation of a branch's outgoing tangent at a real junction."""
+    controls=step.coordinates
+    errors=[]
+    if step.start==0 and not terminal_start:
+        reference=np.subtract(chain[min(6,len(chain)-1)],chain[0])
+        proposed=controls[1]-controls[0]
+        errors.append((reference,proposed))
+    if step.end==len(chain)-1 and not terminal_end:
+        reference=np.subtract(chain[max(0,len(chain)-7)],chain[-1])
+        proposed=controls[-2]-controls[-1]
+        errors.append((reference,proposed))
+    worst=0.0
+    for reference,proposed in errors:
+        denominator=float(np.linalg.norm(reference)*np.linalg.norm(proposed))
+        if denominator<1e-10:
+            return math.pi
+        cos=float(np.clip(np.dot(reference,proposed)/denominator,-1.,1.))
+        worst=max(worst,math.acos(cos))
+    return worst
+
+
 def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                                  terminal_move: float, spur_tolerance: float = 0.0,
                                  curve_cost: float = 1.5,
@@ -333,6 +357,16 @@ def minimum_description_skeleton(skeleton: np.ndarray, max_deviation: float,
                         accepted=False
                         rejection=f"model-to-source {output_distance[y,x]:.3f}>{bound:.3f} at {(int(y),int(x))}"
                         break
+            # Neighboring chains may belong to a single coherent curved
+            # contour. Preserve their local tangent directions at junctions;
+            # otherwise independent straightening turns a smooth cup into Y.
+            if accepted and (not end0 or not end1):
+                angle=_junction_direction_error(chain,segment,end0,end1)
+                tolerance=math.radians(32 if segment.kind=="line" else 52)
+                if angle>tolerance:
+                    accepted=False
+                    rejection=(f"junction tangent rotated {math.degrees(angle):.1f}"
+                               f">{math.degrees(tolerance):.1f} degrees")
             if model_trace is not None:
                 chain_trace["steps"].append({"kind":segment.kind,
                     "start":segment.start,"end":segment.end,
