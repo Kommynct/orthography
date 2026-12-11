@@ -1,0 +1,60 @@
+{
+  "schema": 3,
+  "id": "task-fusion-matched-geometry-v3",
+  "status": "EXPOSED_DEVELOPMENT_ONLY",
+  "start": "fe9b31f2db3bcde7a5b4b6e6eb511c210ea7c005",
+  "scope": "Isolate incompatible feature extraction in v1/v2; NOT family/task identification",
+  "sources": [
+    "Collins 11 exposed readers",
+    "Sable-Meyer Phase160 DEV 50 previously exposed readers only"
+  ],
+  "source_images": {
+    "collins": "existing collins_observer.image_mask at 128px, explicitly approximate",
+    "sable": {
+      "repo": "MaxencePajot/geometry_in_neural_networks",
+      "tree": "204a4d6daa3b09df416aaa78d67d80772b2615f0",
+      "path": "2_shape_LoT/stimuli.zip",
+      "git_blob": "c765355601ad624a60599c71209d9170ef97c1cc",
+      "bytes": 210683,
+      "scope": "ONLY 68 PNG members in the frozen Phase160 path order; never response files in image step"
+    }
+  },
+  "features": {
+    "prior": "unchanged v1/v2 heterogeneous distance baseline",
+    "optical": "same frozen geometry_observer.optical_distances at 128×128 original canvas, no per-image cropping/alignment; same blur schedule; median-normalized",
+    "pixel": "same 64×64 area-pool squared Euclidean ink distance, median-normalized; Sable must reproduce pinned Phase164 distance to tolerance 2e-6"
+  },
+  "scale": "v2 IQR over unique actual offered wrong-rival sets for all 3 features; source-only, no response values; baseline separate parity checked",
+  "models": [
+    "prior_separate",
+    "optical_separate",
+    "optical_shared",
+    "optical_C_to_S",
+    "optical_S_to_C",
+    "pixel_separate",
+    "pixel_shared",
+    "pixel_C_to_S",
+    "pixel_S_to_C",
+    "uniform_wrong"
+  ],
+  "folds": "fixed five reader modulo-5 folds; existing v2 correct-event risk and omission estimate fixed for every model; conditional wrong-rival likelihood only",
+  "sharing": "actual joint wrong-choice likelihood, no arbitrary weighting; C_to_S and S_to_C use only transmitting source's training wrong choices for beta",
+  "metrics": [
+    "full-choice NLL",
+    "conditional wrong-choice NLL",
+    "multiclass Brier",
+    "absolute directed risk",
+    "tail coverage and pair support",
+    "reader-paired 2000 bootstrap conditional on fixed folds",
+    "feature-scale and exact provenance",
+    "fold-wise beta"
+  ],
+  "decision": "No admission. If matched features improve transfer, development lead only. If they fail, preserve negative results and do not tune scales or blur to force sharing. Cannot disambiguate family from task or retinal scale; no more fits to these two families without new independently justified evidence.",
+  "protected": [
+    "German response arrays sealed",
+    "Sable former HOLD 75 never reread",
+    "Phase186 reserves untouched",
+    "no frozen observer changes",
+    "no generation or solver work"
+  ]
+}
