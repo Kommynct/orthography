@@ -23,7 +23,7 @@ jobs:
           import json, pathlib, urllib.error, urllib.parse, urllib.request
           request = json.loads(pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/osf-metadata-request.json").read_text())
           assert request["schema"] == 1 and request["mode"] == "metadata-only"
-          assert request["nodes"] == ["a2893", "mhgfv"]
+          assert request["nodes"] == ["m2jh8"]
           count = 0
           def get(url):
               parsed = urllib.parse.urlparse(url)
