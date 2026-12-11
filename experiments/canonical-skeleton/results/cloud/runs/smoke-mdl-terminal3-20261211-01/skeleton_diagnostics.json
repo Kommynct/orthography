@@ -1,0 +1,242 @@
+{
+  "glyph": "u",
+  "legacy_skeleton_pixels": [
+    87,
+    85,
+    82
+  ],
+  "observer_raw_pixels": [
+    74,
+    74,
+    83
+  ],
+  "observer_simplified_pixels": [
+    78,
+    86,
+    92
+  ],
+  "pixel_changes_from_straightening": [
+    126,
+    84,
+    61
+  ],
+  "pre_post_topology_equal": [
+    true,
+    true,
+    true
+  ],
+  "blur_units": "legacy analysis pixels; new observer pixels",
+  "observer_sizes_px": [
+    14,
+    18,
+    24
+  ],
+  "centerline_tolerance_native_px": 1.25,
+  "algorithm": "mdl-subpixel-core-robust-terminal-v4",
+  "objective": "Fewest line/quadratic primitives subject to bounded fit and graph topology",
+  "description_max_error_native_px": 0.95,
+  "description_terminal_move_native_px": 2,
+  "note": "Not a validated human feature-visibility model.",
+  "model_traces": [
+    {
+      "chains": [
+        {
+          "start": [
+            23,
+            12
+          ],
+          "end": [
+            41,
+            26
+          ],
+          "length": 74,
+          "terminal": [
+            true,
+            true
+          ],
+          "steps": [
+            {
+              "kind": "line",
+              "start": 0,
+              "end": 34,
+              "cost": 1.1823,
+              "fit_error": 6.395,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 35,
+              "model_ink": 38
+            },
+            {
+              "kind": "quadratic",
+              "start": 34,
+              "end": 73,
+              "cost": 1.6464,
+              "fit_error": 2.849,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 40,
+              "model_ink": 41
+            }
+          ]
+        }
+      ],
+      "fidelity": {
+        "source_core_to_model": 2.23606797749979,
+        "source_to_model": 6.0,
+        "model_core_to_source": 2.23606797749979,
+        "model_to_source": 6.0
+      },
+      "fallback": null
+    },
+    {
+      "chains": [
+        {
+          "start": [
+            23,
+            28
+          ],
+          "end": [
+            40,
+            12
+          ],
+          "length": 74,
+          "terminal": [
+            true,
+            true
+          ],
+          "steps": [
+            {
+              "kind": "quadratic",
+              "start": 0,
+              "end": 34,
+              "cost": 1.58,
+              "fit_error": 1.801,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 35,
+              "model_ink": 40
+            },
+            {
+              "kind": "quadratic",
+              "start": 34,
+              "end": 62,
+              "cost": 1.5475,
+              "fit_error": 1.568,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 29,
+              "model_ink": 33
+            },
+            {
+              "kind": "line",
+              "start": 62,
+              "end": 73,
+              "cost": 1.0796,
+              "fit_error": 2.828,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 12,
+              "model_ink": 15
+            }
+          ]
+        }
+      ],
+      "fidelity": {
+        "source_core_to_model": 1.4142135623730951,
+        "source_to_model": 2.8284271247461903,
+        "model_core_to_source": 1.4142135623730951,
+        "model_to_source": 2.0
+      },
+      "fallback": null
+    },
+    {
+      "chains": [
+        {
+          "start": [
+            22,
+            26
+          ],
+          "end": [
+            22,
+            48
+          ],
+          "length": 23,
+          "terminal": [
+            true,
+            false
+          ],
+          "steps": [
+            {
+              "kind": "line",
+              "start": 0,
+              "end": 22,
+              "cost": 1.0,
+              "fit_error": 0.0,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 23,
+              "model_ink": 23
+            }
+          ]
+        },
+        {
+          "start": [
+            22,
+            48
+          ],
+          "end": [
+            41,
+            10
+          ],
+          "length": 58,
+          "terminal": [
+            false,
+            true
+          ],
+          "steps": [
+            {
+              "kind": "line",
+              "start": 0,
+              "end": 14,
+              "cost": 1.0378,
+              "fit_error": 1.106,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 15,
+              "model_ink": 17
+            },
+            {
+              "kind": "quadratic",
+              "start": 14,
+              "end": 44,
+              "cost": 1.62,
+              "fit_error": 1.842,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 31,
+              "model_ink": 35
+            },
+            {
+              "kind": "quadratic",
+              "start": 44,
+              "end": 57,
+              "cost": 1.5447,
+              "fit_error": 1.126,
+              "accepted": true,
+              "rejection": null,
+              "source_ink": 14,
+              "model_ink": 17
+            }
+          ]
+        }
+      ],
+      "fidelity": {
+        "source_core_to_model": 1.4142135623730951,
+        "source_to_model": 1.4142135623730951,
+        "model_core_to_source": 2.0,
+        "model_to_source": 2.0
+      },
+      "fallback": null
+    }
+  ]
+}
