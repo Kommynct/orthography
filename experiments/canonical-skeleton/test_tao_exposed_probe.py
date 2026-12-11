@@ -58,6 +58,15 @@ class AucklandExposedProbeTests(unittest.TestCase):
             np.testing.assert_allclose(p.sum(axis=1),np.ones(10),atol=1e-7)
             self.assertTrue(np.all(p>=0))
             self.assertEqual(len(detail["predicted_directed_top10"]),10)
+            select=detail["wrong_choice_selectivity"]
+            self.assertAlmostEqual(select["uniform_wrong_floor_per_choice"],0.04)
+            self.assertGreater(select["max_conditional_wrong_share"],0)
+            self.assertLessEqual(select["max_conditional_wrong_share"],1)
+            self.assertLessEqual(select["min_conditional_wrong_share"],select["max_conditional_wrong_share"])
+            lo,hi=select["uniform_lapse_fraction_of_wrong_mass_range"]
+            self.assertTrue(0 <= lo <= hi <= 1)
+            entropy_lo,entropy_hi=select["normalized_wrong_choice_entropy_range"]
+            self.assertTrue(0 <= entropy_lo <= entropy_hi <= 1.00000001)
         self.assertEqual(set(doc["top10_overlap_vs_128px"]),{"64","256"})
 
     def test_rendering_preserves_pose_and_alpha_only(self):
@@ -73,7 +82,7 @@ class AucklandExposedProbeTests(unittest.TestCase):
     def test_no_source_images_redistributed_in_report(self):
         fake={
             "upstream_commit":self.metadata["upstream_commit"],
-            "geometry_only_by_pixel_size":{"128":{"predicted_directed_top10":[]}},
+            "geometry_only_by_pixel_size":{"128":{"predicted_directed_top10":[], "wrong_choice_selectivity": {"max_conditional_wrong_share":.12,"uniform_lapse_fraction_of_wrong_mass_range":[.9,.95], "normalized_wrong_choice_entropy_range":[.99,1.0]}}},
             "top10_overlap_vs_128px":{"64":0,"256":0}
         }
         m=tao.report(fake)
