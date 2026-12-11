@@ -8,6 +8,8 @@ from __future__ import annotations
 import math
 from collections import Counter, defaultdict
 
+CHARS = "abcdefghijklmnopqrstuvwxyz0123456789"
+
 
 def _check_row(row: dict) -> tuple[frozenset[str], frozenset[str]]:
     required=("family","reader","target","chosen","predicted")
