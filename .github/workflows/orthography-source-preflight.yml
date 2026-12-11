@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, pathlib, struct, tempfile, urllib.request, zipfile
+          import ast, collections, hashlib, json, pathlib, struct, tempfile, urllib.request, zipfile
           p=pathlib.Path("experiments/canonical-skeleton/evidence/acquisition/source-preflight-request.json")
           cfg=json.loads(p.read_text())
           assert cfg=={"schema":1,"mode":"source-code-only","url":"https://osf.io/download/fhdy6/","sha256":"3d25f662a879795c6b1a0c6eaa8acb782bc19e2c537c525e217ae8dc09587609"}
@@ -38,6 +38,20 @@ jobs:
               tmp.seek(0)
               with zipfile.ZipFile(tmp) as z:
                   files=z.namelist()
+                  groups=collections.Counter("/".join(n.split("/")[:3]) for n in files if n.endswith(".png"))
+                  print("PNG_PATH_GROUPS",json.dumps(groups.most_common(30)))
+                  for raw_name in ("raw_deva_stims.npy","raw_deva_choices.npy","deva_answers.npy","raw_deva_rtimes.npy"):
+                      filename="runtime_learning_code/raw_data/"+raw_name
+                      with z.open(filename) as source:
+                          lead=source.read(2048)
+                      assert lead[:6]==bytes.fromhex("934e554d5059")
+                      ver=lead[6]
+                      assert ver in (1,2)
+                      length=struct.unpack("<H" if ver==1 else "<I",lead[8:10] if ver==1 else lead[8:12])[0]
+                      start=10 if ver==1 else 12
+                      assert length<1900
+                      header=ast.literal_eval(lead[start:start+length].decode("latin-1"))
+                      print("NUMPY_HEADER_ONLY",json.dumps({"filename":filename,"dtype":header["descr"],"shape":header["shape"],"fortran":header["fortran_order"],"data_values_opened":False}))
                   safe_codes=sorted(n for n in files if n.startswith("runtime_learning_code/") and n.endswith(".py") and n.count("/")==1)
                   docs=["runtime_learning_code/README.txt"]
                   for name in docs+safe_codes:
@@ -48,7 +62,7 @@ jobs:
                       txt=raw.decode("utf-8",errors="replace").splitlines()
                       if name.endswith("README.txt"):
                           for ln, line in enumerate(txt[:70],1):
-                              print("README",ln,line[:220])
+                              print("README",ln,line[:1600])
                       else:
                           needles=("deva","stim","choice","response","answer","trial","reader","subject","file","image","mask","participant","raw_data","numpy","load(","group","train","test","original")
                           displayed=0
