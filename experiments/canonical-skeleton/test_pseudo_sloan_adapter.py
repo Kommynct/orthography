@@ -32,7 +32,7 @@ class PseudoSloanAdapterTests(unittest.TestCase):
     def test_correct_traces_true_identity_and_csv_fields(self):
         rec=fixture()
         rec.update({"response":"2","correct":"true",
-                    "correctResponseIdx":"2","cueLocationIdx":"4",
+                    "correctResponseIdx":"2","cueLocationIdx":"3",
                     "trial_index":"12","isPseudoSloan":"true",
                     "isGeneric":"false"})
         row=adapter.decode_trial(rec,"anonymous")
