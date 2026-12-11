@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "post_german_20261211",
+  "status": "NO_NEW_QUALIFYING_SOURCE",
+  "human_raw_response_values_opened": false,
+  "german_human_values_sealed": true,
+  "alphabet_synthesis_paused": true,
+  "criteria": [
+    "new source-disjoint unfamiliar glyph identity family",
+    "exact original displayed pixels, viewing geometry",
+    "at least 3 competing learned identity choices",
+    "actual reader-level correct target and chosen wrong-rival labels plus omissions",
+    "frozen outcome-blind prescore before human results"
+  ],
+  "candidates": [
+    {
+      "study": "Ibaibarriaga, Acha & Perea 2025",
+      "doi": "10.1016/j.jecp.2025.106195",
+      "public_paper": "https://www.sciencedirect.com/science/article/pii/S0022096525000013",
+      "osf_node": "m2jh8",
+      "population": "50 prereaders",
+      "stimuli": "9 unfamiliar Armenian/Georgian-derived symbols, 72 letter test trials",
+      "task": "4AFC target upright learned letter vs rotated same letter vs untrained glyph vs geometric shape, not four competing learned letter identities",
+      "reason": "NO_WRONG_LEARNED_IDENTITY_ALTERNATIVES",
+      "original_deployed_pixels_verified": false,
+      "participant_payload_read": false,
+      "osf_probe": {
+        "run_id": 48870740891,
+        "result": "unauthenticated metadata GET 401 on node, files and children; Actions job passed execution only, no data acquired; published view-only share not used"
+      }
+    },
+    {
+      "study": "Ibaibarriaga, Acha & Perea 2026",
+      "doi": "10.1007/s11145-025-10703-2",
+      "paper": "https://link.springer.com/article/10.1007/s11145-025-10703-2",
+      "task": "learned letter oral naming and two-choice learned-word discrimination",
+      "reason": "NO_MULTIWAY_GLYPH_IDENTITY"
+    },
+    {
+      "study": "Popov & Reder 2020",
+      "doi": "10.3758/s13423-020-01751-6",
+      "source": "https://github.com/popov-lab/similarity-discrimination-learning",
+      "listed_source_files": [
+        "expfiles/stimuli/",
+        "expfiles/software/",
+        "data/search_raw.csv",
+        "data/nback.csv"
+      ],
+      "task": "initially unfamiliar Chinese characters; target-present/absent visual search and binary N-back; wrong rival not selected",
+      "reason": "BINARY_RESPONSE_NOT_CHOSEN_RIVAL",
+      "participant_payload_read": false
+    },
+    {
+      "study": "Schubert, Badcock & Kohnen 2017",
+      "doi": "10.1016/j.jecp.2017.05.008",
+      "paper": "https://www.sciencedirect.com/science/article/abs/pii/S0022096516302600",
+      "task": "9AFC partial report 5-character strings containing conventional familiar letters, digits or typographic symbols",
+      "reason": "NOT_NEW_UNFAMILIAR_GLYPH_IDENTITY_FAMILY",
+      "raw_public_records_verified": false
+    },
+    {
+      "study": "Wiley & Rapp 2021",
+      "doi": "10.1177/0956797621993111",
+      "paper": "https://journals.sagepub.com/doi/full/10.1177/0956797621993111",
+      "task": "Arabic letter learning",
+      "reason": "PUBLISHER_DECLARES_DATA_AND_MATERIALS_NOT_PUBLIC",
+      "raw_public_records_verified": false
+    },
+    {
+      "study": "SymCog",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806920/",
+      "task": "4AFC choose graphic meaning of animation",
+      "reason": "SEMANTIC_LABEL_CHOICE_NOT_GLYPH_IDENTITY"
+    }
+  ],
+  "note": "Published paper-level aggregate results are already visible for some nonqualifying sources. No raw human response values were inspected; those sources cannot be repurposed as prospective witnesses."
+}
