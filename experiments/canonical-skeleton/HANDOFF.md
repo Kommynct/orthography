@@ -2,6 +2,12 @@
 
 Updated 2026-12-11. Repo `Kommynct/orthography`, public branch `experiment/canonical-skeleton-local-v1`. This is a **separately authorized, isolated** generator experiment. No main-branch edits, no accepted font/inventory changes, no independent-reserve access, no research qualification, no owner computer, no paid/self-hosted runner. Phase186 human-confusion observer remains blocked.
 
+## Provisional next-phase pair ranking (2026-12-11)
+
+New experiment-only code screens all 630 unordered pairs by their **exact currently scored skeleton/native composite similarity**, sorts most to least similar, and emits each pair's score, rank and provisional `fail`/`screen` grade. The engineering risk signal is the worst 10% (63 of 630) subject to score >=0.70. It is an **identity-blind relative triage rule, not a psychophysical failure probability**. It intentionally finds `f7` without a special case. Under prior immutable smoke results `f7` scored 0.7302495837211609 and ranked 40/630; the old 0.74 cutoff missed it. `cf` scored 0.836162, `c7` 0.780091, and `m0` 0.889704.
+
+`risk_ranking`, `risk_pairs`, `priority_pairs` and `assess_focused_transaction` now use automatic ranking instead of `review_pairs`; they can prioritize a severe pair even when below the older absolute collision threshold. Candidate rejection still protects earlier high-risk pairs and historic >0.74 absolute collisions. A pair entering the relative top decile solely because some other pair improved is NOT a newly worsened collision. The existing bounded vector-proposal operator remains a stochastic contour perturbation, **not an analytic pairwise repulsion gradient or joint geometry optimizer**. Additional work is needed to derive useful shape modification directions instead of just ranking and selecting candidates. Never claim learned-human similarity or independent qualification from this heuristic.
+
 ## Current objective and verified status
 
 **User-defined goal:** produce the simplest visually meaningful centerline of each of 36 glyphs, without treating stylistic serifs, flourishes, small bends or font-specific thickening as character identity. Remove even visible unnecessary ornament when core shape and inventory distinctiveness remain intact; preserve substantial curves, junctions and counters. This must be a generic automatic procedure, never a `u`- or glyph-specific edit. Show the **exact scored minimized 36-glyph chart every relevant turn**, and compare with raw optical skeletons.
