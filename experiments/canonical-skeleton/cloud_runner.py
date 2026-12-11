@@ -252,7 +252,9 @@ def main(argv: list[str] | None = None) -> int:
     chart(tree,output/"chart.svg")
     canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
     canonical_skeleton_figure(tree,cfg,output/"raw_optical_skeletons.png",raw=True)
-    details=skeleton_stage_diagnostic(tree,cfg,output/"u_skeleton_stages.png","u")
+    u_traces=[]
+    details=skeleton_stage_diagnostic(tree,cfg,output/"u_skeleton_stages.png","u",u_traces)
+    details["model_traces"]=u_traces
     (output/"skeleton_diagnostics.json").write_text(json.dumps(details,indent=2)+"\n")
     cup_traces=[]
     cup_details=skeleton_stage_diagnostic(tree,cfg,output/"q_skeleton_stages.png",
