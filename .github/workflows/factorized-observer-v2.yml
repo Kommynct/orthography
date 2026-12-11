@@ -1,10 +1,12 @@
-name: Factorized observer v2 source-free regression (public hosted)
+name: Factorized observer v2 regression and exposed Collins diagnostic
 on:
   push:
     branches: [experiment/canonical-skeleton-local-v1]
     paths:
       - 'experiments/canonical-skeleton/factorized_observer_v2.py'
       - 'experiments/canonical-skeleton/test_factorized_observer_v2.py'
+      - 'experiments/canonical-skeleton/factorized_collins_dev.py'
+      - 'experiments/canonical-skeleton/test_factorized_collins_dev.py'
       - '.github/workflows/factorized-observer-v2.yml'
 permissions:
   contents: read
@@ -12,7 +14,11 @@ jobs:
   regression:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -27,9 +33,16 @@ jobs:
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/observer-v2"
           "$RUNNER_TEMP/observer-v2/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
-      - name: Test factorized model (no human outcomes)
+          "$RUNNER_TEMP/observer-v2/bin/python" -m pip check
+      - name: Tests (Collins is exposed human development)
         shell: bash
         run: |
           set -euo pipefail
           cd experiments/canonical-skeleton
-          "$RUNNER_TEMP/observer-v2/bin/python" -m unittest test_factorized_observer_v2 -v
+          "$RUNNER_TEMP/observer-v2/bin/python" -m unittest test_factorized_observer_v2 test_factorized_collins_dev -v
+      - name: Compare exposed Collins reader-held-out models
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/observer-v2/bin/python" factorized_collins_dev.py
