@@ -1,0 +1,162 @@
+"""Synthetic negative controls for the isolated structural and reading proxies."""
+import copy
+import json
+import unittest
+from xml.etree import ElementTree as ET
+
+import numpy as np
+
+import engine
+import human_evidence
+import perceptual_analysis as pa
+import reading_objectives as reading
+import vector_proposals
+
+C=json.loads((engine.HERE/"config.json").read_text())
+
+
+def segment(y0=24, x0=12, y1=24, x1=48):
+    from skimage.draw import line
+    mask=np.zeros((64,64),dtype=bool)
+    rr,cc=line(y0,x0,y1,x1)
+    mask[rr,cc]=True
+    return mask
+
+
+class StructuralCorrespondenceTests(unittest.TestCase):
+    def test_identical_skeleton_has_full_similarity_and_no_difference(self):
+        a=segment()
+        b,alignment=pa.align(a,a,C)
+        self.assertEqual(alignment["aligned_similarity"],1.)
+        report=pa.compare_skeletons(a,a,C)
+        self.assertEqual(report["distinguishing_fraction"],0)
+        self.assertEqual(report["topology_a"],report["topology_b"])
+
+    def test_macro_geometry_change_survives_registration(self):
+        a=segment()
+        b=segment(y0=12,y1=48,x0=32,x1=32)
+        report=pa.compare_skeletons(a,b,C)
+        self.assertEqual(report["topology_a"],[1,0])
+        self.assertEqual(report["topology_b"],[1,0])
+        # D4 invariance correctly matches a vertical stroke to horizontal.
+        self.assertLess(report["distinguishing_fraction"],.10)
+        b=segment(y0=12,y1=12,x0=12,x1=49)
+        b[12:46,49]=True
+        contrast=pa.compare_skeletons(a,b,C)
+        self.assertGreater(contrast["distinguishing_fraction"],.10)
+
+    def test_junction_and_endpoint_structure_is_reported(self):
+        a=segment()
+        a[11:25,30]=True
+        b=segment()
+        self.assertGreaterEqual(len(pa.landmarks(a)["junctions"]),1)
+        structural=pa.compare_skeletons(a,b,C)
+        self.assertGreater(structural["endpoints"]["unmatched"],0)
+
+    def test_pair_report_all_scales_and_no_identity_override(self):
+        a=segment()
+        b=segment(15,15,45,45)
+        signatures={"a":{"masks":[a]*3},"f":{"masks":[b]*3}}
+        report=pa.inventory_pairs(signatures,{"af":.9},C,count=1)
+        self.assertEqual(len(report["pairs"][0]["scales"]),3)
+        self.assertEqual(report["pairs"][0]["pair"],"af")
+        self.assertFalse(report["human_validated"])
+
+    def test_guidance_comes_from_overlapping_geometry(self):
+        a=segment()
+        raster=np.zeros((138,75),dtype=np.float32)
+        raster[48:88,12:65]=1.
+        guide=pa.repulsion_guidance(a,a,raster,C)
+        self.assertEqual(len(guide["directions_svg"]),4)
+        self.assertTrue(all(np.isfinite(c) for c in guide["point_svg"]))
+        self.assertLess(np.dot(guide["directions_svg"][0],
+                               guide["directions_svg"][1]),-.99)
+
+
+class DirectedGeometryTests(unittest.TestCase):
+    def test_guided_deformation_only_changes_existing_path_coordinates(self):
+        path=ET.Element(engine.Q("g"))
+        ET.SubElement(path,engine.Q("path"),{
+            "d":"M100 100 L200 100 L200 200 L100 200 Z",
+            "fill":"#111111"})
+        original=copy.deepcopy(path)
+        guide={"point_svg":[100,100],
+               "directions_svg":[[1,0],[-1,0],[0,1],[0,-1]]}
+        changes=vector_proposals.guided_deform(path,guide,C,0)
+        self.assertGreater(changes,0)
+        before=vector_proposals.parse_path(original[0].get("d"))
+        after=vector_proposals.parse_path(path[0].get("d"))
+        self.assertEqual([op for op,_ in before],[op for op,_ in after])
+        self.assertNotEqual(before,after)
+        self.assertEqual(path[0].get("fill"),original[0].get("fill"))
+
+    def test_reverse_direction_reverses_local_motion(self):
+        original=ET.Element(engine.Q("g"))
+        ET.SubElement(original,engine.Q("path"),{
+            "d":"M100 100 L200 100 L200 200 L100 200 Z"})
+        guide={"point_svg":[100,100],
+               "directions_svg":[[1,0],[-1,0],[0,1],[0,-1]]}
+        positive=copy.deepcopy(original)
+        negative=copy.deepcopy(original)
+        vector_proposals.guided_deform(positive,guide,C,0)
+        vector_proposals.guided_deform(negative,guide,C,1)
+        x1=vector_proposals.parse_path(positive[0].get("d"))[0][1][0]
+        x2=vector_proposals.parse_path(negative[0].get("d"))[0][1][0]
+        self.assertGreater(x1,100)
+        self.assertLess(x2,100)
+
+    def test_risk_energy_protects_whole_inventory(self):
+        old={"ab":.91,"ac":.715,"bc":.31}
+        new={"ab":.90,"ac":.82,"bc":.31}
+        result=engine.assess_transaction(old,new,C)
+        self.assertFalse(result["accepted"])
+        self.assertLess(result["risk_energy_reduction"],0)
+
+
+class SequenceAndValidationTests(unittest.TestCase):
+    def test_exact_mapping_requires_complete_bijection(self):
+        pairs={a+b:.1 for i,a in enumerate(reading.CHARS)
+               for b in reading.CHARS[i+1:]}
+        initial=reading.mapping_cost(pairs,"quick 0123456789")
+        self.assertEqual(initial,0.)
+        mapped={c:c for c in reading.CHARS}
+        mapped["a"]="b"
+        with self.assertRaisesRegex(ValueError,"permutation"):
+            reading.mapping_cost(pairs,"aab",mapped)
+
+    def test_target_risk_depends_on_mapping_and_actual_input_text(self):
+        pairs={a+b:.05 for i,a in enumerate(reading.CHARS)
+               for b in reading.CHARS[i+1:]}
+        pairs["ab"]=.96
+        identity=reading.mapping_cost(pairs,"aaaa b")
+        swapped={c:c for c in reading.CHARS}
+        swapped["b"],swapped["z"]=swapped["z"],swapped["b"]
+        self.assertLess(reading.mapping_cost(pairs,"aaaa b",swapped),identity)
+
+    def test_crowded_similarity_resolves_changed_center(self):
+        a=np.zeros((20,12),dtype=float)
+        a[4:16,4]=1.
+        b=np.zeros_like(a)
+        b[4:16,9]=1.
+        self.assertAlmostEqual(reading.crowded_pair(a,a,a,a),1.,places=7)
+        self.assertLess(reading.crowded_pair(a,b,a,a),1.)
+        _,contexts=reading.text_contexts("a7a 777")
+        self.assertTrue(any(center=="7" for _,center,_,_ in contexts))
+
+    def test_independent_human_trial_validator_is_conservative(self):
+        probs={c:0. for c in human_evidence.CHARS}
+        probs["a"]=.9
+        probs["b"]=.1
+        before={"family":"dev","reader":"r0","target":"a",
+                "chosen":"a","predicted":probs}
+        after={"family":"held","reader":"r1","target":"a",
+               "chosen":"b","predicted":probs}
+        score=human_evidence.wrong_identity_report([before],[after])
+        self.assertFalse(score["human_validated"])
+        self.assertEqual(score["wrong_choices"],1)
+        with self.assertRaisesRegex(ValueError,"shares development"):
+            human_evidence.wrong_identity_report([before],[dict(after,family="dev")])
+
+
+if __name__=="__main__":
+    unittest.main()
