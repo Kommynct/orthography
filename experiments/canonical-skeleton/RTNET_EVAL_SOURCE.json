@@ -1,9 +1,9 @@
 {
-  "status": "RTNET_DEVELOPMENT_ONLY_PENDING_DESIGN_AUDIT",
+  "status": "RTNET_DEVELOPMENT_ONLY_LOCKED",
   "protected": "never_read",
   "orientation": "F",
   "mnist_index": "test-one-based",
-  "design_verified": false,
+  "design_verified": true,
   "manifests": {
     "schedule": {
       "path": "results/rtnet-schedule/rtnet-schedule-20261211-02/results.json",
@@ -16,17 +16,28 @@
     "methods": {
       "path": "results/rtnet-methods/rtnet-methods-20261211-01/results.json",
       "sha256": "1f3dd08b3f8087ef5c5def241f91995624473139ce6bdd260f8445904b02067a"
+    },
+    "design": {
+      "path": "results/rtnet-design/rtnet-design-20261211-01/results.json",
+      "sha256": "fadcc9e29b4774df81d055cbd5dd979fdf0e93d9503b463afda35f0dabe761c8"
     }
   },
   "effective_inclusion": {
     "speed_mean_rt_strictly_faster": true,
+    "accuracy_min_inclusive": 0.55,
+    "accuracy_max_inclusive": 0.95,
+    "confidence_mean_lower_inclusive": 1.3,
     "confidence_mean_upper_inclusive": 3.85,
     "expected_speed_removed": 2,
-    "expected_confidence_removed": 2,
+    "expected_accuracy_removed": 0,
+    "expected_confidence_floor_removed": 0,
+    "expected_confidence_ceiling_removed": 2,
     "expected_readers": 60,
     "expected_trials": 57600
   },
-  "accuracy_rule": "Published report states no accuracy floor/ceiling exclusions. Recover original preregistration before unlocking.",
+  "accuracy_rule": "Original public preregistration kmraq: exclude accuracy <.55 or >.95; published report zero. Confidence floor <1.3, published modified ceiling >3.85. Validate counts before fitting.",
   "method_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261928/",
-  "preregistration": "https://osf.io/kmraq"
+  "preregistration": "https://osf.io/kmraq",
+  "physical": "21.5 inch Dell P2217H, 1920x1080, 60 Hz, viewing distance 60 cm, 6.06-degree 256px field; MATLAB imresize 28 to84 then centered padding; keyboard choice digits 1–8.",
+  "choice_rows": "All valid selected identity trials after reader exclusions; no RT trimming for choice-only risk. Descriptive RT untrimmed and not represented as published RT statistic reproduction."
 }

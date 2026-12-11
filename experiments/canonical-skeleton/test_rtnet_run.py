@@ -4,20 +4,25 @@ from rtnet_run import published_sample
 
 class TestPublishedSample(unittest.TestCase):
     def test_effective_exclusions(self):
-        # Synthetic unit fixture, not human observations.
-        subjects=np.repeat(np.arange(1,5),2)
-        speed=np.tile([0,1],4)
-        rt=np.array([2,1,1,1,2,1,2,1],dtype=float)
-        confidence=np.array([3,3,1,1,4,4,3,4])
-        keep,info=published_sample(subjects,speed,rt,confidence)
-        np.testing.assert_array_equal(keep,[True,True,False,False,False,False,True,True])
+        # Synthetic regression fixture, never treated as human evidence.
+        subjects=np.repeat(np.arange(1,7),10)
+        speed=np.tile([0,1],30)
+        rt=np.tile([2.,1.],30); rt[10:20]=1.
+        confidence=np.repeat([3,3,4,3,1,3],10)
+        correct=np.tile([1]*8+[0]*2,6)
+        correct[30:40]=0
+        keep,info=published_sample(subjects,speed,rt,confidence,correct)
+        self.assertEqual(set(subjects[keep]),{1,6})
         self.assertEqual(info["speed_instruction_exclusions"],1)
-        self.assertEqual(info["confidence_exclusions"],1)
-    def test_confidence_boundary(self):
+        self.assertEqual(info["accuracy_exclusions"],1)
+        self.assertEqual(info["confidence_floor_exclusions"],1)
+        self.assertEqual(info["confidence_ceiling_exclusions"],1)
+    def test_threshold_boundaries(self):
         subjects=np.ones(20)
         speed=np.tile([0,1],10)
         rt=np.tile([2,1],10)
         confidence=np.array([3]*3+[4]*17)
-        keep,info=published_sample(subjects,speed,rt,confidence)
+        correct=np.array([1]*19+[0])
+        keep,info=published_sample(subjects,speed,rt,confidence,correct)
         self.assertTrue(keep.all())
-        self.assertEqual(info["confidence_exclusions"],0)
+        self.assertEqual(info["confidence_ceiling_exclusions"],0)
