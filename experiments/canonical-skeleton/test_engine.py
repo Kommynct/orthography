@@ -145,6 +145,18 @@ class MinimumDescriptionTests(unittest.TestCase):
         restored=description_models.rasterize(chain,models,(64,64))
         self.assertGreaterEqual(np.argwhere(restored)[:,0].max(),40)
 
+    def test_terminal_ornament_exception_cannot_flatten_major_arc(self):
+        import description_models
+        angles=np.linspace(0,np.pi,61)
+        chain=[tuple(np.rint(point).astype(int)) for point in
+               np.stack((24+18*np.sin(angles),32+16*np.cos(angles)),axis=1)]
+        models=description_models.describe_chain(
+            chain,True,True,max_deviation=4.5,max_terminal_move=3.0,
+            terminal_run=25.0,terminal_tolerance=9.0)
+        self.assertTrue(any(p.kind=="quadratic" for p in models),
+                        f"broad terminal-to-terminal arc collapsed into lines: {models}")
+
+
     def test_minimum_description_skeleton_preserves_cross_and_counter(self):
         import skeleton_geometry
         from skimage.draw import circle_perimeter
