@@ -173,7 +173,7 @@ def verify_prescore(bundle: dict) -> None:
         raise ValueError("invalid fixed probability packet")
 
 
-def validate_outcomes(data: dict, ids: list[str]) -> tuple[np.ndarray, np.ndarray, list[str]]:
+def validate_outcomes(data: dict, ids: list[str]) -> tuple[np.ndarray, np.ndarray, list[str], np.ndarray, np.ndarray]:
     """Require explicit reader/target opportunities and *all* choice cells."""
     if (not isinstance(data, dict) or set(data) != {
             "schema", "family_id", "source_id", "reader_group", "opportunities", "choices"} or
@@ -210,15 +210,21 @@ def validate_outcomes(data: dict, ids: list[str]) -> tuple[np.ndarray, np.ndarra
         raise ValueError("all offered choices need explicit cells, including zero-count ones")
     observations = np.zeros((len(ids),len(ids)),dtype=np.int64)
     trials = np.zeros(len(ids),dtype=np.int64)
+    reader_observed = np.zeros((len(readers),len(ids),len(ids)), dtype=np.int64)
+    reader_present = np.zeros((len(readers),len(ids)),dtype=np.int64)
+    reader_index = {name:i for i,name in enumerate(readers)}
+    identity_index = {name:i for i,name in enumerate(ids)}
     for (r,t),opportunities_n in opportunities.items():
         row_sum = sum(cells[(r,t,c)] for c in ids)
         if row_sum > opportunities_n:
             raise ValueError("selected choices exceed presentations; do not invent omissions")
-        i = ids.index(t)
+        i, ri = identity_index[t], reader_index[r]
         trials[i] += opportunities_n
+        reader_present[ri,i] += opportunities_n
         for j,c in enumerate(ids):
             observations[i,j] += cells[(r,t,c)]
-    return observations, trials, readers
+            reader_observed[ri,i,j] += cells[(r,t,c)]
+    return observations, trials, readers, reader_observed, reader_present
 
 
 def evaluate_prescore(bundle: dict, results: dict) -> dict:
@@ -227,7 +233,7 @@ def evaluate_prescore(bundle: dict, results: dict) -> dict:
             results.get("family_id") != bundle["family_id"]):
         raise ValueError("independent results do not match prescored source")
     ids = bundle["offered_ids"]
-    observed, trials, readers = validate_outcomes(results, ids)
+    observed, trials, readers, reader_obs, reader_opportunities = validate_outcomes(results, ids)
     n = len(ids)
     p = np.asarray(bundle["conditional_choice_probs"])
     selected = int(observed.sum())
@@ -260,12 +266,45 @@ def evaluate_prescore(bundle: dict, results: dict) -> dict:
             if actual:
                 pair_sign.append(np.sign(actual) == np.sign(predicted))
     largest_pair = observed_pairs[0] if wrong else None
+    reader_presentations = reader_opportunities.sum(axis=1)
+    reader_selected = reader_obs.sum(axis=(1,2))
+    reader_correct = np.trace(reader_obs,axis1=1,axis2=2).sum(axis=1)
+    reader_wrong = reader_selected - reader_correct
+    reader_fractions = reader_wrong/reader_presentations
+    # Reader bootstrap resamples whole people, never individual trials as if
+    # participants were interchangeable IID images. All outcomes remain exposed.
+    random = np.random.default_rng(20241211)
+    boot_nll = []
+    boot_wrong_mae = []
+    logp = np.log(np.maximum(p,SMALL))
+    for _ in range(600):
+        indices = random.integers(0,len(readers),size=len(readers))
+        sample_obs = reader_obs[indices].sum(axis=0)
+        sample_present = reader_opportunities[indices].sum(axis=0)
+        sample_selected = int(sample_obs.sum())
+        if sample_selected:
+            boot_nll.append(float(-np.sum(sample_obs*logp)/sample_selected))
+        sample_wrong = sample_obs.sum(axis=1)-np.diag(sample_obs)
+        sample_risk = sample_wrong/np.maximum(sample_present,1)
+        valid = sample_present > 0
+        if np.any(valid):
+            boot_wrong_mae.append(float(np.mean(abs(sample_risk[valid]-exp_risk[valid]))))
+    def interval(values):
+        return ([float(x) for x in np.quantile(values,[0.025,0.975])]
+                if values else None)
     return {
         "schema": 1,
         "status": "UNQUALIFIED_DIAGNOSTIC_ONLY; no automatic acceptance",
         "source_id": bundle["source_id"], "family_id": bundle["family_id"],
         "prescore_sha256": bundle["prescore_payload_sha256"],
         "n_readers": len(readers), "offered_n": n,
+        "reader_wrong_fraction_sd": float(np.std(reader_fractions,ddof=1)),
+        "reader_wrong_fraction_range": [
+            float(reader_fractions.min()),float(reader_fractions.max())],
+        "reader_wrong_fraction_values_unlabeled": [
+            float(x) for x in reader_fractions],
+        "reader_bootstrap_95pct_full_nll": interval(boot_nll),
+        "reader_bootstrap_95pct_absolute_wrong_mae": interval(boot_wrong_mae),
         "presentations": int(trials.sum()), "recorded_choices": selected,
         "wrong_choices": wrong, "inferred_omissions": omissions,
         "full_choice_nll": (-float(np.sum(observed*np.log(np.maximum(p,SMALL))))/selected
