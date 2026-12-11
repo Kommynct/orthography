@@ -1,15 +1,16 @@
-# Canonical skeleton — isolated observer development
+# Canonical skeleton — isolated human-confusion observer
 
-**Status:** Collins (2024) human directed choices evaluated as exposed **single-family development**, not independent glyph qualification. No approved new alphabet or active synthesis.
+**No qualifying alphabet.** Preserve Phase186's stop, accepted inventory, independent reserves, negative fixtures and immutable acceptance protocol.
 
-Read `AGENTS.md` and `PROJECT_STATE.md`, then [active handoff](HANDOFF.md) and [evidence audit](ONLINE_EVIDENCE_AUDIT_20261211.md). All original requirements, independent reserves, and acceptance gates remain intact.
+Read `AGENTS.md` → `PROJECT_STATE.md` → [active handoff](HANDOFF.md) → [human evidence audit](ONLINE_EVIDENCE_AUDIT_20261211.md).
 
-## Reproduce Collins benchmark
+## Collins directed-choice development
 
-- Source: [11 readers × 9 target × 9 chosen identity counts](evidence/development/collins_2024_confusions.csv), unchanged; 15,840 presentations, 15,679 selected responses, 161 omissions.
-- Implementation: `collins_observer.py`, `test_collins_observer.py`. Seven multiclass models, leave-one-reader-out fits, response priors, lapse, optical/pixel/skeleton distances, actual wrong-identity ranking, asymmetry, absolute opportunity risk, reader-level dispersion, bootstrap deltas.
-- [Validated GitHub Actions run](https://github.com/Kommynct/orthography/actions/runs/48837934989), nine tests passed. [Compact report](results/collins/collins-dev-20261211-04/REPORT.md) · [Figure](results/collins/collins-dev-20261211-04/approximate_stimuli.svg) · [Numerical evidence](results/collins/collins-dev-20261211-04/report.json) · [Hash manifest](results/collins/collins-dev-20261211-04/manifest.json).
-- `.github/workflows/collins-observer.yml` starts only on an intentional sole-file `collins-run-request.json` update with `[collins-run]` and exact source-parent pin. Current request is consumed and cannot rerun against the same output ID. Never start on ordinary pushes.
-- **Caveat:** published dimensions do not include exact deployed pixels; rendering uses an *illustrative* 0.6-cm stroke and other uncertain display assumptions. Original canonical geometry extractor unchanged. Orientation-preserving image similarity improved exposed directed top-ten recall (0.90 vs 0.00 invariant), but no source-family generalization is established.
+- [Original counts](evidence/development/collins_2024_confusions.csv): 11 readers ×9 targets ×9 choices, 15,840 presentations, 15,679 chosen responses, 8,732 wrong, 161 missing. Single exposed nonletter family; exact displayed pixels unavailable.
+- `collins_observer.py`, `test_collins_observer.py`: original reader-held-out probabilities, calibration, tail retrieval, absolute errors and response-bias baselines.
+- `collins_sensitivity.py`, `test_collins_sensitivity.py`: fixed 14-condition stroke/anchor/size/contrast/polarity stress grid, locked baseline calibrations, optic/bias decomposition and inspector gallery. Unverified 0.6-cm schematic stroke. Contrast/polarity normalization gives no human perceptual evidence.
+- **Reusable candidate:** `geometry_observer.py` and `test_geometry_observer.py`. Identity-neutral arbitrary registered foreground-mask optical cosine similarity at 0.85/1.8/3.2px. Pose preserved, generic probability calculation provided. Collins-specific response priors must not transfer to unseen alphabets.
+- [GitHub Actions success, 23 tests](https://github.com/Kommynct/orthography/actions/runs/48839292842); [full report](results/collins/collins-general-20261211-01/REPORT.md), [sensitivity report](results/collins/collins-general-20261211-01/SENSITIVITY.md), [machine-readable outputs](results/collins/collins-general-20261211-01/sensitivity.json), [gallery](results/collins/collins-general-20261211-01/sensitivity_figure.png), [SHA256 provenance](results/collins/collins-general-20261211-01/manifest.json). Archive commit `6fa512ae662ae7fa5951a95c019f17a87a986099`.
+- Original optical baseline exact replay: full NLL 1.7207, wrong NLL 1.8617, directed top-10 90%; invariant skeleton 0%. Optical 90% within predefined reconstructions, skeleton highly unstable across widths. None independently validated outside Collins.
 
-The existing `engine.py`, `skeleton_geometry.py`, `perceptual_analysis.py`, baseline SVGs, native negative fixtures, independent reserves, and Phase186 stopping rule are unchanged. The older `cloud_runner.py` archive retains historical provisional skeleton diagnostics, not evidence of a human-qualified optimizer.
+`.github/workflows/collins-observer.yml` runs only on a sole-file source-pinned update to `collins-run-request.json` with `[collins-run]`, public runners, bounded time, no ordinary-push allocation. Current request ID consumed; future runs require deliberate new pinned request and unique ID. No automatic model admission. Existing accepted glyphs and legacy engine similarity unchanged.
