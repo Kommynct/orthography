@@ -5,6 +5,10 @@
 
 **Isolation:** This experiment does not modify or qualify the accepted `Kommynct/orthography` research inventory. The research `AGENTS.md`, `PROJECT_STATE.md`, `docs/CONTRACT.md`, `ci/research_state.json`, `ci/protocols/acceptance-v1.json`, reserves, and negative fixtures remain authoritative for the main project. The owner separately authorized *this isolated branch* to develop generator code without lifting the main Phase186 stop.
 
+## Latest source-readiness work — 2026-12-11
+
+**145 tests passed** for public pseudo-Sloan source-specific trial adapter; Actions run `48815444773`, verified archive `smoke-pseudofont-trials-20261211-02` at evidence commit `2559197bc5f0644dffac1bc5988ea4b94537d72f`. New `pseudo_sloan_adapter.py` validates actual target/selected-identity decoding of *synthetic* six-way response records without copying child IDs; test suite rejects misaligned cues, invalid options and nonpseudo conditions. [Pinned source hashes](PSEUDOSLOAN_PUBLIC_SOURCE_PIN.json) identify all six published pseudo glyph SVGs and trial-template files. [Unsent author data request](PSEUDOSLOAN_ACCESS_REQUEST.md) states the minimal de-identified data needed. This is **not** human observer validation, and no independent human responses were accessed. The 36-glyph baseline remains unchanged. [Source evidence audit](ONLINE_EVIDENCE_AUDIT_20261211.md) and [handoff](HANDOFF.md) describe the 401 OSF access blocker and frozen no-synthesis gate.
+
 ## Current measured result (2026-12-11)
 
 **Improved orthography: NOT achieved; independent observer acceptance still blocked.** Latest experiment-only smoke `smoke-evidence-freeze-20261211-01` passed **134 tests** (Actions `48769684113`, evidence commit `ceaa4337b278a36c2730fd760e3fef02e243b5eb`). The latest bounded `opt-real-blockers-20261211-01` accepted **0 glyph edits** despite identifying the true hard `bz` blocker; its coupled counter-edit created additional collisions. The 36-glyph 14/18/24px baseline remains unchanged.
