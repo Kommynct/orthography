@@ -139,6 +139,15 @@ class DirectedGeometryTests(unittest.TestCase):
             "z","iz",before,after,None,None,old_native,new_native,C)
         self.assertEqual(selected,"bz")
 
+    def test_native_collision_is_blocker_even_when_composite_is_unchanged(self):
+        before={"iz":.90,"bz":.705}
+        after={"iz":.88,"bz":.705}
+        native_before={"iz":.90,"bz":.95}
+        native_after={"iz":.90,"bz":.97}
+        selected=engine.select_blocking_collision(
+            "z","iz",before,after,None,None,native_before,native_after,C)
+        self.assertEqual(selected,"bz")
+
     def test_compensation_abstains_on_locked_hard_rival(self):
         before={"t1":.76,"tx":.71}
         after={"t1":.78,"tx":.73}
