@@ -72,8 +72,20 @@ jobs:
                                   print("SOURCE",name,ln,line[:210])
                                   displayed+=1
                                   if displayed==75:break
-                  print("SEAL_CATEGORIES",json.dumps({"opened":["README.txt","root-level *.py","PNG file headers only"],"never_opened":["raw_data/*","data/*","*.npy","*.pyc","human outcomes"]}))
-                  paths=sorted(n for n in files if n.startswith("runtime_learning_code/images/deva_2/") and n.endswith(".png"))
+                  print("SEAL_CATEGORIES",json.dumps({"source_files_opened":["README.txt","root-level *.py","PNG files for source metadata"],"array_headers_read_only":["raw_deva_stims.npy","raw_deva_choices.npy","deva_answers.npy","raw_deva_rtimes.npy"],"array_payload_values_read":False,"human_choices_inspected":False}))
+                  experimental=sorted(n for n in files if n.startswith("runtime_learning_code/images/devanagari/") and n.endswith(".png"))
+                  assert len(experimental)==320
+                  fingerprint=hashlib.sha256()
+                  formats={}
+                  for name in experimental:
+                      b=z.read(name)
+                      assert len(b)<10000 and b[:8]==bytes.fromhex("89504e470d0a1a0a") and b[12:16]==b"IHDR"
+                      width,height,bit_depth,color=struct.unpack(">IIBB",b[16:26])
+                      fmt=(width,height,bit_depth,color)
+                      formats[str(fmt)]=formats.get(str(fmt),0)+1
+                      fingerprint.update((name+"\\t"+hashlib.sha256(b).hexdigest()+"\\n").encode("ascii"))
+                  print("EXPERIMENT2_320_SOURCE_IMAGES",json.dumps({"count":len(experimental),"sha256_of_sorted_paths_and_per_file_sha256":fingerprint.hexdigest(),"canvas_formats":formats,"response_values_accessed":False}))
+                  paths=experimental
                   for name in [next((n for n in paths if pathlib.PurePosixPath(n).name.startswith(str(i)+"-")),None) for i in (1,2,3,4)]:
                       if name is None:continue
                       b=z.read(name)
