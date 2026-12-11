@@ -55,12 +55,17 @@ def chart(tree: ET.ElementTree, output: Path) -> None:
 
 
 def canonical_skeleton_figure(tree: ET.ElementTree, cfg: dict, output: Path,
-                              focus: bool = False) -> None:
-    """Show exactly the skeleton masks used by the optimizer before invariance transforms."""
+                              focus: bool = False, raw: bool = False) -> None:
+    """Plot original or minimized skeletons with identical identity/size/layout."""
     names = ("m", "0", "c", "7") if focus else tuple(CHARS)
     glyphs = engine.groups(tree)
-    masks = {name: engine.canonical_skeleton_masks(
-        engine.render(glyphs[name], cfg["analysis_px"]), cfg) for name in names}
+    masks = {}
+    for name in names:
+        image=engine.render(glyphs[name],cfg["analysis_px"])
+        if raw:
+            masks[name]=[before for before,_ in engine.observer_skeleton_stages(image,cfg)]
+        else:
+            masks[name]=engine.canonical_skeleton_masks(image,cfg)
     blurs = cfg["simplification_blurs"]
     font = ImageFont.load_default(size=17 if focus else 14)
     if focus:
@@ -246,6 +251,7 @@ def main(argv: list[str] | None = None) -> int:
                       "native":cfg["native_collision_threshold"]}},sort_keys=True))
     chart(tree,output/"chart.svg")
     canonical_skeleton_figure(tree,cfg,output/"canonical_skeletons.png")
+    canonical_skeleton_figure(tree,cfg,output/"raw_optical_skeletons.png",raw=True)
     details=skeleton_stage_diagnostic(tree,cfg,output/"u_skeleton_stages.png","u")
     (output/"skeleton_diagnostics.json").write_text(json.dumps(details,indent=2)+"\n")
     cup_traces=[]
