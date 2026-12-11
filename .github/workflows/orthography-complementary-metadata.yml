@@ -42,7 +42,9 @@ jobs:
               u=urllib.parse.urlparse(url)
               assert u.scheme=='https' and not u.username and not u.password
               if kind=='osf':
-                  assert u.netloc=='api.osf.io' and re.fullmatch(r'/v2/(nodes/[a-z0-9]+/(?:children/|files/(?:[^/]+/)?|)|files/[a-zA-Z0-9]+/)',u.path)
+                  if u.netloc!='api.osf.io' or not re.fullmatch(r'/v2/(nodes/[a-z0-9]+/(?:children/|files/(?:[a-z0-9_-]+/(?:[a-f0-9]{24}/)?)?|)|files/[a-f0-9]{24}/)',u.path):
+                      print(json.dumps({'status':'metadata_url_outside_allowlist','host':u.netloc,'path':u.path}),flush=True)
+                      return {}
               else:
                   assert u.netloc=='huggingface.co' and u.path=='/api/datasets/majapavlo/image-level-soft-label-digits'
               try:
