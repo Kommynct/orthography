@@ -1,20 +1,22 @@
-# Phase186 — public independent human wrong-identity evidence still unavailable (2026-12-11)
+# Phase186 — public human multiway archive acquired, independent validation still blocked
 
-**NO qualified independent observer. Alphabet synthesis PAUSED. Joint solver certification also outstanding.** Do not change accepted glyphs, immutable Phase186 acceptance, frozen observer v1 and prescore, protected reserves or negative fixtures. No claim of superiority over Latin.
+**ALPHABET SYNTHESIS PAUSED; NO human-qualified observer; solver gate separately blocked.** Preserve immutable `ci/protocols/acceptance-v1.json`, frozen `geometry_observer.py` / `INDEPENDENT_PRESCORE_V1.json` / `independent_prescore.py`, independent reserves, negative fixtures, and accepted glyph inventory. No Latin superiority claim.
 
-## Human evidence and model status
-- Collins 2024: 11 readers, nine radial unfamiliar symbols, 15,840 presentations, 8,732 actual wrong choices, 161 omissions. All **EXPOSED development**; original rendered experiment pixels unavailable.
-- Frozen v1: full-choice / conditional wrong NLL 1.7207 / 1.8617, top-ten directed confusion recall 90%.
-- Factorized v2: 1.6959 / 1.8049, 90% recall, calibration and asymmetry weaknesses.
-- Experimental v3: 1.6864 / 1.7879, but recall 70%, severe-tail coverage 87.4%, asymmetry 65.7%. **Failed preregistered advancement**; never promote. [GitHub Actions run](https://github.com/Kommynct/orthography/actions/runs/48848074423) confirms tests, not observer validity.
-- Auckland ten original SVGs verified; pooled published outcomes exposed; no exact deployed pixels or reader-level responses. No independent evaluation.
+## Development observer (EXPOSED, not independent)
+- Collins (2024) 11 readers ×9 unfamiliar circle-line identities, 8,732 actual wrong choices. Native deployed pixels unavailable.
+- V1 full/wrong-choice NLL **1.7207/1.8617**, directed top-ten 90%. Factorized v2 **1.6959/1.8049**, top-ten 90%; calibration/asymmetry weaknesses.
+- Experimental v3 **1.6864/1.7879**, but **FAILED** declared advancement: top-ten 70%, severe-tail coverage 87.4%, asymmetry 65.7%. [Completed tests](https://github.com/Kommynct/orthography/actions/runs/48848074423) do not imply human validity.
+- Auckland original pictogram SVGs verified, but published pooled confusion results exposed; deployed pixel parity and reader records unverified.
 
-## Acquisition since previous handoff
-[Live evidence audit](experiments/canonical-skeleton/ONLINE_EVIDENCE_AUDIT_20261211.md) and [exposure ledger](history/DATA.md) include new public targeted screening. Two structurally relevant four-or-five-choice tasks:
-- [German et al. (2023), OSF mhgfv](https://osf.io/mhgfv/): four unfamiliar Devanagari categories and 123 participants, but previous attempted download reported empty, renewed public API/OSF fetch failed, raw response schema and display pixels unverified.
-- [Seyll & Content (2021), OSF a2893](https://osf.io/a2893/): learned novel glyphs; four-way variant recognition is not distinct-identity selection; separate multiway glyph classification may qualify in principle, but OSF manifest/response files and pixels inaccessible or unverified.
+## New verified public source, all human outcomes SEALED
+[German et al. 2023 Experiment 2](https://doi.org/10.1371/journal.pcbi.1011445), [OSF direct ZIP](https://osf.io/download/fhdy6/) **recovered in child component**. [Source-only pinned manifest](experiments/canonical-skeleton/evidence/acquisition/GERMAN_2023_VERIFIED_SOURCE_ONLY.json).
 
-No exact direct downloadable *file* URL, human response bytes, sha256, complete offered trial schema, participant independence or severe-error counts verified. **No qualifying independent archive acquired; no new human outcomes inspected; no prescore committed because stimulus inputs were not verified.** Do not present OSF project links as direct downloads or claim HTTP401 for retrieval failure. Additional false positives: HASYv2 machine-label dataset, Mueller historic familiar-letter matrices.
+- Exact ZIP **76,157,542 bytes**, SHA256 `3d25f662a879795c6b1a0c6eaa8acb782bc19e2c537c525e217ae8dc09587609` recomputed on a public GitHub runner; [successful Actions source audit](https://github.com/Kommynct/orthography/actions/runs/48866332864).
+- **320** original Experiment2 author-supplied Devanagari PNGs, all **105×105 8-bit grayscale**, complete original-byte manifest digest `f027ed1a516217eeba3f74365aac779f2a9e50c32b7686d4581d66b5381f1e9e`.
+- Original `raw_deva_stims`, `raw_deva_choices`, `deva_answers`, `raw_deva_rtimes` **present**, each NumPy header **(123,160)** = **19,680 nominal trial slots** across 123 readers, 4 identity response alternatives. Source README and methods confirm test task and raw choice arrays. **No array payloads, selected-identity errors or omissions inspected. No prescore or score.**
+- Original upstream UCI images CC BY 4.0; OSF project's file-level license unspecified. [Seyll & Content OSF a2893](https://osf.io/a2893/) publicly accessible but has two **empty** data folders, no usable files.
 
-## Immediate next blocker
-Find a truly public independent unfamiliar-glyph multiway selected-response dataset with source-exact native PNGs, trial-level reader/target/chosen/opportunities/omissions, 3+ identities and sufficient severe errors. On verifiable stimulus-only acquisition, freeze sha256, registered original raster geometry and participant/source independence, then create and commit prediction bundle with [independent_prescore.py](experiments/canonical-skeleton/independent_prescore.py) **before** opening human outcomes. That script demands matching-size grayscale original PNGs, complete source manifests and disjoint readers; its diagnostic results alone NEVER authorize synthesis. Score only once, retain failure if it fails. After observer gate, separately certify joint solver.
+**Why no prescore yet:** 320 test exemplars vary by trial, but frozen v1 only permits a single registered original PNG per identity; unknown physical screen size/viewing distance and precise browser-rendered scale preclude truthful `viewing_geometry`. The exposed `de4n7` **Devanagari** visual family (different original eight-typeface SVG source and readers) creates unresolved source-*family* overlap, even though German participants and UCI handwritten source are separate. Do not invent pixel/scale parity or disjointness. Omission accounting/severe error counts unexamined.
+
+## Next action
+Resolve these **source-only** parity, family-independence, and variable-exemplar model issues; do not open human choices until a justified, **committed** all-exemplar outcome-blind prescore and admissibility decision exist. If impossible under frozen protocol, keep German sealed auxiliary and find an unrelated, eligible public unfamiliar glyph family. [Detailed live audit](experiments/canonical-skeleton/ONLINE_EVIDENCE_AUDIT_20261211.md) and [exposure authority](history/DATA.md). After independent observer admission, separately certify joint solver before synthesis.
