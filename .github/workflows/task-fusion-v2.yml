@@ -1,0 +1,118 @@
+name: Task-fusion v2 outcome-blind geometry transfer (public)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths:
+      - 'experiments/canonical-skeleton/task_fusion_transfer_v2.py'
+      - 'experiments/canonical-skeleton/test_task_fusion_transfer_v2.py'
+      - 'experiments/canonical-skeleton/TASK_FUSION_V2_PROTOCOL.json'
+      - 'experiments/canonical-skeleton/task-fusion-v2-run-request.json'
+      - '.github/workflows/task-fusion-v2.yml'
+permissions:
+  contents: read
+concurrency:
+  group: orthography-task-fusion-v2-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  regression-and-explicit-exposed-run:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing hash-pinned CPU dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/fusion-v2-python"
+          "$RUNNER_TEMP/fusion-v2-python/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/fusion-v2-python/bin/python" -m pip check
+      - name: Unit tests without human source downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/fusion-v2-python/bin/python" -m unittest test_task_fusion_transfer_v2 -v
+      - name: Require new explicit request and sole-file commit lease
+        if: contains(github.event.head_commit.message, '[fusion-v2-run]')
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/task-fusion-v2-run-request.json'
+          item=json.loads(pathlib.Path(rel).read_text())
+          assert set(item)=={'schema','state','id','source_commit','protected'}
+          assert item['schema']==2 and item['state']=='requested'
+          assert item['protected']=='never_read'
+          assert re.fullmatch('fusion-v2-[a-z0-9_-]{4,35}',item['id'])
+          assert re.fullmatch('[0-9a-f]{40}',item['source_commit'])
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==item['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines()==[rel]
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/task-fusion-v2')/item['id']).exists()
+          assert os.environ['GITHUB_REF_NAME']=='experiment/canonical-skeleton-local-v1'
+          PY
+      - name: Run preregistered exposed-only development comparison
+        if: contains(github.event.head_commit.message, '[fusion-v2-run]')
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=$(python3 -c 'import json;print(json.load(open("experiments/canonical-skeleton/task-fusion-v2-run-request.json"))["id"])')
+          out="experiments/canonical-skeleton/results/task-fusion-v2/$run_id"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/fusion-v2-python/bin/python" experiments/canonical-skeleton/task_fusion_transfer_v2.py --exposed-development --output "$out/results.json"
+          "$RUNNER_TEMP/fusion-v2-python/bin/python" - "$out" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          f=p/'results.json'
+          data=json.loads(f.read_text())
+          assert data['independent_qualified'] is False and data['alphabet_synthesis_paused'] is True
+          assert data['protected_outcomes_read'] is False
+          assert set(data['comparisons'])=={'raw_separate','iqr_separate','iqr_shared','iqr_equal_family','iqr_transfer_collins_to_sable','iqr_transfer_sable_to_collins','rank_separate','rank_shared','uniform_wrong'}
+          digest=hashlib.sha256(f.read_bytes()).hexdigest()
+          models=data['comparisons']
+          lines=['# Exposed-only geometric transfer v2','',
+                 '**NO independent qualification. German sealed, Sable HOLD uninspected, synthesis paused.**','',
+                 'Source results reflect Collins 9-way visual identification and Sable-Meyer 6-way delayed matching. Scores are never merged across these tasks.','',
+                 'Protocol: TASK_FUSION_V2_PROTOCOL.json; v1 baseline preserved.','',
+                 'Result SHA256: '+digest,'',
+                 '| Model | Collins wrong NLL | Sable-Meyer wrong NLL | Collins Brier | Sable-Meyer Brier |',
+                 '|---|---:|---:|---:|---:|']
+          for name,by_source in models.items():
+              a,b=by_source['collins'],by_source['sable']
+              lines.append(f"| {name} | {a['conditional_wrong_nll']:.6f} | {b['conditional_wrong_nll']:.6f} | {a['multiclass_brier']:.6f} | {b['multiclass_brier']:.6f} |")
+          lines+=['','## Shared-parameter decision','']
+          a,b=models['raw_separate']['collins'],models['raw_separate']['sable']
+          sh=models['iqr_shared']
+          da=sh['collins']['conditional_wrong_nll']-a['conditional_wrong_nll']
+          db=sh['sable']['conditional_wrong_nll']-b['conditional_wrong_nll']
+          lines.append(f"Shared normalized beta minus original separate wrong-NLL: Collins {da:+.6f}; Sable {db:+.6f}. Negative is better.")
+          lines.append('Reader-paired bootstrap intervals and pair support are in results.json. Bootstrap does not measure source-family uncertainty.')
+          lines.append('No new source-family prescore. No observer or solver gate passed.')
+          (p/'REPORT.md').write_text('\n'.join(lines)+'\n')
+          print('RESULT_SHA256',digest)
+          print('NORMALIZED_SHARED_DELTA_WRONG',round(da,7),round(db,7))
+          PY
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/results.json" "$out/REPORT.md"
+          git diff --cached --quiet && { echo 'missing new exposed evidence output' >&2; exit 2; }
+          git commit -m 'Archive exposed-only task-fusion v2 transfer study (nonqualifying)'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
