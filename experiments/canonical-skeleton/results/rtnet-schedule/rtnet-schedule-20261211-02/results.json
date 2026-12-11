@@ -1,0 +1,352 @@
+{
+  "status": "RTNET_SCHEDULE_ONLY",
+  "development_only": true,
+  "participant_response_values_examined": false,
+  "protected_outcomes_read": false,
+  "alphabet_synthesis_paused": true,
+  "source_manifest": {
+    "behavior": {
+      "bytes": 4070306,
+      "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+    },
+    "images": {
+      "bytes": 56891868,
+      "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+    },
+    "codebook": {
+      "bytes": 14160,
+      "sha256": "02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b"
+    }
+  },
+  "image_height_width": [
+    256,
+    256
+  ],
+  "fields": {
+    "difficult_accuracy_focus": {
+      "shape": [
+        120,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 112.7415901184082,
+      "std": 64.9240499096564
+    },
+    "difficult_accuracy_focus_label": {
+      "shape": [
+        1,
+        120
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "min": 1.0,
+      "max": 8.0,
+      "mean": 4.5,
+      "std": 2.29128784747792
+    },
+    "difficult_speed_focus": {
+      "shape": [
+        120,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 112.69143486022949,
+      "std": 64.90951420645527
+    },
+    "difficult_speed_focus_label": {
+      "shape": [
+        1,
+        120
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "min": 1.0,
+      "max": 8.0,
+      "mean": 4.5,
+      "std": 2.29128784747792
+    },
+    "easy_accuracy_focus": {
+      "shape": [
+        120,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 105.3161023457845,
+      "std": 60.61153955918227
+    },
+    "img_height": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "uint16",
+      "finite": true,
+      "min": 256.0,
+      "max": 256.0,
+      "mean": 256.0,
+      "std": 0.0
+    },
+    "img_width": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "uint16",
+      "finite": true,
+      "min": 256.0,
+      "max": 256.0,
+      "mean": 256.0,
+      "std": 0.0
+    },
+    "easy_accuracy_focus_label": {
+      "shape": [
+        1,
+        120
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "min": 1.0,
+      "max": 8.0,
+      "mean": 4.5,
+      "std": 2.29128784747792
+    },
+    "easy_speed_focus": {
+      "shape": [
+        120,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 105.3088394165039,
+      "std": 60.63282006981551
+    },
+    "easy_speed_focus_label": {
+      "shape": [
+        1,
+        120
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "min": 1.0,
+      "max": 8.0,
+      "mean": 4.5,
+      "std": 2.29128784747792
+    },
+    "training_difficult": {
+      "shape": [
+        200,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 112.72481132507325,
+      "std": 64.92725326534294
+    },
+    "training_easy": {
+      "shape": [
+        200,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 105.2593041229248,
+      "std": 60.59048647899973
+    },
+    "training_no_noise": {
+      "shape": [
+        200,
+        65536
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 3.5720233154296874,
+      "std": 27.125434392816057
+    },
+    "training_label": {
+      "shape": [
+        1,
+        200
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "min": 1.0,
+      "max": 8.0,
+      "mean": 4.5,
+      "std": 2.29128784747792
+    }
+  },
+  "public_methods": [
+    {
+      "url": "https://www.nature.com/articles/s41562-024-01914-8",
+      "final_url": "https://www.nature.com/articles/s41562-024-01914-8",
+      "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+      "method_excerpts": []
+    },
+    {
+      "url": "https://www.biorxiv.org/content/10.1101/2022.08.23.505015v2.full",
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fs41562-024-01914-8&format=json",
+      "status": "unavailable",
+      "error": "HTTP Error 500: "
+    }
+  ],
+  "conditions": {
+    "difficult_accuracy_focus": {
+      "image_axis": 0,
+      "stored_per_image_shape": [
+        65536
+      ],
+      "layout_requires_order_verification": true,
+      "unique_image_hashes": 120,
+      "label_counts": {
+        "2": 15,
+        "5": 15,
+        "6": 15,
+        "8": 15,
+        "7": 15,
+        "4": 15,
+        "1": 15,
+        "3": 15
+      },
+      "ordered_hash_digest": "070bf0bb5beb56d3d768326f12ee9d68ab07baee496216d7b60963ab0d16bbd0"
+    },
+    "difficult_speed_focus": {
+      "image_axis": 0,
+      "stored_per_image_shape": [
+        65536
+      ],
+      "layout_requires_order_verification": true,
+      "unique_image_hashes": 120,
+      "label_counts": {
+        "5": 15,
+        "7": 15,
+        "1": 15,
+        "8": 15,
+        "2": 15,
+        "3": 15,
+        "4": 15,
+        "6": 15
+      },
+      "ordered_hash_digest": "01153672e1c98da668998b05d70a4df4227d9b70ccb56930bbb34305a2d328ed"
+    },
+    "easy_accuracy_focus": {
+      "image_axis": 0,
+      "stored_per_image_shape": [
+        65536
+      ],
+      "layout_requires_order_verification": true,
+      "unique_image_hashes": 120,
+      "label_counts": {
+        "8": 15,
+        "2": 15,
+        "5": 15,
+        "4": 15,
+        "3": 15,
+        "6": 15,
+        "7": 15,
+        "1": 15
+      },
+      "ordered_hash_digest": "65a195e10ba9778bb9d235c44f5ca8942940128db28ce43081b11dc5b1a89f2e"
+    },
+    "easy_speed_focus": {
+      "image_axis": 0,
+      "stored_per_image_shape": [
+        65536
+      ],
+      "layout_requires_order_verification": true,
+      "unique_image_hashes": 120,
+      "label_counts": {
+        "3": 15,
+        "1": 15,
+        "6": 15,
+        "2": 15,
+        "8": 15,
+        "5": 15,
+        "4": 15,
+        "7": 15
+      },
+      "ordered_hash_digest": "6444f492b0eda6c740c3a97a6fcf4b00cedd6b5f25eb1e944fa6cefa14918d2f"
+    }
+  },
+  "cross_condition_pixel_hash_intersections": {
+    "difficult_accuracy_focus vs difficult_speed_focus": 0,
+    "difficult_accuracy_focus vs easy_accuracy_focus": 0,
+    "difficult_accuracy_focus vs easy_speed_focus": 0,
+    "difficult_speed_focus vs easy_accuracy_focus": 0,
+    "difficult_speed_focus vs easy_speed_focus": 0,
+    "easy_accuracy_focus vs easy_speed_focus": 0
+  },
+  "linkage": {
+    "rows": 61440,
+    "readers": 64,
+    "reader_trial_count_histogram": {
+      "960": 64
+    },
+    "reader_condition_count_histogram": {
+      "240": 256
+    },
+    "condition_rows": {
+      "difficult_accuracy_focus": 15360,
+      "difficult_speed_focus": 15360,
+      "easy_accuracy_focus": 15360,
+      "easy_speed_focus": 15360
+    },
+    "condition_field_values": {
+      "difficulty": [
+        "difficult",
+        "easy"
+      ],
+      "sat": [
+        "accuracy focus",
+        "speed focus"
+      ]
+    },
+    "distinct_condition_indices": 480,
+    "missing_condition_indices": 0,
+    "condition_index_inconsistent_base_or_label": 0,
+    "mat_target_mismatches": 0,
+    "distinct_base_ids": 480,
+    "base_condition_index_count_histogram": {
+      "1": 480
+    },
+    "base_condition_count_histogram": {
+      "1": 480
+    },
+    "pixel_hashes_across_multiple_base_ids": 0,
+    "reader_condition_image_repeat_pattern_histogram": {
+      "((0, 1), (1, 1))": 30720
+    },
+    "complete_repeat_pairs": 30720,
+    "exact_join_verified": true
+  },
+  "training_label_histogram": {
+    "1": 25,
+    "4": 25,
+    "2": 25,
+    "7": 25,
+    "6": 25,
+    "8": 25,
+    "5": 25,
+    "3": 25
+  }
+}
