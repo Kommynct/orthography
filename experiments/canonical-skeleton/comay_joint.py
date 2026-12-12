@@ -357,6 +357,12 @@ def recovery(k):
     return {"k":k,"true_rho":1.,"recovered":chosen,"profile":loss}
 
 
+def json_scalar(value):
+    if isinstance(value,np.generic):
+        return value.item()
+    raise TypeError(f'unsupported JSON value: {type(value).__name__}')
+
+
 def main(output):
     result={"status":"COMAY_DEVELOPMENT_EXPOSED","protected_outcomes_read":False,
             "independent_qualified":False,"no_glyph_identity_inference":True,
@@ -375,7 +381,7 @@ def main(output):
             with path.open(encoding="utf-8-sig",newline="") as f:
                 header=next(csv.reader(f))
             result["mclean_source_only"]={"source":{**v,**prov},"columns":header,"outcome_values_interpreted":False}
-    Path(output).write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+    Path(output).write_text(json.dumps(result,indent=2,allow_nan=False,default=json_scalar)+"\n")
 
 
 if __name__=="__main__":
