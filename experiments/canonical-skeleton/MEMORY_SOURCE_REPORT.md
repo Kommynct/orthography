@@ -13,3 +13,13 @@
 | Vinci-Booher/James | 11 MATLAB files | Public analysis code, no behavioral archive |
 
 Prioritize Ngiam source code/stimulus mapping and Li/Saito source lineage. Do not download large unrelated archives. The source-only followup has an explicit file allowlist and verifies OSF size and SHA256, inventories ZIP directories without opening outcome members, and extracts schema identifiers from source documents. Original display, offered options, actual response mapping, and learned independent glyph-family criteria still uncertified. No private access, participant requests, reserve access, or synthesis.
+
+## Verified bounded acquisition
+
+[Run 48956329272](https://github.com/Kommynct/orthography/actions/runs/48956329272) succeeded; archive f26f3a7814ed38aa8288de214ee2e2e31bb232a1, [source manifest](results/recognition-source/recognition-source-memory-20261212-02/source.json), Git blob a6050056c9cd5379408118c69ffedaa64bb0689a. All ten allowlisted downloads verified by exact size and SHA256.
+
+- Ngiam: four MATLAB task sources, two documentation files, and stimulus ZIP verified. E4 has eight source PNG shapes and eight source outlines with individual hashes. Source identifiers include allShapes, allShapeResponses, allColours, allColourResponses, allItemLocationsX/Y, allResponseOrders, and session/condition fields. Original file/condition mapping, logged array dimensions, actual selection labels, full offered alternatives and rendering parity still require certification before any frozen development analysis. Do not claim independently learned identity recognition from whole-report memory.
+- Li: 360 original shape JPEGs individually hashed; circular stimulus space alone does not establish a human similarity or identity likelihood model.
+- Saito: data ZIP contains 224 MAT, eight SAV and eight JASP members among 256 total; documentation ZIP contains 16 RTF files. Data members unopened; documentation was inventoried but not decoded by this intentionally limited reader. No source linkage or outcome exposure claim.
+
+Independent acceptance remains unmet. Preserve all existing gates and seals. No further exposed SFU tuning. Next bounded step: certify E4 MATLAB task/asset/schema linkage; if suitable, freeze a complementary shape-memory/position-binding evaluation before outcomes. It cannot substitute for independent learned-family recognition. Continue seeking verified existing public archives for that qualification task. Suchow and Pelli (2013), DOI 10.1073/pnas.1218438110, reports an eight-alternative learned-letter task; original trial-level target/chosen identity archive not verified. No participant recruitment.
