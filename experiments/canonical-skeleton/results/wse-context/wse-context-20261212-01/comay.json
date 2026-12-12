@@ -1,0 +1,3279 @@
+{
+  "source_files": [
+    {
+      "id": "u3xsn",
+      "provenance": {
+        "bytes": 3123,
+        "sha256": "d0d9045df45f1811b2cdf19840ab4af7e364124677e3e18f50b9bcbbbea7476b"
+      },
+      "extension": ".md",
+      "source_lines": [
+        {
+          "line": 1,
+          "text": "This repository contains data and scripts to reproduce the results of the paper entitled _\"Metacognition in multialternative choices is based on more information than type-1 decisions\"_. "
+        },
+        {
+          "line": 2,
+          "text": ""
+        },
+        {
+          "line": 3,
+          "text": "# Respository organization"
+        },
+        {
+          "line": 4,
+          "text": "## _sizeDiscriminationTask_ folder"
+        },
+        {
+          "line": 5,
+          "text": "This folder contains the data from the size discrimination task and the scripts for model fitting and comparison."
+        },
+        {
+          "line": 6,
+          "text": ""
+        },
+        {
+          "line": 7,
+          "text": "Data from Experiments 1 and 2 is available in the folder _data_. Rows are trials, and colums are organized as follows:"
+        },
+        {
+          "line": 8,
+          "text": ""
+        },
+        {
+          "line": 9,
+          "text": "- _gender_ and _age_ represent the gender and the age of the subject."
+        },
+        {
+          "line": 10,
+          "text": "- _trial_ represents the trial number."
+        },
+        {
+          "line": 11,
+          "text": "- _stimDiff_ represents the proportion of the area of the largest alternative that defined the size of the rest of the alternatives (i.e., the size of the incorrect options)."
+        },
+        {
+          "line": 12,
+          "text": "- _RT1_, _RT2_ and _RTconf_ represent the response time on the first decision, on the second decision and on the confidence report respectively."
+        },
+        {
+          "line": 13,
+          "text": "- _correct_ is a binary indicator signalling if the first decision was correct (TRUE) or not (FALSE)."
+        },
+        {
+          "line": 14,
+          "text": "- _correct2_ represents the same as _correct_ but for the second judgments."
+        },
+        {
+          "line": 15,
+          "text": "- _Confidence_ represents the confidence on being correct on the second judgment reported by the subject."
+        },
+        {
+          "line": 16,
+          "text": "- _distFirst_ and _distSec_ represents the distance (in pixels) to the correct response in the first and the second judgment, respectively."
+        },
+        {
+          "line": 17,
+          "text": "- _nsubj_ indexes the subjects."
+        },
+        {
+          "line": 18,
+          "text": ""
+        },
+        {
+          "line": 19,
+          "text": "The script _behavior_ loads the data and reproduces all the behavioral analysis and figures reported in the paper."
+        },
+        {
+          "line": 20,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": "In the _models_ folder there are several scripts:"
+        },
+        {
+          "line": 22,
+          "text": ""
+        },
+        {
+          "line": 23,
+          "text": "- _modelingResults_ reproduces all the analysis and figures reported in the paper regarding computational modeling results."
+        },
+        {
+          "line": 24,
+          "text": "- _fit_ and _fitDualChannel_ performs model fitting."
+        },
+        {
+          "line": 25,
+          "text": "- _parRecovery_ performs parameter recovery analysis."
+        },
+        {
+          "line": 26,
+          "text": ""
+        },
+        {
+          "line": 27,
+          "text": "The rest of the scripts are auxiliary functions. The parameter estimates (with metrics of goodness of fit) are stored in the _pars_ folder."
+        },
+        {
+          "line": 28,
+          "text": ""
+        },
+        {
+          "line": 29,
+          "text": "## _exp3YeonRahnev2020_ folder"
+        },
+        {
+          "line": 30,
+          "text": ""
+        },
+        {
+          "line": 31,
+          "text": "This folder contains the scripts to perform model fitting and model comparison to the dataset from Exp. 3 from Yeon & Rahnev (2020) study. The figure from our paper can be reproduced by running the _compareModels_ script. Running _fitExp3_ will perform model fitting."
+        },
+        {
+          "line": 32,
+          "text": ""
+        },
+        {
+          "line": 33,
+          "text": "Dataset reference: Yeon, J., & Rahnev, D. (2020). The suboptimality of perceptual decision making with multiple alternatives. _Nature communications, 11_(1), 3857."
+        },
+        {
+          "line": 34,
+          "text": ""
+        },
+        {
+          "line": 35,
+          "text": "## _mcLean2020_ folder"
+        },
+        {
+          "line": 36,
+          "text": "This folder contains the scripts to perform model fitting and model comparison to the dataset from McLean et al. (2020) study. The figure from our paper can be reproduced by running the _compareModels_ script. Model fitting can be performed by running the _fit_ script. "
+        },
+        {
+          "line": 37,
+          "text": ""
+        },
+        {
+          "line": 38,
+          "text": "Dataset reference: McLean, C. S., Ouyang, B., & Ditterich, J. (2020). Second guessing in perceptual decision-making. _Journal of Neuroscience, 40_(26), 5078-5089."
+        },
+        {
+          "line": 39,
+          "text": ""
+        },
+        {
+          "line": 40,
+          "text": "## _modelRecovery_ folder"
+        },
+        {
+          "line": 41,
+          "text": "By running the _modelRecovery_ script you can reproduce the model recovery results that are reported in the supplementary material. "
+        },
+        {
+          "line": 42,
+          "text": ""
+        },
+        {
+          "line": 43,
+          "text": "---"
+        },
+        {
+          "line": 44,
+          "text": "_For any doubts and/or suggestions you can contact us at nicocomay@gmail.com_"
+        }
+      ]
+    },
+    {
+      "id": "d63jq",
+      "provenance": {
+        "bytes": 1088,
+        "sha256": "ba66d621b33d9c278bdbba39d73e9c7bd689a8768997c1f8a72f5d3ab1e3ab46"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 8,
+          "text": "  # get p(correct) for cond1 and cond2"
+        },
+        {
+          "line": 11,
+          "text": "  p[[1]]$correct2 <- NA # to get p(correct) in 2nd guess by cond"
+        },
+        {
+          "line": 13,
+          "text": "    if(p[[1]]$correct[i]==1){"
+        },
+        {
+          "line": 14,
+          "text": "      p[[1]]$correct2[i] <- 0"
+        },
+        {
+          "line": 16,
+          "text": "      p[[1]]$correct2[i] <- p[[2]][p[[2]]$strongest==p[[1]]$strongest[i]"
+        },
+        {
+          "line": 17,
+          "text": "                                   & p[[2]]$secondThird==p[[1]]$secondThird[i],]$correct"
+        },
+        {
+          "line": 24,
+          "text": "    ll[i] <- dbinom(sum$y[i],sum$n[i],prob=p[[1]]$correct[i],log=T)"
+        },
+        {
+          "line": 25,
+          "text": "    ll2[i] <- dbinom(sum$y2[i],sum$n2[i],prob=p[[1]]$correct2[i],log=T)"
+        }
+      ]
+    },
+    {
+      "id": "6n3ac",
+      "provenance": {
+        "bytes": 8751,
+        "sha256": "5419811f2be416977ced511d73d82e5f6997ad8d7b4c0de33c4026ec10983b73"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "data <- read.csv('data.csv')"
+        },
+        {
+          "line": 7,
+          "text": "data$correct <- ifelse(data$rewarded==data$choice,1,0)"
+        },
+        {
+          "line": 8,
+          "text": "data$correct2 <- ifelse(data$rewarded==data$secondGuess,1,0)"
+        },
+        {
+          "line": 23,
+          "text": "  summarise(correct=mean(correct)) -> sumdata"
+        },
+        {
+          "line": 25,
+          "text": "sumdata$correct2 <- NA"
+        },
+        {
+          "line": 27,
+          "text": "  sumdata$correct2[i] <- length(which(data[data$subj==sumdata$subj[i]"
+        },
+        {
+          "line": 29,
+          "text": "                                           & data$secondThird==sumdata$secondThird[i],]$correct2==1)) / "
+        },
+        {
+          "line": 32,
+          "text": "                      & data$secondThird==sumdata$secondThird[i],]$correct==0))"
+        },
+        {
+          "line": 41,
+          "text": "load('modelfitpopnoise.Rda'); popnoise <- est"
+        },
+        {
+          "line": 42,
+          "text": "load('modelfitpopulation.Rda'); population <- est"
+        },
+        {
+          "line": 43,
+          "text": "load('modelfitsummary.Rda'); summary <- est"
+        },
+        {
+          "line": 64,
+          "text": "              & sumdata$secondThird==k,]$population1 <- p1[p1$strongest==j & p1$secondThird==k,]$correct"
+        },
+        {
+          "line": 67,
+          "text": "                & sumdata$secondThird==k,]$population2 <- p2[p2$strongest==j & p2$secondThird==k,]$correct"
+        },
+        {
+          "line": 81,
+          "text": "              & sumdata$secondThird==k,]$popnoise1 <- p1[p1$strongest==j & p1$secondThird==k,]$correct"
+        },
+        {
+          "line": 84,
+          "text": "                & sumdata$secondThird==k,]$popnoise2 <- p2[p2$strongest==j & p2$secondThird==k,]$correct"
+        },
+        {
+          "line": 98,
+          "text": "              & sumdata$secondThird==k,]$summary1 <- p1[p1$strongest==j & p1$secondThird==k,]$correct"
+        },
+        {
+          "line": 101,
+          "text": "                & sumdata$secondThird==k,]$summary2 <- p2[p2$strongest==j & p2$secondThird==k,]$correct"
+        },
+        {
+          "line": 114,
+          "text": "  ggplot(aes(x=as.numeric(strongest),y=correct,col=secondThird))+"
+        },
+        {
+          "line": 120,
+          "text": "  xlab('Strongest target motion coh (%)')+ylab('P(correct)')+"
+        },
+        {
+          "line": 129,
+          "text": "  ggplot(aes(x=as.numeric(strongest),y=correct2,col=secondThird))+"
+        },
+        {
+          "line": 136,
+          "text": "  xlab('Strongest target motion coh (%)')+ylab('P(correct)\\nsecond guess')+"
+        },
+        {
+          "line": 143,
+          "text": "  ggplot(aes(x=as.numeric(strongest),y=correct,col=secondThird))+"
+        },
+        {
+          "line": 149,
+          "text": "  xlab('Strongest target motion coh (%)')+ylab('P(correct)')+"
+        },
+        {
+          "line": 156,
+          "text": "  ggplot(aes(x=as.numeric(strongest),y=correct2,col=secondThird))+"
+        },
+        {
+          "line": 163,
+          "text": "  xlab('Strongest target motion coh (%)')+ylab('P(correct)\\nsecond guess')+"
+        },
+        {
+          "line": 171,
+          "text": "  ggplot(aes(x=as.numeric(strongest),y=correct,col=secondThird))+"
+        },
+        {
+          "line": 177,
+          "text": "  xlab('Strongest target motion coh (%)')+ylab('P(correct)')+"
+        },
+        {
+          "line": 184,
+          "text": "  ggplot(aes(x=as.numeric(strongest),y=correct2,col=secondThird))+"
+        },
+        {
+          "line": 191,
+          "text": "  xlab('Strongest target motion coh (%)')+ylab('P(correct)\\nsecond guess')+"
+        },
+        {
+          "line": 202,
+          "text": "  n <- length(data[data$subj==i,]$coht1) # ntrials"
+        }
+      ]
+    },
+    {
+      "id": "amn9c",
+      "provenance": {
+        "bytes": 2447,
+        "sha256": "20acf4c03b136e229dc0179c6491d6200389c44a2b4cc431fcc07c1fb50eabbe"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "  # s -> noise for condition 1"
+        },
+        {
+          "line": 5,
+          "text": "  # rewarded -> correct target"
+        },
+        {
+          "line": 8,
+          "text": "  # sim internal responses"
+        },
+        {
+          "line": 13,
+          "text": "  # condition 1"
+        },
+        {
+          "line": 17,
+          "text": "  exp$correct <- ifelse(exp$resp==exp$rewarded,1,0)"
+        },
+        {
+          "line": 25,
+          "text": "    summarise(correct=mean(correct)) -> sumdata"
+        },
+        {
+          "line": 27,
+          "text": "  p1 <- sumdata # p(correct) - first decisions"
+        },
+        {
+          "line": 29,
+          "text": "  # now condition 2 -> second guess"
+        },
+        {
+          "line": 30,
+          "text": "  exp2 <- exp[exp$correct==0,]"
+        },
+        {
+          "line": 41,
+          "text": "    # second guess response"
+        },
+        {
+          "line": 42,
+          "text": "    exp2$resp2 <- NA; exp2$correct2 <- NA"
+        },
+        {
+          "line": 47,
+          "text": "    exp2$correct2 <- ifelse(exp2$resp2==exp2$rewarded,1,0)"
+        },
+        {
+          "line": 51,
+          "text": "      summarise(correct=mean(correct2)) -> sumdata"
+        },
+        {
+          "line": 52,
+          "text": "    p2 <- sumdata # p(correct) second guess"
+        },
+        {
+          "line": 58,
+          "text": "    # second guess response"
+        },
+        {
+          "line": 59,
+          "text": "    exp2$resp2 <- NA; exp2$correct2 <- NA"
+        },
+        {
+          "line": 64,
+          "text": "    exp2$correct2 <- ifelse(exp2$resp2==exp2$rewarded,1,0)"
+        },
+        {
+          "line": 68,
+          "text": "      summarise(correct=mean(correct2)) -> sumdata"
+        },
+        {
+          "line": 69,
+          "text": "    p2 <- sumdata # p(correct) second guess"
+        },
+        {
+          "line": 72,
+          "text": "    # choices should be random"
+        },
+        {
+          "line": 75,
+          "text": "      summarise(correct=1/2) -> sumdata"
+        }
+      ]
+    },
+    {
+      "id": "fnhxq",
+      "provenance": {
+        "bytes": 2388,
+        "sha256": "e5e7c5dc12b981711b464750b67bb38c6b6e5347de30e26e026d2de3d8f63e95"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "data  <- read.csv('data.csv')"
+        },
+        {
+          "line": 10,
+          "text": "data$correct <- ifelse(data$rewarded==data$choice,1,0)"
+        },
+        {
+          "line": 11,
+          "text": "data$correct2 <- ifelse(data$rewarded==data$secondGuess,1,0)"
+        },
+        {
+          "line": 33,
+          "text": "              y=length(which(correct==1))) -> sum"
+        },
+        {
+          "line": 38,
+          "text": "                                        & datatofit$secondThird==sum$secondThird[j],]$correct==0))"
+        },
+        {
+          "line": 40,
+          "text": "                                        & datatofit$secondThird==sum$secondThird[j],]$correct2==1))"
+        },
+        {
+          "line": 49,
+          "text": "  cat('Starting estimation 1...\\n')"
+        },
+        {
+          "line": 51,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,method='SANN',datatofit=datatofit,"
+        },
+        {
+          "line": 54,
+          "text": "    cat('Now estimation',j,'...\\n')"
+        },
+        {
+          "line": 56,
+          "text": "    newEstimation <- optim(startPars,fn=computeLogLik,method='SANN',datatofit=datatofit,"
+        },
+        {
+          "line": 58,
+          "text": "    if(newEstimation$value < estimation$value){"
+        },
+        {
+          "line": 60,
+          "text": "      estimation <- newEstimation"
+        },
+        {
+          "line": 64,
+          "text": "  est[[i]] <- estimation"
+        }
+      ]
+    },
+    {
+      "id": "cufv9",
+      "provenance": {
+        "bytes": 621,
+        "sha256": "a7a65187cae3ad7e1ad63bd07d71a8374236e220e76eb9697d7659fac0628205"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 7,
+          "text": "  # get p(correct) for cond1 and cond2"
+        },
+        {
+          "line": 15,
+          "text": "  n1 <- length(datatofit$correct)"
+        },
+        {
+          "line": 16,
+          "text": "  y1 <- length(which(datatofit$correct==1))"
+        },
+        {
+          "line": 17,
+          "text": "  n2 <- length(which(datatofit$correct2nd!=99))"
+        },
+        {
+          "line": 18,
+          "text": "  y2 <- length(which(datatofit$correct2nd==1))"
+        }
+      ]
+    },
+    {
+      "id": "wqrtm",
+      "provenance": {
+        "bytes": 615,
+        "sha256": "734646794c65fb86f7c6de9fedd0bf9f5d931ce59fff53fb6ef8aa043f3bbe85"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 7,
+          "text": "  # get p(correct) for cond1 and cond2"
+        },
+        {
+          "line": 11,
+          "text": "  n1 <- length(which(datatofit$condition==1))"
+        },
+        {
+          "line": 12,
+          "text": "  y1 <- length(which(datatofit[datatofit$condition==1,]$correct==1))"
+        },
+        {
+          "line": 13,
+          "text": "  n2 <- length(which(datatofit$condition==2))"
+        },
+        {
+          "line": 14,
+          "text": "  y2 <- length(which(datatofit[datatofit$condition==2,]$correct==1))"
+        }
+      ]
+    },
+    {
+      "id": "qz7xj",
+      "provenance": {
+        "bytes": 5343,
+        "sha256": "be179fba5319520ebc0f4652d8bc6f8becc37e3330f864d0efb2a740d77d625d"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "### first design (2 vs N alternatives decisions)"
+        },
+        {
+          "line": 10,
+          "text": "load('modelfitpopnoiseexp1.Rda')"
+        },
+        {
+          "line": 15,
+          "text": "nTrials <- 600 # how many trials per subject "
+        },
+        {
+          "line": 16,
+          "text": "n       <- 30000 # n of simulations to approximate p(correct) on both conditions"
+        },
+        {
+          "line": 26,
+          "text": "  simsubj  <- simSubj(nTrials,s,s2[i],'popnoise')"
+        },
+        {
+          "line": 32,
+          "text": "  cat('Starting estimation with PopNoise model...\\n')"
+        },
+        {
+          "line": 33,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,datatofit=simsubj,"
+        },
+        {
+          "line": 35,
+          "text": "  popnoise <- 2*log(nTrials) - 2*(-estimation$value) # model bic"
+        },
+        {
+          "line": 38,
+          "text": "  cat('Starting estimation with Population model...\\n')"
+        },
+        {
+          "line": 39,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,datatofit=simsubj,"
+        },
+        {
+          "line": 41,
+          "text": "  population <- 1*log(nTrials) - 2*(-estimation$value) # model bic"
+        },
+        {
+          "line": 44,
+          "text": "  cat('Starting estimation with Summary model...\\n')"
+        },
+        {
+          "line": 45,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,datatofit=simsubj,"
+        },
+        {
+          "line": 47,
+          "text": "  summary <-  1*log(nTrials) - 2*(-estimation$value) # model bic"
+        },
+        {
+          "line": 78,
+          "text": "  ggtitle('2 vs N-alt choice design')+"
+        },
+        {
+          "line": 83,
+          "text": "load('modelfitpopnoiseexp3.Rda')"
+        },
+        {
+          "line": 95,
+          "text": "  simsubj  <- simModel(nTrials,s,s2[i],'popnoise')"
+        },
+        {
+          "line": 96,
+          "text": "  cor <- rbinom(nTrials,1,simsubj[1])"
+        },
+        {
+          "line": 99,
+          "text": "  simsubj <- data.frame(correct=cor,correct2nd=c(cor2,rep(99,nTrials-length(cor2))))"
+        },
+        {
+          "line": 105,
+          "text": "  cat('Starting estimation with PopNoise model...\\n')"
+        },
+        {
+          "line": 106,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,datatofit=simsubj,"
+        },
+        {
+          "line": 108,
+          "text": "  popnoise <- 2*log(nTrials) - 2*(-estimation$value) # model bic"
+        },
+        {
+          "line": 111,
+          "text": "  cat('Starting estimation with Population model...\\n')"
+        },
+        {
+          "line": 112,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,datatofit=simsubj,"
+        },
+        {
+          "line": 114,
+          "text": "  population <- 1*log(nTrials) - 2*(-estimation$value) # model bic"
+        },
+        {
+          "line": 117,
+          "text": "  cat('Starting estimation with Summary model...\\n')"
+        },
+        {
+          "line": 118,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,datatofit=simsubj,"
+        },
+        {
+          "line": 121,
+          "text": "  summary <-  1*log(nTrials) - 2*(-estimation$value) # model bic"
+        }
+      ]
+    },
+    {
+      "id": "9f3uq",
+      "provenance": {
+        "bytes": 2055,
+        "sha256": "483750da6286e6940fe0d738874540fd7d821db373bf7ecc2e88ddb911ae9bd4"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "  # n -> how many trials "
+        },
+        {
+          "line": 3,
+          "text": "  # s -> noise for condition 1"
+        },
+        {
+          "line": 4,
+          "text": "  # s2 -> extra noise for condition 2 (only applied to non-chosen options)"
+        },
+        {
+          "line": 7,
+          "text": "  # sim internal responses"
+        },
+        {
+          "line": 15,
+          "text": "  # condition 1"
+        },
+        {
+          "line": 18,
+          "text": "  exp$correct <- ifelse(exp$resp==1,1,0)"
+        },
+        {
+          "line": 20,
+          "text": "  p1 <- mean(exp$correct) # p(correct) condition 1"
+        },
+        {
+          "line": 22,
+          "text": "  # now condition 2 -> second guess"
+        },
+        {
+          "line": 23,
+          "text": "  exp2 <- exp[exp$correct==0,]"
+        },
+        {
+          "line": 37,
+          "text": "    # second guess response"
+        },
+        {
+          "line": 43,
+          "text": "    exp2$correct2 <- ifelse(exp2$resp2==1,1,0)"
+        },
+        {
+          "line": 45,
+          "text": "    p2 <- mean(exp2$correct2) # p(correct) second guess"
+        },
+        {
+          "line": 51,
+          "text": "    # second guess response"
+        },
+        {
+          "line": 57,
+          "text": "    exp2$correct2 <- ifelse(exp2$resp2==1,1,0)"
+        },
+        {
+          "line": 59,
+          "text": "    p2 <- mean(exp2$correct2) # p(correct) second guess"
+        },
+        {
+          "line": 62,
+          "text": "    # choices should be random "
+        },
+        {
+          "line": 63,
+          "text": "    p2 <- 1/5 # p(correct) second guess"
+        },
+        {
+          "line": 66,
+          "text": "    # summary & strategic choice model"
+        },
+        {
+          "line": 67,
+          "text": "    p2 <- 1/3 # p(correct) second guess"
+        }
+      ]
+    },
+    {
+      "id": "y7tjq",
+      "provenance": {
+        "bytes": 1868,
+        "sha256": "01da30e73e9f7dea7aa0ea9fd845dcef86331c3554a4be7430a6f1c229aa2699"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "  # n -> how many trials "
+        },
+        {
+          "line": 3,
+          "text": "  # s -> noise for condition 1"
+        },
+        {
+          "line": 4,
+          "text": "  # s2 -> extra noise for condition 2 (only applied to non-chosen options)"
+        },
+        {
+          "line": 8,
+          "text": "  # sim internal responses"
+        },
+        {
+          "line": 14,
+          "text": "  # condition 1"
+        },
+        {
+          "line": 17,
+          "text": "  exp$correct <- ifelse(exp$resp==1,1,0)"
+        },
+        {
+          "line": 19,
+          "text": "  # now condition 2"
+        },
+        {
+          "line": 29,
+          "text": "    exp2$correct <- ifelse(exp2$resp==1,1,0)"
+        },
+        {
+          "line": 35,
+          "text": "    exp2$correct <- ifelse(exp2$resp==1,1,0)"
+        },
+        {
+          "line": 41,
+          "text": "    # choices should be random when 2 initially "
+        },
+        {
+          "line": 45,
+          "text": "    exp2$correct <- ifelse(exp2$resp==1,1,0)"
+        },
+        {
+          "line": 49,
+          "text": "  exp$condition <- 1"
+        },
+        {
+          "line": 50,
+          "text": "  exp2$condition <- 2"
+        },
+        {
+          "line": 52,
+          "text": "  exp <- rbind(exp[c('correct','condition')], exp2[c('correct','condition')])"
+        }
+      ]
+    },
+    {
+      "id": "xkbju",
+      "provenance": {
+        "bytes": 1805,
+        "sha256": "66abf40769139e715958f48e63e08ce8d73e0b87729d6bc71ad6c751e72b7850"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "  # n -> how many trials "
+        },
+        {
+          "line": 3,
+          "text": "  # s -> noise for condition 1"
+        },
+        {
+          "line": 4,
+          "text": "  # s2 -> extra noise for condition 2 (only applied to non-chosen options)"
+        },
+        {
+          "line": 7,
+          "text": "  # sim internal responses"
+        },
+        {
+          "line": 13,
+          "text": "  # condition 1"
+        },
+        {
+          "line": 16,
+          "text": "  exp$correct <- ifelse(exp$resp==1,1,0)"
+        },
+        {
+          "line": 18,
+          "text": "  p1 <- mean(exp$correct) # p(correct) condition 1"
+        },
+        {
+          "line": 20,
+          "text": "  # now condition 2"
+        },
+        {
+          "line": 30,
+          "text": "    exp2$correct <- ifelse(exp2$resp==1,1,0)"
+        },
+        {
+          "line": 36,
+          "text": "    exp2$correct <- ifelse(exp2$resp==1,1,0)"
+        },
+        {
+          "line": 42,
+          "text": "    # choices should be random when 2 initially "
+        },
+        {
+          "line": 46,
+          "text": "    exp2$correct <- ifelse(exp2$resp==1,1,0)"
+        },
+        {
+          "line": 50,
+          "text": "  p2 <- mean(exp2$correct) # p(correct) condition2 "
+        }
+      ]
+    },
+    {
+      "id": "74q3d",
+      "provenance": {
+        "bytes": 621,
+        "sha256": "a7a65187cae3ad7e1ad63bd07d71a8374236e220e76eb9697d7659fac0628205"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 7,
+          "text": "  # get p(correct) for cond1 and cond2"
+        },
+        {
+          "line": 15,
+          "text": "  n1 <- length(datatofit$correct)"
+        },
+        {
+          "line": 16,
+          "text": "  y1 <- length(which(datatofit$correct==1))"
+        },
+        {
+          "line": 17,
+          "text": "  n2 <- length(which(datatofit$correct2nd!=99))"
+        },
+        {
+          "line": 18,
+          "text": "  y2 <- length(which(datatofit$correct2nd==1))"
+        }
+      ]
+    },
+    {
+      "id": "jub9s",
+      "provenance": {
+        "bytes": 6181,
+        "sha256": "12d84847289c0bed906e4aab656c54ef2d78160c5289e04f35f09015abb78419"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "data  <- read.csv('dataExp3.csv')"
+        },
+        {
+          "line": 7,
+          "text": "n <- 30000 # n of simulations to approximate p(correct) on both conditions"
+        },
+        {
+          "line": 12,
+          "text": "  summarise(correct=mean(correct)) -> sumdata"
+        },
+        {
+          "line": 14,
+          "text": "  filter(correct2nd != 99) %>%"
+        },
+        {
+          "line": 16,
+          "text": "  summarise(correct2=mean(correct2nd)) -> temp"
+        },
+        {
+          "line": 17,
+          "text": "sumdata$correct2nd <- temp$correct2"
+        },
+        {
+          "line": 25,
+          "text": "load('modelfitpopnoise.Rda'); popnoise <- est"
+        },
+        {
+          "line": 26,
+          "text": "load('modelfitpopulation.Rda'); population <- est"
+        },
+        {
+          "line": 27,
+          "text": "load('modelfitsummary.Rda'); summary <- est"
+        },
+        {
+          "line": 28,
+          "text": "load('modelfitsummaryStr.Rda'); summaryStr <- est"
+        },
+        {
+          "line": 64,
+          "text": "summaryPlot <- data.frame(data=c(sumdata$correct,sumdata$correct2nd),"
+        },
+        {
+          "line": 66,
+          "text": "                          cond=c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 67,
+          "text": "                                 rep('Second\\ndecision',nsubj)))"
+        },
+        {
+          "line": 81,
+          "text": "  ggtitle('Summary+random choice')+"
+        },
+        {
+          "line": 86,
+          "text": "summarystrPlot <- data.frame(data=c(sumdata$correct,sumdata$correct2nd),"
+        },
+        {
+          "line": 88,
+          "text": "                            cond=c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 89,
+          "text": "                                   rep('Second\\ndecision',nsubj)))"
+        },
+        {
+          "line": 103,
+          "text": "  ggtitle('Summary+strategic choice')+"
+        },
+        {
+          "line": 107,
+          "text": "populationPlot <- data.frame(data=c(sumdata$correct,sumdata$correct2nd),"
+        },
+        {
+          "line": 109,
+          "text": "                             cond=c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 110,
+          "text": "                                    rep('Second\\ndecision',nsubj)))"
+        },
+        {
+          "line": 128,
+          "text": "popnoisePlot <- data.frame(data=c(sumdata$correct,sumdata$correct2nd),"
+        },
+        {
+          "line": 130,
+          "text": "                             cond=c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 131,
+          "text": "                                    rep('Second\\ndecision',nsubj)))"
+        }
+      ]
+    },
+    {
+      "id": "9mgpn",
+      "provenance": {
+        "bytes": 1255,
+        "sha256": "e77d0650d7b2318c3e6e2d0b7c5b2fbb8854000247796e0fdb1f548e8bf43562"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "data  <- read.csv('dataExp3.csv')"
+        },
+        {
+          "line": 7,
+          "text": "n <- 30000 # n of simulations to approximate p(correct) on both conditions"
+        },
+        {
+          "line": 18,
+          "text": "  cat('Starting estimation 1...\\n')"
+        },
+        {
+          "line": 20,
+          "text": "  estimation <- optim(startPars,fn=computeLogLik,method='SANN',datatofit=datatofit,"
+        },
+        {
+          "line": 23,
+          "text": "    cat('Now estimation',j,'...\\n')"
+        },
+        {
+          "line": 25,
+          "text": "    newEstimation <- optim(startPars,fn=computeLogLik,method='SANN',datatofit=datatofit,"
+        },
+        {
+          "line": 27,
+          "text": "    if(newEstimation$value < estimation$value){"
+        },
+        {
+          "line": 29,
+          "text": "      estimation <- newEstimation"
+        },
+        {
+          "line": 33,
+          "text": "  est[[i]] <- estimation"
+        }
+      ]
+    },
+    {
+      "id": "smy87",
+      "provenance": {
+        "bytes": 2055,
+        "sha256": "483750da6286e6940fe0d738874540fd7d821db373bf7ecc2e88ddb911ae9bd4"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "  # n -> how many trials "
+        },
+        {
+          "line": 3,
+          "text": "  # s -> noise for condition 1"
+        },
+        {
+          "line": 4,
+          "text": "  # s2 -> extra noise for condition 2 (only applied to non-chosen options)"
+        },
+        {
+          "line": 7,
+          "text": "  # sim internal responses"
+        },
+        {
+          "line": 15,
+          "text": "  # condition 1"
+        },
+        {
+          "line": 18,
+          "text": "  exp$correct <- ifelse(exp$resp==1,1,0)"
+        },
+        {
+          "line": 20,
+          "text": "  p1 <- mean(exp$correct) # p(correct) condition 1"
+        },
+        {
+          "line": 22,
+          "text": "  # now condition 2 -> second guess"
+        },
+        {
+          "line": 23,
+          "text": "  exp2 <- exp[exp$correct==0,]"
+        },
+        {
+          "line": 37,
+          "text": "    # second guess response"
+        },
+        {
+          "line": 43,
+          "text": "    exp2$correct2 <- ifelse(exp2$resp2==1,1,0)"
+        },
+        {
+          "line": 45,
+          "text": "    p2 <- mean(exp2$correct2) # p(correct) second guess"
+        },
+        {
+          "line": 51,
+          "text": "    # second guess response"
+        },
+        {
+          "line": 57,
+          "text": "    exp2$correct2 <- ifelse(exp2$resp2==1,1,0)"
+        },
+        {
+          "line": 59,
+          "text": "    p2 <- mean(exp2$correct2) # p(correct) second guess"
+        },
+        {
+          "line": 62,
+          "text": "    # choices should be random "
+        },
+        {
+          "line": 63,
+          "text": "    p2 <- 1/5 # p(correct) second guess"
+        },
+        {
+          "line": 66,
+          "text": "    # summary & strategic choice model"
+        },
+        {
+          "line": 67,
+          "text": "    p2 <- 1/3 # p(correct) second guess"
+        }
+      ]
+    },
+    {
+      "id": "b8f3t",
+      "provenance": {
+        "bytes": 826,
+        "sha256": "bd937785d6f3129b8b29dab4824c4e95f689b2a1227b276f3a03c9df0d5b5693"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 1,
+          "text": "type2roc <- function(correct, conf, Nratings){"
+        },
+        {
+          "line": 2,
+          "text": "  # correct - vector of 1 x ntrials, 0 for error, 1 for correct"
+        },
+        {
+          "line": 3,
+          "text": "  # conf - vector of 1 x ntrials of confidence ratings taking values 1:Nratings"
+        },
+        {
+          "line": 4,
+          "text": "  # Nratings - how many confidence levels available"
+        },
+        {
+          "line": 11,
+          "text": "    H2[i-1]  <- sum(conf == c & correct) + 0.5"
+        },
+        {
+          "line": 12,
+          "text": "    FA2[i-1] <- sum(conf == c & !correct) + 0.5"
+        }
+      ]
+    },
+    {
+      "id": "qzdf2",
+      "provenance": {
+        "bytes": 10432,
+        "sha256": "0abd195c0d3689e4f0a9b40fe41c8ca124f3d0c75ec5250a4ecd434338d829b3"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "data1 <- read.csv('data/dataExp1.csv')"
+        },
+        {
+          "line": 8,
+          "text": "## performance (first & second decision)"
+        },
+        {
+          "line": 11,
+          "text": "  summarise(perf = mean(correct),"
+        },
+        {
+          "line": 12,
+          "text": "            perf2 = mean(correct2,na.rm=T),"
+        },
+        {
+          "line": 13,
+          "text": "            conf = mean(Confidence,na.rm=T)) -> sd1"
+        },
+        {
+          "line": 16,
+          "text": "t.test(sd1$perf2, mu=1/3, alternative='g')"
+        },
+        {
+          "line": 25,
+          "text": "  corr <- na.omit(subj$correct2)"
+        },
+        {
+          "line": 26,
+          "text": "  conf <- na.omit(subj$Confidence)"
+        },
+        {
+          "line": 27,
+          "text": "  meta1 <- c(meta1, type2roc(correct = as.logical(corr), conf = conf, Nratings = 4))"
+        },
+        {
+          "line": 31,
+          "text": "t.test(meta1, mu=0.5, alternative = 'g')"
+        },
+        {
+          "line": 54,
+          "text": "  ylab('P(correct)\\nfirst decision')+ylim(0:1)+labs(tag='A')+"
+        },
+        {
+          "line": 73,
+          "text": "  ylab('P(correct)\\nsecond decision')+ylim(0:1)+labs(tag='B')+"
+        },
+        {
+          "line": 102,
+          "text": "# 2nd decision perf ~ 1st decision perf"
+        },
+        {
+          "line": 107,
+          "text": "  xlab('First decision\\nperformance')+"
+        },
+        {
+          "line": 108,
+          "text": "  ylab('Second decision\\nperformance')+"
+        },
+        {
+          "line": 118,
+          "text": "# metacognition ~ 2nd decision perf"
+        },
+        {
+          "line": 123,
+          "text": "  xlab('Second decision\\nperformance')+"
+        },
+        {
+          "line": 139,
+          "text": "data2 <- read.csv('data/dataExp2.csv')"
+        },
+        {
+          "line": 144,
+          "text": "  summarise(perf = mean(correct),"
+        },
+        {
+          "line": 145,
+          "text": "            perf2 = mean(correct2,na.rm=T),"
+        },
+        {
+          "line": 146,
+          "text": "            conf = mean(Confidence,na.rm=T)) -> sd2"
+        },
+        {
+          "line": 149,
+          "text": "t.test(sd2$perf2, mu=1/11, alternative='g')"
+        },
+        {
+          "line": 158,
+          "text": "  corr <- na.omit(subj$correct2)"
+        },
+        {
+          "line": 159,
+          "text": "  conf <- na.omit(subj$Confidence)"
+        },
+        {
+          "line": 160,
+          "text": "  meta2 <- c(meta2, type2roc(correct = as.logical(corr), conf = conf, Nratings = 4))"
+        },
+        {
+          "line": 164,
+          "text": "t.test(meta2, mu=0.5, alternative = 'g')"
+        },
+        {
+          "line": 191,
+          "text": "  ylab('P(correct)\\nfirst decision')+ylim(0:1)+labs(tag='A')+"
+        },
+        {
+          "line": 210,
+          "text": "  ylab('P(correct)\\nsecond decision')+ylim(0:1)+labs(tag='B')+"
+        },
+        {
+          "line": 240,
+          "text": "# 2nd decision perf ~ 1st decision perf"
+        },
+        {
+          "line": 246,
+          "text": "  xlab('First decision\\nperformance')+"
+        },
+        {
+          "line": 247,
+          "text": "  ylab('Second decision\\nperformance')+"
+        },
+        {
+          "line": 257,
+          "text": "# metacognition ~ 2nd decision perf"
+        },
+        {
+          "line": 263,
+          "text": "  xlab('Second decision\\nperformance')+"
+        }
+      ]
+    },
+    {
+      "id": "3hb2e",
+      "provenance": {
+        "bytes": 9322,
+        "sha256": "c117c36312e479fec5a592b3ba93d5c41316a597042c3222ccc4f336d1403cb2"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 6,
+          "text": "exp   <- 1     # 1 = exp 1, four alternatives / 2 = exp 2, twelve alternatives"
+        },
+        {
+          "line": 14,
+          "text": "  data <- read.csv('../data/dataExp1.csv')"
+        },
+        {
+          "line": 16,
+          "text": "  data <- read.csv('../data/dataExp2.csv')"
+        },
+        {
+          "line": 22,
+          "text": "negll <- function(parameters, data, model, confmodel, stimDiff){"
+        },
+        {
+          "line": 30,
+          "text": "  nTrials        <- length(data$code)"
+        },
+        {
+          "line": 31,
+          "text": "  nSecondGuess   <- length(na.omit(data$correct2))    # n of second guesses"
+        },
+        {
+          "line": 32,
+          "text": "  nCorrect       <- length(which(data$correct == 1))  # n of correct responses on first choice"
+        },
+        {
+          "line": 33,
+          "text": "  nSecondCorrect <- length(which(data$correct2 == 1)) # same for second guess"
+        },
+        {
+          "line": 34,
+          "text": "  metacogData <- type2roc(correct=na.omit(data$correct2),"
+        },
+        {
+          "line": 35,
+          "text": "                          conf=na.omit(data$Confidence),"
+        },
+        {
+          "line": 41,
+          "text": "  pCorrect  <- rep(NA,10)"
+        },
+        {
+          "line": 42,
+          "text": "  pCorrect2 <- rep(NA,10)"
+        },
+        {
+          "line": 46,
+          "text": "      simdata      <- sim(n=n,s=parameters[1],s2=F,model,confmodel,stimDiff,exp)"
+        },
+        {
+          "line": 47,
+          "text": "      pCorrect[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 48,
+          "text": "      pCorrect2[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 50,
+          "text": "      simdata      <- sim(n=n,s=parameters[1],s2=parameters[2],model,confmodel,stimDiff,exp)"
+        },
+        {
+          "line": 51,
+          "text": "      pCorrect[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 52,
+          "text": "      pCorrect2[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 54,
+          "text": "    if(!is.na(unique(simdata$confidence)[1]) || (length(unique(simdata$confidence))>1)){"
+        },
+        {
+          "line": 55,
+          "text": "      metacog[i] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 56,
+          "text": "                             conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 57,
+          "text": "                             Nratings=length(unique(na.omit(simdata$confidence))))"
+        },
+        {
+          "line": 70,
+          "text": "    simdata$confidence2 <- ifelse(simdata$confidence > b[i], 2, 1)"
+        },
+        {
+          "line": 71,
+          "text": "    metacogmodel[i] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 72,
+          "text": "                                conf=na.omit(simdata$confidence2),"
+        },
+        {
+          "line": 81,
+          "text": "  pcorrect  <- mean(pCorrect)"
+        },
+        {
+          "line": 82,
+          "text": "  pcorrect2 <- mean(pCorrect2)"
+        },
+        {
+          "line": 84,
+          "text": "  if(is.na(pcorrect2) | is.nan(pcorrect2)){"
+        },
+        {
+          "line": 85,
+          "text": "    pcorrect2 <- 0"
+        },
+        {
+          "line": 89,
+          "text": "  likresp1 <- dbinom(nCorrect, size=nTrials, prob=pcorrect)"
+        },
+        {
+          "line": 90,
+          "text": "  likresp2 <- dbinom(nSecondCorrect, size=nSecondGuess, prob=pcorrect2)"
+        },
+        {
+          "line": 123,
+          "text": "    cat('Fitting with',confmodel,'confidence model\\n')"
+        },
+        {
+          "line": 127,
+          "text": "  stimDiff  <- mean(datatofit$stimDiff)"
+        },
+        {
+          "line": 138,
+          "text": "        nll[j,k] <- negll(c(sgrid[j],s2grid[k]),datatofit,model,confmodel,stimDiff)"
+        },
+        {
+          "line": 147,
+          "text": "      nll[j] <- negll(sgrid[j],datatofit,model,confmodel,stimDiff)"
+        },
+        {
+          "line": 161,
+          "text": "    estimate <- optim(startVals,fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 162,
+          "text": "                      confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 166,
+          "text": "        } else if(values[[j]]==estimate$value){"
+        },
+        {
+          "line": 180,
+          "text": "      estimateNew <- optim(startVals+rnorm(1,0,.05),fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 181,
+          "text": "                        confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 185,
+          "text": "          } else if(values[[k]]==estimateNew$value){"
+        },
+        {
+          "line": 193,
+          "text": "      if(estimateNew$value < estimate$value){"
+        },
+        {
+          "line": 195,
+          "text": "        estimate <- estimateNew"
+        },
+        {
+          "line": 205,
+          "text": "    estimate <- optim(startVals,fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 206,
+          "text": "                      confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 210,
+          "text": "        } else if(values[[j]]==estimate$value){"
+        },
+        {
+          "line": 224,
+          "text": "      estimateNew <- optim(startVals+rnorm(2,0,.05),fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 225,
+          "text": "                        confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 229,
+          "text": "          } else if(values[[k]]==estimateNew$value){"
+        },
+        {
+          "line": 237,
+          "text": "      if(estimateNew$value < estimate$value){"
+        },
+        {
+          "line": 239,
+          "text": "        estimate <- estimateNew"
+        },
+        {
+          "line": 250,
+          "text": "    fittedpars[i,] <- c(estimate$par[1], bestbeta, -estimate$value)"
+        },
+        {
+          "line": 253,
+          "text": "    cat(c('Sigma =', estimate$par[1], '\\n')) "
+        },
+        {
+          "line": 255,
+          "text": "    cat(c('Log-likelihood for this parameters =', -estimate$value), '\\n')"
+        },
+        {
+          "line": 269,
+          "text": "    fittedpars[i,] <- c(estimate$par[1], estimate$par[2], "
+        },
+        {
+          "line": 270,
+          "text": "                        bestbeta, -estimate$value)"
+        },
+        {
+          "line": 274,
+          "text": "    cat(c('Sigma =', estimate$par[1], '\\n')) "
+        },
+        {
+          "line": 275,
+          "text": "    cat(c('Sigma2 =', estimate$par[2], '\\n')) "
+        },
+        {
+          "line": 277,
+          "text": "    cat(c('Log-likelihood for this parameters =', -estimate$value), '\\n')"
+        }
+      ]
+    },
+    {
+      "id": "5wnym",
+      "provenance": {
+        "bytes": 6682,
+        "sha256": "a8c10bf49d3b9005ae97d72eab2e34c6a59bd78196ee0f32e00fa505ef55e2f1"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 1,
+          "text": "sim <- function(n,s,s2=F,model,confmodel,stimDiff,experiment){"
+        },
+        {
+          "line": 3,
+          "text": "  # fixed pars -> mean level of activation of the alternatives"
+        },
+        {
+          "line": 5,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff"
+        },
+        {
+          "line": 6,
+          "text": "    a3 <- a1*stimDiff; a4 <- a1*stimDiff"
+        },
+        {
+          "line": 8,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 14,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff; a3 <- a1*stimDiff"
+        },
+        {
+          "line": 15,
+          "text": "    a4 <- a1*stimDiff; a5 <- a1*stimDiff; a6 <- a1*stimDiff"
+        },
+        {
+          "line": 16,
+          "text": "    a7 <- a1*stimDiff; a8 <- a1*stimDiff; a9 <- a1*stimDiff"
+        },
+        {
+          "line": 17,
+          "text": "    a10 <- a1*stimDiff; a11 <- a1*stimDiff; a12 <- a1*stimDiff"
+        },
+        {
+          "line": 19,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 34,
+          "text": "  firstCorrect <- rep(NA,n); firstChoice <- rep(NA,n); secondCorrect <- rep(NA,n)"
+        },
+        {
+          "line": 35,
+          "text": "  secondChoice <- rep(NA,n); confidence <- rep(NA,n)  "
+        },
+        {
+          "line": 37,
+          "text": "  # simulate decisions"
+        },
+        {
+          "line": 40,
+          "text": "      firstCorrect[i] <- 1"
+        },
+        {
+          "line": 41,
+          "text": "      firstChoice[i]  <- 1"
+        },
+        {
+          "line": 43,
+          "text": "      firstCorrect[i] <- 0"
+        },
+        {
+          "line": 45,
+          "text": "      choiceIndx <- which.max(exp[i,])"
+        },
+        {
+          "line": 46,
+          "text": "      firstChoice[i] <- choiceIndx"
+        },
+        {
+          "line": 50,
+          "text": "        secondGuess <- sample(exp[i,-choiceIndx],1) # random decision"
+        },
+        {
+          "line": 51,
+          "text": "        secondChoice[i] <- which(exp[i,]==secondGuess[,])"
+        },
+        {
+          "line": 53,
+          "text": "        # is second guess correct?"
+        },
+        {
+          "line": 55,
+          "text": "          secondCorrect[i] <- 1"
+        },
+        {
+          "line": 57,
+          "text": "          secondCorrect[i] <- 0"
+        },
+        {
+          "line": 60,
+          "text": "        # confidence is random (there's no info about activity of alternatives)"
+        },
+        {
+          "line": 61,
+          "text": "        confidence[i] <- runif(1)"
+        },
+        {
+          "line": 67,
+          "text": "        secondGuess <- max(exp[i,-choiceIndx]) # choice == 2nd max activation"
+        },
+        {
+          "line": 68,
+          "text": "        secondChoice[i] <- which(exp[i,] == secondGuess)"
+        },
+        {
+          "line": 71,
+          "text": "          secondCorrect[i] <- 1"
+        },
+        {
+          "line": 73,
+          "text": "          secondCorrect[i] <- 0"
+        },
+        {
+          "line": 76,
+          "text": "        sortedAct <- sort(exp[i,-choiceIndx], decreasing=T)"
+        },
+        {
+          "line": 79,
+          "text": "          # confidence as the evidence for the choice"
+        },
+        {
+          "line": 80,
+          "text": "          confidence[i] <- secondGuess"
+        },
+        {
+          "line": 82,
+          "text": "          # confidence as the balance of evidence between the choice and the 2nd best"
+        },
+        {
+          "line": 83,
+          "text": "          confidence[i] <- secondGuess - max(exp[i,-c(choiceIndx, secondChoice[i])])"
+        },
+        {
+          "line": 85,
+          "text": "          # confidence as the average-residual model "
+        },
+        {
+          "line": 86,
+          "text": "          confidence[i] <- secondGuess - rowMeans(exp[i,-c(choiceIndx, secondChoice[i])])  "
+        },
+        {
+          "line": 88,
+          "text": "          # confidence as the contrast model"
+        },
+        {
+          "line": 90,
+          "text": "            confidence[i] <- (secondGuess - sortedAct[[2]]) + (secondGuess - sortedAct[[3]])"
+        },
+        {
+          "line": 92,
+          "text": "            confidence[i] <- (secondGuess - sortedAct[[2]]) + (secondGuess - sortedAct[[3]]) +"
+        },
+        {
+          "line": 106,
+          "text": "          noisyActivations <- exp[i,-choiceIndx] + rnorm(3,0,s2) "
+        },
+        {
+          "line": 108,
+          "text": "          noisyActivations <- exp[i,-choiceIndx] + rnorm(11,0,s2) "
+        },
+        {
+          "line": 114,
+          "text": "        # choice == 2nd max activation (after adding Gaussian noise)"
+        },
+        {
+          "line": 115,
+          "text": "        secondChoice[i] <- which.max(noisyActivations)"
+        },
+        {
+          "line": 117,
+          "text": "        # is second guess correct?"
+        },
+        {
+          "line": 119,
+          "text": "          secondCorrect[i] <- 1"
+        },
+        {
+          "line": 121,
+          "text": "          secondCorrect[i] <- 0"
+        },
+        {
+          "line": 126,
+          "text": "          # confidence as the evidence for the choice"
+        },
+        {
+          "line": 127,
+          "text": "          confidence[i] <- secondGuess[,] "
+        },
+        {
+          "line": 129,
+          "text": "          # confidence as the balance of evidence between the choice and the 2nd best"
+        },
+        {
+          "line": 130,
+          "text": "          confidence[i] <- secondGuess[,] - sortedNoisyAct[[2]]"
+        },
+        {
+          "line": 132,
+          "text": "          # confidence as the average-residual model"
+        },
+        {
+          "line": 134,
+          "text": "            confidence[i] <- secondGuess[,] - mean(c(sortedNoisyAct[[2]],sortedNoisyAct[[3]]))"
+        },
+        {
+          "line": 136,
+          "text": "            confidence[i] <- secondGuess[,] - mean(c(sortedNoisyAct[[2]],sortedNoisyAct[[3]],"
+        },
+        {
+          "line": 143,
+          "text": "          # confidence as the contrast model"
+        },
+        {
+          "line": 145,
+          "text": "            confidence[i] <- (secondGuess[,] - sortedNoisyAct[[2]]) + (secondGuess[,] - sortedNoisyAct[[3]])"
+        },
+        {
+          "line": 147,
+          "text": "            confidence[i] <- (secondGuess[,] - sortedNoisyAct[[2]]) + (secondGuess[,] - sortedNoisyAct[[3]]) +"
+        },
+        {
+          "line": 158,
+          "text": "  exp$firstCorrect <- firstCorrect; exp$firstChoice <- firstChoice"
+        },
+        {
+          "line": 159,
+          "text": "  exp$secondCorrect <- secondCorrect; exp$secondChoice <- secondChoice"
+        },
+        {
+          "line": 160,
+          "text": "  exp$confidence <- round(rescale(confidence, to=c(1,100)))"
+        }
+      ]
+    },
+    {
+      "id": "2mtve",
+      "provenance": {
+        "bytes": 10057,
+        "sha256": "61b9dd15c8b115bebdcd8a067d7bf9b5233a971db5d96fd182f686de5793f790"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "exp   <- 1   # 1 = four alternatives / 2 = twelve alternatives"
+        },
+        {
+          "line": 7,
+          "text": "n     <- 600 # n trials to simulate (same as in experiment)"
+        },
+        {
+          "line": 24,
+          "text": "  stimDiff <- rnorm(1,.9,.01)"
+        },
+        {
+          "line": 25,
+          "text": "  simd <- sim(n,s,s2,model,confmodel,stimDiff,exp)"
+        },
+        {
+          "line": 26,
+          "text": "  simd$confidence <- ifelse(simd$confidence > b, 2, 1)"
+        },
+        {
+          "line": 27,
+          "text": "  x <- list(simd,data.frame(sigma=s,sigma2=s2,beta=b,stimDiff=stimDiff))"
+        },
+        {
+          "line": 33,
+          "text": "negll <- function(parameters, data, model, confmodel, stimDiff){"
+        },
+        {
+          "line": 41,
+          "text": "  nTrials        <- length(data$firstCorrect)"
+        },
+        {
+          "line": 42,
+          "text": "  nSecondGuess   <- length(na.omit(data$secondCorrect))    # n of second guesses"
+        },
+        {
+          "line": 43,
+          "text": "  nCorrect       <- length(which(data$firstCorrect == 1))  # n of correct responses on first choice"
+        },
+        {
+          "line": 44,
+          "text": "  nSecondCorrect <- length(which(data$secondCorrect == 1)) # same for second guess"
+        },
+        {
+          "line": 45,
+          "text": "  metacogData <- type2roc(correct=na.omit(data$secondCorrect),"
+        },
+        {
+          "line": 46,
+          "text": "                          conf=na.omit(data$confidence),"
+        },
+        {
+          "line": 52,
+          "text": "  pCorrect  <- rep(NA,10)"
+        },
+        {
+          "line": 53,
+          "text": "  pCorrect2 <- rep(NA,10)"
+        },
+        {
+          "line": 57,
+          "text": "      simdata      <- sim(n=n,s=parameters[1],s2=F,model,confmodel,stimDiff,exp)"
+        },
+        {
+          "line": 58,
+          "text": "      pCorrect[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 59,
+          "text": "      pCorrect2[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 61,
+          "text": "      simdata      <- sim(n=n,s=parameters[1],s2=parameters[2],model,confmodel,stimDiff,exp)"
+        },
+        {
+          "line": 62,
+          "text": "      pCorrect[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 63,
+          "text": "      pCorrect2[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 65,
+          "text": "    if(!is.na(unique(simdata$confidence)[1]) || (length(unique(simdata$confidence))>1)){"
+        },
+        {
+          "line": 66,
+          "text": "      metacog[i] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 67,
+          "text": "                             conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 68,
+          "text": "                             Nratings=length(unique(na.omit(simdata$confidence))))"
+        },
+        {
+          "line": 82,
+          "text": "    simdata$confidence2 <- ifelse(simdata$confidence > b[i], 2, 1)"
+        },
+        {
+          "line": 83,
+          "text": "    metacogmodel[i] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 84,
+          "text": "                                conf=na.omit(simdata$confidence2),"
+        },
+        {
+          "line": 93,
+          "text": "  pcorrect  <- mean(pCorrect)"
+        },
+        {
+          "line": 94,
+          "text": "  pcorrect2 <- mean(pCorrect2)"
+        },
+        {
+          "line": 96,
+          "text": "  if(is.na(pcorrect2) | is.nan(pcorrect2)){"
+        },
+        {
+          "line": 97,
+          "text": "    pcorrect2 <- 0"
+        },
+        {
+          "line": 101,
+          "text": "  likresp1 <- dbinom(nCorrect, size=nTrials, prob=pcorrect)"
+        },
+        {
+          "line": 102,
+          "text": "  likresp2 <- dbinom(nSecondCorrect, size=nSecondGuess, prob=pcorrect2)"
+        },
+        {
+          "line": 123,
+          "text": "                           loglik=rep(NA,nsubj),stimDiff=rep(NA,nsubj))"
+        },
+        {
+          "line": 126,
+          "text": "                           b=rep(NA,nsubj),loglik=rep(NA,nsubj),stimDiff=rep(NA,nsubj))"
+        },
+        {
+          "line": 132,
+          "text": "                           trueS=rep(NA,nsubj),trueB=rep(NA,nsubj),stimDiff=rep(NA,nsubj))"
+        },
+        {
+          "line": 137,
+          "text": "                           trueB=rep(NA,nsubj),stimDiff=rep(NA,nsubj))"
+        },
+        {
+          "line": 147,
+          "text": "  stimDiff <- simS[[i]][[2]]$stimDiff"
+        },
+        {
+          "line": 158,
+          "text": "        nll[j,k] <- negll(c(sgrid[j],s2grid[k]),datatofit,model,confmodel,stimDiff)"
+        },
+        {
+          "line": 167,
+          "text": "      nll[j] <- negll(sgrid[j],datatofit,model,confmodel,stimDiff)"
+        },
+        {
+          "line": 181,
+          "text": "    estimate <- optim(startVals,fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 182,
+          "text": "                      confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 186,
+          "text": "        } else if(values[[j]]==estimate$value){"
+        },
+        {
+          "line": 200,
+          "text": "       estimateNew <- optim(startVals+rnorm(1,0,.05),fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 201,
+          "text": "                           confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 205,
+          "text": "          } else if(values[[k]]==estimateNew$value){"
+        },
+        {
+          "line": 213,
+          "text": "      if(estimateNew$value < estimate$value){"
+        },
+        {
+          "line": 215,
+          "text": "        estimate <- estimateNew"
+        },
+        {
+          "line": 225,
+          "text": "    estimate <- optim(startVals,fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 226,
+          "text": "                      confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 230,
+          "text": "        } else if(values[[j]]==estimate$value){"
+        },
+        {
+          "line": 244,
+          "text": "      estimateNew <- optim(startVals+rnorm(2,0,.05),fn=negll,data=datatofit,model=model,"
+        },
+        {
+          "line": 245,
+          "text": "                           confmodel=confmodel,stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 249,
+          "text": "          } else if(values[[k]]==estimateNew$value){"
+        },
+        {
+          "line": 257,
+          "text": "      if(estimateNew$value < estimate$value){"
+        },
+        {
+          "line": 259,
+          "text": "        estimate <- estimateNew"
+        },
+        {
+          "line": 269,
+          "text": "    fittedpars[i,] <- c(estimate$par[1], bestbeta, -estimate$value, simS[[i]][[2]])"
+        },
+        {
+          "line": 272,
+          "text": "    cat(c('Sigma =', estimate$par[1], '\\n')) "
+        },
+        {
+          "line": 274,
+          "text": "    cat(c('Log-likelihood for this parameters =', -estimate$value), '\\n')"
+        }
+      ]
+    },
+    {
+      "id": "5m8bn",
+      "provenance": {
+        "bytes": 6931,
+        "sha256": "469bc0e81d1770a5e9eeb007b6e09f7010490504cf55bae62f8e6dcb3eaa1214"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 1,
+          "text": "simM <- function(n,s,s2=F,b,model,confmodel,stimDiff,experiment){"
+        },
+        {
+          "line": 3,
+          "text": "  # fixed pars -> mean level of activation of the alternatives"
+        },
+        {
+          "line": 5,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff"
+        },
+        {
+          "line": 6,
+          "text": "    a3 <- a1*stimDiff; a4 <- a1*stimDiff"
+        },
+        {
+          "line": 8,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 14,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff; a3 <- a1*stimDiff"
+        },
+        {
+          "line": 15,
+          "text": "    a4 <- a1*stimDiff; a5 <- a1*stimDiff; a6 <- a1*stimDiff"
+        },
+        {
+          "line": 16,
+          "text": "    a7 <- a1*stimDiff; a8 <- a1*stimDiff; a9 <- a1*stimDiff"
+        },
+        {
+          "line": 17,
+          "text": "    a10 <- a1*stimDiff; a11 <- a1*stimDiff; a12 <- a1*stimDiff"
+        },
+        {
+          "line": 19,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 34,
+          "text": "  firstCorrect <- rep(NA,n); firstChoice <- rep(NA,n); secondCorrect <- rep(NA,n)"
+        },
+        {
+          "line": 35,
+          "text": "  secondChoice <- rep(NA,n); confidence <- rep(NA,n)  "
+        },
+        {
+          "line": 37,
+          "text": "  # simulate decisions"
+        },
+        {
+          "line": 40,
+          "text": "      firstCorrect[i] <- 1"
+        },
+        {
+          "line": 41,
+          "text": "      firstChoice[i]  <- 1"
+        },
+        {
+          "line": 43,
+          "text": "      firstCorrect[i] <- 0"
+        },
+        {
+          "line": 45,
+          "text": "      choiceIndx <- which.max(exp[i,])"
+        },
+        {
+          "line": 46,
+          "text": "      firstChoice[i] <- choiceIndx"
+        },
+        {
+          "line": 50,
+          "text": "        secondGuess <- sample(exp[i,-choiceIndx],1) # random decision"
+        },
+        {
+          "line": 51,
+          "text": "        secondChoice[i] <- which(exp[i,]==secondGuess[,])"
+        },
+        {
+          "line": 53,
+          "text": "        # is second guess correct?"
+        },
+        {
+          "line": 55,
+          "text": "          secondCorrect[i] <- 1"
+        },
+        {
+          "line": 57,
+          "text": "          secondCorrect[i] <- 0"
+        },
+        {
+          "line": 60,
+          "text": "        # confidence is random (there's no info about activity of alternatives)"
+        },
+        {
+          "line": 61,
+          "text": "        confidence[i] <- runif(1)"
+        },
+        {
+          "line": 67,
+          "text": "        secondGuess <- max(exp[i,-choiceIndx]) # choice == 2nd max activation"
+        },
+        {
+          "line": 68,
+          "text": "        secondChoice[i] <- which(exp[i,] == secondGuess)"
+        },
+        {
+          "line": 71,
+          "text": "          secondCorrect[i] <- 1"
+        },
+        {
+          "line": 73,
+          "text": "          secondCorrect[i] <- 0"
+        },
+        {
+          "line": 76,
+          "text": "        sortedAct <- sort(exp[i,-choiceIndx], decreasing=T)"
+        },
+        {
+          "line": 79,
+          "text": "          # confidence as the evidence for the choice"
+        },
+        {
+          "line": 80,
+          "text": "          confidence[i] <- secondGuess"
+        },
+        {
+          "line": 82,
+          "text": "          # confidence as the balance of evidence between the choice and the 2nd best"
+        },
+        {
+          "line": 83,
+          "text": "          confidence[i] <- secondGuess - max(exp[i,-c(choiceIndx, secondChoice[i])])"
+        },
+        {
+          "line": 85,
+          "text": "          # confidence as the average-residual model "
+        },
+        {
+          "line": 86,
+          "text": "          confidence[i] <- secondGuess - rowMeans(exp[i,-c(choiceIndx, secondChoice[i])])  "
+        },
+        {
+          "line": 88,
+          "text": "          # confidence as the contrast model"
+        },
+        {
+          "line": 90,
+          "text": "            confidence[i] <- (secondGuess - sortedAct[[2]]) + (secondGuess - sortedAct[[3]])"
+        },
+        {
+          "line": 92,
+          "text": "            confidence[i] <- (secondGuess - sortedAct[[2]]) + (secondGuess - sortedAct[[3]]) +"
+        },
+        {
+          "line": 106,
+          "text": "          noisyActivations <- exp[i,-choiceIndx] + rnorm(3,0,s2) "
+        },
+        {
+          "line": 108,
+          "text": "          noisyActivations <- exp[i,-choiceIndx] + rnorm(11,0,s2) "
+        },
+        {
+          "line": 114,
+          "text": "        # choice == 2nd max activation (after adding Gaussian noise)"
+        },
+        {
+          "line": 115,
+          "text": "        secondChoice[i] <- which.max(noisyActivations)"
+        },
+        {
+          "line": 117,
+          "text": "        # is second guess correct?"
+        },
+        {
+          "line": 119,
+          "text": "          secondCorrect[i] <- 1"
+        },
+        {
+          "line": 121,
+          "text": "          secondCorrect[i] <- 0"
+        },
+        {
+          "line": 126,
+          "text": "          # confidence as the evidence for the choice"
+        },
+        {
+          "line": 127,
+          "text": "          confidence[i] <- secondGuess[,] "
+        },
+        {
+          "line": 129,
+          "text": "          # confidence as the balance of evidence between the choice and the 2nd best"
+        },
+        {
+          "line": 130,
+          "text": "          confidence[i] <- secondGuess[,] - sortedNoisyAct[[2]]"
+        },
+        {
+          "line": 132,
+          "text": "          # confidence as the average-residual model"
+        },
+        {
+          "line": 134,
+          "text": "            confidence[i] <- secondGuess[,] - mean(c(sortedNoisyAct[[2]],sortedNoisyAct[[3]]))"
+        },
+        {
+          "line": 136,
+          "text": "            confidence[i] <- secondGuess[,] - mean(c(sortedNoisyAct[[2]],sortedNoisyAct[[3]],"
+        },
+        {
+          "line": 143,
+          "text": "          # confidence as the contrast model"
+        },
+        {
+          "line": 145,
+          "text": "            confidence[i] <- (secondGuess[,] - sortedNoisyAct[[2]]) + (secondGuess[,] - sortedNoisyAct[[3]])"
+        },
+        {
+          "line": 147,
+          "text": "            confidence[i] <- (secondGuess[,] - sortedNoisyAct[[2]]) + (secondGuess[,] - sortedNoisyAct[[3]]) +"
+        },
+        {
+          "line": 158,
+          "text": "  exp$firstCorrect <- firstCorrect; exp$firstChoice <- firstChoice"
+        },
+        {
+          "line": 159,
+          "text": "  exp$secondCorrect <- secondCorrect; exp$secondChoice <- secondChoice"
+        },
+        {
+          "line": 160,
+          "text": "  exp$confidence <- round(rescale(confidence, to=c(1,100)))"
+        },
+        {
+          "line": 162,
+          "text": "  # map confidence to high & low"
+        }
+      ]
+    },
+    {
+      "id": "zuhn4",
+      "provenance": {
+        "bytes": 3187,
+        "sha256": "52e4c54dd0f6db6ba9abe788b1deb45367b0dc60e5d447f0fe74029b5834f470"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 1,
+          "text": "simDualChannel <- function(n,s,s2,stimDiff,experiment){"
+        },
+        {
+          "line": 3,
+          "text": "  # fixed pars -> mean level of activation of the alternatives"
+        },
+        {
+          "line": 5,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff"
+        },
+        {
+          "line": 6,
+          "text": "    a3 <- a1*stimDiff; a4 <- a1*stimDiff"
+        },
+        {
+          "line": 8,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 14,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff; a3 <- a1*stimDiff"
+        },
+        {
+          "line": 15,
+          "text": "    a4 <- a1*stimDiff; a5 <- a1*stimDiff; a6 <- a1*stimDiff"
+        },
+        {
+          "line": 16,
+          "text": "    a7 <- a1*stimDiff; a8 <- a1*stimDiff; a9 <- a1*stimDiff"
+        },
+        {
+          "line": 17,
+          "text": "    a10 <- a1*stimDiff; a11 <- a1*stimDiff; a12 <- a1*stimDiff"
+        },
+        {
+          "line": 19,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 34,
+          "text": "  firstCorrect <- rep(NA,n); firstChoice <- rep(NA,n); secondCorrect <- rep(NA,n)"
+        },
+        {
+          "line": 35,
+          "text": "  secondChoice <- rep(NA,n); confidence <- rep(NA,n); confCorrect <- rep(NA,n)"
+        },
+        {
+          "line": 37,
+          "text": "  # simulate decisions"
+        },
+        {
+          "line": 40,
+          "text": "      firstCorrect[i] <- 1"
+        },
+        {
+          "line": 41,
+          "text": "      firstChoice[i]  <- 1"
+        },
+        {
+          "line": 43,
+          "text": "      firstCorrect[i] <- 0"
+        },
+        {
+          "line": 45,
+          "text": "      choiceIndx <- which.max(exp[i,])"
+        },
+        {
+          "line": 46,
+          "text": "      firstChoice[i] <- choiceIndx"
+        },
+        {
+          "line": 50,
+          "text": "        noisyActivations <- exp[i,-choiceIndx] + rnorm(3,0,s2) "
+        },
+        {
+          "line": 52,
+          "text": "        noisyActivations <- exp[i,-choiceIndx] + rnorm(11,0,s2) "
+        },
+        {
+          "line": 58,
+          "text": "      # choice == 2nd max activation (after adding Gaussian noise)"
+        },
+        {
+          "line": 59,
+          "text": "      secondChoice[i] <- which.max(noisyActivations)"
+        },
+        {
+          "line": 61,
+          "text": "      # is second guess correct?"
+        },
+        {
+          "line": 63,
+          "text": "        secondCorrect[i] <- 1"
+        },
+        {
+          "line": 65,
+          "text": "        secondCorrect[i] <- 0"
+        },
+        {
+          "line": 68,
+          "text": "      # is max evidence for conf correct?"
+        },
+        {
+          "line": 69,
+          "text": "      if(max(exp[i,-choiceIndx]) == exp$activationA1[i]){"
+        },
+        {
+          "line": 70,
+          "text": "        confCorrect[i] <- 1"
+        },
+        {
+          "line": 72,
+          "text": "        confCorrect[i] <- 0"
+        },
+        {
+          "line": 75,
+          "text": "      # confidence as the average-residual model"
+        },
+        {
+          "line": 76,
+          "text": "      confidence[i] <- max(exp[i,-choiceIndx]) - rowMeans(exp[i,-c(choiceIndx, which(exp[i,]==max(exp[i,-choiceIndx])))])"
+        },
+        {
+          "line": 80,
+          "text": "  exp$firstCorrect <- firstCorrect; exp$firstChoice <- firstChoice"
+        },
+        {
+          "line": 81,
+          "text": "  exp$secondCorrect <- secondCorrect; exp$secondChoice <- secondChoice"
+        },
+        {
+          "line": 82,
+          "text": "  exp$confidence <- round(rescale(confidence, to=c(1,100)))"
+        },
+        {
+          "line": 83,
+          "text": "  exp$confCorrect <- confCorrect"
+        }
+      ]
+    },
+    {
+      "id": "dpgq6",
+      "provenance": {
+        "bytes": 6357,
+        "sha256": "fee54cfecc26c3e54a87a3384dd74b1eb5f48baa8fe7ef0ec7916f50d23e0979"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "experiment <- 1     # 1 = exp 1, four alternatives / 2 = exp 2, twelve alternatives"
+        },
+        {
+          "line": 12,
+          "text": "  data <- read.csv('../data/dataExp1.csv')"
+        },
+        {
+          "line": 14,
+          "text": "  data <- read.csv('../data/dataExp2.csv')"
+        },
+        {
+          "line": 19,
+          "text": "negll <- function(parameters, data, stimDiff){"
+        },
+        {
+          "line": 27,
+          "text": "  nTrials        <- length(data$code)"
+        },
+        {
+          "line": 28,
+          "text": "  nSecondGuess   <- length(na.omit(data$correct2))    # n of second guesses"
+        },
+        {
+          "line": 29,
+          "text": "  nCorrect       <- length(which(data$correct == 1))  # n of correct responses on first choice"
+        },
+        {
+          "line": 30,
+          "text": "  nSecondCorrect <- length(which(data$correct2 == 1)) # same for second guess"
+        },
+        {
+          "line": 31,
+          "text": "  metacogData <- type2roc(correct=na.omit(data$correct2),"
+        },
+        {
+          "line": 32,
+          "text": "                          conf=na.omit(data$Confidence),"
+        },
+        {
+          "line": 38,
+          "text": "  pCorrect  <- rep(NA,10)"
+        },
+        {
+          "line": 39,
+          "text": "  pCorrect2 <- rep(NA,10)"
+        },
+        {
+          "line": 42,
+          "text": "    simdata      <- simDualChannel(n=n,s=parameters[1],s2=parameters[2],stimDiff,experiment)"
+        },
+        {
+          "line": 43,
+          "text": "    pCorrect[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 44,
+          "text": "    pCorrect2[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 46,
+          "text": "    if(!is.na(unique(simdata$confidence)[1]) || (length(unique(simdata$confidence))>1)){"
+        },
+        {
+          "line": 47,
+          "text": "      metacog[i] <- type2roc(correct=na.omit(simdata$confCorrect),"
+        },
+        {
+          "line": 48,
+          "text": "                             conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 49,
+          "text": "                             Nratings=length(unique(na.omit(simdata$confidence))))"
+        },
+        {
+          "line": 62,
+          "text": "    simdata$confidence2 <- ifelse(simdata$confidence > b[i], 2, 1)"
+        },
+        {
+          "line": 63,
+          "text": "    metacogmodel[i] <- type2roc(correct=na.omit(simdata$confCorrect),"
+        },
+        {
+          "line": 64,
+          "text": "                                conf=na.omit(simdata$confidence2),"
+        },
+        {
+          "line": 73,
+          "text": "  pcorrect  <- mean(pCorrect)"
+        },
+        {
+          "line": 74,
+          "text": "  pcorrect2 <- mean(pCorrect2)"
+        },
+        {
+          "line": 76,
+          "text": "  if(is.na(pcorrect2) | is.nan(pcorrect2)){"
+        },
+        {
+          "line": 77,
+          "text": "    pcorrect2 <- 0"
+        },
+        {
+          "line": 81,
+          "text": "  likresp1 <- dbinom(nCorrect, size=nTrials, prob=pcorrect)"
+        },
+        {
+          "line": 82,
+          "text": "  likresp2 <- dbinom(nSecondCorrect, size=nSecondGuess, prob=pcorrect2)"
+        },
+        {
+          "line": 107,
+          "text": "singlechannel <- read.csv('pars/popnoise.csv')"
+        },
+        {
+          "line": 120,
+          "text": "  stimDiff  <- mean(datatofit$stimDiff)"
+        },
+        {
+          "line": 132,
+          "text": "  estimate <- optim(startVals,fn=negll,data=datatofit,"
+        },
+        {
+          "line": 133,
+          "text": "                    stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 137,
+          "text": "      } else if(values[[j]]==estimate$value){"
+        },
+        {
+          "line": 151,
+          "text": "    estimateNew <- optim(startVals+rnorm(2,0,.05),fn=negll,data=datatofit,"
+        },
+        {
+          "line": 152,
+          "text": "                         stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 156,
+          "text": "        } else if(values[[k]]==estimateNew$value){"
+        },
+        {
+          "line": 164,
+          "text": "    if(estimateNew$value < estimate$value){"
+        },
+        {
+          "line": 166,
+          "text": "      estimate <- estimateNew"
+        },
+        {
+          "line": 173,
+          "text": "  fittedpars[i,] <- c(estimate$par[1], estimate$par[2], "
+        },
+        {
+          "line": 174,
+          "text": "                      bestbeta, -estimate$value)"
+        },
+        {
+          "line": 177,
+          "text": "  cat(c('Sigma =', estimate$par[1], '\\n')) "
+        },
+        {
+          "line": 178,
+          "text": "  cat(c('Sigma2 =', estimate$par[2], '\\n')) "
+        },
+        {
+          "line": 180,
+          "text": "  cat(c('Log-likelihood for these parameters =', -estimate$value), '\\n')"
+        }
+      ]
+    },
+    {
+      "id": "hy5tu",
+      "provenance": {
+        "bytes": 31570,
+        "sha256": "b0a0465283bb5e6bf72eeb52179bf50557330401505af6698ac5e1aa924bd58e"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 7,
+          "text": "data1 <- read.csv('../data/dataExp1.csv')"
+        },
+        {
+          "line": 8,
+          "text": "data2 <- read.csv('../data/dataExp2.csv')"
+        },
+        {
+          "line": 19,
+          "text": "psum  <- read.csv('pars/summary.csv'); psum <- psum[psum$exp==1,]"
+        },
+        {
+          "line": 20,
+          "text": "ppop  <- read.csv('pars/population.csv'); ppop <- ppop[ppop$exp==1 & ppop$confmodel=='boe',]"
+        },
+        {
+          "line": 21,
+          "text": "ppopn <- read.csv('pars/popnoise.csv'); ppopn <- ppopn[ppopn$exp==1 & ppopn$confmodel=='avres',]"
+        },
+        {
+          "line": 24,
+          "text": "  comp$perf[i]    <- mean(data1[data1$nsubj==i,]$correct)"
+        },
+        {
+          "line": 25,
+          "text": "  comp$perf2[i]   <- mean(data1[data1$nsubj==i,]$correct2, na.rm=T)"
+        },
+        {
+          "line": 26,
+          "text": "  comp$metacog[i] <- type2roc(correct=na.omit(data1[data1$nsubj==i,]$correct2),"
+        },
+        {
+          "line": 27,
+          "text": "                              conf=na.omit(data1[data1$nsubj==i,]$Confidence),"
+        },
+        {
+          "line": 33,
+          "text": "                  stimDiff=mean(data1[data1$nsubj==i,]$stimDiff),experiment=1)"
+        },
+        {
+          "line": 34,
+          "text": "  comp$perfM[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 35,
+          "text": "  comp$perf2M[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 36,
+          "text": "  comp$metacogM[i] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 37,
+          "text": "                               conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 43,
+          "text": "  comp$perf[i+nsubj]    <- mean(data1[data1$nsubj==i,]$correct)"
+        },
+        {
+          "line": 44,
+          "text": "  comp$perf2[i+nsubj]   <- mean(data1[data1$nsubj==i,]$correct2, na.rm=T)"
+        },
+        {
+          "line": 45,
+          "text": "  comp$metacog[i+nsubj] <- type2roc(correct=na.omit(data1[data1$nsubj==i,]$correct2),"
+        },
+        {
+          "line": 46,
+          "text": "                                 conf=na.omit(data1[data1$nsubj==i,]$Confidence),"
+        },
+        {
+          "line": 52,
+          "text": "                  stimDiff=mean(data1[data1$nsubj==i,]$stimDiff),experiment=1)"
+        },
+        {
+          "line": 53,
+          "text": "  comp$perfM[i+nsubj]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 54,
+          "text": "  comp$perf2M[i+nsubj] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 55,
+          "text": "  comp$metacogM[i+nsubj] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 56,
+          "text": "                                  conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 62,
+          "text": "  comp$perf[i+nsubj*2]    <- mean(data1[data1$nsubj==i,]$correct)"
+        },
+        {
+          "line": 63,
+          "text": "  comp$perf2[i+nsubj*2]   <- mean(data1[data1$nsubj==i,]$correct2, na.rm=T)"
+        },
+        {
+          "line": 64,
+          "text": "  comp$metacog[i+nsubj*2] <- type2roc(correct=na.omit(data1[data1$nsubj==i,]$correct2),"
+        },
+        {
+          "line": 65,
+          "text": "                                    conf=na.omit(data1[data1$nsubj==i,]$Confidence),"
+        },
+        {
+          "line": 71,
+          "text": "                  stimDiff=mean(data1[data1$nsubj==i,]$stimDiff),experiment=1)"
+        },
+        {
+          "line": 72,
+          "text": "  comp$perfM[i+nsubj*2]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 73,
+          "text": "  comp$perf2M[i+nsubj*2] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 74,
+          "text": "  comp$metacogM[i+nsubj*2] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 75,
+          "text": "                                     conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 89,
+          "text": "                       cond = c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 90,
+          "text": "                                rep('Second\\ndecision',nsubj),"
+        },
+        {
+          "line": 115,
+          "text": "                       cond = c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 116,
+          "text": "                                rep('Second\\ndecision',nsubj),"
+        },
+        {
+          "line": 141,
+          "text": "                          cond = c(rep('First\\ndecision',nsubj),"
+        },
+        {
+          "line": 142,
+          "text": "                                   rep('Second\\ndecision',nsubj),"
+        },
+        {
+          "line": 162,
+          "text": "  filter(cond=='First\\ndecision') %>%"
+        },
+        {
+          "line": 163,
+          "text": "  ggplot(aes(x=rep('First decision',18),y=data))+"
+        },
+        {
+          "line": 170,
+          "text": "  ylab('P(correct)')+ylim(0:1)+xlab('')+"
+        },
+        {
+          "line": 174,
+          "text": "  filter(cond=='Second\\ndecision') %>%"
+        },
+        {
+          "line": 175,
+          "text": "  ggplot(aes(x=rep('Second decision',18),y=data))+"
+        },
+        {
+          "line": 182,
+          "text": "  ylab('P(correct)')+ylim(0:1)+"
+        },
+        {
+          "line": 208,
+          "text": "psum  <- read.csv('pars/summary.csv'); psum <- psum[psum$exp==2,]"
+        },
+        {
+          "line": 209,
+          "text": "ppop  <- read.csv('pars/population.csv'); ppop <- ppop[ppop$exp==2 & ppop$confmodel=='avres',]"
+        },
+        {
+          "line": 210,
+          "text": "ppopn <- read.csv('pars/popnoise.csv'); ppopn <- ppopn[ppopn$exp==2 & ppopn$confmodel=='avres',]"
+        },
+        {
+          "line": 213,
+          "text": "  comp2$perf[i]    <- mean(data2[data2$nsubj==i,]$correct)"
+        },
+        {
+          "line": 214,
+          "text": "  comp2$perf2[i]   <- mean(data2[data2$nsubj==i,]$correct2, na.rm=T)"
+        },
+        {
+          "line": 215,
+          "text": "  comp2$metacog[i] <- type2roc(correct=na.omit(data2[data2$nsubj==i,]$correct2),"
+        },
+        {
+          "line": 216,
+          "text": "                              conf=na.omit(data2[data2$nsubj==i,]$Confidence),"
+        },
+        {
+          "line": 222,
+          "text": "                  stimDiff=mean(data2[data2$nsubj==i,]$stimDiff),experiment=2)"
+        },
+        {
+          "line": 223,
+          "text": "  comp2$perfM[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 224,
+          "text": "  comp2$perf2M[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 225,
+          "text": "  comp2$metacogM[i] <- type2roc(correct=na.omit(simdata$secondCorrect),"
+        },
+        {
+          "line": 226,
+          "text": "                               conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 232,
+          "text": "  comp2$perf[i+nsubj]    <- mean(data2[data2$nsubj==i,]$correct)"
+        },
+        {
+          "line": 233,
+          "text": "  comp2$perf2[i+nsubj]   <- mean(data2[data2$nsubj==i,]$correct2, na.rm=T)"
+        },
+        {
+          "line": 234,
+          "text": "  comp2$metacog[i+nsubj] <- type2roc(correct=na.omit(data2[data2$nsubj==i,]$correct2),"
+        },
+        {
+          "line": 235,
+          "text": "                                    conf=na.omit(data2[data2$nsubj==i,]$Confidence),"
+        }
+      ]
+    },
+    {
+      "id": "8etqa",
+      "provenance": {
+        "bytes": 3921,
+        "sha256": "fa4c1e18cc7cf083d46f0936b64eaac676c20af91ddae93b9f8284a055568d13"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 1,
+          "text": "simDualChannelNoise <- function(n,s,s2,s3,stimDiff,experiment){"
+        },
+        {
+          "line": 3,
+          "text": "  # fixed pars -> mean level of activation of the alternatives"
+        },
+        {
+          "line": 5,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff"
+        },
+        {
+          "line": 6,
+          "text": "    a3 <- a1*stimDiff; a4 <- a1*stimDiff"
+        },
+        {
+          "line": 8,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 14,
+          "text": "    a1 <- 1; a2 <- a1*stimDiff; a3 <- a1*stimDiff"
+        },
+        {
+          "line": 15,
+          "text": "    a4 <- a1*stimDiff; a5 <- a1*stimDiff; a6 <- a1*stimDiff"
+        },
+        {
+          "line": 16,
+          "text": "    a7 <- a1*stimDiff; a8 <- a1*stimDiff; a9 <- a1*stimDiff"
+        },
+        {
+          "line": 17,
+          "text": "    a10 <- a1*stimDiff; a11 <- a1*stimDiff; a12 <- a1*stimDiff"
+        },
+        {
+          "line": 19,
+          "text": "    # simulate internal responses"
+        },
+        {
+          "line": 34,
+          "text": "  firstCorrect <- rep(NA,n); firstChoice <- rep(NA,n); secondCorrect <- rep(NA,n)"
+        },
+        {
+          "line": 35,
+          "text": "  secondChoice <- rep(NA,n); confidence <- rep(NA,n); confCorrect <- rep(NA,n)"
+        },
+        {
+          "line": 37,
+          "text": "  # simulate decisions"
+        },
+        {
+          "line": 40,
+          "text": "      firstCorrect[i] <- 1"
+        },
+        {
+          "line": 41,
+          "text": "      firstChoice[i]  <- 1"
+        },
+        {
+          "line": 43,
+          "text": "      firstCorrect[i] <- 0"
+        },
+        {
+          "line": 45,
+          "text": "      choiceIndx <- which.max(exp[i,])"
+        },
+        {
+          "line": 46,
+          "text": "      firstChoice[i] <- choiceIndx"
+        },
+        {
+          "line": 50,
+          "text": "        noisyActivations <- exp[i,-choiceIndx] + rnorm(3,0,s2) "
+        },
+        {
+          "line": 52,
+          "text": "        noisyActivations <- exp[i,-choiceIndx] + rnorm(11,0,s2) "
+        },
+        {
+          "line": 58,
+          "text": "      # choice == 2nd max activation (after adding Gaussian noise)"
+        },
+        {
+          "line": 59,
+          "text": "      secondChoice[i] <- which.max(noisyActivations)"
+        },
+        {
+          "line": 61,
+          "text": "      # is second guess correct?"
+        },
+        {
+          "line": 63,
+          "text": "        secondCorrect[i] <- 1"
+        },
+        {
+          "line": 65,
+          "text": "        secondCorrect[i] <- 0"
+        },
+        {
+          "line": 68,
+          "text": "      # corrupt confidence information with metacognitive noise"
+        },
+        {
+          "line": 70,
+          "text": "        noisyActivationsC <- exp[i,-choiceIndx] + rnorm(3,0,s3) "
+        },
+        {
+          "line": 72,
+          "text": "        noisyActivationsC <- exp[i,-choiceIndx] + rnorm(11,0,s3) "
+        },
+        {
+          "line": 75,
+          "text": "      # is max evidence for conf correct?"
+        },
+        {
+          "line": 78,
+          "text": "        confCorrect[i] <- 1"
+        },
+        {
+          "line": 80,
+          "text": "        confCorrect[i] <- 0"
+        },
+        {
+          "line": 83,
+          "text": "      # confidence as the average-residual model"
+        },
+        {
+          "line": 85,
+          "text": "        confidence[i] <- sortedNoisyActC[[1]] - mean(c(sortedNoisyAct[[2]],sortedNoisyActC[[3]]))"
+        },
+        {
+          "line": 87,
+          "text": "        confidence[i] <- sortedNoisyActC[[1]] - mean(c(sortedNoisyActC[[2]],sortedNoisyActC[[3]],"
+        },
+        {
+          "line": 96,
+          "text": "  exp$firstCorrect <- firstCorrect; exp$firstChoice <- firstChoice"
+        },
+        {
+          "line": 97,
+          "text": "  exp$secondCorrect <- secondCorrect; exp$secondChoice <- secondChoice"
+        },
+        {
+          "line": 98,
+          "text": "  exp$confidence <- round(rescale(confidence, to=c(1,100)))"
+        },
+        {
+          "line": 99,
+          "text": "  exp$confCorrect <- confCorrect"
+        }
+      ]
+    },
+    {
+      "id": "5kshc",
+      "provenance": {
+        "bytes": 6528,
+        "sha256": "b35e7d193b7e8c92acae4edccdfa21c4795c6ba95820b221e8b6d0c7e4187de9"
+      },
+      "extension": ".r",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "experiment <- 2 # 1 = exp 1, four alternatives / 2 = exp 2, twelve alternatives"
+        },
+        {
+          "line": 12,
+          "text": "  data <- read.csv('../data/dataExp1.csv')"
+        },
+        {
+          "line": 14,
+          "text": "  data <- read.csv('../data/dataExp2.csv')"
+        },
+        {
+          "line": 19,
+          "text": "negll <- function(parameters, data, stimDiff){"
+        },
+        {
+          "line": 27,
+          "text": "  nTrials        <- length(data$code)"
+        },
+        {
+          "line": 28,
+          "text": "  nSecondGuess   <- length(na.omit(data$correct2))    # n of second guesses"
+        },
+        {
+          "line": 29,
+          "text": "  nCorrect       <- length(which(data$correct == 1))  # n of correct responses on first choice"
+        },
+        {
+          "line": 30,
+          "text": "  nSecondCorrect <- length(which(data$correct2 == 1)) # same for second guess"
+        },
+        {
+          "line": 31,
+          "text": "  metacogData <- type2roc(correct=na.omit(data$correct2),"
+        },
+        {
+          "line": 32,
+          "text": "                          conf=na.omit(data$Confidence),"
+        },
+        {
+          "line": 38,
+          "text": "  pCorrect  <- rep(NA,10)"
+        },
+        {
+          "line": 39,
+          "text": "  pCorrect2 <- rep(NA,10)"
+        },
+        {
+          "line": 43,
+          "text": "                                        s3=parameters[3],stimDiff,experiment)"
+        },
+        {
+          "line": 44,
+          "text": "    pCorrect[i]  <- mean(simdata$firstCorrect)"
+        },
+        {
+          "line": 45,
+          "text": "    pCorrect2[i] <- mean(simdata$secondCorrect, na.rm=T)"
+        },
+        {
+          "line": 47,
+          "text": "    if(!is.na(unique(simdata$confidence)[1]) || (length(unique(simdata$confidence))>1)){"
+        },
+        {
+          "line": 48,
+          "text": "      metacog[i] <- type2roc(correct=na.omit(simdata$confCorrect),"
+        },
+        {
+          "line": 49,
+          "text": "                             conf=na.omit(simdata$confidence),"
+        },
+        {
+          "line": 50,
+          "text": "                             Nratings=length(unique(na.omit(simdata$confidence))))"
+        },
+        {
+          "line": 63,
+          "text": "    simdata$confidence2 <- ifelse(simdata$confidence > b[i], 2, 1)"
+        },
+        {
+          "line": 64,
+          "text": "    metacogmodel[i] <- type2roc(correct=na.omit(simdata$confCorrect),"
+        },
+        {
+          "line": 65,
+          "text": "                                conf=na.omit(simdata$confidence2),"
+        },
+        {
+          "line": 74,
+          "text": "  pcorrect  <- mean(pCorrect)"
+        },
+        {
+          "line": 75,
+          "text": "  pcorrect2 <- mean(pCorrect2)"
+        },
+        {
+          "line": 77,
+          "text": "  if(is.na(pcorrect2) | is.nan(pcorrect2)){"
+        },
+        {
+          "line": 78,
+          "text": "    pcorrect2 <- 0"
+        },
+        {
+          "line": 82,
+          "text": "  likresp1 <- dbinom(nCorrect, size=nTrials, prob=pcorrect)"
+        },
+        {
+          "line": 83,
+          "text": "  likresp2 <- dbinom(nSecondCorrect, size=nSecondGuess, prob=pcorrect2)"
+        },
+        {
+          "line": 108,
+          "text": "singlechannel <- read.csv('pars/popnoise.csv')"
+        },
+        {
+          "line": 121,
+          "text": "  stimDiff  <- mean(datatofit$stimDiff)"
+        },
+        {
+          "line": 134,
+          "text": "  estimate <- optim(startVals,fn=negll,data=datatofit,"
+        },
+        {
+          "line": 135,
+          "text": "                    stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 139,
+          "text": "      } else if(values[[j]]==estimate$value){"
+        },
+        {
+          "line": 153,
+          "text": "    estimateNew <- optim(startVals+rnorm(3,0,.05),fn=negll,data=datatofit,"
+        },
+        {
+          "line": 154,
+          "text": "                         stimDiff=stimDiff,control=list(maxit=it))"
+        },
+        {
+          "line": 158,
+          "text": "        } else if(values[[k]]==estimateNew$value){"
+        },
+        {
+          "line": 166,
+          "text": "    if(estimateNew$value < estimate$value){"
+        },
+        {
+          "line": 168,
+          "text": "      estimate <- estimateNew"
+        },
+        {
+          "line": 175,
+          "text": "  fittedpars[i,] <- c(estimate$par[1], estimate$par[2], estimate$par[3],"
+        },
+        {
+          "line": 176,
+          "text": "                      bestbeta, -estimate$value)"
+        },
+        {
+          "line": 179,
+          "text": "  cat(c('Sigma =', estimate$par[1], '\\n')) "
+        },
+        {
+          "line": 180,
+          "text": "  cat(c('Sigma2 =', estimate$par[2], '\\n')) "
+        },
+        {
+          "line": 182,
+          "text": "  cat(c('Log-likelihood for these parameters =', -estimate$value), '\\n')"
+        }
+      ]
+    }
+  ],
+  "response_files_opened": false,
+  "fit_admitted": false,
+  "status": "COMAY_SOURCE_ONLY"
+}
