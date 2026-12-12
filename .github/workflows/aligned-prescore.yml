@@ -62,7 +62,7 @@ jobs:
           cd experiments/canonical-skeleton
           py="$RUNNER_TEMP/sensory-env/bin/python"
           export PYTHONPATH="$RUNNER_TEMP/dinov2"
-          "$py" -m unittest test_aligned_prescore test_aligned_mapping -v
+          "$py" -m unittest test_aligned_prescore test_aligned_mapping test_aligned_choice test_aligned_source -v
           id=$(python3 -c 'import json;print(json.load(open("aligned-prescore-request.json"))["id"])')
           out="results/aligned-prescore/$id"
           mkdir -p "$out"
