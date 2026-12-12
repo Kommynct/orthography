@@ -93,9 +93,17 @@ def doczip(p):
         for n,x in enumerate(infos):
             q=PurePosixPath(x.filename)
             if q.is_absolute() or ".." in q.parts or q.suffix.lower()!=".rtf":raise ValueError("RTF member allowlist")
-            b=z.read(x);s=rtf_text(b)
-            out.append({"ordinal":n,"name":q.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),
-                        "decoded_chars":len(s),"source_lines":lines(s)})
+            b=z.read(x)
+            record={"ordinal":n,"name":q.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+            if q.parts[0]=="__MACOSX" and b.startswith(b"\x00\x05\x16\x07"):
+                record["kind"]="appledouble_metadata"
+            else:
+                try:
+                    text=rtf_text(b.removeprefix(b"\xef\xbb\xbf"))
+                    record.update({"kind":"rtf","decoded_chars":len(text),"source_lines":lines(text)})
+                except ValueError as e:
+                    record.update({"kind":"unresolved","exception":str(e),"prefix_hex":b[:12].hex()})
+            out.append(record)
     return out
 
 def main(out):
@@ -132,7 +140,7 @@ def main(out):
                                 keypath="/".join(re.sub(r"\d+","#",v) for v in parts[:-1])
                                 groups[(keypath,PurePosixPath(x.filename).suffix.lower())]+=1
                             record["directory_patterns"]=[{"path":k[0],"extension":k[1],"count":v} for k,v in sorted(groups.items())]
-                    record["verified"]=True
+                    record["verified"]=not any(d["kind"]=="unresolved" for d in record.get("documents",[]))
                 except Exception as e:
                     record.update({"verified":False,"exception":type(e).__name__})
                 result[key].append(record)
