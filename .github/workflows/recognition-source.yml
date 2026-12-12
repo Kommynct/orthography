@@ -50,15 +50,15 @@ jobs:
           set -euo pipefail
           cd experiments/canonical-skeleton
           py=python3
-          "$py" -m unittest test_recognition_sources test_recognition_targeted_schema test_loaiza_design_audit test_loaiza_e6_source -v
+          "$py" -m unittest test_recognition_sources test_recognition_targeted_schema test_loaiza_design_audit test_loaiza_e6_source test_wyllie_design -v
           id=$(python3 -c 'import json;print(json.load(open("recognition-source-request.json"))["id"])')
           out="results/recognition-source/$id"
           mkdir -p "$out"
-          "$py" loaiza_e6_source.py "$out/source.json"
+          "$py" wyllie_design.py "$out/source.json"
           sha256sum "$out"/*.json
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive exact Loaiza E6 source and design checks'
+          git commit -m 'Archive Wyllie design-only source checks'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
