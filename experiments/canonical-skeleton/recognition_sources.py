@@ -29,8 +29,9 @@ def role_info(name):
 def file_meta(v, node, folder_roles):
     a=v["attributes"];ext,roles=role_info(a.get("name",""))
     h=a.get("extra",{}).get("hashes",{})
-    ident=v.get("links",{}).get("download","").rstrip("/").split("/")[-1]
-    if not re.fullmatch(r"[a-z0-9]{5,24}",ident):ident=None
+    parts=urllib.parse.urlparse(v.get("links",{}).get("download","")).path.strip("/").split("/")
+    ident=parts[-2] if len(parts)>=2 and parts[-1]=="download" else parts[-1]
+    if not re.fullmatch(r"[a-z0-9]{5,24}",ident) or ident=="download":ident=None
     return {"node":node,"extension":ext,"size":a.get("size"),"sha256":h.get("sha256"),"public_file_id":ident,"role_hints":sorted(set(roles+folder_roles))}
 
 def next_page(j):
