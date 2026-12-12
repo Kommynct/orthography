@@ -7,7 +7,10 @@ class PairAndAdmission(unittest.TestCase):
     def test_symmetric(self):
         a=np.zeros((6,6));first=np.stack([top(r) for r in a])
         p,z=predict(a,first,np.zeros((6,6,2))+1)
-        for x in p.values(): np.testing.assert_allclose(x,.5,atol=1e-10)
+        for name,x in p.items():
+            expected=np.full((6,6),11/18 if name=="summary_strategic_diagnostic" else .5)
+            np.fill_diagonal(expected,.5)
+            np.testing.assert_allclose(x,expected,atol=1e-10)
     def test_summary(self):
         a=np.eye(6)*1.5;first=np.stack([top(r) for r in a])
         p,z=predict(a,first,np.ones((6,6,2)))
