@@ -86,9 +86,11 @@ def read_headers(p):
             vals=[]
             for kind, val in sh.pop("first_row"):
                 s = found.get(val,"") if kind=="shared" else (val or "")
-                vals.append(s if HEADER.fullmatch(s) and HEADER_HINT.fullmatch(s) else None)
-            # Require recognisable schema structure; otherwise report no cell content.
-            sh["header"] = vals if sum(x is not None for x in vals)>=2 else None
+                vals.append(s if HEADER.fullmatch(s) else None)
+            # Require the exact verified schema signature of the three experiment sheets.
+            known = sh["sheet_name"] in {"Experiment 1","Experiment 2","Experiment 3"} and {"Subject","Trial","Target","Response","Accuracy","RSVP_01"}.issubset(vals)
+            generic = [v if v is not None and HEADER_HINT.fullmatch(v) else None for v in vals]
+            sh["header"] = vals if known else (generic if sum(x is not None for x in generic)>=2 else None)
             sh["participant_rows_read"] = 0
         return sheets
 
@@ -123,7 +125,7 @@ def discover_loaiza():
     while q and len(seen)<80:
         rank,_,url,path=heapq.heappop(q)
         if url in seen:continue
-        if rank>=4:
+        if path and path[0]!="04_Data&Analysis":
             skipped+=1
             continue
         seen.add(url)
@@ -133,15 +135,15 @@ def discover_loaiza():
         for v in j.get("data",[]):
             a=v.get("attributes",{});name=a.get("name","")
             if a.get("kind")=="folder":
-                if not path: roots.append(name if re.fullmatch(r"[A-Za-z0-9 _&().-]{1,100}",name) else "<redacted>")
+                if len(path)<2: roots.append(name if re.fullmatch(r"[A-Za-z0-9 _&().-]{1,100}",name) else "<redacted>")
                 link=v.get("relationships",{}).get("files",{}).get("links",{}).get("related",{})
                 href=link.get("href") if isinstance(link,dict) else link
                 if isinstance(href,str):add(href,(*path,name))
             elif a.get("kind")=="file" and name.lower() in DATA_FILES:
                 m=file_meta(v,"a5wbv",[])
-                if EXPERIMENT.search("/".join(path)):
+                if path and path[0]=="04_Data&Analysis":
                     # Only known aggregate public data filenames; no participant path exports.
-                    files.append(dict(m,filename=name,experiment_labels=EXPERIMENT.findall("/".join(path))))
+                    files.append(dict(m,filename=name,experiment_labels=EXPERIMENT.findall("/".join(path)),dataset_folder=path[1] if len(path)>1 and re.fullmatch(r"[A-Za-z0-9 _&().-]{1,100}",path[1]) else None))
         nxt=next_page(j)
         if nxt:add(nxt,path)
     return {"root_folder_labels":roots,"pages":len(seen),"unvisited":len(q),"skipped_material_folders":skipped,
@@ -153,7 +155,8 @@ def loaiza():
     with tempfile.TemporaryDirectory() as t:
         for m in found["candidates"]:
             if m["filename"].lower() not in {"data_raw_anon.csv","data_preprocessed_anon.csv"}:continue
-            try: schemas.append({"id":m["public_file_id"],"labels":m["experiment_labels"],"sha256":m["sha256"],
+            if len(schemas)>=16:break
+            try: schemas.append({"id":m["public_file_id"],"labels":m["experiment_labels"],"dataset_folder":m["dataset_folder"],"sha256":m["sha256"],
                                  "header":csv_header(m,Path(t)),"rows_opened":0})
             except Exception as e:schemas.append({"id":m["public_file_id"],"exception":type(e).__name__})
     found["schemas"]=schemas
