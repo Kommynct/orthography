@@ -1,0 +1,750 @@
+{
+  "status": "SOURCE_ONLY_GRAMMAR_AND_CANDIDATE_METADATA",
+  "protected_outcomes_read": false,
+  "human_outcomes_read": false,
+  "independent_qualified": false,
+  "wse": {
+    "source": {
+      "code": {
+        "bytes": 29422,
+        "sha256": "c966c88fe5c0f47a1a81b64c5d857af24f0c5f51f90601b82804ba0cc0380ff0"
+      },
+      "archive": {
+        "bytes": 154120,
+        "sha256": "395211f9099a5b3cc89353bc67054c4a3e7ecefd22073a12eb9e78533029df5c"
+      }
+    },
+    "counts": [
+      {
+        "condition": "nonword",
+        "kind": "blocks",
+        "count": 33
+      },
+      {
+        "condition": "nonword",
+        "kind": "blocks_with_unmatched_prefix",
+        "count": 14
+      },
+      {
+        "condition": "nonword",
+        "kind": "header_missing",
+        "count": 0
+      },
+      {
+        "condition": "single",
+        "kind": "blocks",
+        "count": 29
+      },
+      {
+        "condition": "single",
+        "kind": "blocks_with_unmatched_prefix",
+        "count": 0
+      },
+      {
+        "condition": "single",
+        "kind": "header_missing",
+        "count": 0
+      },
+      {
+        "condition": "word",
+        "kind": "blocks",
+        "count": 33
+      },
+      {
+        "condition": "word",
+        "kind": "blocks_with_unmatched_prefix",
+        "count": 17
+      },
+      {
+        "condition": "word",
+        "kind": "header_missing",
+        "count": 0
+      }
+    ],
+    "unmatched_prefix_shapes": [
+      {
+        "condition": "nonword",
+        "position": "after_last",
+        "has_spacing": true,
+        "suffix_tokens": 2,
+        "count": 224
+      },
+      {
+        "condition": "word",
+        "position": "after_last",
+        "has_spacing": true,
+        "suffix_tokens": 2,
+        "count": 272
+      },
+      {
+        "condition": "word",
+        "position": "between",
+        "has_spacing": true,
+        "suffix_tokens": 5,
+        "count": 2
+      }
+    ],
+    "public_c_format_source": [
+      {
+        "line": 136,
+        "source": "resp[][][][][4] records response letter, correct or not"
+      },
+      {
+        "line": 137,
+        "source": "trial_lists hold the values of word#, separation, wordversion, side"
+      },
+      {
+        "line": 142,
+        "source": "int group_num, key='\\0', wait_for_response=0;"
+      },
+      {
+        "line": 143,
+        "source": "int exper=0, response='\\0';"
+      },
+      {
+        "line": 149,
+        "source": "int resp[4][2][2][6][3]; // sep, word1.2 (version), side, rep number, responses: correct or not, word, response letter "
+      },
+      {
+        "line": 154,
+        "source": "28 round response frame"
+      },
+      {
+        "line": 159,
+        "source": "34 letters in response circle"
+      },
+      {
+        "line": 271,
+        "source": "\tprintf(\"\\n   4 Letter  WSE and Crowding  Experiment\\n\\n\");"
+      },
+      {
+        "line": 272,
+        "source": "\tprintf(\"Subject ID: %s\\n\", name);"
+      },
+      {
+        "line": 273,
+        "source": "\tprintf(\"Group number: %s\\n\", group);"
+      },
+      {
+        "line": 280,
+        "source": "\tprintf(\"Screen resolution %4d x %4d, Frame rate %5.2f Hz\\n\", screenrect.right-screenrect.left, screenrect.bottom-screenrect.top, 1000000./frametime);"
+      },
+      {
+        "line": 281,
+        "source": "\tprintf(\"Screen size 27.5 x 17.5 cm, viewing distance 57 cm\\n\", screenrect.right-screenrect.left, screenrect.bottom-screenrect.top, 1000000./frametime);"
+      },
+      {
+        "line": 282,
+        "source": "\tprintf(\"Font %s, font size %2d, vertical shift of letters %d\\n\", Font_name[font_pointer],font_size, vert);"
+      },
+      {
+        "line": 283,
+        "source": "\tprintf(\"Target radius %d\\n\", rad);"
+      },
+      {
+        "line": 284,
+        "source": "\tprintf(\"Letter lum %d, background %d, marker bars %s\\n\", let_lum, background, Show_lines[show_line]);"
+      },
+      {
+        "line": 285,
+        "source": "\tprintf(\"Nonword format %s, background %d\\n\", Forms[nonword_form], background);"
+      },
+      {
+        "line": 286,
+        "source": "\tprintf(\"Pretest delay %4.0f, test duration %4.0f, response delay %4.0f\\n\\n\", start_dur, test_dur, wait_resp_dur);"
+      },
+      {
+        "line": 289,
+        "source": "\tif (wordtype<2) printf(\"This session is for %s trials only\\n\", WordTypes[wordtype]);"
+      },
+      {
+        "line": 290,
+        "source": "\telse printf(\"This session is for Single Letter trials only\\n\");"
+      },
+      {
+        "line": 291,
+        "source": "\tprintf(\" Separation   Version     Side     Trials   Correct \\n\");"
+      },
+      {
+        "line": 309,
+        "source": "\t\t\t\t\tprintf(\"   %5.2f      %7s    %5s   %6d     %6.1f\\n\","
+      },
+      {
+        "line": 312,
+        "source": "\t\t\t\telse printf(\"   %5.2f      %7s    %5s        0     no data\\n\","
+      },
+      {
+        "line": 315,
+        "source": "\t\tprintf(\"\\n\");"
+      },
+      {
+        "line": 317,
+        "source": "\tprintf(\"\\n\");"
+      },
+      {
+        "line": 321,
+        "source": "/* accept letter and record response  */"
+      },
+      {
+        "line": 322,
+        "source": "static int record_response(void)"
+      },
+      {
+        "line": 354,
+        "source": "\t// save the answer test word and the response letter"
+      },
+      {
+        "line": 355,
+        "source": "\tif (((version==0)&&(response == Word[the_word][2]))|| ((version==1)&&(response == Word[the_word][3]))) /* Correct letter response */"
+      },
+      {
+        "line": 357,
+        "source": "\telse resp[sep_num][version][side][num[sep_num][version][side]][0] = 0; /* Incorrect letter response */"
+      },
+      {
+        "line": 359,
+        "source": "\tresp[sep_num][version][side][num[sep_num][version][side]][2] = response; // the letter response"
+      },
+      {
+        "line": 407,
+        "source": "/* put up the response letter */"
+      },
+      {
+        "line": 408,
+        "source": "static int show_responses(void)"
+      },
+      {
+        "line": 410,
+        "source": " \tint x, y, old_response='>', go_break=0;"
+      },
+      {
+        "line": 413,
+        "source": "\t// draw response circle"
+      },
+      {
+        "line": 426,
+        "source": "\t// draw response letter in circle, get responses"
+      },
+      {
+        "line": 429,
+        "source": "\t\tresponse=getkey(); //get response"
+      },
+      {
+        "line": 430,
+        "source": "\t\tif ((response == ' ') && (old_response != '>')) // if it is a space bar and there is already a response, go to record response"
+      },
+      {
+        "line": 432,
+        "source": "\t\t\tresponse = old_response;"
+      },
+      {
+        "line": 437,
+        "source": "\t\tif (response!='\\0') // if response is a key and not space bar"
+      },
+      {
+        "line": 439,
+        "source": "\t\t\tresponse = response - 32; // transpose responses to captial letters"
+      },
+      {
+        "line": 440,
+        "source": "\t\t\tif ((response<65)||(response>90)) /* check if eye movement key pushed: any non letter*/"
+      },
+      {
+        "line": 443,
+        "source": "\t\t\t\tresponse = '!'; // code for eye movement"
+      },
+      {
+        "line": 457,
+        "source": "\t\t\t// show response"
+      },
+      {
+        "line": 468,
+        "source": "\t\t\tMoveTo(x-CharWidth(response)/2,y+font_size/3);  // subtract 32 from response to make it a capital letter"
+      },
+      {
+        "line": 469,
+        "source": "\t\t\tDrawChar(response);"
+      },
+      {
+        "line": 471,
+        "source": "\t\t\told_response = response;"
+      },
+      {
+        "line": 477,
+        "source": "\trecord_response();"
+      },
+      {
+        "line": 624,
+        "source": "\tprintf(\"\\nRAW DATA for %s trials\\n\\n\", WordTypes[wordtype]);"
+      },
+      {
+        "line": 625,
+        "source": "\tif (wordtype<2) printf(\" Separation  Version    Side   Word  Correct Word# Response\\n\");"
+      },
+      {
+        "line": 626,
+        "source": "\telse printf(\"   Version    Side  Letter  Correct Word# Response\\n\");"
+      },
+      {
+        "line": 636,
+        "source": "\t\t\t\t\t\tif (j==0) printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+      },
+      {
+        "line": 641,
+        "source": "\t\t\t\t\t\telse printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+      },
+      {
+        "line": 651,
+        "source": "\t\t\t\t\t\t\tif (j==0) printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+      },
+      {
+        "line": 656,
+        "source": "\t\t\t\t\t\t\telse printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+      },
+      {
+        "line": 664,
+        "source": "\t\t\t\t\t\t\tif (j==0) printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+      },
+      {
+        "line": 669,
+        "source": "\t\t\t\t\t\t\telse printf(\"  %6.2f     %7s   %5s   %c%c%c%c      %d    %3d     %c\\n\","
+      },
+      {
+        "line": 678,
+        "source": "\t\t\t\t\t\tif (j==0) printf(\" %7s   %5s    %c    %d    %3d     %c\\n\","
+      },
+      {
+        "line": 681,
+        "source": "\t\t\t\t\t\telse printf(\" %7s   %5s    %c    %d    %3d     %c\\n\","
+      },
+      {
+        "line": 686,
+        "source": "\tprintf(\"\\n\");"
+      },
+      {
+        "line": 709,
+        "source": "\tprintf(\"Test Letter\\n\");"
+      },
+      {
+        "line": 762,
+        "source": "\t\t\tprintf(\"exper is %d\\n\",exper);"
+      },
+      {
+        "line": 784,
+        "source": "\t\t\t\t\t\t\tfor (n=0;n<3;n++) // responses correct or not, the word"
+      },
+      {
+        "line": 785,
+        "source": "\t\t\t\t\t\t\t\tresp[i][j][k][m][n] = 0; /* zero the response matrix */"
+      },
+      {
+        "line": 894,
+        "source": "\taddparametervar(2,3,\"Response Delay\", 0, wait_resp_dur, 0., 1000.,"
+      },
+      {
+        "line": 932,
+        "source": "\tstatic int start_wait=0, show_response=0;"
+      },
+      {
+        "line": 952,
+        "source": "\t\tshow_response = 0;"
+      },
+      {
+        "line": 975,
+        "source": "\t\tshow_response = 1;"
+      },
+      {
+        "line": 981,
+        "source": "\t// put response circle on the screen"
+      },
+      {
+        "line": 982,
+        "source": "\tif (exper && show_response && (iframecount > wait_resp_dur/(frametime/1000.)))"
+      },
+      {
+        "line": 984,
+        "source": "\t\tshow_response = 0;"
+      },
+      {
+        "line": 985,
+        "source": "\t\tshow_responses();"
+      },
+      {
+        "line": 989,
+        "source": "\t// clear key presses when not waiting for response"
+      }
+    ],
+    "raw_response_values_interpreted": false,
+    "admission_changed": false
+  },
+  "seyll_content": {
+    "public_root": "a2893",
+    "pages": 3,
+    "complete": true,
+    "folders": 2,
+    "extensions": {},
+    "file_metadata": [],
+    "file_bodies_read": false
+  },
+  "comay": {
+    "public_root": "d5qyp",
+    "pages": 8,
+    "complete": true,
+    "folders": 7,
+    "extensions": {
+      ".md": 1,
+      ".r": 25,
+      ".rda": 11,
+      ".csv": 11
+    },
+    "file_metadata": [
+      {
+        "extension": ".md",
+        "size": 3123,
+        "sha256": "d0d9045df45f1811b2cdf19840ab4af7e364124677e3e18f50b9bcbbbea7476b",
+        "public_file_id": "u3xsn",
+        "name_role_hints": [
+          "readme"
+        ]
+      },
+      {
+        "extension": ".r",
+        "size": 1088,
+        "sha256": "ba66d621b33d9c278bdbba39d73e9c7bd689a8768997c1f8a72f5d3ab1e3ab46",
+        "public_file_id": "d63jq",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 8751,
+        "sha256": "5419811f2be416977ced511d73d82e5f6997ad8d7b4c0de33c4026ec10983b73",
+        "public_file_id": "6n3ac",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 390,
+        "sha256": "fb480925ddb6b02c62e34fa28258169ec9d41adc1ce61b4c83fdd666ece94e04",
+        "public_file_id": "ma3qu",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 392,
+        "sha256": "e48fa3995f9fd9274279bdd00ac8e81843d6ed5d80d8a3542fbd0d331cc15fca",
+        "public_file_id": "uemn4",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 2447,
+        "sha256": "20acf4c03b136e229dc0179c6491d6200389c44a2b4cc431fcc07c1fb50eabbe",
+        "public_file_id": "amn9c",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 390,
+        "sha256": "402e37ad1142a9a1a6b2331a5b814b51498ce4e514f3fdf1c5cecd272b53d4e1",
+        "public_file_id": "gsqu3",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 266846,
+        "sha256": "e3314b3b4cb58ce80ae3cc43ffae69fa7945700b3e72b2fdcceb4fe1cd7fae73",
+        "public_file_id": "bqtfs",
+        "name_role_hints": [
+          "data"
+        ]
+      },
+      {
+        "extension": ".r",
+        "size": 2388,
+        "sha256": "e5e7c5dc12b981711b464750b67bb38c6b6e5347de30e26e026d2de3d8f63e95",
+        "public_file_id": "fnhxq",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 621,
+        "sha256": "a7a65187cae3ad7e1ad63bd07d71a8374236e220e76eb9697d7659fac0628205",
+        "public_file_id": "cufv9",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 615,
+        "sha256": "734646794c65fb86f7c6de9fedd0bf9f5d931ce59fff53fb6ef8aa043f3bbe85",
+        "public_file_id": "wqrtm",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 1088,
+        "sha256": "27f825052c324ed18610d62f5d1c19293a499d3c50a98fc3eaebab63d428bba5",
+        "public_file_id": "qt3az",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 474,
+        "sha256": "adceca7daa3f3c0999885b85b64605c1a0c390caba10de9907a959136eae5433",
+        "public_file_id": "7pfdq",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 5343,
+        "sha256": "be179fba5319520ebc0f4652d8bc6f8becc37e3330f864d0efb2a740d77d625d",
+        "public_file_id": "qz7xj",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 175877,
+        "sha256": "3c35945b3b9d2d7fc8f8ba17a8cbd7b34b788007c57c3672030c3531a37a88b2",
+        "public_file_id": "mbwg4",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 181118,
+        "sha256": "b501408d75f85d3b6e4f46dba47344e66740b4225956937accdd6740a29b0f9e",
+        "public_file_id": "epf5q",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 2055,
+        "sha256": "483750da6286e6940fe0d738874540fd7d821db373bf7ecc2e88ddb911ae9bd4",
+        "public_file_id": "9f3uq",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 1868,
+        "sha256": "01da30e73e9f7dea7aa0ea9fd845dcef86331c3554a4be7430a6f1c229aa2699",
+        "public_file_id": "y7tjq",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 1805,
+        "sha256": "66abf40769139e715958f48e63e08ce8d73e0b87729d6bc71ad6c751e72b7850",
+        "public_file_id": "xkbju",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 621,
+        "sha256": "a7a65187cae3ad7e1ad63bd07d71a8374236e220e76eb9697d7659fac0628205",
+        "public_file_id": "74q3d",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 237933,
+        "sha256": "35110701fdb2d19361e41b28106cadf20d155834cf073fe9d1384cf2bfde1be0",
+        "public_file_id": "ngwzr",
+        "name_role_hints": [
+          "data"
+        ]
+      },
+      {
+        "extension": ".r",
+        "size": 6181,
+        "sha256": "12d84847289c0bed906e4aab656c54ef2d78160c5289e04f35f09015abb78419",
+        "public_file_id": "jub9s",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 1255,
+        "sha256": "e77d0650d7b2318c3e6e2d0b7c5b2fbb8854000247796e0fdb1f548e8bf43562",
+        "public_file_id": "9mgpn",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 474,
+        "sha256": "adceca7daa3f3c0999885b85b64605c1a0c390caba10de9907a959136eae5433",
+        "public_file_id": "r63gp",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 474,
+        "sha256": "2e22b54c7961f904dee565f7f809366deda355b2c8001b97c6ed2af0f5de07a3",
+        "public_file_id": "mp4e9",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 477,
+        "sha256": "e7efb6eb68dd63c689d5aa106c0aeb309de5c037d34598cb574977d090c63979",
+        "public_file_id": "zfnsq",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 2055,
+        "sha256": "483750da6286e6940fe0d738874540fd7d821db373bf7ecc2e88ddb911ae9bd4",
+        "public_file_id": "smy87",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".rda",
+        "size": 475,
+        "sha256": "57db83431d8cb4c7c1ab7e6bed4baaa2729be2af00bebe82e73852f03bdc5632",
+        "public_file_id": "ebsh7",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 826,
+        "sha256": "bd937785d6f3129b8b29dab4824c4e95f689b2a1227b276f3a03c9df0d5b5693",
+        "public_file_id": "b8f3t",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 10432,
+        "sha256": "0abd195c0d3689e4f0a9b40fe41c8ca124f3d0c75ec5250a4ecd434338d829b3",
+        "public_file_id": "qzdf2",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 1102914,
+        "sha256": "1901967007250405b66f4ff3d495d701dfb11a90b9d72ae4f06d4ff58a58ce7b",
+        "public_file_id": "rv7n9",
+        "name_role_hints": [
+          "data"
+        ]
+      },
+      {
+        "extension": ".csv",
+        "size": 1071762,
+        "sha256": "09281cfd7ef7460039f3c480783651428b079b3de4dcbb6cdca0751fdf54f1cd",
+        "public_file_id": "sp46z",
+        "name_role_hints": [
+          "data"
+        ]
+      },
+      {
+        "extension": ".r",
+        "size": 9322,
+        "sha256": "c117c36312e479fec5a592b3ba93d5c41316a597042c3222ccc4f336d1403cb2",
+        "public_file_id": "3hb2e",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 6682,
+        "sha256": "a8c10bf49d3b9005ae97d72eab2e34c6a59bd78196ee0f32e00fa505ef55e2f1",
+        "public_file_id": "5wnym",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 10057,
+        "sha256": "61b9dd15c8b115bebdcd8a067d7bf9b5233a971db5d96fd182f686de5793f790",
+        "public_file_id": "2mtve",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 6931,
+        "sha256": "469bc0e81d1770a5e9eeb007b6e09f7010490504cf55bae62f8e6dcb3eaa1214",
+        "public_file_id": "5m8bn",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 3187,
+        "sha256": "52e4c54dd0f6db6ba9abe788b1deb45367b0dc60e5d447f0fe74029b5834f470",
+        "public_file_id": "zuhn4",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 6357,
+        "sha256": "fee54cfecc26c3e54a87a3384dd74b1eb5f48baa8fe7ef0ec7916f50d23e0979",
+        "public_file_id": "dpgq6",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 31570,
+        "sha256": "b0a0465283bb5e6bf72eeb52179bf50557330401505af6698ac5e1aa924bd58e",
+        "public_file_id": "hy5tu",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 3921,
+        "sha256": "fa4c1e18cc7cf083d46f0936b64eaac676c20af91ddae93b9f8284a055568d13",
+        "public_file_id": "8etqa",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".r",
+        "size": 6528,
+        "sha256": "b35e7d193b7e8c92acae4edccdfa21c4795c6ba95820b221e8b6d0c7e4187de9",
+        "public_file_id": "5kshc",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 11580,
+        "sha256": "50a15a1ee12622d1f6d036454222726789dc7eef82f8c05f125dc285d22760fe",
+        "public_file_id": "z7cbu",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 14599,
+        "sha256": "d3c07627da8ea4823aa39f85110d58bd1873176accd39d63a37b73acb099dbc3",
+        "public_file_id": "dnvwr",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 2606,
+        "sha256": "6afdcacfdbd2f82910a5d3e376874e22b0d3cc91e216d47993537d654d237cf4",
+        "public_file_id": "r5dh7",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 1336,
+        "sha256": "a9ad820f340dab16e62538b0ad2f9229d4a337b942e42c1c87367c87dd4c3ce6",
+        "public_file_id": "8vgya",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 1328,
+        "sha256": "6af64b1a0a4a3c300966c3aec6d2ca4b8a6d047ba7a972649b6ffd26a775406c",
+        "public_file_id": "xq2a4",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 1587,
+        "sha256": "fed35976db586bd465f6ac2da6b25506b839c4166ae884cfe6f1532616730ecc",
+        "public_file_id": "a4v7m",
+        "name_role_hints": []
+      },
+      {
+        "extension": ".csv",
+        "size": 1634,
+        "sha256": "41eefe54c35d0f15c82a3b380da0a9e619a889648c167b9a80adf7785a84034a",
+        "public_file_id": "adhym",
+        "name_role_hints": []
+      }
+    ],
+    "file_bodies_read": false
+  }
+}
