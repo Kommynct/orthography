@@ -14,8 +14,7 @@ from pathlib import Path,PurePosixPath
 import numpy as np
 import torch
 from PIL import Image
-from aligned_prescore import sources,load_model,embed
-from learning_design import read_pinned
+from aligned_prescore import sources,load_model,embed,verified_json as read_pinned
 
 ROOT=Path(__file__).parent
 DESIGN=ROOT/"results/hobj-design/hobj-design-20261212-01"

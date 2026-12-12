@@ -32,4 +32,4 @@
 
 ## Next decision
 
-Execute [frozen HOBJ one-shot ideal-feedback prescore](experiments/canonical-skeleton/HOBJ_PRESCORE_PROTOCOL.md) on 3904 original/transformed images and 50940 exact recorded trials; verify all 17106 image bytes. Preserve crossed worker/object-pair folds, idealized feedback distinction and numeric intermediate arrays. Certify response grammar and freeze likelihood before outcomes. Independent unfamiliar learned multiway identity witness unresolved. No synthesis.
+Run 49021167286 failed test import (defusedxml unavailable); equivalent existing hash reader substituted without scientific changes. Execute corrected [frozen HOBJ one-shot ideal-feedback prescore](experiments/canonical-skeleton/HOBJ_PRESCORE_PROTOCOL.md) on 3904 original/transformed images and 50940 exact recorded trials; verify all 17106 image bytes. Preserve crossed worker/object-pair folds, idealized feedback distinction and numeric intermediate arrays. Certify response grammar and freeze likelihood before outcomes. Independent unfamiliar learned multiway identity witness unresolved. No synthesis.
