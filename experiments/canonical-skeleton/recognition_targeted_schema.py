@@ -19,7 +19,8 @@ ROOT = Path(__file__).parent
 M = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 P = "{http://schemas.openxmlformats.org/package/2006/relationships}"
-HEADER = re.compile(r"[A-Za-z_][A-Za-z0-9_. :()/+-]{0,119}")
+HEADER = re.compile(r"[A-Za-z_][A-Za-z0-9_. :()/+-]{1,119}")
+HEADER_HINT = re.compile(r"^(?:id|subj(?:ect)?|participant|trial|block|condition|target|response|resp|accuracy|correct|stim(?:ulus)?|item|foil|distractor|choice|language|native|group|position|rt|experiment|session|key|onset|letter|order|duration|probe|answer|age|gender|sequence|targ|rsvp|lag|acc|test)(?:$|[_. :0-9A-Z-].*)",re.I)
 EXPERIMENT = re.compile(r"(?:^|[^a-z0-9])(?:experiment|exp|e)[ _.-]*([346])(?:[^a-z0-9]|$)", re.I)
 DATA_FILES = {"data_raw_anon.csv", "data_preprocessed_anon.csv", "data_log_anon.csv"}
 FIG = {"id": 67400445, "size": 2284058, "md5": "62359613f858f2b9b9a2f3b65b19130a"}
@@ -85,9 +86,9 @@ def read_headers(p):
             vals=[]
             for kind, val in sh.pop("first_row"):
                 s = found.get(val,"") if kind=="shared" else (val or "")
-                # Only header-shaped strings; no numeric, free-form, or data cell export.
-                vals.append(s if HEADER.fullmatch(s) else None)
-            sh["header"] = vals
+                vals.append(s if HEADER.fullmatch(s) and HEADER_HINT.fullmatch(s) else None)
+            # Require recognisable schema structure; otherwise report no cell content.
+            sh["header"] = vals if sum(x is not None for x in vals)>=2 else None
             sh["participant_rows_read"] = 0
         return sheets
 
