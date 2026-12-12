@@ -1,0 +1,1562 @@
+{
+  "status": "SOURCE_SCHEMA_ONLY",
+  "prior_blob": "b86736bd087f15186aebc8c49d06546791a93057",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "sources": {
+    "frank_hierarchical_shapes": {
+      "files": [
+        {
+          "public_file_id": "d72qx",
+          "size": 32108,
+          "sha256": "fb97bd10440cc08ebc2f12444ce4660145e7decee5b0bb66d840b20e93a93160",
+          "extension": ".xlsx",
+          "role_hints": [
+            "data"
+          ],
+          "sheets": [
+            {
+              "member": "xl/worksheets/sheet1.xml",
+              "dimension": "A1:W343",
+              "first_row_columns": [
+                {
+                  "column": "A",
+                  "type": "s",
+                  "formula": false
+                }
+              ],
+              "header_labels": null
+            }
+          ],
+          "shared_string_count": 61,
+          "nonheader_rows_interpreted": 0
+        }
+      ],
+      "complete_inventory": true,
+      "requested_bytes": 32108
+    },
+    "things_mooney_trials": {
+      "files": [
+        {
+          "public_file_id": "2au8f",
+          "size": 1977,
+          "sha256": "3e5543df46fdaf394c90fa3762e148f8f83413461e21c2ee9162a2538e81b702",
+          "extension": ".py",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "schema_related_source_lines": [
+            {
+              "line": 51,
+              "source": "str(len(data[\"subject\"].unique())) + 'p.csv', index=False)"
+            }
+          ],
+          "matching_line_count": 1,
+          "executed": false
+        },
+        {
+          "public_file_id": "8jw9g",
+          "size": 29320,
+          "sha256": "66d2426b6fa648ee45ff5ccdd267292bb90a603570f3d619a96dd5bc916da2a7",
+          "extension": ".py",
+          "role_hints": [
+            "script"
+          ],
+          "schema_related_source_lines": [
+            {
+              "line": 62,
+              "source": "synonyms_distance = list(concepts[\"WordNet Synonyms\"])"
+            },
+            {
+              "line": 65,
+              "source": "embeddings = pd.read_csv('../../THINGS_database/Metadata/Concept-specific/Semantic Embedding/sensevec_augmented_with_wordvec.csv', header=None)"
+            },
+            {
+              "line": 79,
+              "source": "data['image'] = data['image'].str.replace(' ', '_')"
+            },
+            {
+              "line": 105,
+              "source": "data[\"verbal_id\"] = data[\"verbal_id\"].replace('baton (police truncheon)', 'baton2')"
+            },
+            {
+              "line": 106,
+              "source": "data[\"verbal_id\"] = data[\"verbal_id\"].replace('baton (relay running)', 'baton4')"
+            },
+            {
+              "line": 112,
+              "source": "data[\"verbal_id\"] = data[\"verbal_id\"].replace('button (clothes button)', 'button1')"
+            },
+            {
+              "line": 113,
+              "source": "data[\"verbal_id\"] = data[\"verbal_id\"].replace('button (device button)', 'button2')"
+            },
+            {
+              "line": 158,
+              "source": "data[\"verbal_acc_corrected\"] = np.nan"
+            },
+            {
+              "line": 169,
+              "source": "image_id = data[\"image\"][i]"
+            },
+            {
+              "line": 170,
+              "source": "index_true = uniqueID.index(data[\"image\"][i])"
+            },
+            {
+              "line": 172,
+              "source": "# find index of actual verbal response in uniqueID"
+            },
+            {
+              "line": 173,
+              "source": "# if response is NaN, set distance to NaN"
+            },
+            {
+              "line": 179,
+              "source": "data.loc[i, \"verbal_acc_corrected\"] = 0"
+            },
+            {
+              "line": 184,
+              "source": "# Loop through the list of synonyms and look for the image label"
+            },
+            {
+              "line": 186,
+              "source": "word = data[\"verbal_id\"][i].strip()"
+            },
+            {
+              "line": 200,
+              "source": "index_response = idx"
+            },
+            {
+              "line": 201,
+              "source": "semantic_distances.append(dist_matrix[index_true, index_response])"
+            },
+            {
+              "line": 202,
+              "source": "data.loc[i, \"semantic_distance\"] = dist_matrix[index_true, index_response]"
+            },
+            {
+              "line": 206,
+              "source": "data.loc[i, \"verbal_acc_corrected\"] = 1"
+            },
+            {
+              "line": 208,
+              "source": "data.loc[i, \"verbal_acc_corrected\"] = 0"
+            },
+            {
+              "line": 209,
+              "source": "#print (f\"\u2705 Found match for verbal_id '{word}' in synonyms list: {synonym_string}\")"
+            },
+            {
+              "line": 213,
+              "source": "print(f\"\u26a0\ufe0f No match for subject {data['subject'][i]} with verbal_id '{word}'\")"
+            },
+            {
+              "line": 227,
+              "source": "image_groups = data.groupby(['condition','image'])['verbal_id']"
+            },
+            {
+              "line": 235,
+              "source": "image_probabilities = pd.DataFrame(image_groups.apply(compute_probability_distribution)).reset_index()"
+            },
+            {
+              "line": 241,
+              "source": "things_mooney_data = image_probabilities.groupby(['condition','image'])['verbal_id'].apply(entropy).reset_index(name='semantic_entropy')"
+            },
+            {
+              "line": 244,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 250,
+              "source": "distance_per_image = data.groupby(['condition','image'])['semantic_distance'].mean().reset_index()"
+            },
+            {
+              "line": 251,
+              "source": "things_mooney_data[\"semantic_distance\"]  = distance_per_image[\"semantic_distance\"]"
+            },
+            {
+              "line": 253,
+              "source": "sbj_recog_per_image = data.groupby(['condition','image'])['subj_recog'].mean().reset_index()"
+            },
+            {
+              "line": 254,
+              "source": "things_mooney_data[\"subj_recog\"]  = sbj_recog_per_image[\"subj_recog\"]"
+            },
+            {
+              "line": 256,
+              "source": "verbal_acc_per_image = data.groupby(['condition','image'])['verbal_acc_corrected'].mean().reset_index()"
+            },
+            {
+              "line": 257,
+              "source": "things_mooney_data[\"verbal_acc_corrected\"]  = verbal_acc_per_image[\"verbal_acc_corrected\"]"
+            },
+            {
+              "line": 260,
+              "source": "things_mooney_data[\"condition\"] = things_mooney_data[\"condition\"].replace({\"pre-disambiguation\": \"pre\", \"gray\": \"gray\", \"post-disambiguation\": \"post\"})"
+            },
+            {
+              "line": 261,
+              "source": "things_mooney_data = things_mooney_data.rename(columns={\"semantic_distance\": \"sem_dist\", \"semantic_entropy\": \"sem_entropy\", \"verbal_acc_corrected\": \"verbal_acc\", \"subj_recog\": \"subj_ident\"})"
+            },
+            {
+              "line": 265,
+              "source": "# create wide format dataframe with a column for each variable and condition"
+            },
+            {
+              "line": 268,
+              "source": "things_mooney_data_wide = things_mooney_data.pivot(index=['image'], columns='condition', values=['sem_dist', 'sem_entropy', 'subj_ident', 'verbal_acc'])"
+            },
+            {
+              "line": 324,
+              "source": "grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 329,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 342,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 347,
+              "source": "# sns.stripplot(data=grouped_data, x=\"condition\", y=\"semantic_distance\", order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 353,
+              "source": "axs[0].set_xticklabels([\"pre\", \"grey\", \"post\"])"
+            },
+            {
+              "line": 369,
+              "source": "print(grouped_data.groupby(\"condition\")[\"subj_recog\"].mean())"
+            },
+            {
+              "line": 370,
+              "source": "print(grouped_data.groupby(\"condition\")[\"subj_recog\"].std())"
+            },
+            {
+              "line": 372,
+              "source": "# right panel: verbal accuracy (corrected to include synonyms)"
+            },
+            {
+              "line": 375,
+              "source": "grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 377,
+              "source": "grouped_data[\"verbal_acc_corrected\"] = grouped_data[\"verbal_acc_corrected\"] * 100"
+            },
+            {
+              "line": 380,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 393,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 398,
+              "source": "# sns.stripplot(data=grouped_data, x=\"condition\", y=\"semantic_distance\", order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 404,
+              "source": "axs[1].set_xticklabels([\"pre\", \"grey\", \"post\"])"
+            },
+            {
+              "line": 423,
+              "source": "print(grouped_data.groupby(\"condition\")[\"verbal_acc_corrected\"].mean())"
+            },
+            {
+              "line": 424,
+              "source": "print(grouped_data.groupby(\"condition\")[\"verbal_acc_corrected\"].std())"
+            },
+            {
+              "line": 441,
+              "source": "grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 451,
+              "source": "print(grouped_data.groupby(\"condition\")[\"rt\"].mean())"
+            },
+            {
+              "line": 452,
+              "source": "print(grouped_data.groupby(\"condition\")[\"rt\"].std())"
+            },
+            {
+              "line": 465,
+              "source": "grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 487,
+              "source": "# sns.stripplot(data=grouped_data, x=\"condition\", y=\"semantic_distance\", order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 493,
+              "source": "axs[0].set_xticklabels([\"pre\", \"grey\", \"post\"])"
+            },
+            {
+              "line": 505,
+              "source": "print(grouped_data.groupby(\"condition\")[\"sem_dist\"].mean())"
+            },
+            {
+              "line": 506,
+              "source": "print(grouped_data.groupby(\"condition\")[\"sem_dist\"].std())"
+            },
+            {
+              "line": 509,
+              "source": "grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 531,
+              "source": "# sns.stripplot(data=grouped_data, x=\"condition\", y=\"semantic_distance\", order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 537,
+              "source": "axs[1].set_xticklabels([\"pre\", \"grey\", \"post\"])"
+            },
+            {
+              "line": 550,
+              "source": "print(grouped_data.groupby(\"condition\")[\"sem_entropy\"].mean())"
+            },
+            {
+              "line": 551,
+              "source": "print(grouped_data.groupby(\"condition\")[\"sem_entropy\"].std())"
+            },
+            {
+              "line": 563,
+              "source": "grouped_data = pattern_data.groupby([\"pattern\",\"condition\", \"image\"],"
+            },
+            {
+              "line": 573,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 587,
+              "source": "f.set_xticklabels([\"pre\", \"grey\", \"post\"])"
+            },
+            {
+              "line": 608,
+              "source": "within=['condition', 'pattern'], subject='image',"
+            },
+            {
+              "line": 616,
+              "source": "within=['pattern', 'condition'], subject='image',"
+            }
+          ],
+          "matching_line_count": 70,
+          "executed": false
+        },
+        {
+          "public_file_id": "k9vzt",
+          "size": 11336,
+          "sha256": "04ed37753ba16ed8d63bb89ca849e1e66b484af0fcc1f74e3cc24f30ebd571d9",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 11,
+              "source": "# Compute information gain as the semantic distance in post minus pre disambiguation"
+            },
+            {
+              "line": 20,
+              "source": "target_layers = ['relu', 'V2', 'V4', 'IT']"
+            },
+            {
+              "line": 34,
+              "source": "image_order = pd.read_csv('../+data/dnn/rdms/cornet_s/im_names.csv', header=None, names=['image_name'])"
+            },
+            {
+              "line": 37,
+              "source": "mooney_indices = image_order[image_order['image_name'].str.contains('_mooney')].index"
+            },
+            {
+              "line": 40,
+              "source": "gray_indices = image_order[image_order['image_name'].str.contains('_gray')].index"
+            },
+            {
+              "line": 43,
+              "source": "concepts = image_order['image_name'].str.replace('_gray', '').str.replace('_mooney', '')"
+            },
+            {
+              "line": 55,
+              "source": "concepts = concepts[concepts.isin(filt_data['image'])]"
+            },
+            {
+              "line": 131,
+              "source": "target_layers = ['V1', 'V2', 'V4', 'IT']"
+            },
+            {
+              "line": 192,
+              "source": "plt.scatter(subset['IT_zscore'], subset['V1_zscore'], alpha=0.5, label=quadrant, color=color)"
+            },
+            {
+              "line": 263,
+              "source": "preservation_data = preservation_data[preservation_data['concept'].isin(filt_data['image'])]"
+            },
+            {
+              "line": 286,
+              "source": "plt.colorbar(label='Mean Semantic Distance Pre Disambiguation')"
+            }
+          ],
+          "matching_line_count": 11,
+          "executed": false
+        },
+        {
+          "public_file_id": "vqsz4",
+          "size": 7549,
+          "sha256": "8e95a321b6f8d5ad3d196a23611915811a6059c71f56bc576995d65ab2ceeaa3",
+          "extension": ".py",
+          "role_hints": [
+            "script"
+          ],
+          "schema_related_source_lines": [
+            {
+              "line": 18,
+              "source": "images_with_nan = results[results.isna().any(axis=1)]['image'].tolist()"
+            }
+          ],
+          "matching_line_count": 1,
+          "executed": false
+        },
+        {
+          "public_file_id": "avdbt",
+          "size": 9052,
+          "sha256": "aa42d2ad12d9ab03be32e22f27eb0ceab1326d700ca0bfe01afff79b458ed846",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 10,
+              "source": "TARGET_COLUMNS = ['subj_recog_pre', 'subj_recog_post']  # You can add 'subj_recog_gray' if needed"
+            },
+            {
+              "line": 28,
+              "source": "info_gain_data = info_gain_data.dropna(subset=TARGET_COLUMNS)"
+            },
+            {
+              "line": 38,
+              "source": "subjects = df['subject'].unique()"
+            },
+            {
+              "line": 45,
+              "source": "group1 = df[df['subject'].isin(group1_subj)].groupby('image')[target_col].mean()"
+            },
+            {
+              "line": 46,
+              "source": "group2 = df[df['subject'].isin(group2_subj)].groupby('image')[target_col].mean()"
+            },
+            {
+              "line": 52,
+              "source": "r, _ = pearsonr(group1.loc[common_images], group2.loc[common_images])"
+            },
+            {
+              "line": 80,
+              "source": "dimension_info = pd.read_csv(\"misc/embedding_66d_labels.csv\", header=0, names=['names', 'labels'])"
+            },
+            {
+              "line": 92,
+              "source": "semantic_dimensions = dimension_info[dimension_info['labels'] == 's']['names'].tolist()"
+            },
+            {
+              "line": 93,
+              "source": "visual_dimensions = dimension_info[dimension_info['labels'] == 'v']['names'].tolist()"
+            },
+            {
+              "line": 104,
+              "source": "for target_col in TARGET_COLUMNS:"
+            },
+            {
+              "line": 112,
+              "source": "print(f\"SB-corrected reliability (R\u00b2 ceiling): {results['sb_corrected_mean']:.3f} \u00b1 {results['sb_corrected_std']:.3f}\")"
+            },
+            {
+              "line": 117,
+              "source": "reg_data = info_gain_data[['image', target_col] + dimension_names]"
+            },
+            {
+              "line": 164,
+              "source": "reg_data = info_gain_data[['image', target_col] + top_sem_vis_dimmensions]"
+            },
+            {
+              "line": 215,
+              "source": "ax[0].set_title('Pre-disambiguation\\nModel-to-ceiling ratio: {}%'.format(plot_data['subj_recog_pre']['total']))"
+            },
+            {
+              "line": 223,
+              "source": "ax[1].set_title('Post-disambiguation\\nModel-to-ceiling ratio: {}%'.format(plot_data['subj_recog_post']['total']))"
+            }
+          ],
+          "matching_line_count": 15,
+          "executed": false
+        },
+        {
+          "public_file_id": "behg7",
+          "size": 10640,
+          "sha256": "f523b055bed74aa7905e9ee3683e3816342c0c871df9abfdc9a86d42480e545d",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 9,
+              "source": "#data = pd.read_csv('../data/images_filt_data_info_gain_sem_dist_entropy.csv')"
+            }
+          ],
+          "matching_line_count": 1,
+          "executed": false
+        },
+        {
+          "public_file_id": "nc6w3",
+          "size": 4782,
+          "sha256": "307d31d8d19ca8f21da72afc778f96d189bf7c6d22f8425183bd0c6bc86e70ae",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 86,
+              "source": "# Print the keys of the dictionary"
+            },
+            {
+              "line": 87,
+              "source": "print(data.keys())"
+            },
+            {
+              "line": 128,
+              "source": "# image_info = pd.read_csv('../data/images_filt_data_info_gain_sem_dist_entropy.csv') This is the path to the file containing the image information. To be replaced with the actual path."
+            },
+            {
+              "line": 133,
+              "source": "df = df.rename(columns={'image_name': 'image'})"
+            },
+            {
+              "line": 138,
+              "source": "# Print the updated image_info DataFrame"
+            },
+            {
+              "line": 142,
+              "source": "#image_info.to_csv('../data/images_filt_data_info_gain_mooney_gray_layer.csv', index=False) To be replaced with the actual path where you want to save the file."
+            }
+          ],
+          "matching_line_count": 6,
+          "executed": false
+        },
+        {
+          "public_file_id": "ud9ba",
+          "size": 4774,
+          "sha256": "ed8670184fd15701f9a4558b717cd03c0d0eb4951ddf1e924edb1e8862b79c7a",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 17,
+              "source": "data = pd.read_csv('../+data/derivatives/metadata/images_filt_data_info_gain_mooney_gray_layer.csv')"
+            },
+            {
+              "line": 29,
+              "source": "df_melted = pd.melt(data, id_vars='image', value_vars=['relu_gray_mooney_corr', 'V2_gray_mooney_corr', 'V4_gray_mooney_corr', 'IT_gray_mooney_corr'])"
+            },
+            {
+              "line": 36,
+              "source": "ax.set_xticklabels(['V1', 'V2', 'V4', 'IT'])"
+            },
+            {
+              "line": 67,
+              "source": "df_melted = pd.melt(data, id_vars='image', value_vars=['relu_gray_mooney_corr', 'V2_gray_mooney_corr', 'V4_gray_mooney_corr', 'IT_gray_mooney_corr'], var_name='layer', value_name='preservation_index')"
+            },
+            {
+              "line": 94,
+              "source": "df_melted = pd.melt(data, id_vars=['image', 'kmeans_cluster'], value_vars=['relu_gray_mooney_corr', 'V2_gray_mooney_corr', 'V4_gray_mooney_corr', 'IT_gray_mooney_corr'])"
+            }
+          ],
+          "matching_line_count": 5,
+          "executed": false
+        },
+        {
+          "public_file_id": "45dfs",
+          "size": 30679,
+          "sha256": "8a12672a04583569f26b3e92668c86e3924ed617a95a2ccbd985de9ce4fe2656",
+          "extension": ".py",
+          "role_hints": [
+            "behaviour"
+          ],
+          "schema_related_source_lines": [
+            {
+              "line": 20,
+              "source": "data = pd.read_csv('../data/images_filt_data_info_gain_mooney_gray_layer.csv')"
+            },
+            {
+              "line": 43,
+              "source": "indices = np.random.choice(available_indices, size=subset_size, replace=False)"
+            },
+            {
+              "line": 59,
+              "source": "records.append({'layer': layer, 'condition': condition, 'correlation': mean_corr, 'subject_id': i})"
+            },
+            {
+              "line": 86,
+              "source": "indices = np.random.choice(available_indices, size=subset_size, replace=False)"
+            },
+            {
+              "line": 102,
+              "source": "records.append({'layer': layer, 'condition': condition, 'correlation': mean_corr, 'subject_id': i})"
+            },
+            {
+              "line": 112,
+              "source": "#conditions = ['mean_subj_recog_pre', 'mean_subj_recog_grey', 'mean_subj_recog_post']"
+            },
+            {
+              "line": 118,
+              "source": "#conditions = ['info_gain_entropy', 'info_gain_sem_dist']"
+            },
+            {
+              "line": 144,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 145,
+              "source": "null_correlations = df_null[(df_null['layer'] == layer) & (df_null['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 202,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 203,
+              "source": "null_correlations = df_null[(df_null['layer'] == layer) & (df_null['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 276,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 283,
+              "source": "plot_data.append({'Condition': condition, 'Correlation': corr})"
+            },
+            {
+              "line": 327,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 328,
+              "source": "null_correlations = df_null[(df_null['layer'] == layer) & (df_null['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 339,
+              "source": "plot_data.append({'Layer': layer, 'Correlation': corr, 'Condition': condition})"
+            },
+            {
+              "line": 378,
+              "source": "local_corrs = local_correlations[local_correlations['condition'] == condition]['correlation'].values"
+            },
+            {
+              "line": 379,
+              "source": "null_corrs = null_correlations[null_correlations['condition'] == condition]['correlation'].values"
+            },
+            {
+              "line": 416,
+              "source": "condition_names = [\"pre\", \"post\"]"
+            },
+            {
+              "line": 426,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 427,
+              "source": "local_correlations_null = df_null[(df_null['layer'] == layer) & (df_null['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 435,
+              "source": "plot_data.append({'Condition': condition, 'Correlation': corr})"
+            },
+            {
+              "line": 502,
+              "source": "condition_names = [\"pre\", \"post\"]"
+            },
+            {
+              "line": 512,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 519,
+              "source": "plot_data.append({'Condition': condition, 'Correlation': corr})"
+            },
+            {
+              "line": 583,
+              "source": "local_correlations = df[(df['layer'] == layer) & (df['condition'] == condition)]['correlation'].values"
+            },
+            {
+              "line": 590,
+              "source": "plot_data.append({'Condition': condition, 'Correlation': corr})"
+            },
+            {
+              "line": 623,
+              "source": "aov = pg.rm_anova(dv='correlation', within=['layer', 'condition'], subject='subject_id', data=df, detailed=True)"
+            },
+            {
+              "line": 629,
+              "source": "conditions = ['mean_subj_recog_pre', 'mean_subj_recog_grey', 'mean_subj_recog_post']"
+            },
+            {
+              "line": 648,
+              "source": "#plot_correlations_diff_between_conditions_across_layers(df, layers, ['mean_subj_recog_pre', 'mean_subj_recog_post'])"
+            },
+            {
+              "line": 649,
+              "source": "plot_violin_correlations_diff_between_conditions_across_layers(df, layers, ['mean_subj_recog_pre', 'mean_subj_recog_post'])"
+            },
+            {
+              "line": 650,
+              "source": "plot_violin_correlations_diff_between_conditions_across_layers_null(df, df_null, layers, ['mean_subj_recog_pre', 'mean_subj_recog_post'])"
+            },
+            {
+              "line": 652,
+              "source": "#plot_raincloud_correlations_diff_between_conditions_across_layers(df, layers, ['mean_subj_recog_pre', 'mean_subj_recog_post'])"
+            },
+            {
+              "line": 655,
+              "source": "#plot_correlations_diff_between_conditions_across_layers(df_null, layers, ['mean_subj_recog_pre', 'mean_subj_recog_post'])"
+            },
+            {
+              "line": 663,
+              "source": "conditions = ['info_gain_entropy', 'info_gain_sem_dist']"
+            }
+          ],
+          "matching_line_count": 35,
+          "executed": false
+        },
+        {
+          "public_file_id": "6825b5b690a9c618c6c4c4a4",
+          "size": 2286690,
+          "sha256": "606cd8ae30db7f77fb470334d6aae82b356c0c9861cfe3736011a9d251aba3cd",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "waekr",
+          "size": 1183663,
+          "sha256": "ff9cf89116a3de95783628a49532fff9a734819c4af7120e1856017d280a168c",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "625hv",
+          "size": 3064746,
+          "sha256": "1d9aab59829dc5de5f2411ac49b08f9194c91bf7c97ba5a781494326260a706e",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "vxjsf",
+          "size": 896015,
+          "sha256": "60a30f18899578762231f095537548b49bdd00be8d06a4b33a1ecf5e50775038",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "jsnz9",
+          "size": 2956823,
+          "sha256": "96203829b5ffd9d1d2092e4bbb15bd9804db661369e447765af55136bc8185c8",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "6825b5c8387cb98952eae367",
+          "size": 2694980,
+          "sha256": "5d38de995d81862c34f20bace5b0927c2b80573d129c14a6905d72fa5ac9108b",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "x9zah",
+          "size": 3874940,
+          "sha256": "29bfd99bc94448264504ec24b0654cf3381dc09cdccecfc275cf9edac755e21c",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "67qac",
+          "size": 2497937,
+          "sha256": "57b0b5a714433d8052b418b41fea8fab17325fb3e7c38d1d090ea2e3477b535a",
+          "extension": ".csv",
+          "role_hints": [
+            "data",
+            "raw"
+          ],
+          "column_count": 16,
+          "header_labels": [
+            "index",
+            "subject",
+            "subject_ProlificID",
+            "age",
+            "gender",
+            "handedness",
+            "nationality",
+            "designmatrix_ID",
+            "trial_number",
+            "run",
+            "condition",
+            "filename",
+            "subj_recog",
+            "verbal_id",
+            "rt",
+            "image"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "adk7m",
+          "size": 8955,
+          "sha256": "ed2f84a65fb3ed0f991a6648bfd10787c3bf1ff2636276204b86c28f1a9317d7",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 48,
+              "source": "df['trial_number'].replace('', np.nan, inplace=True)"
+            },
+            {
+              "line": 50,
+              "source": "df = df[df['trial_number'].notna()]"
+            },
+            {
+              "line": 51,
+              "source": "df = df[df.trial_type == 'html-keyboard-response']"
+            },
+            {
+              "line": 52,
+              "source": "df = df[df.stimulus != '<div style=\"font-size:40px;\">+</div>']"
+            },
+            {
+              "line": 55,
+              "source": "df = df[['subject', 'subject_ProlificID', 'age', 'gender', 'handedness', 'nationality',"
+            },
+            {
+              "line": 61,
+              "source": "cols = ['age', 'trial_number', 'run', 'rt', 'subj_recog']"
+            },
+            {
+              "line": 70,
+              "source": "data = data.rename(columns={'image': 'filename'})"
+            },
+            {
+              "line": 71,
+              "source": "data[\"image\"] = data[\"filename\"].str.replace(\"stim/\", \"\")"
+            },
+            {
+              "line": 72,
+              "source": "data[\"image\"] = data[\"image\"].str.replace(\"_mooney.jpg\", \"\")"
+            },
+            {
+              "line": 73,
+              "source": "data[\"image\"] = data[\"image\"].str.replace(\"_gray.jpg\", \"\")"
+            },
+            {
+              "line": 80,
+              "source": "ntrials_per_pp = data.groupby([\"subject\"]).trial_number.max()"
+            },
+            {
+              "line": 90,
+              "source": "data = pd.concat([data[data['subject'] == idx]"
+            },
+            {
+              "line": 95,
+              "source": "[\"subject\",]).subj_recog.mean()"
+            },
+            {
+              "line": 105,
+              "source": "data = pd.concat([data[data['subject'] == idx]"
+            },
+            {
+              "line": 109,
+              "source": "mean_rt = data.groupby([\"subject\",]).rt.mean()"
+            },
+            {
+              "line": 119,
+              "source": "data = pd.concat([data[data['subject'] == idx]"
+            },
+            {
+              "line": 129,
+              "source": "age = data.groupby([\"subject\"], as_index=False).age.mean()"
+            },
+            {
+              "line": 130,
+              "source": "gender = pd.DataFrame(data.groupby([\"subject\"]).gender.unique())"
+            },
+            {
+              "line": 131,
+              "source": "handedness = pd.DataFrame(data.groupby([\"subject\"]).handedness.unique())"
+            },
+            {
+              "line": 163,
+              "source": "all_files = list(dict.fromkeys(all_files))  # remove duplicates"
+            },
+            {
+              "line": 174,
+              "source": "missing_words = pd.read_csv("
+            },
+            {
+              "line": 176,
+              "source": "missing_words = list(missing_words['0'])"
+            },
+            {
+              "line": 179,
+              "source": "# Filter the DataFrame to remove rows with images in missing_words"
+            },
+            {
+              "line": 181,
+              "source": "df = df[~df[\"image\"].isin(missing_words)]"
+            },
+            {
+              "line": 193,
+              "source": "all_files = list(dict.fromkeys(all_files))  # remove duplicates"
+            },
+            {
+              "line": 218,
+              "source": "all_files = list(dict.fromkeys(all_files))  # remove duplicates"
+            },
+            {
+              "line": 229,
+              "source": "missing_words = pd.read_csv("
+            },
+            {
+              "line": 231,
+              "source": "missing_words = list(missing_words['0'])"
+            },
+            {
+              "line": 234,
+              "source": "# Filter the DataFrame to remove rows with images in missing_words"
+            },
+            {
+              "line": 236,
+              "source": "df = df[~df[\"image\"].isin(missing_words)]"
+            }
+          ],
+          "matching_line_count": 30,
+          "executed": false
+        },
+        {
+          "public_file_id": "g9v6w",
+          "size": 22300,
+          "sha256": "452a81ae397d541477ccf96e6e6f0bad805884d75756e2273173bb4e20fc9289",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 20,
+              "source": "gray_data = raw_data[raw_data['condition'] == 'gray']"
+            },
+            {
+              "line": 21,
+              "source": "mean_recog_by_subject = gray_data.groupby('subject')['subj_recog'].mean()"
+            },
+            {
+              "line": 38,
+              "source": "loweroutliers.append(subject)"
+            },
+            {
+              "line": 40,
+              "source": "upperoutliers.append(subject)"
+            },
+            {
+              "line": 42,
+              "source": "notoutliers.append(subject)"
+            },
+            {
+              "line": 44,
+              "source": "# Create a new DataFrame with mean recognition score and outlier label"
+            },
+            {
+              "line": 85,
+              "source": "data = raw_data[raw_data['subject'].isin(notoutliers)].reset_index()"
+            },
+            {
+              "line": 95,
+              "source": "ratings_per_image = raw_data[raw_data['condition'] == 'gray'].groupby('image')["
+            },
+            {
+              "line": 105,
+              "source": "loweroutliers.append(image)"
+            },
+            {
+              "line": 108,
+              "source": "notoutliers.append(image)"
+            },
+            {
+              "line": 118,
+              "source": "data = raw_data[raw_data['image'].isin(notoutliers)].reset_index(drop=True)"
+            },
+            {
+              "line": 133,
+              "source": "unique_subjects = data['subject'].nunique()"
+            },
+            {
+              "line": 143,
+              "source": "gender_subjects = data.groupby('gender')['subject'].nunique()"
+            },
+            {
+              "line": 154,
+              "source": "handedness_subjects = data.groupby('handedness')['subject'].nunique()"
+            },
+            {
+              "line": 201,
+              "source": "images_per_subject = data[data['condition'] == 'gray'].groupby('subject')["
+            },
+            {
+              "line": 208,
+              "source": "ratings_per_image = data[data['condition'] == 'gray'].groupby("
+            },
+            {
+              "line": 209,
+              "source": "'image')['subject'].nunique().describe()"
+            },
+            {
+              "line": 211,
+              "source": "ratings_per_image['mean'], ratings_per_image['std'], ratings_per_image['min'], ratings_per_image['max']))"
+            },
+            {
+              "line": 215,
+              "source": "ratings_per_image = data[data['condition'] == 'gray'].groupby('image')["
+            },
+            {
+              "line": 238,
+              "source": "grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 248,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 252,
+              "source": "xticklabels=[\"pre\", \"gray\", \"post\"])"
+            },
+            {
+              "line": 258,
+              "source": "print(grouped_data.groupby(\"condition\")[\"subj_recog\"].mean())"
+            },
+            {
+              "line": 279,
+              "source": "grouped_data = grouped_data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 285,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 290,
+              "source": "xticklabels=[\"pre\", \"gray\", \"post\"])"
+            },
+            {
+              "line": 292,
+              "source": "print(grouped_data.groupby(\"condition\")[\"rt_seconds\"].mean())"
+            },
+            {
+              "line": 312,
+              "source": "data['image'] = data['image'].str.replace('_', ' ')"
+            },
+            {
+              "line": 315,
+              "source": "data.loc[data[\"verbal_id\"] == data[\"image\"], \"verbal_acc\"] = 1"
+            },
+            {
+              "line": 316,
+              "source": "data.loc[data[\"verbal_id\"] != data[\"image\"], \"verbal_acc\"] = 0"
+            },
+            {
+              "line": 322,
+              "source": "#things_metadata = pd.read_table(things_path + '/from_THINGSPLUS/Concept-specific/category53_longFormat.tsv')"
+            },
+            {
+              "line": 323,
+              "source": "synonyms = list(things_data[\"WordNet Synonyms\"])"
+            },
+            {
+              "line": 327,
+              "source": "words = synonyms[i].split(\"_\")"
+            },
+            {
+              "line": 330,
+              "source": "synonyms[i] = \" \".join(words)"
+            },
+            {
+              "line": 339,
+              "source": "# Loop through the list of synonyms and look for the image label"
+            },
+            {
+              "line": 341,
+              "source": "# Check if the image label is in the current synonym list"
+            },
+            {
+              "line": 342,
+              "source": "if row['image'] in syn:"
+            },
+            {
+              "line": 360,
+              "source": "print(\"\\nchecking THINGS metadata to correct verbal accuracy scores with synonyms.\\nThis will take some time...\")"
+            },
+            {
+              "line": 361,
+              "source": "data['verbal_acc_corrected'] = data.apply(check_synonyms, axis=1)"
+            },
+            {
+              "line": 367,
+              "source": "if \"verbal_acc_corrected\" in data_temp.columns:"
+            },
+            {
+              "line": 371,
+              "source": "print(\"\\nchecking THINGS metadata to correct verbal accuracy scores with synonyms.\\nThis will take some time...\")"
+            },
+            {
+              "line": 372,
+              "source": "data['verbal_acc_corrected'] = data.apply(check_synonyms, axis=1)"
+            },
+            {
+              "line": 376,
+              "source": "# grouped_data = data.groupby([\"condition\", \"image\"],"
+            },
+            {
+              "line": 383,
+              "source": "#                order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 388,
+              "source": "#            xticklabels=[\"pre\", \"gray\", \"post\"])"
+            },
+            {
+              "line": 392,
+              "source": "# print(grouped_data.groupby(\"condition\")[\"verbal_acc_corrected\"].mean())"
+            },
+            {
+              "line": 415,
+              "source": "for sbj_idx, sbj_label in enumerate(data[\"subject\"].unique()):"
+            },
+            {
+              "line": 419,
+              "source": "for im_idx, im_label in enumerate(data_sbj[\"image\"].unique()):"
+            },
+            {
+              "line": 421,
+              "source": "occurences = data_sbj['image'].isin([im_label])"
+            },
+            {
+              "line": 422,
+              "source": "occurences = list(data_sbj['image'][occurences==True].index)"
+            },
+            {
+              "line": 424,
+              "source": "recog = list(data.loc[occurences,\"subj_recog\"]) # get recognition data from this image"
+            },
+            {
+              "line": 442,
+              "source": "data['pattern'] = condition_list"
+            },
+            {
+              "line": 449,
+              "source": "for sbj_idx, sbj_label in enumerate(data[\"subject\"].unique()):"
+            },
+            {
+              "line": 453,
+              "source": "for im_idx, im_label in enumerate(data_sbj[\"image\"].unique()):"
+            },
+            {
+              "line": 455,
+              "source": "occurences = data_sbj['image'].isin([im_label])"
+            },
+            {
+              "line": 456,
+              "source": "occurences = list(data_sbj['image'][occurences==True].index)"
+            },
+            {
+              "line": 458,
+              "source": "recog = list(data.loc[occurences,\"verbal_acc_corrected\"]) # get recognition data from this image"
+            },
+            {
+              "line": 475,
+              "source": "data['identifiability'] = condition_list"
+            },
+            {
+              "line": 492,
+              "source": "grouped_data = grouped_data.groupby([\"pattern\",\"condition\", \"image\"],"
+            },
+            {
+              "line": 498,
+              "source": "within=['condition', \"pattern\"], subject='image',"
+            },
+            {
+              "line": 505,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 509,
+              "source": "xticklabels=[\"pre\", \"gray\", \"post\"])"
+            },
+            {
+              "line": 513,
+              "source": "grouped_data = data.groupby([\"pattern\", \"condition\", \"image\"],"
+            },
+            {
+              "line": 518,
+              "source": "within=['condition', \"pattern\"], subject='image',"
+            },
+            {
+              "line": 525,
+              "source": "order=['pre-disambiguation', 'gray', 'post-disambiguation'],"
+            },
+            {
+              "line": 529,
+              "source": "xticklabels=[\"pre\", \"gray\", \"post\"])"
+            }
+          ],
+          "matching_line_count": 66,
+          "executed": false
+        },
+        {
+          "public_file_id": "aw6n2",
+          "size": 14480,
+          "sha256": "b541a9bdcea19c98df447954a0119cdb4a20017af5d4d4049dddabc67dc305b5",
+          "extension": ".py",
+          "role_hints": [],
+          "schema_related_source_lines": [
+            {
+              "line": 121,
+              "source": "data (DataFrame): The main data containing information about conditions and subj_recog."
+            },
+            {
+              "line": 122,
+              "source": "cat_data (DataFrame): The categorical data containing information about concepts."
+            },
+            {
+              "line": 123,
+              "source": "id_data (DataFrame): The identification data containing information about identifiability."
+            },
+            {
+              "line": 126,
+              "source": "DataFrame: The modified cat_data with additional columns for recog_pre, recog_gray, recog_post, and identifiability."
+            },
+            {
+              "line": 131,
+              "source": "mooney_data['image'] = mooney_data['image'].str.replace(' ', '_')"
+            },
+            {
+              "line": 132,
+              "source": "id_data['image'] = id_data['image'].str.replace(' ', '_')"
+            },
+            {
+              "line": 134,
+              "source": "# Compute mean subj_recog per image only for pre-disambiguation condition."
+            },
+            {
+              "line": 135,
+              "source": "subset_data = mooney_data[mooney_data['condition'] == 'pre-disambiguation']"
+            },
+            {
+              "line": 136,
+              "source": "recog_pre = subset_data.groupby('image')['subj_recog'].mean()"
+            },
+            {
+              "line": 139,
+              "source": "subset_data = mooney_data[mooney_data['condition'] == 'gray']"
+            },
+            {
+              "line": 140,
+              "source": "recog_gray = subset_data.groupby('image')['subj_recog'].mean()"
+            },
+            {
+              "line": 142,
+              "source": "# Compute mean subj_recog per image only for post-disambiguation condition."
+            },
+            {
+              "line": 143,
+              "source": "subset_data = mooney_data[mooney_data['condition'] == 'post-disambiguation']"
+            },
+            {
+              "line": 144,
+              "source": "recog_post = subset_data.groupby('image')['subj_recog'].mean()"
+            },
+            {
+              "line": 147,
+              "source": "mean_identifiability = id_data.groupby('image')['loo_mean_identifiability'].mean()"
+            },
+            {
+              "line": 153,
+              "source": "cat_data['identifiability'] = cat_data['concept'].map(mean_identifiability)"
+            },
+            {
+              "line": 203,
+              "source": "all_data (DataFrame): The main data containing information about conditions and subj_recog."
+            },
+            {
+              "line": 206,
+              "source": "DataFrame: The modified all_data with additional columns for recog_pre, recog_gray, recog_post, and identifiability."
+            },
+            {
+              "line": 216,
+              "source": "excluded_subjects = pd.read_csv(script_dir + \"/../data/outlier_subjects.txt\", header=None, names=['subject'])"
+            },
+            {
+              "line": 219,
+              "source": "all_data = all_data[~all_data['subject'].isin(excluded_subjects['subject'])]"
+            },
+            {
+              "line": 221,
+              "source": "# Filtering the data for pre-disambiguation and post-disambiguation conditions"
+            },
+            {
+              "line": 222,
+              "source": "pre_disambiguation = all_data[all_data['condition'] == 'pre-disambiguation']"
+            },
+            {
+              "line": 223,
+              "source": "post_disambiguation = all_data[all_data['condition'] == 'post-disambiguation']"
+            },
+            {
+              "line": 224,
+              "source": "gray = all_data[all_data['condition'] == 'gray']"
+            },
+            {
+              "line": 226,
+              "source": "# Merging the two dataframes on the 'subject' column to align pre and post values for each participant"
+            },
+            {
+              "line": 227,
+              "source": "merged_data = pre_disambiguation.merge(post_disambiguation, on=['subject', 'image'], suffixes=('_pre', '_post'))"
+            },
+            {
+              "line": 231,
+              "source": "merged_data['info_gain_verbal'] = merged_data['verbal_acc_corrected_post'] - merged_data['verbal_acc_corrected_pre']"
+            },
+            {
+              "line": 235,
+              "source": "final_columns = ['subject', 'image', 'subj_recog_pre', 'subj_recog_post', 'info_gain_recog', 'info_gain_verbal', 'info_gain_sem_dist']"
+            },
+            {
+              "line": 240,
+              "source": "info_gain_data = info_gain_data.merge(gray[['subject', 'image', 'subj_recog_gray']], on=['subject', 'image'])"
+            },
+            {
+              "line": 243,
+              "source": "info_gain_data.loc[:, 'image'] = info_gain_data['image'].str.replace(' ', '_')"
+            },
+            {
+              "line": 247,
+              "source": "data = pd.read_csv(script_dir + \"/../data/identifiability.csv\")"
+            },
+            {
+              "line": 250,
+              "source": "mean_identifiability = data.groupby('subject')['identifiability'].mean()"
+            },
+            {
+              "line": 253,
+              "source": "mean_info_gain = info_gain_data.groupby('subject')['info_gain_verbal'].mean()"
+            },
+            {
+              "line": 269,
+              "source": "labels = scipy.io.loadmat('../../THINGS_database/Metadata/Concept-specific/labels_49.mat')['labels']"
+            },
+            {
+              "line": 271,
+              "source": "dimension_embeddings = pd.read_csv('../../THINGS_database/Metadata/Concept-specific/spose_embedding_49d_sorted.txt', sep=' ', header=None, names=labels, index_col=False)"
+            },
+            {
+              "line": 275,
+              "source": "dimension_info = pd.read_csv(\"../data/embedding_66d_labels.csv\", header=0, names=['names', 'labels'])"
+            },
+            {
+              "line": 301,
+              "source": "# Set the index of the dataframe to 'image'"
+            }
+          ],
+          "matching_line_count": 37,
+          "executed": false
+        },
+        {
+          "public_file_id": "3h9bn",
+          "size": 1484,
+          "sha256": "e5ff72aca3571353fab53944b9b23403f723ed9212fe8f43b9b621a3bc1a5e78",
+          "extension": ".csv",
+          "role_hints": [],
+          "column_count": 2,
+          "header_labels": [
+            "dimension",
+            "label"
+          ],
+          "nonheader_rows_interpreted": 0
+        },
+        {
+          "public_file_id": "uzg3n",
+          "size": 2506,
+          "sha256": "96a030e98a0da3eae5a09f47f757ce55da6828febf79aac34813abffa25f1372",
+          "extension": ".csv",
+          "role_hints": [],
+          "column_count": 1,
+          "header_labels": null,
+          "nonheader_rows_interpreted": 0
+        }
+      ],
+      "complete_inventory": true,
+      "requested_bytes": 19615628
+    }
+  }
+}
