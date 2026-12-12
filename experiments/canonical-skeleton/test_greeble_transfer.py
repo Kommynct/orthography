@@ -1,6 +1,8 @@
 import unittest
+import hashlib
+import copy
 import numpy as np
-from greeble_transfer import key, scores, fit, masks, stats
+from greeble_transfer import key, scores, fit, masks, stats, load_frozen_distances, MODELS
 class TestTransfer(unittest.TestCase):
     def test_key(self):
         for raw in ("n","['n']","('n',)",'"n"'):
@@ -37,4 +39,19 @@ class TestTransfer(unittest.TestCase):
                 self.assertTrue(np.all(f[r[tr,1]]!=b))
                 n+=te
         self.assertTrue(np.all(n==1))
+    def test_frozen_distance_integrity(self):
+        table=[("stim",1,11,"n"),("stim2",1,12,"space")]
+        classes=["n","space","other","omission"];correct=np.array([0,1])
+        x=np.array([[0.,1.],[1.,0.]],dtype="<f8")
+        proof={"distance_sha256":{k:hashlib.sha256(x.tobytes()).hexdigest() for k in MODELS}}
+        a={"status":"PRESCORE_ONLY","human_outcome_values_read":False,"protected_outcomes_read":False,
+           "original_prescore_blob":"2fdf7872d43b3860e96b6458ef03d52e5c0ebfb1",
+           "target_ids":[11,12],"classes":classes,"correct_key":[0,1],"prescore":proof,
+           "distances":{k:x.tolist() for k in MODELS},"prior_distance_hash_matches":{k:True for k in MODELS}}
+        p={"prescore":proof}
+        self.assertEqual(set(load_frozen_distances(a,p,table,classes,correct)),set(MODELS))
+        bad=copy.deepcopy(a);bad["distances"]["learned"][0][1]=2.;bad["distances"]["learned"][1][0]=2.
+        with self.assertRaises(ValueError):load_frozen_distances(bad,p,table,classes,correct)
+        bad=copy.deepcopy(a);bad["protected_outcomes_read"]=True
+        with self.assertRaises(ValueError):load_frozen_distances(bad,p,table,classes,correct)
 if __name__=="__main__":unittest.main()

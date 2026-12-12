@@ -213,6 +213,20 @@ def comparison(rows,s,ls,ws):
         rec["passes_all"]=all(rec["checks"].values());out[model]=rec
     return out
 
+def load_frozen_distances(archive,previous,table,classes,correct):
+    require(archive["status"]=="PRESCORE_ONLY" and not archive["human_outcome_values_read"] and not archive["protected_outcomes_read"],"prescore provenance")
+    require(archive["original_prescore_blob"]=="2fdf7872d43b3860e96b6458ef03d52e5c0ebfb1","original prescore blob")
+    require(archive["target_ids"]==[t[2] for t in table] and archive["classes"]==classes and archive["correct_key"]==correct.tolist(),"prescore target and key parity")
+    require(archive["prescore"]==previous["prescore"],"original proof mismatch")
+    require(set(archive["distances"])==set(MODELS) and set(archive["prior_distance_hash_matches"])==set(MODELS) and all(archive["prior_distance_hash_matches"].values()),"prescore coverage")
+    d={}
+    for k,v in archive["distances"].items():
+        x=np.asarray(v,dtype="<f8")
+        require(x.shape==(len(table),len(table)) and np.isfinite(x).all() and (x>=0).all() and np.allclose(x,x.T,rtol=0,atol=1e-12) and np.allclose(np.diag(x),0,rtol=0,atol=1e-12),"distance domain")
+        require(hashlib.sha256(x.tobytes()).hexdigest()==previous["prescore"]["distance_sha256"][k],"distance hash mismatch")
+        d[k]=x
+    return d
+
 def main(path):
     old=verified_json(P/"training-source-20261212-01/source.json","c822a13c04da9babfb0c0b835a33d8cf246bfcc8")
     closed=verified_json(P/"training-source-20261212-03/source.json","5f30ead4eac539f0d3e727b763c9cd29febc6517")
@@ -232,12 +246,12 @@ def main(path):
     try:
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            d,proof=representation(assets,byid,root)
-            out["prescore"]=proof
             previous=verified_json(P.parent/"greeble-transfer/greeble-transfer-20261212-01/metrics.json","2fdf7872d43b3860e96b6458ef03d52e5c0ebfb1")
-            require(proof==previous["prescore"],"frozen prescore mismatch")
+            archive=verified_json(P.parent/"greeble-prescore/greeble-prescore-20261212-01/prescore.json","1f344947c02078e975e876d0d41913304352a176")
+            d=load_frozen_distances(archive,previous,table,classes,correct)
+            out["prescore"]=archive["prescore"]
+            out["prescore_archive_blob"]="1f344947c02078e975e876d0d41913304352a176"
             out["prior_prescore_exact_match"]=True
-            Path(path).with_name("prescore.json").write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
             paths=[download(byid[i],root) for i in ids]
             for p in paths:require(audit_csv(p,table)["complete"],"design verification")
             # Frozen sensory distances exist before interpreting any Greeble response.
