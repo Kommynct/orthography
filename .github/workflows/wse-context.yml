@@ -1,0 +1,111 @@
+name: WSE contextual development and Comay source retry (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/wse-context-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-wse-context-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[wse-context]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh explicit request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/wse-context-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='development-only' and req['protected']=='never_read'
+          assert re.fullmatch(r'wse-context-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/wse-context')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install pinned CPU environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/ambiguity-env"
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip check
+      - name: Run frozen contextual regression tests
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m unittest test_decision_context_audit test_postcue_context test_grammar_candidate_audit test_wse_context -v
+      - name: Evaluate WSE and retry pinned Comay source
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          py="$RUNNER_TEMP/ambiguity-env/bin/python"
+          id=$(python3 -c 'import json;print(json.load(open("wse-context-request.json"))["id"])')
+          out="results/wse-context/$id"
+          mkdir -p "$out"
+          export WSE_OUT="$out"
+          test "$(git hash-object results/grammar-candidate/grammar-candidate-20261212-02/source.json)" = 88a09f21aa589325e72de106226c6bf2ee079ad2
+          "$py" - <<'PY'
+          import json,os,tempfile,traceback
+          from pathlib import Path
+          import wse_context
+          from grammar_candidate_audit import comay_sources
+          out=Path(os.environ["WSE_OUT"])
+          def failed(e):
+              frame=traceback.extract_tb(e.__traceback__)[-1]
+              return {"status":"FAILED","exception_type":type(e).__name__,
+                      "file":Path(frame.filename).name,"line":frame.lineno,
+                      "function":frame.name,"protected_outcomes_read":False,
+                      "independent_qualified":False}
+          try:
+              wse_context.main(out/"context.json")
+          except Exception as e:
+              obj=failed(e)
+              obj["development_outcome_access_attempted"]=True
+              (out/"context.json").write_text(json.dumps(obj,indent=2)+"\n")
+          try:
+              meta=json.loads(Path("results/grammar-candidate/grammar-candidate-20261212-02/source.json").read_text())["comay"]
+              with tempfile.TemporaryDirectory() as t:
+                  obj=comay_sources(Path(t),meta)
+              obj["status"]="COMAY_SOURCE_ONLY"
+          except Exception as e:
+              obj=failed(e)
+              obj["response_files_opened"]=False
+          (out/"comay.json").write_text(json.dumps(obj,indent=2,allow_nan=False)+"\n")
+          PY
+          sha256sum "$out"/*.json
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive WSE development and Comay source evidence'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          "$py" - <<'PY'
+          import json,os
+          from pathlib import Path
+          out=Path(os.environ["WSE_OUT"])
+          status=[json.loads((out/n).read_text())["status"] for n in ("context.json","comay.json")]
+          print(status)
+          if "FAILED" in status:raise SystemExit(1)
+          PY
