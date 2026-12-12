@@ -1,0 +1,5455 @@
+{
+  "repo": "mzettersten/vcs",
+  "commit": "33bde9e848f0c605806145541c23fccafbe092b0",
+  "tree": "e95e87ce75313252de7306c2fe9f4073eb41427d",
+  "truncated": false,
+  "files": [
+    {
+      "path": "cogsci2020/data/SAL_cluster_data.csv",
+      "sha": "4ba82f9e98b7931f81b4ade671c21399c18c72c0",
+      "size": 40853
+    },
+    {
+      "path": "cogsci2020/data/SAL_cluster_pair_probability.csv",
+      "sha": "7b3d96de1e979cac319b6e09b951a1e4c27e8d77",
+      "size": 38166
+    },
+    {
+      "path": "cogsci2020/data/vcs_data.csv",
+      "sha": "34ad5790603a3a5d9e07cd04084e88dd1d8c6181",
+      "size": 3693363
+    },
+    {
+      "path": "cogsci2020/data/vcs_data_processed.csv",
+      "sha": "2ae58e9b81334b1479bbf85d16cf98e07a10bf5d",
+      "size": 11686214
+    },
+    {
+      "path": "vcs_memory/processed_data/vcs_memory_resp_data_anon_v1.csv",
+      "sha": "ac091991e0b730984f6768e3e7cc28213e28dd2d",
+      "size": 2992525
+    },
+    {
+      "path": "cogsci2020/analysis/vcs_analysis.R",
+      "sha": "b7f8e54d8c07c82766638c1d0db8afb3d05bc96f",
+      "size": 18099
+    },
+    {
+      "path": "vcs_memory/analysis/analysis.Rmd",
+      "sha": "477327da30820b712ec902c053864d5590fe8a74",
+      "size": 6351
+    },
+    {
+      "path": "vcs_memory/experiment/v1/vcs_memory.html",
+      "sha": "b1cacd3a1edbb44ff6f943d032baa782317cd9ae",
+      "size": 21172
+    },
+    {
+      "path": "vcs_memory/experiment/v1/js/jspsych-stimulus-image-roundslider-response-dynamic.js",
+      "sha": "811396729f1eb8aa7a2bf435af089b396adcc2b7",
+      "size": 15114
+    }
+  ],
+  "assets": [
+    {
+      "angle": 1,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_1.jpg",
+        "sha": "c40ecd01bd290b89a7baeafaa15653f9c7586c4e",
+        "size": 13718
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_1.png",
+        "sha": "218e7565fd4ea86afc199fb918d778f707f07527",
+        "size": 11665
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 2,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_2.jpg",
+        "sha": "cadab60a5fd42733205f8703afd1a2146cacc5a7",
+        "size": 13108
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_2.png",
+        "sha": "932c2477c0a7ec32d0e30478b97b312d39559949",
+        "size": 12081
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 3,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_3.jpg",
+        "sha": "96e7a041c5996955eebebfeb443196ad94ec0f75",
+        "size": 13422
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_3.png",
+        "sha": "88f54299c966d7a2bcf9e239e265f2c69c6399aa",
+        "size": 12265
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 4,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_4.jpg",
+        "sha": "7b339424a2bd77bb9af6a4628003bd91c0759ab1",
+        "size": 13473
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_4.png",
+        "sha": "5c2bc64a38a39fa0436b7d2e01f9c11dc05b4e9b",
+        "size": 12435
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 5,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_5.jpg",
+        "sha": "a78bb60470203008880ca0df55160b90c79fc192",
+        "size": 13519
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_5.png",
+        "sha": "0c342d0a6fb52a471a17989913a47a33ba2a8483",
+        "size": 12483
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 6,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_6.jpg",
+        "sha": "ae5d6091f67dad65b60554f7d68dc0c0f0323270",
+        "size": 13636
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_6.png",
+        "sha": "020d4aaec56a5190d735b2939771e44dc08cdcc4",
+        "size": 12433
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 7,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_7.jpg",
+        "sha": "3b5b960c633b94ee2a7d57d6573b50da41bf2e1f",
+        "size": 13460
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_7.png",
+        "sha": "e7de737ea1a8026bc43d156189b45c9255971dbb",
+        "size": 12478
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 8,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_8.jpg",
+        "sha": "d15b066a38819e458ca76ff0d4e4f0d47ad367a8",
+        "size": 13138
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_8.png",
+        "sha": "7316c9b251988f7f8ee566a1e0702018479d6546",
+        "size": 12327
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 9,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_9.jpg",
+        "sha": "32d1d11e2b08be44a368e897338d36bacd67a504",
+        "size": 13148
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_9.png",
+        "sha": "18f2e4ea7b4dfd530f4f411702bad7619dba6e67",
+        "size": 12395
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 10,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_10.jpg",
+        "sha": "aecfc44acb78442867daa29f738532f956ad2d21",
+        "size": 13280
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_10.png",
+        "sha": "a4b6125a88bed9442cbb91390fa25c8023552ad1",
+        "size": 12397
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 11,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_11.jpg",
+        "sha": "f4d904737ef4cab6d0e515f59acde5dbe11a2197",
+        "size": 13279
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_11.png",
+        "sha": "093de0ad7ce8fd33676a3220b2236142da29c506",
+        "size": 12267
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 12,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_12.jpg",
+        "sha": "9805ce65e11ba23a793d09ccb1036f35632d417e",
+        "size": 13296
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_12.png",
+        "sha": "d6ac72da5da9b5e511f17a960fe14a164df3b47f",
+        "size": 12027
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 13,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_13.jpg",
+        "sha": "a034bc1912462b52b34db3b592970be837b625b3",
+        "size": 13212
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_13.png",
+        "sha": "28cf6e6b3945349b183cc53c19aef41419320ee9",
+        "size": 11718
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 14,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_14.jpg",
+        "sha": "c6aa309edc507b3d431f11ae0ab8e570d2575f4a",
+        "size": 13034
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_14.png",
+        "sha": "ac3f23805441dadb71f961c6f88835cf9370526a",
+        "size": 11774
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 15,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_15.jpg",
+        "sha": "76fe7c366da09bc873418261abc0cadf3ad37f8f",
+        "size": 12800
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_15.png",
+        "sha": "3faa858a2acf0f3cc941949b19714378058a3866",
+        "size": 11737
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 16,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_16.jpg",
+        "sha": "03c21d502c6225be5bc142199e03e82cd26dc8aa",
+        "size": 13021
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_16.png",
+        "sha": "51aed6b9cd74fa1b07ecf28d011372a7e4d76da9",
+        "size": 11832
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 17,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_17.jpg",
+        "sha": "19e244080ebb3384b7a8ca130405b8f317b2d856",
+        "size": 13236
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_17.png",
+        "sha": "68b18e2ab839e14e3cb6bb3450da7514b4a6b2a0",
+        "size": 11839
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 18,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_18.jpg",
+        "sha": "3f4e1b3033229f9fe51f750e78bb1062f9a326f8",
+        "size": 13391
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_18.png",
+        "sha": "769072c009fcacd707ba37d38b389f062188feef",
+        "size": 11982
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 19,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_19.jpg",
+        "sha": "dd066f3fa42208f632b8beab8eda7170bc9de5a6",
+        "size": 13600
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_19.png",
+        "sha": "dde6659356a24f79bc48873ca4d6b112e050f104",
+        "size": 11882
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 20,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_20.jpg",
+        "sha": "6cce092045ac791b15a5e39fcdfafa138d396916",
+        "size": 13692
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_20.png",
+        "sha": "8977bf1e09d0420fead7c7b65971a7a2d3bb1401",
+        "size": 11977
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 21,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_21.jpg",
+        "sha": "9531429bfe016554001f8d294d9ab2fef5e4688a",
+        "size": 13614
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_21.png",
+        "sha": "e9515d4e32d472ef3bc59a10666f3a18e1f3edee",
+        "size": 11986
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 22,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_22.jpg",
+        "sha": "7b429f34d901cc925e6bdac96ce3601afbdda559",
+        "size": 13559
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_22.png",
+        "sha": "157403f38a040943153814904be8a4d1ce3c20cd",
+        "size": 11912
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 23,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_23.jpg",
+        "sha": "f5813a48aca3530910bffeb192921958031c0597",
+        "size": 13923
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_23.png",
+        "sha": "94dd4925ff1106cdc73457f61a0ba4982c1712fb",
+        "size": 11864
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 24,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_24.jpg",
+        "sha": "321b79980005ee379544eaeda36686cced337262",
+        "size": 14119
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_24.png",
+        "sha": "c6d3f73b59259eb9b4c6e3044daec11ad01485b7",
+        "size": 11780
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 25,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_25.jpg",
+        "sha": "d8e0a658d5dc90a31625dfe2133b43e945a3aaa3",
+        "size": 15353
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_25.png",
+        "sha": "38b4a4760b1ccf976bf8272bc5a5e95c7a22d670",
+        "size": 11474
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 26,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_26.jpg",
+        "sha": "49edcb21a77b24f01e22cc667e79ef6c1582b6fd",
+        "size": 14629
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_26.png",
+        "sha": "b3b7d3b58dd9942428a7b3fd3f0d92a3cc4c67dc",
+        "size": 12772
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 27,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_27.jpg",
+        "sha": "989a3cb00d62bb60351a78131a258b0b4f6171ce",
+        "size": 14732
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_27.png",
+        "sha": "57d8a6d78fe832b7d501a656d9e5dce32e215ea8",
+        "size": 12966
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 28,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_28.jpg",
+        "sha": "41f8d60c1ce9965dc0b48396da1c1903eca4fd64",
+        "size": 14748
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_28.png",
+        "sha": "63c6a77fe49a99d47e98abc416a1c9e666afdddf",
+        "size": 13157
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 29,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_29.jpg",
+        "sha": "422f090edb91ec1d2a851ad5f6b294c16eb033c5",
+        "size": 14771
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_29.png",
+        "sha": "4b9251c9bffe03f64c834c3e6f683858373302a2",
+        "size": 13176
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 30,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_30.jpg",
+        "sha": "87c115a49470506d5a9593c025fdcc74992e0c93",
+        "size": 14732
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_30.png",
+        "sha": "53f367968d7eb37da3b2df0ed6e1c2dd64d0fde5",
+        "size": 13264
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 31,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_31.jpg",
+        "sha": "4ba3ed4a5b89a0379dcc56c1ce9c4abcfe4dd68e",
+        "size": 14721
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_31.png",
+        "sha": "e779c0f2dd73927fa8651737b47d6dc74bccb2c2",
+        "size": 13434
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 32,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_32.jpg",
+        "sha": "eccada63f444ccd6c6999da93e7507315a91eb53",
+        "size": 14910
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_32.png",
+        "sha": "3d78bf7f50e29f8bef4ecd29308e2d46cd705af1",
+        "size": 13369
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 33,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_33.jpg",
+        "sha": "22e0314e7c8161a417497e28e817e05a6cf23ca7",
+        "size": 15040
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_33.png",
+        "sha": "281570c81fc57823e836a70f220746b0eb02634e",
+        "size": 13438
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 34,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_34.jpg",
+        "sha": "b8ae7f185a8b6c56463f1265af0bcaaf067ed983",
+        "size": 15094
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_34.png",
+        "sha": "465f215955e4d601f528558b746bfd5970d2c79d",
+        "size": 13513
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 35,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_35.jpg",
+        "sha": "383b722292b8fa42b6fd5171477c16dcab59ec76",
+        "size": 15141
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_35.png",
+        "sha": "295871a9ea4c8611b365eb3115a45bc222cfb6a7",
+        "size": 13489
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 36,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_36.jpg",
+        "sha": "f3ac3e1d15b8c8008ad7444944bc3ff34247d174",
+        "size": 14969
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_36.png",
+        "sha": "2120f1493eba5ce9e82be7710d81af7b1a22cd54",
+        "size": 13677
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 37,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_37.jpg",
+        "sha": "2ff1b365aaa6662b6d9c06a0fae1d2ffa7f77cc2",
+        "size": 15082
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_37.png",
+        "sha": "1cf3a31549c63a06ffd549aead6aefebdd5af9a6",
+        "size": 13861
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 38,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_38.jpg",
+        "sha": "a2bac681ecc8a38c7bdaab08019ef146aed11430",
+        "size": 15116
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_38.png",
+        "sha": "2ab4140ffe5f6542fee95931b56df54e19671a34",
+        "size": 13748
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 39,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_39.jpg",
+        "sha": "db7cf3e17324f6a48ce564d2d6a0ea4076e37d3e",
+        "size": 15094
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_39.png",
+        "sha": "a156f3f2ac1744715494fdd7629abcf0de230cbd",
+        "size": 13825
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 40,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_40.jpg",
+        "sha": "3e688c0654eaf94ffa1275f6098a5d1040accab2",
+        "size": 15249
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_40.png",
+        "sha": "02cd16ca1f02d3d60946f396bc7685314f5cad3d",
+        "size": 13905
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 41,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_41.jpg",
+        "sha": "88536be1fb13adcceaf6e5b835ddb1df478bd221",
+        "size": 15296
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_41.png",
+        "sha": "d0a64f5e1f11a263f7bc96fe148787242354ed53",
+        "size": 13919
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 42,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_42.jpg",
+        "sha": "507903003dd0a8b9b9671d65109a1db69b608f8c",
+        "size": 15350
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_42.png",
+        "sha": "d142a80b2922e4c474ecc433d87f4bbe761efdc5",
+        "size": 13925
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 43,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_43.jpg",
+        "sha": "3a4d4be7f48daf65ddd5f509700ed3edfab8a96a",
+        "size": 15554
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_43.png",
+        "sha": "9825c29d1f1d5b26a8f07a4d0f69fa111217c38d",
+        "size": 14076
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 44,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_44.jpg",
+        "sha": "b1942863a0df123c3c35c5dcb25fdaca34855269",
+        "size": 15696
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_44.png",
+        "sha": "ae49f081c4edede19beef10b26ad8206278d3ee0",
+        "size": 13992
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 45,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_45.jpg",
+        "sha": "5b5aeb23c0e8145f457809173fa0279aea1fd30c",
+        "size": 15794
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_45.png",
+        "sha": "639397bd51236d97a006b4f250c9319b40100ee7",
+        "size": 14081
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 46,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_46.jpg",
+        "sha": "7b68774e4cafbf1f1f4eb069c74d7f768c38a534",
+        "size": 15681
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_46.png",
+        "sha": "9f7c3500d811fce2aec7dc2cbca773a51a4c8812",
+        "size": 13900
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 47,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_47.jpg",
+        "sha": "f868cd436c7bf8f84f683928d2d3c36c83c64acf",
+        "size": 15779
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_47.png",
+        "sha": "397f180235e55ca12c89c6d2c9322a59737d1600",
+        "size": 13826
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 48,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_48.jpg",
+        "sha": "37fd065d5d603fa6e097bf3928ee7e03dd776cfe",
+        "size": 15942
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_48.png",
+        "sha": "ac382e4e5b365262312986494307ab340eaa72d2",
+        "size": 13712
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 49,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_49.jpg",
+        "sha": "38d58fa328a13d29d2b1f8829702e777193a7e86",
+        "size": 16355
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_49.png",
+        "sha": "4460cfbae79824cc249b0b412710ef10b368ab86",
+        "size": 11651
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 50,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_50.jpg",
+        "sha": "df9964fa2d3df99849457a18334343c6f626a5b5",
+        "size": 15794
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_50.png",
+        "sha": "8a3a98d210975235ae4478941c72297cdb8e4be7",
+        "size": 13376
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 51,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_51.jpg",
+        "sha": "0ef197c7ef6df7a69fd2591e4e1f3b0dd3e88c79",
+        "size": 15607
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_51.png",
+        "sha": "07b6e79e1ec0123d809f371846fa48b22d057693",
+        "size": 13580
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 52,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_52.jpg",
+        "sha": "2a3dbe7207768bf80366b272f03023fde78479f2",
+        "size": 15737
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_52.png",
+        "sha": "584a28f2182b11c21c990448df99f39d00d43036",
+        "size": 13621
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 53,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_53.jpg",
+        "sha": "d8d748c3c7c22e43129b6b58128de91c8967bbe9",
+        "size": 15812
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_53.png",
+        "sha": "7caed52ae147442eea58b96c0fa9dbe37da4d35a",
+        "size": 13703
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 54,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_54.jpg",
+        "sha": "59e3c310df587dc2f2954560580a9934e71a0090",
+        "size": 15895
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_54.png",
+        "sha": "d49179f5b7e651c020caaf7ece5f07d7e48e92ec",
+        "size": 13712
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 55,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_55.jpg",
+        "sha": "1b6f413c47f631b59d0560e1140bb448a7a10280",
+        "size": 15776
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_55.png",
+        "sha": "f80760399391efded8a2da1e5369d99b149f65c6",
+        "size": 13772
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 56,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_56.jpg",
+        "sha": "d72aa3e41efa144b951faeaf52f563cb12c3084f",
+        "size": 15744
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_56.png",
+        "sha": "d8e173bd0f48f7c904255f4666df1aea18b1fefc",
+        "size": 13876
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 57,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_57.jpg",
+        "sha": "470dfe30ba7f2115e09c53f45a2250400e4595af",
+        "size": 15652
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_57.png",
+        "sha": "ab0b6f941d8a4ff256ffd2de10c1788f261172f6",
+        "size": 13826
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 58,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_58.jpg",
+        "sha": "682f2a0649346746b2138a24cb7ec86083a2f22d",
+        "size": 15614
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_58.png",
+        "sha": "02dcb5e0e12b5b9dea06721cb3a3b015d1d1c182",
+        "size": 13918
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 59,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_59.jpg",
+        "sha": "9d0fa060e063c36818a71f8d570faf495da75f7d",
+        "size": 15634
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_59.png",
+        "sha": "e6104d009cfd07b03f8b5598377fbe1b39a613ae",
+        "size": 13932
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 60,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_60.jpg",
+        "sha": "91792b27c775199e781ef949642eacc9c58a05db",
+        "size": 15702
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_60.png",
+        "sha": "02b25e50dac827ed8c45319e74dc589cc61868bb",
+        "size": 13857
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 61,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_61.jpg",
+        "sha": "0f11bae86229e12dcd402bae701e672c7a184f16",
+        "size": 15664
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_61.png",
+        "sha": "825c50a67ee7803dcfb4938f59ddbdd4f47ef8af",
+        "size": 13965
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 62,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_62.jpg",
+        "sha": "cac678ef6816691e5a271e7dd5d6cf03e166ecea",
+        "size": 15728
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_62.png",
+        "sha": "b000cac0330ea06557fd05072f0b9b7f7e82e1b8",
+        "size": 14014
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 63,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_63.jpg",
+        "sha": "05224dd71e9fcffc128da152d52daf6c09f21de1",
+        "size": 15759
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_63.png",
+        "sha": "fffdd86bf7191feb39cf62d26850b2c3a1083c60",
+        "size": 13968
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 64,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_64.jpg",
+        "sha": "8c4e434c1825064434027ecb94b572459d8f9350",
+        "size": 15771
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_64.png",
+        "sha": "71e9df745be3b87b98dc509b0681661ad424f72c",
+        "size": 13906
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 65,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_65.jpg",
+        "sha": "f2ffd9a4c298a656859ebc82aadad476147bd855",
+        "size": 15828
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_65.png",
+        "sha": "74f36e71682941aec6411e6ee28af7f40492d21c",
+        "size": 14023
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 66,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_66.jpg",
+        "sha": "9bae392eea5a6df696da662b13e62283bdb6a61d",
+        "size": 15890
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_66.png",
+        "sha": "e79f078ba77e5030718135778dd214f3871b3e3d",
+        "size": 13977
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 67,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_67.jpg",
+        "sha": "7911b6244e3ca8067f2ab8562503121f23f90893",
+        "size": 15907
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_67.png",
+        "sha": "b95adc83b13c8f305d061984f6e02ff36f72c166",
+        "size": 13975
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 68,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_68.jpg",
+        "sha": "365d5521fe9cea0bd4925abc46270b4fa5b493e5",
+        "size": 15923
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_68.png",
+        "sha": "edcce97cc5069f87a23de4416b1ed008e5a2b686",
+        "size": 13984
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 69,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_69.jpg",
+        "sha": "5a433ba361275b35b2b95a75cab3e4f9e078aa06",
+        "size": 15943
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_69.png",
+        "sha": "0693e7e32c720a29e488737a2315c737d39cffea",
+        "size": 13906
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 70,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_70.jpg",
+        "sha": "4e8e069591691340d262759f631309cbedbce646",
+        "size": 16032
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_70.png",
+        "sha": "68e3c7da2c9504a6f58ba0b3630880fcce387ea8",
+        "size": 13794
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 71,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_71.jpg",
+        "sha": "ef7464f61e049f9b98a6b5beeff5a850ee5879e9",
+        "size": 16060
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_71.png",
+        "sha": "0a2281df7fd20c40698d6352dd6c29f1b727cc33",
+        "size": 13824
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 72,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_72.jpg",
+        "sha": "3098b02df5a2aa492db8775ae54ebad69603f942",
+        "size": 16304
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_72.png",
+        "sha": "6086c6e3a28135f42ab925f889d69656d418d036",
+        "size": 13666
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 73,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_73.jpg",
+        "sha": "53dab40fdd8eaac5682e61a3a899415988a952bf",
+        "size": 16726
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_73.png",
+        "sha": "0341930f2f54b9767f92c9a4d453f51b57371936",
+        "size": 11863
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 74,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_74.jpg",
+        "sha": "d38d8dc354dee46704d15594e3c3d8e5f4aa0e98",
+        "size": 16250
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_74.png",
+        "sha": "ecee970107edc468bf8604d18f0368fb125e5f46",
+        "size": 13619
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 75,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_75.jpg",
+        "sha": "c843ba270931877d7057f52abd7f6155b6e41807",
+        "size": 15979
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_75.png",
+        "sha": "7800abd3d162dbd4c4c1e38aa5a5da8c8d114ba2",
+        "size": 13885
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 76,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_76.jpg",
+        "sha": "f2851116abd617564d09e84006b5e9c042b05055",
+        "size": 15997
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_76.png",
+        "sha": "1a64e6bfd05579320d82f975f634a9b73078a880",
+        "size": 14088
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 77,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_77.jpg",
+        "sha": "e1e6eb85309f4ec49f7b0531aebab6f16e946160",
+        "size": 16029
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_77.png",
+        "sha": "efbe34ab4f027876f0e737654c9e30e2e00f3dc6",
+        "size": 14071
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 78,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_78.jpg",
+        "sha": "5b0f3c65e7ed25fb9af87314f5a78de5ca544ed5",
+        "size": 16001
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_78.png",
+        "sha": "2cd23b32fc98aec5847f3f8ca4c9273794849ed6",
+        "size": 14180
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 79,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_79.jpg",
+        "sha": "a1caafc7a33fca4e581b59fc8697a180978eab25",
+        "size": 15988
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_79.png",
+        "sha": "717b365cb369d796dcbb1b4cf664c2d43c856d4d",
+        "size": 14327
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 80,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_80.jpg",
+        "sha": "717e34cd264a75617ac0d0220e9d581f189a39bd",
+        "size": 16077
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_80.png",
+        "sha": "fb02fdbf997c4e4a26aaa566aad295c688a3acd5",
+        "size": 14338
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 81,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_81.jpg",
+        "sha": "011584cd2c900236a4a6cfdaea50c34127896327",
+        "size": 16155
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_81.png",
+        "sha": "372276a7dcd3a534c3529186d4066879a9c5dfef",
+        "size": 14380
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 82,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_82.jpg",
+        "sha": "cc557f9b2ead2f3793a0f26e34f21d093b4368ec",
+        "size": 16197
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_82.png",
+        "sha": "4c977f02c37806f9549ac0231a68415d3bfbee33",
+        "size": 14489
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 83,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_83.jpg",
+        "sha": "86b72aec42bf5ef8960385951af39f461fe128d9",
+        "size": 16225
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_83.png",
+        "sha": "88b402df0373d7cc777b0aa1dcb5610cc5dfa6bd",
+        "size": 14471
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 84,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_84.jpg",
+        "sha": "456326428b4030f71b5e18ea6d3b55ed3028c407",
+        "size": 16103
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_84.png",
+        "sha": "0f36adce460c1e9b3cc8e30bda4ec1108c3d188c",
+        "size": 14563
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 85,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_85.jpg",
+        "sha": "5dd723c6ef7c82184796ff310c153cf47fe0ef41",
+        "size": 16075
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_85.png",
+        "sha": "7d4a6c8b6b71a7a1dd70e8d0dd05956821f9d890",
+        "size": 14551
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 86,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_86.jpg",
+        "sha": "d25ca020303ea395c73128bc4ca310d0393f72b7",
+        "size": 16079
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_86.png",
+        "sha": "4f25f11947aa0acb0d0b376546f834ea473e8384",
+        "size": 14589
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 87,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_87.jpg",
+        "sha": "d49ef44ad411b04bffcad388219ef4253d610827",
+        "size": 16296
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_87.png",
+        "sha": "a9349ace439bcbc023faa2d19814f204dc90aff6",
+        "size": 14491
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 88,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_88.jpg",
+        "sha": "355df8ee8351bfeb0e4683e3c6100329704513a0",
+        "size": 16352
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_88.png",
+        "sha": "0e028c1132ae18b666857e7b41ac701ae1a625a3",
+        "size": 14602
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 89,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_89.jpg",
+        "sha": "bcfef010a34f49bf77c41c9cbf315acc7cfd514d",
+        "size": 16384
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_89.png",
+        "sha": "835de6661a98cbd2dc6abdda207b8d86efcc8f45",
+        "size": 14606
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 90,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_90.jpg",
+        "sha": "8b0a9fa3cd8773a49575fcf8e30229926ef2723a",
+        "size": 16341
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_90.png",
+        "sha": "55bd604b67a872174b1232a3ed79738dd2867239",
+        "size": 14500
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 91,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_91.jpg",
+        "sha": "12fb223c4bca8ce53591641c72052ac978dd10f6",
+        "size": 16384
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_91.png",
+        "sha": "45c6a0b2889e4df7686d387f4744fb3b9650c454",
+        "size": 14563
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 92,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_92.jpg",
+        "sha": "d464d091f5f5d96d939ae5bc8b0a2fca46e962e0",
+        "size": 16483
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_92.png",
+        "sha": "0afd08d50a75abfa9ecb08a8eb4da9a9bcf832c9",
+        "size": 14583
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 93,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_93.jpg",
+        "sha": "3c58670528a278f51aaf82a4237e0ca892c55656",
+        "size": 16570
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_93.png",
+        "sha": "7bf63ff745c214916de82a62de16561068baead2",
+        "size": 14393
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 94,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_94.jpg",
+        "sha": "2106ee112c165c7ce0ebaf5368930cf70ade4ffe",
+        "size": 16648
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_94.png",
+        "sha": "c19a472691d45db01904ec4a14211f096b2756f7",
+        "size": 14419
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 95,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_95.jpg",
+        "sha": "8a7a307819c122a9731c7d9c117c4da2e84c640d",
+        "size": 16731
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_95.png",
+        "sha": "93a2d971d44a6aef951774c493f38a654620faeb",
+        "size": 14398
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 96,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_96.jpg",
+        "sha": "8eb29f342736e3b7ba98c9b903448901bbac1599",
+        "size": 17030
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_96.png",
+        "sha": "44434440671671a660c6a797e923f2e6d4cfc4d5",
+        "size": 14189
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 97,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_97.jpg",
+        "sha": "304a54147679442033bf83c7162ad0ac43fc688f",
+        "size": 17480
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_97.png",
+        "sha": "6373ebb5473dea6d2d8c28d55a89cad15567ada4",
+        "size": 12492
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 98,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_98.jpg",
+        "sha": "66af89c490a0af9e6f9d017f881fb3d251792350",
+        "size": 16983
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_98.png",
+        "sha": "86d8b736ac8119d1df28c4a901bb53504c06f556",
+        "size": 13757
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 99,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_99.jpg",
+        "sha": "504c430bf43915967821c4dd48141d28418195ed",
+        "size": 16773
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_99.png",
+        "sha": "e514969437bf5e31e3200b0fa2bc21c5e7ce823f",
+        "size": 13907
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 100,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_100.jpg",
+        "sha": "1865a6d749c7a226d2a6647cc0d6b021209a2e6b",
+        "size": 16585
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_100.png",
+        "sha": "354a15ab5609300cd776056fcd08af2192b76db4",
+        "size": 14115
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 101,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_101.jpg",
+        "sha": "c435d3b056c2d87bce0160d84264f25141c50054",
+        "size": 16421
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_101.png",
+        "sha": "015e5da1b917edee8ca82d646e9cc3423e6163b7",
+        "size": 14369
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 102,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_102.jpg",
+        "sha": "e126ebf12a28905530257512c489afd0f6d8feb7",
+        "size": 16467
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_102.png",
+        "sha": "f38f22cead2b9863f3f63e85cbd3cf1a9883f87f",
+        "size": 14380
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 103,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_103.jpg",
+        "sha": "faf530ba351d2fd65e91257eecea9eb409985524",
+        "size": 16421
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_103.png",
+        "sha": "29bd364e381c1c1423dbec6507c76077eab08b9e",
+        "size": 14383
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 104,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_104.jpg",
+        "sha": "67b62a39ee1d9bf1c6a4367b34c2014dfe8df889",
+        "size": 16397
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_104.png",
+        "sha": "133f12b30d41e76f60ff19492f926eb1f302f194",
+        "size": 14446
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 105,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_105.jpg",
+        "sha": "b8bb531112eefead7251a17980b787858435a248",
+        "size": 16382
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_105.png",
+        "sha": "a94d872e1fd4198699029b22c770e66c9fb8d7d4",
+        "size": 14424
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 106,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_106.jpg",
+        "sha": "2d413deae13979feebb4b5d43c704200fff30945",
+        "size": 16404
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_106.png",
+        "sha": "3f6dabcb2d68d584417b4b3cd196bff68e70ea48",
+        "size": 14585
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 107,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_107.jpg",
+        "sha": "96056cad36040e121074b68b0e3d850448a60656",
+        "size": 16362
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_107.png",
+        "sha": "e658c4297a65e780129bfe90954b458ccb7cbfb9",
+        "size": 14583
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 108,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_108.jpg",
+        "sha": "26659796ecff50d242e0a733ac0d16fd1060ffb2",
+        "size": 16258
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_108.png",
+        "sha": "1cdfb2245829859f02df1f74c250eadd3a88e6ec",
+        "size": 14564
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 109,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_109.jpg",
+        "sha": "62725767d762869e2f1de0b86645a435376c6cc9",
+        "size": 16238
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_109.png",
+        "sha": "64dbbbcaf94c1bbdfd9bc405d8a8241945c304d9",
+        "size": 14772
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 110,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_110.jpg",
+        "sha": "4f3317f47ec57b027f42b1f130f49e2c1285ec73",
+        "size": 16333
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_110.png",
+        "sha": "c4ededd9b1a25b6b86b2217a1dcaa7ed8fbc02fb",
+        "size": 15045
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 111,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_111.jpg",
+        "sha": "7953a6ffa13b19bf13958fc37a3259e5f5a1b9e4",
+        "size": 16304
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_111.png",
+        "sha": "cf7a74868541d8f0e2ba6f46268a85568049471b",
+        "size": 15105
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 112,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_112.jpg",
+        "sha": "f6065d1b2f01dcd0a131e8e81e37165a20fa12ed",
+        "size": 16409
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_112.png",
+        "sha": "d8124a15121ac5cae5ede9c4426f3a066d3f1fd4",
+        "size": 15175
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 113,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_113.jpg",
+        "sha": "91bd8cfcca7fdd71ad9e62536a67d568c9b834dd",
+        "size": 16510
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_113.png",
+        "sha": "aa28ef9f8fe1a6a887e8b8bf6b2ddc294a5d0f53",
+        "size": 15264
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 114,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_114.jpg",
+        "sha": "bd90ef0f57fae058571b1ea4fb97846ff717d4d8",
+        "size": 16551
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_114.png",
+        "sha": "a0ca768fe720b80609c01f8245011dbea5522d7e",
+        "size": 15285
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 115,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_115.jpg",
+        "sha": "d0a802418ff5ad5cedd63631215cf2ec9aedf182",
+        "size": 16424
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_115.png",
+        "sha": "0e8f54d2db1dcf77749988a52cbacb305c284a3c",
+        "size": 15290
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 116,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_116.jpg",
+        "sha": "9c1c831f3d7dbd9e76ae7f0390e66b37725dbcf5",
+        "size": 16416
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_116.png",
+        "sha": "2095cebcf2e1d45a43ab8a6cb193cc882a7046c3",
+        "size": 15284
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 117,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_117.jpg",
+        "sha": "d4bf81557f6a15d3d5033852ccb9a3058e04f460",
+        "size": 16309
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_117.png",
+        "sha": "437561b1eddc57d9e4c4680e89f9484bca913c94",
+        "size": 15343
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 118,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_118.jpg",
+        "sha": "1e31fabc8756253444e5fd488dade783be43fc62",
+        "size": 16494
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_118.png",
+        "sha": "4859b3919b5e91b738bc946bcb1d4cd5f7780867",
+        "size": 15205
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 119,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_119.jpg",
+        "sha": "72076081de7dd83efdf94b8492f642ead5244bda",
+        "size": 16540
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_119.png",
+        "sha": "fc4652e1da47da5873390d49db715aae8b08f21e",
+        "size": 15131
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 120,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_120.jpg",
+        "sha": "4bf4d223799286b64e8c5e758b1f4ad9002ed0c6",
+        "size": 16658
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_120.png",
+        "sha": "48f984f7891dd6dc77c0628c30342aa2cb4d5cc1",
+        "size": 15078
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 121,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_121.jpg",
+        "sha": "73106b989cc02b47cc711b372a81a1d1ed2bc495",
+        "size": 17896
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_121.png",
+        "sha": "dd91c4de4fb7cb986009ba51d7b869423d1d9bb7",
+        "size": 11344
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 122,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_122.jpg",
+        "sha": "b31a18cc68fe86a2df3e12c6befe496724d33285",
+        "size": 17214
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_122.png",
+        "sha": "a04374f79902a80599638f4dcccc13741727c2ac",
+        "size": 13481
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 123,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_123.jpg",
+        "sha": "00557823955c942aac186142d877675579502936",
+        "size": 17208
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_123.png",
+        "sha": "7d37b0d729ba9531b9d32e5833752e3fc14fb9d7",
+        "size": 13604
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 124,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_124.jpg",
+        "sha": "ea26349eeb3fea326bf4c17363ab3491b966c508",
+        "size": 16926
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_124.png",
+        "sha": "19dac2bbe339fc5e07b6c555aa50788434aab09f",
+        "size": 13851
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 125,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_125.jpg",
+        "sha": "953b7e67bdb3b5a022d98d1f11617fbba6bce2e5",
+        "size": 16740
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_125.png",
+        "sha": "895b8b3bfd9f67b7c8a57dee96ce9aff5f4dbe71",
+        "size": 13926
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 126,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_126.jpg",
+        "sha": "9a1b5e31cb9c771a4df3dbb15849d609319a9ba1",
+        "size": 16769
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_126.png",
+        "sha": "a7d72a40b418be82f9a9e04b41da88fce65da2de",
+        "size": 13942
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 127,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_127.jpg",
+        "sha": "4d79e16f1552baaed7ed4dda719523ca8ff420d8",
+        "size": 16627
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_127.png",
+        "sha": "4d90d02b3adc3ef3996b2961d56e35a3363d8591",
+        "size": 13972
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 128,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_128.jpg",
+        "sha": "65af36cf178d80503b1f35f75e8f6037b381003d",
+        "size": 16450
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_128.png",
+        "sha": "e4718ba5be34e8a8fdd45b121938f7735a61cb4a",
+        "size": 14008
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 129,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_129.jpg",
+        "sha": "ceee2768ccd22718e64dc9810ccb7ad0bf905735",
+        "size": 16337
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_129.png",
+        "sha": "075e377c7ac842c09f32dd0e0dafccc41cf002c5",
+        "size": 13950
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 130,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_130.jpg",
+        "sha": "6e4b842525457504fd2eefdb63cab86c39a4cf16",
+        "size": 16228
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_130.png",
+        "sha": "ee0a0ae984f0c670d163494ec7cd11f66fa73ada",
+        "size": 14014
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 131,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_131.jpg",
+        "sha": "0a5f8ab830412dcf40f9f649a9ce34ddb4716d4d",
+        "size": 16155
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_131.png",
+        "sha": "7f51a01b1b4c4c6f64f398c89601e7f66de2955c",
+        "size": 14039
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 132,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_132.jpg",
+        "sha": "c3b6c000fbe94343eda61a9b4b06752c267d8209",
+        "size": 16072
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_132.png",
+        "sha": "bf3e2ef16b400ffbe905489fe36c200bedc9064f",
+        "size": 13944
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 133,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_133.jpg",
+        "sha": "aafc15b16a655447358b0387c804ca6b06b41531",
+        "size": 15989
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_133.png",
+        "sha": "f674ddae8ea9d3fb12702f8463eacf1cbf5c87b9",
+        "size": 13892
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 134,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_134.jpg",
+        "sha": "a8bf806873b284783c74e29dc8e5336483acb15a",
+        "size": 15883
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_134.png",
+        "sha": "45172e9d34cdfef93712be3c9adf50ccb28079b3",
+        "size": 13917
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 135,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_135.jpg",
+        "sha": "5bcc8028fcff354cedae05b7878aa104ca09ebc9",
+        "size": 15850
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_135.png",
+        "sha": "6ac107529c0b4ee70bab35f9d326005616f64a33",
+        "size": 13820
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 136,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_136.jpg",
+        "sha": "d120c741a6539dcb6ed4a745b53be91e864dd46d",
+        "size": 15764
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_136.png",
+        "sha": "1c573d7d35a6cdc317a720ed28d69589a3dc4fa7",
+        "size": 13877
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 137,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_137.jpg",
+        "sha": "8feb835a618455b9505da0e55fbf07f4ecf25c7e",
+        "size": 15731
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_137.png",
+        "sha": "47059ff7e666dbde2f1f6e967f1db2af2fa5f798",
+        "size": 13755
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 138,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_138.jpg",
+        "sha": "3c88881a3693a4dfdd021e53176ee7be50c3383e",
+        "size": 15651
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_138.png",
+        "sha": "6a74b49d5f74c28007e5deac47b26fa07b5fed02",
+        "size": 13739
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 139,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_139.jpg",
+        "sha": "a04e35d6776a08afebf9cd5ca4ab5127ead4515d",
+        "size": 15617
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_139.png",
+        "sha": "0177841856d0959c97661fa9f5ff5bead5def4db",
+        "size": 13617
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 140,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_140.jpg",
+        "sha": "8b52581e5fb958ef0bb8776150c6b5f545134bde",
+        "size": 15627
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_140.png",
+        "sha": "24e8dc2f82835f5e9bff1dd569a2f389146b7d94",
+        "size": 13537
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 141,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_141.jpg",
+        "sha": "d79743e219bd96fec4f6dd2fe1b499d296c5915c",
+        "size": 15497
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_141.png",
+        "sha": "5aba32718f81cdb641407fc8a595197cf5117d9b",
+        "size": 13578
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 142,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_142.jpg",
+        "sha": "c4203be28c64653eedfdd3fa2bebe15621f8587c",
+        "size": 15519
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_142.png",
+        "sha": "7b6d98babcfc65f1a837d338efe5261a501cea8e",
+        "size": 13459
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 143,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_143.jpg",
+        "sha": "50ba6c8dee6453fa2f466eb593b9ce3d6f0b3049",
+        "size": 15727
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_143.png",
+        "sha": "929de89a4c5aa37af49a72b727d560be87d2735c",
+        "size": 13331
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 144,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_144.jpg",
+        "sha": "1033a7a8d2098d0f88d6fa7a80d226051452fbd3",
+        "size": 15680
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_144.png",
+        "sha": "40c8c97fd183afc18ebbd6cabd37f35df2f9ec01",
+        "size": 13099
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 145,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_145.jpg",
+        "sha": "f7523cb81a86fcacd81304096a06d3eb8d9bcf19",
+        "size": 16010
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_145.png",
+        "sha": "6cf640ee2f4241f930e0a4b7ef4c78ff05d6b31d",
+        "size": 11608
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 146,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_146.jpg",
+        "sha": "7234ede2a93e4108717442d9149d353de03f4af9",
+        "size": 15645
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_146.png",
+        "sha": "35fce5949275e00fde0287ebe7cb4fc301e14bf2",
+        "size": 12748
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 147,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_147.jpg",
+        "sha": "7abcf87db428de48984177469f5df94dceb4bda8",
+        "size": 15392
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_147.png",
+        "sha": "a96c571e30b6968327e728db2a3b3142b418338f",
+        "size": 12922
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 148,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_148.jpg",
+        "sha": "0a4ced03908b99808cde8ecc189e803b1f36c5ee",
+        "size": 15160
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_148.png",
+        "sha": "5b4109de012b0d4283db8597209844c6f11b9156",
+        "size": 12949
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 149,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_149.jpg",
+        "sha": "4eb163b19183913269742567f681aef706d1fdfd",
+        "size": 15025
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_149.png",
+        "sha": "2fc784c7fdd4f6ac68b336d7c0ebfcbe495dc4f4",
+        "size": 12991
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 150,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_150.jpg",
+        "sha": "05b2eb2e3a79d4bd9d4e59837a995293915091d8",
+        "size": 15115
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_150.png",
+        "sha": "20fbcbfae9f81871861ff495fb197d56788c3ab1",
+        "size": 13035
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 151,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_151.jpg",
+        "sha": "f650a98df26442c1f6ca1c9f9b3b403a159342fb",
+        "size": 15055
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_151.png",
+        "sha": "610cddc2d377ba776d0a6f8050c39e6b95bee11a",
+        "size": 13031
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 152,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_152.jpg",
+        "sha": "b80009e947a2bf8589e24303a3524ff2cfd86eca",
+        "size": 14988
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_152.png",
+        "sha": "e6eeaa717ceafe24fb71ea85bcd4d27dfbe8aaee",
+        "size": 12975
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 153,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_153.jpg",
+        "sha": "2e02eaa729fbf6505089409d42bbccf897e48f09",
+        "size": 14904
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_153.png",
+        "sha": "35140c03c0c8c2b149d58e83f373ce10cc04ab92",
+        "size": 12940
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 154,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_154.jpg",
+        "sha": "1b41d6b6277fa2935da9b7ffa9777103cf1ede21",
+        "size": 14774
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_154.png",
+        "sha": "345651fd4f069bdcace31ad6c3d2644e03424802",
+        "size": 12898
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 155,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_155.jpg",
+        "sha": "2958d840155095e2a85a1d49281d8c0d4ab0b76a",
+        "size": 14664
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_155.png",
+        "sha": "0c1801afdf9e102b7cd5b595f9546b06f6387857",
+        "size": 12946
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 156,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_156.jpg",
+        "sha": "9d14388ba56bf5b322e3ac0119e96c87996e1f3e",
+        "size": 14585
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_156.png",
+        "sha": "645b55835d8ffac4a4e0dc5e617d0a360b645b45",
+        "size": 12859
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 157,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_157.jpg",
+        "sha": "f7f6d994963e8c34958d9693127237c2b0b94ec9",
+        "size": 14481
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_157.png",
+        "sha": "6864f8162c602319cbac2506aeed4c487f73cc77",
+        "size": 12747
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 158,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_158.jpg",
+        "sha": "d1ee9c9108136d2999696217b642ed0a94135532",
+        "size": 14316
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_158.png",
+        "sha": "f9ed33e79593eb9ad047ffdfa8322633c21594b5",
+        "size": 12769
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 159,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_159.jpg",
+        "sha": "34a87909db664636c0decd5ca2ebb88087b2f882",
+        "size": 14306
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_159.png",
+        "sha": "f6f2303573f1202623ff5df7248cfa5c7e118565",
+        "size": 12684
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 160,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_160.jpg",
+        "sha": "a02d90db4861aec17fd003e5047f7a2c35c96b57",
+        "size": 14248
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_160.png",
+        "sha": "686f2ec3e77c4a5b1465fa61b32a12927e7be3f1",
+        "size": 12598
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 161,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_161.jpg",
+        "sha": "51add1341f2023d59d965a2d09c27a73f0e2831a",
+        "size": 14194
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_161.png",
+        "sha": "422a9ff2d56cb1f9154db1d6cbb4c3638986e3f4",
+        "size": 12574
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 162,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_162.jpg",
+        "sha": "c12ec3907f824fa044592dcb43b00eeab5377167",
+        "size": 14118
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_162.png",
+        "sha": "8224753976040d3d21b3f2ae6d0140e35aa91b8c",
+        "size": 12491
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 163,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_163.jpg",
+        "sha": "bf8bd823dd86a61e682dc275047c0799f3abf916",
+        "size": 14143
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_163.png",
+        "sha": "76735f09af25268ff2b5e76014eb8e218e931c60",
+        "size": 12402
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 164,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_164.jpg",
+        "sha": "f4efd92ab4584c617b10438bef4fde843cb35112",
+        "size": 14030
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_164.png",
+        "sha": "33e5d3fc0e7d7c8c605852abec7c4928fb0b9b02",
+        "size": 12362
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 165,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_165.jpg",
+        "sha": "29dab5e080b5c5eaabc4f9a1bba635949fcd0584",
+        "size": 14047
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_165.png",
+        "sha": "9fafcc3eb81aeb2a7f1c549de43de898b4f200e3",
+        "size": 12227
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 166,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_166.jpg",
+        "sha": "59b96c2b7662d9d20ba526b621c765767253285f",
+        "size": 14077
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_166.png",
+        "sha": "570577d4b00c88b37c4b1bb43f5a426860ca2936",
+        "size": 12275
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 167,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_167.jpg",
+        "sha": "c9fea9e5e589d3c6ae5579e2637cf46e9c7fefdb",
+        "size": 14236
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_167.png",
+        "sha": "eecde4dc9c26c69b2f429ff082122d382f366ea4",
+        "size": 12088
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 168,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_168.jpg",
+        "sha": "5469f58f2320ec6165dbbc0522d1aabe4023e330",
+        "size": 14334
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_168.png",
+        "sha": "18cfa4c48e5af17f97f148ce51190a8ad4a684de",
+        "size": 11926
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 169,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_169.jpg",
+        "sha": "3db1c62f40a8d401c10862e004422d16988e7d27",
+        "size": 14466
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_169.png",
+        "sha": "c5d7ac5d59499eb32b7d0d2bfb82667b2dac8ff2",
+        "size": 10515
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 170,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_170.jpg",
+        "sha": "74334d768c8196d9b571a680b51919b67f82e99e",
+        "size": 13962
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_170.png",
+        "sha": "83ab6a8d74e39d0afc91d6df56ea0cff45c22744",
+        "size": 11716
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 171,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_171.jpg",
+        "sha": "b2c31cb7426014aae96cc3fdac3f6937a276c6de",
+        "size": 13841
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_171.png",
+        "sha": "272d9084f3cc3686f8d291c1dc2586db77dae0d7",
+        "size": 11808
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 172,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_172.jpg",
+        "sha": "b16c8581e1d33c0d440ca98030674c68a1e9eec8",
+        "size": 13765
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_172.png",
+        "sha": "706d988800cfaeddb3670ab0370e0eeca9bc4392",
+        "size": 11885
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 173,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_173.jpg",
+        "sha": "8d0ff1f8ade35da9ab92142c3fc8a62922cfbc55",
+        "size": 13741
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_173.png",
+        "sha": "912310903bcd7bf809a64d3c44bb64611488a893",
+        "size": 11916
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 174,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_174.jpg",
+        "sha": "2d45b7aad695e4dc55212f9bb9dabebd929fffef",
+        "size": 13695
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_174.png",
+        "sha": "9ac0cc494ee3956eca103f9b754d672c9c9a9209",
+        "size": 11991
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 175,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_175.jpg",
+        "sha": "df54c4e309b0ffd83f738b798e3c39dda76db5de",
+        "size": 13648
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_175.png",
+        "sha": "d5154becfc4b9c149bb656fd6a42b2cbc4fba19a",
+        "size": 11947
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 176,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_176.jpg",
+        "sha": "54df7e8846ebe1e7fe0e2930369a0b64c18544f0",
+        "size": 13542
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_176.png",
+        "sha": "853493311f16bcef13b9a60a102e9bd4064d5f3a",
+        "size": 12041
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 177,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_177.jpg",
+        "sha": "ec32db87aa573ca2af0a0ca1e436037b51b68d2f",
+        "size": 13514
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_177.png",
+        "sha": "4711f22e464c54d4f7dfdec6ea5e78f905da3e3f",
+        "size": 12005
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 178,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_178.jpg",
+        "sha": "cca8e5faac620d994341a9bc12e9bafb55828a8d",
+        "size": 13468
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_178.png",
+        "sha": "90513c9e8d117f51c331078137d56e78ed2ba98e",
+        "size": 11980
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 179,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_179.jpg",
+        "sha": "ca1fa660052506cabb835d79c5e4d9a3c894cc10",
+        "size": 13579
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_179.png",
+        "sha": "d3aab5e76689eb85dbc1e0ff43ccf5ce315ed8f8",
+        "size": 12027
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 180,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_180.jpg",
+        "sha": "df4dc09439bdbf996a3fc3fa19cea3b41ec6ca48",
+        "size": 13597
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_180.png",
+        "sha": "83fdcef92d598e5d7fd78cec35d2fa12fc67b852",
+        "size": 11956
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 181,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_181.jpg",
+        "sha": "df9c93e398087d363c98bd9d4df74970fff70175",
+        "size": 13593
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_181.png",
+        "sha": "12932754a6bd99bbc2a7099e966708a9c85ec8e8",
+        "size": 11964
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 182,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_182.jpg",
+        "sha": "0666c1c07b6a2b9dd354f49c815e190846d8de3b",
+        "size": 13554
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_182.png",
+        "sha": "6d1060a8429bbbe71f4ed35464e17fb19e96401f",
+        "size": 11907
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 183,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_183.jpg",
+        "sha": "c28ee182ba015b650baff34a93f4f96efd974d28",
+        "size": 13546
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_183.png",
+        "sha": "675edfaec167b8d443a3672024c55790b6a7ddb1",
+        "size": 12001
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 184,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_184.jpg",
+        "sha": "bf8ccd4503c02bd32a89bea2fc4b4e01c5f093a9",
+        "size": 13517
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_184.png",
+        "sha": "eb4bd49b018703ea2f599602e6fe8414198f8e15",
+        "size": 11998
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 185,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_185.jpg",
+        "sha": "58f4cccc44fe4fa28ae4093dd724ebe6747d7814",
+        "size": 13517
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_185.png",
+        "sha": "a9cc31ae1fe1274af1fb82129f463ec912590316",
+        "size": 12098
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 186,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_186.jpg",
+        "sha": "700607e3646556fd622747f29c424a73b4a35acd",
+        "size": 13416
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_186.png",
+        "sha": "af3d4c7834a46db6bc05abf6629de170dca6411c",
+        "size": 12040
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 187,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_187.jpg",
+        "sha": "3c737f640f7fd379a43a50026332a858e0d8964a",
+        "size": 13396
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_187.png",
+        "sha": "164b63d527baff60b068128f47ea87274cccaaae",
+        "size": 12011
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 188,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_188.jpg",
+        "sha": "fb0fbe9052e2bc4e9078ae94d20f76e0242a57ac",
+        "size": 13356
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_188.png",
+        "sha": "2ef89d1eb62239179f0244710962a5d48b3c76b2",
+        "size": 12041
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 189,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_189.jpg",
+        "sha": "28cfe5b032a043bb7e68a72b27872a2302e5bfed",
+        "size": 13339
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_189.png",
+        "sha": "43f595a3e440bc53699565f5b16d64690a17293c",
+        "size": 11962
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 190,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_190.jpg",
+        "sha": "adbf0ef8c6c8d5172391e00dc1fbd8ef3fcd118d",
+        "size": 13376
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_190.png",
+        "sha": "f0db15e4e35a9f4eb4bd7b7657ba0d76eeedfd92",
+        "size": 12008
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 191,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_191.jpg",
+        "sha": "8930c6d2654aca2e43dba41bd2b2b4c44e321b96",
+        "size": 13447
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_191.png",
+        "sha": "b978dd48e229e55f6c812843c9f441fa3ca34109",
+        "size": 11846
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 192,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_192.jpg",
+        "sha": "c6325692abb80ac90931f623e80d29d35b8c2758",
+        "size": 13558
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_192.png",
+        "sha": "afd16d24b4da0dea602661982c818d33d01b3b09",
+        "size": 11736
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 193,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_193.jpg",
+        "sha": "78b2742eec7d98bd8a976caa0ecf806f77a9cd97",
+        "size": 13767
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_193.png",
+        "sha": "e781dd7eddebe598ce155ac678d303f6ecd15606",
+        "size": 10213
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 194,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_194.jpg",
+        "sha": "286ad820f4eaa22c00a8f20915f0f554eadae5f4",
+        "size": 13728
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_194.png",
+        "sha": "3090c08bcc4be12b70c030329b928804d6d5b992",
+        "size": 11321
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 195,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_195.jpg",
+        "sha": "1433b86f8a81df6ce3b5da0ffc948c59bdc35afa",
+        "size": 13540
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_195.png",
+        "sha": "1a4fe80bab3d0d0503205c963f9387595789d41a",
+        "size": 11464
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 196,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_196.jpg",
+        "sha": "f211420bc1d249786b6bc14ac073172c4b9db5b3",
+        "size": 13586
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_196.png",
+        "sha": "fc18506ece093263d75a08f702d7f88866153a44",
+        "size": 11620
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 197,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_197.jpg",
+        "sha": "90cac2a05b0f6792a9426bf4f5983cd032786712",
+        "size": 13662
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_197.png",
+        "sha": "36a1e97e368a0c565f3144cfbfdcb41f2d70202c",
+        "size": 11670
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 198,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_198.jpg",
+        "sha": "64eea06afc8751a5f633cd91f9f5c284b77b01a8",
+        "size": 13699
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_198.png",
+        "sha": "ca19539c93ec48c5e69fffd1ce4db368e4502352",
+        "size": 11682
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 199,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_199.jpg",
+        "sha": "4fc9d109b6bbe61f7b4be737c76def2c91dd30eb",
+        "size": 13600
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_199.png",
+        "sha": "833843a44dfdfa656c06cd57c53830bfc1588097",
+        "size": 11705
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 200,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_200.jpg",
+        "sha": "d68b58cb15f6a3f10e467c12198161020ce00b01",
+        "size": 13606
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_200.png",
+        "sha": "fbe1b13da49183b705ec762c4ac144e84439aba7",
+        "size": 11824
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 201,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_201.jpg",
+        "sha": "3aaa80c6cedc704e5e5d84c2cdf46522fc434302",
+        "size": 13671
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_201.png",
+        "sha": "bcdbaf07546e47b978980776ddcd07a6fefe777f",
+        "size": 11748
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 202,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_202.jpg",
+        "sha": "a23df0c1f0af06c4ab50cf80e91f3ec7f0c23faf",
+        "size": 13589
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_202.png",
+        "sha": "7d014f96f5f88238d741bbb000cdf321764ad50b",
+        "size": 11767
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 203,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_203.jpg",
+        "sha": "00fc14a8d4d777a0d9a0820a70e3026ff7cc6c3f",
+        "size": 13610
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_203.png",
+        "sha": "9bcf1088ca4f503e65afb97ff0d0c9ae44c27b56",
+        "size": 11819
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 204,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_204.jpg",
+        "sha": "095719a2c5b4e6c0f6298d571f9dd0ad0f36ee88",
+        "size": 13655
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_204.png",
+        "sha": "03b3ab707185b1ee78308caf23003b06dbaf2a90",
+        "size": 11886
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 205,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_205.jpg",
+        "sha": "b4db80fa0191675e09802167f59ba8c56dedacac",
+        "size": 13702
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_205.png",
+        "sha": "e52ed72481f3ec423e9b6c7823c063de33110c25",
+        "size": 11890
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 206,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_206.jpg",
+        "sha": "3a67af32d695c5830ad87b9fc5f49298ba2cae97",
+        "size": 13662
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_206.png",
+        "sha": "4646283a1437a52fbe24ce6c6d87e03a62641dbf",
+        "size": 11882
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 207,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_207.jpg",
+        "sha": "31005c68d0c4dc93c0742ab9d63499a1fb6e71e9",
+        "size": 13709
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_207.png",
+        "sha": "f542c91fd03577fbb82b8a2243d0a5830f8e6669",
+        "size": 12001
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 208,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_208.jpg",
+        "sha": "3905c3cf6affe92cc378ebfdb03598d6e4d02c7d",
+        "size": 13706
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_208.png",
+        "sha": "f82ec7d656708a4f0e17890ae6c62a73bdf2eb85",
+        "size": 11988
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 209,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_209.jpg",
+        "sha": "32431b11522587135542d583ea989242eb9ac7ca",
+        "size": 13795
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_209.png",
+        "sha": "77072eddbdc6307ff90ae8fa35bac7ab9b69357a",
+        "size": 12060
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 210,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_210.jpg",
+        "sha": "f21c8bc443a56e8e2aabc28569923e08c9340c7e",
+        "size": 13892
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_210.png",
+        "sha": "4df452228c45c8afabe688f238ac21401cb11ac0",
+        "size": 12075
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 211,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_211.jpg",
+        "sha": "01e4593f0a79ae8cf3ee015a51ed55e4bb2bc203",
+        "size": 13913
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_211.png",
+        "sha": "cda555aefdd1dc6628c8b4c016cf73d16a39b4fd",
+        "size": 12008
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 212,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_212.jpg",
+        "sha": "f8c8a92c83e03e91418a71a7a2c3063a40956b5c",
+        "size": 14041
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_212.png",
+        "sha": "9d5f5f0ef87d25e83b9a20b02d7f84b9ae8e2458",
+        "size": 11927
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 213,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_213.jpg",
+        "sha": "4b6c9cb71336b9d534c44ab89003a88654ec90f1",
+        "size": 14039
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_213.png",
+        "sha": "6180fff924ba59a61d6aeee55817dbdda5460f9e",
+        "size": 12014
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 214,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_214.jpg",
+        "sha": "d4deb234e0110aece1800db76ba9b0861a532266",
+        "size": 14030
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_214.png",
+        "sha": "5014bdec05499321e34dca7767999d282c155f7c",
+        "size": 12106
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 215,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_215.jpg",
+        "sha": "363835ff5ce7ddc2ef31049c5c07d0acb99c5dfa",
+        "size": 13981
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_215.png",
+        "sha": "394f6a6338e50fab7392b8430facf8ca677de142",
+        "size": 11944
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 216,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_216.jpg",
+        "sha": "b54cae20c6e77cd869f6f74bd6f33870a534ffe2",
+        "size": 14137
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_216.png",
+        "sha": "d1a7849712b9cb8faa60e5833b121313b4e74e63",
+        "size": 11698
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 217,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_217.jpg",
+        "sha": "db49a71e3ffd8bb1d473c4de7fe2c74df07bfb12",
+        "size": 14142
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_217.png",
+        "sha": "b4de5fce08cbf4949b611da113b50694db4c3772",
+        "size": 9796
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 218,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_218.jpg",
+        "sha": "4242839b8a0d0221a005eaf85f285722c3632bdb",
+        "size": 13753
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_218.png",
+        "sha": "07525a86b610698864e9176ba2d431e8ec5fd352",
+        "size": 10033
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 219,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_219.jpg",
+        "sha": "00609fc257d42e665e2baf06a1a93e76177b57ac",
+        "size": 13842
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_219.png",
+        "sha": "bf3742e14df761ae601dd81040e434464988ad57",
+        "size": 10225
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 220,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_220.jpg",
+        "sha": "da8ab757a52c950772a75b0e30aaedd21029a20f",
+        "size": 13650
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_220.png",
+        "sha": "fa2b103e6cca7b0b7fc8c7ba0ba5866d179ba0a7",
+        "size": 10385
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 221,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_221.jpg",
+        "sha": "a9bfd54d8a12485eea2c6360fb46a0acc44afeb7",
+        "size": 13802
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_221.png",
+        "sha": "440732868b596574639cea8b952bed0c23eaaf9e",
+        "size": 10464
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 222,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_222.jpg",
+        "sha": "d8bee6bb086e80f536489cd4b3e8ffc7dbbcc6db",
+        "size": 13749
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_222.png",
+        "sha": "cc62f583cb1d8a71b530588d2fa689cd5cc01087",
+        "size": 10474
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 223,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_223.jpg",
+        "sha": "3ca1e45dd685c3636fe542e5a610017609cb0686",
+        "size": 13757
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_223.png",
+        "sha": "fc57fe03c3db2837bebc3e6d744af7fba7fc17d4",
+        "size": 10543
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 224,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_224.jpg",
+        "sha": "d0938492eb441713642966292c056be1d325535e",
+        "size": 13700
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_224.png",
+        "sha": "fedc81636baaf617933dd3ea5608e97846b97110",
+        "size": 10577
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 225,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_225.jpg",
+        "sha": "81a812d34053d2d95e446ce325e5f7cc6c8041d6",
+        "size": 13735
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_225.png",
+        "sha": "0223d3dc59b7c8140e88aab61f5f9f73eda1ae1f",
+        "size": 10723
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 226,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_226.jpg",
+        "sha": "3c2e320bb35b824f23ba516b513c075fb2e1a654",
+        "size": 13901
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_226.png",
+        "sha": "4722cbc2e9a43616c42b6066a1e5c8137b50028f",
+        "size": 10843
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 227,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_227.jpg",
+        "sha": "eedf90eeb76388a226860cfca389e7d1f034797e",
+        "size": 13971
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_227.png",
+        "sha": "c7e3c4924eaaaa30dc4dbbabe98e6a6b6e3338e7",
+        "size": 10905
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 228,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_228.jpg",
+        "sha": "858a38a75a116ad5292cc46cd8bec7e590cc727d",
+        "size": 13928
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_228.png",
+        "sha": "a80c9069f9ef99286e78688447106ac6443eb253",
+        "size": 10911
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 229,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_229.jpg",
+        "sha": "102cc1fd49ed07efdb84827bfa3188da5eefbfd5",
+        "size": 13956
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_229.png",
+        "sha": "1686fefc216877d46f17235cbb0335e76a08be9c",
+        "size": 10885
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 230,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_230.jpg",
+        "sha": "0623d3ba7b934e530e8b9d13ab2028f1bd6e49da",
+        "size": 13918
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_230.png",
+        "sha": "214bb174573a7029e40a40a99201aa3c6ca143a6",
+        "size": 11190
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 231,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_231.jpg",
+        "sha": "ea5f344bccb6e1ff197244af3fff6894e43ae1b5",
+        "size": 13939
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_231.png",
+        "sha": "29a01f9c57ee2e0f0d5ae0870df976f24493dbad",
+        "size": 11303
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 232,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_232.jpg",
+        "sha": "7ac6022f33154f5f9d2038ddf91fe0c60bb0b0ec",
+        "size": 14015
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_232.png",
+        "sha": "890939f26f39510d20155da2a5fa1a61f3070eac",
+        "size": 11357
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 233,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_233.jpg",
+        "sha": "98e70d9518db0578e05224eec542730e21e1d6b8",
+        "size": 14163
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_233.png",
+        "sha": "0bed1ed6a659da85b56d24b7a220386fd235d05c",
+        "size": 11644
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 234,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_234.jpg",
+        "sha": "48cfe79d5242c9f5ddc2fee0999bed5fa3657c50",
+        "size": 14221
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_234.png",
+        "sha": "b36557da216ec4f2f6773641c61a042b88303041",
+        "size": 11634
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 235,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_235.jpg",
+        "sha": "1663f43cceead59ab3a1672876f5594e28bb3d95",
+        "size": 14320
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_235.png",
+        "sha": "5a21f8b2ca7b71a9805ed2a8b47c42e0a5ffaeba",
+        "size": 11627
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 236,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_236.jpg",
+        "sha": "207b42b683e8ff4f0ea2b2484d1214afcd1d9283",
+        "size": 14323
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_236.png",
+        "sha": "369159036c423008dd201d6182b6a9bc64f9c578",
+        "size": 11653
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 237,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_237.jpg",
+        "sha": "f54866b983cb06fa2a515cea3054d0d702e17282",
+        "size": 14350
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_237.png",
+        "sha": "2538c0c62e348fb272ff73316344fbdaaf4d32e5",
+        "size": 11610
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 238,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_238.jpg",
+        "sha": "4b6219ad3708966615a6d61eaa267344492d181c",
+        "size": 14211
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_238.png",
+        "sha": "a78c1d14cb9c36ab1232c16a19f0a768da201bd7",
+        "size": 11533
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 239,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_239.jpg",
+        "sha": "f6010558e1469f38a40ef0515de189c457b665e0",
+        "size": 14503
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_239.png",
+        "sha": "a9e34db66c7202d356887459983fc514b1ebf5b4",
+        "size": 11378
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 240,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_240.jpg",
+        "sha": "06fd5684c0c1178cf9c4521eb4c240ba469ea469",
+        "size": 14602
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_240.png",
+        "sha": "3985d9fa1341ed9c21f88f779332468fbd6374aa",
+        "size": 11259
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 241,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_241.jpg",
+        "sha": "2ec8f928b875e6337ba1a23e6e4360ced28238ba",
+        "size": 15640
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_241.png",
+        "sha": "13797be8a5922dcd7815a3a493bda3b7326e02bb",
+        "size": 10530
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 242,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_242.jpg",
+        "sha": "fc355bdd77547b187c626bd1c8724231e2d6d250",
+        "size": 14696
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_242.png",
+        "sha": "b8ad344d19f176d408d65e5ac511b4bec8914a43",
+        "size": 11296
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 243,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_243.jpg",
+        "sha": "704a4fb7c19931ec7a63765e22fd286647394497",
+        "size": 14443
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_243.png",
+        "sha": "93b7417c6a83c9f4cb2e600b61d96f7aa50bee68",
+        "size": 11494
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 244,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_244.jpg",
+        "sha": "fb3b16917420e6c1f6a5394cf4eb02336eb8f42d",
+        "size": 14483
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_244.png",
+        "sha": "34105843cd4d209c7e8dc58589906b2e45937af5",
+        "size": 11516
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 245,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_245.jpg",
+        "sha": "56b218bd7d4dabc82a2e45dc9e103711a85238ec",
+        "size": 14465
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_245.png",
+        "sha": "358101c81d7608286b03df2e1bb9c8bc6bac6626",
+        "size": 11701
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 246,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_246.jpg",
+        "sha": "333c8e3b62575848845ce64d1c25517a3b16750d",
+        "size": 14386
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_246.png",
+        "sha": "a928bebe192637f908579ba92c5a769944c6a20a",
+        "size": 11760
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 247,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_247.jpg",
+        "sha": "b21ccac67da8bc204dab0ea048e1ab8fdb1ffaf9",
+        "size": 14431
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_247.png",
+        "sha": "d95da79e1359e698ef9268599070a6628219e92c",
+        "size": 11835
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 248,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_248.jpg",
+        "sha": "f4d48df5823a57d8e9f0a62aca053c8150128578",
+        "size": 14460
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_248.png",
+        "sha": "2e32c700a36055ffc636c11d2395a0500a098397",
+        "size": 11832
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 249,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_249.jpg",
+        "sha": "6e69f0845424ce55f22c6623856fb0293e19f68c",
+        "size": 14325
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_249.png",
+        "sha": "28a792d66d263678f2e9626f094c398513ec78b3",
+        "size": 11727
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 250,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_250.jpg",
+        "sha": "a2f18cf6272b872d8cbbed452a08f8eafcd99de9",
+        "size": 14121
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_250.png",
+        "sha": "1de9f67f60193c317384656a6a0a08edf8881d3a",
+        "size": 11658
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 251,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_251.jpg",
+        "sha": "d7fd38698499b772d8f0d426f4d36b9d4dc64b99",
+        "size": 14067
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_251.png",
+        "sha": "5add72bcaf0f736f2254e764c12bc67250bd92f1",
+        "size": 11469
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 252,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_252.jpg",
+        "sha": "85918e36fc60dc8068bfc8274a3294f15a34bfdc",
+        "size": 14035
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_252.png",
+        "sha": "594f0524de82e92fdca0779a699dd34f006d1737",
+        "size": 11387
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 253,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_253.jpg",
+        "sha": "5ebcf285123143d84a7778cdbc85a19ac4957604",
+        "size": 13906
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_253.png",
+        "sha": "51f6904ec86e6d737c33e0d1a23d2f9b3334156b",
+        "size": 11101
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 254,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_254.jpg",
+        "sha": "e325c254591edda8e3fa5de55a1ead428221c230",
+        "size": 14011
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_254.png",
+        "sha": "4a377348056b700d5478d804cabee31b743c9f07",
+        "size": 11203
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 255,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_255.jpg",
+        "sha": "205cb503df03c17390ea00b97c27378b31fbfa2e",
+        "size": 13951
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_255.png",
+        "sha": "fc0bfb761cc409722fff1ae90277a32afad1f0d0",
+        "size": 11088
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 256,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_256.jpg",
+        "sha": "1fe9f405c99aba68c2e3b8a3867ca706829693c3",
+        "size": 14000
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_256.png",
+        "sha": "00c116e4bb6e0e15c5634d18500d012de38bcec0",
+        "size": 11032
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 257,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_257.jpg",
+        "sha": "d90e4811adb7a679c5efa547025dcfe5259cf65c",
+        "size": 13957
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_257.png",
+        "sha": "b9a794e7a800be0a26132491f77c0732af791016",
+        "size": 11042
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 258,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_258.jpg",
+        "sha": "6c301e6c74512fdf31141f78e10be063070e2cb6",
+        "size": 13791
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_258.png",
+        "sha": "ea9d3193e90f316063bc04668e64ef84b090f2f9",
+        "size": 10891
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 259,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_259.jpg",
+        "sha": "8226843ac139ae7131eea5eb68911baa9beeae66",
+        "size": 13621
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_259.png",
+        "sha": "8ed9811118f0ed9cdd91d6f6136b95f26acaf288",
+        "size": 10835
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 260,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_260.jpg",
+        "sha": "2971f929194c207eb2889ee8cd93d364f0a7a052",
+        "size": 13577
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_260.png",
+        "sha": "6feb8d64746943e79aa26d92af995117e0554d7c",
+        "size": 10850
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 261,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_261.jpg",
+        "sha": "61043a243adf4587eddf85953dd3287df0aec490",
+        "size": 13533
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_261.png",
+        "sha": "fdc33733cd87e1c2d78944a4749d7f403a29e03b",
+        "size": 10670
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 262,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_262.jpg",
+        "sha": "d5ef2c9ce56519edf9316a47a2c94b77f318ec23",
+        "size": 13378
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_262.png",
+        "sha": "640b366bd27251041543af6c446016c915d44d48",
+        "size": 10549
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 263,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_263.jpg",
+        "sha": "ae538c5c14b71d56c8119de1baaa1048e2ccdc43",
+        "size": 13316
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_263.png",
+        "sha": "e6612ce9e4d0f907965368ce30adb956f095525d",
+        "size": 10471
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 264,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_264.jpg",
+        "sha": "3b84b432b47fa01872dd3338b1fc63667080fc23",
+        "size": 13434
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_264.png",
+        "sha": "f9565c87e38f9d4802698b360d3cc5e5102c6eca",
+        "size": 10233
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 265,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_265.jpg",
+        "sha": "2774be39c9b002afdc74ac77b8937660725ec949",
+        "size": 14064
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_265.png",
+        "sha": "722b1ae6d9d28c04c38526e82147740b27006603",
+        "size": 9902
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 266,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_266.jpg",
+        "sha": "90ad76b5fe69ca941108f43330997f0455aec11b",
+        "size": 13889
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_266.png",
+        "sha": "944477f58011218d55e9ce1bbf81f972cbfad8a4",
+        "size": 11349
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 267,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_267.jpg",
+        "sha": "5a8c8fa6ee8d5f3b03953a17873e75a2998f129e",
+        "size": 13735
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_267.png",
+        "sha": "e58c5cfa9a94a3371b175d10a27f4905b2ffe172",
+        "size": 11575
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 268,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_268.jpg",
+        "sha": "6e8d3d3ee091a2d4d4d1a99a55cbd8e27e255cb9",
+        "size": 14029
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_268.png",
+        "sha": "3a34dffb9ac4d7ba04c749032e3d05dfd396692c",
+        "size": 11621
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 269,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_269.jpg",
+        "sha": "4fe268a4968856fba38b124f6e878196201b2f74",
+        "size": 14105
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_269.png",
+        "sha": "03953ed83c0021446b3686df4f3bc51fb58d3830",
+        "size": 11775
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 270,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_270.jpg",
+        "sha": "7f5c8f3f45385044477c14b0db185aacef200812",
+        "size": 14107
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_270.png",
+        "sha": "0e8e93f23f207a21caad91093789d582227618d4",
+        "size": 11795
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 271,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_271.jpg",
+        "sha": "f471d1ce17e3272bc241ac8ab1cf43e0d04e06a6",
+        "size": 14065
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_271.png",
+        "sha": "38a2764b002afbe5c7d10d727115c107339e428a",
+        "size": 11780
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 272,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_272.jpg",
+        "sha": "0d604e0c92034556dea6f83a07bc12d538992a61",
+        "size": 13999
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_272.png",
+        "sha": "4ccd7fa2cd43433998f254065fc1fd9b20506501",
+        "size": 11909
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 273,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_273.jpg",
+        "sha": "af7de45515841fad533185eb3216de09c220c021",
+        "size": 13856
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_273.png",
+        "sha": "4f97da402de241f6392c9268fd8bd67fba7acc07",
+        "size": 11878
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 274,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_274.jpg",
+        "sha": "d9015031de639886382542fe5cef9fb434fdf00c",
+        "size": 13855
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_274.png",
+        "sha": "909bec937d73fe90244a56eb6933afe66ac35788",
+        "size": 11862
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 275,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_275.jpg",
+        "sha": "4719073e29a96fc36d27dc89cc85e5e5df20906a",
+        "size": 13817
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_275.png",
+        "sha": "fe30dbd016f2fb5d7e46e3c79f581d119ad3988f",
+        "size": 11976
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 276,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_276.jpg",
+        "sha": "5a77aab042defb70dfd7b4a16e9255bcdd39cb5a",
+        "size": 13769
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_276.png",
+        "sha": "a46f37e5da584df0891359b350ccb36e3ee73249",
+        "size": 11899
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 277,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_277.jpg",
+        "sha": "77e96b30a1fcc406ba769fd592dfdfa05471a857",
+        "size": 13710
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_277.png",
+        "sha": "755ff2005eef1f1557fd243f90b4d8b397e75ed5",
+        "size": 11930
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 278,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_278.jpg",
+        "sha": "8c88624fda637864a0260676f085d26acccefa10",
+        "size": 13873
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_278.png",
+        "sha": "1be2a79a0941ea3bd95d25383056091e6ea92145",
+        "size": 11951
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 279,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_279.jpg",
+        "sha": "d339cb1ea0e6328cdad12740363d4feaa5fb4b8f",
+        "size": 13997
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_279.png",
+        "sha": "6872f4578185ddb4ee1081243d9cbfdd672e0787",
+        "size": 11930
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 280,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_280.jpg",
+        "sha": "838fba87b878f6a36fd77d96fd9c003557019252",
+        "size": 14048
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_280.png",
+        "sha": "54f27205bfd0762c7baf46bcc3c2ccfbab5db0d4",
+        "size": 11925
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 281,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_281.jpg",
+        "sha": "582793166aeac20d5298872336748ad3250e9c6f",
+        "size": 13996
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_281.png",
+        "sha": "0b2ba50d93d73d85669b72fcc8c7c67b4bdb858b",
+        "size": 11931
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 282,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_282.jpg",
+        "sha": "4fc7407089b8730c69445715667ebf093da4e384",
+        "size": 13870
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_282.png",
+        "sha": "831d387de4600acbd089143fafa4f715950733a7",
+        "size": 11953
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 283,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_283.jpg",
+        "sha": "02ef8229460662c40b17f78dcbf62524f0049823",
+        "size": 13731
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_283.png",
+        "sha": "df48b435757544704e80bb47a57d26241615c592",
+        "size": 11830
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 284,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_284.jpg",
+        "sha": "e916af73a1ac01d1fd3a4b3ff914961b210f6e2a",
+        "size": 13767
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_284.png",
+        "sha": "a63ee305368a3c30008a8e85e6d78dab39ef4d2d",
+        "size": 11672
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 285,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_285.jpg",
+        "sha": "f29f595e32b3d869513fa99b024bc8c48288ac0e",
+        "size": 13709
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_285.png",
+        "sha": "3baf2d41e2285ca655e4b1abcfa74832d948d676",
+        "size": 11688
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 286,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_286.jpg",
+        "sha": "b8f05a7d41f5fd1ce5a17f70868a1bc3a0e9ff74",
+        "size": 13658
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_286.png",
+        "sha": "6a1271f7ddce0966fbaf92b5387d535ed592fd61",
+        "size": 11663
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 287,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_287.jpg",
+        "sha": "d629034009e6de00dd43ae74276cb5745565afbb",
+        "size": 13567
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_287.png",
+        "sha": "48be2a0f1f7c655deb37e7a31463b321fd2c877c",
+        "size": 11565
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 288,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_288.jpg",
+        "sha": "394496612fe0379e1454a2af96ef8f2a7a0d4345",
+        "size": 13801
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_288.png",
+        "sha": "89e1c347ea38baa536f1b2e94f0a7c793a84e895",
+        "size": 11393
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 289,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_289.jpg",
+        "sha": "5db0e6da77358d42a3a6fdf0ae845455e364d8ef",
+        "size": 14256
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_289.png",
+        "sha": "f9657d659d1cc14032b5367fec742c82b2c1ad86",
+        "size": 10209
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 290,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_290.jpg",
+        "sha": "700038a8c9ce9f0ad85955ce9dedd94de93ede4f",
+        "size": 14217
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_290.png",
+        "sha": "e1888cfc7eae2c9568352d18ef7d8485574c01b8",
+        "size": 12077
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 291,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_291.jpg",
+        "sha": "ddbe96be774c507c2a2a3069b55e699650e22ced",
+        "size": 14181
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_291.png",
+        "sha": "be019ce3cc561536693456b2c29ec4404b191ce2",
+        "size": 12424
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 292,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_292.jpg",
+        "sha": "06f442dabcedef15d8be85b0b6ffab4712943df4",
+        "size": 14336
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_292.png",
+        "sha": "c11e9ef9715e28d7327908d367815be4faa59968",
+        "size": 12386
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 293,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_293.jpg",
+        "sha": "4b06aec23b0b9cf42c5c60a3508a08ff8d9e9deb",
+        "size": 14331
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_293.png",
+        "sha": "f9da7f63fc3683d2694c426a924c554774a30d91",
+        "size": 12523
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 294,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_294.jpg",
+        "sha": "63f1ecb1d20c7ffb77e05249cbab087986d5c08d",
+        "size": 14489
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_294.png",
+        "sha": "d78a1dcbce307fe509defe986bae62674000776b",
+        "size": 12525
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 295,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_295.jpg",
+        "sha": "dfcff38f189bf8d6608d17181995ba49f84ebc36",
+        "size": 14411
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_295.png",
+        "sha": "3191178f64b6a952e4f0e9dbbea88018aeaace1f",
+        "size": 12607
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 296,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_296.jpg",
+        "sha": "601418f2d7885cd925a69a546523463a4b12436a",
+        "size": 14363
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_296.png",
+        "sha": "74a3d9e744d370ec263c754180687fe8c1d97c77",
+        "size": 12593
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 297,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_297.jpg",
+        "sha": "bd33371df2422cd1217419360efdedf96093bbdf",
+        "size": 14414
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_297.png",
+        "sha": "a2c16870ea548df187a3364b297310ee19422a0f",
+        "size": 12674
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 298,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_298.jpg",
+        "sha": "55b17afbf986b0a4304844f571c7d8b525c4df83",
+        "size": 14324
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_298.png",
+        "sha": "a75b01760b8081f0f4fa8b5530f49d110f7a3a8d",
+        "size": 12674
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 299,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_299.jpg",
+        "sha": "78357542bfdb83fc091497b29778e0ddf99bf8ce",
+        "size": 14334
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_299.png",
+        "sha": "4cfdfcc31a4f793eb6f3309224fc0e799b6fdad6",
+        "size": 12609
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 300,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_300.jpg",
+        "sha": "1f381a1c9617bb78881fbf2d327e1ff654a31081",
+        "size": 14396
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_300.png",
+        "sha": "16c602cb20cd4986d466fd28a936719d3e0db1ee",
+        "size": 12559
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 301,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_301.jpg",
+        "sha": "11cc58b6e29e384c42d87e337f322028f4e8875e",
+        "size": 14356
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_301.png",
+        "sha": "695c7d651023d2648569e8f69f7cdc3a293685d7",
+        "size": 12544
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 302,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_302.jpg",
+        "sha": "327056753bdb9282a3a484d06744414535ceb0bc",
+        "size": 14372
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_302.png",
+        "sha": "eba2bdda9919e9acad3f2d53493ec34e48cad1ec",
+        "size": 12526
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 303,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_303.jpg",
+        "sha": "53d82d080c7014be7350458f72a5ecd3b8888a32",
+        "size": 14411
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_303.png",
+        "sha": "3cc1fcd8a4868085d37c1a89a765a60963fae6ec",
+        "size": 12504
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 304,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_304.jpg",
+        "sha": "88324aa60d5b53bead7e3dd3646c2964538c5886",
+        "size": 14415
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_304.png",
+        "sha": "4d8edb24924abdde1664b9bb6c2827f961f133c5",
+        "size": 12361
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 305,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_305.jpg",
+        "sha": "43919d64c484397572e5b8e7c665241b310a11ed",
+        "size": 14335
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_305.png",
+        "sha": "e635168db95915005ee7cf856cc7ec3a1bb606a4",
+        "size": 12394
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 306,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_306.jpg",
+        "sha": "d2ee6be6cc792a1010149538f6c5ae3ecdfefa1c",
+        "size": 14292
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_306.png",
+        "sha": "74bc3b6adb7929f89f7c50c846da9d4f8ddc9220",
+        "size": 12344
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 307,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_307.jpg",
+        "sha": "93ca2d7a3591416d8eee02fcbf8ac4cbd3e429c1",
+        "size": 14244
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_307.png",
+        "sha": "3cbe8d4458113ecd29f7bdd5547ee2257523ac3c",
+        "size": 12277
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 308,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_308.jpg",
+        "sha": "d0ebb681eb661c04e900209ea19bc64d66c129e1",
+        "size": 14309
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_308.png",
+        "sha": "d88ba9e3543a95f98f82e7c8fdb1ce10949ee5ef",
+        "size": 12142
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 309,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_309.jpg",
+        "sha": "2f66a5d143fdd634086db27727ee5bcf28e65561",
+        "size": 14203
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_309.png",
+        "sha": "0252bdd3a679c69b285ec5395c22e13a1187b27e",
+        "size": 12190
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 310,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_310.jpg",
+        "sha": "8180f010058b507cc03b62decc16fc34e5a8afce",
+        "size": 14256
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_310.png",
+        "sha": "cb0d32d81f4fa02dcafbef22fd33c420a0f87bf3",
+        "size": 11991
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 311,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_311.jpg",
+        "sha": "ac14a798a4091abfa2f4b431818e2555bf5b9d35",
+        "size": 14188
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_311.png",
+        "sha": "cf0d378cc190d8531b0784a07fac8210df26f74d",
+        "size": 12007
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 312,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_312.jpg",
+        "sha": "a582cbf12e3f205f0e89f914606bbe83d42fe5a0",
+        "size": 14273
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_312.png",
+        "sha": "6fac5abdd9612a25fa8a67b0edcd5b4c7405d179",
+        "size": 11871
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 313,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_313.jpg",
+        "sha": "9927d95473d83fc6d961c70f61b3e71d0ee8e15e",
+        "size": 14926
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_313.png",
+        "sha": "f97ed598f0ea3de5ea8f98d2a9459b3393a93245",
+        "size": 10548
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 314,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_314.jpg",
+        "sha": "efe6737c1e51a5ebd9f7de8a14d80374fbb6bb10",
+        "size": 14595
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_314.png",
+        "sha": "5ea07717b8a988134b3e941bbb4f35899fce98e4",
+        "size": 12216
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 315,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_315.jpg",
+        "sha": "c4197efb27e4ec150933362170be4f721d6f76bf",
+        "size": 14440
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_315.png",
+        "sha": "b01d2ff1a0ab3dce33146e6a28d01c2ebfc250b0",
+        "size": 12378
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 316,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_316.jpg",
+        "sha": "562822c1e8052274ea4e42e6bd9d0a711fcd12ab",
+        "size": 14222
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_316.png",
+        "sha": "76e6fc015c066ddd1b4a1809e9646905715d1e6b",
+        "size": 12432
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 317,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_317.jpg",
+        "sha": "38dde43369a273ae9c4e49699f4615680de3b8a8",
+        "size": 14250
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_317.png",
+        "sha": "3c775e8e7e5d62ce36fb35beecc4e88dc5653c99",
+        "size": 12499
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 318,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_318.jpg",
+        "sha": "009fc09ba246975cc140ae0c553a99383bc834ef",
+        "size": 14436
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_318.png",
+        "sha": "a891297d227f5f343143a7837466bee12abdc2ea",
+        "size": 12438
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 319,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_319.jpg",
+        "sha": "8dd1717bae98b9c882a0f940dff99d3b389c88b0",
+        "size": 14342
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_319.png",
+        "sha": "44d301c82cb39a48115ad0a0e1c38d888d4d4902",
+        "size": 12583
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 320,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_320.jpg",
+        "sha": "f8bd27c5aeed42295fc75f52454e829130dbf3d2",
+        "size": 14305
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_320.png",
+        "sha": "a5e30a1de93c8348bd97f2006e726c281f3e4f6f",
+        "size": 12408
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 321,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_321.jpg",
+        "sha": "2e4a68cdb3215a32aaeb472d1fd932447b0e8765",
+        "size": 14233
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_321.png",
+        "sha": "e9e844640debd78275a0ae258f90d07af36b4b00",
+        "size": 12487
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 322,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_322.jpg",
+        "sha": "bbc7212ceb86aa911f23a0c8886edbf4e1c7fdf8",
+        "size": 14288
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_322.png",
+        "sha": "ecdf61b6b51ce6824f58103b2cb9774e0784fa35",
+        "size": 12435
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 323,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_323.jpg",
+        "sha": "f6d030535522cc03063a17b188e5f86c3b0e013c",
+        "size": 14224
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_323.png",
+        "sha": "a60e6fc61aca06846f398b7c142f3948eaa3e4db",
+        "size": 12524
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 324,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_324.jpg",
+        "sha": "db0a5c1b181b8f6afcca67cff7e90506935d6b34",
+        "size": 14110
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_324.png",
+        "sha": "701914adcecdfeee5a82f67616ef142492b87dd9",
+        "size": 12513
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 325,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_325.jpg",
+        "sha": "c6876550c0f1e8c443d37638f2cd82d3cee51366",
+        "size": 14063
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_325.png",
+        "sha": "e25b9408f2108597f08f5b5264ccd92e796be7e0",
+        "size": 12473
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 326,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_326.jpg",
+        "sha": "d28cb89887be580808d6aa68f82869827ad73797",
+        "size": 14111
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_326.png",
+        "sha": "4fc254503cab8e7c992bb31a1ccbbe6e0c7bc0b2",
+        "size": 12467
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 327,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_327.jpg",
+        "sha": "756d7599196ccf646a0ae49af1ffaf8f2498fa24",
+        "size": 14210
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_327.png",
+        "sha": "579b4ce7f89789ac0111659c2b09dc29da7c6e83",
+        "size": 12414
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 328,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_328.jpg",
+        "sha": "15f6ca45cbbead2d6aeb6da8c49e7d7308361533",
+        "size": 14260
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_328.png",
+        "sha": "705c4572b00a222160043e48c6fb461cbc5b0642",
+        "size": 12386
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 329,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_329.jpg",
+        "sha": "1e969b1c2cb3809663c9665cc3b577b15754bab5",
+        "size": 14054
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_329.png",
+        "sha": "10fc8c0e9d707bdc4201788259931e8aab6655ae",
+        "size": 12477
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 330,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_330.jpg",
+        "sha": "5e381c3b4b221bebbb88f3f47e7866d0b17f49d5",
+        "size": 14075
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_330.png",
+        "sha": "d48233720571ad40b74e8b7d301b63adaf4257e0",
+        "size": 12373
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 331,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_331.jpg",
+        "sha": "32fb02f612bb4642c7d4d53943aaaa04e941952a",
+        "size": 14037
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_331.png",
+        "sha": "a5df14c3005e5cd7407b1ddb0a7421dbfb0f3c26",
+        "size": 12310
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 332,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_332.jpg",
+        "sha": "6b764f1e1ed9dc96f810cfa39ab0c722bc6a5131",
+        "size": 14127
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_332.png",
+        "sha": "323adc8ba004d6de107bbfbdbb911a5bc3bd60c2",
+        "size": 12287
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 333,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_333.jpg",
+        "sha": "5ff973d88db237756689c42cbd421b23c8aff8d8",
+        "size": 14014
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_333.png",
+        "sha": "f11ff2adca8e72a8bbd1282cb9f76437be699b26",
+        "size": 12279
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 334,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_334.jpg",
+        "sha": "d7821dc3f4c166e440912e0abac4d5fa4a3d3694",
+        "size": 13929
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_334.png",
+        "sha": "1bf591f6633c8531b4123268a7c7352ed4591f73",
+        "size": 12294
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 335,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_335.jpg",
+        "sha": "e661685bc996e3dae1d1384c2fdcf17856bf02cb",
+        "size": 13918
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_335.png",
+        "sha": "453acca4362ab8123bee071816e36f99e9f5e25e",
+        "size": 12185
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 336,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_336.jpg",
+        "sha": "777b54d954568047a1973bf8400b11f4e103ce54",
+        "size": 13981
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_336.png",
+        "sha": "c345abf6641f31ccd0f7da551144b9c103031813",
+        "size": 12052
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 337,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_337.jpg",
+        "sha": "fdb3373d10bd106c33a2e38cb1c8205c65828e53",
+        "size": 14444
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_337.png",
+        "sha": "738964b57b09dd6f97ce85c3812117753679ed2f",
+        "size": 10810
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 338,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_338.jpg",
+        "sha": "41c1095ec7672c55a178799845041d2b46a33a46",
+        "size": 13239
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_338.png",
+        "sha": "e3757e876da8e65e97887138c303e0cee50f0b45",
+        "size": 10921
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 339,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_339.jpg",
+        "sha": "cf0bac6ad8d801d3ca407e7af0f158fbd796a437",
+        "size": 13431
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_339.png",
+        "sha": "50050ba23c1434b1565245ca741474e992821992",
+        "size": 11037
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 340,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_340.jpg",
+        "sha": "5184914dccf384d49797ae908d418a38bf0ed0a4",
+        "size": 13345
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_340.png",
+        "sha": "6b6a198ed17297e94d53b3ea2213c548ce37d6bd",
+        "size": 11070
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 341,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_341.jpg",
+        "sha": "1f388e9eadca2bda292dd169b8e05cfd70ac1754",
+        "size": 13238
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_341.png",
+        "sha": "5842885252097e67977f175f3ce5bff63d0781ea",
+        "size": 11149
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 342,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_342.jpg",
+        "sha": "11cb14c58a2c7741db18edbd7a4699bc96295ae9",
+        "size": 13170
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_342.png",
+        "sha": "6ead366b7f70fae1eed2ed66b7cd930e1f0bea1b",
+        "size": 11160
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 343,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_343.jpg",
+        "sha": "64384133b9768a150e95362e4def34835757bfb9",
+        "size": 13141
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_343.png",
+        "sha": "05842978555060629abfca2e627eb1df13f02200",
+        "size": 11180
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 344,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_344.jpg",
+        "sha": "2ddd45b4f5f6340b72fe8b2c54fa4be8bae76b7f",
+        "size": 13077
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_344.png",
+        "sha": "0ec4ada248dc8ad76008ce24fecee65b2a488bd3",
+        "size": 11257
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 345,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_345.jpg",
+        "sha": "3e8c81c3568fc3a9e1f0acf088937466b7d885b5",
+        "size": 13131
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_345.png",
+        "sha": "188bed2847c5ae6b8f02f4e67bdeb93cf0bf1777",
+        "size": 11268
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 346,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_346.jpg",
+        "sha": "7ab20c379fba580e0fd9c51fb9c89d2c780a5c9d",
+        "size": 13017
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_346.png",
+        "sha": "bb3bba35af17b5aa212271b2bfb0efc2891892cf",
+        "size": 11303
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 347,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_347.jpg",
+        "sha": "f8c125c2257a5df954a7d79dc1339eca3a973385",
+        "size": 12885
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_347.png",
+        "sha": "f460048a0c4f966795195a3ab88fb10518e8bba4",
+        "size": 11269
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 348,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_348.jpg",
+        "sha": "b4bd1bbedb1f549b464fa21bf305543ce1aeee8e",
+        "size": 12855
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_348.png",
+        "sha": "f9305b0e654bb8e8f9c627d99f0f40f1b2c7c386",
+        "size": 11398
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 349,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_349.jpg",
+        "sha": "66e64d1e48cf195ac56138be6c6a82a22f345b7a",
+        "size": 12845
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_349.png",
+        "sha": "3f7e6f189bb67de14da7302d2ed13bbc586dea6c",
+        "size": 11369
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 350,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_350.jpg",
+        "sha": "39109e103b155ad62b601bd80752d63de3afb5e5",
+        "size": 12960
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_350.png",
+        "sha": "fb1105f123610a30ea879e6e4967e0064a9e5e8e",
+        "size": 11675
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 351,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_351.jpg",
+        "sha": "89076f82a066361989c9f9814f32ad8260e5aad1",
+        "size": 13015
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_351.png",
+        "sha": "24989f06bf29b2107acf2aa8e39d2e3353de70ae",
+        "size": 11897
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 352,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_352.jpg",
+        "sha": "d44c0f56b702fcfb9e7368db07fd35b62e3eb294",
+        "size": 13125
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_352.png",
+        "sha": "8035c4a4a2ce09c07eabd3d5ab3dbe1be718dac0",
+        "size": 12018
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 353,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_353.jpg",
+        "sha": "751054ed1642db26e50869b4ba089b78c0b453de",
+        "size": 13275
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_353.png",
+        "sha": "14843bafe2b86ce8496ccea9d58e58e46c262100",
+        "size": 12267
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 354,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_354.jpg",
+        "sha": "d074a7133173d74b6058406fb4d1eba57981e3e8",
+        "size": 13292
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_354.png",
+        "sha": "82ef144e2dbb256bbfb7fc0099c2def54a782698",
+        "size": 12350
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 355,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_355.jpg",
+        "sha": "8f7559a7c3b968484f9f089400e37d5abb27d843",
+        "size": 13278
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_355.png",
+        "sha": "38f78b1f0f5c8fa8e7510ec113512354ec5ee54d",
+        "size": 12358
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 356,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_356.jpg",
+        "sha": "29e70e709ca44e7b1f2c2632983223d242480728",
+        "size": 13342
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_356.png",
+        "sha": "2ad3ce86f52b42ebb10dc6ce5cd59191ca0d8073",
+        "size": 12414
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 357,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_357.jpg",
+        "sha": "864ad6dec3c8afaf757f3bdd63974d99e60bf12d",
+        "size": 13135
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_357.png",
+        "sha": "0e7ba82a8f823434001d333bc4629a6b342c02f3",
+        "size": 12308
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 358,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_358.jpg",
+        "sha": "76f5083be4144c807d11b729888e22490758250d",
+        "size": 13042
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_358.png",
+        "sha": "c37a4e3dfb0692adb0c55fe2cb141d1e5c8b7877",
+        "size": 12253
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 359,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_359.jpg",
+        "sha": "c7202eabda5febd8593047fe887061c3dbdb97ea",
+        "size": 12849
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_359.png",
+        "sha": "a3ef5edb452a3e415245013bf7ce116ea140033f",
+        "size": 12066
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    },
+    {
+      "angle": 360,
+      "original": {
+        "path": "cogsci2020/stimuli/vcs_original/VCS_360.jpg",
+        "sha": "75a13f26964a14fe7716e487fac1b95eab5f104a",
+        "size": 12564
+      },
+      "transparent": {
+        "path": "cogsci2020/stimuli/vcs_transparent/VCS_360.png",
+        "sha": "f65833545b95fc683d3ed9e19601c9beb4ac0617",
+        "size": 11938
+      },
+      "memory_same_blob": true,
+      "crosslang_same_blob": true
+    }
+  ]
+}
