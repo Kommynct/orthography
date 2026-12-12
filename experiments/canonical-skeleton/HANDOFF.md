@@ -10,3 +10,5 @@ Read AGENTS.md, PROJECT_STATE.md, history/DATA.md and the exact linked reports. 
 4. Only after frozen independent unseen-family severe-confusion qualification, certify joint continuous geometry solver and synthesize 36 jointly empty identities. Preserve English spelling, overline capitals, monospace fluency-first objective.
 
 Latest: [transferable source report](TRANSFERABLE_SOURCE_REPORT.md): Jacoby assets gated, Ong correctness only, Patchwork 1a–4b correctness only. [ALICE comparison](results/alice-similarity/alice-similarity-20261212-02/REPORT.md) fails both admissions; retire ALICE folds. Continue bounded source-only public audits of unfamiliar learned visual choices; preserve original pause. See PROJECT_STATE.md.
+
+Targeted follow-up complete [report](TARGETED_CHOICE_FOLLOWUP.md). No qualifying source; bounded [Schmalz/Fumpered archive audit](ORTHOGRAPHY_MATERIALS_AUDIT.md) next. No protected access or synthesis.
