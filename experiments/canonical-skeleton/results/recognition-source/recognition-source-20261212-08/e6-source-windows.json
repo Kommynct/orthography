@@ -1,0 +1,3417 @@
+[
+  {
+    "path": "refreshingltm_fullexp_switching/script.js",
+    "sha256": "c0db6fa6643757f32aa6ce307843454727a4dd72087a4acb2e3829c08b2d4896",
+    "lines": 4894,
+    "windows": {
+      "cue_assignment_exact": [
+        {
+          "line": 3366,
+          "source": "    currColors[j] = currColors[j-1]+minDist;"
+        },
+        {
+          "line": 3367,
+          "source": "  }"
+        },
+        {
+          "line": 3368,
+          "source": "  currColors = this.random.shuffle(currColors);"
+        },
+        {
+          "line": 3369,
+          "source": ""
+        },
+        {
+          "line": 3370,
+          "source": "  // random pick of which item is the target, then remove it as an option"
+        },
+        {
+          "line": 3371,
+          "source": "  positions = Array.from({length: setSize}, (x,i)=>i);"
+        },
+        {
+          "line": 3372,
+          "source": "  pos_targ  = positions[Math.floor(Math.random()*positions.length)];"
+        },
+        {
+          "line": 3373,
+          "source": "  positions = positions.filter(e => e !== pos_targ);"
+        },
+        {
+          "line": 3374,
+          "source": "  // then decide whether lures are spatial neighbors or not"
+        },
+        {
+          "line": 3375,
+          "source": "  // if set size is less than 4, they're always neighbors so just pick one"
+        },
+        {
+          "line": 3376,
+          "source": "  if (setSize < 4){"
+        },
+        {
+          "line": 3377,
+          "source": "    pos_lure = positions[Math.floor(Math.random()*positions.length)];"
+        },
+        {
+          "line": 3378,
+          "source": "    neighbor = 1;"
+        },
+        {
+          "line": 3379,
+          "source": "  } else {"
+        },
+        {
+          "line": 3380,
+          "source": "    // identify the neighbors of the target"
+        },
+        {
+          "line": 3381,
+          "source": "    n1 = pos_targ-1;"
+        },
+        {
+          "line": 3382,
+          "source": "    n2 = pos_targ+1;"
+        },
+        {
+          "line": 3383,
+          "source": "    if (n1 == -1){n1 = positions[positions.length-1]} // take last if -1"
+        },
+        {
+          "line": 3384,
+          "source": "    if (n2 == setSize){n2 = 0}; // make sure that we don't exceed set size"
+        },
+        {
+          "line": 3385,
+          "source": "    if (lure_neigh[lureN_count] == 0){"
+        },
+        {
+          "line": 3386,
+          "source": "      // if a non-neighbor, pick randomly from what's left over"
+        },
+        {
+          "line": 3387,
+          "source": "      positions = positions.filter(e => e !== n1);"
+        },
+        {
+          "line": 3388,
+          "source": "      positions = positions.filter(e => e !== n2);"
+        },
+        {
+          "line": 3389,
+          "source": "      pos_lure = positions[Math.floor(Math.random()*positions.length)];"
+        },
+        {
+          "line": 3390,
+          "source": "      neighbor = 0;"
+        },
+        {
+          "line": 3391,
+          "source": "    } else {"
+        },
+        {
+          "line": 3392,
+          "source": "      // if a neighbor, pick one of those"
+        },
+        {
+          "line": 3393,
+          "source": "      neighs = [n1, n2];"
+        },
+        {
+          "line": 3394,
+          "source": "      pos_lure = neighs[Math.floor(Math.random()*neighs.length)];"
+        },
+        {
+          "line": 3395,
+          "source": "      neighbor = 1;"
+        },
+        {
+          "line": 3396,
+          "source": "    }"
+        },
+        {
+          "line": 3397,
+          "source": "    lureN_count++;"
+        },
+        {
+          "line": 3398,
+          "source": "  }"
+        },
+        {
+          "line": 3399,
+          "source": "  //positions = positions.filter(e => e !== pos_lure); // results in some NAs for next decision, so leave this out -- these lure bits are disconnected"
+        },
+        {
+          "line": 3400,
+          "source": ""
+        },
+        {
+          "line": 3401,
+          "source": "  // decide whether lures are previously cued or not in 2-cue trials"
+        },
+        {
+          "line": 3402,
+          "source": "  if (cueCond == 2){"
+        },
+        {
+          "line": 3403,
+          "source": "    // if it's set size 2, then it's always the other item"
+        },
+        {
+          "line": 3404,
+          "source": "    if (setSize == 2){"
+        },
+        {
+          "line": 3405,
+          "source": "      pos_cue1 = pos_lure;"
+        },
+        {
+          "line": 3406,
+          "source": "      prev_cued = 1;"
+        },
+        {
+          "line": 3407,
+          "source": "    } else { "
+        },
+        {
+          "line": 3408,
+          "source": "      if (lure_cued[lure2_count] == 0){"
+        },
+        {
+          "line": 3409,
+          "source": "        pos_cue1 = positions[Math.floor(Math.random()*positions.length)];"
+        },
+        {
+          "line": 3410,
+          "source": "        prev_cued = 0;"
+        },
+        {
+          "line": 3411,
+          "source": "      } else {"
+        },
+        {
+          "line": 3412,
+          "source": "        pos_cue1 = pos_lure;"
+        },
+        {
+          "line": 3413,
+          "source": "        prev_cued = 1;"
+        },
+        {
+          "line": 3414,
+          "source": "      }"
+        },
+        {
+          "line": 3415,
+          "source": "      lure2_count++;"
+        },
+        {
+          "line": 3416,
+          "source": "    }"
+        },
+        {
+          "line": 3417,
+          "source": "  } else {"
+        },
+        {
+          "line": 3418,
+          "source": "    prev_cued = -1;"
+        },
+        {
+          "line": 3419,
+          "source": "  }"
+        },
+        {
+          "line": 3420,
+          "source": "  "
+        },
+        {
+          "line": 3421,
+          "source": "  // now set the cued and tested info depending on the cue condition"
+        },
+        {
+          "line": 3422,
+          "source": "  if (cueCond == 0){"
+        },
+        {
+          "line": 3423,
+          "source": "    cued1 = -1;"
+        },
+        {
+          "line": 3424,
+          "source": "    cued2 = -1;"
+        },
+        {
+          "line": 3425,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3426,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3427,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3428,
+          "source": "    delay = 2250;"
+        },
+        {
+          "line": 3429,
+          "source": "  } else if (cueCond == 1){"
+        },
+        {
+          "line": 3430,
+          "source": "    cued1 = pos_targ;"
+        },
+        {
+          "line": 3431,
+          "source": "    cued2 = -1;"
+        },
+        {
+          "line": 3432,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3433,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3434,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3435,
+          "source": "    delay = 2250;"
+        },
+        {
+          "line": 3436,
+          "source": "  } else if (cueCond == 2){"
+        },
+        {
+          "line": 3437,
+          "source": "    cued1 = pos_cue1;"
+        },
+        {
+          "line": 3438,
+          "source": "    cued2 = pos_targ;"
+        },
+        {
+          "line": 3439,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3440,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3441,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3442,
+          "source": "    delay = 3500;"
+        },
+        {
+          "line": 3443,
+          "source": "  }"
+        },
+        {
+          "line": 3444,
+          "source": "  test_new  = currShapes[currShapes.length-1];"
+        },
+        {
+          "line": 3445,
+          "source": "  /*"
+        }
+      ],
+      "test_1targ": [
+        {
+          "line": 1991,
+          "source": "// save the information"
+        },
+        {
+          "line": 1992,
+          "source": "this.data.test_col   = test_col;"
+        },
+        {
+          "line": 1993,
+          "source": "this.data.test_1targ = test_targ;"
+        },
+        {
+          "line": 1994,
+          "source": "this.data.test_2lure = test_lure;"
+        },
+        {
+          "line": 1995,
+          "source": "this.data.test_3new  = test_new;"
+        },
+        {
+          "line": 3466,
+          "source": "    'setSize': setSize,"
+        },
+        {
+          "line": 3467,
+          "source": "    'test_col': test_col,"
+        },
+        {
+          "line": 3468,
+          "source": "    'test_1targ': test_targ,"
+        },
+        {
+          "line": 3469,
+          "source": "    'test_2lure': test_lure,"
+        },
+        {
+          "line": 3470,
+          "source": "    'test_3new': test_new, "
+        },
+        {
+          "line": 3719,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 3720,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 3721,
+          "source": "resp_options = [this.parameters.test_1targ,"
+        },
+        {
+          "line": 3722,
+          "source": "                this.parameters.test_2lure,"
+        },
+        {
+          "line": 3723,
+          "source": "                this.parameters.test_3new];"
+        },
+        {
+          "line": 3786,
+          "source": ") {"
+        },
+        {
+          "line": 3787,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        }
+      ],
+      "test_2lure": [
+        {
+          "line": 1992,
+          "source": "this.data.test_col   = test_col;"
+        },
+        {
+          "line": 1993,
+          "source": "this.data.test_1targ = test_targ;"
+        },
+        {
+          "line": 1994,
+          "source": "this.data.test_2lure = test_lure;"
+        },
+        {
+          "line": 1995,
+          "source": "this.data.test_3new  = test_new;"
+        },
+        {
+          "line": 1996,
+          "source": ""
+        },
+        {
+          "line": 3467,
+          "source": "    'test_col': test_col,"
+        },
+        {
+          "line": 3468,
+          "source": "    'test_1targ': test_targ,"
+        },
+        {
+          "line": 3469,
+          "source": "    'test_2lure': test_lure,"
+        },
+        {
+          "line": 3470,
+          "source": "    'test_3new': test_new, "
+        },
+        {
+          "line": 3471,
+          "source": "    'lure_neighbor': neighbor,"
+        },
+        {
+          "line": 3720,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 3721,
+          "source": "resp_options = [this.parameters.test_1targ,"
+        },
+        {
+          "line": 3722,
+          "source": "                this.parameters.test_2lure,"
+        },
+        {
+          "line": 3723,
+          "source": "                this.parameters.test_3new];"
+        },
+        {
+          "line": 3724,
+          "source": "resp_options = resp_order.map(i => resp_options[i]);  // then sort options"
+        },
+        {
+          "line": 3787,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        },
+        {
+          "line": 3791,
+          "source": ""
+        }
+      ],
+      "test_3new": [
+        {
+          "line": 1993,
+          "source": "this.data.test_1targ = test_targ;"
+        },
+        {
+          "line": 1994,
+          "source": "this.data.test_2lure = test_lure;"
+        },
+        {
+          "line": 1995,
+          "source": "this.data.test_3new  = test_new;"
+        },
+        {
+          "line": 1996,
+          "source": ""
+        },
+        {
+          "line": 1997,
+          "source": "// create a random order of presentation of 3 response options on the screen"
+        },
+        {
+          "line": 3468,
+          "source": "    'test_1targ': test_targ,"
+        },
+        {
+          "line": 3469,
+          "source": "    'test_2lure': test_lure,"
+        },
+        {
+          "line": 3470,
+          "source": "    'test_3new': test_new, "
+        },
+        {
+          "line": 3471,
+          "source": "    'lure_neighbor': neighbor,"
+        },
+        {
+          "line": 3472,
+          "source": "    'lure_cued1': prev_cued,"
+        },
+        {
+          "line": 3721,
+          "source": "resp_options = [this.parameters.test_1targ,"
+        },
+        {
+          "line": 3722,
+          "source": "                this.parameters.test_2lure,"
+        },
+        {
+          "line": 3723,
+          "source": "                this.parameters.test_3new];"
+        },
+        {
+          "line": 3724,
+          "source": "resp_options = resp_order.map(i => resp_options[i]);  // then sort options"
+        },
+        {
+          "line": 3725,
+          "source": "this.data.resp_order = resp_order;"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        },
+        {
+          "line": 3791,
+          "source": ""
+        },
+        {
+          "line": 3792,
+          "source": "document.body.style.cursor = 'none';"
+        }
+      ],
+      "resp_order": [
+        {
+          "line": 1996,
+          "source": ""
+        },
+        {
+          "line": 1997,
+          "source": "// create a random order of presentation of 3 response options on the screen"
+        },
+        {
+          "line": 1998,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 1999,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 2000,
+          "source": "resp_options = [test_targ, test_lure, test_new];"
+        },
+        {
+          "line": 2001,
+          "source": "resp_options = resp_order.map(i => resp_options[i]);  "
+        },
+        {
+          "line": 2002,
+          "source": "this.data.resp_order = resp_order;"
+        },
+        {
+          "line": 2003,
+          "source": "this.data.resp_options = resp_options;"
+        },
+        {
+          "line": 2004,
+          "source": ""
+        },
+        {
+          "line": 3717,
+          "source": ") {"
+        },
+        {
+          "line": 3718,
+          "source": "// organize the response options for presentation"
+        },
+        {
+          "line": 3719,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 3720,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 3721,
+          "source": "resp_options = [this.parameters.test_1targ,"
+        },
+        {
+          "line": 3722,
+          "source": "                this.parameters.test_2lure,"
+        },
+        {
+          "line": 3723,
+          "source": "                this.parameters.test_3new];"
+        },
+        {
+          "line": 3724,
+          "source": "resp_options = resp_order.map(i => resp_options[i]);  // then sort options"
+        },
+        {
+          "line": 3725,
+          "source": "this.data.resp_order = resp_order;"
+        },
+        {
+          "line": 3726,
+          "source": "this.data.resp_options = resp_options;"
+        },
+        {
+          "line": 3727,
+          "source": ""
+        }
+      ],
+      "resp_options": [
+        {
+          "line": 1998,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 1999,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 2000,
+          "source": "resp_options = [test_targ, test_lure, test_new];"
+        },
+        {
+          "line": 2001,
+          "source": "resp_options = resp_order.map(i => resp_options[i]);  "
+        },
+        {
+          "line": 2002,
+          "source": "this.data.resp_order = resp_order;"
+        },
+        {
+          "line": 2003,
+          "source": "this.data.resp_options = resp_options;"
+        },
+        {
+          "line": 2004,
+          "source": ""
+        },
+        {
+          "line": 2005,
+          "source": "// present the options on the screen"
+        },
+        {
+          "line": 2007,
+          "source": ""
+        },
+        {
+          "line": 2008,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 2009,
+          "source": "  value = resp_options[i]+shapeIndex;"
+        },
+        {
+          "line": 2010,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 2011,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        },
+        {
+          "line": 2050,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 2051,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 2052,
+          "source": "    fill: resp_options[i],"
+        },
+        {
+          "line": 2053,
+          "source": "    angle:0,"
+        },
+        {
+          "line": 2054,
+          "source": "    stroke: undefined,"
+        },
+        {
+          "line": 2057,
+          "source": "    label: \"aoi\"+i,"
+        },
+        {
+          "line": 2058,
+          "source": "  })"
+        },
+        {
+          "line": 2059,
+          "source": "  this.options.responses['click @aoi'+i] = resp_options[i];"
+        },
+        {
+          "line": 2060,
+          "source": "}"
+        },
+        {
+          "line": 2061,
+          "source": ""
+        },
+        {
+          "line": 3719,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 3720,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 3721,
+          "source": "resp_options = [this.parameters.test_1targ,"
+        },
+        {
+          "line": 3722,
+          "source": "                this.parameters.test_2lure,"
+        },
+        {
+          "line": 3723,
+          "source": "                this.parameters.test_3new];"
+        },
+        {
+          "line": 3724,
+          "source": "resp_options = resp_order.map(i => resp_options[i]);  // then sort options"
+        },
+        {
+          "line": 3725,
+          "source": "this.data.resp_order = resp_order;"
+        },
+        {
+          "line": 3726,
+          "source": "this.data.resp_options = resp_options;"
+        },
+        {
+          "line": 3727,
+          "source": ""
+        },
+        {
+          "line": 3728,
+          "source": "// present the options on the screen"
+        },
+        {
+          "line": 3730,
+          "source": ""
+        },
+        {
+          "line": 3731,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 3732,
+          "source": "  value = resp_options[i]+shapeIndex;"
+        },
+        {
+          "line": 3733,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 3734,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        },
+        {
+          "line": 3772,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 3773,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 3774,
+          "source": "    fill: resp_options[i],"
+        },
+        {
+          "line": 3775,
+          "source": "    angle:0,"
+        },
+        {
+          "line": 3776,
+          "source": "    stroke: undefined,"
+        },
+        {
+          "line": 3779,
+          "source": "    label: \"aoi\"+i,"
+        },
+        {
+          "line": 3780,
+          "source": "  })"
+        },
+        {
+          "line": 3781,
+          "source": "  this.options.responses['click @aoi'+i] = resp_options[i];"
+        },
+        {
+          "line": 3782,
+          "source": "}"
+        },
+        {
+          "line": 3783,
+          "source": ""
+        }
+      ],
+      "recall_targ": [
+        {
+          "line": 2064,
+          "source": ") {"
+        },
+        {
+          "line": 2065,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 2066,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == test_targ);"
+        },
+        {
+          "line": 2067,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == test_lure);"
+        },
+        {
+          "line": 2068,
+          "source": "this.data.recall_new = Math.abs(this.data.response == test_new);"
+        },
+        {
+          "line": 2104,
+          "source": "  if (this.parameters.trial >= this.state.task.nMoveWindow){"
+        },
+        {
+          "line": 2105,
+          "source": "    // Get recall performance"
+        },
+        {
+          "line": 2106,
+          "source": "    curr_acc = ds.extract('recall_targ', 'Calibration_Recall');"
+        },
+        {
+          "line": 2107,
+          "source": "    // Take last n trials to assess"
+        },
+        {
+          "line": 2108,
+          "source": "    last_acc = curr_acc.slice(-this.state.task.nMoveWindow);"
+        },
+        {
+          "line": 2361,
+          "source": ""
+        },
+        {
+          "line": 2362,
+          "source": "// Get approximate performance to display for feedback "
+        },
+        {
+          "line": 2363,
+          "source": "curr_acc = ds.extract('recall_targ', 'Calibration_Recall');"
+        },
+        {
+          "line": 2364,
+          "source": "curr_acc = curr_acc.slice(-this.state.task.nPracTrials);"
+        },
+        {
+          "line": 2365,
+          "source": "mean_acc = roundToTwo(mean(curr_acc)*100);"
+        },
+        {
+          "line": 2748,
+          "source": ""
+        },
+        {
+          "line": 2749,
+          "source": "// Get approximate performance to display for feedback "
+        },
+        {
+          "line": 2750,
+          "source": "curr_acc = ds.extract('recall_targ', 'Calibration_Recall');"
+        },
+        {
+          "line": 2751,
+          "source": "curr_acc = curr_acc.slice(-this.state.task.trialBreak);"
+        },
+        {
+          "line": 2752,
+          "source": "mean_acc = roundToTwo(mean(curr_acc)*100);"
+        },
+        {
+          "line": 3786,
+          "source": ") {"
+        },
+        {
+          "line": 3787,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        },
+        {
+          "line": 3982,
+          "source": ""
+        },
+        {
+          "line": 3983,
+          "source": "// Get approximate performance to display for feedback "
+        },
+        {
+          "line": 3984,
+          "source": "curr_acc = ds.extract('recall_targ', 'Test_Recall');"
+        },
+        {
+          "line": 3985,
+          "source": "curr_acc = curr_acc.slice(-this.state.task.nPracTrials);"
+        },
+        {
+          "line": 3986,
+          "source": "mean_acc = roundToTwo(mean(curr_acc)*100);"
+        },
+        {
+          "line": 4352,
+          "source": ""
+        },
+        {
+          "line": 4353,
+          "source": "// Get approximate performance to display for feedback "
+        },
+        {
+          "line": 4354,
+          "source": "curr_acc = ds.extract('recall_targ', 'Test_Recall');"
+        },
+        {
+          "line": 4355,
+          "source": "curr_acc = curr_acc.slice(-this.state.task.trialBreak);"
+        },
+        {
+          "line": 4356,
+          "source": "mean_acc = roundToTwo(mean(curr_acc)*100);"
+        }
+      ],
+      "recall_lure": [
+        {
+          "line": 2065,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 2066,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == test_targ);"
+        },
+        {
+          "line": 2067,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == test_lure);"
+        },
+        {
+          "line": 2068,
+          "source": "this.data.recall_new = Math.abs(this.data.response == test_new);"
+        },
+        {
+          "line": 2069,
+          "source": ""
+        },
+        {
+          "line": 3787,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        },
+        {
+          "line": 3791,
+          "source": ""
+        }
+      ],
+      "recall_new": [
+        {
+          "line": 2066,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == test_targ);"
+        },
+        {
+          "line": 2067,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == test_lure);"
+        },
+        {
+          "line": 2068,
+          "source": "this.data.recall_new = Math.abs(this.data.response == test_new);"
+        },
+        {
+          "line": 2069,
+          "source": ""
+        },
+        {
+          "line": 2070,
+          "source": "document.body.style.cursor = 'none';"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        },
+        {
+          "line": 3791,
+          "source": ""
+        },
+        {
+          "line": 3792,
+          "source": "document.body.style.cursor = 'none';"
+        }
+      ],
+      "study_shapes": [
+        {
+          "line": 1769,
+          "source": "    'practice': practice,"
+        },
+        {
+          "line": 1770,
+          "source": "    'ltmCond': ltmCond,"
+        },
+        {
+          "line": 1771,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 1772,
+          "source": "    'study_colors': currColors "
+        },
+        {
+          "line": 1773,
+          "source": "  }"
+        },
+        {
+          "line": 1904,
+          "source": "for (i=0; i < setSize; i++){"
+        },
+        {
+          "line": 1905,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 1906,
+          "source": "  value = this.parameters.study_shapes[i]+shapeIndex;"
+        },
+        {
+          "line": 1907,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 1908,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        },
+        {
+          "line": 1985,
+          "source": ""
+        },
+        {
+          "line": 1986,
+          "source": "test_col  = this.parameters.study_colors[positions[0]];"
+        },
+        {
+          "line": 1987,
+          "source": "test_targ = this.parameters.study_shapes[positions[0]];"
+        },
+        {
+          "line": 1988,
+          "source": "test_lure = this.parameters.study_shapes[positions[1]];"
+        },
+        {
+          "line": 1989,
+          "source": "test_new  = this.parameters.study_shapes[this.parameters.study_shapes.length-1];"
+        },
+        {
+          "line": 1990,
+          "source": ""
+        },
+        {
+          "line": 1991,
+          "source": "// save the information"
+        },
+        {
+          "line": 3462,
+          "source": "    'retroCueItem1': cued1,"
+        },
+        {
+          "line": 3463,
+          "source": "    'retroCueItem2': cued2,"
+        },
+        {
+          "line": 3464,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 3465,
+          "source": "    'study_colors': currColors,   "
+        },
+        {
+          "line": 3466,
+          "source": "    'setSize': setSize,"
+        },
+        {
+          "line": 3601,
+          "source": "for (i=0; i < this.parameters.setSize; i++){"
+        },
+        {
+          "line": 3602,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 3603,
+          "source": "  value = this.parameters.study_shapes[i]+shapeIndex;"
+        },
+        {
+          "line": 3604,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 3605,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        }
+      ],
+      "study_colors": [
+        {
+          "line": 1770,
+          "source": "    'ltmCond': ltmCond,"
+        },
+        {
+          "line": 1771,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 1772,
+          "source": "    'study_colors': currColors "
+        },
+        {
+          "line": 1773,
+          "source": "  }"
+        },
+        {
+          "line": 1774,
+          "source": "  this.options.templateParameters.push(this_one)"
+        },
+        {
+          "line": 1910,
+          "source": ""
+        },
+        {
+          "line": 1911,
+          "source": "  // define the color"
+        },
+        {
+          "line": 1912,
+          "source": "  myColor = CIElab.angle_to_rgb(this.parameters.study_colors[i]);"
+        },
+        {
+          "line": 1913,
+          "source": "  rgbColor = \"rgb(\"+myColor[0]+\",\"+myColor[1]+\",\"+myColor[2]+\")\";"
+        },
+        {
+          "line": 1914,
+          "source": ""
+        },
+        {
+          "line": 1984,
+          "source": "positions = this.random.shuffle(positions);"
+        },
+        {
+          "line": 1985,
+          "source": ""
+        },
+        {
+          "line": 1986,
+          "source": "test_col  = this.parameters.study_colors[positions[0]];"
+        },
+        {
+          "line": 1987,
+          "source": "test_targ = this.parameters.study_shapes[positions[0]];"
+        },
+        {
+          "line": 1988,
+          "source": "test_lure = this.parameters.study_shapes[positions[1]];"
+        },
+        {
+          "line": 3463,
+          "source": "    'retroCueItem2': cued2,"
+        },
+        {
+          "line": 3464,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 3465,
+          "source": "    'study_colors': currColors,   "
+        },
+        {
+          "line": 3466,
+          "source": "    'setSize': setSize,"
+        },
+        {
+          "line": 3467,
+          "source": "    'test_col': test_col,"
+        },
+        {
+          "line": 3607,
+          "source": ""
+        },
+        {
+          "line": 3608,
+          "source": "  // define the color"
+        },
+        {
+          "line": 3609,
+          "source": "  myColor = CIElab.angle_to_rgb(this.parameters.study_colors[i]);"
+        },
+        {
+          "line": 3610,
+          "source": "  rgbColor = \"rgb(\"+myColor[0]+\",\"+myColor[1]+\",\"+myColor[2]+\")\";"
+        },
+        {
+          "line": 3611,
+          "source": ""
+        }
+      ],
+      "test_col": [
+        {
+          "line": 1984,
+          "source": "positions = this.random.shuffle(positions);"
+        },
+        {
+          "line": 1985,
+          "source": ""
+        },
+        {
+          "line": 1986,
+          "source": "test_col  = this.parameters.study_colors[positions[0]];"
+        },
+        {
+          "line": 1987,
+          "source": "test_targ = this.parameters.study_shapes[positions[0]];"
+        },
+        {
+          "line": 1988,
+          "source": "test_lure = this.parameters.study_shapes[positions[1]];"
+        },
+        {
+          "line": 1990,
+          "source": ""
+        },
+        {
+          "line": 1991,
+          "source": "// save the information"
+        },
+        {
+          "line": 1992,
+          "source": "this.data.test_col   = test_col;"
+        },
+        {
+          "line": 1993,
+          "source": "this.data.test_1targ = test_targ;"
+        },
+        {
+          "line": 1994,
+          "source": "this.data.test_2lure = test_lure;"
+        },
+        {
+          "line": 2013,
+          "source": ""
+        },
+        {
+          "line": 2014,
+          "source": "  // define the color"
+        },
+        {
+          "line": 2015,
+          "source": "  myColor = CIElab.angle_to_rgb(test_col);"
+        },
+        {
+          "line": 2016,
+          "source": "  rgbColor = \"rgb(\"+myColor[0]+\",\"+myColor[1]+\",\"+myColor[2]+\")\";"
+        },
+        {
+          "line": 2017,
+          "source": ""
+        },
+        {
+          "line": 3423,
+          "source": "    cued1 = -1;"
+        },
+        {
+          "line": 3424,
+          "source": "    cued2 = -1;"
+        },
+        {
+          "line": 3425,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3426,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3427,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3430,
+          "source": "    cued1 = pos_targ;"
+        },
+        {
+          "line": 3431,
+          "source": "    cued2 = -1;"
+        },
+        {
+          "line": 3432,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3433,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3434,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3437,
+          "source": "    cued1 = pos_cue1;"
+        },
+        {
+          "line": 3438,
+          "source": "    cued2 = pos_targ;"
+        },
+        {
+          "line": 3439,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3440,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3441,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3465,
+          "source": "    'study_colors': currColors,   "
+        },
+        {
+          "line": 3466,
+          "source": "    'setSize': setSize,"
+        },
+        {
+          "line": 3467,
+          "source": "    'test_col': test_col,"
+        },
+        {
+          "line": 3468,
+          "source": "    'test_1targ': test_targ,"
+        },
+        {
+          "line": 3469,
+          "source": "    'test_2lure': test_lure,"
+        },
+        {
+          "line": 3736,
+          "source": ""
+        },
+        {
+          "line": 3737,
+          "source": "  // define the color"
+        },
+        {
+          "line": 3738,
+          "source": "  myColor = CIElab.angle_to_rgb(this.parameters.test_col);"
+        },
+        {
+          "line": 3739,
+          "source": "  rgbColor = \"rgb(\"+myColor[0]+\",\"+myColor[1]+\",\"+myColor[2]+\")\";"
+        },
+        {
+          "line": 3740,
+          "source": ""
+        }
+      ],
+      "lure_neighbor": [
+        {
+          "line": 3469,
+          "source": "    'test_2lure': test_lure,"
+        },
+        {
+          "line": 3470,
+          "source": "    'test_3new': test_new, "
+        },
+        {
+          "line": 3471,
+          "source": "    'lure_neighbor': neighbor,"
+        },
+        {
+          "line": 3472,
+          "source": "    'lure_cued1': prev_cued,"
+        },
+        {
+          "line": 3473,
+          "source": "    'RI': delay"
+        }
+      ],
+      "lure_cued1": [
+        {
+          "line": 3470,
+          "source": "    'test_3new': test_new, "
+        },
+        {
+          "line": 3471,
+          "source": "    'lure_neighbor': neighbor,"
+        },
+        {
+          "line": 3472,
+          "source": "    'lure_cued1': prev_cued,"
+        },
+        {
+          "line": 3473,
+          "source": "    'RI': delay"
+        },
+        {
+          "line": 3474,
+          "source": "  }"
+        }
+      ],
+      "retroCueItem": [
+        {
+          "line": 3460,
+          "source": "    'ltmCond': ltmCond,"
+        },
+        {
+          "line": 3461,
+          "source": "    'retroCueCond': cueCond, "
+        },
+        {
+          "line": 3462,
+          "source": "    'retroCueItem1': cued1,"
+        },
+        {
+          "line": 3463,
+          "source": "    'retroCueItem2': cued2,"
+        },
+        {
+          "line": 3464,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 3465,
+          "source": "    'study_colors': currColors,   "
+        },
+        {
+          "line": 3673,
+          "source": "  if (ts > 1000 && ts <= 1250){"
+        },
+        {
+          "line": 3674,
+          "source": "    if (this.parameters.retroCueCond > 0){"
+        },
+        {
+          "line": 3675,
+          "source": "      angle1 = rotAngle[this.parameters.retroCueItem1];"
+        },
+        {
+          "line": 3676,
+          "source": "      ctx.translate(0,0); // set origin to center of the image"
+        },
+        {
+          "line": 3677,
+          "source": "      ctx.rotate(angle1); // rotate the canvas around the origin"
+        },
+        {
+          "line": 3685,
+          "source": "  if (ts > 2250 && ts <= 2500){"
+        },
+        {
+          "line": 3686,
+          "source": "    if (this.parameters.retroCueCond == 2){"
+        },
+        {
+          "line": 3687,
+          "source": "      angle2 = rotAngle[this.parameters.retroCueItem2];"
+        },
+        {
+          "line": 3688,
+          "source": "      ctx.translate(0,0); // set origin to center of the image"
+        },
+        {
+          "line": 3689,
+          "source": "      ctx.rotate(angle2); // rotate the canvas around the origin"
+        }
+      ],
+      "retroCueCond": [
+        {
+          "line": 3459,
+          "source": "    'practice': practice,"
+        },
+        {
+          "line": 3460,
+          "source": "    'ltmCond': ltmCond,"
+        },
+        {
+          "line": 3461,
+          "source": "    'retroCueCond': cueCond, "
+        },
+        {
+          "line": 3462,
+          "source": "    'retroCueItem1': cued1,"
+        },
+        {
+          "line": 3463,
+          "source": "    'retroCueItem2': cued2,"
+        },
+        {
+          "line": 3672,
+          "source": "  // present the first cue if it's not the no-cue baseline"
+        },
+        {
+          "line": 3673,
+          "source": "  if (ts > 1000 && ts <= 1250){"
+        },
+        {
+          "line": 3674,
+          "source": "    if (this.parameters.retroCueCond > 0){"
+        },
+        {
+          "line": 3675,
+          "source": "      angle1 = rotAngle[this.parameters.retroCueItem1];"
+        },
+        {
+          "line": 3676,
+          "source": "      ctx.translate(0,0); // set origin to center of the image"
+        },
+        {
+          "line": 3684,
+          "source": "  // present the second cue if it's the double-cue condition"
+        },
+        {
+          "line": 3685,
+          "source": "  if (ts > 2250 && ts <= 2500){"
+        },
+        {
+          "line": 3686,
+          "source": "    if (this.parameters.retroCueCond == 2){"
+        },
+        {
+          "line": 3687,
+          "source": "      angle2 = rotAngle[this.parameters.retroCueItem2];"
+        },
+        {
+          "line": 3688,
+          "source": "      ctx.translate(0,0); // set origin to center of the image"
+        }
+      ],
+      "currShapes": [
+        {
+          "line": 1752,
+          "source": "  // then we will adapt how many are actually presented on an ongoing basis"
+        },
+        {
+          "line": 1753,
+          "source": "  if (ltmCond == 0){"
+        },
+        {
+          "line": 1754,
+          "source": "    currShapes = this.random.sample(abstPool, this.state.task.maxSetSize+1);"
+        },
+        {
+          "line": 1755,
+          "source": "  } else if (ltmCond == 1) {"
+        },
+        {
+          "line": 1756,
+          "source": "    currShapes = this.random.sample(concPool, this.state.task.maxSetSize+1);"
+        },
+        {
+          "line": 1757,
+          "source": "  }"
+        },
+        {
+          "line": 1758,
+          "source": ""
+        },
+        {
+          "line": 1769,
+          "source": "    'practice': practice,"
+        },
+        {
+          "line": 1770,
+          "source": "    'ltmCond': ltmCond,"
+        },
+        {
+          "line": 1771,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 1772,
+          "source": "    'study_colors': currColors "
+        },
+        {
+          "line": 1773,
+          "source": "  }"
+        },
+        {
+          "line": 3355,
+          "source": "  setSize = testSetSize[trialnum-1]; // set size of each trial"
+        },
+        {
+          "line": 3356,
+          "source": "  if (ltmCond == 0){"
+        },
+        {
+          "line": 3357,
+          "source": "    currShapes = this.random.sample(abstPool, setSize+1);"
+        },
+        {
+          "line": 3358,
+          "source": "  } else if (ltmCond == 1) {"
+        },
+        {
+          "line": 3359,
+          "source": "    currShapes = this.random.sample(concPool, setSize+1);"
+        },
+        {
+          "line": 3360,
+          "source": "  }"
+        },
+        {
+          "line": 3361,
+          "source": "  "
+        },
+        {
+          "line": 3424,
+          "source": "    cued2 = -1;"
+        },
+        {
+          "line": 3425,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3426,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3427,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3428,
+          "source": "    delay = 2250;"
+        },
+        {
+          "line": 3431,
+          "source": "    cued2 = -1;"
+        },
+        {
+          "line": 3432,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3433,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3434,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3435,
+          "source": "    delay = 2250;"
+        },
+        {
+          "line": 3436,
+          "source": "  } else if (cueCond == 2){"
+        },
+        {
+          "line": 3438,
+          "source": "    cued2 = pos_targ;"
+        },
+        {
+          "line": 3439,
+          "source": "    test_col  = currColors[pos_targ];"
+        },
+        {
+          "line": 3440,
+          "source": "    test_targ = currShapes[pos_targ];"
+        },
+        {
+          "line": 3441,
+          "source": "    test_lure = currShapes[pos_lure];"
+        },
+        {
+          "line": 3442,
+          "source": "    delay = 3500;"
+        },
+        {
+          "line": 3443,
+          "source": "  }"
+        },
+        {
+          "line": 3444,
+          "source": "  test_new  = currShapes[currShapes.length-1];"
+        },
+        {
+          "line": 3445,
+          "source": "  /*"
+        },
+        {
+          "line": 3446,
+          "source": "  // double-checking"
+        },
+        {
+          "line": 3462,
+          "source": "    'retroCueItem1': cued1,"
+        },
+        {
+          "line": 3463,
+          "source": "    'retroCueItem2': cued2,"
+        },
+        {
+          "line": 3464,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 3465,
+          "source": "    'study_colors': currColors,   "
+        },
+        {
+          "line": 3466,
+          "source": "    'setSize': setSize,"
+        }
+      ],
+      "shapeIndex": [
+        {
+          "line": 77,
+          "source": "window.locOffset = 45;   // for some reason the recall screen is offset"
+        },
+        {
+          "line": 78,
+          "source": "window.sizeOffset = 10;  // avoid the thin colored borders around the shapes"
+        },
+        {
+          "line": 79,
+          "source": "window.shapeIndex = 1;   // adds this to selected shape value (for testing out)"
+        },
+        {
+          "line": 80,
+          "source": ""
+        },
+        {
+          "line": 81,
+          "source": "shapePool = Array.from({length: nShapes}, (x,i)=>i);"
+        },
+        {
+          "line": 1904,
+          "source": "for (i=0; i < setSize; i++){"
+        },
+        {
+          "line": 1905,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 1906,
+          "source": "  value = this.parameters.study_shapes[i]+shapeIndex;"
+        },
+        {
+          "line": 1907,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 1908,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        },
+        {
+          "line": 2007,
+          "source": ""
+        },
+        {
+          "line": 2008,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 2009,
+          "source": "  value = resp_options[i]+shapeIndex;"
+        },
+        {
+          "line": 2010,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 2011,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        },
+        {
+          "line": 3601,
+          "source": "for (i=0; i < this.parameters.setSize; i++){"
+        },
+        {
+          "line": 3602,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 3603,
+          "source": "  value = this.parameters.study_shapes[i]+shapeIndex;"
+        },
+        {
+          "line": 3604,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 3605,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        },
+        {
+          "line": 3730,
+          "source": ""
+        },
+        {
+          "line": 3731,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 3732,
+          "source": "  value = resp_options[i]+shapeIndex;"
+        },
+        {
+          "line": 3733,
+          "source": "  ltm = ltmFiles[this.parameters.ltmCond];"
+        },
+        {
+          "line": 3734,
+          "source": "  currentShape = \"static/\"+ltm+\"_\"+value+\".png\";"
+        }
+      ],
+      "setSize": [
+        {
+          "line": 52,
+          "source": "  criterion: .67,     // the approx accuracy criterion for calibration"
+        },
+        {
+          "line": 53,
+          "source": "  trialBreak: 10,     // breaks after every 10th trial during the blocks"
+        },
+        {
+          "line": 54,
+          "source": "  minSetSize: 2,      // minimum set size"
+        },
+        {
+          "line": 55,
+          "source": "  maxSetSize: 9,      // maximum set size"
+        },
+        {
+          "line": 56,
+          "source": "  presRateEnc: 1000,  // presentation rate in ms"
+        },
+        {
+          "line": 1754,
+          "source": "    currShapes = this.random.sample(abstPool, this.state.task.maxSetSize+1);"
+        },
+        {
+          "line": 1755,
+          "source": "  } else if (ltmCond == 1) {"
+        },
+        {
+          "line": 1756,
+          "source": "    currShapes = this.random.sample(concPool, this.state.task.maxSetSize+1);"
+        },
+        {
+          "line": 1757,
+          "source": "  }"
+        },
+        {
+          "line": 1758,
+          "source": ""
+        },
+        {
+          "line": 1890,
+          "source": ""
+        },
+        {
+          "line": 1891,
+          "source": "angle[0] = 270; "
+        },
+        {
+          "line": 1892,
+          "source": "step = 360/setSize;"
+        },
+        {
+          "line": 1893,
+          "source": "for (u = 1; u < setSize; u++){"
+        },
+        {
+          "line": 1894,
+          "source": "  angle[u] = angle[u-1] + step; "
+        },
+        {
+          "line": 1976,
+          "source": "  }"
+        },
+        {
+          "line": 1977,
+          "source": "} else if (this.parameters.practice == 1){"
+        },
+        {
+          "line": 1978,
+          "source": "  setSize = 5;"
+        },
+        {
+          "line": 1979,
+          "source": "}"
+        },
+        {
+          "line": 1980,
+          "source": "this.data.setSize = setSize;"
+        },
+        {
+          "line": 2128,
+          "source": "    if (mean_acc > this.state.task.criterion){"
+        },
+        {
+          "line": 2129,
+          "source": "      if (lastSetSize < this.state.task.maxSetSize){"
+        },
+        {
+          "line": 2130,
+          "source": "        newSetSize = lastSetSize + 1;"
+        },
+        {
+          "line": 2131,
+          "source": "      } else {"
+        },
+        {
+          "line": 2132,
+          "source": "        newSetSize = this.state.task.maxSetSize;"
+        },
+        {
+          "line": 2145,
+          "source": "      setSize0.push(newSetSize);"
+        },
+        {
+          "line": 2146,
+          "source": "    } else if (this.parameters.ltmCond == 1) {"
+        },
+        {
+          "line": 2147,
+          "source": "      setSize1.push(newSetSize);"
+        },
+        {
+          "line": 2148,
+          "source": "    } "
+        },
+        {
+          "line": 2149,
+          "source": "  } "
+        },
+        {
+          "line": 2164,
+          "source": ""
+        },
+        {
+          "line": 2165,
+          "source": "  // first we find the mean set size and the upper/lower range"
+        },
+        {
+          "line": 2166,
+          "source": "  upperSetSize = Math.ceil(meanSetSize);"
+        },
+        {
+          "line": 2167,
+          "source": "  lowerSetSize = Math.floor(meanSetSize); "
+        },
+        {
+          "line": 2168,
+          "source": ""
+        },
+        {
+          "line": 2175,
+          "source": "  // we make a new set size array for all the trials, randomly intermixed"
+        },
+        {
+          "line": 2176,
+          "source": "  loSetSize = Array.from({length: nTrialsLoSetSize}, (x,i)=> lowerSetSize);"
+        },
+        {
+          "line": 2177,
+          "source": "  hiSetSize = Array.from({length: nTrialsHiSetSize}, (x,i)=> upperSetSize);"
+        },
+        {
+          "line": 2178,
+          "source": "  testSetSize = loSetSize.concat(hiSetSize);"
+        },
+        {
+          "line": 2179,
+          "source": "  testSetSize = this.random.shuffle(testSetSize);"
+        },
+        {
+          "line": 2183,
+          "source": "    add = this.state.task.nTestTrials - testSetSize.length;"
+        },
+        {
+          "line": 2184,
+          "source": "    setSize2add = testSetSize.slice(add);"
+        },
+        {
+          "line": 2185,
+          "source": "    testSetSize = testSetSize.concat(setSize2add);"
+        },
+        {
+          "line": 2186,
+          "source": "  }"
+        },
+        {
+          "line": 2187,
+          "source": "  console.log(testSetSize);"
+        },
+        {
+          "line": 3357,
+          "source": "    currShapes = this.random.sample(abstPool, setSize+1);"
+        },
+        {
+          "line": 3358,
+          "source": "  } else if (ltmCond == 1) {"
+        },
+        {
+          "line": 3359,
+          "source": "    currShapes = this.random.sample(concPool, setSize+1);"
+        },
+        {
+          "line": 3360,
+          "source": "  }"
+        },
+        {
+          "line": 3361,
+          "source": "  "
+        },
+        {
+          "line": 3464,
+          "source": "    'study_shapes': currShapes,"
+        },
+        {
+          "line": 3465,
+          "source": "    'study_colors': currColors,   "
+        },
+        {
+          "line": 3466,
+          "source": "    'setSize': setSize,"
+        },
+        {
+          "line": 3467,
+          "source": "    'test_col': test_col,"
+        },
+        {
+          "line": 3468,
+          "source": "    'test_1targ': test_targ,"
+        },
+        {
+          "line": 3654,
+          "source": "rotAngle[0] = 0; "
+        },
+        {
+          "line": 3655,
+          "source": "step = 360/this.parameters.setSize;"
+        },
+        {
+          "line": 3656,
+          "source": "for (u = 1; u < this.parameters.setSize; u++){"
+        },
+        {
+          "line": 3657,
+          "source": "  rotAngle[u] = rotAngle[u-1] + step;"
+        },
+        {
+          "line": 3658,
+          "source": "}"
+        }
+      ],
+      "nTestTrials": [
+        {
+          "line": 47,
+          "source": "  nPracTrials: 4,     // number of practice trials"
+        },
+        {
+          "line": 48,
+          "source": "  nCalbTrials: 40,    // number of calibration trials"
+        },
+        {
+          "line": 49,
+          "source": "  nTestTrials: 150,   // number of test trials / block"
+        },
+        {
+          "line": 50,
+          "source": "  nMoveWindow: 3,     // moving window for calibration"
+        },
+        {
+          "line": 51,
+          "source": "  nTestOptions: 3,    // number of response options (3AFC)"
+        },
+        {
+          "line": 2170,
+          "source": "  probHiSetSize = meanSetSize - lowerSetSize;"
+        },
+        {
+          "line": 2171,
+          "source": "  probLoSetSize = 1 - probHiSetSize; "
+        },
+        {
+          "line": 2172,
+          "source": "  nTrialsHiSetSize = Math.round(this.state.task.nTestTrials * probHiSetSize);"
+        },
+        {
+          "line": 2173,
+          "source": "  nTrialsLoSetSize = Math.round(this.state.task.nTestTrials * probLoSetSize); "
+        },
+        {
+          "line": 2174,
+          "source": ""
+        },
+        {
+          "line": 2175,
+          "source": "  // we make a new set size array for all the trials, randomly intermixed"
+        },
+        {
+          "line": 2180,
+          "source": ""
+        },
+        {
+          "line": 2181,
+          "source": "  // make sure that this set size array is not shorter than the # of trials"
+        },
+        {
+          "line": 2182,
+          "source": "  if (testSetSize.length < this.state.task.nTestTrials){"
+        },
+        {
+          "line": 2183,
+          "source": "    add = this.state.task.nTestTrials - testSetSize.length;"
+        },
+        {
+          "line": 2184,
+          "source": "    setSize2add = testSetSize.slice(add);"
+        },
+        {
+          "line": 2185,
+          "source": "    testSetSize = testSetSize.concat(setSize2add);"
+        },
+        {
+          "line": 3315,
+          "source": ""
+        },
+        {
+          "line": 3316,
+          "source": "// first some constants for outside the loop that the loop will draw from. "
+        },
+        {
+          "line": 3317,
+          "source": "nTrials = this.state.task.nPracTrials + this.state.task.nTestTrials;"
+        },
+        {
+          "line": 3318,
+          "source": "ltmCond = condOrder[this.parameters.blockOrder-1];"
+        },
+        {
+          "line": 3319,
+          "source": ""
+        },
+        {
+          "line": 3320,
+          "source": "// IV of number of cues manipulated within block, randomly intermixed"
+        },
+        {
+          "line": 3321,
+          "source": "cueCondMatrix = [];"
+        },
+        {
+          "line": 3322,
+          "source": "for (c = 0; c < (this.state.task.nTestTrials/cueTypes.length); c++){"
+        },
+        {
+          "line": 3323,
+          "source": "  cueCondMatrix = cueCondMatrix.concat(cueTypes);"
+        },
+        {
+          "line": 3324,
+          "source": "}"
+        },
+        {
+          "line": 4265,
+          "source": "                          \"strokeWidth\": 1,"
+        },
+        {
+          "line": 4266,
+          "source": "                          \"fill\": \"black\","
+        },
+        {
+          "line": 4267,
+          "source": "                          \"text\": \"The task is hard -- just keep trying your best! \\n\\nYou have completed ${this.parameters.trial} of ${this.state.task.nTestTrials} trials in this block.\\n\\nClick Continue when you're ready to resume the task.\","
+        },
+        {
+          "line": 4268,
+          "source": "                          \"fontStyle\": \"normal\","
+        },
+        {
+          "line": 4269,
+          "source": "                          \"fontWeight\": \"normal\","
+        }
+      ],
+      "nCalbTrials": [
+        {
+          "line": 46,
+          "source": "  totalN: 60,         // max number of participants"
+        },
+        {
+          "line": 47,
+          "source": "  nPracTrials: 4,     // number of practice trials"
+        },
+        {
+          "line": 48,
+          "source": "  nCalbTrials: 40,    // number of calibration trials"
+        },
+        {
+          "line": 49,
+          "source": "  nTestTrials: 150,   // number of test trials / block"
+        },
+        {
+          "line": 50,
+          "source": "  nMoveWindow: 3,     // moving window for calibration"
+        },
+        {
+          "line": 1734,
+          "source": ""
+        },
+        {
+          "line": 1735,
+          "source": "// first some constants for outside the loop that the loop will draw from. "
+        },
+        {
+          "line": 1736,
+          "source": "nTrials = this.state.task.nPracTrials + this.state.task.nCalbTrials;"
+        },
+        {
+          "line": 1737,
+          "source": "ltmCond = condOrder[this.parameters.blockOrder-1];"
+        },
+        {
+          "line": 1738,
+          "source": ""
+        },
+        {
+          "line": 2151,
+          "source": ""
+        },
+        {
+          "line": 2152,
+          "source": "// When the block is done, establish the set size for the test block trials"
+        },
+        {
+          "line": 2153,
+          "source": "if (this.parameters.trial == this.state.task.nCalbTrials){"
+        },
+        {
+          "line": 2154,
+          "source": "  // get the last half of the set sizes of the calibration trials"
+        },
+        {
+          "line": 2155,
+          "source": "  if (this.parameters.ltmCond == 0){"
+        },
+        {
+          "line": 2156,
+          "source": "    lastSetSize = setSize0.slice(-this.state.task.nCalbTrials/2);"
+        },
+        {
+          "line": 2157,
+          "source": "  } else if (this.parameters.ltmCond == 1) {"
+        },
+        {
+          "line": 2158,
+          "source": "    lastSetSize = setSize1.slice(-this.state.task.nCalbTrials/2);"
+        },
+        {
+          "line": 2159,
+          "source": "  } "
+        },
+        {
+          "line": 2160,
+          "source": "  console.log(lastSetSize);"
+        },
+        {
+          "line": 2661,
+          "source": "                          \"strokeWidth\": 1,"
+        },
+        {
+          "line": 2662,
+          "source": "                          \"fill\": \"black\","
+        },
+        {
+          "line": 2663,
+          "source": "                          \"text\": \"The task is hard -- just keep trying your best! \\n\\nYou have completed ${this.parameters.trial} of ${this.state.task.nCalbTrials} trials in this block.\\n\\nWhen you're ready to resume the task, click Continue.\","
+        },
+        {
+          "line": 2664,
+          "source": "                          \"fontStyle\": \"normal\","
+        },
+        {
+          "line": 2665,
+          "source": "                          \"fontWeight\": \"normal\","
+        }
+      ],
+      "nTestOptions": [
+        {
+          "line": 49,
+          "source": "  nTestTrials: 150,   // number of test trials / block"
+        },
+        {
+          "line": 50,
+          "source": "  nMoveWindow: 3,     // moving window for calibration"
+        },
+        {
+          "line": 51,
+          "source": "  nTestOptions: 3,    // number of response options (3AFC)"
+        },
+        {
+          "line": 52,
+          "source": "  criterion: .67,     // the approx accuracy criterion for calibration"
+        },
+        {
+          "line": 53,
+          "source": "  trialBreak: 10,     // breaks after every 10th trial during the blocks"
+        },
+        {
+          "line": 1996,
+          "source": ""
+        },
+        {
+          "line": 1997,
+          "source": "// create a random order of presentation of 3 response options on the screen"
+        },
+        {
+          "line": 1998,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 1999,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 2000,
+          "source": "resp_options = [test_targ, test_lure, test_new];"
+        },
+        {
+          "line": 2004,
+          "source": ""
+        },
+        {
+          "line": 2005,
+          "source": "// present the options on the screen"
+        },
+        {
+          "line": 2006,
+          "source": "for (i = 0; i < this.state.task.nTestOptions; i++){"
+        },
+        {
+          "line": 2007,
+          "source": ""
+        },
+        {
+          "line": 2008,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 2043,
+          "source": ""
+        },
+        {
+          "line": 2044,
+          "source": "// collect response"
+        },
+        {
+          "line": 2045,
+          "source": "for (i = 0; i < this.state.task.nTestOptions; i ++){"
+        },
+        {
+          "line": 2046,
+          "source": "  this.options.content.push({"
+        },
+        {
+          "line": 2047,
+          "source": "    type: \"aoi\","
+        },
+        {
+          "line": 3717,
+          "source": ") {"
+        },
+        {
+          "line": 3718,
+          "source": "// organize the response options for presentation"
+        },
+        {
+          "line": 3719,
+          "source": "resp_order = Array.from({length: this.state.task.nTestOptions}, (x,i)=>i);"
+        },
+        {
+          "line": 3720,
+          "source": "resp_order = this.random.shuffle(resp_order); "
+        },
+        {
+          "line": 3721,
+          "source": "resp_options = [this.parameters.test_1targ,"
+        },
+        {
+          "line": 3727,
+          "source": ""
+        },
+        {
+          "line": 3728,
+          "source": "// present the options on the screen"
+        },
+        {
+          "line": 3729,
+          "source": "for (i = 0; i < this.state.task.nTestOptions; i++){"
+        },
+        {
+          "line": 3730,
+          "source": ""
+        },
+        {
+          "line": 3731,
+          "source": "  // define the shape"
+        },
+        {
+          "line": 3765,
+          "source": ""
+        },
+        {
+          "line": 3766,
+          "source": "// collect response"
+        },
+        {
+          "line": 3767,
+          "source": "for (i = 0; i < this.state.task.nTestOptions; i ++){"
+        },
+        {
+          "line": 3768,
+          "source": "  this.options.content.push({"
+        },
+        {
+          "line": 3769,
+          "source": "    type: \"aoi\","
+        }
+      ],
+      "presRateEnc": [
+        {
+          "line": 54,
+          "source": "  minSetSize: 2,      // minimum set size"
+        },
+        {
+          "line": 55,
+          "source": "  maxSetSize: 9,      // maximum set size"
+        },
+        {
+          "line": 56,
+          "source": "  presRateEnc: 1000,  // presentation rate in ms"
+        },
+        {
+          "line": 57,
+          "source": "  warningRT: 5000     // RT maximum that prompts a warning"
+        },
+        {
+          "line": 58,
+          "source": "};"
+        },
+        {
+          "line": 1938,
+          "source": "                      },"
+        },
+        {
+          "line": 1939,
+          "source": "                      \"title\": \"Encoding\","
+        },
+        {
+          "line": 1940,
+          "source": "                      \"timeout\": \"${ this.state.task.presRateEnc }\","
+        },
+        {
+          "line": 1941,
+          "source": "                      \"tardy\": true"
+        },
+        {
+          "line": 1942,
+          "source": "                    },"
+        },
+        {
+          "line": 3635,
+          "source": "                      },"
+        },
+        {
+          "line": 3636,
+          "source": "                      \"title\": \"Encoding\","
+        },
+        {
+          "line": 3637,
+          "source": "                      \"timeout\": \"${ this.state.task.presRateEnc }\""
+        },
+        {
+          "line": 3638,
+          "source": "                    },"
+        },
+        {
+          "line": 3639,
+          "source": "                    {"
+        }
+      ],
+      "warningRT": [
+        {
+          "line": 55,
+          "source": "  maxSetSize: 9,      // maximum set size"
+        },
+        {
+          "line": 56,
+          "source": "  presRateEnc: 1000,  // presentation rate in ms"
+        },
+        {
+          "line": 57,
+          "source": "  warningRT: 5000     // RT maximum that prompts a warning"
+        },
+        {
+          "line": 58,
+          "source": "};"
+        },
+        {
+          "line": 59,
+          "source": ""
+        }
+      ],
+      "response_action": [
+        {
+          "line": 359,
+          "source": "if (this.data.ended_on == \"form submission\"){"
+        },
+        {
+          "line": 360,
+          "source": "  this.data.response = \"I consent\""
+        },
+        {
+          "line": 361,
+          "source": "  this.data.response_action = \"click @I consent\""
+        },
+        {
+          "line": 362,
+          "source": "}"
+        },
+        {
+          "line": 363,
+          "source": ""
+        }
+      ],
+      "this.data.response": [
+        {
+          "line": 358,
+          "source": "// identify that the participant did indeed consent -- this is not getting saved"
+        },
+        {
+          "line": 359,
+          "source": "if (this.data.ended_on == \"form submission\"){"
+        },
+        {
+          "line": 360,
+          "source": "  this.data.response = \"I consent\""
+        },
+        {
+          "line": 361,
+          "source": "  this.data.response_action = \"click @I consent\""
+        },
+        {
+          "line": 362,
+          "source": "}"
+        },
+        {
+          "line": 363,
+          "source": ""
+        },
+        {
+          "line": 730,
+          "source": ") {"
+        },
+        {
+          "line": 731,
+          "source": "// get accuracy of the response"
+        },
+        {
+          "line": 732,
+          "source": "this.data.task_accuracy = this.data.response == this.parameters.task_answer;"
+        },
+        {
+          "line": 733,
+          "source": "}"
+        },
+        {
+          "line": 734,
+          "source": "                },"
+        },
+        {
+          "line": 2064,
+          "source": ") {"
+        },
+        {
+          "line": 2065,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 2066,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == test_targ);"
+        },
+        {
+          "line": 2067,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == test_lure);"
+        },
+        {
+          "line": 2068,
+          "source": "this.data.recall_new = Math.abs(this.data.response == test_new);"
+        },
+        {
+          "line": 2069,
+          "source": ""
+        },
+        {
+          "line": 2070,
+          "source": "document.body.style.cursor = 'none';"
+        },
+        {
+          "line": 3786,
+          "source": ") {"
+        },
+        {
+          "line": 3787,
+          "source": "// get performance -- recall of target, lure, or new option"
+        },
+        {
+          "line": 3788,
+          "source": "this.data.recall_targ = Math.abs(this.data.response == this.parameters.test_1targ);"
+        },
+        {
+          "line": 3789,
+          "source": "this.data.recall_lure = Math.abs(this.data.response == this.parameters.test_2lure);"
+        },
+        {
+          "line": 3790,
+          "source": "this.data.recall_new = Math.abs(this.data.response == this.parameters.test_3new);"
+        },
+        {
+          "line": 3791,
+          "source": ""
+        },
+        {
+          "line": 3792,
+          "source": "document.body.style.cursor = 'none';"
+        }
+      ],
+      "shapeSize": [
+        {
+          "line": 74,
+          "source": "// define the shapes for the experiment"
+        },
+        {
+          "line": 75,
+          "source": "window.nShapes = 504;    // number of concrete/abstract shape images"
+        },
+        {
+          "line": 76,
+          "source": "window.shapeSize = 90;   // height x width of on-screen shape in pixels"
+        },
+        {
+          "line": 77,
+          "source": "window.locOffset = 45;   // for some reason the recall screen is offset"
+        },
+        {
+          "line": 78,
+          "source": "window.sizeOffset = 10;  // avoid the thin colored borders around the shapes"
+        },
+        {
+          "line": 1919,
+          "source": "    top: locY[i],"
+        },
+        {
+          "line": 1920,
+          "source": "    width: shapeSize-sizeOffset,"
+        },
+        {
+          "line": 1921,
+          "source": "    height: shapeSize-(sizeOffset/2), // avoid it cutting off the top/bottom"
+        },
+        {
+          "line": 1922,
+          "source": "    fill: rgbColor"
+        },
+        {
+          "line": 1923,
+          "source": "  })"
+        },
+        {
+          "line": 1929,
+          "source": "    top: locY[i],"
+        },
+        {
+          "line": 1930,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 1931,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 1932,
+          "source": "    src: currentShape"
+        },
+        {
+          "line": 1933,
+          "source": "  })"
+        },
+        {
+          "line": 2021,
+          "source": "    left: recx[i],"
+        },
+        {
+          "line": 2022,
+          "source": "    top: recy[i],"
+        },
+        {
+          "line": 2023,
+          "source": "    width: shapeSize-sizeOffset,"
+        },
+        {
+          "line": 2024,
+          "source": "    height: shapeSize-(sizeOffset/2), // avoid it cutting off the top/bottom"
+        },
+        {
+          "line": 2025,
+          "source": "    fill: rgbColor"
+        },
+        {
+          "line": 2031,
+          "source": "    left: recx[i],"
+        },
+        {
+          "line": 2032,
+          "source": "    top: recy[i],"
+        },
+        {
+          "line": 2033,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 2034,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 2035,
+          "source": "    src: currentShape"
+        },
+        {
+          "line": 2048,
+          "source": "    left: respx[i],"
+        },
+        {
+          "line": 2049,
+          "source": "    top: respy[i],"
+        },
+        {
+          "line": 2050,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 2051,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 2052,
+          "source": "    fill: resp_options[i],"
+        },
+        {
+          "line": 3615,
+          "source": "    left: locX[i],"
+        },
+        {
+          "line": 3616,
+          "source": "    top: locY[i],"
+        },
+        {
+          "line": 3617,
+          "source": "    width: shapeSize-sizeOffset,"
+        },
+        {
+          "line": 3618,
+          "source": "    height: shapeSize-(sizeOffset/2), // avoid it cutting off the top/bottom"
+        },
+        {
+          "line": 3619,
+          "source": "    fill: rgbColor"
+        },
+        {
+          "line": 3625,
+          "source": "    left: locX[i],"
+        },
+        {
+          "line": 3626,
+          "source": "    top: locY[i],"
+        },
+        {
+          "line": 3627,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 3628,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 3629,
+          "source": "    src: currentShape"
+        },
+        {
+          "line": 3744,
+          "source": "    left: recx[i],"
+        },
+        {
+          "line": 3745,
+          "source": "    top: recy[i],"
+        },
+        {
+          "line": 3746,
+          "source": "    width: shapeSize-sizeOffset,"
+        },
+        {
+          "line": 3747,
+          "source": "    height: shapeSize-(sizeOffset/2), // avoid it cutting off the top/bottom"
+        },
+        {
+          "line": 3748,
+          "source": "    fill: rgbColor"
+        },
+        {
+          "line": 3749,
+          "source": "  })"
+        },
+        {
+          "line": 3755,
+          "source": "    top: recy[i],"
+        },
+        {
+          "line": 3756,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 3757,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 3758,
+          "source": "    src: currentShape"
+        },
+        {
+          "line": 3759,
+          "source": "  })"
+        },
+        {
+          "line": 3771,
+          "source": "    top: respy[i],"
+        },
+        {
+          "line": 3772,
+          "source": "    width: shapeSize,"
+        },
+        {
+          "line": 3773,
+          "source": "    height: shapeSize,"
+        },
+        {
+          "line": 3774,
+          "source": "    fill: resp_options[i],"
+        },
+        {
+          "line": 3775,
+          "source": "    angle:0,"
+        }
+      ],
+      "drawImage": [
+        {
+          "line": 3676,
+          "source": "      ctx.translate(0,0); // set origin to center of the image"
+        },
+        {
+          "line": 3677,
+          "source": "      ctx.rotate(angle1); // rotate the canvas around the origin"
+        },
+        {
+          "line": 3678,
+          "source": "      ctx.drawImage(bitmap || img, -36/2, -54/2, 36, 54); // draw "
+        },
+        {
+          "line": 3679,
+          "source": "      ctx.rotate(-angle1); // reset the canvas"
+        },
+        {
+          "line": 3680,
+          "source": "      ctx.translate(0,0);"
+        },
+        {
+          "line": 3688,
+          "source": "      ctx.translate(0,0); // set origin to center of the image"
+        },
+        {
+          "line": 3689,
+          "source": "      ctx.rotate(angle2); // rotate the canvas around the origin"
+        },
+        {
+          "line": 3690,
+          "source": "      ctx.drawImage(bitmap || img, -36/2, -54/2, 36, 54); // draw "
+        },
+        {
+          "line": 3691,
+          "source": "      ctx.rotate(-angle2); // reset the canvas"
+        },
+        {
+          "line": 3692,
+          "source": "      ctx.translate(0,0);"
+        }
+      ],
+      "canvas": [
+        {
+          "line": 273,
+          "source": "      \"content\": ["
+        },
+        {
+          "line": 274,
+          "source": "        {"
+        },
+        {
+          "line": 275,
+          "source": "          \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 276,
+          "source": "          \"content\": ["
+        },
+        {
+          "line": 277,
+          "source": "            {"
+        },
+        {
+          "line": 907,
+          "source": "            },"
+        },
+        {
+          "line": 908,
+          "source": "            {"
+        },
+        {
+          "line": 909,
+          "source": "              \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 910,
+          "source": "              \"content\": ["
+        },
+        {
+          "line": 911,
+          "source": "                {"
+        },
+        {
+          "line": 1789,
+          "source": "                  \"content\": ["
+        },
+        {
+          "line": 1790,
+          "source": "                    {"
+        },
+        {
+          "line": 1791,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 1792,
+          "source": "                      \"content\": [],"
+        },
+        {
+          "line": 1793,
+          "source": "                      \"viewport\": ["
+        },
+        {
+          "line": 1942,
+          "source": "                    },"
+        },
+        {
+          "line": 1943,
+          "source": "                    {"
+        },
+        {
+          "line": 1944,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 1945,
+          "source": "                      \"content\": [],"
+        },
+        {
+          "line": 1946,
+          "source": "                      \"viewport\": ["
+        },
+        {
+          "line": 2195,
+          "source": "                    },"
+        },
+        {
+          "line": 2196,
+          "source": "                    {"
+        },
+        {
+          "line": 2197,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 2198,
+          "source": "                      \"content\": ["
+        },
+        {
+          "line": 2199,
+          "source": "                        {"
+        },
+        {
+          "line": 2788,
+          "source": "                    },"
+        },
+        {
+          "line": 2789,
+          "source": "                    {"
+        },
+        {
+          "line": 2790,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 2791,
+          "source": "                      \"content\": ["
+        },
+        {
+          "line": 2792,
+          "source": "                        {"
+        },
+        {
+          "line": 3498,
+          "source": "                  \"content\": ["
+        },
+        {
+          "line": 3499,
+          "source": "                    {"
+        },
+        {
+          "line": 3500,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 3501,
+          "source": "                      \"content\": [],"
+        },
+        {
+          "line": 3502,
+          "source": "                      \"viewport\": ["
+        },
+        {
+          "line": 3638,
+          "source": "                    },"
+        },
+        {
+          "line": 3639,
+          "source": "                    {"
+        },
+        {
+          "line": 3640,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 3641,
+          "source": "                      \"content\": [],"
+        },
+        {
+          "line": 3642,
+          "source": "                      \"viewport\": ["
+        },
+        {
+          "line": 3677,
+          "source": "      ctx.rotate(angle1); // rotate the canvas around the origin"
+        },
+        {
+          "line": 3678,
+          "source": "      ctx.drawImage(bitmap || img, -36/2, -54/2, 36, 54); // draw "
+        },
+        {
+          "line": 3679,
+          "source": "      ctx.rotate(-angle1); // reset the canvas"
+        },
+        {
+          "line": 3680,
+          "source": "      ctx.translate(0,0);"
+        },
+        {
+          "line": 3681,
+          "source": "    }"
+        },
+        {
+          "line": 3704,
+          "source": "                    },"
+        },
+        {
+          "line": 3705,
+          "source": "                    {"
+        },
+        {
+          "line": 3706,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 3707,
+          "source": "                      \"content\": [],"
+        },
+        {
+          "line": 3708,
+          "source": "                      \"viewport\": ["
+        },
+        {
+          "line": 4183,
+          "source": "                    },"
+        },
+        {
+          "line": 4184,
+          "source": "                    {"
+        },
+        {
+          "line": 4185,
+          "source": "                      \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 4186,
+          "source": "                      \"content\": ["
+        },
+        {
+          "line": 4187,
+          "source": "                        {"
+        },
+        {
+          "line": 4719,
+          "source": "        },"
+        },
+        {
+          "line": 4720,
+          "source": "        {"
+        },
+        {
+          "line": 4721,
+          "source": "          \"type\": \"lab.canvas.Screen\","
+        },
+        {
+          "line": 4722,
+          "source": "          \"content\": ["
+        },
+        {
+          "line": 4723,
+          "source": "            {"
+        }
+      ],
+      "stimulus": [
+        {
+          "line": 618,
+          "source": "              \"templateParameters\": ["
+        },
+        {
+          "line": 619,
+          "source": "                {"
+        },
+        {
+          "line": 620,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate1.png\\\"\","
+        },
+        {
+          "line": 621,
+          "source": "                  \"task_answer\": \"2\","
+        },
+        {
+          "line": 622,
+          "source": "                  \"trial\": \"1\""
+        },
+        {
+          "line": 623,
+          "source": "                },"
+        },
+        {
+          "line": 624,
+          "source": "                {"
+        },
+        {
+          "line": 625,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate2.png\\\"\","
+        },
+        {
+          "line": 626,
+          "source": "                  \"task_answer\": \"5\","
+        },
+        {
+          "line": 627,
+          "source": "                  \"trial\": \"2\""
+        },
+        {
+          "line": 628,
+          "source": "                },"
+        },
+        {
+          "line": 629,
+          "source": "                {"
+        },
+        {
+          "line": 630,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate3.png\\\"\","
+        },
+        {
+          "line": 631,
+          "source": "                  \"task_answer\": \"42\","
+        },
+        {
+          "line": 632,
+          "source": "                  \"trial\": \"3\""
+        },
+        {
+          "line": 633,
+          "source": "                },"
+        },
+        {
+          "line": 634,
+          "source": "                {"
+        },
+        {
+          "line": 635,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate4.png\\\"\","
+        },
+        {
+          "line": 636,
+          "source": "                  \"task_answer\": \"7\","
+        },
+        {
+          "line": 637,
+          "source": "                  \"trial\": \"4\""
+        },
+        {
+          "line": 638,
+          "source": "                },"
+        },
+        {
+          "line": 639,
+          "source": "                {"
+        },
+        {
+          "line": 640,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate5.png\\\"\","
+        },
+        {
+          "line": 641,
+          "source": "                  \"task_answer\": \"29\","
+        },
+        {
+          "line": 642,
+          "source": "                  \"trial\": \"5\""
+        },
+        {
+          "line": 643,
+          "source": "                },"
+        },
+        {
+          "line": 644,
+          "source": "                {"
+        },
+        {
+          "line": 645,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate6.png\\\"\","
+        },
+        {
+          "line": 646,
+          "source": "                  \"task_answer\": \"6\","
+        },
+        {
+          "line": 647,
+          "source": "                  \"trial\": \"6\""
+        },
+        {
+          "line": 648,
+          "source": "                },"
+        },
+        {
+          "line": 649,
+          "source": "                {"
+        },
+        {
+          "line": 650,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate7.png\\\"\","
+        },
+        {
+          "line": 651,
+          "source": "                  \"task_answer\": \"57\","
+        },
+        {
+          "line": 652,
+          "source": "                  \"trial\": \"7\""
+        },
+        {
+          "line": 653,
+          "source": "                },"
+        },
+        {
+          "line": 654,
+          "source": "                {"
+        },
+        {
+          "line": 655,
+          "source": "                  \"task_stimulus\": \"\\\"static\\u002Fplate8.png\\\"\","
+        },
+        {
+          "line": 656,
+          "source": "                  \"task_answer\": \"10\","
+        },
+        {
+          "line": 657,
+          "source": "                  \"trial\": \"8\""
+        },
+        {
+          "line": 708,
+          "source": "              \"template\": {"
+        },
+        {
+          "line": 709,
+          "source": "                \"type\": \"lab.html.Form\","
+        },
+        {
+          "line": 711,
+          "source": "                \"scrollTop\": true,"
+        },
+        {
+          "line": 712,
+          "source": "                \"files\": {},"
+        }
+      ]
+    }
+  }
+]
