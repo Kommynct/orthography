@@ -12,4 +12,6 @@
 
 - [Comay joint](experiments/canonical-skeleton/results/comay-joint/comay-joint-20261212-03/REPORT.md): 21496 trials, 7710 first errors; lead fails both. Noise rho .5–.75 vs 1.5–2. No glyph transfer.
 
-Next: external independent unfamiliar-symbol evidence. Public source search unsuccessful; one reader supports pilot only. Preserve all seals. No synthesis diagnostics or more exposed-fold tuning; qualification unmet.
+- [Existing recognition source audit](experiments/canonical-skeleton/RECOGNITION_SOURCE_REPORT.md): Loaiza E6 verified CSV headers include response and all 3 offered shape identities; verified 3864-PNG archive, exact E6 linkage unresolved. Wyllie byte-verified workbook has target/response/reader and RSVP streams, no explicit foils.
+
+Next: continue acquiring existing sources only; Loaiza exact asset/schedule/response mapping first, Wyllie complementary temporal/familiarity audit. No recruitment. No new outcome interpretation before committed protocol; neither independent qualified. Preserve all seals; no synthesis or exposed-fold tuning.
