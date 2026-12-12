@@ -82,14 +82,61 @@ def inventory(node):
         if isinstance(nxt,str) and nxt:todo.append(nxt)
     return {"public_root":node,"pages":len(seen),"complete":not todo,"folders":folders,"extensions":dict(counts),"file_metadata":items,"file_bodies_read":False}
 
+def children(node):
+    # Public metadata only. Child storage inspected separately from parent.
+    todo=[node];seen=set();out=[]
+    while todo and len(seen)<12:
+        n=todo.pop(0)
+        if n in seen:continue
+        seen.add(n)
+        page=f"https://api.osf.io/v2/nodes/{n}/children/?page[size]=100"
+        pages=0
+        while page and pages<8:
+            j=jget(page);pages+=1
+            for v in j.get("data",[]):
+                ident=v.get("id","");a=v.get("attributes",{})
+                if not re.fullmatch(r"[a-z0-9]{5,24}",ident) or a.get("public") is not True:continue
+                out.append({"id":ident,"parent":n,"title":a.get("title"),"storage":inventory(ident)})
+                todo.append(ident)
+            page=j.get("links",{}).get("next")
+        if page:raise ValueError("child pagination bound")
+    return {"nodes":out,"complete":not todo,"outcomes_read":False}
+
+def comay_sources(root,meta):
+    # Only the pinned README and author R source, never CSV/RDA response data.
+    code=[]
+    for item in meta["file_metadata"]:
+        if item["extension"] not in (".md",".r"):continue
+        ident=item["public_file_id"];size=item["size"];sha=item["sha256"]
+        if not isinstance(size,int) or not 0<size<=100000 or not isinstance(sha,str):raise ValueError("source manifest")
+        fp,prov=download(root,"comay_"+ident,ident,size,sha)
+        txt=fp.read_bytes().decode("utf-8",errors="strict")
+        if item["extension"]==".md" and ident=="u3xsn":
+            # README is documentation; omit any literal summary statistics.
+            lines=[{"line":i,"text":l[:400]} for i,l in enumerate(txt.splitlines(),1)
+                   if not re.search(r"\b(p\s*[=<]|mean\s*=|accuracy\s*=|[0-9]+\.[0-9]+%)",l,re.I)]
+        else:
+            lines=[{"line":i,"text":l[:300]} for i,l in enumerate(txt.splitlines(),1)
+                   if re.search(r"response|choice|trial|stim|confidence|correct|condition|decision|alternative|read\\.csv|read_csv|load\\(",l,re.I)]
+        code.append({"id":ident,"provenance":prov,"extension":item["extension"],"source_lines":lines[:60]})
+    return {"source_files":code,"response_files_opened":False,"fit_admitted":False}
+
 def main(output):
     obj={"status":"SOURCE_ONLY_GRAMMAR_AND_CANDIDATE_METADATA","protected_outcomes_read":False,"human_outcomes_read":False,"independent_qualified":False}
     with tempfile.TemporaryDirectory() as t:
-        try:obj["wse"]=wse(Path(t))
+        try:
+            obj["wse"]=wse(Path(t))
+            from wse_admission import load
+            _,_,obj["wse_admission"]=load(Path(t))
         except Exception as e:obj["wse"]={"status":"FAILED","exception_type":type(e).__name__}
     for name,node in (("seyll_content","a2893"),("comay","d5qyp")):
         try:obj[name]=inventory(node)
         except Exception as e:obj[name]={"status":"FAILED","exception_type":type(e).__name__}
+    try:obj["seyll_children"]=children("a2893")
+    except Exception as e:obj["seyll_children"]={"status":"FAILED","exception_type":type(e).__name__}
+    with tempfile.TemporaryDirectory() as t:
+        try:obj["comay_sources"]=comay_sources(Path(t),obj["comay"])
+        except Exception as e:obj["comay_sources"]={"status":"FAILED","exception_type":type(e).__name__}
     Path(output).write_text(json.dumps(obj,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":
