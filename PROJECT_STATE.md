@@ -15,4 +15,4 @@
 
 ## Next decision
 
-New public source-only audits for independent learned visual identity choices. Viviani Fribbles, developmental visual-world shapes and Jang/Tong noise learning are complementary leads, not qualification by default. No outcome values until exact offers/choices, omissions, stimulus lineage, reader/family independence and frozen protocol are established. No diagnostic or synthesis; retired folds untouched.
+[Novel-choice audit](experiments/canonical-skeleton/TARGETED_CHOICE_FOLLOWUP.md): first inventory archived; Fribble response/timeouts retained but image linkage absent, developmental four-choice matching schemas unresolved, Jang/Tong MAT archives partial. Targeted exact source-code and header follow-up. No outcome values until exact offers/choices, omissions, stimulus lineage, reader/family independence and frozen protocol are established. No diagnostic or synthesis; retired folds untouched.
