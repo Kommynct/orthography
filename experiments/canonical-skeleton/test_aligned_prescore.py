@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import torch
-from aligned_prescore import unit,adapter_pairs,distances,sha_array
+from aligned_prescore import unit,adapter_pairs,distances,sha_array,optical
 class Prescore(unittest.TestCase):
     def test_normalization(self):
         a=unit(np.array([[1.,2.],[3.,4.]]))
@@ -15,3 +15,14 @@ class Prescore(unittest.TestCase):
         self.assertEqual(len(adapter_pairs(a)),12)
         a.pop(next(iter(a)))
         with self.assertRaises(ValueError):adapter_pairs(a)
+
+    def test_zero_contrast_optical(self):
+        a=np.full((3,224,224,3),255,np.uint8)
+        a[1,70:140,90:130]=0
+        a[2]=0
+        x,zero=optical(a)
+        self.assertEqual([r["index"] for r in zero],[0,2])
+        np.testing.assert_array_equal(x[[0,2]],0)
+        self.assertAlmostEqual(float(np.linalg.norm(x[1])),1,places=6)
+        self.assertEqual(zero[0]["rgb_min"],[255]*3)
+        with self.assertRaises(ValueError):unit(np.zeros(5))

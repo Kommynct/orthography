@@ -155,13 +155,25 @@ def embed(model,images):
     return v
 
 def optical(images):
-    out=[]
-    for rgb in images:
+    out=[];zero=[]
+    for i,rgb in enumerate(images):
         a=np.asarray(Image.fromarray(rgb).convert("L").resize((96,96),Image.Resampling.LANCZOS),dtype=np.float32)/255
         bg=np.median(a[[0,0,-1,-1],[0,-1,0,-1]])
         a=np.abs(a-bg)
-        out.append(np.concatenate([unit(gaussian_filter(a,s).ravel()) for s in (.85,1.8,3.2)])/np.sqrt(3))
-    return np.stack(out).astype(np.float32)
+        bands=[gaussian_filter(a,s).ravel() for s in (.85,1.8,3.2)]
+        norms=[float(np.linalg.norm(b)) for b in bands]
+        require(np.isfinite(norms).all(),"nonfinite optical feature")
+        if all(n<=1e-12 for n in norms):
+            require(np.max(a)<=1e-12,"unexpected zero optical bands")
+            # Zero luminance contrast provides no category evidence.
+            out.append(np.zeros(3*a.size,dtype=np.float32))
+            zero.append({"index":i,"corner_luminance":float(bg),
+                         "rgb_min":rgb.reshape(-1,3).min(axis=0).tolist(),
+                         "rgb_max":rgb.reshape(-1,3).max(axis=0).tolist()})
+        else:
+            require(all(n>1e-12 for n in norms),"partially degenerate optical bands")
+            out.append(np.concatenate([unit(b) for b in bands])/np.sqrt(3))
+    return np.stack(out).astype(np.float32),zero
 
 def prototypes(rows):
     groups=defaultdict(set)
@@ -196,26 +208,50 @@ def main(dest):
             root=Path(t)
             rows,images=load_images(root,s)
             proto=prototypes(rows)
-            model,adapter=load_model(root,s)
-            # Exact same image preprocessing/backbone before and after alignment.
-            base=embed(model,images)
-            report["merge_checks"]=merge(model,adapter)
-            aligned=embed(model,images)
-            require(np.mean(1-np.sum(base*aligned,axis=1))>1e-6,"alignment has no effect")
-            features={"dinov2":base,"dreamsim":aligned,"optical":optical(images)}
-            values={"dinov2_embeddings":base,"dreamsim_embeddings":aligned,"prototype_mask":proto}
-            report["features"]={k:{"shape":list(v.shape),"sha256":sha_array(v)} for k,v in features.items()}
-            report["distance_matrices"]={}
-            for name,f in features.items():
+            # Fail before expensive inference if source/optical prototypes are invalid.
+            opt,zero=optical(images)
+            report.update(rows=rows,categories=M["categories"],prototype_count=int(proto.sum()),
+                          optical_zero_contrast=[{**r,**rows[r["index"]]} for r in zero],
+                          features={"optical":{"shape":list(opt.shape),"sha256":sha_array(opt)}},
+                          distance_matrices={})
+            values={"prototype_mask":proto}
+            def record_distances(name,f):
                 for family in ("shape","sketch"):
                     k=name+"_from_"+family
                     d=distances(f,rows,proto,family);values[k]=d
                     held=np.array([r["family"]!=family for r in rows])
                     target=np.array([M["categories"].index(r["category"]) for r in rows])
                     report["distance_matrices"][k]={"shape":list(d.shape),"sha256":sha_array(d),
-                        "source_label_only_held_accuracy":float(np.mean(np.argmin(d[held],axis=1)==target[held]))}
+                        "source_label_only_held_accuracy":float(np.mean(np.argmin(d[held],axis=1)==target[held])),
+                        "nearest_tied_rows":int(np.sum(np.sum(d==d.min(axis=1,keepdims=True),axis=1)>1))}
+            record_distances("optical",opt)
+            del opt,zero
+            partial=dest.parent/"partial-prescore.npz"
+            def checkpoint():
+                np.savez_compressed(partial,**values)
+                report["partial_prescore_sha256"]=hashlib.sha256(partial.read_bytes()).hexdigest()
+            checkpoint()
+            model,adapter=load_model(root,s)
+            # Exact same image preprocessing/backbone before and after alignment.
+            base=embed(model,images)
+            values["dinov2_embeddings"]=base
+            report["features"]["dinov2"]={"shape":list(base.shape),"sha256":sha_array(base)}
+            checkpoint()
+            record_distances("dinov2",base)
+            checkpoint()
+            report["merge_checks"]=merge(model,adapter)
+            aligned=embed(model,images)
+            require(np.mean(1-np.sum(base*aligned,axis=1))>1e-6,"alignment has no effect")
+            values["dreamsim_embeddings"]=aligned
+            report["features"]["dreamsim"]={"shape":list(aligned.shape),"sha256":sha_array(aligned)}
+            report["mean_paired_embedding_cosine_distance"]=float(np.mean(1-np.sum(base*aligned,axis=1)))
+            checkpoint()
+            record_distances("dreamsim",aligned)
+            checkpoint()
             out=dest.parent/"prescore.npz"
             np.savez_compressed(out,**values)
+            partial.unlink()
+            report.pop("partial_prescore_sha256")
             report.update(status="FROZEN_IMAGE_ONLY",categories=M["categories"],rows=rows,
                           prototype_count=int(proto.sum()),prescore_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
                           sketch_design_note="800 recorded rows per reader, 793 distinct images; retain all recorded trials, no imputation")
