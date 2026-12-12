@@ -80,13 +80,16 @@ def representation(assets,byid,root):
 def key(raw):
     s=raw.strip()
     if s.lower() in ("","none","na","nan","[]"):return None
-    if s[0] in "[('\"":
-        try:x=ast.literal_eval(s)
-        except (SyntaxError,ValueError):raise ValueError("response encoding") from None
-        if isinstance(x,(list,tuple)) and len(x)==1:x=x[0]
-        require(isinstance(x,str),"response encoding")
-        s=x
-    require(bool(re.fullmatch(r"[A-Za-z0-9_]+",s)) or len(s)==1 and s.isascii() and s.isprintable(),"response encoding")
+    # Source stores the last single key. Three printable nonspace tokens
+    # identified by the aggregate grammar audit are outside the name set.
+    try:x=ast.literal_eval(s)
+    except (SyntaxError,ValueError):x=None
+    if isinstance(x,(list,tuple)):
+        require(len(x)==1 and isinstance(x[0],str),"response encoding")
+        s=x[0]
+    elif isinstance(x,str):s=x
+    require(bool(re.fullmatch(r"[A-Za-z0-9_]+",s)) or
+            0<len(s)<=40 and all(c.isprintable() and not c.isspace() for c in s),"response encoding")
     return s
 
 def load_choices(p,table,classes,reader):
@@ -225,6 +228,9 @@ def main(path):
             root=Path(tmp)
             d,proof=representation(assets,byid,root)
             out["prescore"]=proof
+            previous=verified_json(P.parent/"greeble-transfer/greeble-transfer-20261212-01/metrics.json","2fdf7872d43b3860e96b6458ef03d52e5c0ebfb1")
+            require(proof==previous["prescore"],"frozen prescore mismatch")
+            out["prior_prescore_exact_match"]=True
             Path(path).with_name("prescore.json").write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
             paths=[download(byid[i],root) for i in ids]
             for p in paths:require(audit_csv(p,table)["complete"],"design verification")

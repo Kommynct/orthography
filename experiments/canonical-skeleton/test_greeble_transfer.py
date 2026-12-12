@@ -8,6 +8,9 @@ class TestTransfer(unittest.TestCase):
         self.assertIsNone(key("None"))
         self.assertIsNone(key("[]"))
         self.assertEqual(key("space"),"space")
+        self.assertEqual(key("num_+"),"num_+")
+        self.assertEqual(key("é"),"é")
+        with self.assertRaises(ValueError):key("a b")
         with self.assertRaises(ValueError):key("['a','b']")
     def test_mass_and_gradient(self):
         d=np.array([[0.,1.,2.],[1.,0.,3.],[2.,3.,0.]])
