@@ -46,8 +46,11 @@ def audit_one(m,tmp):
     d,schemas=project_structs(p,DESIGN);d=d["data"]
     c,s=m["condition"],m["session"]
     if int(d["thisCondition"].item())!=c or int(d["thisSession"].item())!=s:raise ValueError("filename and data condition")
-    for k in ("allShapes","allColours","allItemLocationsX","allItemLocationsY"):
-        if d[k].shape!=(300,6):raise ValueError("design shape")
+    dims={k:list(d[k].shape) for k in ("allShapes","allColours","allItemLocationsX","allItemLocationsY")}
+    shape=d["allShapes"].shape
+    if len(shape)!=2 or shape[1]!=6 or not 0<shape[0]<=300 or any(tuple(v)!=shape for v in dims.values()):
+        return {"id":m["public_file_id"],"group":m["group"],"condition":c,"session":s,"status":"DESIGN_SHAPE_MISMATCH","dimensions":dims,"schema":schemas["data"]}
+    trials=shape[0]
     for k,valid in (("allShapes",c!=1),("allColours",c!=2)):
         a=d[k]
         if valid:
@@ -61,7 +64,7 @@ def audit_one(m,tmp):
     if np.any(off<=0):raise ValueError("duplicate position")
     # Every shape choice is offered independently at every item; count directed denominators.
     shape_counts=np.bincount(d["allShapes"].astype(int).ravel(),minlength=9)[1:].tolist() if c!=1 else None
-    return {"id":m["public_file_id"],"sha256":m["sha256"],"group":m["group"],"condition":c,"session":s,"trials":300,
+    return {"id":m["public_file_id"],"sha256":m["sha256"],"group":m["group"],"condition":c,"session":s,"trials":trials,"status":"VERIFIED","dimensions":dims,
             "schema":schemas["data"],"shape_counts":shape_counts,"distance_min":float(off.min()),"distance_max":float(off.max()),
             "position_min":np.min(xy,axis=(0,1)).tolist(),"position_max":np.max(xy,axis=(0,1)).tolist()}
 
@@ -78,6 +81,11 @@ def main(out):
                 rows=list(pool.map(lambda m:audit_one(m,tmp),mapping))
             result["files"]=rows
             result["groups"]=len({r["group"] for r in rows})
+            result["dimension_histogram"]=dict(Counter(str(r["dimensions"]) for r in rows))
+            if any(r["status"]!="VERIFIED" for r in rows):
+                result["status"]="DESIGN_SHAPE_MISMATCH"
+                Path(out).write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+                return
             result["trials_by_condition"]={str(c):sum(r["trials"] for r in rows if r["condition"]==c) for c in (1,2,3)}
             result["shape_opportunities_by_condition"]={str(c):np.sum([r["shape_counts"] for r in rows if r["condition"]==c],axis=0).tolist() for c in (2,3)}
             result["position_range"]=[min(r["distance_min"] for r in rows),max(r["distance_max"] for r in rows)]
