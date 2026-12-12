@@ -10,3 +10,5 @@ Structural source audit [48974544199](https://github.com/Kommynct/orthography/ac
 - [L-WISE](https://github.com/MorganBDT/L-WISE) public deidentified trial release and design maps, 16-way animal and four-way moth recognition, dermoscopy/histology; possible separate familiarity/learning evidence, natural categories not glyph qualification. [2D Shape Structure](https://2dshapesstructure.github.io/) human part decomposition, not identity choices; possible structural supervision. All new source outcomes remain unopened.
 
 Do not retune VCS/Greeble. Next certify Patchwork before freezing sensory comparison. Preserve all original acceptance and seals.
+
+Patchwork source run [48974918135](https://github.com/Kommynct/orthography/actions/runs/48974918135) failed after four passing regressions: anonymous GitHub API HTTP 403 rate limit on first tree retrieval, before workbook or outcome access. Repair uses public shallow blob-filtered Git fetch of the same pinned commit/tree and original raw workbook Git blob verification. Manifest hash records path+Git object identity, not optional API file sizes. No source, outcome or admission changes.

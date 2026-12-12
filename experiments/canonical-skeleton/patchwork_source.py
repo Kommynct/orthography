@@ -4,13 +4,14 @@ import io
 import json
 import re
 import sys
+import subprocess
+import tempfile
 import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
 from collections import Counter
 from defusedxml.ElementTree import fromstring
-from recognition_sources import get
 
 REPO="feature-blindness/patchwork"
 COMMIT="f6d40d96375c79a60a2fbbcac42b9e02a2e4c741"
@@ -27,18 +28,28 @@ def blob_sha(b):
     return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
 
 def fetch_blob(path,entry):
-    if not 0<entry["size"]<=2_000_000:raise ValueError("blob bound")
+    limit=2_000_000
     url=f"https://raw.githubusercontent.com/{REPO}/{COMMIT}/"+urllib.parse.quote(path,safe="/")
     req=urllib.request.Request(url,headers={"User-Agent":"orthography-source-audit/1"})
     with urllib.request.urlopen(req,timeout=45) as f:
-        b=f.read(entry["size"]+1)
-    if len(b)!=entry["size"] or blob_sha(b)!=entry["sha"]:raise ValueError("blob mismatch")
+        b=f.read(limit+1)
+    if len(b)>limit or blob_sha(b)!=entry["sha"]:raise ValueError("blob mismatch")
     return b
 
-def tree(sha,recursive=False):
-    j=get(API+sha+("?recursive=1" if recursive else ""))
-    if j.get("sha")!=sha or j.get("truncated"):raise ValueError("tree mismatch")
-    return j["tree"]
+def git(*args):
+    return subprocess.check_output(["git",*args],stderr=subprocess.PIPE,timeout=180)
+
+def tree(root,sha,recursive=False):
+    args=["-C",str(root),"ls-tree","-z"]
+    if recursive:args.append("-r")
+    records=git(*args,sha).split(b"\0")
+    out=[]
+    for rec in records:
+        if not rec:continue
+        meta,path=rec.decode("utf-8").split("\t",1)
+        mode,kind,blob=meta.split(" ")
+        out.append({"mode":mode,"type":kind,"sha":blob,"path":path})
+    return out
 
 def workbook(b):
     with zipfile.ZipFile(io.BytesIO(b)) as z:
@@ -73,9 +84,9 @@ def workbook(b):
                         "row_elements":len(root.findall(NS+"sheetData/"+NS+"row")),"outcome_values_interpreted":0})
         return out
 
-def main(path):
+def audit(root,path):
     out={"status":"SOURCE_SCHEMA_ONLY","repo":REPO,"commit":COMMIT,"tree":TREE,"protected_outcomes_read":False,"human_outcome_values_read":False,"independent_qualified":False,"experiments":{}}
-    data=tree(DATA,True)
+    data=tree(root,DATA,True)
     for e in data:
         if e["type"]!="blob" or not re.fullmatch(r"Experiment [1-5][ab]?/Experiment [1-5][ab]?\.xlsx",e["path"]):continue
         exp=e["path"].split("/")[0]
@@ -84,17 +95,28 @@ def main(path):
             out["experiments"][exp]={"workbook_git_blob":e["sha"],"workbook_sha256":hashlib.sha256(b).hexdigest(),"sheets":workbook(b)}
         except Exception as exc:
             out["experiments"][exp]={"workbook_git_blob":e["sha"],"exception":type(exc).__name__}
-    for e in tree(STIM):
+    for e in tree(root,STIM):
         exp=e["path"]
         if exp not in out["experiments"] or e["type"]!="tree":continue
         try:
-            assets=[v for v in tree(e["sha"],True) if v["type"]=="blob" and v["path"].lower().endswith(".png")]
+            assets=[v for v in tree(root,e["sha"],True) if v["type"]=="blob" and v["path"].lower().endswith(".png")]
             groups=Counter("/".join(v["path"].split("/")[:-1]) for v in assets)
-            canonical=sorted((v["path"],v["sha"],v["size"]) for v in assets)
+            canonical=sorted((v["path"],v["sha"]) for v in assets)
             out["experiments"][exp]["stimuli"]={"tree":e["sha"],"count":len(assets),"groups":dict(groups),"manifest_sha256":hashlib.sha256(json.dumps(canonical,separators=(",",":")).encode()).hexdigest(),"first_paths":[x[0] for x in canonical[:8]],"last_paths":[x[0] for x in canonical[-8:]]}
         except Exception as exc:
             out["experiments"][exp]["stimuli"]={"exception":type(exc).__name__}
     Path(path).write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
+
+def main(path):
+    with tempfile.TemporaryDirectory() as t:
+        root=Path(t)
+        git("-C",t,"init","--quiet")
+        git("-C",t,"-c","protocol.version=2","fetch","--quiet","--depth=1","--filter=blob:none",f"https://github.com/{REPO}.git",COMMIT)
+        if git("-C",t,"rev-parse","FETCH_HEAD").decode().strip()!=COMMIT:raise ValueError("commit mismatch")
+        if git("-C",t,"rev-parse","FETCH_HEAD^{tree}").decode().strip()!=TREE:raise ValueError("tree mismatch")
+        for sub,expected in [("Data",DATA),("Stimuli",STIM)]:
+            if git("-C",t,"rev-parse",f"FETCH_HEAD:human_experiments/{sub}").decode().strip()!=expected:raise ValueError("subtree mismatch")
+        audit(root,path)
 
 if __name__=="__main__":
     main(sys.argv[1])
