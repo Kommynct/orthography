@@ -1,0 +1,822 @@
+{
+  "status": "SOURCE_DESIGN_ONLY",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "author": {
+    "repository": "himjl/hobj",
+    "commit": "95e0136ea405cd89bca4d3b9ed99195606cb765a",
+    "highvar_benchmark_blob": "ca213cedcb51a4dfb04fad6798ebcc69811f5b22",
+    "oneshot_benchmark_blob": "0240a563f8160ec6eacda03bea12b9d377b87c0e",
+    "image_manifest_loader_blob": "810d0a82dc72e9aa87b6f782782f3f674a4e8425"
+  },
+  "source_metadata_blob": "811ee67bd57774dba348c8e625eda760c9264339",
+  "schema_blob": "9daeedc8edc9240510208b363811ef6fe48d601d",
+  "images": {
+    "manifest_rows": 17106,
+    "manifests": [
+      {
+        "id": "69c5eb7cb74f46620e253dc5",
+        "rows": 12800,
+        "categories": 128,
+        "transformation_counts": {}
+      },
+      {
+        "id": "69c5eb7cb74f46620e253dc7",
+        "rows": 2,
+        "categories": 0,
+        "transformation_counts": {}
+      },
+      {
+        "id": "69c5eb7e965e9b42f25ec842",
+        "rows": 400,
+        "categories": 8,
+        "transformation_counts": {}
+      },
+      {
+        "id": "69c5ebc1eb5e5146a1253dd0",
+        "rows": 3904,
+        "categories": 64,
+        "transformation_counts": {
+          "backgrounds": 512,
+          "blur": 256,
+          "combinednat": 256,
+          "contrast": 256,
+          "delpixels": 256,
+          "inplanerotation": 448,
+          "inplanetranslation": 512,
+          "noise": 256,
+          "original": 64,
+          "outplanerotation": 832,
+          "scale": 256
+        }
+      }
+    ],
+    "oneshot_base_linkage": {
+      "transformed": 3840,
+      "exact_original_link": 3840,
+      "original": 64
+    },
+    "asset_bytes_verified": false,
+    "manifest_sha256": "1a013ee484631df2463855ffb9f631503d8f886a6e20c48b1e7da573abe12ae0"
+  },
+  "highvar": {
+    "counts": {
+      "recorded_rows": 332696,
+      "matched_image_rows": 332696
+    },
+    "trial_type_counts": {
+      "main": 319900,
+      "probe": 12796
+    },
+    "sessions": 3199,
+    "worker_tokens": 70,
+    "session_checks": {
+      "100_nonprobe_sessions": 3199,
+      "two_category_sessions": 3199
+    },
+    "distinct_unmapped_asset_ids": 0,
+    "category_pair_counts": [
+      {
+        "categories": [
+          "MutatorObject000",
+          "MutatorObject095"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject001",
+          "MutatorObject036"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject002",
+          "MutatorObject125"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject003",
+          "MutatorObject045"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject004",
+          "MutatorObject047"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject005",
+          "MutatorObject017"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject006",
+          "MutatorObject030"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject007",
+          "MutatorObject115"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject008",
+          "MutatorObject087"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject009",
+          "MutatorObject011"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject010",
+          "MutatorObject050"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject012",
+          "MutatorObject059"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject013",
+          "MutatorObject054"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject014",
+          "MutatorObject033"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject015",
+          "MutatorObject126"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject016",
+          "MutatorObject061"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject018",
+          "MutatorObject042"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject019",
+          "MutatorObject111"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject020",
+          "MutatorObject073"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject021",
+          "MutatorObject109"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject022",
+          "MutatorObject117"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject023",
+          "MutatorObject079"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject024",
+          "MutatorObject058"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject025",
+          "MutatorObject077"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject026",
+          "MutatorObject052"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject027",
+          "MutatorObject068"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject028",
+          "MutatorObject119"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject029",
+          "MutatorObject086"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject031",
+          "MutatorObject060"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject032",
+          "MutatorObject067"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject034",
+          "MutatorObject035"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject037",
+          "MutatorObject118"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject038",
+          "MutatorObject099"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject039",
+          "MutatorObject090"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject040",
+          "MutatorObject107"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject041",
+          "MutatorObject084"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject043",
+          "MutatorObject046"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject044",
+          "MutatorObject104"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject048",
+          "MutatorObject071"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject049",
+          "MutatorObject123"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject051",
+          "MutatorObject121"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject053",
+          "MutatorObject082"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject055",
+          "MutatorObject114"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject056",
+          "MutatorObject065"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject057",
+          "MutatorObject112"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject062",
+          "MutatorObject085"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject063",
+          "MutatorObject088"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject064",
+          "MutatorObject122"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject066",
+          "MutatorObject124"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject069",
+          "MutatorObject081"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject070",
+          "MutatorObject078"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject072",
+          "MutatorObject105"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject074",
+          "MutatorObject094"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject075",
+          "MutatorObject093"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject076",
+          "MutatorObject116"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject080",
+          "MutatorObject091"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject083",
+          "MutatorObject113"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject089",
+          "MutatorObject127"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject092",
+          "MutatorObject110"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject096",
+          "MutatorObject106"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject097",
+          "MutatorObject098"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject100",
+          "MutatorObject101"
+        ],
+        "sessions": 49
+      },
+      {
+        "categories": [
+          "MutatorObject102",
+          "MutatorObject103"
+        ],
+        "sessions": 50
+      },
+      {
+        "categories": [
+          "MutatorObject108",
+          "MutatorObject120"
+        ],
+        "sessions": 50
+      }
+    ],
+    "manifest_usage": {
+      "69c5eb7cb74f46620e253dc5": 319900,
+      "69c5eb7cb74f46620e253dc7": 12796
+    },
+    "worker_tokens_multiple_sessions": 68
+  },
+  "oneshot": {
+    "counts": {
+      "recorded_rows": 50940,
+      "matched_image_rows": 50940
+    },
+    "trial_type_counts": {
+      "support": 22923,
+      "catch": 7641,
+      "generalization": 20376
+    },
+    "sessions": 2547,
+    "worker_tokens": 170,
+    "session_checks": {
+      "exact_20_trial_sessions": 2547,
+      "declared_pair_matched_sessions": 2547
+    },
+    "distinct_unmapped_asset_ids": 0,
+    "category_pair_counts": [
+      {
+        "categories": [
+          "MutatorOneshotObject00",
+          "MutatorOneshotObject43"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject01",
+          "MutatorOneshotObject37"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject02",
+          "MutatorOneshotObject36"
+        ],
+        "sessions": 77
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject03",
+          "MutatorOneshotObject55"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject04",
+          "MutatorOneshotObject27"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject05",
+          "MutatorOneshotObject17"
+        ],
+        "sessions": 77
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject06",
+          "MutatorOneshotObject14"
+        ],
+        "sessions": 78
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject07",
+          "MutatorOneshotObject50"
+        ],
+        "sessions": 81
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject08",
+          "MutatorOneshotObject26"
+        ],
+        "sessions": 77
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject09",
+          "MutatorOneshotObject58"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject10",
+          "MutatorOneshotObject44"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject11",
+          "MutatorOneshotObject32"
+        ],
+        "sessions": 78
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject12",
+          "MutatorOneshotObject31"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject13",
+          "MutatorOneshotObject41"
+        ],
+        "sessions": 81
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject15",
+          "MutatorOneshotObject19"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject16",
+          "MutatorOneshotObject28"
+        ],
+        "sessions": 81
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject18",
+          "MutatorOneshotObject21"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject20",
+          "MutatorOneshotObject47"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject22",
+          "MutatorOneshotObject48"
+        ],
+        "sessions": 81
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject23",
+          "MutatorOneshotObject35"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject24",
+          "MutatorOneshotObject29"
+        ],
+        "sessions": 78
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject25",
+          "MutatorOneshotObject40"
+        ],
+        "sessions": 77
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject30",
+          "MutatorOneshotObject61"
+        ],
+        "sessions": 81
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject33",
+          "MutatorOneshotObject38"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject34",
+          "MutatorOneshotObject57"
+        ],
+        "sessions": 82
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject39",
+          "MutatorOneshotObject52"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject42",
+          "MutatorOneshotObject59"
+        ],
+        "sessions": 78
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject45",
+          "MutatorOneshotObject53"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject46",
+          "MutatorOneshotObject62"
+        ],
+        "sessions": 78
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject49",
+          "MutatorOneshotObject51"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject54",
+          "MutatorOneshotObject63"
+        ],
+        "sessions": 79
+      },
+      {
+        "categories": [
+          "MutatorOneshotObject56",
+          "MutatorOneshotObject60"
+        ],
+        "sessions": 80
+      }
+    ],
+    "manifest_usage": {
+      "69c5ebc1eb5e5146a1253dd0": 50940
+    },
+    "worker_tokens_multiple_sessions": 170
+  },
+  "cross_task_worker_token_overlap": 9,
+  "worker_linkage": "Identical public worker tokens grouped; distinct tokens do not certify distinct individuals.",
+  "design": {
+    "sha256": "85bd87189c01f8d6bc2eabe0afd1f70704d952d4038789891977747457255a40",
+    "columns": [
+      "source_row",
+      "worker_token_index",
+      "session_index",
+      "trial",
+      "asset_index",
+      "phase"
+    ],
+    "phase_codes": {
+      "0": "highvar_probe",
+      "1": "highvar_nonprobe",
+      "2": "oneshot_support",
+      "3": "oneshot_catch",
+      "4": "oneshot_generalization"
+    },
+    "arrays": {
+      "highvar": {
+        "shape": [
+          332696,
+          6
+        ],
+        "dtype": "<i4",
+        "sha256": "d21f1f894e804c08b1438985c8b337e52b1a247b8a85dadaba609e339cdd940c"
+      },
+      "oneshot": {
+        "shape": [
+          50940,
+          6
+        ],
+        "dtype": "<i4",
+        "sha256": "dacf07b390ee001864706f69661c6e3f418b2a56742663c6d5f61b828c932c0a"
+      }
+    }
+  },
+  "image_archive_downloaded": false
+}
