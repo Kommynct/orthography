@@ -14,4 +14,6 @@
 
 - [Loaiza E6](experiments/canonical-skeleton/results/loaiza-binding/loaiza-binding-20261212-02/REPORT.md): exact source assets, 18000 trials, 6175 wrong, 125 held reader/shape folds. Binding max condition error .059214 vs shuffled .060424, both NLL delta CIs include zero; lead fails, 53 beta-boundary folds. Sparse individual pairs; DEVELOPMENT EXPOSED.
 
-Next: Wyllie source-only temporal audit (E3 binary; E1/2 foils absent), independent witness search. No recruitment, synthesis, exposed tuning or seal changes.
+- [Wyllie source](experiments/canonical-skeleton/WYLLIE_SOURCE_REPORT.md): 10660 test/800 practice, exact target/post links, 24 recovered JPEG references, 190 E3 directed pairs >=10. E1/E2 role-only, E3 binary. Five source-only audits, no trial outcome access. Frozen [temporal protocol](experiments/canonical-skeleton/WYLLIE_TEMPORAL_PROTOCOL.md).
+
+Next: execute frozen Wyllie comparison; independent evidence acquisition continues. No recruitment, synthesis, exposed tuning or seal changes.
