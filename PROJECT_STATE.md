@@ -16,4 +16,6 @@
 
 - [Wyllie source](experiments/canonical-skeleton/WYLLIE_SOURCE_REPORT.md): 10660 test/800 practice, exact target/post links, 24 recovered JPEG references, 190 E3 directed pairs >=10. E1/E2 role-only, E3 binary. Five source-only audits. [Frozen evaluation](experiments/canonical-skeleton/results/wyllie-temporal/wyllie-temporal-20261212-01/REPORT.md) completed: 3922 wrong, 145 folds, all leads fail; max pair error .533523/.457619/.722232, recall .086957/.181818/.105263. DEVELOPMENT EXPOSED.
 
-Next: independent evidence acquisition and feature-attention source certification; no more Wyllie tuning. No recruitment, synthesis, exposed tuning or seal changes.
+- [SFU feature-attention acquisition](experiments/canonical-skeleton/SFU_FEATURE_SOURCE_REPORT.md): 3 public choice/category or gaze files hash/header certified, 5 original Summit archive links recovered, 21376 HTTP404. No outcomes interpreted. Category learning only; archive and design certification needed.
+
+Next: bounded SFU original archive/design audit, independent evidence acquisition; no more Wyllie tuning. No recruitment, synthesis, exposed tuning or seal changes.

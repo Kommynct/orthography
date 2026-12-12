@@ -40,3 +40,5 @@ Potential complementary temporal interference/familiarity data. If Response enco
 - Shechter OSF 643b2: complete 10-file metadata inventory; contextual familiar Hebrew supplementary only; orthographic feature p4q9u 7-file metadata inventory, familiar letter context; Kamble bx8h3 public 401, binary choice.
 
 **Decision:** Continue existing-source acquisition, not participant recruitment. The Loaiza E6 data provide the strongest verified new offered-choice structure; Wyllie the strongest cross-familiarity/temporal source. No missing source fields fabricated. Neither is yet a qualifying independent learned-glyph witness. No further exposed-fold optimization; preserve all seals and pause synthesis.
+
+- SFU feature attention: [source-only report](SFU_FEATURE_SOURCE_REPORT.md), official lab public repo pinned 7cb7bddb74da859080513997ba552caeb9a709f6, three exact Git blob/SHA256 verified response/gaze headers and five original Summit download links. No outcome values parsed, not independent recognition.
