@@ -1,0 +1,1014 @@
+{
+  "status": "SOURCE_SCHEMA_ONLY",
+  "repo": "feature-blindness/patchwork",
+  "commit": "f6d40d96375c79a60a2fbbcac42b9e02a2e4c741",
+  "tree": "e8532bfcb46cf793947aaba0517a0996bb90246d",
+  "protected_outcomes_read": false,
+  "human_outcome_values_read": false,
+  "independent_qualified": false,
+  "experiments": {
+    "Experiment 1a": {
+      "workbook_git_blob": "a47005260812da710ae8cbb74518c91061edef11",
+      "workbook_sha256": "37b21caf04f8986d9bb34711faa96373a4d8966d7d62fc3aef184e103c1d85c8",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:D7501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "a827ed23598062a85a99799569c496cfc28fa8c7",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Category 1": 60,
+          "Train/Category 2": 60,
+          "Train/Category 3": 60,
+          "Train/Category 4": 60,
+          "Train/Category 5": 60
+        },
+        "manifest_sha256": "876bb76ebfdd49b1848cc2543e0cfc9e2d5f7014537d30d9f16b0514f7716ce4",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Category 5/56.png",
+          "Train/Category 5/57.png",
+          "Train/Category 5/58.png",
+          "Train/Category 5/59.png",
+          "Train/Category 5/6.png",
+          "Train/Category 5/7.png",
+          "Train/Category 5/8.png",
+          "Train/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 1b": {
+      "workbook_git_blob": "a5ea5343ccc6f0389b6814549671b701173b3308",
+      "workbook_sha256": "637d8db3c0d505e9bf45e50d3ab2c889fea3a9057cd77a03545657f6b02482dc",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:D7501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Shape_present",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "ed823bd4427f56066456d3693e79f4f484e40750",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Shape absent/Category 1": 12,
+          "Train/Shape absent/Category 2": 12,
+          "Train/Shape absent/Category 3": 12,
+          "Train/Shape absent/Category 4": 12,
+          "Train/Shape absent/Category 5": 12,
+          "Train/Shape present/Category 1": 48,
+          "Train/Shape present/Category 2": 48,
+          "Train/Shape present/Category 3": 48,
+          "Train/Shape present/Category 4": 48,
+          "Train/Shape present/Category 5": 48
+        },
+        "manifest_sha256": "6caee0816c4c1ead85485c2bdd8b30d638f6deeaf5adbf59f053d18d2601267b",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Shape present/Category 5/45.png",
+          "Train/Shape present/Category 5/46.png",
+          "Train/Shape present/Category 5/47.png",
+          "Train/Shape present/Category 5/5.png",
+          "Train/Shape present/Category 5/6.png",
+          "Train/Shape present/Category 5/7.png",
+          "Train/Shape present/Category 5/8.png",
+          "Train/Shape present/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 2a": {
+      "workbook_git_blob": "1023bd2a339f811f40f179962d3c013377d9f55d",
+      "workbook_sha256": "97c40ff7b2830ddd1703cdccd61e7804676177e33549d579c12105428b08475c",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:D7501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "fe29ef44ce2b88eb24888d52754a5068e0afdf54",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Shape_1": 10,
+          "Test/Conflict/Shape_2": 10,
+          "Test/Conflict/Shape_3": 10,
+          "Test/Conflict/Shape_4": 10,
+          "Test/Conflict/Shape_5": 10,
+          "Test/No-shape/Shape_1": 10,
+          "Test/No-shape/Shape_2": 10,
+          "Test/No-shape/Shape_3": 10,
+          "Test/No-shape/Shape_4": 10,
+          "Test/No-shape/Shape_5": 10,
+          "Test/Shape/Shape_1": 10,
+          "Test/Shape/Shape_2": 10,
+          "Test/Shape/Shape_3": 10,
+          "Test/Shape/Shape_4": 10,
+          "Test/Shape/Shape_5": 10,
+          "Train/Category 1": 60,
+          "Train/Category 2": 60,
+          "Train/Category 3": 60,
+          "Train/Category 4": 60,
+          "Train/Category 5": 60
+        },
+        "manifest_sha256": "03c87be1610797d572aa5154f6aab64d37cb6e5e3ce96873fe7210d8437064b6",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Category 5/56.png",
+          "Train/Category 5/57.png",
+          "Train/Category 5/58.png",
+          "Train/Category 5/59.png",
+          "Train/Category 5/6.png",
+          "Train/Category 5/7.png",
+          "Train/Category 5/8.png",
+          "Train/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 2b": {
+      "workbook_git_blob": "f285482c4114778abc716f9aba833701a06e3cda",
+      "workbook_sha256": "50f7668f3a33926d15be025e6f98f58a202f7c5f26256b960b12b12406eb2b8f",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:E7501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Shape_present",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "6f5b94f0ac9df908ef269ad873da33f82f5655ce",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Shape absent/Category 1": 12,
+          "Train/Shape absent/Category 2": 12,
+          "Train/Shape absent/Category 3": 12,
+          "Train/Shape absent/Category 4": 12,
+          "Train/Shape absent/Category 5": 12,
+          "Train/Shape present/Category 1": 48,
+          "Train/Shape present/Category 2": 48,
+          "Train/Shape present/Category 3": 48,
+          "Train/Shape present/Category 4": 48,
+          "Train/Shape present/Category 5": 48
+        },
+        "manifest_sha256": "3be3c43dd74aae06121bb08f38b9ccea5450adaa1e724b76eff80cfbd46b957d",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Shape present/Category 5/45.png",
+          "Train/Shape present/Category 5/46.png",
+          "Train/Shape present/Category 5/47.png",
+          "Train/Shape present/Category 5/5.png",
+          "Train/Shape present/Category 5/6.png",
+          "Train/Shape present/Category 5/7.png",
+          "Train/Shape present/Category 5/8.png",
+          "Train/Shape present/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 3a": {
+      "workbook_git_blob": "f7a43031444c68b537e9d383d6acd4106e86b4c7",
+      "workbook_sha256": "f439da048d4327e2033769aba004e935effb583db40b9029bb68212c059ded29",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:D7501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "a4bc08dc89e12216f0befca0952e0dd880484eb1",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Category 1": 60,
+          "Train/Category 2": 60,
+          "Train/Category 3": 60,
+          "Train/Category 4": 60,
+          "Train/Category 5": 60
+        },
+        "manifest_sha256": "bea621b225ac97e959a350cafb9e44fa4bc65e960e4cef6a06526679ec8bca7d",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Category 5/56.png",
+          "Train/Category 5/57.png",
+          "Train/Category 5/58.png",
+          "Train/Category 5/59.png",
+          "Train/Category 5/6.png",
+          "Train/Category 5/7.png",
+          "Train/Category 5/8.png",
+          "Train/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 3b": {
+      "workbook_git_blob": "b34047172a4f9148cc9e160fb0c2348338f29d8f",
+      "workbook_sha256": "26399088070e2c801e78c1b4d1e6c9cc5ce13062a6a482854abb4a08475247aa",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:E7801",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Shape_present",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Shape",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7801,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5201",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5201,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "258ca596ba2f31704297761f063f0f988df6a186",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Shape absent/Category 1": 12,
+          "Train/Shape absent/Category 2": 12,
+          "Train/Shape absent/Category 3": 12,
+          "Train/Shape absent/Category 4": 12,
+          "Train/Shape absent/Category 5": 12,
+          "Train/Shape present/Category 1": 48,
+          "Train/Shape present/Category 2": 48,
+          "Train/Shape present/Category 3": 48,
+          "Train/Shape present/Category 4": 48,
+          "Train/Shape present/Category 5": 48
+        },
+        "manifest_sha256": "e8ff4f394dfc2b8a78e77ec01e93cddf70fe68a814dd05e692dd810b73e68a7f",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Shape present/Category 5/45.png",
+          "Train/Shape present/Category 5/46.png",
+          "Train/Shape present/Category 5/47.png",
+          "Train/Shape present/Category 5/5.png",
+          "Train/Shape present/Category 5/6.png",
+          "Train/Shape present/Category 5/7.png",
+          "Train/Shape present/Category 5/8.png",
+          "Train/Shape present/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 4a": {
+      "workbook_git_blob": "4bb05d08e0a0cb91568ac2fae63687df99163626",
+      "workbook_sha256": "e8bb337dbdddca0f705184b91e7ee4401fda99357161b0a5471de8f65168894f",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:D7801",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 7801,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5201",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5201,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "735a81bd1f1424e5bd23a2b6fa73e3d6a4e60e43",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Category 1": 60,
+          "Train/Category 2": 60,
+          "Train/Category 3": 60,
+          "Train/Category 4": 60,
+          "Train/Category 5": 60
+        },
+        "manifest_sha256": "86d4ab11e4fa7f302344e8b3caa63fcd9b6a167b76f9b6fb8979aa0d676cd770",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Category 5/56.png",
+          "Train/Category 5/57.png",
+          "Train/Category 5/58.png",
+          "Train/Category 5/59.png",
+          "Train/Category 5/6.png",
+          "Train/Category 5/7.png",
+          "Train/Category 5/8.png",
+          "Train/Category 5/9.png"
+        ]
+      }
+    },
+    "Experiment 4b": {
+      "workbook_git_blob": "fe3bf53d3d9ed303b61e28c6681764e211d2b349",
+      "workbook_sha256": "ce8983cbebe239ba6221963b7012c6bfb3df1f978ced5339239d06699034a4cd",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:E8101",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Shape_present",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 8101,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:E5401",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Condition",
+              "type": "s"
+            },
+            {
+              "column": "D",
+              "header": "Category",
+              "type": "s"
+            },
+            {
+              "column": "E",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5401,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "tree": "42a65e7ce9f042b6f9bcca44ce3d14e60d5a99d2",
+        "count": 500,
+        "groups": {
+          "Test/Both/Category 1": 10,
+          "Test/Both/Category 2": 10,
+          "Test/Both/Category 3": 10,
+          "Test/Both/Category 4": 10,
+          "Test/Both/Category 5": 10,
+          "Test/Conflict/Category 1": 10,
+          "Test/Conflict/Category 2": 10,
+          "Test/Conflict/Category 3": 10,
+          "Test/Conflict/Category 4": 10,
+          "Test/Conflict/Category 5": 10,
+          "Test/No-shape/Category 1": 10,
+          "Test/No-shape/Category 2": 10,
+          "Test/No-shape/Category 3": 10,
+          "Test/No-shape/Category 4": 10,
+          "Test/No-shape/Category 5": 10,
+          "Test/Shape/Category 1": 10,
+          "Test/Shape/Category 2": 10,
+          "Test/Shape/Category 3": 10,
+          "Test/Shape/Category 4": 10,
+          "Test/Shape/Category 5": 10,
+          "Train/Shape absent/Category 1": 12,
+          "Train/Shape absent/Category 2": 12,
+          "Train/Shape absent/Category 3": 12,
+          "Train/Shape absent/Category 4": 12,
+          "Train/Shape absent/Category 5": 12,
+          "Train/Shape present/Category 1": 48,
+          "Train/Shape present/Category 2": 48,
+          "Train/Shape present/Category 3": 48,
+          "Train/Shape present/Category 4": 48,
+          "Train/Shape present/Category 5": 48
+        },
+        "manifest_sha256": "a808aeecd4bdae73e72327a631194d38f4a7bf5fb498a50fbeb75afafee08ae8",
+        "first_paths": [
+          "Test/Both/Category 1/0.png",
+          "Test/Both/Category 1/1.png",
+          "Test/Both/Category 1/2.png",
+          "Test/Both/Category 1/3.png",
+          "Test/Both/Category 1/4.png",
+          "Test/Both/Category 1/5.png",
+          "Test/Both/Category 1/6.png",
+          "Test/Both/Category 1/7.png"
+        ],
+        "last_paths": [
+          "Train/Shape present/Category 5/45.png",
+          "Train/Shape present/Category 5/46.png",
+          "Train/Shape present/Category 5/47.png",
+          "Train/Shape present/Category 5/5.png",
+          "Train/Shape present/Category 5/6.png",
+          "Train/Shape present/Category 5/7.png",
+          "Train/Shape present/Category 5/8.png",
+          "Train/Shape present/Category 5/9.png"
+        ]
+      }
+    }
+  }
+}
