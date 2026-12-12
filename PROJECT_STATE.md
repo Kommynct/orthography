@@ -34,6 +34,8 @@
 
 - [HOBJ frozen learning-state comparison](experiments/canonical-skeleton/results/hobj-learning/hobj-learning-20261212-01/REPORT.md): 49023672362 archive 292a3333a23a1944694db18f1c41af3fd6b8e2fa, 50940 exact trials, nine tests, 4 prediction archives, 8218 wrong/56 timeout. DINOv2 all-prior lead improves likelihood vs nonvisual/optical, but fails original-exemplar/oracle comparator and bias criteria. Generalization tail .124011. DEVELOPMENT EXPOSED; retire one-shot. Highvar outcomes unopened, same-family dependency.
 
+- [Patchwork Exp5 source closure](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): run 49023921640 archive 02eb935cea684c54cce1d919fce67992677283f0, source feda3609beebe77d0cfcbf5a502a5a443644aba0. Four workbooks, 2300 exact stimulus tree entries, 21000 train/3150 test rows; correctness only, no selected category or exact trial-image linkage. All Patchwork source routes closed for directed errors. No outcomes interpreted.
+
 ## Next decision
 
-Resolve four previously skipped [Patchwork Experiment 5 workbooks and stimuli](experiments/canonical-skeleton/PATCHWORK_EXP5_PROTOCOL.md), source-only. 2300 exact stimulus entries, four pinned nested workbooks. Actual selected category and exact trial-image mapping not yet certified. Independent unfamiliar learned fixed multiway identity witness unresolved; prioritize new source acquisition, not retuning retired evidence. No synthesis.
+Execute bounded [artificial contour learning source audit](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): original Carvalho/Goldstone s87tf, derived t8wzy (40320 reported observations, 60 readers), delayed rr464, SAT-M q782h. Metadata and hashed headers only; require actual choice and exact image/exemplar/offer/order mappings. Shared source family, aggregate exposure only, no independent qualification by default. No protected reads or synthesis.
