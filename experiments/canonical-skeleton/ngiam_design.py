@@ -11,7 +11,7 @@ from ngiam_source import PRIOR
 
 NODE="xyz75"
 DESIGN={"data":{"thisCondition","thisSession","allShapes","allColours","allItemLocationsX","allItemLocationsY"}}
-NAME=re.compile(r"([0-9]+)_DualFeature_WholeReport_E4_C([123])_S([12])\.mat$",re.I)
+NAME=re.compile(r"([0-9]+)_DualFeature_WholeReport_E4_C([123])_S([12])\.mat_[A-Za-z]+\.[A-Za-z]+$",re.I)
 
 def file_mapping(prior):
     j=get(f"https://api.osf.io/v2/nodes/{NODE}/")["data"]["attributes"]
