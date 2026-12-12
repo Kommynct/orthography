@@ -13,3 +13,5 @@ No independent qualification; synthesis remains paused. RTNet familiar-digit cho
 
 - [Learned ambiguity](results/human-aligned/human-aligned-20261211-01/learned/REPORT.md): matched soft supervision improves all primary comparisons vs hard MLP, but fixed lead fails both RTNet cohorts; wrong NLL above uniform and large overall error overprediction. No admission.
 - [Attention partial evidence](results/human-aligned/human-aligned-20261211-01/attention/REPORT.md): conditional set NLL improves 19.3% uppercase, 11.9% lowercase vs history; maximum wrong-member error worsens, both fail. Geometry/history informative but not certified human observer. No held-reader or causal feedback claim.
+
+- [Decision Exp3](results/decision-rank/decision-rank-20261212-01/REPORT.md): 30000 first,5095 second opportunities, ten held readers. Noisy retained evidence improves intact rank but loses to summary retrieval and empirical conditional response models; failed fixed lead. Task-specific decision evidence, no independent visual identity witness. Exp2 post-cue binary source verified; WSE strict source cohort admission pending.
