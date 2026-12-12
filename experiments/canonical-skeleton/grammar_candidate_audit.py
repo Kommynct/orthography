@@ -117,7 +117,7 @@ def comay_sources(root,meta):
                    if not re.search(r"\b(p\s*[=<]|mean\s*=|accuracy\s*=|[0-9]+\.[0-9]+%)",l,re.I)]
         else:
             lines=[{"line":i,"text":l[:300]} for i,l in enumerate(txt.splitlines(),1)
-                   if re.search(r"response|choice|trial|stim|confidence|correct|condition|decision|alternative|read\\.csv|read_csv|load\\(",l,re.I)]
+                   if re.search(r"response|choice|trial|stim|confidence|correct|condition|decision|alternative|read\.csv|read_csv|load\(",l,re.I)]
         code.append({"id":ident,"provenance":prov,"extension":item["extension"],"source_lines":lines[:60]})
     return {"source_files":code,"response_files_opened":False,"fit_admitted":False}
 
