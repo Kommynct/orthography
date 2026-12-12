@@ -27,7 +27,7 @@ CHANNELS=("dreamsim","dinov2","optical")
 MODELS=CHANNELS+("uniform","response_prior","target_prior")
 BETAS=np.array([0,.125,.25,.5,1,2,3,4,6,8,12,16,24,32,48,64,96,128,192,256])
 LAPSES=np.array([.001,.01,.025,.05,.1,.2,.35,.5,.75])
-MISSING={"","NaN","nan","NA"}
+MISSING={"","NaN","nan","NA","na"}
 EPS=1e-12
 
 def require(ok,msg):

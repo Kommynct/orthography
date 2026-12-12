@@ -4,7 +4,7 @@ from aligned_choice import K,CATEGORIES,MODELS,folds,grid,fit,response_values,sc
 
 class Choice(unittest.TestCase):
     def test_response(self):
-        self.assertEqual(response_values([{"object_response":CATEGORIES[0]},{"object_response":"NaN"}],[0,1]).tolist(),[0,K])
+        self.assertEqual(response_values([{"object_response":CATEGORIES[0]}]+[{"object_response":x} for x in ("","NaN","nan","NA","na")],range(6)).tolist(),[0]+[K]*5)
         with self.assertRaises(ValueError):response_values([{"object_response":"unknown"}],[0])
 
     def test_fold_separation(self):
