@@ -1,0 +1,159 @@
+{
+  "status": "SOURCE_METADATA_ONLY",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "author_code_provenance": {
+    "repository": "himjl/hobj",
+    "commit": "95e0136ea405cd89bca4d3b9ed99195606cb765a",
+    "doi": "10.1371/journal.pcbi.1011713",
+    "source_blobs": {
+      "hobj/data/behavior.py": "15d68754c41d026bda01286b69c6bab55c893c5a",
+      "hobj/data/download.py": "62a797e68650560b82f2ecf91b520f403232b565",
+      "hobj/data/images.py": "810d0a82dc72e9aa87b6f782782f3f674a4e8425",
+      "hobj/benchmarks/binary_classification/simulation.py": "39b3300caf2729ba8a6797005b378486685adff7",
+      "hobj/benchmarks/generalization/simulator.py": "8b9c2ae4cccf4f2fc54d0177645af7fb91953f0a"
+    },
+    "documented_tasks": [
+      "highvar_binary",
+      "oneshot_binary"
+    ],
+    "required_behavior_fields": [
+      "trial",
+      "assignment_id",
+      "worker_id",
+      "subtask",
+      "image_id",
+      "trial_type",
+      "stimulus_duration_msec",
+      "reaction_time_msec",
+      "timed_out",
+      "perf",
+      "timestamp_start"
+    ],
+    "oneshot_additional_fields": [
+      "slot"
+    ],
+    "image_manifest_fields": [
+      "image_id",
+      "sha256",
+      "relpath"
+    ],
+    "chosen_action_certified": false
+  },
+  "inventory": {
+    "root": "pj6wm",
+    "pages": 4,
+    "nodes": [
+      "pj6wm"
+    ],
+    "extensions": {
+      ".csv": 6,
+      ".gz": 1
+    },
+    "files": [
+      {
+        "node": "pj6wm",
+        "extension": ".csv",
+        "size": 4069151,
+        "sha256": "2451acb4cf05ad9ec92d61c5019979d8beb7e120449d69ef0ab0b4d423941113",
+        "public_file_id": "69c5eb7cb74f46620e253dc5",
+        "role_hints": [
+          "data"
+        ]
+      },
+      {
+        "node": "pj6wm",
+        "extension": ".csv",
+        "size": 341,
+        "sha256": "8f57c15a09a2ca1715524715ad9fbc47a9e9dddc986d0c23482363826271b09e",
+        "public_file_id": "69c5eb7cb74f46620e253dc7",
+        "role_hints": [
+          "data"
+        ]
+      },
+      {
+        "node": "pj6wm",
+        "extension": ".csv",
+        "size": 199931,
+        "sha256": "5ba13e7eafacdc24f4b500582e04f5e45f70260cf6b4c4f497e6c4ad7515ed71",
+        "public_file_id": "69c5eb7e965e9b42f25ec842",
+        "role_hints": [
+          "data"
+        ]
+      },
+      {
+        "node": "pj6wm",
+        "extension": ".csv",
+        "size": 1545200,
+        "sha256": "91c02377b0862e6374c7e767d23d08d1a7638fe668a04c5a6d90d80399f27cc3",
+        "public_file_id": "69c5ebc1eb5e5146a1253dd0",
+        "role_hints": [
+          "data"
+        ]
+      },
+      {
+        "node": "pj6wm",
+        "extension": ".gz",
+        "size": 486221457,
+        "sha256": "cb8a8ddf92e109701718c57dcab90c3908568c1ec7f0ed3d33ca42c860eb7e6a",
+        "public_file_id": "69c5ee3e91d336981f1fe424",
+        "role_hints": [
+          "data"
+        ]
+      },
+      {
+        "node": "pj6wm",
+        "extension": ".csv",
+        "size": 11764146,
+        "sha256": "000c5c678b038b5a61096d1047940e2daf90c0871d25a54ad19a4856898340d7",
+        "public_file_id": "qvfea",
+        "role_hints": [
+          "behavior",
+          "data",
+          "task"
+        ]
+      },
+      {
+        "node": "pj6wm",
+        "extension": ".csv",
+        "size": 66836650,
+        "sha256": "43ba1ca64914e101bb6142527d436ea67263f77c9ff3900e62d0fd946e4fc5ac",
+        "public_file_id": "2r5eu",
+        "role_hints": [
+          "behavior",
+          "data",
+          "task"
+        ]
+      }
+    ],
+    "file_count": 7,
+    "complete": true,
+    "errors": [],
+    "outcomes_read": false
+  },
+  "orientation_feedback_inventory": {
+    "root": "vy7jn",
+    "pages": 2,
+    "nodes": [
+      "vy7jn"
+    ],
+    "extensions": {},
+    "files": [],
+    "file_count": 0,
+    "complete": false,
+    "errors": [
+      {
+        "node": "vy7jn",
+        "kind": "children",
+        "http": 401
+      },
+      {
+        "node": "vy7jn",
+        "kind": "storage",
+        "http": 401
+      }
+    ],
+    "outcomes_read": false
+  }
+}
