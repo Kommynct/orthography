@@ -29,7 +29,7 @@ ID_PNG=re.compile(r"^(abst|conc)_(\d+)\.png$",re.I)
 
 def code_windows(text):
     lines=text.splitlines()
-    out={}
+    out={"cue_assignment_exact":[{"line":i+1,"source":lines[i]} for i in range(3365,min(3445,len(lines))) if len(lines[i])<600]}
     for token in TARGETS:
         hits=[i for i,line in enumerate(lines) if token.lower() in line.lower()]
         # Stable bounded windows across the source, with original line numbers.
@@ -85,7 +85,7 @@ def design_check(p,images):
     # Independent structural checks at every plausible source convention, do not select a convention by outcomes.
     valid={c:{i["number"] for i in images if i["condition"]==c} for c in ("abst","conc")}
     checks=Counter();pairs=Counter();group=Counter();ids=Counter();cue=Counter();set_size=Counter()
-    family_ids={"abst":set(),"conc":set()}
+    family_ids={"abst":set(),"conc":set()};cue_mapping=Counter()
     for r in design_rows(p):
         if r["block"]!="test":continue
         group[r["ID"]]+=1
@@ -111,10 +111,13 @@ def design_check(p,images):
         family_ids[cond].update(offer)
         for j in (1,2):pairs[(cond,offer[0],offer[j])]+=1
         cue[r["retroCueCond"]]+=1;set_size[n]+=1
+        a,b,prev=(int(r[k]) for k in ("retroCueItem1","retroCueItem2","lure_cued1"))
+        ti,li=study.index(offer[0]),study.index(offer[1])
+        cue_mapping[(r["retroCueCond"],a==-1,b==-1,0<=a<n,0<=b<n,a==ti,b==ti,a==li,b==li,prev)]+=1
     return {"checks":dict(checks),"readers":len(group),"test_rows_per_reader_hist":dict(Counter(group.values())),
             "shape_id_ranges":{k:{"count":len(s),"min":min(s),"max":max(s)} for k,s in family_ids.items()},
             "family_specific_directed_pairs":len(pairs),"pair_offer_count_hist":dict(Counter(pairs.values())),
-            "cue_counts":dict(cue),"set_size_counts":dict(set_size),"outcome_values_projected":False}
+            "cue_counts":dict(cue),"set_size_counts":dict(set_size),"cue_mapping_joint":[{"cue":k[0],"a_missing":k[1],"b_missing":k[2],"a_valid":k[3],"b_valid":k[4],"a_target":k[5],"b_target":k[6],"a_lure":k[7],"b_lure":k[8],"previous_lure_label":k[9],"count":v} for k,v in sorted(cue_mapping.items())],"outcome_values_projected":False}
 
 def main(output):
     old=json.loads(PRIOR.read_text())
