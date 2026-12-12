@@ -29,7 +29,7 @@ def fetch(entry):
 
 def raster(b):
     with Image.open(io.BytesIO(b)) as im:
-        original={"size":list(im.size),"mode":im.mode}
+        original={"original_dimensions":list(im.size),"mode":im.mode}
         rgba=np.asarray(im.convert("RGBA").resize((60,60),Image.Resampling.LANCZOS),dtype=float)/255
     alpha=rgba[:,:,3]
     rgb=rgba[:,:,:3]*alpha[:,:,None]+1-alpha[:,:,None]
@@ -58,26 +58,36 @@ def normal(d):
     if not np.isfinite(d).all() or np.any(d<0) or not med>1e-12:raise ValueError("matrix normalization")
     return d/med
 
-def design(b):
+def design_groups(b):
     groups=defaultdict(set)
     readers=defaultdict(set)
+    duplicate_readers=set()
+    duplicate_keys=0
     rr=csv.reader(io.StringIO(b.decode("utf-8-sig")))
     if next(rr)!=MANIFEST["trial"]["header"]:raise ValueError("schema")
     rows=0
     for r in rr:
         if not r:continue
         if len(r)!=5:raise ValueError("row width")
-        # Explicitly project only the three design fields. x/y never interpreted here.
         uid,t,i=r[:3];t=int(t);i=int(i)
         if not uid or not 1<=t<=6 or not 1<=i<=30:raise ValueError("design domain")
-        if i in groups[(uid,t)]:raise ValueError("duplicate item")
+        if i in groups[(uid,t)]:
+            duplicate_readers.add(uid);duplicate_keys+=1
         groups[(uid,t)].add(i);readers[uid].add(t);rows+=1
+    # No attempt to select one of several submissions. Keep complete unique readers only.
+    eligible={u for u,ts in readers.items() if u not in duplicate_readers and ts==set(range(1,7)) and all(len(groups[(u,t)])==16 for t in ts)}
+    kept={k:ids for k,ids in groups.items() if k[0] in eligible}
+    return groups,readers,kept,duplicate_readers,duplicate_keys,rows
+
+def design(b):
+    groups,readers,kept,duplicates,duplicate_keys,rows=design_groups(b)
     pair_counts=Counter()
-    for ids in groups.values():
+    for ids in kept.values():
         v=sorted(ids)
         for n,i in enumerate(v):
             for j in v[n+1:]:pair_counts[i,j]+=1
-    return {"rows":rows,"readers":len(readers),"trials":len(groups),"items_per_trial":dict(Counter(map(len,groups.values()))),"trials_per_reader":dict(Counter(map(len,readers.values()))),"pair_count":len(pair_counts),"pair_opportunities":sum(pair_counts.values()),"minimum_pair_opportunities":min(pair_counts.values()),"maximum_pair_opportunities":max(pair_counts.values())}
+    if not kept:raise ValueError("no unambiguous complete readers")
+    return {"rows":rows,"readers":len(readers),"trials":len(groups),"items_per_trial":dict(Counter(map(len,groups.values()))),"trials_per_reader":dict(Counter(map(len,readers.values()))),"duplicate_reader_count":len(duplicates),"duplicate_key_extra_rows":duplicate_keys,"incomplete_nonduplicate_readers":len(readers)-len(duplicates)-len({u for u,t in kept}),"eligible_readers":len({u for u,t in kept}),"eligible_trials":len(kept),"eligible_item_rows":sum(map(len,kept.values())),"pair_count":len(pair_counts),"pair_opportunities":sum(pair_counts.values()),"minimum_pair_opportunities":min(pair_counts.values()),"maximum_pair_opportunities":max(pair_counts.values())}
 
 def main(path):
     masks={};luma={};colors=[];assets=[]
