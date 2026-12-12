@@ -1,6 +1,6 @@
 # Phase186 — complementary observer development; synthesis paused
 
-**Observer and joint solver NOT qualified. Synthesis remains paused.** Diagnostic authorization exhausted. Acceptance-v1, original observer/prescore, German seal, former Sable HOLD, reserves, negatives and inventory unchanged. Public CPU Actions; explicit request. Read [handoff](experiments/canonical-skeleton/HANDOFF.md), [complementary report](experiments/canonical-skeleton/COMPLEMENTARY_OBSERVER_REPORT.md), [exposure ledger](history/DATA.md).
+**Observer and joint solver NOT qualified. Synthesis remains paused.** Diagnostic authorization exhausted. Acceptance-v1, original observer/prescore, German seal, former Sable HOLD, reserves, negatives and inventory unchanged. Public CPU Actions only. Read [handoff](experiments/canonical-skeleton/HANDOFF.md), [complementary report](experiments/canonical-skeleton/COMPLEMENTARY_OBSERVER_REPORT.md), [exposure ledger](history/DATA.md).
 
 ## Evidence and next decision
 
@@ -14,4 +14,4 @@
 
 - [Loaiza E6](experiments/canonical-skeleton/results/loaiza-binding/loaiza-binding-20261212-02/REPORT.md): exact source assets, 18000 trials, 6175 wrong, 125 held reader/shape folds. Binding max condition error .059214 vs shuffled .060424, both NLL delta CIs include zero; lead fails, 53 beta-boundary folds. Sparse individual pairs; DEVELOPMENT EXPOSED.
 
-Next: existing sources only, Wyllie temporal/familiarity audit (E3 binary; E1/2 foils absent), independent witness search. No recruitment, synthesis, exposed-fold tuning or seal changes.
+Next: Wyllie source-only temporal audit (E3 binary; E1/2 foils absent), independent witness search. No recruitment, synthesis, exposed tuning or seal changes.
