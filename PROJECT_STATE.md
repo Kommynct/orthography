@@ -38,6 +38,8 @@
 
 - [Contour learning schema audit](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): 49024528791 archive 3b980c2d01857ff13d95326936f2b4305f0cbc42, source 2456996aaa06bcd15648bab9219e2ef512827e0c. Two exact trial CSVs retain resp, corr_resp, fileinfo, trial, block, schedule, studied and cat_structure; 132 GIF entries in partial materials inventory. Delayed source aggregates only, SAT-M public listing empty. No outcomes interpreted.
 
+- [Contour exact design inventory](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): 49025615031 / 7021f6d6abff6f6bcf78cb103d5360cad9a43672 / 6a4eb2b59bd9ce10ba55cb014fc8c3fe14341997. Complete 192 GIF entries, 63168 Experiment 2 rows, 94 file-local reader tokens, 9024 test, 188 groups with three target labels; simultaneous preceding labeled image. Structure+basename resolves all recorded references, but a04 anomalously frequent and b04-f04 absent in both sets. Exact identity integrity unverified; no outcomes.
+
 ## Next decision
 
-Run bounded outcome-blind contour design linkage (materials x649j, exact original wdsaq/5eqv2, author README 5wrje), verify complete original GIF manifest, exact trial-image mapping, target label consistency and trial order. Category/offer semantics still require certification, not independent learned fixed glyph qualification. No protected reads or synthesis.
+Run pinned contour byte and design consistency audit: verify 192 GIF bytes, exact structure+filename links, target-category consistency, study/test coverage, old/new flag agreement, and aggregate mismatch locations. Diagnostic mapping never repairs data. If source integrity fails, resolve via original author files or close route; original Experiment 1 source remains same-family auxiliary lead. No independent qualification, protected reads or synthesis.
