@@ -1,0 +1,100 @@
+name: Loaiza held-reader and shape binding (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/loaiza-binding-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-loaiza-binding-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[loaiza-binding]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh explicit request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/loaiza-binding-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='development-only' and req['protected']=='never_read'
+          assert re.fullmatch(r'loaiza-binding-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/loaiza-binding')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install pinned CPU environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/ambiguity-env"
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip check
+      - name: Test frozen geometry and binding models
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m unittest test_loaiza_design_audit test_loaiza_e6_source test_loaiza_binding -v
+      - name: Acquire exact E6 sources and evaluate held shapes and readers
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          py="$RUNNER_TEMP/ambiguity-env/bin/python"
+          id=$(python3 -c 'import json;print(json.load(open("loaiza-binding-request.json"))["id"])')
+          out="results/loaiza-binding/$id"
+          mkdir -p "$out"
+          export LOAIZA_OUT="$out"
+          test "$(git hash-object results/recognition-source/recognition-source-20261212-05/source.json)" = e77385b32a31a1567e29b93a0ca2407057162eb3
+          test "$(git hash-object results/recognition-source/recognition-source-20261212-06/source.json)" = 0a539cd329c473308e768264bb6ab95cf42771e0
+          test "$(git hash-object results/recognition-source/recognition-source-20261212-06/e6-image-manifest.json)" = f3a73c39c846d21a14ebd04f565fdd11e4f8b7d3
+          test "$(git hash-object geometry_observer.py)" = c782505e50d7acb0a660325edf6a4f5b576c2ed5
+          "$py" - <<'PY'
+          import json,os,traceback
+          from pathlib import Path
+          import loaiza_binding
+          out=Path(os.environ["LOAIZA_OUT"])/"binding.json"
+          try:
+              loaiza_binding.main(out)
+          except Exception as e:
+              frame=traceback.extract_tb(e.__traceback__)[-1]
+              obj={"status":"FAILED","exception_type":type(e).__name__,
+                   "file":Path(frame.filename).name,"line":frame.lineno,"function":frame.name,
+                   "development_outcome_access_attempted":loaiza_binding.OUTCOME_ACCESS_STARTED,"protected_outcomes_read":False,
+                   "independent_qualified":False}
+              out.write_text(json.dumps(obj,indent=2)+"\n")
+          PY
+          sha256sum "$out"/*.json
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Loaiza contextual binding evaluation'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          "$py" - <<'PY'
+          import json,os
+          from pathlib import Path
+          obj=json.loads((Path(os.environ["LOAIZA_OUT"])/"binding.json").read_text())
+          print(obj["status"])
+          if obj["status"]=="FAILED":raise SystemExit(1)
+          PY
