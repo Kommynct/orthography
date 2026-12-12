@@ -207,7 +207,13 @@ def main(output):
             try:
                 p=download(m,root)
                 if m["extension"]==".zip":
-                    obj["materials"][ident]={"source":m,**audit_zip(p)}
+                    audit=audit_zip(p)
+                    images=audit.pop("images")
+                    manifest=Path(output).parent/("images-"+ident+".json")
+                    manifest.write_text(json.dumps(images,separators=(",",":"))+"\n")
+                    obj["materials"][ident]={"source":m,**audit,"image_manifest":manifest.name,
+                        "image_manifest_sha256":hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                        "image_path_examples":[v["path"] for v in images[:16]]}
                 else:
                     raw=p.read_text(encoding="utf-8-sig")
                     obj["materials"][ident]={"source":m,"matches":excerpts(raw,80)}
