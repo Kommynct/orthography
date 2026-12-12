@@ -43,6 +43,9 @@ def rtf_text(raw):
             emit(c.encode("latin1").decode(codepage,errors="replace"));continue
         if i>=len(s):raise ValueError("RTF trailing slash")
         c=s[i];i+=1
+        if c in "\r\n":
+            if c=="\r" and i<len(s) and s[i]=="\n":i+=1
+            emit("\n");continue
         if c in "\\{}":emit(c);continue
         if c=="'":
             if i+2>len(s):raise ValueError("RTF hex escape")
