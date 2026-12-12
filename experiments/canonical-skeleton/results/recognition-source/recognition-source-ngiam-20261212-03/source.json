@@ -1,0 +1,163 @@
+{
+  "status": "METADATA_ONLY",
+  "human_outcomes_read": false,
+  "protected_outcomes_read": false,
+  "files": 180,
+  "filename_patterns": {
+    "#_DualFeature_WholeReport_E#_C#_S#.mat_X.X": 180
+  },
+  "task_selection_code": [
+    {
+      "line": 325,
+      "text": "deltaX = NaN(1,stimulus.nOrientations);"
+    },
+    {
+      "line": 326,
+      "text": "deltaY = NaN(1,stimulus.nOrientations);"
+    },
+    {
+      "line": 327,
+      "text": ""
+    },
+    {
+      "line": 328,
+      "text": "for thisOrientation = 1:stimulus.nOrientations"
+    },
+    {
+      "line": 329,
+      "text": "    [deltaX, deltaY] = pol2cart(stimulus.orientations_rad,stimulus.responseSize_pix/1.75);   % The -3 here is to just cut off some of the line protruding the circle"
+    },
+    {
+      "line": 330,
+      "text": "end"
+    },
+    {
+      "line": 767,
+      "text": "                        % Calculate the polar coordinates"
+    },
+    {
+      "line": 768,
+      "text": "                        [angle_rad,dist_pix] = cart2pol(cartX,cartY);"
+    },
+    {
+      "line": 769,
+      "text": "                        insideColour = [];"
+    },
+    {
+      "line": 770,
+      "text": "                        % Compare to bar lengths divided by 2"
+    },
+    {
+      "line": 771,
+      "text": "                        insideColour = dist_pix < responseRadii/2;"
+    },
+    {
+      "line": 772,
+      "text": "                        % If they don't specifically mouse in from the corner, you"
+    },
+    {
+      "line": 773,
+      "text": "                        % get a 0 error here with this test. In that case, just"
+    },
+    {
+      "line": 774,
+      "text": "                        % pick the outmost colour"
+    },
+    {
+      "line": 775,
+      "text": "                        if sum(insideColour == 0)"
+    },
+    {
+      "line": 776,
+      "text": "                            insideColour(1) = 1;"
+    },
+    {
+      "line": 777,
+      "text": "                        end"
+    },
+    {
+      "line": 778,
+      "text": "                        whichColour = max(find(insideColour));       % Determines which colour was clicked based on radius"
+    },
+    {
+      "line": 779,
+      "text": ""
+    },
+    {
+      "line": 780,
+      "text": "                        % Now get which direction"
+    },
+    {
+      "line": 781,
+      "text": "                        angleResponse_deg = rad2deg(angle_rad);     % Note that 0 is East here."
+    },
+    {
+      "line": 782,
+      "text": "                        angleCheck = linspace(-180,180,stimulus.nOrientations+1);"
+    },
+    {
+      "line": 783,
+      "text": "                        angleDiff = abs(angleCheck-angleResponse_deg);"
+    },
+    {
+      "line": 784,
+      "text": "                        whichAngle = find(min(angleDiff) == angleDiff);"
+    },
+    {
+      "line": 785,
+      "text": "                        if whichAngle == stimulus.nOrientations+1"
+    },
+    {
+      "line": 786,
+      "text": "                            whichAngle = 1;"
+    },
+    {
+      "line": 787,
+      "text": "                        end"
+    },
+    {
+      "line": 788,
+      "text": ""
+    },
+    {
+      "line": 804,
+      "text": "                                % Save response"
+    },
+    {
+      "line": 805,
+      "text": "                                currentTime = GetSecs;"
+    },
+    {
+      "line": 806,
+      "text": "                                data.allResponseTimes(thisTrial,responseItem) = currentTime - responseTime;"
+    },
+    {
+      "line": 807,
+      "text": "                                thisTrialColourResponses(responseItem) = whichColour;"
+    },
+    {
+      "line": 808,
+      "text": "                                thisTrialShapeResponses(responseItem) = whichAngle;"
+    },
+    {
+      "line": 809,
+      "text": "                                responseOrder = [responseOrder responseItem];"
+    },
+    {
+      "line": 810,
+      "text": "                                responseOrder = unique(responseOrder,'stable'); % In case of updated responses...but do I want this?"
+    },
+    {
+      "line": 811,
+      "text": "                                itemResponse(responseItem) = 1; % Confirm this item has been responded to"
+    },
+    {
+      "line": 812,
+      "text": "                            end"
+    },
+    {
+      "line": 813,
+      "text": "                        end"
+    }
+  ]
+}
