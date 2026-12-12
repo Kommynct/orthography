@@ -26,6 +26,8 @@
 
 - [Mooney behavioral preflight](experiments/canonical-skeleton/results/mooney-precheck/mooney-precheck-20261212-01/REPORT.md): run 49019089401 archive 89fff7fd581e489237e813b0d9e55db2e42f361c, all array hashes verified, 33811 rows, 11240 ordered complete triplets, 91 incomplete rows, 1054 reader tokens, 512 concepts; author binary recognition coding certified. HOBJ six exact CSV headers verified, no outcomes.
 
+- [Mooney frozen subjective recognition comparison](experiments/canonical-skeleton/results/mooney-behavior/mooney-behavior-20261212-01/REPORT.md): 49019257303 archive 6b629f248e35f5a1737a2e9e6ed7e1c7a0a06550, 11240 complete triplets, 11 tests passed, four prediction archives; local DINOv2 better than optical and DreamSim but fails global comparator and frozen bias/tail requirements. DEVELOPMENT EXPOSED, retire; no identity qualification.
+
 ## Next decision
 
-Execute frozen Mooney subjective pre/post recognition-state comparison, separate gray endpoint; no verbal analysis. Retire exposed folds and record exact failure/admission. HOBJ auxiliary binary learning source requires exact image/design linkage; independent unfamiliar learned identity witness unresolved. No generation.
+Execute [HOBJ exact binary learning design certification](experiments/canonical-skeleton/HOBJ_DESIGN_PROTOCOL.md), verify recorded schedules and manifest joins before justifying bounded image acquisition. Preserve all original response fields unopened. Independent unfamiliar learned multiway identity witness unresolved. No synthesis.

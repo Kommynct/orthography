@@ -10,3 +10,6 @@ Read AGENTS.md, PROJECT_STATE.md, history/DATA.md. ChatGPT/GitHub only, free pub
 
 
 Preflight completed: 49019089401 / 89fff7fd581e489237e813b0d9e55db2e42f361c / 9daeedc8edc9240510208b363811ef6fe48d601d. 11240 triplets, 91 incomplete rows, 1054 reader tokens, 512 concepts. Author binary recognition evidence verified; pin exact input, run frozen evaluator. HOBJ six CSV headers verified, image archive still unopened. No behavioral outcomes accessed yet.
+
+
+Mooney comparison completed, DEVELOPMENT_EXPOSED, all admissions fail; 6b629f248e35f5a1737a2e9e6ed7e1c7a0a06550 / 56afe690c73a4a532b004838fedd695eee81b6f2. Retire exposed folds; see result REPORT.md. Next HOBJ_DESIGN_PROTOCOL.md exact source-only schedule and image ancestry audit. No image archive until actual design verified; no independent qualification.
