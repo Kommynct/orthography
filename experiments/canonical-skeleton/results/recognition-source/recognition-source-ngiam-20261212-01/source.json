@@ -1,0 +1,2037 @@
+{
+  "status": "SOURCE_SCHEMA_ONLY",
+  "protected_outcomes_read": false,
+  "human_outcomes_read": false,
+  "independent_qualified": false,
+  "nodes": {
+    "3hvzw": {
+      "title": "Experiment 1 Data",
+      "public": true
+    },
+    "3u97f": {
+      "title": "Reproducible Pipeline",
+      "public": true
+    },
+    "6yg5b": {
+      "title": "Experiment Code and Stimuli",
+      "public": true
+    },
+    "ezqax": {
+      "title": "Analysis Code",
+      "public": true
+    },
+    "hsjqn": {
+      "title": "Experiment 2 Data",
+      "public": true
+    },
+    "r6pg4": {
+      "title": "Experiment 3 Data",
+      "public": true
+    },
+    "wjr7u": {
+      "title": "Object-based encoding constrains storage in visual working memory",
+      "public": true
+    },
+    "xyz75": {
+      "title": "Experiment 4 Data",
+      "public": true
+    }
+  },
+  "docs": {
+    "g8vu4": {
+      "sha256": "f7435aafef7f763ce4f43bbb18784ea2f2a5566ae980b515e4283a732a204296",
+      "lines": 36,
+      "windows": [
+        {
+          "line": 15,
+          "text": "The data is saved in the `data` structure within each .mat file."
+        },
+        {
+          "line": 16,
+          "text": ""
+        },
+        {
+          "line": 17,
+          "text": "- `data.thisCondition`: Which condition the participant was completing (one of three)."
+        },
+        {
+          "line": 18,
+          "text": "- `data.thisSession`: Which session the participant was completing (one of two)."
+        },
+        {
+          "line": 19,
+          "text": "- `data.allColours`: Which colours were presented on each trial (row) for each item (column). (May be NaNs if not presented in that condition.)"
+        },
+        {
+          "line": 20,
+          "text": "- `data.allOrientations`: Which orientations were presented on each trial (row) for each item (column). (May be NaNs if not presented in that condition.)"
+        },
+        {
+          "line": 21,
+          "text": "- `data.allColourResponses`: Which colour responses the participant made on each trial (row) for each response (column)."
+        },
+        {
+          "line": 22,
+          "text": "- `data.allOrientationResponses`: Which orientation responses the participant made on each trial (row) for each response (column)."
+        },
+        {
+          "line": 23,
+          "text": "- `data.allResponseOrders`: The order in which the participants responded for each trial (row). i.e. 1 means that item (column) was responded to first."
+        },
+        {
+          "line": 24,
+          "text": "- `data.allResponseTimes`: The response time for each trial (row) for each item (column), measured from the onset of the response screen."
+        },
+        {
+          "line": 25,
+          "text": "- `data.allItemLocationsX`: The x-coordinate for each item (column) for each trial (row)."
+        },
+        {
+          "line": 26,
+          "text": "- `data.allItemLocationsY`: The y-coordinate for each item (column) for each trial (row)."
+        },
+        {
+          "line": 27,
+          "text": ""
+        },
+        {
+          "line": 28,
+          "text": "### Other saved structures"
+        }
+      ]
+    },
+    "gq3jp": {
+      "sha256": "d71707742fbad08fdbb20cf3934fe08d655fb81b7c06e64d2802e5a6fb4b4396",
+      "lines": 920,
+      "windows": [
+        {
+          "line": 74,
+          "text": ""
+        },
+        {
+          "line": 75,
+          "text": "% Set up experiment parameters"
+        },
+        {
+          "line": 76,
+          "text": "experiment.setSize = 6;                    % Desired set size for experiment"
+        },
+        {
+          "line": 77,
+          "text": ""
+        },
+        {
+          "line": 78,
+          "text": "experiment.nConditions = 3;                     % Number of conditions (colour, orientation, conjunction)"
+        },
+        {
+          "line": 79,
+          "text": "experiment.nTrialsPerCondition = 300;           % Number of desired trials (in this session)"
+        },
+        {
+          "line": 80,
+          "text": ""
+        },
+        {
+          "line": 81,
+          "text": "experiment.nSetSizes = numel(experiment.setSize);      % Total number of set sizes (conditions)"
+        },
+        {
+          "line": 82,
+          "text": "experiment.nTrials = experiment.nSetSizes*experiment.nTrialsPerCondition;      % Total number of trials"
+        },
+        {
+          "line": 83,
+          "text": "experiment.nBlocks = 1;                 % Number of desired blocks"
+        },
+        {
+          "line": 84,
+          "text": "experiment.nSessions = 2;"
+        },
+        {
+          "line": 87,
+          "text": "% Set up equipment parameters"
+        },
+        {
+          "line": 88,
+          "text": "runPriority = 1;                    % Priority"
+        },
+        {
+          "line": 89,
+          "text": "equipment.viewDist = 800;           % Viewing distance in mm %% ! MEASURE"
+        },
+        {
+          "line": 90,
+          "text": "equipment.ppm = 3.6;                % Pixels per mm (measure using MeasureDpi function) %% ! MEASURE"
+        },
+        {
+          "line": 91,
+          "text": ""
+        },
+        {
+          "line": 105,
+          "text": "stimulus.minFixEccentricity_dva = 2.5; % Minimum item eccentricity from fixation in degrees of visual angle"
+        },
+        {
+          "line": 106,
+          "text": "stimulus.maxFixEccentricity_dva = 10;  % Maximum item eccentricity from fixation in degrees of visual angle"
+        },
+        {
+          "line": 107,
+          "text": "stimulus.itemEccentricity_dva = 5;     % Minimum item eccentricity from each other"
+        },
+        {
+          "line": 108,
+          "text": "stimulus.regionHeight_dva = 12;        % Height of the region"
+        },
+        {
+          "line": 109,
+          "text": ""
+        },
+        {
+          "line": 110,
+          "text": "%%% Item"
+        },
+        {
+          "line": 111,
+          "text": "stimulus.itemSize_dva = 2;           % Size of item rect (everything will be contained in this box)"
+        },
+        {
+          "line": 112,
+          "text": "stimulus.circleSize_dva = .35;            % We're going to draw a little circle on the end"
+        },
+        {
+          "line": 113,
+          "text": "stimulus.lineWidth = 8;                 % Pen width for the radius of the circles"
+        },
+        {
+          "line": 118,
+          "text": "stimulus.orientations_deg(stimulus.nOrientations+1) = [];       % Possible rotations of bars"
+        },
+        {
+          "line": 119,
+          "text": "stimulus.orientations_rad = stimulus.orientations_deg/180*pi;   % Possible rotations in radians"
+        },
+        {
+          "line": 120,
+          "text": "stimulus.nShapes = 8;"
+        },
+        {
+          "line": 121,
+          "text": ""
+        },
+        {
+          "line": 122,
+          "text": "%%% Responses"
+        },
+        {
+          "line": 123,
+          "text": "stimulus.responseSize_dva = 8;          % Size of response bullseyes (needs to be smaller than item Eccentricity but not too small)"
+        },
+        {
+          "line": 124,
+          "text": "stimulus.minResponseSize_dva = stimulus.itemSize_dva + 1;   % Add one degree of visual angle to the item size for our preview window"
+        },
+        {
+          "line": 125,
+          "text": ""
+        },
+        {
+          "line": 126,
+          "text": "% Set up colour parameters"
+        },
+        {
+          "line": 139,
+          "text": "colour.black = [0, 0, 0];"
+        },
+        {
+          "line": 140,
+          "text": "colour.white = [255, 255, 255];"
+        },
+        {
+          "line": 141,
+          "text": "colour.allColours = [colour.red; colour.green; colour.blue; colour.yellow; ..."
+        },
+        {
+          "line": 142,
+          "text": "    colour.magenta; colour.white; colour.orange; colour.black; colour.grey]/255;    % New colour set for Experiment 4"
+        },
+        {
+          "line": 143,
+          "text": "% colour.allColours = [colour.red; colour.green; colour.blue; colour.yellow; ..."
+        },
+        {
+          "line": 144,
+          "text": "%     colour.magenta; colour.cyan; colour.orange; colour.purple; colour.grey]/255;"
+        },
+        {
+          "line": 145,
+          "text": ""
+        },
+        {
+          "line": 154,
+          "text": "% Set up temporal parameters"
+        },
+        {
+          "line": 155,
+          "text": "timing.fixation = 1;                % Duration of fixation point"
+        },
+        {
+          "line": 156,
+          "text": "timing.memoryDuration = .5;          % Duration of memory array"
+        },
+        {
+          "line": 157,
+          "text": "timing.delayDuration = 1;"
+        },
+        {
+          "line": 158,
+          "text": "timing.ITI = 1;                     % Duration of inter-trial interval"
+        },
+        {
+          "line": 159,
+          "text": ""
+        },
+        {
+          "line": 223,
+          "text": "if sessionNumber == '1'"
+        },
+        {
+          "line": 224,
+          "text": "    % Decide condition order, counterbalanced"
+        },
+        {
+          "line": 225,
+          "text": "    allConditionOrders = perms(1:3);"
+        },
+        {
+          "line": 226,
+          "text": "    nPerms = size(allConditionOrders,1);"
+        },
+        {
+          "line": 227,
+          "text": "    thisID = str2num(participant.ID);"
+        },
+        {
+          "line": 228,
+          "text": "    thisOrder = mod(thisID,nPerms)+1;"
+        },
+        {
+          "line": 229,
+          "text": "    participant.conditionOrder = allConditionOrders(thisOrder,:);     % Randomise the condition order for blocks"
+        },
+        {
+          "line": 230,
+          "text": "    "
+        },
+        {
+          "line": 231,
+          "text": "    % Save date"
+        },
+        {
+          "line": 240,
+          "text": "% % Save user file"
+        },
+        {
+          "line": 241,
+          "text": "cd(userDirectory);"
+        },
+        {
+          "line": 242,
+          "text": "save(participant.userFile, 'participant');"
+        },
+        {
+          "line": 243,
+          "text": "cd(expDirectory);"
+        },
+        {
+          "line": 244,
+          "text": ""
+        },
+        {
+          "line": 278,
+          "text": ""
+        },
+        {
+          "line": 279,
+          "text": "% Calculate experiment parameters"
+        },
+        {
+          "line": 280,
+          "text": "experiment.nTrialsPerBlock = experiment.nTrials/experiment.nBlocks;"
+        },
+        {
+          "line": 281,
+          "text": ""
+        },
+        {
+          "line": 282,
+          "text": "% Calculate equipment parameters"
+        },
+        {
+          "line": 283,
+          "text": "equipment.mpd = (equipment.viewDist/2)*tan(deg2rad(2*stimulus.itemEccentricity_dva))/stimulus.itemEccentricity_dva;"
+        },
+        {
+          "line": 284,
+          "text": "equipment.ppd = equipment.ppm*equipment.mpd;    % Pixels per degree"
+        },
+        {
+          "line": 285,
+          "text": ""
+        },
+        {
+          "line": 286,
+          "text": "% Calculate spatial parameters"
+        },
+        {
+          "line": 287,
+          "text": "stimulus.fixationSize_pix = round(stimulus.fixationSize_dva*equipment.ppd);"
+        },
+        {
+          "line": 288,
+          "text": ""
+        },
+        {
+          "line": 289,
+          "text": "stimulus.minFixEccentricity_pix = round(stimulus.minFixEccentricity_dva*equipment.ppd);"
+        },
+        {
+          "line": 290,
+          "text": "stimulus.maxFixEccentricity_pix = round(stimulus.maxFixEccentricity_dva*equipment.ppd);"
+        },
+        {
+          "line": 291,
+          "text": "stimulus.itemEccentricity_pix = round(stimulus.itemEccentricity_dva*equipment.ppd);"
+        },
+        {
+          "line": 292,
+          "text": "stimulus.regionHeight_pix = round(stimulus.regionHeight_dva*equipment.ppd);"
+        },
+        {
+          "line": 293,
+          "text": ""
+        },
+        {
+          "line": 294,
+          "text": "stimulus.itemSize_pix = round(stimulus.itemSize_dva*equipment.ppd);"
+        },
+        {
+          "line": 295,
+          "text": "stimulus.circleSize_pix = round(stimulus.circleSize_dva*equipment.ppd);"
+        },
+        {
+          "line": 296,
+          "text": ""
+        },
+        {
+          "line": 297,
+          "text": "stimulus.responseSize_pix = round(stimulus.responseSize_dva*equipment.ppd);"
+        },
+        {
+          "line": 298,
+          "text": "stimulus.minResponseSize_pix = round(stimulus.minResponseSize_dva*equipment.ppd);"
+        },
+        {
+          "line": 299,
+          "text": ""
+        },
+        {
+          "line": 300,
+          "text": "% Set up location rects"
+        },
+        {
+          "line": 302,
+          "text": "fixRect = CenterRectOnPoint(fixRect, screenCentreX, screenCentreY);     % Fixation rect"
+        },
+        {
+          "line": 303,
+          "text": ""
+        },
+        {
+          "line": 304,
+          "text": "itemRect = [0 0 stimulus.itemSize_pix stimulus.itemSize_pix];"
+        },
+        {
+          "line": 305,
+          "text": "circleRect = [0 0 stimulus.circleSize_pix stimulus.circleSize_pix];"
+        },
+        {
+          "line": 306,
+          "text": "colourResponseRect = [0 0 stimulus.itemSize_pix-2.1*equipment.ppd stimulus.itemSize_pix-2.1*equipment.ppd];"
+        },
+        {
+          "line": 307,
+          "text": ""
+        },
+        {
+          "line": 308,
+          "text": "regionRect = [0 0 (stimulus.minFixEccentricity_pix+stimulus.maxFixEccentricity_pix)/2 stimulus.regionHeight_pix];"
+        },
+        {
+          "line": 310,
+          "text": "rightRegionRect = CenterRectOnPoint(regionRect, screenCentreX+(stimulus.minFixEccentricity_pix+stimulus.maxFixEccentricity_pix)/2, screenCentreY);"
+        },
+        {
+          "line": 311,
+          "text": ""
+        },
+        {
+          "line": 312,
+          "text": "% Drawing bullseyes for the response texture, let's produce some rects"
+        },
+        {
+          "line": 313,
+          "text": "responseRects = NaN(4,stimulus.nColours);"
+        },
+        {
+          "line": 314,
+          "text": "responseRadii = round(linspace(stimulus.responseSize_pix,stimulus.minResponseSize_pix,stimulus.nColours+1));"
+        },
+        {
+          "line": 315,
+          "text": ""
+        },
+        {
+          "line": 316,
+          "text": "for thisColour = 1:stimulus.nColours+1"
+        },
+        {
+          "line": 317,
+          "text": "    responseBaseRects(:,thisColour) = [0 0 responseRadii(thisColour) responseRadii(thisColour)];    % Note that the last rect will be grey"
+        },
+        {
+          "line": 318,
+          "text": "end"
+        },
+        {
+          "line": 319,
+          "text": " "
+        },
+        {
+          "line": 320,
+          "text": "% Create shape cues for the response interface "
+        },
+        {
+          "line": 321,
+          "text": "shapeRects = NaN(4,stimulus.nShapes);"
+        },
+        {
+          "line": 322,
+          "text": "shapeRect = [0 0 round(stimulus.itemSize_pix/3) round(stimulus.itemSize_pix/3)];"
+        },
+        {
+          "line": 323,
+          "text": ""
+        },
+        {
+          "line": 324,
+          "text": "% We're going to calculate some cartesian changes for drawing lines"
+        },
+        {
+          "line": 331,
+          "text": ""
+        },
+        {
+          "line": 332,
+          "text": "% Calculate when breaks should occur"
+        },
+        {
+          "line": 333,
+          "text": "breakTrials = linspace(0,experiment.nTrialsPerCondition,experiment.nBlocks+1);"
+        },
+        {
+          "line": 334,
+          "text": "breakTrials(1) = [];"
+        },
+        {
+          "line": 335,
+          "text": "breakTrials(experiment.nBlocks) = [];"
+        },
+        {
+          "line": 339,
+          "text": "% the colour of the shape can be by changing the values when drawing the"
+        },
+        {
+          "line": 340,
+          "text": "% RGB layers."
+        },
+        {
+          "line": 341,
+          "text": "stimDirectory = [expDirectory '/E4_resizedStim/'];"
+        },
+        {
+          "line": 342,
+          "text": "cd(stimDirectory);"
+        },
+        {
+          "line": 343,
+          "text": ""
+        },
+        {
+          "line": 344,
+          "text": "% Set up stimulus set structure"
+        },
+        {
+          "line": 345,
+          "text": "stimulusSet = NaN(stimulus.nShapes,127,127,4);"
+        },
+        {
+          "line": 346,
+          "text": ""
+        },
+        {
+          "line": 347,
+          "text": "for thisImage = 1:stimulus.nShapes"
+        },
+        {
+          "line": 348,
+          "text": "    "
+        },
+        {
+          "line": 349,
+          "text": "    thisFile = ['E4_' num2str(thisImage) '.png'];"
+        },
+        {
+          "line": 350,
+          "text": "    [imageMatrix, ~, alphaMatrix] = imread(thisFile);"
+        },
+        {
+          "line": 351,
+          "text": "    stimulusSet(thisImage,:,:,1:3) = 255-imageMatrix;"
+        },
+        {
+          "line": 352,
+          "text": "    stimulusSet(thisImage,:,:,4) = (alphaMatrix);"
+        },
+        {
+          "line": 353,
+          "text": ""
+        },
+        {
+          "line": 354,
+          "text": "end"
+        },
+        {
+          "line": 355,
+          "text": ""
+        },
+        {
+          "line": 356,
+          "text": "% Create shape textures for easy drawing in different colors"
+        },
+        {
+          "line": 357,
+          "text": "for thisShape = 1:stimulus.nShapes"
+        },
+        {
+          "line": 358,
+          "text": "    imageMatrix = squeeze(stimulusSet(thisShape,:,:,:));"
+        },
+        {
+          "line": 359,
+          "text": "    stimTex(thisShape) = Screen('MakeTexture', ptbWindow, imageMatrix);"
+        },
+        {
+          "line": 360,
+          "text": "end"
+        },
+        {
+          "line": 361,
+          "text": ""
+        },
+        {
+          "line": 362,
+          "text": "% Create outline textures for easy drawing on response screen"
+        },
+        {
+          "line": 363,
+          "text": "outlineDirectory = [expDirectory '/E4_outlines/'];"
+        },
+        {
+          "line": 364,
+          "text": "cd(outlineDirectory);"
+        },
+        {
+          "line": 365,
+          "text": ""
+        },
+        {
+          "line": 366,
+          "text": "outlineSet = NaN(stimulus.nShapes,127,127,4);"
+        },
+        {
+          "line": 367,
+          "text": ""
+        },
+        {
+          "line": 368,
+          "text": "for thisImage = 1:stimulus.nShapes"
+        },
+        {
+          "line": 369,
+          "text": "    "
+        },
+        {
+          "line": 370,
+          "text": "    thisFile = ['E4_outline_' num2str(thisImage) '.png'];"
+        },
+        {
+          "line": 371,
+          "text": "    [imageMatrix, ~, alphaMatrix] = imread(thisFile);"
+        },
+        {
+          "line": 372,
+          "text": "    outlineSet(thisImage,:,:,1:3) = 255-imageMatrix;"
+        },
+        {
+          "line": 373,
+          "text": "    outlineSet(thisImage,:,:,4) = (alphaMatrix);"
+        },
+        {
+          "line": 375,
+          "text": "end"
+        },
+        {
+          "line": 376,
+          "text": ""
+        },
+        {
+          "line": 377,
+          "text": "for thisShape = 1:stimulus.nShapes"
+        },
+        {
+          "line": 378,
+          "text": "    imageMatrix = squeeze(outlineSet(thisShape,:,:,:));"
+        },
+        {
+          "line": 379,
+          "text": "    outlineTex(thisShape) = Screen('MakeTexture', ptbWindow, imageMatrix);"
+        },
+        {
+          "line": 399,
+          "text": "end"
+        },
+        {
+          "line": 400,
+          "text": ""
+        },
+        {
+          "line": 401,
+          "text": "for thisCondition = 1:experiment.nConditions"
+        },
+        {
+          "line": 402,
+          "text": "    "
+        },
+        {
+          "line": 403,
+          "text": "    whichCondition = participant.conditionOrder(thisCondition);"
+        },
+        {
+          "line": 404,
+          "text": "    "
+        },
+        {
+          "line": 405,
+          "text": "    % Save some parameters to data structure for convenience"
+        },
+        {
+          "line": 406,
+          "text": "    data.thisCondition = whichCondition;"
+        },
+        {
+          "line": 407,
+          "text": "    data.thisSession = participant.sessionNumber;"
+        },
+        {
+          "line": 408,
+          "text": "    "
+        },
+        {
+          "line": 409,
+          "text": "    % Set up data structures"
+        },
+        {
+          "line": 410,
+          "text": "    data.allColours = NaN(experiment.nTrials,experiment.setSize);"
+        },
+        {
+          "line": 411,
+          "text": "    data.allShapes = NaN(experiment.nTrials,experiment.setSize);"
+        },
+        {
+          "line": 412,
+          "text": "    data.allColourResponses =  NaN(experiment.nTrials,experiment.setSize);"
+        },
+        {
+          "line": 413,
+          "text": "    data.allShapeResponses = NaN(experiment.nTrials,experiment.setSize);"
+        },
+        {
+          "line": 414,
+          "text": "    data.allResponseOrders = NaN(experiment.nTrials,experiment.setSize);"
+        },
+        {
+          "line": 415,
+          "text": "    data.allResponseTimes = NaN(experiment.nTrials,experiment.setSize);"
+        },
+        {
+          "line": 416,
+          "text": "    data.allItemLocationsX = NaN(experiment.nTrials,experiment.setSize);     % Saves x-coordinates of each item"
+        },
+        {
+          "line": 417,
+          "text": "    data.allItemLocationsY = NaN(experiment.nTrials,experiment.setSize);     % Saves y-coordinates of each item"
+        },
+        {
+          "line": 418,
+          "text": "    "
+        },
+        {
+          "line": 419,
+          "text": "    % Calculate the locations for the trial"
+        },
+        {
+          "line": 427,
+          "text": ""
+        },
+        {
+          "line": 428,
+          "text": "    % Let's do all the location randomisation now first"
+        },
+        {
+          "line": 429,
+          "text": "    for thisTrial = 1:experiment.nTrials"
+        },
+        {
+          "line": 430,
+          "text": "        thisSetSize = experiment.setSize;"
+        },
+        {
+          "line": 431,
+          "text": "        sample = 1;"
+        },
+        {
+          "line": 432,
+          "text": "        while sample"
+        },
+        {
+          "line": 433,
+          "text": "            itemDist = [];"
+        },
+        {
+          "line": 434,
+          "text": "            allInd = randi(nCoords,2,thisSetSize);"
+        },
+        {
+          "line": 435,
+          "text": "            % Randomly selects one location in all quadrants"
+        },
+        {
+          "line": 436,
+          "text": "            for thisItem = 1:4"
+        },
+        {
+          "line": 437,
+          "text": "                data.allItemLocationsX(thisTrial,thisItem) = xCoords(mod(thisItem,2)+1,allInd(1,thisItem));"
+        },
+        {
+          "line": 438,
+          "text": "                data.allItemLocationsY(thisTrial,thisItem) = yCoords(ceil(thisItem/2),allInd(2,thisItem));"
+        },
+        {
+          "line": 439,
+          "text": "            end"
+        },
+        {
+          "line": 440,
+          "text": "            % Randomly select one location in left and right regions"
+        },
+        {
+          "line": 441,
+          "text": "            for thisItem = 1:2"
+        },
+        {
+          "line": 442,
+          "text": "                data.allItemLocationsX(thisTrial,thisItem+4) = xCoords(mod(thisItem,2)+1,allInd(1,thisItem+4));"
+        },
+        {
+          "line": 443,
+          "text": "                data.allItemLocationsY(thisTrial,thisItem+4) = yCoords(randi(2),allInd(2,thisItem+4));"
+        },
+        {
+          "line": 444,
+          "text": "            end"
+        },
+        {
+          "line": 445,
+          "text": "            % Check minimum distance within region for all three pairs"
+        },
+        {
+          "line": 446,
+          "text": "            allPairs = [nchoosek(1:2:5,2); nchoosek(2:2:6,2)];"
+        },
+        {
+          "line": 447,
+          "text": "            for thisPair = 1:6"
+        },
+        {
+          "line": 448,
+          "text": "                xDist = abs(data.allItemLocationsX(thisTrial,allPairs(thisPair,1)) - data.allItemLocationsX(thisTrial,allPairs(thisPair,2)));"
+        },
+        {
+          "line": 449,
+          "text": "                yDist = abs(data.allItemLocationsY(thisTrial,allPairs(thisPair,1)) - data.allItemLocationsY(thisTrial,allPairs(thisPair,2)));"
+        },
+        {
+          "line": 450,
+          "text": "                itemDist(thisPair) = sqrt(xDist^2 + yDist^2);"
+        },
+        {
+          "line": 451,
+          "text": "            end"
+        },
+        {
+          "line": 452,
+          "text": "            if ~any(itemDist < stimulus.itemEccentricity_pix)"
+        },
+        {
+          "line": 453,
+          "text": "                sample = 0;"
+        },
+        {
+          "line": 454,
+          "text": "            end"
+        },
+        {
+          "line": 519,
+          "text": "    WaitSecs(1);    "
+        },
+        {
+          "line": 520,
+          "text": "    "
+        },
+        {
+          "line": 521,
+          "text": "    for thisTrial = 1:experiment.nTrials"
+        },
+        {
+          "line": 522,
+          "text": "        "
+        },
+        {
+          "line": 523,
+          "text": "        % Check if we need to take a break"
+        },
+        {
+          "line": 545,
+          "text": "        "
+        },
+        {
+          "line": 546,
+          "text": "        % Retrieve set size"
+        },
+        {
+          "line": 547,
+          "text": "        thisSetSize = experiment.setSize;"
+        },
+        {
+          "line": 548,
+          "text": ""
+        },
+        {
+          "line": 549,
+          "text": "        % Retrieve locations"
+        },
+        {
+          "line": 550,
+          "text": "        theseItemX = data.allItemLocationsX(thisTrial,:);"
+        },
+        {
+          "line": 551,
+          "text": "        theseItemY = data.allItemLocationsY(thisTrial,:);"
+        },
+        {
+          "line": 552,
+          "text": ""
+        },
+        {
+          "line": 553,
+          "text": "        % Randomly sample colour and orientation for number of item without"
+        },
+        {
+          "line": 554,
+          "text": "        % replacement"
+        },
+        {
+          "line": 555,
+          "text": "        theseColours = randsample(stimulus.nColours,thisSetSize);"
+        },
+        {
+          "line": 556,
+          "text": "        data.allColours(thisTrial,1:thisSetSize) = theseColours;"
+        },
+        {
+          "line": 557,
+          "text": "        theseShapes = randsample(stimulus.nShapes,thisSetSize);"
+        },
+        {
+          "line": 558,
+          "text": "        data.allShapes(thisTrial,1:thisSetSize) = theseShapes;"
+        },
+        {
+          "line": 559,
+          "text": "        "
+        },
+        {
+          "line": 560,
+          "text": "        % Location of rects for this trial"
+        },
+        {
+          "line": 561,
+          "text": "        itemRects = NaN(4,thisSetSize);"
+        },
+        {
+          "line": 562,
+          "text": ""
+        },
+        {
+          "line": 563,
+          "text": "        for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 564,
+          "text": "            itemRects(:,thisItem) = CenterRectOnPoint(itemRect,theseItemX(thisItem),theseItemY(thisItem));"
+        },
+        {
+          "line": 565,
+          "text": "        end"
+        },
+        {
+          "line": 586,
+          "text": "            "
+        },
+        {
+          "line": 587,
+          "text": "            % Fill the colour rects"
+        },
+        {
+          "line": 588,
+          "text": "            Screen('FillOval', ptbWindow, colour.allColours(theseColours,:)', itemRects);"
+        },
+        {
+          "line": 589,
+          "text": "            memoryTime = Screen('Flip', ptbWindow, startTime + timing.fixation);"
+        },
+        {
+          "line": 590,
+          "text": "            "
+        },
+        {
+          "line": 591,
+          "text": "        elseif whichCondition == 2  % Shape only condition"
+        },
+        {
+          "line": 592,
+          "text": "            "
+        },
+        {
+          "line": 593,
+          "text": "         for thisItem = 1:experiment.setSize"
+        },
+        {
+          "line": 594,
+          "text": ""
+        },
+        {
+          "line": 595,
+          "text": "            xPos = theseItemX(thisItem);"
+        },
+        {
+          "line": 598,
+          "text": "            thisShape = theseShapes(thisItem);"
+        },
+        {
+          "line": 599,
+          "text": ""
+        },
+        {
+          "line": 600,
+          "text": "            Screen('DrawTexture',ptbWindow, stimTex(thisShape), [], itemRects(:,thisItem), [], [], [], colour.white);"
+        },
+        {
+          "line": 601,
+          "text": ""
+        },
+        {
+          "line": 602,
+          "text": "         end          "
+        },
+        {
+          "line": 606,
+          "text": "        elseif whichCondition == 3  % Conjunction condition"
+        },
+        {
+          "line": 607,
+          "text": ""
+        },
+        {
+          "line": 608,
+          "text": "          for thisItem = 1:experiment.setSize"
+        },
+        {
+          "line": 609,
+          "text": ""
+        },
+        {
+          "line": 610,
+          "text": "            xPos = theseItemX(thisItem);"
+        },
+        {
+          "line": 613,
+          "text": "            thisShape = theseShapes(thisItem);"
+        },
+        {
+          "line": 614,
+          "text": ""
+        },
+        {
+          "line": 615,
+          "text": "            Screen('DrawTexture',ptbWindow, stimTex(thisShape), [], itemRects(:,thisItem), [], [], [], colour.allColours(thisColour,:));"
+        },
+        {
+          "line": 616,
+          "text": ""
+        },
+        {
+          "line": 617,
+          "text": "          end          "
+        },
+        {
+          "line": 626,
+          "text": "        end"
+        },
+        {
+          "line": 627,
+          "text": ""
+        },
+        {
+          "line": 628,
+          "text": "        blankTime = Screen('Flip', ptbWindow, memoryTime + timing.memoryDuration);"
+        },
+        {
+          "line": 629,
+          "text": "        "
+        },
+        {
+          "line": 630,
+          "text": "        % Draw the probe screen and get all responses"
+        },
+        {
+          "line": 631,
+          "text": ""
+        },
+        {
+          "line": 632,
+          "text": "        responseTime = Screen('Flip', ptbWindow, blankTime + timing.delayDuration);"
+        },
+        {
+          "line": 633,
+          "text": "        thisTrialColourResponses = NaN(1,thisSetSize);"
+        },
+        {
+          "line": 634,
+          "text": "        thisTrialOrientationResponses = NaN(1,thisSetSize);"
+        },
+        {
+          "line": 635,
+          "text": "        probeScreen = 1;"
+        },
+        {
+          "line": 636,
+          "text": "        itemResponse = zeros(1,thisSetSize);        % Vector to save if response"
+        },
+        {
+          "line": 637,
+          "text": "        responseOrder = [];"
+        },
+        {
+          "line": 638,
+          "text": "        responseRects = NaN(4,thisSetSize,stimulus.nColours);"
+        },
+        {
+          "line": 639,
+          "text": "        colourResponseRects = NaN(4,thisSetSize);"
+        },
+        {
+          "line": 640,
+          "text": "             "
+        },
+        {
+          "line": 641,
+          "text": "        ShowCursor('CrossHair');"
+        },
+        {
+          "line": 651,
+          "text": ""
+        },
+        {
+          "line": 652,
+          "text": "            % Draw response placeholders at all locations yet to be responded to"
+        },
+        {
+          "line": 653,
+          "text": "            for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 654,
+          "text": "                if itemResponse(thisItem) ~= 1"
+        },
+        {
+          "line": 655,
+          "text": "                    for thisColour = 1:stimulus.nColours"
+        },
+        {
+          "line": 656,
+          "text": "                        responseRects(:,thisItem,thisColour) = CenterRectOnPoint(responseBaseRects(:,thisColour)',theseItemX(thisItem),theseItemY(thisItem));"
+        },
+        {
+          "line": 657,
+          "text": "                        Screen('FrameOval',ptbWindow,colour.white,itemRects(:,thisItem));"
+        },
+        {
+          "line": 658,
+          "text": "                    end"
+        },
+        {
+          "line": 662,
+          "text": "            % Draw submitted responses at those locations"
+        },
+        {
+          "line": 663,
+          "text": "            if whichCondition == 3  % Conjunction condition"
+        },
+        {
+          "line": 664,
+          "text": "                for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 665,
+          "text": "                    if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 666,
+          "text": "                        Screen('DrawTexture',ptbWindow, stimTex(thisTrialShapeResponses(thisItem)), [], itemRects(:,thisItem), [], [], [], colour.allColours(thisTrialColourResponses(thisItem),:));"
+        },
+        {
+          "line": 667,
+          "text": "                    end"
+        },
+        {
+          "line": 668,
+          "text": "                end"
+        },
+        {
+          "line": 669,
+          "text": "            elseif whichCondition == 2  % Shape condition"
+        },
+        {
+          "line": 670,
+          "text": "                for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 671,
+          "text": "                    if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 672,
+          "text": "                        Screen('DrawTexture',ptbWindow, stimTex(thisTrialShapeResponses(thisItem)), [], itemRects(:,thisItem), [], [], [], colour.white);"
+        },
+        {
+          "line": 673,
+          "text": "                    end"
+        },
+        {
+          "line": 674,
+          "text": "                end"
+        },
+        {
+          "line": 675,
+          "text": "            else             % Colour condition"
+        },
+        {
+          "line": 676,
+          "text": "                for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 677,
+          "text": "                    if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 678,
+          "text": "                        % Fill colour rects"
+        },
+        {
+          "line": 679,
+          "text": "                        Screen('FillOval', ptbWindow, colour.allColours(thisTrialColourResponses(thisItem),:)', itemRects(:,thisItem));"
+        },
+        {
+          "line": 680,
+          "text": "                    end"
+        },
+        {
+          "line": 681,
+          "text": "                end    "
+        },
+        {
+          "line": 685,
+          "text": " "
+        },
+        {
+          "line": 686,
+          "text": "            % Now track the mouse"
+        },
+        {
+          "line": 687,
+          "text": "            [mouseX,mouseY,mouseButtons] = GetMouse(ptbWindow);"
+        },
+        {
+          "line": 688,
+          "text": ""
+        },
+        {
+          "line": 689,
+          "text": "            % Check if mouse is within an item region"
+        },
+        {
+          "line": 690,
+          "text": "            insideItem = NaN(1,thisSetSize);"
+        },
+        {
+          "line": 691,
+          "text": "            for thisRect = 1:thisSetSize"
+        },
+        {
+          "line": 692,
+          "text": "                insideItem(thisRect) = IsInRect(mouseX,mouseY,itemRects(:,thisRect));    % Check the outmost colour rect"
+        },
+        {
+          "line": 693,
+          "text": "            end"
+        },
+        {
+          "line": 702,
+          "text": "                    elseif ~itemResponse(responseItem)"
+        },
+        {
+          "line": 703,
+          "text": "                        % Draw response placeholders at all locations yet to be responded to"
+        },
+        {
+          "line": 704,
+          "text": "                        for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 705,
+          "text": "                            if itemResponse(thisItem) ~= 1"
+        },
+        {
+          "line": 706,
+          "text": "                                for thisColour = 1:stimulus.nColours"
+        },
+        {
+          "line": 707,
+          "text": "                                    responseRects(:,thisItem,thisColour) = CenterRectOnPoint(responseBaseRects(:,thisColour)',theseItemX(thisItem),theseItemY(thisItem));"
+        },
+        {
+          "line": 708,
+          "text": "                                    Screen('FrameOval',ptbWindow,colour.white,itemRects(:,thisItem));"
+        },
+        {
+          "line": 709,
+          "text": "                                end"
+        },
+        {
+          "line": 713,
+          "text": "                        % Draw submitted responses at those locations"
+        },
+        {
+          "line": 714,
+          "text": "                        if whichCondition == 3  % Conjunction condition"
+        },
+        {
+          "line": 715,
+          "text": "                            for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 716,
+          "text": "                                if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 717,
+          "text": "                                    Screen('DrawTexture',ptbWindow, stimTex(thisTrialShapeResponses(thisItem)), [], itemRects(:,thisItem), [], [], [], colour.allColours(thisTrialColourResponses(thisItem),:));"
+        },
+        {
+          "line": 718,
+          "text": "                                end"
+        },
+        {
+          "line": 719,
+          "text": "                            end"
+        },
+        {
+          "line": 720,
+          "text": "                        elseif whichCondition == 2  % Angle condition"
+        },
+        {
+          "line": 721,
+          "text": "                            for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 722,
+          "text": "                                if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 723,
+          "text": "                                    Screen('DrawTexture',ptbWindow, stimTex(thisTrialShapeResponses(thisItem)), [], itemRects(:,thisItem), [], [], [], colour.white);"
+        },
+        {
+          "line": 724,
+          "text": "                                end"
+        },
+        {
+          "line": 725,
+          "text": "                            end"
+        },
+        {
+          "line": 726,
+          "text": "                        else             % Colour condition"
+        },
+        {
+          "line": 727,
+          "text": "                            for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 728,
+          "text": "                                if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 729,
+          "text": "                                    % Fill colour rects"
+        },
+        {
+          "line": 730,
+          "text": "                                    Screen('FillOval', ptbWindow, colour.allColours(thisTrialColourResponses(thisItem),:)', itemRects(:,thisItem));"
+        },
+        {
+          "line": 731,
+          "text": "                                end"
+        },
+        {
+          "line": 732,
+          "text": "                            end    "
+        },
+        {
+          "line": 738,
+          "text": "                                if itemResponse(thisItem) ~= 1"
+        },
+        {
+          "line": 739,
+          "text": "                                    for thisColour = 1:stimulus.nColours+1"
+        },
+        {
+          "line": 740,
+          "text": "                                        responseRects(:,thisItem,thisColour) = CenterRectOnPoint(responseBaseRects(:,thisColour)',theseItemX(thisItem),theseItemY(thisItem));"
+        },
+        {
+          "line": 741,
+          "text": "                                        colourResponseRects(:,thisItem) = CenterRectOnPoint(colourResponseRect,theseItemX(thisItem),theseItemY(thisItem));"
+        },
+        {
+          "line": 742,
+          "text": "                                        Screen('FillOval',ptbWindow,colour.allColours(thisColour,:),responseRects(:,thisItem,thisColour));                              "
+        },
+        {
+          "line": 743,
+          "text": "                                    end                                  "
+        },
+        {
+          "line": 744,
+          "text": "                                end"
+        },
+        {
+          "line": 751,
+          "text": "                                % Draw the grey inner circle to cover the"
+        },
+        {
+          "line": 752,
+          "text": "                                % location outline frame"
+        },
+        {
+          "line": 753,
+          "text": "                                responseRects(:,thisItem,stimulus.nColours+1) = CenterRectOnPoint(responseBaseRects(:,stimulus.nColours+1)',theseItemX(thisItem),theseItemY(thisItem));"
+        },
+        {
+          "line": 754,
+          "text": "                                Screen('FillOval',ptbWindow,colour.allColours(stimulus.nColours+1,:),responseRects(:,thisItem,stimulus.nColours+1));"
+        },
+        {
+          "line": 755,
+          "text": "                               for thisShape = 1:stimulus.nShapes"
+        },
+        {
+          "line": 756,
+          "text": "                                    shapeResponseRects(:,thisShape) = CenterRectOnPoint(shapeRect,theseItemX(thisItem)+deltaX(thisShape),theseItemY(thisItem)+deltaY(thisShape));"
+        },
+        {
+          "line": 757,
+          "text": "                                    Screen('DrawTexture',ptbWindow,outlineTex(thisShape),[],shapeResponseRects(:,thisShape));"
+        },
+        {
+          "line": 758,
+          "text": "                               end                                "
+        },
+        {
+          "line": 759,
+          "text": "                            end"
+        },
+        {
+          "line": 761,
+          "text": "                        end"
+        },
+        {
+          "line": 762,
+          "text": "                        "
+        },
+        {
+          "line": 763,
+          "text": "                        responseOriginX = (responseRects(1,responseItem)+responseRects(3,responseItem))/2;"
+        },
+        {
+          "line": 764,
+          "text": "                        responseOriginY = (responseRects(2,responseItem)+responseRects(4,responseItem))/2;"
+        },
+        {
+          "line": 765,
+          "text": "                        cartX = mouseX-responseOriginX;"
+        },
+        {
+          "line": 766,
+          "text": "                        cartY = mouseY-responseOriginY;"
+        },
+        {
+          "line": 788,
+          "text": ""
+        },
+        {
+          "line": 789,
+          "text": "                        if whichCondition == 3  % Conjunction condition"
+        },
+        {
+          "line": 790,
+          "text": "                            Screen('DrawTexture',ptbWindow, stimTex(whichAngle), [], itemRects(:,responseItem), [], [], [], colour.allColours(whichColour,:));"
+        },
+        {
+          "line": 791,
+          "text": "                        elseif whichCondition == 2  % Shape only condition"
+        },
+        {
+          "line": 792,
+          "text": "                            Screen('DrawTexture',ptbWindow, stimTex(whichAngle), [], itemRects(:,responseItem), [], [], [], colour.white);"
+        },
+        {
+          "line": 793,
+          "text": "                        else    % Colour only condition"
+        },
+        {
+          "line": 794,
+          "text": "                            Screen('FillOval',ptbWindow,colour.allColours(whichColour,:)',itemRects(:,responseItem));"
+        },
+        {
+          "line": 795,
+          "text": "                        end"
+        },
+        {
+          "line": 796,
+          "text": ""
+        },
+        {
+          "line": 797,
+          "text": "                        Screen('Flip',ptbWindow);"
+        },
+        {
+          "line": 798,
+          "text": ""
+        },
+        {
+          "line": 799,
+          "text": "                        [mouseX,mouseY,mouseButtons] = GetMouse(ptbWindow);"
+        },
+        {
+          "line": 800,
+          "text": ""
+        },
+        {
+          "line": 801,
+          "text": "                        % Wait for mouse button to be let go to confirm responses"
+        },
+        {
+          "line": 806,
+          "text": "                                data.allResponseTimes(thisTrial,responseItem) = currentTime - responseTime;"
+        },
+        {
+          "line": 807,
+          "text": "                                thisTrialColourResponses(responseItem) = whichColour;"
+        },
+        {
+          "line": 808,
+          "text": "                                thisTrialShapeResponses(responseItem) = whichAngle;"
+        },
+        {
+          "line": 809,
+          "text": "                                responseOrder = [responseOrder responseItem];"
+        },
+        {
+          "line": 810,
+          "text": "                                responseOrder = unique(responseOrder,'stable'); % In case of updated responses...but do I want this?"
+        },
+        {
+          "line": 811,
+          "text": "                                itemResponse(responseItem) = 1; % Confirm this item has been responded to"
+        },
+        {
+          "line": 812,
+          "text": "                            end"
+        },
+        {
+          "line": 817,
+          "text": ""
+        },
+        {
+          "line": 818,
+          "text": "            % When all items have been responded to, end the trial"
+        },
+        {
+          "line": 819,
+          "text": "            if sum(itemResponse) == thisSetSize"
+        },
+        {
+          "line": 820,
+          "text": "                % Preview of the response"
+        },
+        {
+          "line": 821,
+          "text": "                if whichCondition == 3  % Conjunction condition"
+        },
+        {
+          "line": 822,
+          "text": "                    for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 823,
+          "text": "                        if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 824,
+          "text": "                            Screen('DrawTexture',ptbWindow, stimTex(thisTrialShapeResponses(thisItem)), [], itemRects(:,thisItem), [], [], [], colour.allColours(thisTrialColourResponses(thisItem),:));"
+        },
+        {
+          "line": 825,
+          "text": "                        end"
+        },
+        {
+          "line": 826,
+          "text": "                    end"
+        },
+        {
+          "line": 827,
+          "text": "                elseif whichCondition == 2  % Shape condition"
+        },
+        {
+          "line": 828,
+          "text": "                    for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 829,
+          "text": "                        if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 830,
+          "text": "                            Screen('DrawTexture',ptbWindow, stimTex(thisTrialShapeResponses(thisItem)), [], itemRects(:,thisItem), [], [], [], colour.white);"
+        },
+        {
+          "line": 831,
+          "text": "                        end"
+        },
+        {
+          "line": 832,
+          "text": "                    end"
+        },
+        {
+          "line": 833,
+          "text": "                else             % Colour condition"
+        },
+        {
+          "line": 834,
+          "text": "                    for thisItem = 1:thisSetSize"
+        },
+        {
+          "line": 835,
+          "text": "                        if itemResponse(thisItem) == 1"
+        },
+        {
+          "line": 836,
+          "text": "                            % Fill colour rects"
+        },
+        {
+          "line": 837,
+          "text": "                            Screen('FillOval', ptbWindow, colour.allColours(thisTrialColourResponses(thisItem),:)', itemRects(:,thisItem));"
+        },
+        {
+          "line": 838,
+          "text": "                        end"
+        },
+        {
+          "line": 839,
+          "text": "                    end    "
+        },
+        {
+          "line": 842,
+          "text": "                "
+        },
+        {
+          "line": 843,
+          "text": "                % Save responses"
+        },
+        {
+          "line": 844,
+          "text": "                data.allColourResponses(thisTrial,1:thisSetSize) = thisTrialColourResponses;"
+        },
+        {
+          "line": 845,
+          "text": "                data.allShapeResponses(thisTrial,1:thisSetSize) = thisTrialShapeResponses;"
+        },
+        {
+          "line": 846,
+          "text": "                data.allResponseOrders(thisTrial,1:thisSetSize) = responseOrder;"
+        },
+        {
+          "line": 847,
+          "text": "                probeScreen = 0;        % We're done with responses, break the while loop!"
+        },
+        {
+          "line": 848,
+          "text": "            end   "
+        },
+        {
+          "line": 860,
+          "text": "    % So some recorded responses are meaningless so I'm wiping them here now."
+        },
+        {
+          "line": 861,
+          "text": "    if whichCondition == 1 % Colour only condition"
+        },
+        {
+          "line": 862,
+          "text": "        data.allShapes = data.allShapes*NaN;"
+        },
+        {
+          "line": 863,
+          "text": "        data.allShapeResponses = data.allShapeResponses*NaN;"
+        },
+        {
+          "line": 864,
+          "text": "    elseif whichCondition == 2 % Shape only condition"
+        },
+        {
+          "line": 865,
+          "text": "        data.allColours = data.allColours*NaN;"
+        },
+        {
+          "line": 866,
+          "text": "        data.allColourResponses = data.allColourResponses*NaN;"
+        },
+        {
+          "line": 867,
+          "text": "    end"
+        },
+        {
+          "line": 868,
+          "text": "    "
+        },
+        {
+          "line": 869,
+          "text": "%     % Save this condition's data!"
+        },
+        {
+          "line": 870,
+          "text": "    dataFileName = [num2str(participant.ID) '_DualFeature_WholeReport_E4_C' num2str(whichCondition) '_S' num2str(participant.sessionNumber) '.mat'];"
+        },
+        {
+          "line": 871,
+          "text": "    oldDirectory = cd(dataDirectory);"
+        },
+        {
+          "line": 872,
+          "text": "    save(dataFileName,'experiment','data','participant','stimulus','equipment','colour','text','timing');"
+        },
+        {
+          "line": 873,
+          "text": "    cd(oldDirectory);"
+        },
+        {
+          "line": 874,
+          "text": "    "
+        },
+        {
+          "line": 875,
+          "text": "    if thisCondition ~= 3"
+        },
+        {
+          "line": 876,
+          "text": "    "
+        },
+        {
+          "line": 877,
+          "text": "        % Finished condition text"
+        }
+      ]
+    },
+    "tfbj7": {
+      "sha256": "28b4c64b860b8405b6a609f461611f3e3f4ba99b3d8b95c667b201adee15be78",
+      "lines": 20,
+      "windows": [
+        {
+          "line": 2,
+          "text": ""
+        },
+        {
+          "line": 3,
+          "text": ""
+        },
+        {
+          "line": 4,
+          "text": "stimDirectory = '/Users/will.ngiam/Documents/MATLAB/DualFeature-WholeReport/E4_resizedStim/';"
+        },
+        {
+          "line": 5,
+          "text": "cd(stimDirectory);"
+        },
+        {
+          "line": 6,
+          "text": "nStimuli = 8;"
+        },
+        {
+          "line": 7,
+          "text": ""
+        },
+        {
+          "line": 8,
+          "text": "% Set up image structure"
+        },
+        {
+          "line": 9,
+          "text": "stimulusSet = NaN(nStimuli,127,127);"
+        },
+        {
+          "line": 10,
+          "text": ""
+        },
+        {
+          "line": 11,
+          "text": "for thisImage = 1:nStimuli"
+        },
+        {
+          "line": 12,
+          "text": "    "
+        },
+        {
+          "line": 13,
+          "text": "    thisFile = ['E4_' num2str(thisImage) '.png'];"
+        },
+        {
+          "line": 14,
+          "text": "    [imageMatrix, ~, alphaMatrix] = imread(thisFile);"
+        },
+        {
+          "line": 15,
+          "text": "    stimulusSet(thisImage,:,:,1:3) = imageMatrix/255;"
+        },
+        {
+          "line": 16,
+          "text": "    stimulusSet(thisImage,:,:,4) = alphaMatrix/255;"
+        },
+        {
+          "line": 17,
+          "text": ""
+        },
+        {
+          "line": 18,
+          "text": "end"
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": "save('stimulusSet.mat','stimulusSet');"
+        }
+      ]
+    },
+    "h83sq": {
+      "sha256": "31ba0638f3d8b47c89e419be42b36ca62ee8ee8a31db8e3e995af711cdc55eae",
+      "lines": 41,
+      "windows": []
+    }
+  },
+  "assets": [
+    {
+      "path": "E4_resizedStim/E4_2.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "b087c65755ee0a9298e46314e222a456547f694f3435f6b9b9d552ca5e33434d"
+    },
+    {
+      "path": "E4_resizedStim/E4_3.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "5d93e4f04860763d9e0661c97a4ba3e204b35cfcc296b856c1925b239c2f8775"
+    },
+    {
+      "path": "E4_resizedStim/E4_1.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "108c7606c60eb4938e17f0e38f4ac5a97870157a447ce5576f641c4d69de6a14"
+    },
+    {
+      "path": "E4_resizedStim/E4_4.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "5481f5553680e39f1f7ea623393625e4d98ffc7c0b27513ba2191867401afcb5"
+    },
+    {
+      "path": "E4_resizedStim/E4_5.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "f93afb18eb9e37b899c24cd74f70282bf62094524c5cfda232d9575d6bceaf1f"
+    },
+    {
+      "path": "E4_resizedStim/E4_7.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "854640bd2efe397ed86e97b58c89aab5aabb5387d4a0a18cfc03bd51b06fdb10"
+    },
+    {
+      "path": "E4_resizedStim/E4_6.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "16b3cb522e49b3a8ccdcf0e3f4a2457bb4a576193f7ba44acc04a6b65281311c"
+    },
+    {
+      "path": "E4_resizedStim/E4_8.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "167baaa9a1d8fd28d4c297626af782b7c08489b4553eb6b57d5b59120819b7e3"
+    },
+    {
+      "path": "E4_outlines/E4_outline_4.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "243319fac5e80dd32990b9b5b074868316a71ba23f18762f73d29c0082452a7e"
+    },
+    {
+      "path": "E4_outlines/E4_outline_5.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "73eaae92b8e8b60deeac53b3dd8752d64b667588b152d5962a9da55b49432b49"
+    },
+    {
+      "path": "E4_outlines/E4_outline_7.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "033930f1a88fc5373d02cf560618e7dfbf108ff923d26d79e36ee29e6abea7a2"
+    },
+    {
+      "path": "E4_outlines/E4_outline_6.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "df488caaa00b8826cea2d9b5f0c6527e93a02d33ae8958b391dc5d3b93731b75"
+    },
+    {
+      "path": "E4_outlines/E4_outline_2.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "c46779af8ce4ee9e90eca26c8963d025ea29dd4fa4006ef888622b57c9543514"
+    },
+    {
+      "path": "E4_outlines/E4_outline_3.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "b8d01f05ca2fdb73414ae9edd3d9ce31e4fe269fc27d3bb422c2e2d73dc80044"
+    },
+    {
+      "path": "E4_outlines/E4_outline_1.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "02956c7070f853d566af130a0e365b5463e4c168d0167e579fd8b3d872cca34b"
+    },
+    {
+      "path": "E4_outlines/E4_outline_8.png",
+      "size": [
+        127,
+        127
+      ],
+      "mode": "RGBA",
+      "sha256": "7888d8c41781a74033e6473e5e94c45f76a6eafffd2d582d8623c969dc4eb0b3"
+    }
+  ],
+  "mat_schemas": [],
+  "mat_hold_reason": "E4 node title or exact count not certified"
+}
