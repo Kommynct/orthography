@@ -68,6 +68,8 @@ jobs:
           test "$(git hash-object results/recognition-source/recognition-source-20261212-05/source.json)" = e77385b32a31a1567e29b93a0ca2407057162eb3
           test "$(git hash-object results/recognition-source/recognition-source-20261212-06/source.json)" = 0a539cd329c473308e768264bb6ab95cf42771e0
           test "$(git hash-object results/recognition-source/recognition-source-20261212-06/e6-image-manifest.json)" = f3a73c39c846d21a14ebd04f565fdd11e4f8b7d3
+          test "$(git hash-object results/recognition-source/recognition-source-20261212-08/source.json)" = afd08d65b771b8eb6605d8e279a718b8d37acc0f
+          test "$(git hash-object results/recognition-source/recognition-source-20261212-08/e6-source-windows.json)" = cc2d18ea3e7132b2b93be1ea22ed4b23702e23e1
           test "$(git hash-object geometry_observer.py)" = c782505e50d7acb0a660325edf6a4f5b576c2ed5
           "$py" - <<'PY'
           import json,os,traceback
