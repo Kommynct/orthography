@@ -1,0 +1,830 @@
+{
+  "status": "SOURCE_ONLY",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "li": [
+    {
+      "id": "d5nyv",
+      "sha256": "92ac94576949a3c83386e96963462641f24c67d9c38769dc19b018db0654ef53",
+      "bytes": 1606,
+      "kind": "mat_header_only",
+      "variables": [
+        {
+          "name": "distancefunction",
+          "shape": [
+            1,
+            181
+          ],
+          "class": "double"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "exu38",
+      "sha256": "5bbbc7ac2e495c183b17b819af3eb53cf7d95f26448054dc98f3072bd4c5872e",
+      "bytes": 1047,
+      "kind": "matlab_source",
+      "line_count": 29,
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "% Memory & Perception Lab,"
+        },
+        {
+          "line": 11,
+          "text": "c_threshold = circularity(:,circularity(1,:) > value_of_c-0.02); % we look for all C values above the specified the value_of_c variable."
+        },
+        {
+          "line": 24,
+          "text": "plot([stim(:,1,c_threshold(2,ii));stim(1,1,c_threshold(2,ii))], [stim(:,2,c_threshold(2,ii));stim(1,2,c_threshold(2,ii))], '-x')"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ha5jc",
+      "sha256": "44a5597a2b4dbaa668074f811c1f442906efbc575b0710e8d3b6727e6f93c9d6",
+      "bytes": 1502,
+      "kind": "matlab_source",
+      "line_count": 36,
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "% Memory & Perception Lab"
+        },
+        {
+          "line": 7,
+          "text": "%% This code simulates random spaces to see corresponding C values, starting with an idealized circular space"
+        },
+        {
+          "line": 8,
+          "text": "number_stim = [15]; % number of stim; % change this value to see how the number of stimuli influences C"
+        },
+        {
+          "line": 9,
+          "text": "noise = [-2,2]; % add random noise. If noise is too large no useable c values."
+        },
+        {
+          "line": 10,
+          "text": "number_of_simulations = [1000000]; % change value for number of stimulations"
+        },
+        {
+          "line": 12,
+          "text": "% load idealized perfect circle"
+        },
+        {
+          "line": 13,
+          "text": "load('mds_pred')"
+        },
+        {
+          "line": 16,
+          "text": "% generate random locations for these stimuli"
+        },
+        {
+          "line": 17,
+          "text": "for jj = 1:number_stim"
+        },
+        {
+          "line": 18,
+          "text": "stim(jj,1,ii) = mds_pred(jj,1) + randi(noise); % add random noise to x coordinate"
+        },
+        {
+          "line": 19,
+          "text": "stim(jj,2,ii) = mds_pred(jj,2) + randi(noise); % add random noise to y coordinate"
+        },
+        {
+          "line": 22,
+          "text": "%% calculate circularity. IMPORTANT: each row is calculated sequentially"
+        },
+        {
+          "line": 23,
+          "text": "% (stim 1 = row 1, stim 2 = row 2, stim 3 = row 3... etc). If you"
+        },
+        {
+          "line": 24,
+          "text": "% change these values, make sure that each subsequent row follows the"
+        },
+        {
+          "line": 25,
+          "text": "% relationship of stimuli you want, otherwise this code will output"
+        },
+        {
+          "line": 26,
+          "text": "% incorrect values"
+        },
+        {
+          "line": 27,
+          "text": "obs_P(ii) = perimeter(polyshape(stim(:,:,ii),'Simplify',false)); % perimeter."
+        },
+        {
+          "line": 28,
+          "text": "obs_A(ii) = polyarea(stim(:,1,ii), stim(:,2,ii)); % area"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "m6q5f",
+      "sha256": "2af908cb8af52ab20b0b652afc9a4d495aa5f8b58b9057b499fa3e3134ef8d9d",
+      "bytes": 361,
+      "kind": "mat_header_only",
+      "variables": [
+        {
+          "name": "mds_pred",
+          "shape": [
+            15,
+            2
+          ],
+          "class": "double"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "nv68u",
+      "sha256": "bd869f91546b48467ddb4cdf2cd49fee68a8bff35b43f5809f05dbecac950742",
+      "bytes": 4101,
+      "kind": "matlab_source",
+      "line_count": 110,
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "% Memory & Perception Lab,"
+        },
+        {
+          "line": 12,
+          "text": "% 2. VCS space, download at: osf.io/d9gyf"
+        },
+        {
+          "line": 14,
+          "text": "%% This file should be placed in the same path as VCS stimuli:"
+        },
+        {
+          "line": 17,
+          "text": "path = 'VCS/stim/VCS_';"
+        },
+        {
+          "line": 19,
+          "text": "%% Define the sizing of the stimuli"
+        },
+        {
+          "line": 20,
+          "text": "Wheel.radius = 250; % Size of displayed wheel"
+        },
+        {
+          "line": 21,
+          "text": "stim.size = 300; % Size of presented stimulus"
+        },
+        {
+          "line": 24,
+          "text": "% Create window and setup params for where to show things:"
+        },
+        {
+          "line": 25,
+          "text": "Screen('Preference', 'SkipSyncTests', 1);"
+        },
+        {
+          "line": 26,
+          "text": "monitor = max(Screen('Screens'));"
+        },
+        {
+          "line": 29,
+          "text": "[win, winRect] = Screen('OpenWindow', monitor);"
+        },
+        {
+          "line": 33,
+          "text": "% define the size of presented wheel and stimuli based on defined values"
+        },
+        {
+          "line": 34,
+          "text": "Wheel.rect = CenterRect([0 0 Wheel.radius*2 Wheel.radius*2], winRect);"
+        },
+        {
+          "line": 35,
+          "text": "stimRect = CenterRect([0 0 stim.size stim.size], winRect);"
+        },
+        {
+          "line": 36,
+          "text": "Screen('Flip', win);"
+        },
+        {
+          "line": 38,
+          "text": "% Logic for the shape wheel"
+        },
+        {
+          "line": 40,
+          "text": "oldAngle = -1;"
+        },
+        {
+          "line": 43,
+          "text": "% replacing '~' with \"mouse_click\", so that clicking a shape can"
+        },
+        {
+          "line": 44,
+          "text": "% start the next trial. However, you would need to place this code"
+        },
+        {
+          "line": 46,
+          "text": "curAngle = GetPolarCoordinates(curX,curY,centerX,centerY); % get the"
+        },
+        {
+          "line": 47,
+          "text": "% current angle the GetPolarCoordinates function, taking the current"
+        },
+        {
+          "line": 48,
+          "text": "% mouse xy position, and the centre of the screen"
+        },
+        {
+          "line": 50,
+          "text": "% this part draws the position of the mouse cursor on the wheel,"
+        },
+        {
+          "line": 52,
+          "text": "[dotX1, dotY1] = polar2xy(curAngle,Wheel.radius-5,centerX,centerY);"
+        },
+        {
+          "line": 53,
+          "text": "[dotX2, dotY2] = polar2xy(curAngle,Wheel.radius+5,centerX,centerY);"
+        },
+        {
+          "line": 56,
+          "text": "Screen('FrameOval', win, [128,128,128], Wheel.rect);"
+        },
+        {
+          "line": 57,
+          "text": "Screen('DrawLine', win, [0 0 0], dotX1, dotY1, dotX2, dotY2, 4);"
+        },
+        {
+          "line": 60,
+          "text": "%% Now display the shapes"
+        },
+        {
+          "line": 61,
+          "text": "% If angle changed, close old texture and make new one in correct color:"
+        },
+        {
+          "line": 62,
+          "text": "if (curAngle ~= oldAngle) && round(curAngle) ~= 0 % at the start of the trial, oldAngle == -1 from previous code"
+        },
+        {
+          "line": 64,
+          "text": "% calculate angular position from mouse x y coordinates, then load"
+        },
+        {
+          "line": 65,
+          "text": "% the associated texture from stimuli path"
+        },
+        {
+          "line": 66,
+          "text": "curAngRounded = round(curAngle);"
+        },
+        {
+          "line": 67,
+          "text": "shape_angle = curAngRounded;"
+        },
+        {
+          "line": 68,
+          "text": "newImg = imread([path num2str(shape_angle) '.jpg']);"
+        },
+        {
+          "line": 69,
+          "text": "newImg = imresize(newImg, [stim.size stim.size]);"
+        },
+        {
+          "line": 70,
+          "text": "curTexture = Screen('MakeTexture', win, newImg);"
+        },
+        {
+          "line": 73,
+          "text": "% Show stimulus:"
+        },
+        {
+          "line": 74,
+          "text": "Screen('DrawTexture', win, curTexture, [], stimRect);"
+        },
+        {
+          "line": 75,
+          "text": "Screen('Flip', win);"
+        },
+        {
+          "line": 76,
+          "text": "oldAngle = curAngle;"
+        },
+        {
+          "line": 81,
+          "text": "sca; error('User quit');"
+        },
+        {
+          "line": 85,
+          "text": "% Determine angle depending on the position of cursor relative to the"
+        },
+        {
+          "line": 86,
+          "text": "% center of the screen"
+        },
+        {
+          "line": 87,
+          "text": "function [angle, radius] = GetPolarCoordinates(h,v,centerH,centerV)"
+        },
+        {
+          "line": 88,
+          "text": "% get polar coordinates"
+        },
+        {
+          "line": 93,
+          "text": "% determine angle using cosine (hyp will never be zero)"
+        },
+        {
+          "line": 94,
+          "text": "angle = acos(hdist./radius)./pi*180;"
+        },
+        {
+          "line": 96,
+          "text": "% correct angle depending on quadrant"
+        },
+        {
+          "line": 97,
+          "text": "angle(hdist == 0 & vdist > 0) = 90;"
+        },
+        {
+          "line": 98,
+          "text": "angle(hdist == 0 & vdist < 0) = 270;"
+        },
+        {
+          "line": 99,
+          "text": "angle(vdist == 0 & hdist > 0) = 0;"
+        },
+        {
+          "line": 100,
+          "text": "angle(vdist == 0 & hdist < 0) = 180;"
+        },
+        {
+          "line": 101,
+          "text": "angle(hdist < 0 & vdist < 0)=360-angle(hdist < 0 & vdist < 0);"
+        },
+        {
+          "line": 102,
+          "text": "angle(hdist > 0 & vdist < 0)=360-angle(hdist > 0 & vdist < 0);"
+        },
+        {
+          "line": 105,
+          "text": "% given the current angle of the mouse cursor, radius of the circle and"
+        },
+        {
+          "line": 106,
+          "text": "% the center of the screen, define the x and y coordinates"
+        },
+        {
+          "line": 107,
+          "text": "function [x, y] = polar2xy(angle,radius,centerH,centerV)"
+        },
+        {
+          "line": 108,
+          "text": "x = round(centerH + radius.*cosd(angle));"
+        },
+        {
+          "line": 109,
+          "text": "y = round(centerV + radius.*sind(angle));"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "xwf4b",
+      "sha256": "60b96c5c01c2f39bb282a3686d5e33907d2f46acc557e99c86f37702b60967fa",
+      "bytes": 1240,
+      "kind": "matlab_source",
+      "line_count": 31,
+      "source_lines": [
+        {
+          "line": 2,
+          "text": "% Memory & Perception Lab"
+        },
+        {
+          "line": 7,
+          "text": "%% This code simulates random spaces to see corresponding C values, with coordinates in completely random locations"
+        },
+        {
+          "line": 8,
+          "text": "number_stim = [15]; % number of stim"
+        },
+        {
+          "line": 13,
+          "text": "% generate random locations for these stimuli"
+        },
+        {
+          "line": 14,
+          "text": "for jj = 1:number_stim"
+        },
+        {
+          "line": 15,
+          "text": "stim(jj,1,ii) = randi(size_of_space);"
+        },
+        {
+          "line": 16,
+          "text": "stim(jj,2,ii) = randi(size_of_space);"
+        },
+        {
+          "line": 19,
+          "text": "%% calculate circularity. IMPORTANT: each row is calculated sequentially"
+        },
+        {
+          "line": 20,
+          "text": "% (stim 1 = row 1, stim 2 = row 2, stim 3 = row 3... etc). If you"
+        },
+        {
+          "line": 21,
+          "text": "% change these values, make sure that each subsequent row follows the"
+        },
+        {
+          "line": 22,
+          "text": "% relationship of stimuli you want, otherwise this code will output"
+        },
+        {
+          "line": 23,
+          "text": "% incorrect values"
+        },
+        {
+          "line": 24,
+          "text": "obs_P(ii) = perimeter(polyshape(stim(:,:,ii),'Simplify',false)); % perimeter"
+        },
+        {
+          "line": 25,
+          "text": "obs_A(ii) = polyarea(stim(:,1,ii), stim(:,2,ii)); % area"
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "saito": [
+    {
+      "id": "7xsfg",
+      "sha256": "7da2d735c94a440c390a0831318a36e6095ebf2fb18d7f524adeb6bad6002cf1",
+      "bytes": 2718477,
+      "kind": "data_zip_directory_only",
+      "entries": 256,
+      "extensions": {
+        "": 9,
+        ".ds_store": 7,
+        ".mat": 224,
+        ".jasp": 8,
+        ".sav": 8
+      },
+      "uncompressed_size": 2719111,
+      "members_opened": false,
+      "directory_patterns": [
+        {
+          "path": "Fukuda_etal_Data",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#",
+          "extension": "",
+          "count": 2
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#",
+          "extension": ".mat",
+          "count": 110
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#/raw_data",
+          "extension": ".mat",
+          "count": 32
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#/summary_data",
+          "extension": ".jasp",
+          "count": 2
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#/summary_data",
+          "extension": ".sav",
+          "count": 2
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#A",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#A/raw_data",
+          "extension": ".mat",
+          "count": 16
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#A/summary_data",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#A/summary_data",
+          "extension": ".jasp",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#A/summary_data",
+          "extension": ".sav",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#B",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#B/raw_data",
+          "extension": ".mat",
+          "count": 16
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#B/summary_data",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#B/summary_data",
+          "extension": ".jasp",
+          "count": 1
+        },
+        {
+          "path": "Fukuda_etal_Data/Exp#B/summary_data",
+          "extension": ".sav",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data",
+          "extension": ".ds_store",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#",
+          "extension": ".ds_store",
+          "count": 2
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#",
+          "extension": ".mat",
+          "count": 17
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#/raw_data",
+          "extension": ".mat",
+          "count": 12
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#/summary_data",
+          "extension": ".jasp",
+          "count": 2
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#/summary_data",
+          "extension": ".sav",
+          "count": 2
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#A",
+          "extension": "",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#A",
+          "extension": ".ds_store",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#A/raw_data",
+          "extension": ".mat",
+          "count": 10
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#A/summary_data",
+          "extension": ".ds_store",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#A/summary_data",
+          "extension": ".jasp",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#A/summary_data",
+          "extension": ".sav",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#B",
+          "extension": ".ds_store",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#B/raw_data",
+          "extension": ".mat",
+          "count": 11
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#B/summary_data",
+          "extension": ".ds_store",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#B/summary_data",
+          "extension": ".jasp",
+          "count": 1
+        },
+        {
+          "path": "__MACOSX/Fukuda_etal_Data/Exp#B/summary_data",
+          "extension": ".sav",
+          "count": 1
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "am8t9",
+      "sha256": "0a1334845f4bbc4eb436758525a8b9ce999caa19a3eac4c41f22c1a8d61a7b85",
+      "bytes": 10919,
+      "kind": "rtf_documentation",
+      "documents": [
+        {
+          "ordinal": 0,
+          "name": "Exp 1B Summary Readme.rtf",
+          "bytes": 2085,
+          "sha256": "748c06c5619db8c168eb0ff89fd350b101b28786da011e55f13e1acd82841da4",
+          "kind": "rtf",
+          "decoded_chars": 1598,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "The summary file (JASP) contains the following columns.Sub: subject numberSimOffset: Mean response offset (deg) in the direction of the probe when the probe was judged as \u201csimilar\u201d.DisOffset: Mean response offset (deg) in the direction of the probe when the probe was judged as \u201cdissimilar\u201d.SimRecog: Mean distance betwe"
+            }
+          ]
+        },
+        {
+          "ordinal": 1,
+          "name": "._Exp 1B Summary Readme.rtf",
+          "bytes": 433,
+          "sha256": "5ae2cb9a194c48c28ea2b0c184c6bf2af824fc01b0c8ee6818e59d062e2474a0",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 2,
+          "name": "Exp 1A Summary Readme.rtf",
+          "bytes": 2211,
+          "sha256": "230b28fcf5510f90ac6ff90d3e372700cbd34d306e50c2926c20611869354f69",
+          "kind": "rtf",
+          "decoded_chars": 1598,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "The summary file (JASP) contains the following columns.Sub: subject numberSimOffset: Mean response offset (deg) in the direction of the probe when the probe was judged as \u201csimilar\u201d.DisOffset: Mean response offset (deg) in the direction of the probe when the probe was judged as \u201cdissimilar\u201d.SimRecog: Mean distance betwe"
+            }
+          ]
+        },
+        {
+          "ordinal": 3,
+          "name": "._Exp 1A Summary Readme.rtf",
+          "bytes": 433,
+          "sha256": "cb834a4f79f6796b8df81d64cb21d00324ae161472d138a2cf7d10a50c5e99ae",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 4,
+          "name": "Exp 2 Summary Readme.rtf",
+          "bytes": 3779,
+          "sha256": "73d87fd18281b35c28433de82eadceb8746ff4014dd01890ed7216d267a4b55b",
+          "kind": "rtf",
+          "decoded_chars": 3332,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "The summary file (JASP) contains the following columns.Sub: subject numberC_Oneway: Mean response offset (deg) for the color task in the direction of the first similar probe in the same-side-probe conditionC_Twoway: Mean response offset (deg) for the color task in the direction of the first similar probe in the opposit"
+            }
+          ]
+        },
+        {
+          "ordinal": 5,
+          "name": "._Exp 2 Summary Readme.rtf",
+          "bytes": 276,
+          "sha256": "871ef71676a8fe86234a4b365d3beec90f11384494e03dde24119483169c8cd9",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 6,
+          "name": "Exp 3 Raw readme.rtf",
+          "bytes": 2380,
+          "sha256": "2593bd876d940f30ab99b53d1d9ae4913aeffb8be47db0a3635a6ba026e6bee8",
+          "kind": "rtf",
+          "decoded_chars": 1936,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "Each participant\u2019s raw data (240 trials in total) is stored in a .mat file (e.g., inter_close_data_XX where XX denotes subject number).The mat file contains the following fields.block: block numberblocktype: 1 = shape block, 2 = color blocktrial: trial numbertarget_stim_index: the stimulus index (1-360) for the memory "
+            }
+          ]
+        },
+        {
+          "ordinal": 7,
+          "name": "._Exp 3 Raw readme.rtf",
+          "bytes": 276,
+          "sha256": "9d960138a94ef1fab7ff53fd5b2dd5b65b8a85513cbf8395d3c47aeb716a8f41",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 8,
+          "name": "Exp 3 Summary Readme.rtf",
+          "bytes": 1173,
+          "sha256": "3ca82f349946a20278a6c7917af053321d2ea30144aa860bcfdeb828a5967f29",
+          "kind": "rtf",
+          "decoded_chars": 774,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "The summary file (JASP) contains the following columns.Sub: subject numberC_pres: Precision estimate (deg) for the color taskC_bias: Mean response offset (deg) for the color task in the direction of the similar probe C_conf_pres: Precision estimate (deg) for high confidence reports in the color taskC_conf_bias: Mean re"
+            }
+          ]
+        },
+        {
+          "ordinal": 9,
+          "name": "._Exp 3 Summary Readme.rtf",
+          "bytes": 276,
+          "sha256": "f5a7b1053c572bf4eae3b7a381243b210680e3591fcbff27ae9210dc9ec8e65a",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 10,
+          "name": "Exp 2 Raw readme.rtf",
+          "bytes": 2122,
+          "sha256": "b5c82900520df233a7fe505b577be4eb72a8e8cae5f98394e050455111643cb5",
+          "kind": "rtf",
+          "decoded_chars": 1678,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "Each participant\u2019s raw data (400 trials in total) is stored in a .mat file (e.g., inter_close_data2_XX where XX denotes subject number).The mat file contains the following fields.block: block numberblocktype: 1 = shape block, 2 = color blocktrial: trial numbertarget_stim_index: the stimulus index (1-360) for the memory"
+            }
+          ]
+        },
+        {
+          "ordinal": 11,
+          "name": "._Exp 2 Raw readme.rtf",
+          "bytes": 276,
+          "sha256": "3a7100db6af9f08ad4bd9d331e68046072bc655927be0a22f92f4585c3013280",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 12,
+          "name": "Exp 1B Raw readme.rtf",
+          "bytes": 1612,
+          "sha256": "bef0b29437598867ad56a34b53a978ad6174aa88279b3e87de2881c7bc52241f",
+          "kind": "rtf",
+          "decoded_chars": 1180,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "Each participant\u2019s raw data (576 trials in total) is stored in a .mat file (e.g., inter_color_data2_XX where XX denotes subject number).The mat file contains the following fields.block: block numberblocktype: type of block (irrelevant to the analysis)trial: trial numbertarget_stim_index: the stimulus index (1-360) for "
+            }
+          ]
+        },
+        {
+          "ordinal": 13,
+          "name": "._Exp 1B Raw readme.rtf",
+          "bytes": 433,
+          "sha256": "c197ee6248c79403b4722c5e96a4013b215bc03e20acf8a296ddfe94cb84ecfe",
+          "kind": "appledouble_metadata"
+        },
+        {
+          "ordinal": 14,
+          "name": "Exp 1A Raw readme.rtf",
+          "bytes": 1610,
+          "sha256": "f78c6d78973cbdf3ec0dcdc7b5cd3d927d67d0ccf38d105d9d7a9a6cf316526c",
+          "kind": "rtf",
+          "decoded_chars": 1180,
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "Each participant\u2019s raw data (576 trials in total) is stored in a .mat file (e.g., inter_shape_data2_XX where XX denotes subject number).The mat file contains the following fields.block: block numberblocktype: type of block (irrelevant to the analysis)trial: trial numbertarget_stim_index: the stimulus index (1-360) for "
+            }
+          ]
+        },
+        {
+          "ordinal": 15,
+          "name": "._Exp 1A Raw readme.rtf",
+          "bytes": 523,
+          "sha256": "99411cd8706f18265ccfd2bf21fc1e144e2d6b5e153dec68c648ff91ca6a3e39",
+          "kind": "appledouble_metadata"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}
