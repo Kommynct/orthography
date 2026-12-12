@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from alice_similarity import split,coords_for,response,fit,predictions,group_features,rank_corr
+from alice_similarity import split,coords_for,response,fit,predictions,group_features,rank_corr,same_design
 class Similarity(unittest.TestCase):
     def test_split(self):
         groups={(u,1):set(range(1,13)) for u in "abc"}
@@ -18,6 +18,9 @@ class Similarity(unittest.TestCase):
         w=fit([(x,x[:,0])])
         self.assertTrue(np.allclose(w,[1,0,0],atol=1e-5))
         self.assertTrue(np.allclose(predictions(x,w,w)[:,0],x[:,0]))
+    def test_serialized_histogram(self):
+        self.assertTrue(same_design({"hist":{16:582}},{"hist":{"16":582}}))
+        self.assertFalse(same_design({"hist":{16:581}},{"hist":{"16":582}}))
     def test_constant(self):
         x,p,z=group_features(np.zeros((7,30,30)),[1,2,3])
         self.assertTrue(z.all());self.assertTrue(np.all(x==1))

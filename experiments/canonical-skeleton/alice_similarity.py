@@ -163,11 +163,14 @@ def evaluate(raw,ds,groups,readers,out,kind):
             info.append({"fold":label,"weights":w.tolist(),"shuffled_weights":s.tolist(),"training_groups":len(train),"test_groups":len(test),"training_degenerate":degenerate_train,"test_degenerate":excluded,"test_zero_mean_channel_counts":dict(zip(CHANNELS,zero.tolist())),"prediction_archive":fn.name,"prediction_sha256":digest})
     return {**stats(results,len(readers)),"folds":info}
 
+def same_design(a,b):
+    return json.loads(json.dumps(a))==b
+
 def main(dest):
     out=Path(dest).parent
     source,ds=load_source()
     raw=fetch(MANIFEST["trial"])
-    if design(raw)!=source["design"]:raise ValueError("design drift")
+    if not same_design(design(raw),source["design"]):raise ValueError("design drift")
     _,_,groups,_,_,_=design_groups(raw)
     readers={u:k for k,u in enumerate(sorted({u for u,t in groups}))}
     res={"status":"DEVELOPMENT_EXPOSED_SIMILARITY_ONLY","independent_qualified":False,"protected_outcomes_read":False,"source_blob":SOURCE_BLOB,"design":source["design"],"crossed":evaluate(raw,ds,groups,readers,out,"crossed"),"reader_only":evaluate(raw,ds,groups,readers,out,"reader_only")}
