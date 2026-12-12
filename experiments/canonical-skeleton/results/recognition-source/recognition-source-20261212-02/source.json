@@ -1,0 +1,1872 @@
+{
+  "status": "SOURCE_SCHEMA_ONLY",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "wyllie": {
+    "id": 31026025,
+    "title": "<b>Long term memory speeds encoding, independently of attention</b>",
+    "doi": "10.6084/m9.figshare.31026025.v1",
+    "version": 1,
+    "published_date": "2026-08-10T12:52:41Z",
+    "license": null,
+    "files": [
+      {
+        "id": 67400445,
+        "extension": ".xlsx",
+        "role_hints": [
+          "data"
+        ],
+        "size": 2284058,
+        "computed_md5": "62359613f858f2b9b9a2f3b65b19130a",
+        "supplied_md5": "62359613f858f2b9b9a2f3b65b19130a",
+        "is_link_only": false
+      }
+    ],
+    "outcomes_read": false
+  },
+  "loaiza": {
+    "documents": [
+      {
+        "id": "bszy5",
+        "sha256": "7e633fbaf6c70e71e1fe7148dbd3ac62d3f115b3ce2cee40e4e2bb29f336e52c",
+        "lines": [
+          {
+            "line": 1,
+            "text": "2022-08-01; upate 2023-07-25"
+          },
+          {
+            "line": 2,
+            "text": ""
+          },
+          {
+            "line": 3,
+            "text": "Please note the following issues: "
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "1. The pre-registrations had different labels to the paper -- they are in the correct order, but the labels are:"
+          },
+          {
+            "line": 6,
+            "text": "\tE1A = SE1 (1)"
+          },
+          {
+            "line": 7,
+            "text": "\tE1B = SE2 (2)"
+          },
+          {
+            "line": 8,
+            "text": "\tE2A = SE3 (3)"
+          },
+          {
+            "line": 9,
+            "text": "\tE2B = E1  (4)  "
+          },
+          {
+            "line": 10,
+            "text": "\tE3  = E2  (5)"
+          },
+          {
+            "line": 11,
+            "text": "\tE4  = E3  (6)"
+          },
+          {
+            "line": 12,
+            "text": "\t"
+          },
+          {
+            "line": 13,
+            "text": "2. As explained in the manuscript, the experiments were conducted in the following order:"
+          },
+          {
+            "line": 14,
+            "text": "\tSE1, SE3, pilot (0), E1, SE2, E2, E3"
+          },
+          {
+            "line": 15,
+            "text": "\t"
+          },
+          {
+            "line": 16,
+            "text": "3.  The E2A (i.e., SE3) pre-registration reports BFs and conclusions of SE1 that are not identical to those in the manuscript. "
+          },
+          {
+            "line": 17,
+            "text": "   This is because of a filtering error in the initial analysis (script 03_analysis, line 267) that has since been corrected."
+          },
+          {
+            "line": 18,
+            "text": ""
+          },
+          {
+            "line": 19,
+            "text": "4. The pilot (i.e., E0) pre-registration reports BFs of SE3 that are not identical to those in the manuscript."
+          },
+          {
+            "line": 20,
+            "text": "   This is because of an error in the initial wrangling (script 01_screening) where one participant (#8) was counted twice."
+          },
+          {
+            "line": 21,
+            "text": "   This required us to collect an extra participant for this experiment after the fact, resulting in slightly different BFs. "
+          },
+          {
+            "line": 22,
+            "text": ""
+          },
+          {
+            "line": 23,
+            "text": "5. All of the BANOVAs of the experiments were conducted again with more iterations to reduce the +- % error around the BFs."
+          },
+          {
+            "line": 24,
+            "text": "   Thus, the BFs reported in the pre-registrations are likely to be a little different than in the paper/SOM.  "
+          },
+          {
+            "line": 25,
+            "text": "   "
+          }
+        ]
+      },
+      {
+        "id": "4v3sz",
+        "sha256": "ee0750d2b1fce9ff56ee3f6d5802eb9ecb357fa492d1c5458a4cf8752cfc1ef3",
+        "lines": [
+          {
+            "line": 19,
+            "text": "whichExp    <- 5     # which experiment -- 0 (Pilot/stim validation), 1, 2, 3, 4, 5?"
+          },
+          {
+            "line": 46,
+            "text": "    select(-c(StartDate:Progress, Finished,"
+          },
+          {
+            "line": 47,
+            "text": "              ResponseId:UserLanguage)) %>%   # remove unnecessary columns"
+          },
+          {
+            "line": 59,
+            "text": "    data_screen <- data_screen %>% select(-c(PROLIFIC_PID, SONA_ID))"
+          },
+          {
+            "line": 63,
+            "text": "    data_screen <- data_screen %>% select(-c(PROLIFIC_PID))"
+          },
+          {
+            "line": 73,
+            "text": "    data_screen <- data_screen %>% select(-c(PROLIFIC_PID))"
+          },
+          {
+            "line": 77,
+            "text": "    data_screen <- data_screen %>% select(-c(PROLIFIC_PID, SESSION_ID, STUDY_ID))"
+          },
+          {
+            "line": 81,
+            "text": "    data_screen <- data_screen %>% select(-c(PROLIFIC_PID, SESSION_ID, STUDY_ID))"
+          },
+          {
+            "line": 88,
+            "text": "    data_screen <- data_screen %>% select(-c(PROLIFIC_PID, SESSION_ID, STUDY_ID))"
+          },
+          {
+            "line": 95,
+            "text": "      mutate(count_NA = rowSums(is.na(.)),      # count missing responses"
+          },
+          {
+            "line": 102,
+            "text": "      mutate(count_NA = rowSums(is.na(.)),      # count missing responses"
+          },
+          {
+            "line": 117,
+            "text": "      select(anomID, web_id, web_platform, credit_part1, invite_part2, RecordedDate, Duration, "
+          },
+          {
+            "line": 123,
+            "text": "  data_screen <- data_screen %>% select(-web_id)"
+          },
+          {
+            "line": 129,
+            "text": "  data_screen <- read_csv(file = file.path(input, \"data_part1_log_anon.csv\"))"
+          }
+        ]
+      },
+      {
+        "id": "v3csp",
+        "sha256": "7f104378b6cd46e48dbbe044a4e4f9acdd9fee34e25df874d49de90845ed6ac7",
+        "lines": [
+          {
+            "line": 23,
+            "text": "if (whichExp == \"E6\") nTrials_total <- 390 else nTrials <- 90 # for flexible stuff later on"
+          },
+          {
+            "line": 24,
+            "text": "if (whichExp == \"E6\") nTrials_test <- 380 else nTrials <- 80"
+          },
+          {
+            "line": 59,
+            "text": "    group_by(ID, blockOrder, practice, trial) %>%"
+          },
+          {
+            "line": 61,
+            "text": "    mutate(trial = as.numeric(trial)) %>% "
+          },
+          {
+            "line": 65,
+            "text": "  # this unlists the colors and shapes into their own columns for ease of saving"
+          },
+          {
+            "line": 67,
+            "text": "    mutate(study_shapes = ifelse(study_shapes == \"NULL\", list(c(0,0,0,0,0,0,0,0,0,0)), study_shapes),"
+          },
+          {
+            "line": 79,
+            "text": "    unnest(study_shapes) %>%"
+          },
+          {
+            "line": 81,
+            "text": "    mutate(item = paste0('study_shapes', row_number())) %>%"
+          },
+          {
+            "line": 83,
+            "text": "                values_from = study_shapes) %>%"
+          },
+          {
+            "line": 94,
+            "text": "    select(web_id, web_platform, ID, CB, age, gender, english, leave_counter, starts_with(\"meta\"), "
+          },
+          {
+            "line": 111,
+            "text": "  data_log <- data_log %>% ungroup %>% select(-web_id)"
+          },
+          {
+            "line": 112,
+            "text": "  data_raw <- data_raw %>% ungroup %>% select(-web_id)"
+          },
+          {
+            "line": 119,
+            "text": "  data_log <- read_csv(file.path(input, \"data_log_anon.csv\"))"
+          },
+          {
+            "line": 120,
+            "text": "  data_raw <- read_csv(file.path(input, \"data_raw_anon.csv\"))"
+          },
+          {
+            "line": 136,
+            "text": "  select(-c(`...32`, contains(c(\"sender_\", \"time\", \"task.\", \"meta.\")), "
+          },
+          {
+            "line": 144,
+            "text": "  mutate(trial = ifelse(is.na(trial), 1, trial)) %>%"
+          },
+          {
+            "line": 146,
+            "text": "  summarize(trial = max(trial), .groups = \"drop\") %>% "
+          },
+          {
+            "line": 149,
+            "text": "  pivot_wider(names_from = sender, values_from = trial) %>% rowwise %>%"
+          },
+          {
+            "line": 150,
+            "text": "  mutate(completed_phases = ifelse(sum(c_across(-ID), na.rm = TRUE) == nTrials_total, \"all\", "
+          },
+          {
+            "line": 153,
+            "text": "  select(ID, completed_phases, contains(\"Calibration\"), contains(\"Test\")) %>%"
+          },
+          {
+            "line": 167,
+            "text": "# add a check for retrieval responses exceeding 5s on more than 10% of the trials"
+          },
+          {
+            "line": 170,
+            "text": "  drop_na(nMissedTrials) %>%"
+          },
+          {
+            "line": 172,
+            "text": "  summarize(missed_trials = max(nMissedTrials, na.rm = TRUE), .groups = \"drop\") %>%"
+          },
+          {
+            "line": 173,
+            "text": "  mutate(missed_trials = ifelse((missed_trials/nTrials_test)*100 > 10, 1, 0)) %>% # 380"
+          },
+          {
+            "line": 175,
+            "text": "  relocate(missed_trials, .after = restarted) -> data_check"
+          },
+          {
+            "line": 188,
+            "text": "  relocate(chance_recall, .after = missed_trials) -> data_check"
+          },
+          {
+            "line": 199,
+            "text": "# --> did not finish exp/restarted, switched windows, >10% missed trials, random responding = no compensation & exclude"
+          },
+          {
+            "line": 203,
+            "text": "                         ifelse(completed_phases == \"all\" & restarted == 0 & missed_trials == 0 & chance_recall == 0, 2, 0)),"
+          },
+          {
+            "line": 210,
+            "text": "                                                      ifelse(missed_trials == 1, \"missed >10% trials\","
+          },
+          {
+            "line": 227,
+            "text": "  select(ID, setting:comment, completed_phases:chance_recall) %>%"
+          },
+          {
+            "line": 235,
+            "text": "  # - ID #91 only had an issue on one trial, so they should be kept"
+          },
+          {
+            "line": 256,
+            "text": "    data_check <- read_csv(file.path(input, \"data_log.csv\")) %>%"
+          },
+          {
+            "line": 257,
+            "text": "      select(ID, web_id) %>%"
+          },
+          {
+            "line": 278,
+            "text": "  data_raw$lure_cued1 <- 0"
+          },
+          {
+            "line": 283,
+            "text": "  # group_by(ID, ltmCond, trial) %>%"
+          },
+          {
+            "line": 286,
+            "text": "  select(CB, ID, nMoveWindow, blockOrder, ltmCond, sender, retroCueCond,"
+          },
+          {
+            "line": 287,
+            "text": "         trial, setSize, RI, response, duration, recall_targ:recall_new,"
+          },
+          {
+            "line": 288,
+            "text": "         retroCueItem1:lure_cued1, starts_with(\"test\"), starts_with(\"study\")) %>%"
+          },
+          {
+            "line": 301,
+            "text": "table(data_all$retroCueCond, data_all$lure_cued1)"
+          },
+          {
+            "line": 302,
+            "text": "table(data_all$retroCueCond, data_all$lure_neighbor)"
+          }
+        ]
+      },
+      {
+        "id": "g7wes",
+        "sha256": "d8805b29af6bcce834a3c286d8523310d7d481fc84c48f554a744c7ab7c56fee",
+        "lines": [
+          {
+            "line": 46,
+            "text": "data_all <- read_csv(file.path(input, \"data_preprocessed_anon.csv\")) %>%"
+          },
+          {
+            "line": 57,
+            "text": "  filter(block == \"calibration\" & trial > 20) %>% # last 20 trials of the calibration blocks"
+          },
+          {
+            "line": 100,
+            "text": "         variable = ifelse(variable == \"setSize\", \"set size\", \"target accuracy\"),"
+          },
+          {
+            "line": 101,
+            "text": "         variable = factor(variable, levels = c(\"set size\", \"target accuracy\")))"
+          },
+          {
+            "line": 116,
+            "text": "  mutate(variable = \"target accuracy\") %>%"
+          },
+          {
+            "line": 120,
+            "text": "         variable = ifelse(variable == \"setSize\", \"set size\", \"target accuracy\"),"
+          },
+          {
+            "line": 121,
+            "text": "         variable = factor(variable, levels = c(\"set size\", \"target accuracy\"))) -> data_calb_agg"
+          },
+          {
+            "line": 141,
+            "text": "  mutate(variable = \"target accuracy\","
+          },
+          {
+            "line": 149,
+            "text": "                                       color = ltmCond, shape = ltmCond)) +"
+          },
+          {
+            "line": 154,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) + # \"#D34F35\", \"#942865\""
+          },
+          {
+            "line": 155,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) +"
+          },
+          {
+            "line": 156,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 168,
+            "text": "                                       color = ltmCond, shape = ltmCond, linetype = ltmCond)) +"
+          },
+          {
+            "line": 175,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) + # \"#D34F35\", \"#942865\""
+          },
+          {
+            "line": 176,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) +"
+          },
+          {
+            "line": 177,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 305,
+            "text": "    cat(\"\\n1 vs. 2 cues for concrete shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 307,
+            "text": "    cat(\"\\n1 vs. 2 cues for abstract shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 314,
+            "text": "    cat(\"\\nFollowing up the two-way interaction -- the single retro-cue effect for each shape condition\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 315,
+            "text": "    cat(\"\\nSingle retro-cue effect for concrete shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 317,
+            "text": "    cat(\"\\nSingle retro-cue effect for abstract shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 324,
+            "text": "    cat(\"\\nFollowing up the two-way interaction -- the single retro-cue effect for each shape condition\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 325,
+            "text": "    cat(\"\\nSingle retro-cue effect for concrete shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 327,
+            "text": "    cat(\"\\nSingle retro-cue effect for abstract shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 334,
+            "text": "    cat(\"\\nFollowing up any potential two-way interaction -- the difference between shapes for each cue condition\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 346,
+            "text": "# Further analyses: lures ------------------------------------------------------------------------------------"
+          },
+          {
+            "line": 349,
+            "text": "# We report on likelihood of selecting the lures according to whether the lures were:"
+          },
+          {
+            "line": 350,
+            "text": "# 1. spatial neighbors of the targets when the set size was > 3 "
+          },
+          {
+            "line": 351,
+            "text": "table(data_all$retroCueCond, data_all$lure_neighbor) # 0 = no, 1 = yes"
+          },
+          {
+            "line": 352,
+            "text": "# 2. previously cued during 2-cue trials"
+          },
+          {
+            "line": 353,
+            "text": "table(data_all$retroCueCond, data_all$lure_cued1) # 0 = no, 1 = yes, -1 = NA"
+          },
+          {
+            "line": 356,
+            "text": "# e.g., for trials where set size was 2, then the lure was necessarily a spatial neighbor/previously cued"
+          },
+          {
+            "line": 357,
+            "text": "# so, that bias toward lures being overall more frequently neighbors or previously cued should temper the next results"
+          },
+          {
+            "line": 359,
+            "text": "# first we get the data that we need for each of these two types of lures"
+          },
+          {
+            "line": 360,
+            "text": "data_lureN <- data_all %>%"
+          },
+          {
+            "line": 362,
+            "text": "  group_by(ID, ltmCond, retroCueCond, lure_neighbor) %>%"
+          },
+          {
+            "line": 363,
+            "text": "  summarize(recall_lure = mean(recall_lure), .groups = \"drop\") %>%"
+          },
+          {
+            "line": 364,
+            "text": "  complete(ID, ltmCond, retroCueCond, lure_neighbor) %>% # remove N where they don't have both "
+          },
+          {
+            "line": 365,
+            "text": "  pivot_wider(names_from = ltmCond:lure_neighbor, values_from = recall_lure) %>%"
+          },
+          {
+            "line": 367,
+            "text": "  pivot_longer(cols = !ID, names_to = c(\"ltmCond\", \"retroCueCond\", \"lure_neighbor\"), values_to = \"recall_lure\", names_sep = \"_\") %>%"
+          },
+          {
+            "line": 370,
+            "text": "         lure_neighbor = factor(lure_neighbor, labels = c(\"non-neighbor\", \"neighbor\")))"
+          },
+          {
+            "line": 372,
+            "text": "data_lure1 <- data_all %>%"
+          },
+          {
+            "line": 373,
+            "text": "  filter(block == \"test\" & lure_cued1 != -1) %>%"
+          },
+          {
+            "line": 374,
+            "text": "  group_by(ID, ltmCond, lure_cued1) %>%"
+          },
+          {
+            "line": 375,
+            "text": "  summarize(recall_lure = mean(recall_lure), .groups = \"drop\") %>%"
+          },
+          {
+            "line": 376,
+            "text": "  complete(ID, ltmCond, lure_cued1) %>% # remove N where they don't have both "
+          },
+          {
+            "line": 377,
+            "text": "  pivot_wider(names_from = ltmCond:lure_cued1, values_from = recall_lure) %>%"
+          },
+          {
+            "line": 379,
+            "text": "  pivot_longer(cols = !ID, names_to = c(\"ltmCond\", \"lure_cued1\"), values_to = \"recall_lure\", names_sep = \"_\") %>%"
+          },
+          {
+            "line": 381,
+            "text": "         lure_cued1 = factor(lure_cued1, labels = c(\"not previously cued\", \"previously cued\")))"
+          },
+          {
+            "line": 384,
+            "text": "by(data_lureN$recall_lure, data_lureN[c(\"ltmCond\", \"retroCueCond\", \"lure_neighbor\")], describe)"
+          },
+          {
+            "line": 385,
+            "text": "by(data_lure1$recall_lure, data_lure1[c(\"ltmCond\", \"lure_cued1\")], describe)"
+          },
+          {
+            "line": 394,
+            "text": "  ### Does likelihood of selecting the lure depend on whether it was a spatial neighbor to the target?"
+          },
+          {
+            "line": 396,
+            "text": "  bf_test_e1 <- anovaBF(recall_lure ~ ltmCond * retroCueCond * lure_neighbor + ID,"
+          },
+          {
+            "line": 397,
+            "text": "                        data = data_lureN, whichRandom = \"ID\", iterations = 1000000)"
+          },
+          {
+            "line": 403,
+            "text": "  ### Does likelihood of selecting the lure depend on whether it was previously cued during 2-cue trials?"
+          },
+          {
+            "line": 405,
+            "text": "  bf_test_e2 <- anovaBF(recall_lure ~ ltmCond * lure_cued1 + ID,"
+          },
+          {
+            "line": 406,
+            "text": "                        data = data_lure1, whichRandom = \"ID\", iterations = 1000000)"
+          },
+          {
+            "line": 411,
+            "text": "    resfile <- file.path(output, \"results_bf_lures.txt\")"
+          },
+          {
+            "line": 413,
+            "text": "    cat(\"\\nAdditional analyses concerning lure recall\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 416,
+            "text": "    cat(\"\\nDoes likelihood of selecting the lure depend on whether it was a spatial neighbor to the target?\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 420,
+            "text": "    cat(\"\\nDoes likelihood of selecting the lure depend on whether it was previously cued during 2-cue trials?\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 496,
+            "text": "  separate(col = parm, into = c(\"parm\", \"shape\"), sep = \"(?<!P)_\") %>% # I don't understand regex ugh"
+          },
+          {
+            "line": 497,
+            "text": "  separate(col = shape, into = c(\"shape\", \"cue\"), sep = \"(?<=[a-z+])(?=\\\\d)\") %>%"
+          },
+          {
+            "line": 500,
+            "text": "         shape = factor(shape, levels = c(\"concrete\", \"abstract\")))"
+          },
+          {
+            "line": 509,
+            "text": "  separate(col = parm, into = c(\"parm\", \"shape\"), sep = \"(?<!P)_\") %>% # I don't understand regex ugh"
+          },
+          {
+            "line": 510,
+            "text": "  separate(col = shape, into = c(\"shape\", \"cue\"), sep = \"(?<=[a-z+])(?=\\\\d)\") %>%"
+          },
+          {
+            "line": 514,
+            "text": "         shape = factor(shape, levels = c(\"concrete\", \"abstract\")))"
+          },
+          {
+            "line": 519,
+            "text": "                                      group = shape, color = shape, shape = shape, lineType = shape)) +"
+          },
+          {
+            "line": 521,
+            "text": "  geom_point(size = 2, position = position_dodge(width = 0.5), aes(group = shape)) +"
+          },
+          {
+            "line": 522,
+            "text": "  geom_line(linewidth = 2, position = position_dodge(width = 0.5), aes(group = shape)) +"
+          },
+          {
+            "line": 524,
+            "text": "  geom_line(data = means_indiv, linewidth = 1, position = position_dodge(width = 0.5), alpha = 0.15, aes(group = interaction(ID, shape))) +"
+          },
+          {
+            "line": 526,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) + # \"#D34F35\", \"#942865\""
+          },
+          {
+            "line": 527,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) +"
+          },
+          {
+            "line": 528,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 530,
+            "text": "  ylab(\"posterior parameter estimate\\n\") "
+          }
+        ]
+      },
+      {
+        "id": "c46az",
+        "sha256": "adea280fb3cce3d0c893d7fa54b88faccc45e8beab9bb79dcaf198cfd667715f",
+        "lines": [
+          {
+            "line": 19,
+            "text": "whichExp    <- 5     # which experiment -- 0 (Pilot/stim validation), 1, 2, 3, 4, 5? (i.e., SE1-3 and E1-2 in paper)"
+          },
+          {
+            "line": 64,
+            "text": "      #select(-c(psession_id, pstudy_id))   # remove unnecessary columns (if they exist)"
+          },
+          {
+            "line": 77,
+            "text": "  read_csv(files_log) %>%"
+          },
+          {
+            "line": 79,
+            "text": "    select(anomID, web_id) %>% "
+          },
+          {
+            "line": 85,
+            "text": "    fill(CB, trial:nMissedTrials, setting:comment, .direction = \"downup\") %>% # same as above"
+          },
+          {
+            "line": 90,
+            "text": "  # the variable nMissedTrials was also not saving, so we are calling it 0 here"
+          },
+          {
+            "line": 95,
+            "text": "      group_modify(~ add_row(.x, sender = \"Survey\", setting = \"yes\", issues = \"no\", nMissedTrials = 0, n = 1112)) %>%"
+          },
+          {
+            "line": 99,
+            "text": "      fill(web_id, screen_check, web_platform, CB, setting, issues, nMissedTrials, .direction = \"downup\") -> data_raw"
+          },
+          {
+            "line": 102,
+            "text": "  # this unlists the locations/colors/shapes into their own columns for ease of saving"
+          },
+          {
+            "line": 113,
+            "text": "      unnest(shapes:locations) %>%       "
+          },
+          {
+            "line": 117,
+            "text": "                  values_from = shapes:locations) %>%"
+          },
+          {
+            "line": 128,
+            "text": "    select(CB, anomID, web_id, setting, issues, comment, "
+          },
+          {
+            "line": 129,
+            "text": "           timestamp, time_end, starts_with(\"meta\"), nMissedTrials, n, screen_check) %>%"
+          },
+          {
+            "line": 143,
+            "text": "  data_log  <- data_log %>% ungroup %>% select(-web_id)"
+          },
+          {
+            "line": 144,
+            "text": "  data_anon <- data_raw %>% ungroup %>% select(-web_id)"
+          },
+          {
+            "line": 154,
+            "text": "  data_raw <- read_csv(file.path(input, \"data_part2_raw_anon.csv\"))"
+          },
+          {
+            "line": 155,
+            "text": "  data_log <- read_csv(file.path(input, \"data_part2_log_anon.csv\"))"
+          },
+          {
+            "line": 166,
+            "text": "  nTrials <- 120"
+          },
+          {
+            "line": 168,
+            "text": "  nTrials <- 280"
+          },
+          {
+            "line": 176,
+            "text": "      filter(trial != 0 & practice == 0 & grepl('Recall', sender)) %>%"
+          },
+          {
+            "line": 178,
+            "text": "      summarize(trial = max(trial), .groups = \"drop\") %>%"
+          },
+          {
+            "line": 179,
+            "text": "      pivot_wider(names_from = block, values_from = trial) %>%"
+          },
+          {
+            "line": 180,
+            "text": "      rowwise %>% mutate(totalTrials = sum(c_across(one_of(blocks)), na.rm = TRUE)) %>%"
+          },
+          {
+            "line": 181,
+            "text": "      mutate(finished = ifelse(totalTrials == nTrials, 1, 0))"
+          },
+          {
+            "line": 184,
+            "text": "      filter(practice == 0 & sender == \"Stimuli_Judgement\" | sender == \"Exclude_Mobile_Devices\") %>%"
+          },
+          {
+            "line": 186,
+            "text": "      summarize(totalTrials = max(trial), .groups = \"drop\") %>%"
+          },
+          {
+            "line": 187,
+            "text": "      mutate(totalTrials = ifelse(is.na(totalTrials), 0, totalTrials), # there is one subject who didn't even start"
+          },
+          {
+            "line": 188,
+            "text": "             finished = ifelse(totalTrials >= nTrials, 1, 0))"
+          },
+          {
+            "line": 206,
+            "text": "# --> participants who report legitimate technical issues, did not do exp in quiet setting, >10% of missed trials = just exclude"
+          },
+          {
+            "line": 212,
+            "text": "                          ifelse(setting == \"no\" | issues == \"yes\" | nMissedTrials/nTrials > .10, 1, 0))) %>%"
+          },
+          {
+            "line": 237,
+            "text": "  # - subjects #11 and 44 had a technical error that affected only a few responses, so keep them"
+          },
+          {
+            "line": 275,
+            "text": "    data_check <- read_csv(file.path(input, \"data_part2_log.csv\")) %>%"
+          },
+          {
+            "line": 276,
+            "text": "      select(CB, anomID, web_id) %>%"
+          },
+          {
+            "line": 281,
+            "text": "      select(CB:exclude) %>%"
+          },
+          {
+            "line": 282,
+            "text": "      right_join(read_csv(file.path(input, \"data_part1_log.csv\")), by = c(\"anomID\")) %>%"
+          },
+          {
+            "line": 301,
+            "text": "    filter(trial != 0 & practice == 0 & grepl('Recall', sender)) %>%"
+          },
+          {
+            "line": 302,
+            "text": "    select(CB, anomID, calibration, test, block, trial, ltmCond:recallError, response, duration,"
+          },
+          {
+            "line": 309,
+            "text": "    filter(sender == \"Stimuli_Judgement\") %>%"
+          },
+          {
+            "line": 310,
+            "text": "    select(CB, anomID, practice, trial, shapeType, shapeNum, shapeLabel, response, duration) %>%"
+          },
+          {
+            "line": 311,
+            "text": "    rename(shapeID = shapeNum) %>%"
+          },
+          {
+            "line": 312,
+            "text": "    mutate(accuracy = as.numeric(shapeLabel == tolower(response)))"
+          }
+        ]
+      },
+      {
+        "id": "x7ebc",
+        "sha256": "f17473de0480f7524713d4f3b1efd306c08be0399f96ab038ed5b49dd4b52e24",
+        "lines": [
+          {
+            "line": 20,
+            "text": "whichExp    <- 5          # which experiment -- 0 (Pilot/stim validation), 1, 2, 3, 4, 5? (i.e., SE1-3 and E1-2 in paper)"
+          },
+          {
+            "line": 51,
+            "text": "  data_all <- read_csv(file.path(input, \"data_part2_preprocessed_anon.csv\")) %>%"
+          },
+          {
+            "line": 74,
+            "text": "    data_all   <- read_csv(data_files[1]) %>%"
+          },
+          {
+            "line": 75,
+            "text": "      right_join(read_csv(data_files[2]), by = c(\"CB\", \"anomID\", \"practice\", \"trial\", \"shapeID\", \"shapeLabel\", \"response\", \"duration\")) %>%"
+          },
+          {
+            "line": 86,
+            "text": "      bind_rows(read_csv(data_agr)) %>%     # add the agreed rows"
+          },
+          {
+            "line": 87,
+            "text": "      right_join(read_csv(data_obj)) %>%    # add the original shapeType column that was removed for coding"
+          },
+          {
+            "line": 88,
+            "text": "      filter(practice == 0) %>%             # filter out practice trials"
+          },
+          {
+            "line": 89,
+            "text": "      arrange(CB, anomID, trial) %>%"
+          },
+          {
+            "line": 90,
+            "text": "      relocate(shapeType, .after = trial)"
+          },
+          {
+            "line": 92,
+            "text": "    table(data_all$anomID, data_all$shapeType)"
+          },
+          {
+            "line": 97,
+            "text": "    data_all <- read_csv(file.path(input, \"data_part2_preprocessed_anon_4analysis.csv\"))"
+          },
+          {
+            "line": 114,
+            "text": "    group_by(anomID, shapeType) %>%"
+          },
+          {
+            "line": 119,
+            "text": "           shapeType = factor(shapeType, labels = c(\"Intact\", \"Scrambled\", \"Very\\nScrambled\")))"
+          },
+          {
+            "line": 122,
+            "text": "  by(data_agg[c(\"accuracy\", \"RT\")], data_agg$shapeType, describe)  "
+          },
+          {
+            "line": 128,
+            "text": "                  aes(x = shapeType, y = value, color = shapeType)) +"
+          },
+          {
+            "line": 131,
+            "text": "    labs(x = \"\\nType of shape\", y = \"\")"
+          },
+          {
+            "line": 141,
+            "text": "    # Is there an effect of shape type on performance?"
+          },
+          {
+            "line": 143,
+            "text": "    bf_acc <- anovaBF(accuracy ~ shapeType + anomID, data = data_agg, whichRandom = \"anomID\", iterations = 10000)"
+          },
+          {
+            "line": 145,
+            "text": "    bf_RTs <- anovaBF(RT ~ shapeType + anomID, data = data_agg, whichRandom = \"anomID\", iterations = 10000)"
+          },
+          {
+            "line": 151,
+            "text": "    bf_acc_01 <- ttestBF(data_agg$accuracy[data_agg$shapeType == \"Intact\"], "
+          },
+          {
+            "line": 152,
+            "text": "                         data_agg$accuracy[data_agg$shapeType == \"Scrambled\"], paired = TRUE)"
+          },
+          {
+            "line": 154,
+            "text": "    bf_acc_02 <- ttestBF(data_agg$accuracy[data_agg$shapeType == \"Intact\"], "
+          },
+          {
+            "line": 155,
+            "text": "                         data_agg$accuracy[data_agg$shapeType == \"Very\\nScrambled\"], paired = TRUE)"
+          },
+          {
+            "line": 157,
+            "text": "    bf_acc_12 <- ttestBF(data_agg$accuracy[data_agg$shapeType == \"Very\\nScrambled\"], "
+          },
+          {
+            "line": 158,
+            "text": "                         data_agg$accuracy[data_agg$shapeType == \"Scrambled\"], paired = TRUE)"
+          },
+          {
+            "line": 165,
+            "text": "    bf_RTs_01 <- ttestBF(data_agg$RT[data_agg$shapeType == \"Intact\"], "
+          },
+          {
+            "line": 166,
+            "text": "                         data_agg$RT[data_agg$shapeType == \"Scrambled\"], paired = TRUE)"
+          },
+          {
+            "line": 168,
+            "text": "    bf_RTs_02 <- ttestBF(data_agg$RT[data_agg$shapeType == \"Intact\"], "
+          },
+          {
+            "line": 169,
+            "text": "                         data_agg$RT[data_agg$shapeType == \"Very\\nScrambled\"], paired = TRUE)"
+          },
+          {
+            "line": 171,
+            "text": "    bf_RTs_12 <- ttestBF(data_agg$RT[data_agg$shapeType == \"Very\\nScrambled\"], "
+          },
+          {
+            "line": 172,
+            "text": "                         data_agg$RT[data_agg$shapeType == \"Scrambled\"], paired = TRUE)"
+          },
+          {
+            "line": 182,
+            "text": "      cat(\"\\nEffect of shape type on accuracy - BANOVA\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 194,
+            "text": "      cat(\"\\nEffect of shape type on RTs - BANOVA\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 221,
+            "text": "  filter(calibration == 1 & trial > 20) %>% # last 20 trials of the calibration blocks"
+          },
+          {
+            "line": 289,
+            "text": "                                   color = ltmCond, shape = ltmCond)) +"
+          },
+          {
+            "line": 294,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) + # \"#D34F35\", \"#942865\""
+          },
+          {
+            "line": 295,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) +"
+          },
+          {
+            "line": 296,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 308,
+            "text": "                                       color = ltmCond, shape = ltmCond, linetype = ltmCond)) +"
+          },
+          {
+            "line": 315,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) + # \"#D34F35\", \"#942865\""
+          },
+          {
+            "line": 316,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) +"
+          },
+          {
+            "line": 317,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 414,
+            "text": "    cat(\"\\nFollowing up the two-way interaction -- the retro-cue effect for each shape condition\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 415,
+            "text": "    cat(\"\\nRetro-cue effect for concrete shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 417,
+            "text": "    cat(\"\\nRetro-cue effect for abstract shapes\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 424,
+            "text": "    cat(\"\\nFollowing up any potential two-way interaction -- the difference between shapes for each cue condition\\n\\n\", file = resfile, append = TRUE)"
+          },
+          {
+            "line": 441,
+            "text": "    select(ID, trial, ltmCond, retroCueCond, setSize, testedItem, deviation, response, "
+          },
+          {
+            "line": 450,
+            "text": "    select(ID, trial, ltmCond, retroCueCond, setSize, testedItem, deviation, response, "
+          },
+          {
+            "line": 460,
+            "text": "         NT1 = 0, NT2 = 0, NT3 = 0,   # create non-target columns (up to 8 possible)"
+          },
+          {
+            "line": 463,
+            "text": "         response = response/180*pi,         # change the response to radians (range 0 to 2*pi) for modeling"
+          },
+          {
+            "line": 477,
+            "text": "# we have to identify the non-targets a bit more dynamically"
+          },
+          {
+            "line": 479,
+            "text": "  setSize <- data_model$setSize[n] # get the set size for the trial"
+          },
+          {
+            "line": 480,
+            "text": "  nontarg <- setdiff(1:setSize, data_model$testedItem[n]) # find the non-targets, loop through and assign them as such"
+          },
+          {
+            "line": 488,
+            "text": "  select(ID, trial, ltmCond, retroCueCond, setSize, response, deviation, testedValue, NT1:NT8) %>%"
+          },
+          {
+            "line": 490,
+            "text": "  mutate(cond = cur_group_id()) %>% # label the 4 conditions in our experiment (shape x cue)"
+          },
+          {
+            "line": 492,
+            "text": "  arrange(cond, ID, trial)"
+          },
+          {
+            "line": 512,
+            "text": "      # on the first go we create empty tibble of estimated parameter means and HDIs that will save our model output "
+          },
+          {
+            "line": 522,
+            "text": "    # subsetting each condition, with new ID and trial numbers that are consecutive"
+          },
+          {
+            "line": 527,
+            "text": "             trial_new = row_number()) %>% # consecutive trial numbers for the modeling"
+          },
+          {
+            "line": 533,
+            "text": "    nTrials <- nrow(data_sub)               # total number of trials across participants"
+          },
+          {
+            "line": 534,
+            "text": "    setSize <- as.vector(data_sub$setSize)  # set size of each trial"
+          },
+          {
+            "line": 535,
+            "text": "    resp    <- as.vector(data_sub$response) # responses and memory items during the condition"
+          },
+          {
+            "line": 536,
+            "text": "    memset  <- as.matrix(select(data_sub, testedValue:NT8))"
+          },
+          {
+            "line": 540,
+            "text": "      \"x\" = resp,          # response in radians, range between 0 and 2*pi"
+          },
+          {
+            "line": 541,
+            "text": "      \"m\" = memset,        # memory set in radians (first = target, remaining = non-targets, range 0-2*pi)"
+          },
+          {
+            "line": 542,
+            "text": "      \"setSize\" = setSize, # set size varies for each trial according to the individual subject"
+          },
+          {
+            "line": 544,
+            "text": "      \"N\" = nTrials,       # N = total of trials across all subjects"
+          },
+          {
+            "line": 554,
+            "text": "                               variable.names = c(\"Pmem\", \"TG\", \"Ptarget\", \"NT\", \"Guess\", \"Mprecision\", \"precision\", \"postpred\"),"
+          },
+          {
+            "line": 558,
+            "text": "      MCMCtrace(my_samples, params = c(\"Mprecision\", \"Pmem\", \"Ptarget\"), "
+          },
+          {
+            "line": 570,
+            "text": "    samples_df$Pt  <- samples_df$Pmem * samples_df$Ptarget       # probability of recalling the target"
+          },
+          {
+            "line": 571,
+            "text": "    samples_df$Pnt <- samples_df$Pmem * (1 - samples_df$Ptarget) # probability of recalling a non-target"
+          },
+          {
+            "line": 590,
+            "text": "      select(n, Pt:prec) %>%"
+          },
+          {
+            "line": 629,
+            "text": "  m_summary  <- read_csv(file = file.path(output, \"results_3pmodel_summary.csv\"))"
+          },
+          {
+            "line": 630,
+            "text": "  parm_indiv <- read_csv(file = file.path(output, \"results_3pmodel_parms_indiv.csv\"))"
+          },
+          {
+            "line": 631,
+            "text": "  parm_group <- read_csv(file = file.path(output, \"results_3pmodel_parms_group.csv\"))"
+          },
+          {
+            "line": 632,
+            "text": "  post_samps <- read_csv(file = file.path(output, \"results_3pmodel_mean_post_samps.csv\"))"
+          },
+          {
+            "line": 649,
+            "text": "  nTrials  <- 50             # number of trials in each condition"
+          },
+          {
+            "line": 651,
+            "text": "  totalN   <- nTrials*nSubjs # total observations / data points"
+          },
+          {
+            "line": 657,
+            "text": "    postpred <- samples %>% select(contains(\"postpred\")) # our 2000 predictions matching the 2000 data points"
+          },
+          {
+            "line": 693,
+            "text": "  m_preds <- read_csv(file = file.path(output, \"results_3pmodel_posterior_predictions.csv\"))"
+          },
+          {
+            "line": 702,
+            "text": "                          geom_density(data = data_model, aes(x = wrap(response - testedValue)), colour = \"red\") +"
+          },
+          {
+            "line": 725,
+            "text": "# get parameter differences (i.e., get the retro-cue effect for both concrete (conds 1 and 2) and abstract (conds 3 and 4) shapes)"
+          },
+          {
+            "line": 767,
+            "text": "  parm_diffs <- read_csv(file = file.path(output, \"results_3pmodel_parm_diffs.csv\"))"
+          },
+          {
+            "line": 771,
+            "text": "parm_group <- parm_group %>% select(-cond) %>%"
+          },
+          {
+            "line": 778,
+            "text": "         parm = factor(parm, labels = c(\"p(Guessing)\", \"p(Binding Error)\", \"Memory Precision\", \"p(Target)\")))"
+          },
+          {
+            "line": 780,
+            "text": "parm_indiv <- parm_indiv %>% select(-cond) %>%"
+          },
+          {
+            "line": 785,
+            "text": "         parm = factor(parm, labels = c(\"p(Guessing)\", \"p(Binding Error)\", \"Memory Precision\", \"p(Target)\")))"
+          },
+          {
+            "line": 789,
+            "text": "plot_Pt <- ggplot(data = subset(parm_group, parm == \"p(Target)\"), "
+          },
+          {
+            "line": 791,
+            "text": "                        shape = ltmCond, color = ltmCond,  linetype = ltmCond)) +"
+          },
+          {
+            "line": 794,
+            "text": "  geom_line(data = subset(parm_indiv, parm == \"p(Target)\"), size = 1, position = dodge, alpha = 0.15, aes(group = interaction(ID, ltmCond))) + "
+          },
+          {
+            "line": 796,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) +"
+          },
+          {
+            "line": 797,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) + "
+          },
+          {
+            "line": 798,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 802,
+            "text": "  labs(y = expression(paste(italic(\"p\"),\"(Target)\")), x = \"\") +"
+          },
+          {
+            "line": 808,
+            "text": "                       shape = ltmCond, color = ltmCond,  linetype = ltmCond)) +"
+          },
+          {
+            "line": 813,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) +"
+          },
+          {
+            "line": 814,
+            "text": "  scale_shape_manual(name = \"shape\", values = c(16, 16)) + "
+          },
+          {
+            "line": 815,
+            "text": "  scale_linetype_manual(name = \"shape\", values = c(1, 2)) +"
+          },
+          {
+            "line": 825,
+            "text": "                        shape = ltmCond, color = ltmCond,  linetype = ltmCond)) +"
+          },
+          {
+            "line": 830,
+            "text": "  scale_color_manual(name = \"shape\", values = c(\"black\", \"#e0218a\")) +"
+          }
+        ]
+      },
+      {
+        "id": "s5mg7",
+        "sha256": "84f4ea12a7318e0d775873dbf48cd46fba655211e95ea83f31cb12ca1fe32cfd",
+        "lines": [
+          {
+            "line": 1,
+            "text": ""
+          },
+          {
+            "line": 2,
+            "text": "***************************************"
+          },
+          {
+            "line": 3,
+            "text": ""
+          },
+          {
+            "line": 4,
+            "text": "Refreshing+LTM Power Analysis"
+          },
+          {
+            "line": 5,
+            "text": ""
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": "***************************************"
+          },
+          {
+            "line": 8,
+            "text": ""
+          },
+          {
+            "line": 9,
+            "text": "Power to detect the retro-cue effect"
+          },
+          {
+            "line": 10,
+            "text": ""
+          },
+          {
+            "line": 11,
+            "text": "# A tibble: 6 x 5"
+          },
+          {
+            "line": 12,
+            "text": "  nSubjects Pt_effect_mean Pt_mean Pt_HDI_range_mean Pt_HDI_range_sd"
+          },
+          {
+            "line": 13,
+            "text": "      <dbl>          <dbl>   <dbl>             <dbl>           <dbl>"
+          },
+          {
+            "line": 14,
+            "text": "1        20          0.826   0.112             0.166         0.00420"
+          },
+          {
+            "line": 15,
+            "text": "2        24          0.834   0.112             0.149         0.00333"
+          },
+          {
+            "line": 16,
+            "text": "3        28          0.930   0.115             0.137         0.00359"
+          },
+          {
+            "line": 17,
+            "text": "4        32          0.949   0.109             0.127         0.00295"
+          },
+          {
+            "line": 18,
+            "text": "5        36          0.978   0.112             0.118         0.00259"
+          },
+          {
+            "line": 19,
+            "text": "6        40          0.993   0.112             0.112         0.00255"
+          }
+        ]
+      },
+      {
+        "id": "57p6d",
+        "sha256": "7b3b309205b0c7fcc4531627982af43018308f23618656f369bda1a64624fdfc",
+        "lines": []
+      },
+      {
+        "id": "u3h4b",
+        "sha256": "c51868068dbc20ef568dffe7f236289389922aeae1ef3671fffbfbfc7e0f1868",
+        "lines": [
+          {
+            "line": 2,
+            "text": "# this script selects the final shapes to be used in the experiment"
+          }
+        ]
+      },
+      {
+        "id": "t94wm",
+        "sha256": "c8d70a5fd5f7e6631c2c949578a757d5d917541ba52a650e6eb8635cb6459b50",
+        "lines": []
+      },
+      {
+        "id": "a3qw7",
+        "sha256": "413225af7d6421270af7dabd142bd6d9e39db8a1b43e9ad805833dabef425cfe",
+        "lines": [
+          {
+            "line": 1,
+            "text": "# diffeomorph"
+          },
+          {
+            "line": 2,
+            "text": ""
+          },
+          {
+            "line": 3,
+            "text": "Implements a method for distorting pictures of images so that they become unrecognisable, while keeping many of their more basic visual properties similar."
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "The technique is described in this paper:"
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": "Stojanoski, B., & Cusack, R. (2014) Time to wave goodbye to phase-scrambling: Creating controlled scrambled images using diffeomorphic transformations. Journal of Vision, 14, 1-16"
+          },
+          {
+            "line": 8,
+            "text": ""
+          },
+          {
+            "line": 9,
+            "text": "http://s3.amazonaws.com/cusacklab/html/pdfs/2014_stojanoski_cusack_wave_goodbye.pdf"
+          },
+          {
+            "line": 10,
+            "text": ""
+          },
+          {
+            "line": 11,
+            "text": ""
+          },
+          {
+            "line": 12,
+            "text": "MIT License"
+          },
+          {
+            "line": 13,
+            "text": ""
+          },
+          {
+            "line": 14,
+            "text": "Copyright (c) 2014 Rhodri Cusack and Bobby Stojanoski, rhodri@cusacklab.org"
+          },
+          {
+            "line": 15,
+            "text": ""
+          },
+          {
+            "line": 16,
+            "text": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+          },
+          {
+            "line": 17,
+            "text": "of this software and associated documentation files (the \"Software\"), to deal"
+          },
+          {
+            "line": 18,
+            "text": "in the Software without restriction, including without limitation the rights"
+          },
+          {
+            "line": 19,
+            "text": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+          },
+          {
+            "line": 20,
+            "text": "copies of the Software, and to permit persons to whom the Software is"
+          },
+          {
+            "line": 21,
+            "text": "furnished to do so, subject to the following conditions:"
+          },
+          {
+            "line": 22,
+            "text": ""
+          },
+          {
+            "line": 23,
+            "text": "The above copyright notice and this permission notice shall be included in all"
+          },
+          {
+            "line": 24,
+            "text": "copies or substantial portions of the Software."
+          },
+          {
+            "line": 25,
+            "text": ""
+          },
+          {
+            "line": 26,
+            "text": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR"
+          },
+          {
+            "line": 27,
+            "text": "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,"
+          },
+          {
+            "line": 28,
+            "text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE"
+          },
+          {
+            "line": 29,
+            "text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+          },
+          {
+            "line": 30,
+            "text": "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,"
+          },
+          {
+            "line": 31,
+            "text": "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE"
+          },
+          {
+            "line": 32,
+            "text": "SOFTWARE."
+          }
+        ]
+      },
+      {
+        "id": "7jzeh",
+        "sha256": "48e3275e7b9b81c96f97286143c4c5fa3a09d5837beb180de292aac4730d1101",
+        "lines": [
+          {
+            "line": 1,
+            "text": "Steps:"
+          },
+          {
+            "line": 2,
+            "text": "1. Start with the transparent concrete objects (01_concrete_transparent)"
+          },
+          {
+            "line": 3,
+            "text": "1. Use IrfanView to convert those transparent concrete objects to black objects with white backgrounds and jpeg files for scrambling (02_concrete_jpeg)"
+          },
+          {
+            "line": 4,
+            "text": "2. Use Matlab script diffeomorphic.m (Stojanoski & Cusack, 2014) to scramble the objects to create \"abstract\" objects (03_abstract_jpeg)"
+          },
+          {
+            "line": 5,
+            "text": "3. Use IrfanView to change the abstract objects to png files with dark grey backgrounds, resize them, add a thin border (04_abstract_png)"
+          },
+          {
+            "line": 6,
+            "text": "4. Use Python script black.py (credit Robert Komara) to make the black objects transparent (05_abstract_transparent)"
+          },
+          {
+            "line": 7,
+            "text": "5. Use R script imageselection.r to select and rename the objects for the final objects used in the experiments (06_final folders)"
+          }
+        ]
+      }
+    ],
+    "csv_schemas": [
+      {
+        "id": "61e994197d194f00fa6a98e8",
+        "sha256": "e343e2bc774b772d496f01e8f8e466fc2c8a331d13322ed74694110e36999427",
+        "header": [
+          "nSubjects",
+          "sim",
+          "cond",
+          "flag",
+          "multivariate",
+          "prec",
+          "Pmem",
+          "Ptarget"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "61e99419546495010c681893",
+        "sha256": "a9494bd0b98f4e9991db9ecc78dbcbf4e5f5f13b4e17d220db1db3f19b237ea8",
+        "header": [
+          "nSubjects",
+          "sim",
+          "cond",
+          "Pt_mean",
+          "Pt_lHDI",
+          "Pt_hHDI",
+          "Pnt_mean",
+          "Pnt_lHDI",
+          "Pnt_hHDI",
+          "Pg_mean",
+          "Pg_lHDI",
+          "Pg_hHDI",
+          "prec_mean",
+          "prec_lHDI",
+          "prec_hHDI"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "61e99419546495010c681898",
+        "sha256": "338823c280f6ce9a7f588fc8b8ae4006810732506335bcf55a89e03d93e76a42",
+        "header": [
+          "nSubjects",
+          "sim",
+          "Pt_mean",
+          "Pt_lHDI",
+          "Pt_hHDI",
+          "Pnt_mean",
+          "Pnt_lHDI",
+          "Pnt_hHDI",
+          "Pg_mean",
+          "Pg_lHDI",
+          "Pg_hHDI",
+          "prec_mean",
+          "prec_lHDI",
+          "prec_hHDI"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "63921c1a8ad0c80b29ffc047",
+        "sha256": "c1115e5025f7a45ed22381bd62e9286ef602aa5e71a3ab27ecb716f7eee62ade",
+        "header": [
+          "N",
+          "d",
+          "H1",
+          "H2",
+          "H3",
+          "H4a_conc",
+          "H4b_abs",
+          "H5_abs"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "63921c1a8ad0c80b41ffb55c",
+        "sha256": "7542f3379af35eb6ac5a6d28a9ae58a50641ded41ec39fddf4b0923e82759afc",
+        "header": [
+          "sim",
+          "N",
+          "d",
+          "info",
+          "value",
+          "HDIlo",
+          "HDIup",
+          "s"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab29265c98f05b3611ffc",
+        "sha256": "d7e27a963897b6b5ee72e68aa959709b271ef40bf0dd6660c430a564e470cf94",
+        "header": [
+          "CB",
+          "anomID",
+          "practice",
+          "trial",
+          "shapeType",
+          "shapeID",
+          "shapeLabel",
+          "response",
+          "duration",
+          "accuracy"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab293da7e4905ae93ca83",
+        "sha256": "423555a7448b2f8684e6c7794fd9f068584a4445cecbf0000be337eda3964823",
+        "header": [
+          "CB",
+          "anomID",
+          "credit_part2",
+          "exclude",
+          "setting",
+          "issues",
+          "comment",
+          "finished",
+          "restarted",
+          "screen_check",
+          "timestamp",
+          "time_end",
+          "meta.labjs_version",
+          "meta.location",
+          "meta.userAgent",
+          "meta.platform",
+          "meta.language",
+          "meta.locale",
+          "meta.timeZone",
+          "meta.timezoneOffset",
+          "meta.screen_width",
+          "meta.screen_height",
+          "meta.scroll_width",
+          "meta.scroll_height",
+          "meta.window_innerWidth",
+          "meta.window_innerHeight",
+          "meta.devicePixelRatio",
+          "meta.labjs_build.flavor",
+          "meta.labjs_build.commit",
+          "nMissedTrials",
+          "n",
+          "totalTrials"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab295136b5706ad4546a3",
+        "sha256": "46235cddd5622cc5e8157f08d5e00673aaf06d5383fd262432336730abed5d29",
+        "header": [
+          "anomID",
+          "Duration",
+          "RecordedDate",
+          "Consent",
+          "Trial0_response",
+          "Trial1_response",
+          "Trial2_response",
+          "Trial3_response",
+          "Trial4_response",
+          "Trial5_response",
+          "Trial6_response",
+          "Trial7_response",
+          "Trial8_response",
+          "gender",
+          "age",
+          "english",
+          "Score",
+          "web_platform",
+          "count_NA",
+          "age_check",
+          "native",
+          "credit_part1",
+          "invite_part2"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab29565c98f05b2611ed3",
+        "sha256": "6df4497077ba08059cd6412ead2de3bdb4d7fadaa8d782fb764ac8ce9c83c21e",
+        "header": [
+          "anomID",
+          "sender",
+          "sender_type",
+          "sender_id",
+          "screen_check",
+          "ended_on",
+          "duration",
+          "time_end",
+          "time_commit",
+          "timestamp",
+          "time_switch",
+          "task.nShapes",
+          "task.nTrials",
+          "task.nPracTrials",
+          "task.trialBreak",
+          "task.warningRT",
+          "task.nMissedTrials",
+          "web_platform",
+          "response",
+          "response_action",
+          "time_run",
+          "time_render",
+          "time_show",
+          "trial",
+          "practice",
+          "shapeType",
+          "shapeLabel",
+          "shapeNum",
+          "colors",
+          "nMissedTrials",
+          "setting",
+          "issues",
+          "comment",
+          "meta.labjs_version",
+          "meta.location",
+          "meta.userAgent",
+          "meta.platform",
+          "meta.language",
+          "meta.locale",
+          "meta.timeZone",
+          "meta.timezoneOffset",
+          "meta.screen_width",
+          "meta.screen_height",
+          "meta.scroll_width",
+          "meta.scroll_height",
+          "meta.window_innerWidth",
+          "meta.window_innerHeight",
+          "meta.devicePixelRatio",
+          "meta.labjs_build.flavor",
+          "meta.labjs_build.commit",
+          "CB",
+          "n"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab295d976090580c429e2",
+        "sha256": "56230ff5d488b64c4e16ce726690391a941f56f36b65a7a4f016a446f124ebd9",
+        "header": [
+          "CB",
+          "anomID",
+          "practice",
+          "trial",
+          "shapeID",
+          "shapeLabel",
+          "response",
+          "duration",
+          "accuracy_DTGM"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab2975a24360686272e22",
+        "sha256": "c64ec89cb8d0a1b6487a169feca2856a01b62631a8a8962cf4e9a50a04467046",
+        "header": [
+          "CB",
+          "anomID",
+          "practice",
+          "trial",
+          "shapeID",
+          "shapeLabel",
+          "response",
+          "duration",
+          "accuracy_DTGM",
+          "accuracy_HWC",
+          "agreement",
+          "accuracy_agreed"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab2985a24360685272d73",
+        "sha256": "b95471a852a7fa9d967e3e34d5f551281272c4669b0bbb32aef77f50bc2aa5be",
+        "header": [
+          "CB",
+          "anomID",
+          "practice",
+          "trial",
+          "shapeID",
+          "shapeLabel",
+          "response",
+          "duration",
+          "accuracy_DTGM",
+          "accuracy_HWC",
+          "agreement",
+          "accuracy_agreed"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab298da7e4905ae93ca94",
+        "sha256": "d1b60b021ff7998ef031b2f87b00c2d1cfa926ca1a1e96752f507a0c55e6370e",
+        "header": [
+          "CB",
+          "anomID",
+          "practice",
+          "trial",
+          "shapeID",
+          "shapeLabel",
+          "response",
+          "duration",
+          "accuracy_HWC"
+        ],
+        "rows_opened": 0
+      },
+      {
+        "id": "62eab299da7e4905ad93c99d",
+        "sha256": "edc4935134ad07c27c657b2511839385af9ce84a39690ff9885216f23573ece1",
+        "header": [
+          "CB",
+          "anomID",
+          "practice",
+          "trial",
+          "shapeType",
+          "shapeID",
+          "shapeLabel",
+          "response",
+          "duration",
+          "accuracy_DTGM",
+          "accuracy_HWC",
+          "agreement",
+          "accuracy_agreed",
+          "accuracy"
+        ],
+        "rows_opened": 0
+      }
+    ],
+    "stimulus_archive": {
+      "id": "vu6pq",
+      "sha256": "11e686f99aeab8f9f6ea0e7412407214cc0c46559b73537b87d3fcdbe4071930",
+      "entries": 3890,
+      "extensions": {
+        ".jas": 2,
+        ".png": 3864,
+        ".html": 2,
+        ".css": 4,
+        ".js": 8,
+        ".map": 4,
+        ".svg": 2,
+        ".wav": 4
+      },
+      "uncompressed_size": 28046316,
+      "members_opened": false
+    },
+    "outcome_values_read": false
+  },
+  "yencken": [
+    {
+      "url": "https://lars.yencken.org/datasets/kanji-confusion/kanjitester_responses_2010_04_22.yaml.bz2",
+      "http": 403
+    },
+    {
+      "url": "https://lars.yencken.org/datasets/kanji-confusion/kanjitester_users_2010_04_22.yaml.bz2",
+      "http": 403
+    }
+  ]
+}
