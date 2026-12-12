@@ -1,9 +1,10 @@
 import unittest
+import json
 import tempfile
 from pathlib import Path
 import numpy as np
 from comay_joint import (first_p,sample,remaining,retrieval,second_prob,recovery,
-                         conditional_table,auc,metrics,load_size,compare,MODELS)
+                         conditional_table,auc,metrics,load_size,compare,MODELS,json_scalar)
 
 class JointTests(unittest.TestCase):
     def test_first_and_second_chance(self):
@@ -46,6 +47,11 @@ class JointTests(unittest.TestCase):
             path.write_text("\n".join(rows).replace("TRUE,NA,NA","TRUE,TRUE,1",1)+"\n")
             with self.assertRaises(ValueError):
                 load_size(path)
+
+    def test_serialization(self):
+        self.assertEqual(json.loads(json.dumps({'passed':np.bool_(True),'n':np.int64(3)},default=json_scalar,allow_nan=False)),{'passed':True,'n':3})
+        with self.assertRaises(ValueError):
+            json.dumps(np.float32(np.nan),default=json_scalar,allow_nan=False)
 
     def test_joint_metrics(self):
         y=np.array([[40,4,5,6,7,8,9,10,11]])
