@@ -52,7 +52,7 @@ def greeble_mask(m,p):
     require(m.any() and np.isfinite(m).all(),"image foreground")
     return m,float(bg)
 
-def representation(assets,byid,root):
+def representation(assets,byid,root,frozen=None):
     with ThreadPoolExecutor(max_workers=12) as ex:
         src=sorted(ex.map(raster,MANIFEST["assets"]))
     require([a for a,_ in src]==list(A),"VCS assets")
@@ -60,8 +60,14 @@ def representation(assets,byid,root):
     center=f.mean(axis=0);f-=center
     scale=np.maximum(np.sqrt(np.mean(f*f,axis=(0,2),keepdims=True)),1e-8)
     f=(f/scale).reshape(360,-1)
-    s,_=sorting(acquire(FILES[SORT]));require(len(s)==17010,"VCS sort count")
-    learned=weights(f,s);shuffled=weights(f,s,True)
+    if frozen is None:
+        s,_=sorting(acquire(FILES[SORT]));require(len(s)==17010,"VCS sort count")
+        learned=weights(f,s);shuffled=weights(f,s,True);n=len(s)
+    else:
+        require(scale.ravel().tolist()==frozen["training_feature_scale"],"frozen scale mismatch")
+        require(frozen["sorting_pairs"]==17010,"frozen sorting count")
+        learned=np.asarray(frozen["learned_weights"],float);shuffled=np.asarray(frozen["shuffled_weights"],float);n=frozen["sorting_pairs"]
+        require(learned.shape==shuffled.shape==(f.shape[1],) and np.isfinite(learned).all() and np.isfinite(shuffled).all() and np.min(learned)>=0 and np.min(shuffled)>=0,"frozen weight parity")
     masks=[];background=[]
     for a in assets:
         m=byid[a["id"]];require(m["sha256"]==a["sha256"],"asset manifest")
@@ -71,7 +77,7 @@ def representation(assets,byid,root):
        (("learned",learned),("shuffled",shuffled),("equal",np.ones(g.shape[1])))}
     d["optical"]=optical_distances({str(i):m for i,m in enumerate(masks)},labels=[str(i) for i in range(len(masks))])
     d["exact"]=1-np.eye(len(masks));d["constant"]=np.zeros_like(d["exact"])
-    proof={"sorting_pairs":len(s),"training_feature_scale":scale.ravel().tolist(),
+    proof={"sorting_pairs":n,"training_feature_scale":scale.ravel().tolist(),
            "learned_weights":learned.tolist(),"shuffled_weights":shuffled.tolist(),
            "background_min":min(background),"background_max":max(background),
            "distance_sha256":{k:hashlib.sha256(np.asarray(v,dtype="<f8").tobytes()).hexdigest() for k,v in d.items()}}
