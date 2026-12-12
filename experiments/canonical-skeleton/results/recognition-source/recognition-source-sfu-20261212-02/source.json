@@ -1,0 +1,588 @@
+{
+  "status": "SOURCE_DESIGN_ONLY",
+  "protected_access": false,
+  "response_values_interpreted": false,
+  "gaze_measurements_interpreted": false,
+  "independent_witness": false,
+  "archives": [
+    {
+      "item": 12716,
+      "url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/12716/Asset.zip",
+      "head_status": 200,
+      "content_length": 61264962,
+      "etag": null,
+      "accept_ranges": "bytes",
+      "last_modified": "Fri, 06 Aug 2021 10:12:07 GMT",
+      "member_count": 3,
+      "extension_counts": {
+        ".csv": 3
+      },
+      "known_members": [],
+      "known_member_count": 0,
+      "other_mat": {},
+      "asset_code_counts": {},
+      "unsafe_paths": 0,
+      "uncompressed_bytes": 161978541,
+      "members_opened": 0,
+      "mode": "central_directory_range",
+      "range_bytes": 296,
+      "range_calls": 3,
+      "full_sha256": null
+    },
+    {
+      "item": 12715,
+      "url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/12715/5to1.zip",
+      "head_status": 200,
+      "content_length": 12700758,
+      "etag": null,
+      "accept_ranges": "bytes",
+      "last_modified": "Fri, 06 Aug 2021 10:12:04 GMT",
+      "member_count": 3,
+      "extension_counts": {
+        ".csv": 3
+      },
+      "known_members": [],
+      "known_member_count": 0,
+      "other_mat": {},
+      "asset_code_counts": {},
+      "unsafe_paths": 0,
+      "uncompressed_bytes": 39651016,
+      "members_opened": 0,
+      "mode": "central_directory_range",
+      "range_bytes": 293,
+      "range_calls": 3,
+      "full_sha256": null
+    },
+    {
+      "item": 12719,
+      "url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/12719/SATO.zip",
+      "head_status": 200,
+      "content_length": 7449464,
+      "etag": null,
+      "accept_ranges": "bytes",
+      "last_modified": "Fri, 06 Aug 2021 10:12:12 GMT",
+      "member_count": 3,
+      "extension_counts": {
+        ".csv": 3
+      },
+      "known_members": [],
+      "known_member_count": 0,
+      "other_mat": {},
+      "asset_code_counts": {},
+      "unsafe_paths": 0,
+      "uncompressed_bytes": 22254491,
+      "members_opened": 0,
+      "mode": "central_directory_range",
+      "range_bytes": 293,
+      "range_calls": 3,
+      "full_sha256": null
+    },
+    {
+      "item": 11827,
+      "url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/11827/sfu_cogscilab_experiment3-4.zip",
+      "head_status": 200,
+      "content_length": 434537293,
+      "etag": null,
+      "accept_ranges": "bytes",
+      "last_modified": "Fri, 06 Aug 2021 10:03:29 GMT",
+      "member_count": 1,
+      "extension_counts": {
+        ".sql": 1
+      },
+      "known_members": [],
+      "known_member_count": 0,
+      "other_mat": {},
+      "asset_code_counts": {},
+      "unsafe_paths": 0,
+      "uncompressed_bytes": 1292751817,
+      "members_opened": 0,
+      "mode": "central_directory_range",
+      "range_bytes": 126,
+      "range_calls": 3,
+      "full_sha256": null
+    },
+    {
+      "item": 12718,
+      "url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/12718/Oris2.zip",
+      "head_status": 200,
+      "content_length": 3919571,
+      "etag": null,
+      "accept_ranges": "bytes",
+      "last_modified": "Fri, 06 Aug 2021 10:12:11 GMT",
+      "member_count": 3,
+      "extension_counts": {
+        ".csv": 3
+      },
+      "known_members": [],
+      "known_member_count": 0,
+      "other_mat": {},
+      "asset_code_counts": {},
+      "unsafe_paths": 0,
+      "uncompressed_bytes": 12259562,
+      "members_opened": 0,
+      "mode": "central_directory_range",
+      "range_bytes": 296,
+      "range_calls": 3,
+      "full_sha256": null
+    }
+  ],
+  "designs": [
+    {
+      "file": "FeedbackDeservesMoreAttention/Data and Analysis of FB2 and 3/FB2data.txt",
+      "sha256": "f1d77beae660d2fffdddd600276c65922163bc0892a9dc598d0117faebbf16a6",
+      "design": {
+        "groups": 140,
+        "unique_trials": 29663,
+        "group_size_hist": {
+          "107": 1,
+          "264": 61,
+          "217": 1,
+          "164": 1,
+          "144": 4,
+          "193": 2,
+          "195": 1,
+          "160": 1,
+          "201": 1,
+          "83": 1,
+          "120": 2,
+          "168": 5,
+          "91": 1,
+          "174": 2,
+          "232": 1,
+          "146": 1,
+          "151": 1,
+          "157": 2,
+          "186": 1,
+          "225": 1,
+          "180": 2,
+          "203": 1,
+          "162": 1,
+          "171": 1,
+          "185": 1,
+          "67": 1,
+          "125": 1,
+          "138": 1,
+          "136": 1,
+          "206": 1,
+          "33": 1,
+          "119": 1,
+          "200": 1,
+          "194": 1,
+          "167": 1,
+          "179": 1,
+          "93": 1,
+          "178": 1,
+          "199": 1,
+          "175": 1,
+          "216": 11,
+          "155": 1,
+          "118": 1,
+          "242": 1,
+          "192": 2,
+          "239": 1,
+          "134": 1,
+          "183": 1,
+          "205": 1,
+          "72": 1,
+          "258": 1,
+          "172": 1,
+          "149": 1,
+          "240": 1,
+          "60": 1,
+          "259": 1,
+          "161": 1
+        },
+        "duplicate_keys": 0,
+        "conflicting_design_duplicates": 0,
+        "missing_design_fields": {},
+        "complete_first_144_groups": 124,
+        "feature_levels": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "first144_feedback_rounded_seconds_group_hist": {
+          "9": 71,
+          "1": 69
+        },
+        "complete144_feedback_rounded_seconds_group_hist": {
+          "1": 68,
+          "9": 56
+        },
+        "complete144_category_sets": {
+          "A1,A2,B1,B2": 124
+        },
+        "complete144_category_counts": {
+          "A1": 4464,
+          "A2": 4464,
+          "B1": 4464,
+          "B2": 4464
+        },
+        "complete144_stimulus_category_count_hist": [
+          {
+            "stimuli": 8,
+            "categories": 4,
+            "groups": 124
+          }
+        ],
+        "complete144_within_reader_feature_target_conflicts": 0,
+        "complete144_cross_reader_feature_target_multiplicity": {
+          "1": 8
+        },
+        "complete144_stimulus_repetition_patterns": [
+          {
+            "repetition_counts": [
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            "groups": 124
+          }
+        ]
+      }
+    },
+    {
+      "file": "FeedbackDeservesMoreAttention/Data and Analysis of FB2 and 3/FB3data.txt",
+      "sha256": "06f6f26dd7906d4afb493183fb40b6207ac03bd04ed9e475d7a8b8160abfc9df",
+      "design": {
+        "groups": 99,
+        "unique_trials": 20862,
+        "group_size_hist": {
+          "264": 44,
+          "192": 5,
+          "227": 1,
+          "42": 1,
+          "252": 1,
+          "168": 6,
+          "172": 3,
+          "161": 1,
+          "208": 1,
+          "178": 1,
+          "220": 1,
+          "48": 2,
+          "253": 1,
+          "211": 1,
+          "155": 1,
+          "170": 2,
+          "186": 1,
+          "222": 1,
+          "257": 1,
+          "214": 1,
+          "232": 1,
+          "66": 1,
+          "96": 1,
+          "180": 1,
+          "230": 1,
+          "51": 1,
+          "101": 1,
+          "179": 1,
+          "171": 1,
+          "183": 1,
+          "144": 1,
+          "175": 1,
+          "181": 1,
+          "191": 1,
+          "167": 1,
+          "225": 1,
+          "124": 1,
+          "68": 1,
+          "190": 1,
+          "41": 1,
+          "199": 1,
+          "149": 1,
+          "197": 1
+        },
+        "duplicate_keys": 0,
+        "conflicting_design_duplicates": 0,
+        "missing_design_fields": {},
+        "complete_first_144_groups": 89,
+        "feature_levels": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "first144_feedback_rounded_seconds_group_hist": {
+          "1": 47,
+          "9": 52
+        },
+        "complete144_feedback_rounded_seconds_group_hist": {
+          "1": 47,
+          "9": 42
+        },
+        "complete144_category_sets": {
+          "A1,A2,B1,B2": 89
+        },
+        "complete144_category_counts": {
+          "A2": 3204,
+          "A1": 3204,
+          "B2": 3204,
+          "B1": 3204
+        },
+        "complete144_stimulus_category_count_hist": [
+          {
+            "stimuli": 8,
+            "categories": 4,
+            "groups": 89
+          }
+        ],
+        "complete144_within_reader_feature_target_conflicts": 0,
+        "complete144_cross_reader_feature_target_multiplicity": {
+          "1": 8
+        },
+        "complete144_stimulus_repetition_patterns": [
+          {
+            "repetition_counts": [
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18
+            ],
+            "groups": 89
+          }
+        ]
+      }
+    },
+    {
+      "file": "FeedbackDeservesMoreAttention/Data and Analysis of FB2 and 3/Archive/SubjectTableAllCombinedcsv.csv",
+      "sha256": "060826f92a4773b2c5ae9c2398a4981ace5cd596158cb6702310e150b34bb355",
+      "design": {
+        "Feedback2": {
+          "fixation_rows": 216063,
+          "distinct_reader_trial_keys": 12151,
+          "reader_groups": 109,
+          "trial_count_hist": {
+            "68": 1,
+            "118": 1,
+            "204": 4,
+            "113": 1,
+            "134": 2,
+            "112": 1,
+            "192": 1,
+            "48": 5,
+            "67": 3,
+            "72": 3,
+            "92": 2,
+            "99": 2,
+            "27": 1,
+            "123": 1,
+            "225": 2,
+            "57": 1,
+            "28": 1,
+            "183": 1,
+            "163": 1,
+            "5": 1,
+            "53": 2,
+            "119": 1,
+            "24": 1,
+            "74": 1,
+            "85": 2,
+            "135": 1,
+            "127": 1,
+            "162": 2,
+            "136": 1,
+            "201": 1,
+            "140": 1,
+            "93": 1,
+            "152": 1,
+            "30": 1,
+            "220": 1,
+            "197": 1,
+            "178": 1,
+            "111": 1,
+            "180": 1,
+            "84": 3,
+            "36": 1,
+            "143": 1,
+            "76": 1,
+            "102": 1,
+            "105": 1,
+            "70": 1,
+            "63": 1,
+            "19": 1,
+            "130": 1,
+            "62": 1,
+            "222": 1,
+            "46": 1,
+            "154": 1,
+            "32": 1,
+            "120": 2,
+            "157": 1,
+            "128": 1,
+            "187": 1,
+            "141": 1,
+            "96": 1,
+            "23": 1,
+            "205": 1,
+            "158": 1,
+            "78": 2,
+            "87": 1,
+            "86": 2,
+            "126": 1,
+            "139": 1,
+            "65": 1,
+            "90": 1,
+            "54": 1,
+            "250": 1,
+            "167": 2,
+            "26": 1,
+            "101": 1,
+            "61": 1,
+            "125": 1,
+            "69": 1,
+            "124": 1,
+            "248": 1,
+            "97": 1,
+            "38": 1,
+            "165": 1,
+            "177": 1,
+            "121": 1
+          },
+          "phase_row_counts": {
+            "2": 65791,
+            "4": 141602,
+            "1": 8670
+          },
+          "trial_phase_pattern_counts": {
+            "2,4": 5575,
+            "1,2,4": 4745,
+            "4": 1605,
+            "1,4": 95,
+            "1,2": 44,
+            "2": 79,
+            "1": 8
+          },
+          "target_label_conflicts": 0,
+          "target_labels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2"
+          ]
+        },
+        "Feedback3": {
+          "fixation_rows": 271411,
+          "distinct_reader_trial_keys": 14653,
+          "reader_groups": 83,
+          "trial_count_hist": {
+            "150": 1,
+            "161": 1,
+            "89": 1,
+            "259": 3,
+            "258": 2,
+            "167": 1,
+            "64": 1,
+            "158": 1,
+            "159": 1,
+            "110": 1,
+            "107": 2,
+            "95": 1,
+            "263": 3,
+            "216": 1,
+            "54": 1,
+            "257": 1,
+            "156": 1,
+            "138": 1,
+            "260": 4,
+            "38": 1,
+            "237": 1,
+            "154": 2,
+            "218": 1,
+            "238": 1,
+            "120": 1,
+            "166": 1,
+            "264": 1,
+            "214": 1,
+            "139": 1,
+            "220": 1,
+            "194": 2,
+            "162": 2,
+            "40": 1,
+            "148": 1,
+            "195": 1,
+            "133": 1,
+            "118": 1,
+            "149": 2,
+            "225": 1,
+            "145": 1,
+            "211": 1,
+            "179": 1,
+            "248": 1,
+            "241": 2,
+            "92": 1,
+            "137": 1,
+            "125": 2,
+            "127": 1,
+            "200": 1,
+            "123": 1,
+            "262": 1,
+            "142": 1,
+            "240": 1,
+            "144": 1,
+            "231": 1,
+            "249": 1,
+            "155": 1,
+            "261": 1,
+            "196": 1,
+            "223": 1,
+            "77": 1,
+            "78": 1,
+            "151": 1,
+            "25": 1,
+            "253": 1,
+            "184": 1,
+            "230": 1,
+            "17": 1
+          },
+          "phase_row_counts": {
+            "1": 12898,
+            "2": 87215,
+            "4": 171298
+          },
+          "trial_phase_pattern_counts": {
+            "1,2,4": 7115,
+            "2,4": 6986,
+            "4": 503,
+            "1,2": 25,
+            "2": 4,
+            "1,4": 19,
+            "1": 1
+          },
+          "target_label_conflicts": 0,
+          "target_labels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2"
+          ]
+        }
+      }
+    }
+  ]
+}
