@@ -1,0 +1,3 @@
+# Fumpered source mapping only
+
+Exact verified archive and schema blob reused. Original stimulus image basenames and author column declarations are necessary to establish a legitimate target/reference join. Only pre-certified image members and author schema text are considered. No behavioral array values opened, no new descriptor implementation, no protected access. A filename pattern alone cannot establish the reference base or trial ID semantics. If unresolved, do not score. Paper DOI 10.1167/19.4.15 describes simultaneous eight-choice matching without feedback and four repetitions; release schema describes 56x6x16 and two blocks per participant. Preserve discrepancy. Developmental only; not learned identity.
