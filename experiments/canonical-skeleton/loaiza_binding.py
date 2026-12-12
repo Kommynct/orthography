@@ -29,6 +29,7 @@ FAMILIES=("abstract","concrete")
 N=504
 SEED=186
 NF=5
+OUTCOME_ACCESS_STARTED=False
 
 def integer(s):
     if not re.fullmatch(r"[+-]?\d+(?:\.0+)?",str(s)):raise ValueError("noninteger design/response")
@@ -338,6 +339,7 @@ def bootstrap(d,y,p):
     return {m:{k:np.quantile(np.asarray(v)[:,i],[.025,.975]).tolist() for i,k in enumerate(names)} for m,v in all_vals.items()}
 
 def main(output):
+    global OUTCOME_ACCESS_STARTED
     files={v["public_file_id"]:v for v in json.loads(PRIOR.read_text())["paths"]["files"]}
     rec=recovery()
     with tempfile.TemporaryDirectory() as t:
@@ -347,6 +349,7 @@ def main(output):
         mat,geometry=asset_geometry(archive)
         dm=distance_arrays(d,mat);ds=distance_arrays(d,mat,shuffle_ids())
         # No human choice values have been interpreted before these design and geometry checks.
+        OUTCOME_ACCESS_STARTED=True
         y=load_outcomes(path,d,keys)
     p,folds,profile=evaluate_folds(d,y,dm,ds)
     overall={m:metrics(d,y,v) for m,v in p.items()}
