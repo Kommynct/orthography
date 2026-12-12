@@ -1,0 +1,5043 @@
+{
+  "status": "DECISION_CONTEXT_SOURCE_ONLY",
+  "protected_outcomes_read": false,
+  "alphabet_synthesis_paused": true,
+  "independent_qualified": false,
+  "sources": {
+    "decision": {
+      "source_manifest_verified": true,
+      "participant_response_values_interpreted": false,
+      "fit_admitted": false,
+      "modeling_files": [
+        {
+          "download_id": "7apk3",
+          "source": {
+            "bytes": 1608,
+            "sha256": "9c63bf6483baeca2a9078080fa4c3933801d71df58ec19d3ca1af6199a8a8818"
+          },
+          "schema": {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "struct",
+            "fields": {
+              "respPattern_cond1": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        32,
+                        4,
+                        4
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "respPattern_cond2": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        32,
+                        4,
+                        4,
+                        2
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "accuracy": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        32,
+                        3
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "download_id": "dc7m3",
+          "source": {
+            "bytes": 231008,
+            "sha256": "a3b55b50e6ba2acce974af6ad5dda3880f772261039d2a8a4f99c4b21c174ab0"
+          },
+          "schema": {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "struct",
+            "fields": {
+              "proportion_used": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        11
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "c3": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "struct",
+                      "fields": {
+                        "correct": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "uint8",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "correct_answer": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "uint8",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "resp": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "uint8",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "rt": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "float64",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        }
+                      },
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "c2": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "struct",
+                      "fields": {
+                        "correct": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "uint8",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "correct_answer": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "uint8",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "resp": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "uint8",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "rt": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "float64",
+                                "shape": [
+                                  1500,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        },
+                        "wrong_answer": {
+                          "cell_layouts": [
+                            {
+                              "count": 1,
+                              "schema": {
+                                "dtype": "float64",
+                                "shape": [
+                                  3000,
+                                  11
+                                ]
+                              }
+                            }
+                          ],
+                          "dtype": "object",
+                          "shape": [
+                            1,
+                            1
+                          ]
+                        }
+                      },
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "download_id": "sdr43",
+          "source": {
+            "bytes": 1901,
+            "sha256": "3ddcb8dfbe9c3d1098ac172a107a5ccbdc9851b25e45ea1ff54f192479ffbc86"
+          },
+          "schema": {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "struct",
+            "fields": {
+              "respPattern_cond1": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "uint16",
+                      "shape": [
+                        10,
+                        6,
+                        6
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "respPattern_cond2": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        10,
+                        6,
+                        6,
+                        6
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "acc": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        10,
+                        2
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "download_id": "z84xs",
+          "source": {
+            "bytes": 1281,
+            "sha256": "c53948e8798da511384b9c490526a613f6c011ee967c8f569adc936edb1793c5"
+          },
+          "schema": {
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "struct",
+            "fields": {
+              "respPattern_cond1": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        10,
+                        6,
+                        6
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "respPattern_cond2": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        10,
+                        6,
+                        6,
+                        2
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              },
+              "acc": {
+                "shape": [
+                  1,
+                  1
+                ],
+                "dtype": "object",
+                "cell_layouts": [
+                  {
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        10,
+                        2
+                      ]
+                    },
+                    "count": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "raw_schema_groups": [
+        {
+          "schema": {
+            "dtype": "struct",
+            "fields": {
+              "blocks_per_run": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "colorOrder": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        6
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "colorPairs": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        6,
+                        2
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "conditionOrder": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        6
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "conditions": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        6,
+                        3
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "data": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "cell_layouts": [
+                        {
+                          "count": 12,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "wrongColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "count": 6,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        }
+                      ],
+                      "dtype": "object",
+                      "shape": [
+                        6,
+                        3
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "dotSizes_inPixels": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "feedback": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "fixation_duration": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "height": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint16",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "practice": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "cell_layouts": [
+                        {
+                          "count": 1,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        10,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        10,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "count": 2,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "wrongColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "count": 2,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        }
+                      ],
+                      "dtype": "object",
+                      "shape": [
+                        1,
+                        5
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "resultsFile": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "<U14",
+                      "shape": [
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "rowWidth_inDegrees": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "rowWidth_inPixels": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "run": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "stim_duration": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "total_runs": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "trials_per_block": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "width": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint16",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "window": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "wrapat": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "shape": [
+              1,
+              1
+            ]
+          },
+          "files": 5
+        },
+        {
+          "schema": {
+            "dtype": "struct",
+            "fields": {
+              "blocks_per_run": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "colorOrder": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        6
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "colorPairs": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        6,
+                        2
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "conditionOrder": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        6
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "conditions": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        6,
+                        3
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "data": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "cell_layouts": [
+                        {
+                          "count": 12,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "wrongColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "count": 6,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        35
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        35,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        }
+                      ],
+                      "dtype": "object",
+                      "shape": [
+                        6,
+                        3
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "dotSizes_inPixels": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "feedback": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "fixation_duration": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "height": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint16",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "practice": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "cell_layouts": [
+                        {
+                          "count": 1,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        10,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        10
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        10,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "count": 2,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "wrongColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "count": 2,
+                          "schema": {
+                            "dtype": "struct",
+                            "fields": {
+                              "condition": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "confidence": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correct": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "correctColor": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "presentation_time": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        4
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "response": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "uint8",
+                                      "shape": [
+                                        1,
+                                        15
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              },
+                              "rt": {
+                                "cell_layouts": [
+                                  {
+                                    "count": 1,
+                                    "schema": {
+                                      "dtype": "float64",
+                                      "shape": [
+                                        15,
+                                        2
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "dtype": "object",
+                                "shape": [
+                                  1,
+                                  1
+                                ]
+                              }
+                            },
+                            "shape": [
+                              1,
+                              1
+                            ]
+                          }
+                        }
+                      ],
+                      "dtype": "object",
+                      "shape": [
+                        1,
+                        5
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "resultsFile": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "<U15",
+                      "shape": [
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "rowWidth_inDegrees": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "rowWidth_inPixels": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "run": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "stim_duration": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "float64",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "total_runs": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "trials_per_block": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "width": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint16",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "window": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              "wrapat": {
+                "cell_layouts": [
+                  {
+                    "count": 1,
+                    "schema": {
+                      "dtype": "uint8",
+                      "shape": [
+                        1,
+                        1
+                      ]
+                    }
+                  }
+                ],
+                "dtype": "object",
+                "shape": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "shape": [
+              1,
+              1
+            ]
+          },
+          "files": 5
+        }
+      ],
+      "raw_files": 10,
+      "paper": {
+        "status": "FAILED",
+        "exception_type": "HTTPError"
+      },
+      "public_tree": {
+        "pages": 69,
+        "complete": true,
+        "folders": [
+          {
+            "folder": "Experiment 1"
+          },
+          {
+            "folder": "Experiment 2"
+          },
+          {
+            "folder": "Experiment 3"
+          },
+          {
+            "folder": "Experiment 4"
+          },
+          {
+            "folder": "Experiment 4/codes"
+          },
+          {
+            "folder": "Experiment 4/data"
+          },
+          {
+            "folder": "Experiment 4/data/fitting results"
+          },
+          {
+            "folder": "Experiment 4/data/subject_responses"
+          },
+          {
+            "folder": "Experiment 4/data/subject_responses/raw responses"
+          },
+          {
+            "folder": "Experiment 4/codes/analysis"
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting"
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/organize behavioral responses"
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/print results"
+          },
+          {
+            "folder": "Experiment 3/codes"
+          },
+          {
+            "folder": "Experiment 3/data"
+          },
+          {
+            "folder": "Experiment 3/data/fitting results"
+          },
+          {
+            "folder": "Experiment 3/data/subject_responses"
+          },
+          {
+            "folder": "Experiment 3/data/subject_responses/raw responses"
+          },
+          {
+            "folder": "Experiment 3/data/fitting results/attention_extended"
+          },
+          {
+            "folder": "Experiment 3/data/fitting results/extended"
+          },
+          {
+            "folder": "Experiment 3/data/fitting results/simple"
+          },
+          {
+            "folder": "Experiment 3/codes/analysis"
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_attention_extended"
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_extended"
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple"
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/organize behavioral responses"
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/print results"
+          },
+          {
+            "folder": "Experiment 2/codes"
+          },
+          {
+            "folder": "Experiment 2/data"
+          },
+          {
+            "folder": "Experiment 2/data/fitting results"
+          },
+          {
+            "folder": "Experiment 2/data/subject_responses"
+          },
+          {
+            "folder": "Experiment 2/data/subject_responses/raw responses"
+          },
+          {
+            "folder": "Experiment 2/data/fitting results/attention_extended"
+          },
+          {
+            "folder": "Experiment 2/data/fitting results/extended"
+          },
+          {
+            "folder": "Experiment 2/data/fitting results/simple"
+          },
+          {
+            "folder": "Experiment 2/codes/analysis"
+          },
+          {
+            "folder": "Experiment 2/codes/analysis/fitting_attention_extended"
+          },
+          {
+            "folder": "Experiment 2/codes/analysis/fitting_extended"
+          },
+          {
+            "folder": "Experiment 2/codes/analysis/fitting_simple"
+          },
+          {
+            "folder": "Experiment 2/codes/analysis/organize behavioral responses"
+          },
+          {
+            "folder": "Experiment 2/codes/analysis/print results"
+          },
+          {
+            "folder": "Experiment 1/codes"
+          },
+          {
+            "folder": "Experiment 1/data"
+          },
+          {
+            "folder": "Experiment 1/data/subject_responses"
+          },
+          {
+            "folder": "Experiment 1/data/fitting results"
+          },
+          {
+            "folder": "Experiment 1/data/fitting results/simple"
+          },
+          {
+            "folder": "Experiment 1/data/fitting results/extended"
+          },
+          {
+            "folder": "Experiment 1/data/fitting results/attention_extended"
+          },
+          {
+            "folder": "Experiment 1/data/subject_responses/raw responses"
+          },
+          {
+            "folder": "Experiment 1/codes/analysis"
+          },
+          {
+            "folder": "Experiment 1/codes/analysis/print results"
+          },
+          {
+            "folder": "Experiment 1/codes/analysis/organize behavioral responses"
+          },
+          {
+            "folder": "Experiment 1/codes/analysis/fitting_simple"
+          },
+          {
+            "folder": "Experiment 1/codes/analysis/fitting_extended"
+          },
+          {
+            "folder": "Experiment 1/codes/analysis/fitting_attention_extended"
+          }
+        ],
+        "file_counts": [
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple",
+            "extension": ".m",
+            "count": 5
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/organize behavioral responses",
+            "extension": ".m",
+            "count": 1
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/print results",
+            "extension": ".m",
+            "count": 2
+          },
+          {
+            "folder": "Experiment 3/data/fitting results/attention_extended",
+            "extension": ".mat",
+            "count": 15
+          },
+          {
+            "folder": "Experiment 3/data/fitting results/extended",
+            "extension": ".mat",
+            "count": 9
+          },
+          {
+            "folder": "Experiment 3/data/fitting results/simple",
+            "extension": ".mat",
+            "count": 9
+          },
+          {
+            "folder": "Experiment 3/data/subject_responses",
+            "extension": ".mat",
+            "count": 1
+          },
+          {
+            "folder": "Experiment 3/data/subject_responses/raw responses",
+            "extension": ".mat",
+            "count": 30
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "extension": ".m",
+            "count": 7
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/organize behavioral responses",
+            "extension": ".m",
+            "count": 1
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/print results",
+            "extension": ".m",
+            "count": 2
+          },
+          {
+            "folder": "Experiment 4/data/fitting results",
+            "extension": ".mat",
+            "count": 8
+          },
+          {
+            "folder": "Experiment 4/data/subject_responses",
+            "extension": ".mat",
+            "count": 1
+          },
+          {
+            "folder": "Experiment 4/data/subject_responses/raw responses",
+            "extension": ".mat",
+            "count": 33
+          }
+        ],
+        "file_count": 318,
+        "code": [
+          {
+            "folder": "Experiment 4/codes/analysis/print results",
+            "name": "AICanalysis.m",
+            "provenance": {
+              "bytes": 754,
+              "sha256": "83cafe581a8646f10d735281c7154bc171faa5ca4f6de72bfa8150d344087bf2"
+            },
+            "relevant_lines": []
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/print results",
+            "name": "Run_code.m",
+            "provenance": {
+              "bytes": 2521,
+              "sha256": "74b0dff8c393889ef3bb3ae974a1ec8ecd51586dacd5afd922771f14439f9876"
+            },
+            "relevant_lines": [
+              {
+                "line": 15,
+                "code": "folderName = [dataPath '/subject_responses/' ];"
+              },
+              {
+                "line": 16,
+                "code": "load([folderName 'dataForModeling.mat'])"
+              },
+              {
+                "line": 17,
+                "code": "observed.choice3 = mean(data.c3.correct,1);"
+              },
+              {
+                "line": 18,
+                "code": "observed.choice2 = mean(data.c2.correct,1);"
+              },
+              {
+                "line": 21,
+                "code": "load([folderName 'population.mat'])"
+              },
+              {
+                "line": 22,
+                "code": "population.acc.choice3 = p_c3;"
+              },
+              {
+                "line": 23,
+                "code": "population.acc.choice2 = p_c2;"
+              },
+              {
+                "line": 26,
+                "code": "load([folderName 'summary.mat'])"
+              },
+              {
+                "line": 27,
+                "code": "summary.acc.choice3 = p_c3;"
+              },
+              {
+                "line": 28,
+                "code": "summary.acc.choice2 = p_c2;"
+              },
+              {
+                "line": 32,
+                "code": "% 3choices"
+              },
+              {
+                "line": 34,
+                "code": "t_input = [mean(observed.choice3) mean(population.acc.choice3) mean(summary.acc.choice3)];"
+              },
+              {
+                "line": 35,
+                "code": "Prediction_3choice_accuracy = array2table(t_input,'variablenames',cols)"
+              },
+              {
+                "line": 37,
+                "code": "% 2choice"
+              },
+              {
+                "line": 38,
+                "code": "Observed = {round(mean(observed.choice2),3); []; []};"
+              },
+              {
+                "line": 39,
+                "code": "[h p ci stats] = ttest(observed.choice2, population.acc.choice2);"
+              },
+              {
+                "line": 40,
+                "code": "Population = {round(mean(population.acc.choice2),3); p; round(abs(stats.tstat),3)};"
+              },
+              {
+                "line": 41,
+                "code": "[h p ci stats] = ttest(observed.choice2, summary.acc.choice2);"
+              },
+              {
+                "line": 42,
+                "code": "Summary = {round(mean(summary.acc.choice2),3); p; round(abs(stats.tstat),3)};"
+              },
+              {
+                "line": 45,
+                "code": "Prediction_2choice = table(Observed,Population,Summary, ..."
+              },
+              {
+                "line": 48,
+                "code": "n_summary_perform_better_than_population = sum(abs(observed.choice2-summary.acc.choice2) ..."
+              },
+              {
+                "line": 49,
+                "code": "    < abs(observed.choice2-population.acc.choice2))"
+              },
+              {
+                "line": 52,
+                "code": "for sub = 1:length(observed.choice2)"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/organize behavioral responses",
+            "name": "behavioral_response_cleanup.m",
+            "provenance": {
+              "bytes": 3148,
+              "sha256": "2b093929307304aad7d72b32d43b4f33cf161c17221d8521ee432eb995549803"
+            },
+            "relevant_lines": [
+              {
+                "line": 5,
+                "code": "% The code imports subjects' behavioral responses and organize data."
+              },
+              {
+                "line": 6,
+                "code": "% In the end, the code will save 'dataForModeling.mat' file in "
+              },
+              {
+                "line": 7,
+                "code": "% '.../Experiment 4/data/subject_responses'. To avoid overwrite on the"
+              },
+              {
+                "line": 16,
+                "code": "dataDir = [fileparts(fileparts(fileparts(pwd))) '/data/subject_responses/raw responses'];"
+              },
+              {
+                "line": 17,
+                "code": "savingName = [dataDir '/dataForModeling'];"
+              },
+              {
+                "line": 24,
+                "code": "    correct_2c = []; correct_3c = [];"
+              },
+              {
+                "line": 26,
+                "code": "    correct_answer_2c = []; correct_answer_3c = [];"
+              },
+              {
+                "line": 31,
+                "code": "        load([dataDir '/' files(sess).name])"
+              },
+              {
+                "line": 37,
+                "code": "                choice_limit = p.limitChoices(rowInd,block);"
+              },
+              {
+                "line": 39,
+                "code": "                switch choice_limit"
+              },
+              {
+                "line": 40,
+                "code": "                    case 0  % 3-choice"
+              },
+              {
+                "line": 41,
+                "code": "                        correct_3c = [correct_3c; squeeze(p.correct(run,block,:))];"
+              },
+              {
+                "line": 42,
+                "code": "                        resp_3c = [resp_3c; squeeze(p.responses(run,block,:))];"
+              },
+              {
+                "line": 43,
+                "code": "                        correct_answer_3c = [correct_answer_3c; squeeze(p.correctAnswer(run,block,:))];"
+              },
+              {
+                "line": 44,
+                "code": "                        rt_3c = [rt_3c; squeeze(p.response_time(run,block,:))];"
+              },
+              {
+                "line": 45,
+                "code": "                    case 1 % 2-choice"
+              },
+              {
+                "line": 46,
+                "code": "                        correct_2c = [correct_2c; squeeze(p.correct(run,block,:))];"
+              },
+              {
+                "line": 47,
+                "code": "                        resp_2c = [resp_2c; squeeze(p.responses(run,block,:))];"
+              },
+              {
+                "line": 48,
+                "code": "                        correct_answer_2c = [correct_answer_2c; squeeze(p.correctAnswer(run,block,:))];"
+              },
+              {
+                "line": 49,
+                "code": "                        if isfield(p,'choices')"
+              },
+              {
+                "line": 51,
+                "code": "                            wrong_answer_2c(idx) = squeeze(p.choices(run,block,:,2));"
+              },
+              {
+                "line": 53,
+                "code": "                        rt_2c = [rt_2c; squeeze(p.response_time(run,block,:))];"
+              },
+              {
+                "line": 65,
+                "code": "    data.c3.correct(:,sub) = correct_3c;"
+              },
+              {
+                "line": 66,
+                "code": "    data.c3.correct_answer(:,sub) = correct_answer_3c;"
+              },
+              {
+                "line": 70,
+                "code": "    data.c2.correct(:,sub) = correct_2c;"
+              },
+              {
+                "line": 71,
+                "code": "    data.c2.correct_answer(:,sub) = correct_answer_2c;"
+              },
+              {
+                "line": 77,
+                "code": "% save(savingName,'data')"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "anneal.m",
+            "provenance": {
+              "bytes": 8158,
+              "sha256": "171e26009add35ead7b450aebe3f2783221b25b258fb86021838ce6da2f8f798"
+            },
+            "relevant_lines": [
+              {
+                "line": 1,
+                "code": "function [minimum,fval] = anneal(loss, parent, options)"
+              },
+              {
+                "line": 11,
+                "code": "%  PARENT is a vector with initial guess parameters. You must input an"
+              },
+              {
+                "line": 12,
+                "code": "%  initial guess."
+              },
+              {
+                "line": 14,
+                "code": "%  OPTIONS is a structure with settings for the simulated annealing. If no"
+              },
+              {
+                "line": 15,
+                "code": "%  OPTIONS structure is provided, ANNEAL uses a default structure. OPTIONS"
+              },
+              {
+                "line": 63,
+                "code": "%     [MINIMUM,FVAL] = ANNEAL(LOSS,NEWSOL,[OPTIONS]);"
+              },
+              {
+                "line": 67,
+                "code": "%     OPTIONS = ANNEAL();"
+              },
+              {
+                "line": 68,
+                "code": "%          OPTIONS is the default options structure."
+              },
+              {
+                "line": 112,
+                "code": "if ~nargin %user wants default options, give it and stop"
+              },
+              {
+                "line": 116,
+                "code": "    error('MATLAB:anneal:noParent','You need to input a first guess.');"
+              },
+              {
+                "line": 117,
+                "code": "elseif nargin<3, %user gave no options structure, use default"
+              },
+              {
+                "line": 118,
+                "code": "    options=def;"
+              },
+              {
+                "line": 119,
+                "code": "else %user gave all input, check if options structure is complete"
+              },
+              {
+                "line": 120,
+                "code": "    if ~isstruct(options)"
+              },
+              {
+                "line": 121,
+                "code": "        error('MATLAB:anneal:badOptions',..."
+              },
+              {
+                "line": 122,
+                "code": "            'Input argument ''options'' is not a structure')"
+              },
+              {
+                "line": 127,
+                "code": "        if ~isfield(options,fs{nm}), options.(fs{nm}) = def.(fs{nm}); end"
+              },
+              {
+                "line": 132,
+                "code": "newsol = options.Generator;      % neighborhood space function"
+              },
+              {
+                "line": 133,
+                "code": "Tinit = options.InitTemp;        % initial temp"
+              },
+              {
+                "line": 134,
+                "code": "minT = options.StopTemp;         % stopping temp"
+              },
+              {
+                "line": 135,
+                "code": "cool = options.CoolSched;        % annealing schedule"
+              },
+              {
+                "line": 136,
+                "code": "minF = options.StopVal;"
+              },
+              {
+                "line": 137,
+                "code": "max_consec_rejections = options.MaxConsRej;"
+              },
+              {
+                "line": 138,
+                "code": "max_try = options.MaxTries;"
+              },
+              {
+                "line": 139,
+                "code": "max_success = options.MaxSuccess;"
+              },
+              {
+                "line": 140,
+                "code": "report = options.Verbosity;"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "logL_func.m",
+            "provenance": {
+              "bytes": 1096,
+              "sha256": "635fc66ee9c408f28311cd45b9ad16f9e1f6068e0ced572605de545769207528"
+            },
+            "relevant_lines": [
+              {
+                "line": 8,
+                "code": "nStim = 3; % number of direction"
+              },
+              {
+                "line": 12,
+                "code": "% Compute response probabilities and log likelihood"
+              },
+              {
+                "line": 16,
+                "code": "signal = zeros(nStim,N);"
+              },
+              {
+                "line": 17,
+                "code": "signal(:,1:floor(N*lapse)) = normrnd(0, 1, nStim, floor(N*lapse));"
+              },
+              {
+                "line": 19,
+                "code": "    ones(nStim,N-floor(N*lapse)), nStim, N-floor(N*lapse));"
+              },
+              {
+                "line": 22,
+                "code": "[~, response_c3] = max(signal);"
+              },
+              {
+                "line": 25,
+                "code": "p = sum(response_c3==1) / length(response_c3);"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "newsol.m",
+            "provenance": {
+              "bytes": 410,
+              "sha256": "c5a46010f6c1b730e62835742c3f687a20d6f697d88b62accf03183c3d6220e2"
+            },
+            "relevant_lines": []
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "step1_fittingParams.m",
+            "provenance": {
+              "bytes": 1360,
+              "sha256": "5aa9c6c1fe47cef53d88c9603e745b64a8a431c7d24ba592c715b534a2d5027b"
+            },
+            "relevant_lines": [
+              {
+                "line": 5,
+                "code": "% The code imports 'dataForModeling' data and fits mean activation levels"
+              },
+              {
+                "line": 19,
+                "code": "load([dataPath '/subject_responses/dataForModeling.mat']);"
+              },
+              {
+                "line": 29,
+                "code": "    data_sub.c3 = data.c3.correct(:,sub);"
+              },
+              {
+                "line": 30,
+                "code": "    data_sub.c2 = data.c2.correct(:,sub);"
+              },
+              {
+                "line": 33,
+                "code": "%     save([savingPath '/fitting_1.mat'], 'params', 'logL', 'modelFit');"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "fitOneSub.m",
+            "provenance": {
+              "bytes": 740,
+              "sha256": "2478949f16223cf7e7bcfd1876ac85ea17e07954080f0e4ebb9a10efbbc4826c"
+            },
+            "relevant_lines": [
+              {
+                "line": 5,
+                "code": "%% Make initial guess at parameter values"
+              },
+              {
+                "line": 11,
+                "code": "%% Perform maximum likelihood estimation and store parameters"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "step2_fittingParams_additional.m",
+            "provenance": {
+              "bytes": 1567,
+              "sha256": "3f643be33b7e95d0f283e93aa23089abb521c4a863ba5222533eb9ada47393c5"
+            },
+            "relevant_lines": [
+              {
+                "line": 19,
+                "code": "load([dataPath '/subject_responses/dataForModeling.mat']);"
+              },
+              {
+                "line": 24,
+                "code": "load([savingPath '/' fittingLists(end).name]);"
+              },
+              {
+                "line": 32,
+                "code": "    data_sub.c3 = data.c3.correct(:,sub);"
+              },
+              {
+                "line": 33,
+                "code": "    data_sub.c2 = data.c2.correct(:,sub);"
+              },
+              {
+                "line": 39,
+                "code": "%     save([savingPath '/fitting_' num2str(numFit+1)], 'params', 'logL', 'modelFit');"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 4/codes/analysis/fitting",
+            "name": "step3_test_fitting.m",
+            "provenance": {
+              "bytes": 4341,
+              "sha256": "e8f1a73d3dd4ca80cdacf10030114cc35dc85cf9e28971d7877ad6f241495e81"
+            },
+            "relevant_lines": [
+              {
+                "line": 30,
+                "code": "nStim = 3;  % number of direction"
+              },
+              {
+                "line": 33,
+                "code": "load([dataPath '/subject_responses/dataForModeling']);"
+              },
+              {
+                "line": 37,
+                "code": "    load([savingPath fittingLists(nfit).name]);    "
+              },
+              {
+                "line": 43,
+                "code": "load([savingPath fittingLists(idx).name]);"
+              },
+              {
+                "line": 49,
+                "code": "    data_sub.c3 = data.c3.correct(:,subject);"
+              },
+              {
+                "line": 50,
+                "code": "    data_sub.c2 = data.c2.correct(:,subject);"
+              },
+              {
+                "line": 58,
+                "code": "    signal = zeros(nStim,N);"
+              },
+              {
+                "line": 59,
+                "code": "    signal(:,1:floor(N*lapse)) = normrnd(0, 1, nStim, floor(N*lapse));"
+              },
+              {
+                "line": 61,
+                "code": "        ones(nStim,N-floor(N*lapse)), nStim, N-floor(N*lapse));"
+              },
+              {
+                "line": 63,
+                "code": "    %% Compute accuracy for 3-choice condition"
+              },
+              {
+                "line": 64,
+                "code": "    [~, responses] = max(signal);"
+              },
+              {
+                "line": 65,
+                "code": "    numCorrect = sum(responses==1);"
+              },
+              {
+                "line": 66,
+                "code": "    numWrong = N-numCorrect;"
+              },
+              {
+                "line": 67,
+                "code": "    p = numCorrect / N;"
+              },
+              {
+                "line": 71,
+                "code": "    %% Compute accuracy for 2-choice condition"
+              },
+              {
+                "line": 72,
+                "code": "    % Suppose only available choices are direction1 and direction2"
+              },
+              {
+                "line": 74,
+                "code": "        [~, responses] = max(signal(1:2,:));"
+              },
+              {
+                "line": 75,
+                "code": "        numCorrect = sum(responses==1);"
+              },
+              {
+                "line": 78,
+                "code": "        % If direction1 has highest activity in a trial, it is a correct trial"
+              },
+              {
+                "line": 79,
+                "code": "        [~, responses] = max(signal);"
+              },
+              {
+                "line": 80,
+                "code": "        numCorrect = sum(responses==1);  "
+              },
+              {
+                "line": 81,
+                "code": "        numWrong = sum(responses==2);"
+              },
+              {
+                "line": 84,
+                "code": "        % choose a response"
+              },
+              {
+                "line": 85,
+                "code": "        numCorrect = numCorrect + (N-numWrong-numCorrect)/2;"
+              },
+              {
+                "line": 87,
+                "code": "    p = numCorrect / N;"
+              },
+              {
+                "line": 118,
+                "code": "    'RowName', {'3-choices', '2-choices'})"
+              },
+              {
+                "line": 122,
+                "code": "% save([savingPath '/' modelToFit], 'resfit', 'p_c3', 'p_c2')"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/print results",
+            "name": "AICanalysis.m",
+            "provenance": {
+              "bytes": 754,
+              "sha256": "83cafe581a8646f10d735281c7154bc171faa5ca4f6de72bfa8150d344087bf2"
+            },
+            "relevant_lines": []
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/print results",
+            "name": "Run_Code.m",
+            "provenance": {
+              "bytes": 6717,
+              "sha256": "af4caa22826f75fbbfb8ca56ced7cb9e0ffe02736b6f8d637311c785eca25263"
+            },
+            "relevant_lines": [
+              {
+                "line": 18,
+                "code": "load([dataPath '/data/subject_responses/dataForModeling.mat'])"
+              },
+              {
+                "line": 22,
+                "code": "load([dataPath '/data/fitting results/' version '/population_' version '.mat'])"
+              },
+              {
+                "line": 27,
+                "code": "load([dataPath '/data/fitting results/' version '/summary+random_' version '.mat'])"
+              },
+              {
+                "line": 32,
+                "code": "load([dataPath '/data/fitting results/' version '/summary+strategic_' version '.mat'])"
+              },
+              {
+                "line": 37,
+                "code": "load([dataPath '/data/fitting results/attention_extended/attention_2.mat'])"
+              },
+              {
+                "line": 42,
+                "code": "load([dataPath '/data/fitting results/attention_extended/attention_3.mat'])"
+              },
+              {
+                "line": 59,
+                "code": "n_overestimation_performance = array2table([sum(diff_pop_obs>0) sum(diff_sum_random_obs>0), ..."
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/organize behavioral responses",
+            "name": "behavioral_responses_cleanup.m",
+            "provenance": {
+              "bytes": 2107,
+              "sha256": "aa30ca21016fc1e390bf578f24eed5581905a701d57c5e88b270135c3b7e4e46"
+            },
+            "relevant_lines": [
+              {
+                "line": 5,
+                "code": "% The code imports subjects' behavioral responses and organize data."
+              },
+              {
+                "line": 6,
+                "code": "% In the end, the code will save 'dataForModeling.mat' file in "
+              },
+              {
+                "line": 7,
+                "code": "% '.../Experiment 3/data/subject_responses'. To avoid overwrite on the"
+              },
+              {
+                "line": 15,
+                "code": "dataPath = [fileparts(fileparts(fileparts(pwd))) '/data/subject_responses/raw responses'];"
+              },
+              {
+                "line": 16,
+                "code": "savingName = [fileparts(dataPath) '/dataForModeling'];"
+              },
+              {
+                "line": 21,
+                "code": "nStim = 6;"
+              },
+              {
+                "line": 24,
+                "code": "    target = []; correct = []; response = [];"
+              },
+              {
+                "line": 27,
+                "code": "        load([dataPath '/' filename])        "
+              },
+              {
+                "line": 30,
+                "code": "            correct = [correct; p.main{blocks}.correct];"
+              },
+              {
+                "line": 31,
+                "code": "            response = [response; p.main{blocks}.response];"
+              },
+              {
+                "line": 35,
+                "code": "    for stimPresented = 1:nStim"
+              },
+              {
+                "line": 36,
+                "code": "        for Resp1 = 1:nStim"
+              },
+              {
+                "line": 37,
+                "code": "            resp1(stimPresented,Resp1) = sum(target == stimPresented & response(:,1) == Resp1);"
+              },
+              {
+                "line": 38,
+                "code": "            if stimPresented ~= Resp1 "
+              },
+              {
+                "line": 39,
+                "code": "                for Resp2 = 1:nStim"
+              },
+              {
+                "line": 40,
+                "code": "                    resp2(stimPresented,Resp1,Resp2) = sum(target == stimPresented & response(:,1) == Resp1 & ..."
+              },
+              {
+                "line": 41,
+                "code": "                        response(:,2) == Resp2);"
+              },
+              {
+                "line": 49,
+                "code": "    acc(sub,:) = [mean(correct(:,1)), mean(correct(correct(:,2)~=99,2))];"
+              },
+              {
+                "line": 56,
+                "code": "% save(savingName, 'data')"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple",
+            "name": "anneal.m",
+            "provenance": {
+              "bytes": 8158,
+              "sha256": "171e26009add35ead7b450aebe3f2783221b25b258fb86021838ce6da2f8f798"
+            },
+            "relevant_lines": [
+              {
+                "line": 1,
+                "code": "function [minimum,fval] = anneal(loss, parent, options)"
+              },
+              {
+                "line": 11,
+                "code": "%  PARENT is a vector with initial guess parameters. You must input an"
+              },
+              {
+                "line": 12,
+                "code": "%  initial guess."
+              },
+              {
+                "line": 14,
+                "code": "%  OPTIONS is a structure with settings for the simulated annealing. If no"
+              },
+              {
+                "line": 15,
+                "code": "%  OPTIONS structure is provided, ANNEAL uses a default structure. OPTIONS"
+              },
+              {
+                "line": 63,
+                "code": "%     [MINIMUM,FVAL] = ANNEAL(LOSS,NEWSOL,[OPTIONS]);"
+              },
+              {
+                "line": 67,
+                "code": "%     OPTIONS = ANNEAL();"
+              },
+              {
+                "line": 68,
+                "code": "%          OPTIONS is the default options structure."
+              },
+              {
+                "line": 112,
+                "code": "if ~nargin %user wants default options, give it and stop"
+              },
+              {
+                "line": 116,
+                "code": "    error('MATLAB:anneal:noParent','You need to input a first guess.');"
+              },
+              {
+                "line": 117,
+                "code": "elseif nargin<3, %user gave no options structure, use default"
+              },
+              {
+                "line": 118,
+                "code": "    options=def;"
+              },
+              {
+                "line": 119,
+                "code": "else %user gave all input, check if options structure is complete"
+              },
+              {
+                "line": 120,
+                "code": "    if ~isstruct(options)"
+              },
+              {
+                "line": 121,
+                "code": "        error('MATLAB:anneal:badOptions',..."
+              },
+              {
+                "line": 122,
+                "code": "            'Input argument ''options'' is not a structure')"
+              },
+              {
+                "line": 127,
+                "code": "        if ~isfield(options,fs{nm}), options.(fs{nm}) = def.(fs{nm}); end"
+              },
+              {
+                "line": 132,
+                "code": "newsol = options.Generator;      % neighborhood space function"
+              },
+              {
+                "line": 133,
+                "code": "Tinit = options.InitTemp;        % initial temp"
+              },
+              {
+                "line": 134,
+                "code": "minT = options.StopTemp;         % stopping temp"
+              },
+              {
+                "line": 135,
+                "code": "cool = options.CoolSched;        % annealing schedule"
+              },
+              {
+                "line": 136,
+                "code": "minF = options.StopVal;"
+              },
+              {
+                "line": 137,
+                "code": "max_consec_rejections = options.MaxConsRej;"
+              },
+              {
+                "line": 138,
+                "code": "max_try = options.MaxTries;"
+              },
+              {
+                "line": 139,
+                "code": "max_success = options.MaxSuccess;"
+              },
+              {
+                "line": 140,
+                "code": "report = options.Verbosity;"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple",
+            "name": "logL_func_simple.m",
+            "provenance": {
+              "bytes": 1416,
+              "sha256": "11031ae6816bb3e5214e4fd912edd458e630d339e0717f9a055ed91fc4d681ac"
+            },
+            "relevant_lines": [
+              {
+                "line": 9,
+                "code": "mu  = [0, params(2:end)]; %assume that mu for stimulus 1, when not dominant is 0"
+              },
+              {
+                "line": 10,
+                "code": "nStim = 6;"
+              },
+              {
+                "line": 12,
+                "code": "% Compute response probabilities and log likelihood"
+              },
+              {
+                "line": 16,
+                "code": "for stim=1:nStim"
+              },
+              {
+                "line": 18,
+                "code": "        signal(stim,presented+1,1:floor(N*p)) = normrnd(0, 1, 1, floor(N*p)); %for these trials, all responses are random"
+              },
+              {
+                "line": 19,
+                "code": "        signal(stim,presented+1,floor(N*p)+1:N) = normrnd(mu(stim+nStim*presented), 1, 1, N-floor(N*p));"
+              },
+              {
+                "line": 23,
+                "code": "for stimPresented=1:nStim"
+              },
+              {
+                "line": 26,
+                "code": "    relevantSignal(stimPresented,:) = signal(stimPresented,2,:); %use presented condition for stimPresented"
+              },
+              {
+                "line": 27,
+                "code": "    [~, response_cond1] = max(relevantSignal);"
+              },
+              {
+                "line": 29,
+                "code": "    % Loop over all responses (or pairs of stimuli)"
+              },
+              {
+                "line": 30,
+                "code": "    for stimRespOrPair=1:nStim"
+              },
+              {
+                "line": 32,
+                "code": "        % Compute respProbability separately for the 6-choice condition"
+              },
+              {
+                "line": 33,
+                "code": "        respProbability = sum(response_cond1==stimRespOrPair) / length(response_cond1);"
+              },
+              {
+                "line": 35,
+                "code": "        logL = logL - log(respProbability) * data_sub.respPattern_cond1(stimPresented,stimRespOrPair);"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple",
+            "name": "newsol.m",
+            "provenance": {
+              "bytes": 353,
+              "sha256": "9c30fbb8817e4f0e644e4ec9264ea807df23eeeaf80aeeebe06086f0b74031be"
+            },
+            "relevant_lines": []
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple",
+            "name": "step1_initial_parameters_fitting.m",
+            "provenance": {
+              "bytes": 1545,
+              "sha256": "89bf50b175147701d9d3f08ca0f3e26b1e9bdf1e9d944cd6320c17712a4541c0"
+            },
+            "relevant_lines": [
+              {
+                "line": 5,
+                "code": "% The code imports 'dataForModeling' data and fits mean activation levels"
+              },
+              {
+                "line": 17,
+                "code": "dataPath = [fileparts(fileparts(fileparts(pwd))) '/data/subject_responses'];"
+              },
+              {
+                "line": 18,
+                "code": "load([dataPath '/dataForModeling.mat'])"
+              },
+              {
+                "line": 36,
+                "code": "%     save([savingPath '/fitting_1'], 'params', 'logL', 'modelFit');"
+              }
+            ]
+          },
+          {
+            "folder": "Experiment 3/codes/analysis/fitting_simple",
+            "name": "fitOneSub_simple.m",
+            "provenance": {
+              "bytes": 802,
+              "sha256": "cfde44dc2cbc07a069d4f9051fc51bb96738c0e2ced0a10d32debbdc2f130aab"
+            },
+            "relevant_lines": [
+              {
+                "line": 5,
+                "code": "%% Make initial guess at parameter values"
+              },
+              {
+                "line": 13,
+                "code": "%% Perform maximum likelihood estimation and store parameters"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "context": {
+      "source": {
+        "code": {
+          "bytes": 29422,
+          "sha256": "c966c88fe5c0f47a1a81b64c5d857af24f0c5f51f90601b82804ba0cc0380ff0"
+        },
+        "archive": {
+          "bytes": 154120,
+          "sha256": "395211f9099a5b3cc89353bc67054c4a3e7ecefd22073a12eb9e78533029df5c"
+        }
+      },
+      "participant_response_values_interpreted": false,
+      "fit_admitted": false,
+      "source_word_table_size": 96,
+      "table_sha256": "4540c8c4fb14f9f2af06383ea95d716ea51716a9c247bf8dba890505a9a92b3c",
+      "target_identity_inventory": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "I",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "Y"
+      ],
+      "counts": {
+        "nonword_sections": 33,
+        "nonword_rows": 3084,
+        "nonword_headers": 33,
+        "word_sections": 33,
+        "word_rows": 3095,
+        "word_headers": 33,
+        "single_sections": 29,
+        "single_rows": 676,
+        "single_headers": 29
+      },
+      "row_counts_per_section": [
+        {
+          "key": [
+            "nonword",
+            86
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "nonword",
+            88
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "nonword",
+            89
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "nonword",
+            90
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "nonword",
+            91
+          ],
+          "count": 4
+        },
+        {
+          "key": [
+            "nonword",
+            92
+          ],
+          "count": 5
+        },
+        {
+          "key": [
+            "nonword",
+            94
+          ],
+          "count": 3
+        },
+        {
+          "key": [
+            "nonword",
+            95
+          ],
+          "count": 7
+        },
+        {
+          "key": [
+            "nonword",
+            96
+          ],
+          "count": 10
+        },
+        {
+          "key": [
+            "single",
+            21
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "single",
+            22
+          ],
+          "count": 3
+        },
+        {
+          "key": [
+            "single",
+            23
+          ],
+          "count": 11
+        },
+        {
+          "key": [
+            "single",
+            24
+          ],
+          "count": 14
+        },
+        {
+          "key": [
+            "word",
+            86
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "word",
+            89
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "word",
+            91
+          ],
+          "count": 6
+        },
+        {
+          "key": [
+            "word",
+            92
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "word",
+            93
+          ],
+          "count": 4
+        },
+        {
+          "key": [
+            "word",
+            94
+          ],
+          "count": 3
+        },
+        {
+          "key": [
+            "word",
+            95
+          ],
+          "count": 4
+        },
+        {
+          "key": [
+            "word",
+            96
+          ],
+          "count": 13
+        }
+      ],
+      "unrecognized_nonempty_per_section": [
+        {
+          "key": [
+            "nonword",
+            0
+          ],
+          "count": 19
+        },
+        {
+          "key": [
+            "nonword",
+            29
+          ],
+          "count": 14
+        },
+        {
+          "key": [
+            "single",
+            0
+          ],
+          "count": 29
+        },
+        {
+          "key": [
+            "word",
+            0
+          ],
+          "count": 16
+        },
+        {
+          "key": [
+            "word",
+            29
+          ],
+          "count": 16
+        },
+        {
+          "key": [
+            "word",
+            31
+          ],
+          "count": 1
+        }
+      ],
+      "sides": {
+        "left": 3415,
+        "right": 3440
+      },
+      "spacing_histogram": [
+        {
+          "key": [
+            "nonword",
+            "0.2"
+          ],
+          "count": 765
+        },
+        {
+          "key": [
+            "nonword",
+            "0.27"
+          ],
+          "count": 770
+        },
+        {
+          "key": [
+            "nonword",
+            "0.33"
+          ],
+          "count": 771
+        },
+        {
+          "key": [
+            "nonword",
+            "0.4"
+          ],
+          "count": 778
+        },
+        {
+          "key": [
+            "single",
+            "None"
+          ],
+          "count": 676
+        },
+        {
+          "key": [
+            "word",
+            "0.2"
+          ],
+          "count": 762
+        },
+        {
+          "key": [
+            "word",
+            "0.27"
+          ],
+          "count": 776
+        },
+        {
+          "key": [
+            "word",
+            "0.33"
+          ],
+          "count": 777
+        },
+        {
+          "key": [
+            "word",
+            "0.4"
+          ],
+          "count": 780
+        }
+      ],
+      "versions": [
+        {
+          "key": [
+            "nonword",
+            0
+          ],
+          "count": 1536
+        },
+        {
+          "key": [
+            "nonword",
+            1
+          ],
+          "count": 1548
+        },
+        {
+          "key": [
+            "single",
+            0
+          ],
+          "count": 337
+        },
+        {
+          "key": [
+            "single",
+            1
+          ],
+          "count": 339
+        },
+        {
+          "key": [
+            "word",
+            0
+          ],
+          "count": 1550
+        },
+        {
+          "key": [
+            "word",
+            1
+          ],
+          "count": 1545
+        }
+      ],
+      "target_counts": [
+        {
+          "key": [
+            "nonword",
+            "A"
+          ],
+          "count": 131
+        },
+        {
+          "key": [
+            "nonword",
+            "B"
+          ],
+          "count": 16
+        },
+        {
+          "key": [
+            "nonword",
+            "C"
+          ],
+          "count": 98
+        },
+        {
+          "key": [
+            "nonword",
+            "D"
+          ],
+          "count": 130
+        },
+        {
+          "key": [
+            "nonword",
+            "E"
+          ],
+          "count": 147
+        },
+        {
+          "key": [
+            "nonword",
+            "F"
+          ],
+          "count": 33
+        },
+        {
+          "key": [
+            "nonword",
+            "G"
+          ],
+          "count": 112
+        },
+        {
+          "key": [
+            "nonword",
+            "I"
+          ],
+          "count": 68
+        },
+        {
+          "key": [
+            "nonword",
+            "K"
+          ],
+          "count": 81
+        },
+        {
+          "key": [
+            "nonword",
+            "L"
+          ],
+          "count": 275
+        },
+        {
+          "key": [
+            "nonword",
+            "M"
+          ],
+          "count": 128
+        },
+        {
+          "key": [
+            "nonword",
+            "N"
+          ],
+          "count": 432
+        },
+        {
+          "key": [
+            "nonword",
+            "O"
+          ],
+          "count": 78
+        },
+        {
+          "key": [
+            "nonword",
+            "P"
+          ],
+          "count": 115
+        },
+        {
+          "key": [
+            "nonword",
+            "R"
+          ],
+          "count": 337
+        },
+        {
+          "key": [
+            "nonword",
+            "S"
+          ],
+          "count": 285
+        },
+        {
+          "key": [
+            "nonword",
+            "T"
+          ],
+          "count": 352
+        },
+        {
+          "key": [
+            "nonword",
+            "U"
+          ],
+          "count": 30
+        },
+        {
+          "key": [
+            "nonword",
+            "V"
+          ],
+          "count": 94
+        },
+        {
+          "key": [
+            "nonword",
+            "W"
+          ],
+          "count": 47
+        },
+        {
+          "key": [
+            "nonword",
+            "Y"
+          ],
+          "count": 95
+        },
+        {
+          "key": [
+            "single",
+            "A"
+          ],
+          "count": 61
+        },
+        {
+          "key": [
+            "single",
+            "B"
+          ],
+          "count": 13
+        },
+        {
+          "key": [
+            "single",
+            "C"
+          ],
+          "count": 18
+        },
+        {
+          "key": [
+            "single",
+            "D"
+          ],
+          "count": 8
+        },
+        {
+          "key": [
+            "single",
+            "E"
+          ],
+          "count": 36
+        },
+        {
+          "key": [
+            "single",
+            "F"
+          ],
+          "count": 6
+        },
+        {
+          "key": [
+            "single",
+            "I"
+          ],
+          "count": 21
+        },
+        {
+          "key": [
+            "single",
+            "K"
+          ],
+          "count": 8
+        },
+        {
+          "key": [
+            "single",
+            "L"
+          ],
+          "count": 87
+        },
+        {
+          "key": [
+            "single",
+            "M"
+          ],
+          "count": 28
+        },
+        {
+          "key": [
+            "single",
+            "N"
+          ],
+          "count": 62
+        },
+        {
+          "key": [
+            "single",
+            "O"
+          ],
+          "count": 45
+        },
+        {
+          "key": [
+            "single",
+            "P"
+          ],
+          "count": 10
+        },
+        {
+          "key": [
+            "single",
+            "R"
+          ],
+          "count": 123
+        },
+        {
+          "key": [
+            "single",
+            "S"
+          ],
+          "count": 45
+        },
+        {
+          "key": [
+            "single",
+            "T"
+          ],
+          "count": 51
+        },
+        {
+          "key": [
+            "single",
+            "U"
+          ],
+          "count": 14
+        },
+        {
+          "key": [
+            "single",
+            "V"
+          ],
+          "count": 27
+        },
+        {
+          "key": [
+            "single",
+            "Y"
+          ],
+          "count": 13
+        },
+        {
+          "key": [
+            "word",
+            "A"
+          ],
+          "count": 128
+        },
+        {
+          "key": [
+            "word",
+            "B"
+          ],
+          "count": 16
+        },
+        {
+          "key": [
+            "word",
+            "C"
+          ],
+          "count": 98
+        },
+        {
+          "key": [
+            "word",
+            "D"
+          ],
+          "count": 127
+        },
+        {
+          "key": [
+            "word",
+            "E"
+          ],
+          "count": 145
+        },
+        {
+          "key": [
+            "word",
+            "F"
+          ],
+          "count": 34
+        },
+        {
+          "key": [
+            "word",
+            "G"
+          ],
+          "count": 117
+        },
+        {
+          "key": [
+            "word",
+            "I"
+          ],
+          "count": 65
+        },
+        {
+          "key": [
+            "word",
+            "K"
+          ],
+          "count": 80
+        },
+        {
+          "key": [
+            "word",
+            "L"
+          ],
+          "count": 277
+        },
+        {
+          "key": [
+            "word",
+            "M"
+          ],
+          "count": 126
+        },
+        {
+          "key": [
+            "word",
+            "N"
+          ],
+          "count": 437
+        },
+        {
+          "key": [
+            "word",
+            "O"
+          ],
+          "count": 82
+        },
+        {
+          "key": [
+            "word",
+            "P"
+          ],
+          "count": 113
+        },
+        {
+          "key": [
+            "word",
+            "R"
+          ],
+          "count": 341
+        },
+        {
+          "key": [
+            "word",
+            "S"
+          ],
+          "count": 288
+        },
+        {
+          "key": [
+            "word",
+            "T"
+          ],
+          "count": 354
+        },
+        {
+          "key": [
+            "word",
+            "U"
+          ],
+          "count": 32
+        },
+        {
+          "key": [
+            "word",
+            "V"
+          ],
+          "count": 94
+        },
+        {
+          "key": [
+            "word",
+            "W"
+          ],
+          "count": 47
+        },
+        {
+          "key": [
+            "word",
+            "Y"
+          ],
+          "count": 94
+        }
+      ],
+      "table_matches": [
+        {
+          "key": [
+            "nonword",
+            "match"
+          ],
+          "count": 2989
+        },
+        {
+          "key": [
+            "nonword",
+            "mismatch"
+          ],
+          "count": 95
+        },
+        {
+          "key": [
+            "single",
+            "match"
+          ],
+          "count": 676
+        },
+        {
+          "key": [
+            "word",
+            "match"
+          ],
+          "count": 2903
+        },
+        {
+          "key": [
+            "word",
+            "mismatch"
+          ],
+          "count": 192
+        }
+      ],
+      "index_range": [
+        {
+          "key": [
+            "nonword",
+            "zero_based_range"
+          ],
+          "count": 3084
+        },
+        {
+          "key": [
+            "single",
+            "zero_based_range"
+          ],
+          "count": 676
+        },
+        {
+          "key": [
+            "word",
+            "zero_based_range"
+          ],
+          "count": 3095
+        }
+      ],
+      "cell_rep_counts": [
+        {
+          "key": [
+            "nonword",
+            2
+          ],
+          "count": 2
+        },
+        {
+          "key": [
+            "nonword",
+            4
+          ],
+          "count": 7
+        },
+        {
+          "key": [
+            "nonword",
+            5
+          ],
+          "count": 62
+        },
+        {
+          "key": [
+            "nonword",
+            6
+          ],
+          "count": 457
+        },
+        {
+          "key": [
+            "single",
+            4
+          ],
+          "count": 2
+        },
+        {
+          "key": [
+            "single",
+            5
+          ],
+          "count": 16
+        },
+        {
+          "key": [
+            "single",
+            6
+          ],
+          "count": 98
+        },
+        {
+          "key": [
+            "word",
+            2
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "word",
+            3
+          ],
+          "count": 1
+        },
+        {
+          "key": [
+            "word",
+            4
+          ],
+          "count": 5
+        },
+        {
+          "key": [
+            "word",
+            5
+          ],
+          "count": 57
+        },
+        {
+          "key": [
+            "word",
+            6
+          ],
+          "count": 463
+        },
+        {
+          "key": [
+            "word",
+            7
+          ],
+          "count": 1
+        }
+      ],
+      "candidate_parent_groups": 32,
+      "parent_condition_patterns": [
+        {
+          "key": [
+            [
+              "nonword",
+              1
+            ],
+            [
+              "single",
+              1
+            ],
+            [
+              "word",
+              1
+            ]
+          ],
+          "count": 28
+        },
+        {
+          "key": [
+            [
+              "nonword",
+              1
+            ],
+            [
+              "word",
+              1
+            ]
+          ],
+          "count": 3
+        },
+        {
+          "key": [
+            [
+              "nonword",
+              2
+            ],
+            [
+              "single",
+              1
+            ],
+            [
+              "word",
+              2
+            ]
+          ],
+          "count": 1
+        }
+      ],
+      "project": {
+        "title": "WSE and Crowding",
+        "description": ""
+      },
+      "schedule_certified": false
+    }
+  }
+}
