@@ -30,6 +30,8 @@
 
 - [HOBJ exact design](experiments/canonical-skeleton/results/hobj-design/hobj-design-20261212-01/REPORT.md): run 49019452187 archive 5e852e1be43723aeb0ed3986d471a2e797b5bfc5, 383636 exact trial IDs, 5746 sessions, 17106 image manifest rows; 3840 transformed originals linked. No outcome access, binary only.
 
+- [HOBJ frozen learning-history prescore](experiments/canonical-skeleton/results/hobj-prescore/hobj-prescore-20261212-02/REPORT.md): 49021384813 archive e8780c62aacf5bf30647142bf48cc1d2ffcc1a61, 15 tests pass, all 17106 exact image bytes verified, 3904 one-shot embeddings per representation, 50940 trial features, three numerical archives. No outcomes. Four crossed worker/pair folds.
+
 ## Next decision
 
-Run 49021167286 failed test import (defusedxml unavailable); equivalent existing hash reader substituted without scientific changes. Execute corrected [frozen HOBJ one-shot ideal-feedback prescore](experiments/canonical-skeleton/HOBJ_PRESCORE_PROTOCOL.md) on 3904 original/transformed images and 50940 exact recorded trials; verify all 17106 image bytes. Preserve crossed worker/object-pair folds, idealized feedback distinction and numeric intermediate arrays. Certify response grammar and freeze likelihood before outcomes. Independent unfamiliar learned multiway identity witness unresolved. No synthesis.
+Execute frozen [HOBJ learning-state comparison](experiments/canonical-skeleton/HOBJ_LEARNING_PROTOCOL.md) using pinned hobj-learning-input.json. Evaluate joint correctness/timeout likelihood, wrong-event bias/tails and pair/worker uncertainty without actual prior responses or highvar outcome access. No independent multiway qualification or generation.

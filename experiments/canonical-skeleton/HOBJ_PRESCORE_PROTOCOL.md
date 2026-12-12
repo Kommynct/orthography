@@ -17,3 +17,5 @@ Free public CPU runner, bounded 45-minute workflow, exact prior lock and DINOv2 
 ## Implementation-only import repair
 
 [Run 49021167286](https://github.com/Kommynct/orthography/actions/runs/49021167286), request c1ae6be39f82ec0dbc93c2a5f0bedcd7b709addf: failed before source acquisition, test module imported learning_design.read_pinned, transitively requiring defusedxml absent from pinned neural runtime. Eleven unrelated regression tests passed; HOBJ module import failed. Replace only that import with existing aligned_prescore.verified_json, equivalent Git-blob validation. No new dependency, no original images or response access, no representation/geometry/criteria change. Fresh guarded retry. Prepared HOBJ_LEARNING_PROTOCOL.md and evaluator integrated before outcome access; run only after successful actual numerical archive and explicit pinned input manifest.
+
+Completed run 49021384813; see results/hobj-prescore/hobj-prescore-20261212-02/REPORT.md. No representation changes after import repair.
