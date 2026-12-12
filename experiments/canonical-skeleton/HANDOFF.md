@@ -10,3 +10,6 @@ Read AGENTS.md, PROJECT_STATE.md, history/DATA.md, and linked reports. ChatGPT/G
 - Only after independent observer and solver qualification, synthesize 36 jointly empty continuous geometries, spelling preserved, overline capitals, fluency-first monospace.
 
 See live state and exposure ledger. No independent qualification yet.
+
+
+Learning-design and metadata run 49016502350 archived bb93b8ae6e7d5a64ac6d2a8d1f50553d86efacae; design blob f3976050a1b44118120869616b42a1dfebd67de5, source blob 811ee67bd57774dba348c8e625eda760c9264339. Mooney 119904 exact links, 39854 complete ordered triplets, 217 incomplete groups, 1065 file-local reader groups. HOBJ public seven files; orientation 401. Next [frozen local correspondence prescore](MOONEY_LOCAL_PROTOCOL.md), then separate response/design certification and evaluation. No prior evaluation reuse or generation.
