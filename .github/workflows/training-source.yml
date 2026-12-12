@@ -1,4 +1,4 @@
-name: Learned identity archive closure
+name: Learned identity design certification
 on:
   push:
     branches: [experiment/canonical-skeleton-local-v1]
@@ -55,15 +55,15 @@ jobs:
           set -euo pipefail
           cd experiments/canonical-skeleton
           py="$RUNNER_TEMP/sensory-env/bin/python"
-          "$py" -m unittest test_learned_identity_closure -v
+          "$py" -m unittest test_learned_identity_design -v
           id=$(python3 -c 'import json;print(json.load(open("training-source-request.json"))["id"])')
           out="results/training-source/$id"
           mkdir -p "$out"
-          "$py" learned_identity_closure.py "$out/source.json"
+          "$py" learned_identity_design.py "$out/source.json"
           sha256sum "$out"/*.json
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive learned identity CSV schemas and executed flows'
+          git commit -m 'Archive learned identity design certification'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
