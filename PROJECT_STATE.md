@@ -10,6 +10,8 @@
 
 - [Greeble cross-source results](experiments/canonical-skeleton/results/greeble-transfer/greeble-transfer-20261212-03/REPORT.md): Greeble transfer [48973517270](https://github.com/Kommynct/orthography/actions/runs/48973517270) archive 30c2a23a8760f18f7f1c47db34b4ad647433e7b4, metrics blob a9881d0458e031e3c848c7c09078a2b8c64f6c30. Original matrix hashes all exact, 15 folds/2520 opportunities/1767 wrong/536 other/0 omissions, DEVELOPMENT EXPOSED. Learned vs shuffled passes, all other comparisons fail. Learned/optical full NLL 2.344667/2.314148, wrong NLL 2.370620/2.355135, max directed .282779/.273661, actual/predicted learned wrong .701190/.859597; exact bias .010464 vs learned .158406. No independent evidence, no diagnostic generation. Retire VCS/Greeble folds from tuning.
 
+- [Transferable structural candidate and source audit](experiments/canonical-skeleton/TRANSFERABLE_SOURCE_REPORT.md): ten tests pass; local partial contour matching not yet human-evaluated. Jacoby actual givenAnswer retained, exact face assets require restricted request; Ong lacks selected wrong object. No qualification. New Patchwork five-choice learned category source audit pending.
+
 ## Next decision
 
-Certify Jacoby/Ong public source schemas and exact stimulus/response lineage without outcomes; Janini auxiliary only. Develop a genuinely stronger sensory representation on justified complementary evidence. Continue independent learned multiway recognition acquisition. No tuning on exposed Greeble/VCS held folds, no diagnostic or synthesis before the original independent qualification and solver certification.
+Certify public Patchwork trial schema and exact stimulus lineage. Freeze comparison of structural correspondence vs optical and control metrics before new directed outcomes. Continue search for independent unfamiliar learned identity evidence. No diagnostic or synthesis; retired folds untouched.
