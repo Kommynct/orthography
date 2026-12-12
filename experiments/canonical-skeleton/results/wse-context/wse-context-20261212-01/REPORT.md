@@ -1,0 +1,15 @@
+# WSE contextual development — completed, no lead admission
+
+[Actions 48910500682](https://github.com/Kommynct/orthography/actions/runs/48910500682), source request 42c7bb38d428d68e48592fa29559f2145c4c3b43, archive f87e7de2e664d54e00a5b3ade3fbb7b6db8ec020. [Frozen protocol](../../../WSE_CONTEXT_PROTOCOL.md), [full aggregate results](context.json), [Comay source](comay.json). Prior source grammar [48909773553](https://github.com/Kommynct/orthography/actions/runs/48909773553), [archive 6d77e28](https://github.com/Kommynct/orthography/commit/6d77e28bf887a7f6b6566eb96f9da45597a3dae6): 496 certified summary rows, two unresolved between-trial records excluded, 25/32 candidate parent groups, 5278 admitted recorded trials. Seven groups excluded by frozen design requirements. All 5278 recorded responses valid A–Z, 1332 wrong, no rejection/absence recorded. Outcomes DEVELOPMENT EXPOSED, not full original attempted opportunity set. No protected outcomes, raw logs or reader IDs exported.
+
+| Model | Full NLL | Wrong NLL | Full Brier | Wrong Brier | Max directed error | Severe recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Identity | 1.334309 | 3.058169 | .436004 | .943423 | .087476 | .80 |
+| Context error | 1.296052 | 3.058169 | .423419 | .943423 | .087618 | .80 |
+| Far control | 1.294076 | 3.050336 | .423369 | .943117 | .086324 | .90 |
+| Adjacent | 1.156079 | 2.503531 | .415612 | .850651 | .068767 | .60 |
+| Adjacent lexical | 1.150780 | 2.482532 | .415481 | .848660 | .070572 | .70 |
+
+25 crossed held-reader-group/index folds, all observations predicted once; 400 crossed resamples. Lead improves average NLL vs all controls, but severe recall fails vs identity/context/far, max error fails vs adjacent. Nonword recall .30 vs context .60; word max error .089996 vs identity .064679. Overall observed wrong probability .252368 vs contextual .252403. Isolated .025729 vs .041175, word .205194 vs .203913, nonword .355925 vs .353447. Strongest supported I→L .156522 actual vs .096122 lead. Adjacent mechanisms informative but not sufficient, no unique lexical causal inference, no direct numeric gate transfer. No candidate or solver qualification. Do not tune these exposed folds to recover worst pairs.
+
+Comay d5qyp 26 source documents verified (one README, 25 R scripts); grammar-candidate -02 extraction failed PatternError, corrected source-only retry. Source scripts confirm four/twelve size alternatives, second choices conditional on first wrong, 1–4 confidence. Author dual-channel code (OSF zuhn4) measures confidence against counterfactual pristine winner's correctness (confCorrect) whereas actual data are confidence in selected second response (correct2). Distinguish actual response-linked likelihood from counterfactual diagnostic; no claim authors' published mechanism invalid solely on this inspection. CSV/RDA outcomes not opened. Seyll/Content public children traversal complete with zero nodes, parent storage empty. No independent unfamiliar-symbol witness. Next frozen Comay actual-joint-likelihood experiment, separate new-source search; no synthesis.
