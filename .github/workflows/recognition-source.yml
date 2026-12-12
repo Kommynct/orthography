@@ -50,15 +50,15 @@ jobs:
           set -euo pipefail
           cd experiments/canonical-skeleton
           py=python3
-          "$py" -m unittest test_recognition_sources test_recognition_targeted_schema -v
+          "$py" -m unittest test_recognition_sources test_recognition_targeted_schema test_loaiza_design_audit -v
           id=$(python3 -c 'import json;print(json.load(open("recognition-source-request.json"))["id"])')
           out="results/recognition-source/$id"
           mkdir -p "$out"
-          "$py" recognition_targeted_schema.py "$out/source.json"
+          "$py" loaiza_design_audit.py "$out/source.json"
           sha256sum "$out"/*.json
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive targeted recognition source schemas'
+          git commit -m 'Archive Loaiza source and design audit'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
