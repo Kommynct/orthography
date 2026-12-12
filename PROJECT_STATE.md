@@ -18,4 +18,6 @@
 
 - [SFU source audit](experiments/canonical-skeleton/SFU_FEATURE_SOURCE_REPORT.md): 50525 recorded trials/239 experiment-local reader groups, exact binary category maps and 26804 gaze trial-key joins; five ZIP directories, no exact image/feedback parity. [Frozen learning evaluation](experiments/canonical-skeleton/results/sfu-learning/sfu-learning-20261212-01/REPORT.md): 32973 interpreted first144 trials, 30672 primary/2301 incomplete-prefix sensitivity; all six leads fail. Joint rules infer conditional/fixed structure but naive Bayes improves both full/wrong NLL and max directed error. DEVELOPMENT EXPOSED. No gaze or glyph transfer.
 
+- [Memory source inventory](experiments/canonical-skeleton/MEMORY_SOURCE_REPORT.md): 5 complete public inventories, one supplement 404, one artificial-orthography root 401; no qualifying task certified. Bounded Ngiam/Li/Saito source-only verification next.
+
 Next: search independent learned unfamiliar-identity evidence with exact offered alternatives, display, directed pair opportunities and actual responses. No more SFU exposed-fold tuning. Bounded source-only archive member certification if needed, not proof of independent recognition. No recruitment, synthesis or seal changes.
