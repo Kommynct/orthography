@@ -6,28 +6,58 @@ from decision_context_audit import source_table,candidate_words,MARKER,CONTEXT,S
 from rtnet_density_source_diagnostics import WSE
 from rtnet_source_audit import download
 
+# Original C source lines 291, 309 and 312: summary records contain
+# separation, version, side, trial count, and decimal percentage or "no data".
+# Recognize only within an explicitly introduced summary after the raw rows.
+SUMMARY_HEADER=re.compile(r"^Separation\s+Version\s+Side\s+Trials\s+Correct$")
+SUMMARY_ROW=re.compile(r"^\s*\d+\.\d{2}\s+Word\s+[12]\s+(?:Left|Right)\s+\d+\s+(?:\d+\.\d|no data)\s*$")
+PREFIX=re.compile(r"^\s*(?:[+-]?\d+(?:\.\d+)?\s+)?Word\s+[12]\s+(?:Left|Right)\b",re.I)
+
+def token_kind(token):
+    # Grammar classes only; no numerical or response values emitted.
+    if re.fullmatch(r"[A-Za-z]{4}",token): return "letters4"
+    if re.fullmatch(r"\d+",token): return "integer"
+    if re.fullmatch(r"[+-]?\d+\.\d+",token): return "decimal"
+    if len(token)==1: return "single_character"
+    return "other"
+
 def raw_blocks(raw):
-    blocks=[];cur=None;setting=None
+    blocks=[];cur=None;setting=None;summary=False
     for line in raw.decode("latin1").splitlines():
         s=line.strip()
         m=re.fullmatch(r"This session is for (Word|NonWord|Single Letter) trials only",s,re.I)
         if m: setting=m[1].lower().replace(" letter","")
         marker=MARKER.fullmatch(s)
         if marker:
-            cur={"condition":marker[1].lower(),"setting":setting,"rows":[],"bad_prefix":0,"header":False}
-            blocks.append(cur);continue
+            cur={"condition":marker[1].lower(),"setting":setting,"rows":[],"bad_prefix":0,"header":False,
+                 "footer_candidates":[],"unmatched_shapes":[],"summary_headers":0,"footer_rows":0}
+            blocks.append(cur);summary=False;continue
         if cur is None or not s: continue
+        if SUMMARY_HEADER.fullmatch(s):
+            summary=True;cur["summary_headers"]+=1;continue
         if "Correct" in s and "Word#" in s and "Response" in s:
-            cur["header"]=True;continue
+            cur["header"]=True;summary=False;continue
         c=cur["condition"];pat=SINGLE if c=="single" else CONTEXT
         m=pat.fullmatch(line)
         if not m:
-            # Raw row-like prefixes, not footer summary lines.
-            if re.match(r"^\s*(?:[+-]?\d+(?:\.\d+)?\s+)?Word\s+[12]\s+(?:Left|Right)\b",line,re.I):
-                cur["bad_prefix"]+=1
+            p=PREFIX.match(line)
+            if p:
+                # Do not parse summary correctness, raw correctness or response values.
+                cur["footer_candidates"].append((len(cur["rows"]),summary and cur["header"] and bool(SUMMARY_ROW.fullmatch(line)),
+                    tuple(token_kind(t) for t in line[p.end():].split())))
             continue
         d=m.groupdict();i=int(d["index"]);v=int(d["version"])-1
         cur["rows"].append((i,v,d["side"].lower(),float(d["spacing"]) if c!="single" else None,d["stim"].upper(),line))
+        summary=False
+    for b in blocks:
+        n=len(b["rows"])
+        for before,certified,shape in b.pop("footer_candidates"):
+            where="before_first" if before==0 else ("after_last" if before==n else "between")
+            if certified and where=="after_last":
+                b["footer_rows"]+=1
+            else:
+                b["bad_prefix"]+=1
+                b["unmatched_shapes"].append((where,certified,shape))
     return blocks
 
 def expected(base,v,c):
@@ -65,8 +95,11 @@ def admit(groups,table):
             key_=(c,digest)
             if key_ in seen:
                 duplicates[c]+=1
+                # Same raw rows cannot hide a conflicting declaration or malformed record.
+                if (b["setting"], b["header"], b["bad_prefix"]) != seen[key_]:
+                    unique.append(b)
                 continue
-            seen[key_]=True;unique.append(b)
+            seen[key_]=(b["setting"], b["header"], b["bad_prefix"]);unique.append(b)
         group_bad=[];by=Counter(b["condition"] for b in unique)
         if by["word"]!=1 or by["nonword"]!=1 or by["single"]>1: group_bad.append("ambiguous_session_inventory")
         for b in unique:
@@ -90,7 +123,7 @@ def admit(groups,table):
 
 def load(root):
     code,cp=download(root,"code",*WSE["stimulus_code"]);arc,ap=download(root,"archive",*WSE["included_archive"])
-    table=source_table(code.read_bytes().decode("latin1"));groups=defaultdict(list);counts=Counter()
+    table=source_table(code.read_bytes().decode("latin1"));groups=defaultdict(list);counts=Counter();footer=Counter();unmatched=Counter();headers=Counter()
     with zipfile.ZipFile(arc) as z:
         members=[m for m in z.infolist() if not m.is_dir() and PurePosixPath(m.filename).suffix.lower()==".txt"]
         if len(members)!=128 or sum(m.file_size for m in members)>5000000: raise ValueError("archive inventory")
@@ -99,10 +132,14 @@ def load(root):
             if rel.is_absolute() or ".." in rel.parts or m.file_size>100000: raise ValueError("ZIP member bound")
             raw=z.read(m);blocks=raw_blocks(raw)
             if blocks: groups[str(rel.parent)].extend(blocks)
-            for b in blocks: counts[b["condition"]]+=len(b["rows"])
+            for b in blocks:
+                c=b["condition"];counts[c]+=len(b["rows"]);footer[c]+=b["footer_rows"];headers[c]+=b["summary_headers"]
+                for where,certified,shape in b["unmatched_shapes"]: unmatched[(c,where,certified,shape)]+=1
     if dict(counts)!={"nonword":3084,"word":3095,"single":676} or len(groups)!=32: raise ValueError("locked archive design counts")
     cohort,report=admit(groups,table)
-    return table,cohort,{"sources":{"code":cp,"archive":ap},"source_row_counts":dict(counts),**report}
+    return table,cohort,{"sources":{"code":cp,"archive":ap},"source_row_counts":dict(counts),
+                         "certified_footer_rows":dict(footer),"summary_headers":dict(headers),
+                         "unresolved_prefix_grammar":[{"condition":c,"position":w,"matches_summary":v,"token_kinds":list(k),"count":n} for (c,w,v,k),n in sorted(unmatched.items())],**report}
 
 def main(output):
     with tempfile.TemporaryDirectory() as t:
