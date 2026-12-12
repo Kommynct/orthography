@@ -1,0 +1,124 @@
+{
+  "sources": {
+    "code": {
+      "bytes": 29422,
+      "sha256": "c966c88fe5c0f47a1a81b64c5d857af24f0c5f51f90601b82804ba0cc0380ff0"
+    },
+    "archive": {
+      "bytes": 154120,
+      "sha256": "395211f9099a5b3cc89353bc67054c4a3e7ecefd22073a12eb9e78533029df5c"
+    }
+  },
+  "source_row_counts": {
+    "nonword": 3084,
+    "word": 3095,
+    "single": 676
+  },
+  "candidate_parents": 32,
+  "admitted_parents": 1,
+  "excluded_parents": 31,
+  "group_exclusion_reasons": {
+    "raw_header_or_unparsed_row": 30,
+    "cell_overflow": 1,
+    "duplicate_word_index": 3,
+    "source_table_disagrees": 3
+  },
+  "block_exclusion_reasons": [
+    {
+      "condition": "nonword",
+      "reason": "duplicate_word_index",
+      "count": 2
+    },
+    {
+      "condition": "nonword",
+      "reason": "raw_header_or_unparsed_row",
+      "count": 13
+    },
+    {
+      "condition": "nonword",
+      "reason": "source_table_disagrees",
+      "count": 3
+    },
+    {
+      "condition": "word",
+      "reason": "cell_overflow",
+      "count": 1
+    },
+    {
+      "condition": "word",
+      "reason": "duplicate_word_index",
+      "count": 1
+    },
+    {
+      "condition": "word",
+      "reason": "raw_header_or_unparsed_row",
+      "count": 17
+    },
+    {
+      "condition": "word",
+      "reason": "source_table_disagrees",
+      "count": 3
+    }
+  ],
+  "duplicate_exact_row_byte_blocks": {
+    "nonword": 1,
+    "word": 1
+  },
+  "design_match_diagnostics": [
+    {
+      "condition": "nonword",
+      "kind": "mismatches",
+      "count": 98
+    },
+    {
+      "condition": "nonword",
+      "kind": "opposite_condition_matches",
+      "count": 95
+    },
+    {
+      "condition": "nonword",
+      "kind": "rows",
+      "count": 2992
+    },
+    {
+      "condition": "single",
+      "kind": "mismatches",
+      "count": 0
+    },
+    {
+      "condition": "single",
+      "kind": "opposite_condition_matches",
+      "count": 0
+    },
+    {
+      "condition": "single",
+      "kind": "rows",
+      "count": 676
+    },
+    {
+      "condition": "word",
+      "kind": "mismatches",
+      "count": 192
+    },
+    {
+      "condition": "word",
+      "kind": "opposite_condition_matches",
+      "count": 189
+    },
+    {
+      "condition": "word",
+      "kind": "rows",
+      "count": 3002
+    }
+  ],
+  "admitted_rows": {
+    "single": 24,
+    "nonword": 95,
+    "word": 96
+  },
+  "published_exact_cohort_verified": false,
+  "raw_response_values_interpreted": false,
+  "status": "WSE_SOURCE_ADMISSION_ONLY",
+  "fit_admitted": false,
+  "protected_outcomes_read": false
+}
