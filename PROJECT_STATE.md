@@ -28,6 +28,8 @@
 
 - [Mooney frozen subjective recognition comparison](experiments/canonical-skeleton/results/mooney-behavior/mooney-behavior-20261212-01/REPORT.md): 49019257303 archive 6b629f248e35f5a1737a2e9e6ed7e1c7a0a06550, 11240 complete triplets, 11 tests passed, four prediction archives; local DINOv2 better than optical and DreamSim but fails global comparator and frozen bias/tail requirements. DEVELOPMENT EXPOSED, retire; no identity qualification.
 
+- [HOBJ exact design](experiments/canonical-skeleton/results/hobj-design/hobj-design-20261212-01/REPORT.md): run 49019452187 archive 5e852e1be43723aeb0ed3986d471a2e797b5bfc5, 383636 exact trial IDs, 5746 sessions, 17106 image manifest rows; 3840 transformed originals linked. No outcome access, binary only.
+
 ## Next decision
 
-Execute [HOBJ exact binary learning design certification](experiments/canonical-skeleton/HOBJ_DESIGN_PROTOCOL.md), verify recorded schedules and manifest joins before justifying bounded image acquisition. Preserve all original response fields unopened. Independent unfamiliar learned multiway identity witness unresolved. No synthesis.
+Execute [frozen HOBJ one-shot ideal-feedback prescore](experiments/canonical-skeleton/HOBJ_PRESCORE_PROTOCOL.md) on 3904 original/transformed images and 50940 exact recorded trials; verify all 17106 image bytes. Preserve crossed worker/object-pair folds, idealized feedback distinction and numeric intermediate arrays. Certify response grammar and freeze likelihood before outcomes. Independent unfamiliar learned multiway identity witness unresolved. No synthesis.
