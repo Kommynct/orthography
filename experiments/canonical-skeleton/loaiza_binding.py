@@ -39,7 +39,7 @@ def fold(kind,x):
     return int.from_bytes(hashlib.sha256((kind+":"+str(x)).encode()).digest()[:8],"big")%NF
 
 def normalize_design(path):
-    rows=[];keys=set();groups=Counter();pairs=Counter()
+    rows=[];keys=set();groups=Counter();pairs=Counter();cue_mismatch=0
     for r in design_rows(path):
         if r["block"]!="test":continue
         fam=FAMILIES.index(r["ltmCond"]);cue=CUES.index(r["retroCueCond"])
@@ -61,15 +61,18 @@ def normalize_design(path):
             if (a,b)!=(-1,-1) or prev!=-1:raise ValueError("no-cue mapping")
         elif cue==1:
             if (a,b)!=(ti,-1) or prev!=-1:raise ValueError("focus mapping")
-        elif not (0<=a<n and a!=ti and b==ti and prev==int(a==li)):
+        elif not (0<=a<n and a!=ti and b==ti and prev in (0,1) and (prev!=1 or a==li) and (n!=2 or prev==1)):
             raise ValueError("switch mapping")
+        actual_prev=int(cue==2 and a==li)
+        cue_mismatch+=int(cue==2 and prev!=actual_prev)
         neighbor=integer(r["lure_neighbor"])
         if neighbor not in (0,1):raise ValueError("neighbor label")
         key=(r["ID"],order,trial)
         if key in keys:raise ValueError("duplicate retained trial")
         keys.add(key);groups[r["ID"]]+=1
         for j in ids[1:]:pairs[(fam,ids[0],j)]+=1
-        rows.append((key,fam,cue,n,order,neighbor,max(prev,0),*ids))
+        rows.append((key,fam,cue,n,order,neighbor,actual_prev,*ids))
+    if cue_mismatch!=1308:raise ValueError("frozen source cue-label discrepancy")
     if len(rows)!=18000 or len(groups)!=60 or set(groups.values())!={300}:raise ValueError("frozen cohort")
     if Counter(r[2] for r in rows)!={0:6000,1:6000,2:6000}:raise ValueError("cue schedule")
     hist=Counter(pairs.values())
@@ -77,7 +80,7 @@ def normalize_design(path):
     reader={k:i for i,k in enumerate(sorted(groups))}
     records=np.asarray([[reader[r[0][0]],fold("loaiza-reader",r[0][0]),*r[1:]] for r in rows],dtype=int)
     return records,[r[0] for r in rows],{"readers":len(groups),"test_rows":len(rows),"pair_offer_histogram":dict(hist),
-        "source_only_design_validated":True,"reader_identifiers_exported":False}
+        "source_cue_assignment_label_disagreements":cue_mismatch,"cue_feature":"realized earlier cue position","source_only_design_validated":True,"reader_identifiers_exported":False}
 
 def normalize_response(response,bits,ids):
     if response in MISSING:
