@@ -6,13 +6,16 @@ import zipfile
 from email.parser import BytesParser
 from pathlib import Path
 
+def metadata(z):
+    m=[x for x in z.namelist() if x.count("/")==1 and x.endswith(".dist-info/METADATA")]
+    if len(m)!=1:raise ValueError("wheel root metadata")
+    return BytesParser().parsebytes(z.read(m[0]))
+
 def lock(wheel_dir,out_dir):
     out=[];lines=[]
     for p in sorted(Path(wheel_dir).glob("*.whl")):
         with zipfile.ZipFile(p) as z:
-            m=[x for x in z.namelist() if x.endswith(".dist-info/METADATA")]
-            if len(m)!=1:raise ValueError("wheel metadata")
-            d=BytesParser().parsebytes(z.read(m[0]))
+            d=metadata(z)
         with p.open("rb") as f:sha=hashlib.file_digest(f,"sha256").hexdigest()
         out.append({"name":d["Name"],"version":d["Version"],"filename":p.name,"sha256":sha,"size":p.stat().st_size,
                     "requires_dist":d.get_all("Requires-Dist",[])})

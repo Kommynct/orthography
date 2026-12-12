@@ -11,3 +11,13 @@ class Mapping(unittest.TestCase):
         self.assertFalse(join("edge",[r[0],r[0]],a)["complete_bijection"])
     def test_collision(self):
         with self.assertRaises(ValueError):join("edge",[],[{"name":"cat1.png"},{"name":"001_cat1.png"}])
+
+    def test_root_wheel_metadata(self):
+        import io,zipfile
+        from aligned_wheel_lock import metadata
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,"w") as z:
+            z.writestr("torch-2.8.0+cpu.dist-info/METADATA","Name: torch\nVersion: 2.8.0+cpu\n")
+            z.writestr("torch/vendor/demo-1.dist-info/METADATA","Name: demo\nVersion: 1\n")
+        with zipfile.ZipFile(b) as z:
+            self.assertEqual(metadata(z)["Name"],"torch")
