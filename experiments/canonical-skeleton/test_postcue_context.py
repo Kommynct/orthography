@@ -30,3 +30,26 @@ class PairAndAdmission(unittest.TestCase):
         self.assertEqual(len(eligible),1)
         self.assertEqual(r["duplicate_exact_row_byte_blocks"],{"word":1})
         self.assertNotIn("private",str(r))
+
+    def test_terminal_summary_grammar(self):
+        raw=b"RAW DATA for Word trials\n Separation Version Side Word Correct Word# Response\n 0.20 Word 1 Left AXIS 0 0 Q\n Separation Version Side Trials Correct\n 0.20 Word 1 Left 6 83.3\n 0.27 Word 2 Right 0 no data\n"
+        b=raw_blocks(raw)[0]
+        self.assertEqual(b["footer_rows"],2)
+        self.assertEqual(b["bad_prefix"],0)
+        self.assertEqual(len(b["rows"]),1)
+        self.assertEqual(classify(b,["AXIES"]*96)[0],[])
+    def test_unmarked_or_interleaved_summary_rejected(self):
+        base=b"RAW DATA for Word trials\n Separation Version Side Word Correct Word# Response\n 0.20 Word 1 Left AXIS 0 0 Q\n"
+        for suffix in (b" 0.20 Word 1 Left 6 83.3\n",b" Separation Version Side Trials Correct\n 0.20 Word 1 Left 6 83.3\n 0.20 Word 1 Left AXIS 0 1 Q\n",b" 0.20 Word 1 Left AXIS 0 0 Q extra\n"):
+            b=raw_blocks(base+suffix)[0]
+            self.assertEqual(b["bad_prefix"],1)
+            self.assertEqual(b["footer_rows"],0)
+            self.assertIn("raw_header_or_unparsed_row",classify(b,["AXIES"]*96)[0])
+    def test_duplicate_metadata_cannot_hide_bad_block(self):
+        raw=b"RAW DATA for Word trials\n Separation Version Side Word Correct Word# Response\n 0.20 Word 1 Left AXIS 0 0 Q\n"
+        b=raw_blocks(raw)[0]
+        bad=raw_blocks(raw+b" 0.20 Word 1 Left malformed\n")[0]
+        n=raw_blocks(b"RAW DATA for NonWord trials\n Separation Version Side Word Correct Word# Response\n 0.20 Word 1 Left SAIX 0 0 Q\n")[0]
+        eligible,r=admit({"private":[b,bad,n]},["AXIES"]*96)
+        self.assertEqual(len(eligible),0)
+        self.assertEqual(r["group_exclusion_reasons"]["raw_header_or_unparsed_row"],1)
