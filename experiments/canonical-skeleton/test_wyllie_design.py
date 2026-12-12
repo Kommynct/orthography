@@ -2,8 +2,8 @@ import unittest
 from wyllie_design import audit, DESIGN, OUTCOME
 class DesignTests(unittest.TestCase):
     def test_pair_link(self):
-        a={"Subject":"x","Block":"1","Trial":"1","Target":"A","Target Position":"6","RSVP_06":"A","RSVP_07":"B"}
-        b=dict(a,Trial="2",Target="B",RSVP_06="B",RSVP_07="A")
+        a={"Subject":"x","Block":"1","Trial":"1","Target":"0","Target Position":"6","RSVP_06":"LETTER_0","RSVP_07":"LETTER_1"}
+        b=dict(a,Trial="2",Target="1",RSVP_06="LETTER_1",RSVP_07="LETTER_0")
         s=audit([a,b])
         self.assertEqual(s["target_index_matches"],{"-1":2,"0":0})
         self.assertEqual(s["fixed_pair_blocks"],1)
@@ -14,5 +14,5 @@ class DesignTests(unittest.TestCase):
         self.assertNotIn("Reaction Time",DESIGN)
         self.assertNotIn("Age",DESIGN)
     def test_wrong_index(self):
-        a={"Subject":"x","Block":"1","Trial":"1","Target":"A","Target Position":"6","RSVP_06":"C","RSVP_07":"B"}
+        a={"Subject":"x","Block":"1","Trial":"1","Target":"0","Target Position":"6","RSVP_06":"LETTER_2","RSVP_07":"LETTER_1"}
         self.assertEqual(audit([a])["missing_target_post_links"],1)

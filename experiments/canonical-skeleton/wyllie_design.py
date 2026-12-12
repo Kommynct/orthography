@@ -97,7 +97,7 @@ def audit(rows):
         for r in rows:
             try:
                 p=target_index(r,off)
-                matches+=int(p is not None and seq(r)[p]==r["Target"])
+                matches+=int(p is not None and seq(r)[p]==("LETTER_"+r["Target"]))
             except (KeyError,TypeError,ValueError):pass
         offsets[str(off)]=matches
     off=max((-1,0),key=lambda o:offsets[str(o)])
@@ -107,9 +107,9 @@ def audit(rows):
         try:
             p=target_index(r,off)
             s=seq(r)
-            if p is None or s[p]!=r["Target"] or not s[p+1]:
+            if p is None or s[p]!=("LETTER_"+r["Target"]) or not s[p+1] or not re.fullmatch(r"LETTER_(?:[0-9]|1[0-5])",s[p+1]):
                 missing+=1;continue
-            t,u=r["Target"],s[p+1]
+            t,u=r["Target"],s[p+1].removeprefix("LETTER_")
             post_values.add(u)
             equal+=int(t==u)
             blocks[(r["Subject"],r["Block"])].append(tuple(sorted((t,u))))
@@ -160,12 +160,61 @@ def code_linkage(rows):
     return {"rsvp_values":histogram(x for r in rows for x in seq(r) if x is not None),
             "target_position_cross":offsets,
             "target_type_cross":[[*k,v] for k,v in sorted(collections.Counter((r["Target"],r.get("Target Type"),r.get("Native Language"),r.get("Familiar Target")) for r in rows).items())]}
+def verify_index(p):
+    with zipfile.ZipFile(p) as z:
+        root=ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
+        cells={c.get("r"):c for c in root.iter(M+"c")}
+        chosen={k:cell(cells[k]) for k in ("A4","B4","A6","B6") if k in cells}
+        dec=resolve(z,chosen.values())
+        formulas=[]
+        for i in range(16,40):
+            c=cells.get("B"+str(i))
+            if c is not None:
+                f=c.findtext(M+"f") or ""
+                formulas.append({"row":i,"formula_function":f.split("(")[0][:80] if f else None,
+                                 "value_type":c.get("t"),"cached_error":c.findtext(M+"v") if c.get("t")=="e" else None,
+                                 "cell_metadata":c.get("cm"),"value_metadata":c.get("vm")})
+        media=[{"path":m.filename,"size":m.file_size} for m in z.infolist()
+               if re.fullmatch(r"xl/(?:media|drawings|richData|cellimages|metadata)(?:/.*|\..*)",m.filename)]
+        return {"descriptions":{k:dec(v) for k,v in chosen.items()},"stimulus_cells":formulas,"asset_members":media}
+def design_admission(rows):
+    pairs=collections.Counter();directions=collections.Counter();blocks=collections.defaultdict(set)
+    types=collections.Counter();bad=collections.Counter();by_subject=collections.Counter()
+    for r in rows:
+        try:
+            t=int(r["Target"]);p=int(r["Target Position"])-1;s=seq(r)
+            if s[p]!=f"LETTER_{t}" or not re.fullmatch(r"LETTER_(?:[0-9]|1[0-5])",s[p+1] or ""):
+                bad["target_link"]+=1;continue
+            u=int(s[p+1].removeprefix("LETTER_"))
+            if t==u:bad["same_identity"]+=1
+            if r["Target Type"]!=("H" if t<8 else "E"):bad["target_language"]+=1
+            if r["Familiar Target"]!=str(int(r["Target Type"]==r["Native Language"])):bad["target_familiarity"]+=1
+            same=(t<8)==(u<8)
+            if "Block Type" in r and r["Block Type"]!=("Same Language" if same else "Mixed Language"):
+                bad["block_type"]+=1
+            if "Distractor Type" in r:
+                dt=r["Distractor Type"]
+                if dt=="-":
+                    if r["Distractor Lag"]!="0" or r["Familiar Distractor"]!="-":bad["absent_distractor"]+=1
+                else:
+                    d=int(r["Distractor Letter"])
+                    if dt!=("H" if d<8 else "E") or r["Distractor Lag"]!="3" or r["Familiar Distractor"]!=str(int(dt==r["Native Language"])):bad["distractor_link"]+=1
+            blocks[(r["Subject"],r["Block"])].add(tuple(sorted((t,u))))
+            pairs[tuple(sorted((t,u)))]+=1
+            directions[(t,u)]+=1
+            types[(r["Target Type"],"H" if u<8 else "E",r["Native Language"],r.get("Distractor Type","-"))]+=1
+            by_subject[r["Subject"]]+=1
+        except (ValueError,KeyError,TypeError,IndexError):bad["malformed"]+=1
+    return {"rows":len(rows),"group_sizes":histogram(by_subject.values()),"groups":len(by_subject),
+            "failures":dict(bad),"blocks":len(blocks),"fixed_pair_blocks":sum(len(v)==1 for v in blocks.values()),
+            "distinct_unordered_pairs":len(pairs),"directed_opportunities":histogram(directions.values()),
+            "condition_counts":[[*k,v] for k,v in sorted(types.items())]}
 def main(out):
     with tempfile.TemporaryDirectory() as t:
         p=Path(t)/"source.xlsx";download(p)
         rows,inventory=projection(p)
         obj={"status":"DESIGN_ONLY","sha256":SHA,"workbook_sheets":inventory,
              "outcomes_read":False,"protected_outcomes_read":False,"independent_qualified":False,
-             "experiments":{k:dict(audit(v),encoding=code_linkage(v)) for k,v in rows.items()}, "index":index_inventory(p)}
+             "experiments":{k:dict(audit(v),test_admission=design_admission([r for r in v if r.get("Block Title")=="EXPERIMENT"])) for k,v in rows.items()}, "index":verify_index(p)}
         Path(out).write_text(json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
 if __name__=="__main__":main(sys.argv[1])
