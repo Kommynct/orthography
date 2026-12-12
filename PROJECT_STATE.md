@@ -36,6 +36,8 @@
 
 - [Patchwork Exp5 source closure](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): run 49023921640 archive 02eb935cea684c54cce1d919fce67992677283f0, source feda3609beebe77d0cfcbf5a502a5a443644aba0. Four workbooks, 2300 exact stimulus tree entries, 21000 train/3150 test rows; correctness only, no selected category or exact trial-image linkage. All Patchwork source routes closed for directed errors. No outcomes interpreted.
 
+- [Contour learning schema audit](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): 49024528791 archive 3b980c2d01857ff13d95326936f2b4305f0cbc42, source 2456996aaa06bcd15648bab9219e2ef512827e0c. Two exact trial CSVs retain resp, corr_resp, fileinfo, trial, block, schedule, studied and cat_structure; 132 GIF entries in partial materials inventory. Delayed source aggregates only, SAT-M public listing empty. No outcomes interpreted.
+
 ## Next decision
 
-Execute bounded [artificial contour learning source audit](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): original Carvalho/Goldstone s87tf, derived t8wzy (40320 reported observations, 60 readers), delayed rr464, SAT-M q782h. Metadata and hashed headers only; require actual choice and exact image/exemplar/offer/order mappings. Shared source family, aggregate exposure only, no independent qualification by default. No protected reads or synthesis.
+Run bounded outcome-blind contour design linkage (materials x649j, exact original wdsaq/5eqv2, author README 5wrje), verify complete original GIF manifest, exact trial-image mapping, target label consistency and trial order. Category/offer semantics still require certification, not independent learned fixed glyph qualification. No protected reads or synthesis.

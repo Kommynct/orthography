@@ -1,7 +1,7 @@
-# Continue orthography — artificial contour learning source acquisition
+# Continue orthography — exact contour learning design linkage
 
 Read AGENTS.md, PROJECT_STATE.md, history/DATA.md and [CONTOUR_LEARNING_SOURCE_PROTOCOL.md](CONTOUR_LEARNING_SOURCE_PROTOCOL.md). ChatGPT/GitHub only, free public CPU Actions; no local, paid, self-hosted compute, private access or outreach. Preserve Phase186/acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer and accepted inventory. No synthesis.
 
-- HOBJ one-shot retired: frozen all-prior learning observer failed admission. DINOv2 has binary visual predictive signal, but all-prior learning not superior to original-exemplar comparator.
-- Patchwork Exp5 source audit complete 49023921640 / 02eb935cea684c54cce1d919fce67992677283f0; four workbooks, 2300 stimulus entries, 24150 trial rows excluding headers. Correctness only; cannot score directed errors or join exact trial images. No outcome values interpreted.
-- New source-only audit: Carvalho/Goldstone artificial contour categories, original s87tf, related t8wzy, rr464, q782h. 40320 observations reported by later reanalysis. Exact chosen category, stimulus mapping, labels and learning sequence not verified. Inspect bounded public metadata and schemas. No actual outcome values interpreted, no protected reads. Category learning is auxiliary unless all original qualification rules independently satisfied. Continue searching fixed unfamiliar learned identity witnesses.
+- HOBJ one-shot retired; Patchwork fully closed for directed confusions (correctness only).
+- Contour source schema 49024528791 / 3b980c2d01857ff13d95326936f2b4305f0cbc42 / 2456996aaa06bcd15648bab9219e2ef512827e0c. Two actual trial CSV headers include resp, corr_resp, fileinfo, block, trial and learning condition. 132 GIF entries in partial inventory.
+- Execute outcome-blind contour design audit. Exact pinned public metadata only, two hashed trial tables projected without resp/hit/RT/rt_correct, targeted complete GIF inventory and author README. Require unambiguous stimulus/category/offer/order semantics before prescore. No raw reader identifiers, selected responses or protected outcomes. Category generalization auxiliary; not automatically independent fixed glyph recognition. Continue searching for qualifying independent witness.
