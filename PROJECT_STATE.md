@@ -22,6 +22,8 @@
 
 - [Learning design result](experiments/canonical-skeleton/NEW_LEARNING_SOURCE_REPORT.md): run 49016502350 archive bb93b8ae6e7d5a64ac6d2a8d1f50553d86efacae, 119904 exact recorded Mooney image links, 39854 complete ordered triplets, 217 incomplete groups, 1065 file-local groups not certified distinct. Frank no exact render/choice linkage. HOBJ public metadata complete, orientation-feedback 401. No outcomes read.
 
+- [Mooney local image-only result](experiments/canonical-skeleton/results/mooney-local/mooney-local-20261212-01/REPORT.md): run 49016805379 archive a1b8d086a2c0fdb811ca3ff72a681c102af656a7, 16 tests passed; all 1024 original assets, 3 numerical archives and 12 merge checks complete; no outcomes. Freeze [behavioral design and evaluation plan](experiments/canonical-skeleton/MOONEY_BEHAVIOR_PROTOCOL.md).
+
 ## Next decision
 
-Run frozen Mooney local image-only prescore on 512 source-hash-selected pairs, identical matched base/aligned weights and optical control. Verify stage arrays before any new behavioral evaluation. HOBJ header/manifest acquisition only after guard, binary auxiliary. Independent unfamiliar learned identity witness still unresolved; no protected outcomes or synthesis.
+Execute numeric and design-only preflight, HOBJ header acquisition and static author response semantics. Verify archive actual results; only after source semantics certified execute frozen behavioral comparison with exact split and state likelihood. No independent witness or synthesis.
