@@ -32,6 +32,8 @@
 
 - [HOBJ frozen learning-history prescore](experiments/canonical-skeleton/results/hobj-prescore/hobj-prescore-20261212-02/REPORT.md): 49021384813 archive e8780c62aacf5bf30647142bf48cc1d2ffcc1a61, 15 tests pass, all 17106 exact image bytes verified, 3904 one-shot embeddings per representation, 50940 trial features, three numerical archives. No outcomes. Four crossed worker/pair folds.
 
+- [HOBJ frozen learning-state comparison](experiments/canonical-skeleton/results/hobj-learning/hobj-learning-20261212-01/REPORT.md): 49023672362 archive 292a3333a23a1944694db18f1c41af3fd6b8e2fa, 50940 exact trials, nine tests, 4 prediction archives, 8218 wrong/56 timeout. DINOv2 all-prior lead improves likelihood vs nonvisual/optical, but fails original-exemplar/oracle comparator and bias criteria. Generalization tail .124011. DEVELOPMENT EXPOSED; retire one-shot. Highvar outcomes unopened, same-family dependency.
+
 ## Next decision
 
-Execute frozen [HOBJ learning-state comparison](experiments/canonical-skeleton/HOBJ_LEARNING_PROTOCOL.md) using pinned hobj-learning-input.json. Evaluate joint correctness/timeout likelihood, wrong-event bias/tails and pair/worker uncertainty without actual prior responses or highvar outcome access. No independent multiway qualification or generation.
+Resolve four previously skipped [Patchwork Experiment 5 workbooks and stimuli](experiments/canonical-skeleton/PATCHWORK_EXP5_PROTOCOL.md), source-only. 2300 exact stimulus entries, four pinned nested workbooks. Actual selected category and exact trial-image mapping not yet certified. Independent unfamiliar learned fixed multiway identity witness unresolved; prioritize new source acquisition, not retuning retired evidence. No synthesis.
