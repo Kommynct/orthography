@@ -1,0 +1,288 @@
+{
+  "status": "SOURCE_SCHEMA_ONLY",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "repo": "feature-blindness/patchwork",
+  "commit": "f6d40d96375c79a60a2fbbcac42b9e02a2e4c741",
+  "data_tree": "94f92de22e0c703b47c1b84224eaadbca6996d4d",
+  "stimulus_tree": "f828e12bfb62086c054a70fc373fd2d4ccdfa63c",
+  "conditions": {
+    "Patch": {
+      "workbook_blob": "c3a86feb68f75faaaad6d2c50cedbaf699d1e17c",
+      "workbook_sha256": "d1536f0bb6f483afcf75d5272662b0c18fcf19b837eef48d15c3f37142a8d4e9",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:C5501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:B826",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            }
+          ],
+          "row_elements": 826,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "count": 575,
+        "groups": {
+          "Train": {
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100
+          },
+          "Test": {
+            "1": 15,
+            "2": 15,
+            "3": 15,
+            "4": 15,
+            "5": 15
+          }
+        },
+        "manifest_sha256": "7624365f71078b9c42a95cc3f3db6823ebf88501c7a84fc86ceac386eb095218"
+      }
+    },
+    "Segment": {
+      "workbook_blob": "f65f4e211ea9f2219800a62b3db0bb748bba6e72",
+      "workbook_sha256": "d210386f4a83c0e6a1dedfe46ef5c433183f53c6e109deef545a82aa2081c87b",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:C5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:B751",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            }
+          ],
+          "row_elements": 751,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "count": 575,
+        "groups": {
+          "Train": {
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100
+          },
+          "Test": {
+            "1": 15,
+            "2": 15,
+            "3": 15,
+            "4": 15,
+            "5": 15
+          }
+        },
+        "manifest_sha256": "fa7d2648c0cc9d5ca359a7f73a06a82f738aebbc8a09399e19df5535bc198f27"
+      }
+    },
+    "Size": {
+      "workbook_blob": "ab2fb0c7395e38981cd8f1c987de7c8ade08fa9b",
+      "workbook_sha256": "96da3979cee2bef7b825809f5b41d9723ec72df1c3dfcc1860df5d1657188736",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:C5501",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5501,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:B826",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            }
+          ],
+          "row_elements": 826,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "count": 575,
+        "groups": {
+          "Train": {
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100
+          },
+          "Test": {
+            "1": 15,
+            "2": 15,
+            "3": 15,
+            "4": 15,
+            "5": 15
+          }
+        },
+        "manifest_sha256": "d10a82e4984961576f17e4b2b7228393afc3eeca98989a601fd00b80cbca55e0"
+      }
+    },
+    "Colour": {
+      "workbook_blob": "f38799d771f5e33c9a1d68c50ac2cdf7da9939df",
+      "workbook_sha256": "1ae91b19749d6085d4239ec89068132d4ba9944c6c3a657f233a9cabc7b463c6",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "sheet_name": "Train",
+          "dimension": "A1:C5001",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            },
+            {
+              "column": "C",
+              "header": "Block",
+              "type": "s"
+            }
+          ],
+          "row_elements": 5001,
+          "outcome_values_interpreted": 0
+        },
+        {
+          "sheet_index": 2,
+          "sheet_name": "Test",
+          "dimension": "A1:B751",
+          "first_row": [
+            {
+              "column": "A",
+              "header": "Participant",
+              "type": "s"
+            },
+            {
+              "column": "B",
+              "header": "Correct",
+              "type": "s"
+            }
+          ],
+          "row_elements": 751,
+          "outcome_values_interpreted": 0
+        }
+      ],
+      "stimuli": {
+        "count": 575,
+        "groups": {
+          "Train": {
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100
+          },
+          "Test": {
+            "1": 15,
+            "2": 15,
+            "3": 15,
+            "4": 15,
+            "5": 15
+          }
+        },
+        "manifest_sha256": "16d5a953c8364bef3863ce1178d988d841abbb9527260ad6b6aac8b74eff6a71"
+      }
+    }
+  }
+}
