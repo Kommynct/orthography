@@ -127,12 +127,45 @@ def audit(rows):
             "pairs":len(pairs),"pair_opportunity_histogram":histogram(pairs.values()),
             "fixed_pair_blocks":sum(len(set(v))==1 for v in blocks.values()),"blocks":len(blocks),
             "target_familiarity_cross":[[*k,v] for k,v in sorted(target_cross.items())]}
+def index_inventory(p):
+    # The published workbook has a separate Index worksheet. Only that sheet,
+    # not experiment outcomes or demographic columns, is decoded here.
+    with zipfile.ZipFile(p) as z:
+        path="xl/worksheets/sheet1.xml"
+        with z.open(path) as f:
+            root=ET.parse(f).getroot()
+        raw=[[(c.get("r"),cell(c)) for c in row.iter(M+"c")] for row in root.iter(M+"row")]
+        if len(raw)>300 or sum(map(len,raw))>3000:raise ValueError("index bounds")
+        dec=resolve(z,[v for row in raw for _,v in row])
+        # Index may include unrelated material: retain only bounded source metadata,
+        # not any fields labelled response/correctness statistics.
+        out=[]
+        for row in raw:
+            vals=[(k,dec(v)) for k,v in row]
+            if any(v is not None and re.search(r"accuracy|response|reaction time|correct|error|mean|percentage",v,re.I) for _,v in vals):
+                vals=[(k,v) for k,v in vals if v is not None and re.search(r"accuracy|response|reaction time|correct|error|mean|percentage",v,re.I)]
+            if any(v is not None and len(v)>500 for _,v in vals):raise ValueError("index cell bound")
+            out.append(vals)
+        return out
+def code_linkage(rows):
+    offsets={}
+    for off in (-2,-1,0,1):
+        mapping=collections.defaultdict(collections.Counter)
+        for r in rows:
+            try:
+                p=int(float(r["Target Position"]))+off
+                if 0<=p<15: mapping[r["Target"]][str(seq(r)[p])]+=1
+            except (KeyError,ValueError,TypeError):pass
+        offsets[str(off)]={k:dict(v) for k,v in sorted(mapping.items())}
+    return {"rsvp_values":histogram(x for r in rows for x in seq(r) if x is not None),
+            "target_position_cross":offsets,
+            "target_type_cross":[[*k,v] for k,v in sorted(collections.Counter((r["Target"],r.get("Target Type"),r.get("Native Language"),r.get("Familiar Target")) for r in rows).items())]}
 def main(out):
     with tempfile.TemporaryDirectory() as t:
         p=Path(t)/"source.xlsx";download(p)
         rows,inventory=projection(p)
         obj={"status":"DESIGN_ONLY","sha256":SHA,"workbook_sheets":inventory,
              "outcomes_read":False,"protected_outcomes_read":False,"independent_qualified":False,
-             "experiments":{k:audit(v) for k,v in rows.items()}}
+             "experiments":{k:dict(audit(v),encoding=code_linkage(v)) for k,v in rows.items()}, "index":index_inventory(p)}
         Path(out).write_text(json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
 if __name__=="__main__":main(sys.argv[1])
