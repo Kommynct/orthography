@@ -35,3 +35,6 @@ No independent qualification; synthesis remains paused. RTNet familiar-digit cho
 
 
 - 2026-12-12: VCS source certified: 27×36 sorting items/17010 pair opportunities; 36085 raw binary choices, 63 groups; 6000 continuous reports, 100 groups; 36 Li original JPEG matches and 360 same transparent blobs. Li calibration aggregate only; Fukuda/Saito RTF/source headers only, no arrays opened. [Source report](SENSORY_SOURCE_REPORT.md). Frozen [VCS protocol](VCS_METRIC_PROTOCOL.md), implementation 3688a975297f87c0e99f8fe72ad41888392a799d. Execution designated DEVELOPMENT EXPOSED for all three VCS CSVs; no qualification or protected access. No held-fold tuning.
+
+
+- [VCS results](results/vcs-metric/vcs-metric-20261212-01/REPORT.md): VCS evaluation [48969630485](https://github.com/Kommynct/orthography/actions/runs/48969630485) completed, archive eef0dcb51b348604e5e5ae74a86f4a71f0c5d681, metrics blob 4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf. 12 folds, 17010 sorting pairs/3865 co-cluster, 36085 binary/3922 wrong, 6000 memory/5744 nonexact, zero recorded omissions; all DEVELOPMENT EXPOSED. Lead beats shuffled all tasks, optical memory all criteria. Binary max directed .278179 vs optical .306586; memory binned .133415 vs .213087; angular better average memory, all task leads fail. No cross-family qualification, no tuning, no protected access/synthesis.
