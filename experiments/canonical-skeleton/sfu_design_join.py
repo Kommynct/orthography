@@ -24,19 +24,31 @@ def load_design(path):
         x=tuple(int(numeric(w)) for w in v[:3])
         if any(numeric(w)!=a or a not in (0,1) for a,w in zip(x,v[:3])):raise ValueError("not binary")
         cat=label(v[3]);condition=int(round(numeric(v[4])/1000))
-        if cat not in CATEGORIES or condition not in (1,9):raise ValueError("unexpected condition or category")
         trial=int_label(t)
+        # Source timing is measured, not assigned. Preserve all rounded codes.
+        # The author analysis window is first 144 recorded trials.
+        if cat not in CATEGORIES:raise ValueError("unexpected category")
+        if trial<=144 and condition not in (1,9):raise ValueError("unexpected prefix timing code")
         if trial<1 or trial in groups[subject]:raise ValueError("trial uniqueness")
         groups[subject][trial]=(x,cat,condition)
     return groups
 def exact_maps(groups):
     mapping=defaultdict(set);conditions=Counter();gaps=Counter();block_patterns=Counter();rows=0;first144=0
+    timing_prefix=Counter();timing_tail=Counter();prefix_conditions=Counter();complete_prefix=Counter();tail_mapping=defaultdict(set)
     for g in groups.values():
         t=sorted(g);rows+=len(t);first144+=sum(n<=144 for n in t)
         cond={v[2] for v in g.values()}
         conditions[",".join(map(str,sorted(cond)))]+=1
         gaps[(t[0],t[-1]-t[0]+1-len(t))]+=1
-        for x,y,c in g.values():mapping[x].add(y)
+        prefix={n:v for n,v in g.items() if n<=144}
+        prefix_cond={v[2] for v in prefix.values()}
+        prefix_conditions[",".join(map(str,sorted(prefix_cond)))]+=1
+        if set(range(1,145)).issubset(prefix):complete_prefix[",".join(map(str,sorted(prefix_cond)))]+=1
+        for n,(x,y,c) in g.items():
+            if n<=144:
+                mapping[x].add(y);timing_prefix[c]+=1
+            else:
+                tail_mapping[x].add(y);timing_tail[c]+=1
         for a in range(1,max(t)+1,24):
             wanted=set(range(a,a+24))
             if not wanted.issubset(g):continue
@@ -48,6 +60,9 @@ def exact_maps(groups):
     for x,c in sorted(m.items()):
         relevance["".join(map(str,x))]=[i+1 for i in range(3) if m[tuple(1-v if k==i else v for k,v in enumerate(x))]!=c]
     return {"groups":len(groups),"rows":rows,"first144_recorded_rows":first144,"condition_group_hist":dict(conditions),
+            "prefix_condition_group_hist":dict(prefix_conditions),"complete_prefix_condition_group_hist":dict(complete_prefix),
+            "prefix_timing_counts":dict(timing_prefix),"tail_timing_counts":dict(timing_tail),
+            "tail_feature_to_category_sets":{"".join(map(str,k)):sorted(v) for k,v in sorted(tail_mapping.items())},
             "start_and_missing_between_hist":[{"start":k[0],"gaps":k[1],"groups":v} for k,v in sorted(gaps.items())],
             "complete_24_trial_block_patterns":[{"counts":list(k),"blocks":v} for k,v in block_patterns.most_common(20)],
             "feature_to_category":{"".join(map(str,k)):v for k,v in sorted(m.items())},"local_relevant_feature_indices":relevance}
