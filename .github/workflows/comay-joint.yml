@@ -1,0 +1,98 @@
+name: Comay actual-choice joint confidence (public one-shot)
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/comay-joint-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-comay-joint-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private == false && contains(github.event.head_commit.message, '[comay-joint]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh explicit request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/comay-joint-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='development-only' and req['protected']=='never_read'
+          assert re.fullmatch(r'comay-joint-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/comay-joint')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install pinned CPU environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/ambiguity-env"
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r experiments/canonical-skeleton/cloud.lock
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m pip check
+      - name: Test frozen joint decision models
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          "$RUNNER_TEMP/ambiguity-env/bin/python" -m unittest test_comay_joint -v
+      - name: Acquire exact sources and evaluate actual second-response confidence
+        run: |
+          set -euo pipefail
+          cd experiments/canonical-skeleton
+          py="$RUNNER_TEMP/ambiguity-env/bin/python"
+          id=$(python3 -c 'import json;print(json.load(open("comay-joint-request.json"))["id"])')
+          out="results/comay-joint/$id"
+          mkdir -p "$out"
+          export COMAY_OUT="$out"
+          test "$(git hash-object results/grammar-candidate/grammar-candidate-20261212-02/source.json)" = 88a09f21aa589325e72de106226c6bf2ee079ad2
+          test "$(git hash-object results/wse-context/wse-context-20261212-01/comay.json)" = cfd59b7754783ca925dc4cfe4ce26df5f7ebe03e
+          "$py" - <<'PY'
+          import json,os,traceback
+          from pathlib import Path
+          import comay_joint
+          out=Path(os.environ["COMAY_OUT"])/"joint.json"
+          try:
+              comay_joint.main(out)
+          except Exception as e:
+              frame=traceback.extract_tb(e.__traceback__)[-1]
+              obj={"status":"FAILED","exception_type":type(e).__name__,
+                   "file":Path(frame.filename).name,"line":frame.lineno,"function":frame.name,
+                   "development_outcome_access_attempted":True,"protected_outcomes_read":False,
+                   "independent_qualified":False}
+              out.write_text(json.dumps(obj,indent=2)+"\n")
+          PY
+          sha256sum "$out"/*.json
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Comay actual-response confidence evidence'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          "$py" - <<'PY'
+          import json,os
+          from pathlib import Path
+          obj=json.loads((Path(os.environ["COMAY_OUT"])/"joint.json").read_text())
+          print(obj["status"])
+          if obj["status"]=="FAILED":raise SystemExit(1)
+          PY
