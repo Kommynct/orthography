@@ -1,0 +1,2554 @@
+{
+  "status": "DECISION_CONTEXT_FOLLOWUP_SOURCE_ONLY",
+  "protected_outcomes_read": false,
+  "sources": {
+    "decision_cleanup": {
+      "tree_complete": true,
+      "pages": 69,
+      "sources": [
+        {
+          "folder": "Experiment 3/codes/analysis/organize behavioral responses",
+          "name": "behavioral_responses_cleanup.m",
+          "download_id": "5e3d9d5c032a4d0176e72310",
+          "provenance": {
+            "bytes": 2107,
+            "sha256": "aa30ca21016fc1e390bf578f24eed5581905a701d57c5e88b270135c3b7e4e46"
+          },
+          "source_lines": [
+            {
+              "line": 5,
+              "code": "% The code imports subjects' behavioral responses and organize data."
+            },
+            {
+              "line": 7,
+              "code": "% '.../Experiment 3/data/subject_responses'. To avoid overwrite on the"
+            },
+            {
+              "line": 15,
+              "code": "dataPath = [fileparts(fileparts(fileparts(pwd))) '/data/subject_responses/raw responses'];"
+            },
+            {
+              "line": 21,
+              "code": "nStim = 6;"
+            },
+            {
+              "line": 24,
+              "code": "    target = []; correct = []; response = [];"
+            },
+            {
+              "line": 29,
+              "code": "            target = [target; p.main{blocks}.targetOrder'];"
+            },
+            {
+              "line": 30,
+              "code": "            correct = [correct; p.main{blocks}.correct];"
+            },
+            {
+              "line": 31,
+              "code": "            response = [response; p.main{blocks}.response];"
+            },
+            {
+              "line": 35,
+              "code": "    for stimPresented = 1:nStim"
+            },
+            {
+              "line": 36,
+              "code": "        for Resp1 = 1:nStim"
+            },
+            {
+              "line": 37,
+              "code": "            resp1(stimPresented,Resp1) = sum(target == stimPresented & response(:,1) == Resp1);"
+            },
+            {
+              "line": 38,
+              "code": "            if stimPresented ~= Resp1 "
+            },
+            {
+              "line": 39,
+              "code": "                for Resp2 = 1:nStim"
+            },
+            {
+              "line": 40,
+              "code": "                    resp2(stimPresented,Resp1,Resp2) = sum(target == stimPresented & response(:,1) == Resp1 & ..."
+            },
+            {
+              "line": 41,
+              "code": "                        response(:,2) == Resp2);"
+            },
+            {
+              "line": 47,
+              "code": "    respPattern_cond1(sub,:,:) = resp1;"
+            },
+            {
+              "line": 48,
+              "code": "    respPattern_cond2(sub,:,:,:) = resp2;"
+            },
+            {
+              "line": 49,
+              "code": "    acc(sub,:) = [mean(correct(:,1)), mean(correct(correct(:,2)~=99,2))];"
+            },
+            {
+              "line": 52,
+              "code": "data.respPattern_cond1 = respPattern_cond1;"
+            },
+            {
+              "line": 53,
+              "code": "data.respPattern_cond2 = respPattern_cond2;"
+            },
+            {
+              "line": 54,
+              "code": "data.acc = acc;"
+            }
+          ]
+        },
+        {
+          "folder": "Experiment 2/codes/analysis/organize behavioral responses",
+          "name": "behavioral_data_cleanup.m",
+          "download_id": "xq56s",
+          "provenance": {
+            "bytes": 2583,
+            "sha256": "aed5484a0edb7aab39536c2b7aa400d9442cc145da24103fcf1e4741c93fa52d"
+          },
+          "source_lines": [
+            {
+              "line": 5,
+              "code": "% The code imports subjects' behavioral responses and organize data."
+            },
+            {
+              "line": 7,
+              "code": "% '.../Experiment 2/data/subject_responses'. To avoid overwrite on the"
+            },
+            {
+              "line": 15,
+              "code": "dataPath = [fileparts(fileparts(fileparts(pwd))) '/data/subject_responses/raw responses'];"
+            },
+            {
+              "line": 20,
+              "code": "nStim = 6;"
+            },
+            {
+              "line": 23,
+              "code": "    clear resp1 resp2"
+            },
+            {
+              "line": 24,
+              "code": "    options = []; main = [];"
+            },
+            {
+              "line": 25,
+              "code": "    correct1 = []; correct2 = [];"
+            },
+            {
+              "line": 29,
+              "code": "        options = [options; cell2mat(p.optionN2)'];"
+            },
+            {
+              "line": 34,
+              "code": "        for stimPresented = 1:nStim            "
+            },
+            {
+              "line": 36,
+              "code": "            if options(blocks) == 0"
+            },
+            {
+              "line": 37,
+              "code": "                for stimResp = 1:nStim"
+            },
+            {
+              "line": 38,
+              "code": "                    resp1(blocks,stimPresented,stimResp) = sum(main{blocks}.targetOrder' == stimPresented & ..."
+            },
+            {
+              "line": 39,
+              "code": "                        main{blocks}.response == stimResp);"
+            },
+            {
+              "line": 41,
+              "code": "                correct1 = [correct1; main{blocks}.correct];"
+            },
+            {
+              "line": 45,
+              "code": "                for stimPair = 1:nStim"
+            },
+            {
+              "line": 46,
+              "code": "                    for correct = 1:2   % 1: correct, 2: wrong"
+            },
+            {
+              "line": 47,
+              "code": "                        resp2(blocks,stimPresented,stimPair,correct) = ..."
+            },
+            {
+              "line": 48,
+              "code": "                            sum(main{blocks}.targetOrder' == stimPresented & ..."
+            },
+            {
+              "line": 49,
+              "code": "                            main{blocks}.pairOrder == stimPair & ..."
+            },
+            {
+              "line": 50,
+              "code": "                            2-main{blocks}.correct == correct);"
+            },
+            {
+              "line": 53,
+              "code": "                correct2 = [correct2; main{blocks}.correct];"
+            },
+            {
+              "line": 58,
+              "code": "    respPattern_cond1(sub,:,:) = squeeze(sum(resp1,1));"
+            },
+            {
+              "line": 59,
+              "code": "    respPattern_cond2(sub,:,:,:) = squeeze(sum(resp2,1));"
+            },
+            {
+              "line": 60,
+              "code": "    acc(sub,:) = [mean(correct1), mean(correct2)];"
+            },
+            {
+              "line": 63,
+              "code": "data.respPattern_cond1 = respPattern_cond1;"
+            },
+            {
+              "line": 64,
+              "code": "data.respPattern_cond2 = respPattern_cond2;"
+            },
+            {
+              "line": 65,
+              "code": "data.acc = acc;"
+            }
+          ]
+        }
+      ],
+      "file_counts": [
+        {
+          "folder": "Experiment 1/codes/analysis/fitting_attention_extended",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 1/codes/analysis/fitting_extended",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 1/codes/analysis/fitting_simple",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 1/codes/analysis/organize behavioral responses",
+          "extension": ".m",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 1/codes/analysis/print results",
+          "extension": ".m",
+          "count": 2
+        },
+        {
+          "folder": "Experiment 1/data/fitting results/attention_extended",
+          "extension": ".mat",
+          "count": 14
+        },
+        {
+          "folder": "Experiment 1/data/fitting results/extended",
+          "extension": ".mat",
+          "count": 9
+        },
+        {
+          "folder": "Experiment 1/data/fitting results/simple",
+          "extension": ".mat",
+          "count": 9
+        },
+        {
+          "folder": "Experiment 1/data/subject_responses",
+          "extension": ".mat",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 1/data/subject_responses/raw responses",
+          "extension": ".mat",
+          "count": 32
+        },
+        {
+          "folder": "Experiment 2/codes/analysis/fitting_attention_extended",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 2/codes/analysis/fitting_extended",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 2/codes/analysis/fitting_simple",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 2/codes/analysis/organize behavioral responses",
+          "extension": ".m",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 2/codes/analysis/print results",
+          "extension": ".m",
+          "count": 2
+        },
+        {
+          "folder": "Experiment 2/data/fitting results/attention_extended",
+          "extension": ".mat",
+          "count": 14
+        },
+        {
+          "folder": "Experiment 2/data/fitting results/extended",
+          "extension": ".mat",
+          "count": 10
+        },
+        {
+          "folder": "Experiment 2/data/fitting results/simple",
+          "extension": ".mat",
+          "count": 10
+        },
+        {
+          "folder": "Experiment 2/data/subject_responses",
+          "extension": ".mat",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 2/data/subject_responses/raw responses",
+          "extension": ".mat",
+          "count": 30
+        },
+        {
+          "folder": "Experiment 3/codes/analysis/fitting_attention_extended",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 3/codes/analysis/fitting_extended",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 3/codes/analysis/fitting_simple",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 3/codes/analysis/organize behavioral responses",
+          "extension": ".m",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 3/codes/analysis/print results",
+          "extension": ".m",
+          "count": 2
+        },
+        {
+          "folder": "Experiment 3/data/fitting results/attention_extended",
+          "extension": ".mat",
+          "count": 15
+        },
+        {
+          "folder": "Experiment 3/data/fitting results/extended",
+          "extension": ".mat",
+          "count": 9
+        },
+        {
+          "folder": "Experiment 3/data/fitting results/simple",
+          "extension": ".mat",
+          "count": 9
+        },
+        {
+          "folder": "Experiment 3/data/subject_responses",
+          "extension": ".mat",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 3/data/subject_responses/raw responses",
+          "extension": ".mat",
+          "count": 30
+        },
+        {
+          "folder": "Experiment 4/codes/analysis/fitting",
+          "extension": ".m",
+          "count": 7
+        },
+        {
+          "folder": "Experiment 4/codes/analysis/organize behavioral responses",
+          "extension": ".m",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 4/codes/analysis/print results",
+          "extension": ".m",
+          "count": 2
+        },
+        {
+          "folder": "Experiment 4/data/fitting results",
+          "extension": ".mat",
+          "count": 8
+        },
+        {
+          "folder": "Experiment 4/data/subject_responses",
+          "extension": ".mat",
+          "count": 1
+        },
+        {
+          "folder": "Experiment 4/data/subject_responses/raw responses",
+          "extension": ".mat",
+          "count": 33
+        }
+      ]
+    },
+    "context": {
+      "sources": {
+        "code": {
+          "bytes": 29422,
+          "sha256": "c966c88fe5c0f47a1a81b64c5d857af24f0c5f51f90601b82804ba0cc0380ff0"
+        },
+        "archive": {
+          "bytes": 154120,
+          "sha256": "395211f9099a5b3cc89353bc67054c4a3e7ecefd22073a12eb9e78533029df5c"
+        }
+      },
+      "inventory": {
+        "raw_text_files": 64,
+        "nonraw_text_files": 64
+      },
+      "candidate_parent_groups": 32,
+      "mismatch_hypotheses": [
+        {
+          "condition": "nonword",
+          "kind": "alternate_version_matches",
+          "count": 0
+        },
+        {
+          "condition": "nonword",
+          "kind": "any_other_index",
+          "count": 0
+        },
+        {
+          "condition": "nonword",
+          "kind": "exact",
+          "count": 2989
+        },
+        {
+          "condition": "nonword",
+          "kind": "no_table_match",
+          "count": 95
+        },
+        {
+          "condition": "nonword",
+          "kind": "target_matches_index",
+          "count": 92
+        },
+        {
+          "condition": "nonword",
+          "kind": "unique_other_index",
+          "count": 0
+        },
+        {
+          "condition": "single",
+          "kind": "exact",
+          "count": 676
+        },
+        {
+          "condition": "word",
+          "kind": "alternate_version_matches",
+          "count": 0
+        },
+        {
+          "condition": "word",
+          "kind": "any_other_index",
+          "count": 0
+        },
+        {
+          "condition": "word",
+          "kind": "exact",
+          "count": 2903
+        },
+        {
+          "condition": "word",
+          "kind": "no_table_match",
+          "count": 192
+        },
+        {
+          "condition": "word",
+          "kind": "target_matches_index",
+          "count": 189
+        },
+        {
+          "condition": "word",
+          "kind": "unique_other_index",
+          "count": 0
+        }
+      ],
+      "distinct_mismatch_designs": [
+        {
+          "condition": "nonword",
+          "index": 0,
+          "version": 1,
+          "stimulus": "AXES",
+          "source_expected": "SAEX|SXEA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 1,
+          "version": 0,
+          "stimulus": "BAND",
+          "source_expected": "DANB|DBNA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 2,
+          "version": 0,
+          "stimulus": "BASE",
+          "source_expected": "EASB|EBSA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 3,
+          "version": 1,
+          "stimulus": "BARK",
+          "source_expected": "KARB|KBRA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 4,
+          "version": 1,
+          "stimulus": "BENT",
+          "source_expected": "TBNE|TENB",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 5,
+          "version": 0,
+          "stimulus": "BITE",
+          "source_expected": "EBTI|EITB",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 6,
+          "version": 0,
+          "stimulus": "BOND",
+          "source_expected": "DBNO|DONB",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 7,
+          "version": 1,
+          "stimulus": "BORE",
+          "source_expected": "EBRO|EORB",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 8,
+          "version": 1,
+          "stimulus": "CAME",
+          "source_expected": "EAMC|ECMA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 9,
+          "version": 0,
+          "stimulus": "CAST",
+          "source_expected": "TASC|TCSA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 10,
+          "version": 0,
+          "stimulus": "COLD",
+          "source_expected": "DCLO|DOLC",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 11,
+          "version": 1,
+          "stimulus": "COAT",
+          "source_expected": "TCAO|TOAC",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 12,
+          "version": 1,
+          "stimulus": "DARE",
+          "source_expected": "EARD|EDRA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 13,
+          "version": 0,
+          "stimulus": "DONE",
+          "source_expected": "EDNO|EOND",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 14,
+          "version": 0,
+          "stimulus": "DRUG",
+          "source_expected": "GDUR|GRUD",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 15,
+          "version": 1,
+          "stimulus": "FATE",
+          "source_expected": "EATF|EFTA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 16,
+          "version": 1,
+          "stimulus": "FAIL",
+          "source_expected": "LAIF|LFIA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 17,
+          "version": 0,
+          "stimulus": "FINE",
+          "source_expected": "EFNI|EINF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 18,
+          "version": 0,
+          "stimulus": "FIRM",
+          "source_expected": "MFRI|MIRF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 19,
+          "version": 1,
+          "stimulus": "FLEW",
+          "source_expected": "WFEL|WLEF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 20,
+          "version": 1,
+          "stimulus": "FOAM",
+          "source_expected": "MFAO|MOAF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 21,
+          "version": 0,
+          "stimulus": "FOLK",
+          "source_expected": "KFLO|KOLF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 22,
+          "version": 0,
+          "stimulus": "FOOT",
+          "source_expected": "TFOO|TOOF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 23,
+          "version": 1,
+          "stimulus": "GAME",
+          "source_expected": "EAMG|EGMA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 24,
+          "version": 0,
+          "stimulus": "DGIR",
+          "source_expected": "SJBO|SOBJ",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 24,
+          "version": 1,
+          "stimulus": "DGNR",
+          "source_expected": "SJYO|SOYJ",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 24,
+          "version": 1,
+          "stimulus": "GRND",
+          "source_expected": "SJYO|SOYJ",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 25,
+          "version": 0,
+          "stimulus": "GROW",
+          "source_expected": "WGOR|WROG",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 26,
+          "version": 0,
+          "stimulus": "HAVE",
+          "source_expected": "EAVH|EHVA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 27,
+          "version": 1,
+          "stimulus": "HERD",
+          "source_expected": "DERH|DHRE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 28,
+          "version": 1,
+          "stimulus": "HELP",
+          "source_expected": "PELH|PHLE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 29,
+          "version": 0,
+          "stimulus": "HIDE",
+          "source_expected": "EHDI|EIDH",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 30,
+          "version": 0,
+          "stimulus": "HOME",
+          "source_expected": "EHMO|EOMH",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 31,
+          "version": 1,
+          "stimulus": "HUNT",
+          "source_expected": "THNU|TUNH",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 32,
+          "version": 1,
+          "stimulus": "KNEW",
+          "source_expected": "WKEN|WNEK",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 33,
+          "version": 0,
+          "stimulus": "LATE",
+          "source_expected": "EATL|ELTA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 34,
+          "version": 0,
+          "stimulus": "LAND",
+          "source_expected": "DANL|DLNA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 35,
+          "version": 1,
+          "stimulus": "LENT",
+          "source_expected": "TENL|TLNE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 36,
+          "version": 1,
+          "stimulus": "LINE",
+          "source_expected": "EINL|ELNI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 37,
+          "version": 0,
+          "stimulus": "LOVE",
+          "source_expected": "ELVO|EOVL",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 38,
+          "version": 0,
+          "stimulus": "MADE",
+          "source_expected": "EADM|EMDA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 39,
+          "version": 1,
+          "stimulus": "MELT",
+          "source_expected": "TELM|TMLE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 40,
+          "version": 1,
+          "stimulus": "MILD",
+          "source_expected": "DILM|DMLI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 41,
+          "version": 0,
+          "stimulus": "MINE",
+          "source_expected": "EINM|EMNI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 42,
+          "version": 0,
+          "stimulus": "MIST",
+          "source_expected": "TISM|TMSI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 43,
+          "version": 1,
+          "stimulus": "MOVE",
+          "source_expected": "EMVO|EOVM",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 44,
+          "version": 1,
+          "stimulus": "NEAT",
+          "source_expected": "TEAN|TNAE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 45,
+          "version": 0,
+          "stimulus": "NINE",
+          "source_expected": "EINN|ENNI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 46,
+          "version": 0,
+          "stimulus": "NOTE",
+          "source_expected": "ENTO|EOTN",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 47,
+          "version": 1,
+          "stimulus": "PALE",
+          "source_expected": "EALP|EPLA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 48,
+          "version": 1,
+          "stimulus": "PAST",
+          "source_expected": "TASP|TPSA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 49,
+          "version": 0,
+          "stimulus": "PIPE",
+          "source_expected": "EIPP|EPPI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 50,
+          "version": 0,
+          "stimulus": "POST",
+          "source_expected": "TOSP|TPSO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 51,
+          "version": 1,
+          "stimulus": "POSE",
+          "source_expected": "EOSP|EPSO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 52,
+          "version": 1,
+          "stimulus": "RACE",
+          "source_expected": "EACR|ERCA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 53,
+          "version": 0,
+          "stimulus": "REST",
+          "source_expected": "TESR|TRSE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 54,
+          "version": 0,
+          "stimulus": "RISE",
+          "source_expected": "EISR|ERSI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 55,
+          "version": 1,
+          "stimulus": "ROSE",
+          "source_expected": "EOSR|ERSO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 56,
+          "version": 1,
+          "stimulus": "SAVE",
+          "source_expected": "EAVS|ESVA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 57,
+          "version": 0,
+          "stimulus": "SEND",
+          "source_expected": "DENS|DSNE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 58,
+          "version": 0,
+          "stimulus": "SHOT",
+          "source_expected": "THOS|TSOH",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 59,
+          "version": 1,
+          "stimulus": "SITE",
+          "source_expected": "EITS|ESTI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 60,
+          "version": 1,
+          "stimulus": "SOLE",
+          "source_expected": "EOLS|ESLO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 61,
+          "version": 0,
+          "stimulus": "TAKE",
+          "source_expected": "EAKT|ETKA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 63,
+          "version": 1,
+          "stimulus": "TIDE",
+          "source_expected": "EIDT|ETDI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 64,
+          "version": 1,
+          "stimulus": "TORE",
+          "source_expected": "EORT|ETRO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 65,
+          "version": 0,
+          "stimulus": "VICE",
+          "source_expected": "EICV|EVCI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 66,
+          "version": 0,
+          "stimulus": "WAVE",
+          "source_expected": "EAVW|EWVA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 67,
+          "version": 1,
+          "stimulus": "WAIT",
+          "source_expected": "TAIW|TWIA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 68,
+          "version": 1,
+          "stimulus": "WEST",
+          "source_expected": "TESW|TWSE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 69,
+          "version": 0,
+          "stimulus": "WIDE",
+          "source_expected": "EIDW|EWDI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 70,
+          "version": 0,
+          "stimulus": "WORE",
+          "source_expected": "EORW|EWRO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 71,
+          "version": 1,
+          "stimulus": "AIMS",
+          "source_expected": "SAMI|SIMA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 72,
+          "version": 1,
+          "stimulus": "ARTS",
+          "source_expected": "SATR|SRTA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 73,
+          "version": 0,
+          "stimulus": "BARS",
+          "source_expected": "SARB|SBRA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 74,
+          "version": 0,
+          "stimulus": "BEDS",
+          "source_expected": "SBDE|SEDB",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 75,
+          "version": 1,
+          "stimulus": "CATS",
+          "source_expected": "SATC|SCTA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 76,
+          "version": 1,
+          "stimulus": "CUPS",
+          "source_expected": "SCPU|SUPC",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 77,
+          "version": 0,
+          "stimulus": "DOGS",
+          "source_expected": "SDGO|SOGD",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 78,
+          "version": 0,
+          "stimulus": "FANS",
+          "source_expected": "SANF|SFNA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 79,
+          "version": 1,
+          "stimulus": "FITS",
+          "source_expected": "SFTI|SITF",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 80,
+          "version": 1,
+          "stimulus": "GUYS",
+          "source_expected": "SGYU|SUYG",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 81,
+          "version": 0,
+          "stimulus": "HITS",
+          "source_expected": "SHTI|SITH",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 82,
+          "version": 0,
+          "stimulus": "LAWS",
+          "source_expected": "SAWL|SLWA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 83,
+          "version": 1,
+          "stimulus": "LETS",
+          "source_expected": "SETL|SLTE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 84,
+          "version": 1,
+          "stimulus": "LIPS",
+          "source_expected": "SIPL|SLPI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 85,
+          "version": 0,
+          "stimulus": "LOTS",
+          "source_expected": "SLTO|SOTL",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 86,
+          "version": 0,
+          "stimulus": "NEWS",
+          "source_expected": "SEWN|SNWE",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 87,
+          "version": 1,
+          "stimulus": "NUNS",
+          "source_expected": "SNNU|SUNN",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 88,
+          "version": 1,
+          "stimulus": "PINS",
+          "source_expected": "SINP|SPNI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 89,
+          "version": 0,
+          "stimulus": "RAYS",
+          "source_expected": "SAYR|SRYA",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 90,
+          "version": 0,
+          "stimulus": "ROWS",
+          "source_expected": "SOWR|SRWO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 93,
+          "version": 0,
+          "stimulus": "TIES",
+          "source_expected": "SIET|STEI",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 94,
+          "version": 0,
+          "stimulus": "TONS",
+          "source_expected": "SONT|STNO",
+          "count": 1
+        },
+        {
+          "condition": "nonword",
+          "index": 95,
+          "version": 1,
+          "stimulus": "WARS",
+          "source_expected": "SARW|SWRA",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 0,
+          "version": 0,
+          "stimulus": "SAIX",
+          "source_expected": "AXIS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 0,
+          "version": 1,
+          "stimulus": "SAEX",
+          "source_expected": "AXES",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 1,
+          "version": 0,
+          "stimulus": "DBNA",
+          "source_expected": "BAND",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 2,
+          "version": 0,
+          "stimulus": "EBSA",
+          "source_expected": "BASE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 2,
+          "version": 1,
+          "stimulus": "EBRA",
+          "source_expected": "BARE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 3,
+          "version": 1,
+          "stimulus": "KBRA",
+          "source_expected": "BARK",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 4,
+          "version": 0,
+          "stimulus": "TBAE",
+          "source_expected": "BEAT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 4,
+          "version": 1,
+          "stimulus": "TBNE",
+          "source_expected": "BENT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 5,
+          "version": 0,
+          "stimulus": "EBTI",
+          "source_expected": "BITE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 6,
+          "version": 0,
+          "stimulus": "DBNO",
+          "source_expected": "BOND",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 6,
+          "version": 1,
+          "stimulus": "DBLO",
+          "source_expected": "BOLD",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 7,
+          "version": 1,
+          "stimulus": "EBRO",
+          "source_expected": "BORE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 8,
+          "version": 0,
+          "stimulus": "ECSA",
+          "source_expected": "CASE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 8,
+          "version": 1,
+          "stimulus": "ECMA",
+          "source_expected": "CAME",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 9,
+          "version": 0,
+          "stimulus": "TCSA",
+          "source_expected": "CAST",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 10,
+          "version": 0,
+          "stimulus": "DCLO",
+          "source_expected": "COLD",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 10,
+          "version": 1,
+          "stimulus": "DCRO",
+          "source_expected": "CORD",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 11,
+          "version": 1,
+          "stimulus": "TCAO",
+          "source_expected": "COAT",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 12,
+          "version": 0,
+          "stimulus": "EDTA",
+          "source_expected": "DATE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 12,
+          "version": 1,
+          "stimulus": "EDRA",
+          "source_expected": "DARE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 13,
+          "version": 0,
+          "stimulus": "EDNO",
+          "source_expected": "DONE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 14,
+          "version": 0,
+          "stimulus": "GDUR",
+          "source_expected": "DRUG",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 14,
+          "version": 1,
+          "stimulus": "GDAR",
+          "source_expected": "DRAG",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 15,
+          "version": 1,
+          "stimulus": "EFTA",
+          "source_expected": "FATE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 16,
+          "version": 0,
+          "stimulus": "LFLA",
+          "source_expected": "FALL",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 16,
+          "version": 1,
+          "stimulus": "LFIA",
+          "source_expected": "FAIL",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 17,
+          "version": 0,
+          "stimulus": "EFNI",
+          "source_expected": "FINE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 18,
+          "version": 0,
+          "stimulus": "MFRI",
+          "source_expected": "FIRM",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 18,
+          "version": 1,
+          "stimulus": "MFLI",
+          "source_expected": "FILM",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 19,
+          "version": 1,
+          "stimulus": "WFEL",
+          "source_expected": "FLEW",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 20,
+          "version": 0,
+          "stimulus": "MFRO",
+          "source_expected": "FORM",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 20,
+          "version": 1,
+          "stimulus": "MFAO",
+          "source_expected": "FOAM",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 21,
+          "version": 0,
+          "stimulus": "KFLO",
+          "source_expected": "FOLK",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 22,
+          "version": 0,
+          "stimulus": "TFOO",
+          "source_expected": "FOOT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 22,
+          "version": 1,
+          "stimulus": "TFRO",
+          "source_expected": "FORT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 23,
+          "version": 1,
+          "stimulus": "EGMA",
+          "source_expected": "GAME",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 24,
+          "version": 0,
+          "stimulus": "DGIR",
+          "source_expected": "JOBS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 24,
+          "version": 1,
+          "stimulus": "DGNR",
+          "source_expected": "JOYS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 24,
+          "version": 1,
+          "stimulus": "GRND",
+          "source_expected": "JOYS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 25,
+          "version": 0,
+          "stimulus": "WGOR",
+          "source_expected": "GROW",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 26,
+          "version": 0,
+          "stimulus": "EHVA",
+          "source_expected": "HAVE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 26,
+          "version": 1,
+          "stimulus": "EHTA",
+          "source_expected": "HATE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 27,
+          "version": 1,
+          "stimulus": "DHRE",
+          "source_expected": "HERD",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 28,
+          "version": 0,
+          "stimulus": "PHAE",
+          "source_expected": "HEAP",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 28,
+          "version": 1,
+          "stimulus": "PHLE",
+          "source_expected": "HELP",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 29,
+          "version": 0,
+          "stimulus": "EHDI",
+          "source_expected": "HIDE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 30,
+          "version": 0,
+          "stimulus": "EHMO",
+          "source_expected": "HOME",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 30,
+          "version": 1,
+          "stimulus": "EHPO",
+          "source_expected": "HOPE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 31,
+          "version": 1,
+          "stimulus": "THNU",
+          "source_expected": "HUNT",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 32,
+          "version": 0,
+          "stimulus": "WKON",
+          "source_expected": "KNOW",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 32,
+          "version": 1,
+          "stimulus": "WKEN",
+          "source_expected": "KNEW",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 33,
+          "version": 0,
+          "stimulus": "ELTA",
+          "source_expected": "LATE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 34,
+          "version": 0,
+          "stimulus": "DLNA",
+          "source_expected": "LAND",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 34,
+          "version": 1,
+          "stimulus": "DLIA",
+          "source_expected": "LAID",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 35,
+          "version": 1,
+          "stimulus": "TLNE",
+          "source_expected": "LENT",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 36,
+          "version": 0,
+          "stimulus": "ELFI",
+          "source_expected": "LIFE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 36,
+          "version": 1,
+          "stimulus": "ELNI",
+          "source_expected": "LINE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 37,
+          "version": 0,
+          "stimulus": "ELVO",
+          "source_expected": "LOVE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 38,
+          "version": 0,
+          "stimulus": "EMDA",
+          "source_expected": "MADE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 38,
+          "version": 1,
+          "stimulus": "EMKA",
+          "source_expected": "MAKE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 39,
+          "version": 1,
+          "stimulus": "TMLE",
+          "source_expected": "MELT",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 40,
+          "version": 0,
+          "stimulus": "DMNI",
+          "source_expected": "MIND",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 40,
+          "version": 1,
+          "stimulus": "DMLI",
+          "source_expected": "MILD",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 41,
+          "version": 0,
+          "stimulus": "EMNI",
+          "source_expected": "MINE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 42,
+          "version": 0,
+          "stimulus": "TMSI",
+          "source_expected": "MIST",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 42,
+          "version": 1,
+          "stimulus": "TMNI",
+          "source_expected": "MINT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 43,
+          "version": 1,
+          "stimulus": "EMVO",
+          "source_expected": "MOVE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 44,
+          "version": 0,
+          "stimulus": "TNSE",
+          "source_expected": "NEST",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 44,
+          "version": 1,
+          "stimulus": "TNAE",
+          "source_expected": "NEAT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 45,
+          "version": 0,
+          "stimulus": "ENNI",
+          "source_expected": "NINE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 46,
+          "version": 0,
+          "stimulus": "ENTO",
+          "source_expected": "NOTE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 46,
+          "version": 1,
+          "stimulus": "ENSO",
+          "source_expected": "NOSE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 47,
+          "version": 1,
+          "stimulus": "EPLA",
+          "source_expected": "PALE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 48,
+          "version": 0,
+          "stimulus": "TPRA",
+          "source_expected": "PART",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 48,
+          "version": 1,
+          "stimulus": "TPSA",
+          "source_expected": "PAST",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 49,
+          "version": 0,
+          "stimulus": "EPPI",
+          "source_expected": "PIPE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 50,
+          "version": 0,
+          "stimulus": "TPSO",
+          "source_expected": "POST",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 50,
+          "version": 1,
+          "stimulus": "TPRO",
+          "source_expected": "PORT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 51,
+          "version": 1,
+          "stimulus": "EPSO",
+          "source_expected": "POSE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 52,
+          "version": 0,
+          "stimulus": "ERTA",
+          "source_expected": "RATE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 52,
+          "version": 1,
+          "stimulus": "ERCA",
+          "source_expected": "RACE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 53,
+          "version": 0,
+          "stimulus": "TRSE",
+          "source_expected": "REST",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 54,
+          "version": 0,
+          "stimulus": "ERSI",
+          "source_expected": "RISE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 54,
+          "version": 1,
+          "stimulus": "ERCI",
+          "source_expected": "RICE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 55,
+          "version": 1,
+          "stimulus": "ERSO",
+          "source_expected": "ROSE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 56,
+          "version": 0,
+          "stimulus": "ESMA",
+          "source_expected": "SAME",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 56,
+          "version": 1,
+          "stimulus": "ESVA",
+          "source_expected": "SAVE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 57,
+          "version": 0,
+          "stimulus": "DSNE",
+          "source_expected": "SEND",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 58,
+          "version": 0,
+          "stimulus": "TSOH",
+          "source_expected": "SHOT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 58,
+          "version": 1,
+          "stimulus": "TSUH",
+          "source_expected": "SHUT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 59,
+          "version": 1,
+          "stimulus": "ESTI",
+          "source_expected": "SITE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 60,
+          "version": 0,
+          "stimulus": "ESMO",
+          "source_expected": "SOME",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 60,
+          "version": 1,
+          "stimulus": "ESLO",
+          "source_expected": "SOLE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 61,
+          "version": 0,
+          "stimulus": "ETKA",
+          "source_expected": "TAKE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 62,
+          "version": 0,
+          "stimulus": "TTSE",
+          "source_expected": "TEST",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 62,
+          "version": 1,
+          "stimulus": "TTNE",
+          "source_expected": "TENT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 63,
+          "version": 1,
+          "stimulus": "ETDI",
+          "source_expected": "TIDE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 64,
+          "version": 0,
+          "stimulus": "ETNO",
+          "source_expected": "TONE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 64,
+          "version": 1,
+          "stimulus": "ETRO",
+          "source_expected": "TORE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 65,
+          "version": 0,
+          "stimulus": "EVCI",
+          "source_expected": "VICE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 66,
+          "version": 0,
+          "stimulus": "EWVA",
+          "source_expected": "WAVE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 66,
+          "version": 1,
+          "stimulus": "EWKA",
+          "source_expected": "WAKE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 67,
+          "version": 1,
+          "stimulus": "TWIA",
+          "source_expected": "WAIT",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 68,
+          "version": 0,
+          "stimulus": "TWNE",
+          "source_expected": "WENT",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 68,
+          "version": 1,
+          "stimulus": "TWSE",
+          "source_expected": "WEST",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 69,
+          "version": 0,
+          "stimulus": "EWDI",
+          "source_expected": "WIDE",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 70,
+          "version": 0,
+          "stimulus": "EWRO",
+          "source_expected": "WORE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 70,
+          "version": 1,
+          "stimulus": "EWKO",
+          "source_expected": "WOKE",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 71,
+          "version": 1,
+          "stimulus": "SAMI",
+          "source_expected": "AIMS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 72,
+          "version": 0,
+          "stimulus": "SAMR",
+          "source_expected": "ARMS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 72,
+          "version": 1,
+          "stimulus": "SATR",
+          "source_expected": "ARTS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 73,
+          "version": 0,
+          "stimulus": "SBRA",
+          "source_expected": "BARS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 74,
+          "version": 0,
+          "stimulus": "SBDE",
+          "source_expected": "BEDS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 74,
+          "version": 1,
+          "stimulus": "SBEE",
+          "source_expected": "BEES",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 75,
+          "version": 1,
+          "stimulus": "SCTA",
+          "source_expected": "CATS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 76,
+          "version": 0,
+          "stimulus": "SCTU",
+          "source_expected": "CUTS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 76,
+          "version": 1,
+          "stimulus": "SCPU",
+          "source_expected": "CUPS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 77,
+          "version": 0,
+          "stimulus": "SDGO",
+          "source_expected": "DOGS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 78,
+          "version": 0,
+          "stimulus": "SFNA",
+          "source_expected": "FANS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 78,
+          "version": 1,
+          "stimulus": "SFTA",
+          "source_expected": "FATS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 79,
+          "version": 1,
+          "stimulus": "SFTI",
+          "source_expected": "FITS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 80,
+          "version": 0,
+          "stimulus": "SGNU",
+          "source_expected": "GUNS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 80,
+          "version": 1,
+          "stimulus": "SGYU",
+          "source_expected": "GUYS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 81,
+          "version": 0,
+          "stimulus": "SHTI",
+          "source_expected": "HITS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 82,
+          "version": 0,
+          "stimulus": "SLWA",
+          "source_expected": "LAWS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 82,
+          "version": 1,
+          "stimulus": "SLYA",
+          "source_expected": "LAYS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 83,
+          "version": 1,
+          "stimulus": "SLTE",
+          "source_expected": "LETS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 84,
+          "version": 0,
+          "stimulus": "SLEI",
+          "source_expected": "LIES",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 84,
+          "version": 1,
+          "stimulus": "SLPI",
+          "source_expected": "LIPS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 85,
+          "version": 0,
+          "stimulus": "SLTO",
+          "source_expected": "LOTS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 86,
+          "version": 0,
+          "stimulus": "SNWE",
+          "source_expected": "NEWS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 86,
+          "version": 1,
+          "stimulus": "SNTE",
+          "source_expected": "NETS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 87,
+          "version": 1,
+          "stimulus": "SNNU",
+          "source_expected": "NUNS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 88,
+          "version": 0,
+          "stimulus": "SPGI",
+          "source_expected": "PIGS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 88,
+          "version": 1,
+          "stimulus": "SPNI",
+          "source_expected": "PINS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 89,
+          "version": 0,
+          "stimulus": "SRYA",
+          "source_expected": "RAYS",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 90,
+          "version": 0,
+          "stimulus": "SRWO",
+          "source_expected": "ROWS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 90,
+          "version": 1,
+          "stimulus": "SRDO",
+          "source_expected": "RODS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 91,
+          "version": 1,
+          "stimulus": "SSEE",
+          "source_expected": "SEES",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 92,
+          "version": 0,
+          "stimulus": "SSNI",
+          "source_expected": "SINS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 92,
+          "version": 1,
+          "stimulus": "SSTI",
+          "source_expected": "SITS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 93,
+          "version": 0,
+          "stimulus": "STEI",
+          "source_expected": "TIES",
+          "count": 2
+        },
+        {
+          "condition": "word",
+          "index": 94,
+          "version": 0,
+          "stimulus": "STNO",
+          "source_expected": "TONS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 94,
+          "version": 1,
+          "stimulus": "STYO",
+          "source_expected": "TOYS",
+          "count": 1
+        },
+        {
+          "condition": "word",
+          "index": 95,
+          "version": 1,
+          "stimulus": "SWRA",
+          "source_expected": "WARS",
+          "count": 2
+        }
+      ],
+      "block_count_histogram": [
+        {
+          "condition": "nonword",
+          "rows": 86,
+          "blocks": 1
+        },
+        {
+          "condition": "nonword",
+          "rows": 88,
+          "blocks": 1
+        },
+        {
+          "condition": "nonword",
+          "rows": 89,
+          "blocks": 1
+        },
+        {
+          "condition": "nonword",
+          "rows": 90,
+          "blocks": 1
+        },
+        {
+          "condition": "nonword",
+          "rows": 91,
+          "blocks": 4
+        },
+        {
+          "condition": "nonword",
+          "rows": 92,
+          "blocks": 5
+        },
+        {
+          "condition": "nonword",
+          "rows": 94,
+          "blocks": 3
+        },
+        {
+          "condition": "nonword",
+          "rows": 95,
+          "blocks": 7
+        },
+        {
+          "condition": "nonword",
+          "rows": 96,
+          "blocks": 10
+        },
+        {
+          "condition": "single",
+          "rows": 21,
+          "blocks": 1
+        },
+        {
+          "condition": "single",
+          "rows": 22,
+          "blocks": 3
+        },
+        {
+          "condition": "single",
+          "rows": 23,
+          "blocks": 11
+        },
+        {
+          "condition": "single",
+          "rows": 24,
+          "blocks": 14
+        },
+        {
+          "condition": "word",
+          "rows": 86,
+          "blocks": 1
+        },
+        {
+          "condition": "word",
+          "rows": 89,
+          "blocks": 1
+        },
+        {
+          "condition": "word",
+          "rows": 91,
+          "blocks": 6
+        },
+        {
+          "condition": "word",
+          "rows": 92,
+          "blocks": 1
+        },
+        {
+          "condition": "word",
+          "rows": 93,
+          "blocks": 4
+        },
+        {
+          "condition": "word",
+          "rows": 94,
+          "blocks": 3
+        },
+        {
+          "condition": "word",
+          "rows": 95,
+          "blocks": 4
+        },
+        {
+          "condition": "word",
+          "rows": 96,
+          "blocks": 13
+        }
+      ],
+      "duplicate_session_design_only": [
+        {
+          "condition": "nonword",
+          "block_lengths": [
+            92,
+            92
+          ],
+          "same_design_as_set": true,
+          "same_design_in_order": true,
+          "pair_overlap": 92
+        },
+        {
+          "condition": "word",
+          "block_lengths": [
+            93,
+            93
+          ],
+          "same_design_as_set": true,
+          "same_design_in_order": true,
+          "pair_overlap": 93
+        }
+      ],
+      "display_setting_histogram": {
+        "Font Courier, font size 85, vertical shift of letters -14": 95,
+        "Letter lum 0, background 255, marker bars No": 95,
+        "Nonword format 4-1-3-2, background 255": 95,
+        "Pretest delay 1500, test duration  200, response delay  300": 95,
+        "This session is for NonWord trials only": 33,
+        "This session is for Word trials only": 33,
+        "This session is for Single Letter trials only": 29
+      },
+      "participant_response_values_interpreted": false,
+      "fit_admitted": false
+    }
+  }
+}
