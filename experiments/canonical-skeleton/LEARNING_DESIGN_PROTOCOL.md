@@ -1,0 +1,7 @@
+# Source-only learning-design certification
+
+Schema archive 5ffd0c128caa0b0c3d0d4a492ba9d857291d9798 and prior metadata b86736bd087f15186aebc8c49d06546791a93057. Reuse exactly these eight raw-role Mooney CSVs and Frank workbook, verify hashes. No new large archive, outcome or demographic fields, direct participant identifiers, model execution or protected files. Project only study-local pseudonymous subject/group, designmatrix_ID, trial_number, run, condition, filename and image. Report aggregate counts and overlap of design keys only; neither pseudonyms nor participant responses exported. Do not infer reader independence or duplicate outcomes from overlapping design keys. Confirm literal filename and paired concept linkage against pinned upstream tree; require one pre, gray and post condition and numerical run/trial ordering for triplet certification. The Git image metadata is not proof of deployed stimulus pixel identity. No imputation for missing or repeated presentations; published attempted opportunities still require independent schedule certification.
+
+Frank: inspect leading 20 row cell types and exact predefined schema tokens only; no numeric values or arbitrary text exported. Shared-string table resolved only for schema-token comparisons. Original rendering and trial linkage still unresolved.
+
+Run alongside HOBJ/feedback public metadata audit under one fresh guarded request. No participant choice analysis; no prescore or admission claim.

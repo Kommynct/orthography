@@ -22,4 +22,4 @@
 
 ## Next decision
 
-Run bounded Frank/THINGS-Mooney schema follow-up, then HOBJ metadata inventory if useful. Investigate local structural representations and learning dynamics only on new source families. No synthesis, protected outcomes, or acceptance changes.
+Frank/THINGS-Mooney schema audit complete (49016163375, source blob 5ffd0c128caa0b0c3d0d4a492ba9d857291d9798); eight identical Mooney trial CSV headers, Frank worksheet nonstandard header. Run bounded design projection and public HOBJ/orientation-feedback metadata inventory under a single fresh request. No direct participant IDs or response values in design output. Investigate local structural representations and learning dynamics only on new source families. No synthesis, protected outcomes, or acceptance changes.
