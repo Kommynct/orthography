@@ -111,11 +111,49 @@ def chronology(rows):
         result[:,~train]=total
     return result
 
+def reader_partitions(elig):
+    """Hash-rank within experiment and assigned transfer, never outcomes."""
+    exp=int(elig[0,0])
+    groups=np.unique(elig[:,2])
+    strata={7:[],8:[]}
+    membership=[]
+    for r,key in enumerate(groups):
+        phases=np.unique(elig[(elig[:,2]==key)&np.isin(elig[:,3],[7,8]),3])
+        require(len(phases)==1,"one transfer phase per reader")
+        phase=int(phases[0])
+        strata[phase].append(r)
+        membership.append({"reader":r,"anonymous_group":int(key),"transfer_phase":phase})
+    original=held_groups(exp,list(range(len(groups))))
+    # Six held readers total; nearest proportional allocation with one held
+    # and one development reader in each stratum. Ties prefer fewer phase7.
+    total=len(original)
+    require(total==6,"six held readers")
+    n7,n8=len(strata[7]),len(strata[8])
+    feasible=[k for k in range(1,n7) if 1<=total-k<n8]
+    require(bool(feasible),"stratified allocation support")
+    k=min(feasible,key=lambda k:(abs(k*(n7+n8)-total*n7),k))
+    # Same seed and compact reader key as the original; filter the original
+    # hash ranking by phase, not by any response or performance.
+    import hashlib
+    from karami_design import SEED
+    rank=lambda r:hashlib.sha256(f"{SEED}|{exp}|{r}".encode()).hexdigest()
+    held=set(sorted(strata[7],key=rank)[:k]+sorted(strata[8],key=rank)[:total-k])
+    for row in membership:
+        row["original_held"]=row["reader"] in original
+        row["held"]=row["reader"] in held
+    return held,{"experiment":exp,"rule":"proportional constrained hash ranking by transfer phase",
+                 "held_groups":sorted(held),"original_held_groups":sorted(original),
+                 "reader_membership":membership,
+                 "transfer_reader_counts":{str(p):{
+                     "original":[sum(r not in original for r in strata[p]),sum(r in original for r in strata[p])],
+                     "stratified":[sum(r not in held for r in strata[p]),sum(r in held for r in strata[p])]}
+                     for p in (7,8)}}
+
 def certify(elig,coords):
     exp=int(elig[0,0])
     require(np.array_equal(elig[:,6],source_code(elig[:,5],coords)),"actual target parity")
     groups=np.unique(elig[:,2])
-    held=held_groups(exp,list(range(len(groups))))
+    held,partition=reader_partitions(elig)
     all_rows=[]
     scenario_rows=[]
     uncertain_readers=0
@@ -134,7 +172,7 @@ def certify(elig,coords):
     counts={str(k):[int(np.sum((a[:,3]==k)&(a[:,8]==h))) for h in (0,1)] for k in (5,6,7,8)}
     require(all(min(v)>0 for v in counts.values()),"partition phase support")
     return a,scenarios,{"experiment":exp,"uncertain_schedule_readers":uncertain_readers,"eligible_readers":len(groups),"held_readers":len(held),
-              "held_groups":sorted(held),"eligible_rows":len(a),"phase_reader_partition_counts":counts,
+              "held_groups":sorted(held),"partition":partition,"eligible_rows":len(a),"phase_reader_partition_counts":counts,
               "readers_missing_phase":{str(k):int(sum(not np.any((a[:,2]==r)&(a[:,3]==k)) for r in range(len(groups)))) for k in (5,6,7,8)},
               "training_rows_per_reader_range":[int(min(np.sum((a[:,2]==r)&(a[:,3]==6)) for r in range(len(groups)))),
                   int(max(np.sum((a[:,2]==r)&(a[:,3]==6)) for r in range(len(groups))))]}
@@ -156,6 +194,9 @@ def inspect(dest):
             selected.append(eligible)
             report["diagnostics"].append(info)
         report["stage"]="certification"
+        # Record both partitions before the original phase-support gate.
+        report["partitions"]=[reader_partitions(eligible)[1] for eligible in selected]
+        report["failed_original_partition_run"]=49107762322
         report["experiments"]=[]
         arrays=[]
         prior_scenarios=[]
@@ -181,7 +222,7 @@ def inspect(dest):
                 "raw row and phase parity","frozen cohort counts","actual target parity","training and test support",
                 "phase day parity","phase block parity","chronological training days","day1-4 before test",
                 "test and training before transfer","day5 after early training","day5 not interleaved with test",
-                "partition phase support","phase support","one transfer phase per reader","source phase grouping","scenario parity","scenario coverage"} else None})
+                "partition phase support","phase support","one transfer phase per reader","source phase grouping","scenario parity","scenario coverage","six held readers","stratified allocation support"} else None})
     (dest/"source.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":

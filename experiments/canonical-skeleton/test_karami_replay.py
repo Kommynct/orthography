@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from karami_replay import load_prior, source_code, chronology, phase_runs, diagnostic, certify
+from karami_replay import load_prior, source_code, chronology, phase_runs, diagnostic, certify, reader_partitions
 from karami_design import geometry
 
 class Replay(unittest.TestCase):
@@ -51,3 +51,38 @@ class Replay(unittest.TestCase):
             self.assertTrue(np.all(sc[:,a[:,3]==6]==sc[0,a[:,3]==6]))
             self.assertTrue(np.any(sc[0]!=sc[2]))
             self.assertEqual(meta["held_readers"],6)
+
+    def test_stratified_partition_archive(self):
+        d,grid=load_prior()
+        coords=geometry(grid)
+        failed_original=False
+        from karami_design import held_groups
+        for exp,n in ((1,19),(2,18)):
+            raw,_=diagnostic(d[d[:,0]==exp],coords)
+            held,p=reader_partitions(raw)
+            self.assertEqual(len(held),6)
+            self.assertEqual(p["original_held_groups"],sorted(held_groups(exp,list(range(n)))))
+            self.assertEqual(len(p["reader_membership"]),n)
+            self.assertEqual(sorted(r["reader"] for r in p["reader_membership"]),list(range(n)))
+            self.assertEqual({r["reader"] for r in p["reader_membership"] if r["held"]},held)
+            for phase in ("7","8"):
+                counts=p["transfer_reader_counts"][phase]
+                self.assertEqual(counts["stratified"][1],3)
+                self.assertGreater(counts["stratified"][0],0)
+                failed_original |= min(counts["original"])==0
+            # Row order cannot change the reader/transfer-based partition.
+            self.assertEqual(reader_partitions(raw[::-1]),(held,p))
+            a,_,meta=certify(raw,coords)
+            self.assertEqual(meta["partition"],p)
+            for row in p["reader_membership"]:
+                self.assertTrue(np.all(a[a[:,2]==row["reader"],8]==int(row["held"])))
+        self.assertTrue(failed_original)
+
+    def test_partition_rejects_impossible_support(self):
+        a=np.zeros((18,9),dtype=np.int64)
+        a[:,0]=1
+        a[:,2]=np.arange(18)
+        a[:,3]=7
+        a[-1,3]=8
+        with self.assertRaisesRegex(ValueError,"stratified allocation support"):
+            reader_partitions(a)
