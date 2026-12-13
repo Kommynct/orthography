@@ -1,0 +1,85 @@
+{
+  "status": "HEADER_SCHEMA_ONLY",
+  "prescore_blob": "b5135e05e258b8d597d0d2ec17d6e733e21a8084",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "response_semantics_certified": false,
+  "offer_set_semantics_certified": false,
+  "reader_eligibility_verified": false,
+  "published_key_sets": [
+    [
+      "q",
+      "y",
+      "p"
+    ],
+    [
+      "a",
+      "g",
+      "l"
+    ]
+  ],
+  "published_training_eligibility_fraction": 0.34,
+  "aggregate_schemas": [
+    {
+      "id": "65sv6",
+      "sha256": "34b8b5889f82219522df5a7d353320bf49a5a5e8955d932559700dcb453ee8ca",
+      "first_record_terminator": "CR",
+      "first_record_bytes": 55,
+      "delimiter": "','",
+      "columns": 6,
+      "masked_header": [
+        "subject",
+        "studied",
+        "schedule",
+        "cat_structure",
+        "mean_acc",
+        "mean_rt"
+      ],
+      "recognized_fields": 6,
+      "data_rows_interpreted": 0
+    },
+    {
+      "id": "yqv33",
+      "sha256": "a2bdc840a175248caecae22d0135470848d8c159aa582645225f3b55d1b87f86",
+      "first_record_terminator": "LF",
+      "first_record_bytes": 65,
+      "delimiter": "','",
+      "columns": 6,
+      "masked_header": [
+        "subject",
+        "block",
+        "schedule",
+        "cat_structure",
+        "mean_acc",
+        "mean_rt"
+      ],
+      "recognized_fields": 6,
+      "data_rows_interpreted": 0
+    }
+  ],
+  "aggregate_errors": [],
+  "dat_errors": [],
+  "dat_header_diagnostics": {
+    "verified_files": 77,
+    "masked_schema_signatures": [
+      {
+        "lines": [
+          "? ? subject # in condition #",
+          "first ? ? ? in groups # , # and # . second are # , # and #",
+          "? ? in ? group",
+          "? ? = # . #"
+        ],
+        "files": 77
+      }
+    ],
+    "pretrial_nonblank_record_histogram": {
+      "6": 77
+    },
+    "explicit_subject_condition_headers": 77,
+    "distinct_structure_subject_tokens": 77,
+    "distinct_subject_tokens_without_structure": 44,
+    "subject_tokens_exported": false,
+    "selected_response_fields_interpreted": 0
+  }
+}
