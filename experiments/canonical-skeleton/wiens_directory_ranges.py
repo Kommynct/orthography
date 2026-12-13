@@ -39,12 +39,16 @@ def allowed(url):
 
 
 class RangeReader:
-    def __init__(self, file_id, size, opener=None):
+    def __init__(self, file_id, size, opener=None, *, max_requests=4,
+                 byte_budget=MAX_DIR + 98, expected_etag_sha256=None):
         require(file_id in ALLOWED_IDS and type(size) is int and size >= EOCD.size, "archive ID and size")
         self.url = "https://api.figshare.com/v2/file/download/" + str(file_id)
         self.size = size
         self.opener = opener or urllib.request.build_opener(NoRedirect)
         self.etag = None
+        self.max_requests = max_requests
+        self.byte_budget = byte_budget
+        self.expected_etag_sha256 = expected_etag_sha256
         self.requests = []
         self.bytes_requested = 0
         self.bytes_read = 0
@@ -52,7 +56,7 @@ class RangeReader:
     def __call__(self, offset, length):
         require(type(offset) is int and type(length) is int and 0 <= offset
                 and 0 < length <= MAX_DIR and offset + length <= self.size, "range bound")
-        require(len(self.requests) < 4 and self.bytes_requested + length <= MAX_DIR + 98, "transfer budget")
+        require(len(self.requests) < self.max_requests and self.bytes_requested + length <= self.byte_budget, "transfer budget")
         end = offset + length - 1
         headers = {"Range": f"bytes={offset}-{end}", "Accept-Encoding": "identity",
                    "User-Agent": "orthography-public-directory-audit/1"}
@@ -78,6 +82,9 @@ class RangeReader:
                     require(isinstance(etag, str) and re.fullmatch(r'"[^"\r\n]{1,200}"', etag) is not None,
                             "strong ETag absent")
                     require(self.etag is None or self.etag == etag, "archive ETag changed")
+                    require(self.expected_etag_sha256 is None or
+                            hashlib.sha256(etag.encode()).hexdigest() == self.expected_etag_sha256,
+                            "archive ETag pin")
                     self.etag = etag
                     self.url = response.geturl()
                     raw = response.read(length + 1)
@@ -165,7 +172,7 @@ def roles(name):
     return ext, sorted(tags)
 
 
-def parse_directory(read, size):
+def parse_directory(read, size, visit=None):
     start, length, count, zip64 = directory_location(read, size)
     raw = read(start, length)
     require(len(raw) == length, "directory length")
@@ -193,14 +200,17 @@ def parse_directory(read, size):
         ext, tags = roles(name)
         extensions[ext] += 1
         role_counts.update(tags)
+        record = {"path_sha256": ident, "extension": ext, "role_hints": tags,
+                  "local_header_offset": offset, "compressed_size": compressed,
+                  "uncompressed_size": unpacked, "crc32": f"{crc:08x}",
+                  "compression_method": method, "flags": flags}
+        if visit is not None:
+            visit(name, record)
         if not ({"code_extension", "table_or_log_extension", "behavior_or_task_path_hint"} & set(tags)):
             continue
         candidate_count += 1
         if len(candidates) < MAX_CANDIDATES:
-            candidates.append({"path_sha256": ident, "extension": ext, "role_hints": tags,
-                               "local_header_offset": offset, "compressed_size": compressed,
-                               "uncompressed_size": unpacked, "crc32": f"{crc:08x}",
-                               "compression_method": method, "flags": flags})
+            candidates.append(record)
     require(i == len(raw), "unparsed directory bytes")
     return {"zip64": zip64, "entry_count": count, "directory_offset": start, "directory_size": length,
             "directory_sha256": hashlib.sha256(raw).hexdigest(), "extensions": dict(extensions),
