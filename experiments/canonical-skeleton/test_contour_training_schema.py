@@ -5,7 +5,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-from contour_training_schema import physical_records, reconcile, decimal, close_printed, options, aggregate_key_diagnostics
+from contour_training_schema import physical_records, reconcile, decimal, close_printed, options, aggregate_key_diagnostics, aggregate, aggregate_subject
 
 class TrainingSchema(unittest.TestCase):
     def test_test_branch_never_decodes_selected_hit_or_rt(self):
@@ -66,3 +66,23 @@ class TrainingSchema(unittest.TestCase):
         self.assertEqual(result["key_formats"]["block"],{"block#":2})
         self.assertNotIn("271",json.dumps(result))
         self.assertNotIn("PRIVATE",json.dumps(result))
+
+    def test_structural_suffix_preserves_structure_specific_subjects(self):
+        self.assertEqual(aggregate_subject("271_Foo"),(271,"Foo"))
+        with self.assertRaises(ValueError):
+            aggregate_subject("271")
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"summary.csv"
+            header="subject,block,schedule,cat_structure,mean_acc,mean_rt\n"
+            high="1_Foo,1,blocked,high_sim,0.5,500\n"
+            low="1_Bar,1,blocked,low_sim,0.5,500\n"
+            path.write_text(header+high+low)
+            rows=aggregate(path)
+            self.assertEqual([r[:4] for r in rows],
+                             [(1,1,"blocked","high_sim"),(1,1,"blocked","low_sim")])
+            path.write_text(header+high+low.replace("_Bar","_Foo"))
+            with self.assertRaisesRegex(ValueError,"suffix partition"):
+                aggregate(path)
+            path.write_text(header+high+low+high.replace("1_Foo","01_Foo"))
+            with self.assertRaisesRegex(ValueError,"suffix partition"):
+                aggregate(path)
