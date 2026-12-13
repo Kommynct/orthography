@@ -21,6 +21,27 @@ ROW_SHA="791fbbccd20f1d99fd43c78dbd6393d0b566248c08c38e3b02cf56bc109fe4ff"
 SCENARIO_SHA="e2133603d85e48bf87c2d74ae824cd7257bd3747b9d813ebbcaa6a087de609fb"
 DEV_COUNTS={1:39816,2:34884}
 HELD_PRED_ROWS=69156
+RESPONSE_AUDIT=ROOT/"results/karami-response-audit/karami-response-audit-20261213-01/source.json"
+RESPONSE_AUDIT_BLOB="e59daca0df02e21704b91ed2b988cffd8c5d20e6"
+
+
+def certify_accuracy_encoding():
+    raw=RESPONSE_AUDIT.read_bytes()
+    require(blob(raw)==RESPONSE_AUDIT_BLOB,"response audit pin")
+    j=json.loads(raw)
+    require(j["status"]=="KARAMI_EXPOSED_RESPONSE_AUDIT_ONLY" and j["source_design_linkage_verified"]
+            and j["selected_exposed_opportunities"]==DEV_COUNTS[1] and not j["new_outcomes_read"]
+            and not j["held_outcomes_read"] and not j["transfer_outcomes_read"] and not j["protected_outcomes_read"],
+            "response audit scope")
+    lines=j["static_accuracy_statements"]["mixedGLM_on_Choice.m"]
+    require(lines["sha256"]=="c9de0808ead7bc34a68bf32779914cb29cf0efeeee5e8fa5551e001f879496c0"
+            and {"BiS=de2bi2(Chc(:,2));RiS=de2bi2(Chc(:,3));","Acc=double(BiS==RiS);"}
+            .issubset({v["text"] for v in lines["lines"]}),"source equality definition")
+    a=j["aggregate"]["diagnostic_agreement"]["source_code"]["binary_1_correct_0_incorrect"]
+    require(a=={"supported":DEV_COUNTS[1],"agree":DEV_COUNTS[1],"disagree":0,"unsupported":0},
+            "exposed binary parity")
+    return True
+
 
 def load_certified():
     raw=(DESIGN/"source.json").read_bytes()
@@ -73,11 +94,12 @@ def decode_selected(values,targets):
     require(values.shape==(len(targets),2),"selected shape")
     r,acc=values.T
     valid=np.isin(r,[0,1,2,3])
-    # The documented decoder accepts only 0..3. A paired NaN carries no
-    # selected identity; any other non-choice coding is unresolved, not guessed.
+    # Original source code uses the same target/response bit decoder. The
+    # exposed auxiliary accuracy field is 1/0, not the README 1/2. Keep
+    # the selected identity unchanged; fail closed on any other convention.
     missing=np.isnan(r)&np.isnan(acc)
     require(np.all(valid|missing),"unrecognized response or omission")
-    require(np.array_equal(acc[valid],np.where(r[valid]==targets[valid],1.,2.)),"response accuracy parity")
+    require(np.array_equal(acc[valid],(r[valid]==targets[valid]).astype(float)),"response accuracy parity")
     choices=np.full(len(r),-1,dtype=np.int64)
     choices[valid]=r[valid].astype(np.int64)
     return choices
@@ -108,6 +130,9 @@ def inspect(dest):
             "scenarios":list(SCENARIOS),"models":list(MODELS),"columns":list(COLS),
             "choice_order":"color MSB, orientation LSB; codes 0,1,2,3"}
     try:
+        certify_accuracy_encoding()
+        report["response_audit_blob"]=RESPONSE_AUDIT_BLOB
+        report["accuracy_check"]="binary target-response equality; original selected identity unchanged"
         a,sc,original,grid=load_certified()
         report["stage"]="source_verification"
         with tempfile.TemporaryDirectory() as tmp:
@@ -150,7 +175,7 @@ def inspect(dest):
         report["stage"]="complete"
     except Exception as exc:
         # Error labels are fixed in our checks; never print mixed-source values.
-        known={"certification report pin","certification status","certified design pin","certified keys","level parity",
+        known={"response audit pin","response audit scope","source equality definition","exposed binary parity","certification report pin","certification status","certified design pin","certified keys","level parity",
                "certified row/scenario pin","training scenario parity","certified grid parity","certification replay parity",
                "development count","prediction row count","source grid parity","source row linkage","source response mapping statements",
                "development-only selector","source row selector","selected shape","unrecognized response or omission","response accuracy parity",

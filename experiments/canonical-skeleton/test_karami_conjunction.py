@@ -3,7 +3,7 @@ from unittest.mock import patch
 import numpy as np
 from scipy.special import logsumexp
 from karami_conjunction import features, logprobs, loss_grad, fit, freeze, target, SIGNED
-from karami_calibration import load_certified, development_mask, decode_selected, development_choices
+from karami_calibration import load_certified, development_mask, decode_selected, development_choices, certify_accuracy_encoding
 
 class Models(unittest.TestCase):
     def fixture(self):
@@ -72,9 +72,12 @@ class Models(unittest.TestCase):
         np.testing.assert_array_equal(lp[0],lp[1])
         np.testing.assert_allclose(logsumexp(lp,axis=-1),0,atol=1e-12)
 
+    def test_accuracy_encoding_source_pin(self):
+        self.assertTrue(certify_accuracy_encoding())
+
     def test_response_decode(self):
-        np.testing.assert_array_equal(decode_selected(np.array([[0,1],[2,2],[np.nan,np.nan]]),np.array([0,1,3])),[0,2,-1])
-        for bad in ([[4,2]],[[0,2]],[[np.nan,2]]):
+        np.testing.assert_array_equal(decode_selected(np.array([[0,1],[2,0],[np.nan,np.nan]]),np.array([0,1,3])),[0,2,-1])
+        for bad in ([[4,2]],[[0,2]],[[0,0]],[[1,2]],[[1,1]],[[np.nan,2]]):
             with self.assertRaises(ValueError):
                 decode_selected(np.array(bad),np.array([0]))
 
