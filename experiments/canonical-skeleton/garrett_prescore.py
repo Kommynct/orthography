@@ -85,13 +85,69 @@ def mapping_from_labels(label_sets):
     require(set(result)=={0,1,2,3} and set(result.values())==set(FAMILIES),"family mapping not bijective")
     return result
 
+FAILED=ROOT/"results/garrett-prescore/garrett-prescore-20261213-01/source.json"
+FAILED_BLOB="d24472122eba97b8613faf2efd2e4d97c6462c8c"
+
+def select_mapping_files(x):
+    # Select deterministically by observed cohort and numeric family, never label order.
+    file=x[:,C["file"]]
+    cohort=x[:,C["cohort"]]
+    family=x[:,C["family"]]
+    require(set(cohort)=={1,2} and set(family)=={0,1,2,3},"mapping strata")
+    strata={}
+    for c in (1,2):
+        for k in (0,1,2,3):
+            m=(cohort==c)&(family==k)
+            if np.any(m):
+                strata[(c,k)]=int(np.min(file[m]))
+    return strata
+
+def linkage(j,x):
+    # Prior design grouped by the actual (native cohort, ParticipantID) key,
+    # not file index. Do not expose raw IDs or assert cross-cohort identity.
+    groups={}
+    for idx,f in enumerate(j["files"]):
+        rows=x[x[:,C["file"]]==idx]
+        require(len(rows)==f["rows"] and len(rows)>0,"file linkage")
+        keys=np.unique(rows[:,[C["reader"],C["cohort"]]],axis=0)
+        require(len(keys)==1 and keys[0,0]==f["reader_group"],"file linkage")
+        g,c=map(int,keys[0])
+        require(g not in groups or groups[g]["cohort"]==c,"file linkage")
+        rec=groups.setdefault(g,{"cohort":c,"files":[],"family_codes":set()})
+        rec["files"].append(idx)
+        rec["family_codes"].update(map(int,rows[:,C["family"]]))
+    require(set(x[:,C["file"]])==set(range(len(j["files"]))) and
+            len(groups)==j["reader_groups"],"file linkage")
+    return {"key":"NativeLangNumber + ParticipantID (prior source projection)",
+            "reader_groups":len(groups),
+            "groups_with_multiple_files":sum(len(v["files"])>1 for v in groups.values()),
+            "groups_with_multiple_families":sum(len(v["family_codes"])>1 for v in groups.values()),
+            "groups_per_cohort":{str(c):sum(v["cohort"]==c for v in groups.values()) for c in (1,2)},
+            "interpretation":"Distinct source keys within cohorts; cross-cohort aliases or unreported repeated readers cannot be ruled out."}
+
+def prior_dot_samples(j,x,strata):
+    raw=FAILED.read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()==FAILED_BLOB,"failed mapping blob")
+    previous=json.loads(raw)
+    require(previous["status"]=="GARRETT_PRESCORE_PARTIAL" and
+            not previous["human_outcome_values_read"] and not previous["protected_outcomes_read"] and
+            previous["prior_design_blob"]==BLOB and
+            previous["source_label_sets"]=={"3":["dot"]},"prior dot mapping")
+    selected={v for (c,k),v in strata.items() if k==3}
+    samples=previous["mapping_samples"]
+    require({s["file_index"] for s in samples}==selected,"prior dot mapping")
+    for s in samples:
+        i=s["file_index"]
+        require(s["id"]==j["files"][i]["id"] and s["design_parity"] is True and
+                s["labels"]=={"3":["dot"]} and
+                set(x[x[:,C["file"]]==i,C["family"]])=={3},"prior dot mapping")
+    return [{**s,"labels":{3:["dot"]},"reused_from":FAILED_BLOB} for s in samples]
+
 def mapping_check(j,x,root,header):
-    # Deterministic first file per cohort, both already exact-pinned.
-    selected=[]
-    for cohort in (1,2):
-        idx=int(np.min(x[x[:,C["cohort"]]==cohort,C["file"]]))
-        selected.append(idx)
-    report=[]; combined={}
+    strata=select_mapping_files(x)
+    report=prior_dot_samples(j,x,strata)
+    combined={3:{"dot"}}
+    selected=sorted(set(strata.values())-{s["file_index"] for s in report})
     for idx in selected:
         f=j["files"][idx]; ident=f["id"]
         raw=acquire(f"https://osf.io/download/{ident}/",root/ident,f["size"],sha256=f["sha256"])
@@ -99,9 +155,11 @@ def mapping_check(j,x,root,header):
         expected=x[x[:,C["file"]]==idx,2:]
         require(np.array_equal(a,expected),"sample design parity")
         info=label_info(raw,header)
+        require(set(info)==set(expected[:,C["family"]-2]),"sample family coverage")
         for k,v in info.items():combined.setdefault(k,set()).update(v)
         report.append({"file_index":idx,"id":ident,"labels":info,"design_parity":True})
     return report,{k:sorted(v) for k,v in sorted(combined.items())}
+
 
 def split(x,mapping):
     n=len(x)
@@ -184,6 +242,8 @@ def main(dest):
             "main_foreground":j["geometry"]["fbrkm"]["cells"][1][0]["foreground_pixels"],
             "separate_foreground":j["geometry"]["qbemf"]["cells"][0][0]["foreground_pixels"],
             "exact_matches":8,"reason":"author arrays differ; no outcome-based geometry selection"}
+        report["reader_linkage"]=linkage(j,x)
+        report["mapping_strata"]=[{"cohort":c,"code":k,"file_index":i} for (c,k),i in sorted(select_mapping_files(x).items())]
         with tempfile.TemporaryDirectory() as t:
             samples,labels=mapping_check(j,x,Path(t),header)
         report["mapping_samples"]=samples
@@ -212,7 +272,7 @@ def main(dest):
                             "split_hash":digest(arrays["split"].tobytes())}
         report["status"]="GARRETT_FROZEN_PRESCORE_ONLY"
     except Exception as e:
-        report["errors"].append({"exception":type(e).__name__,"check":str(e) if isinstance(e,ValueError) and str(e) in {"family label unresolved","family mapping not bijective","nonstandard family label","invalid contrast/noise","sample design parity","crossed split","non-Euclidean squared distances","source blob","prior design","archive shape","NPZ hash","observer pin","nonempty split","reader cohort"} else None})
+        report["errors"].append({"exception":type(e).__name__,"check":str(e) if isinstance(e,ValueError) and str(e) in {"mapping strata","file linkage","failed mapping blob","prior dot mapping","sample family coverage","family label unresolved","family mapping not bijective","nonstandard family label","invalid contrast/noise","sample design parity","crossed split","non-Euclidean squared distances","source blob","prior design","archive shape","NPZ hash","observer pin","nonempty split","reader cohort"} else None})
     (dest/"source.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":main(sys.argv[1])

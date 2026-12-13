@@ -1,7 +1,7 @@
-# Current handoff — Garrett conditional transfer experiment
+# Current handoff — Garrett mapping repair
 
-Read [state](../../PROJECT_STATE.md), [contract](../../docs/CONTRACT.md), [ledger](../../history/DATA.md), [frozen protocol](GARRETT_COMPETITION_PROTOCOL.md). Observer/solver unqualified, preserve all gates, seals, reserves, negative fixtures, original observer/inventory. No synthesis/generator work, paid compute, recruitment or protected access.
+Read [state](../../PROJECT_STATE.md), [contract](../../docs/CONTRACT.md), [ledger](../../history/DATA.md), [frozen protocol](GARRETT_COMPETITION_PROTOCOL.md). Observer/solver unqualified; preserve gates, seals, reserves, negatives, original observer/inventory. No synthesis/generator work, paid compute, recruitment or protected access.
 
-49069410877 / 4f5860ccd0141dbfd13d8a50ef308cb269c80d82 / f73f97ad3ed904522c2cac4d3519d1265cb2066e: design and geometry success, 88 groups, 102924 nonpractice rows, wheel/noise parsed. Dot numeral 1 mismatch, dots excluded before outcomes. Numeric family mapping must be source-verified.
+Prescore -01 archive e7ad5b89c39de46eda893db6ba5979d1770c246a, result d24472122eba97b8613faf2efd2e4d97c6462c8c: GARRETT_PRESCORE_PARTIAL. Both first cohort files dots; exact prior parity. Source geometry unchanged and dot family excluded. No outcomes interpreted.
 
-Next explicit garrett-prescore-20261213-01: archived NPZ pins, two sample design-only label checks, deterministic crossed Thai + held reader split, probability grids. Verify scientific status. Freeze calibration implementation and read split 1 only; commit held predictions before evaluating split 2/3/4. Preserve exposure and negative results. No source qualifies fully learned glyphs. Karami complementary evidence deferred. No automatic retries.
+Fresh -02: deterministic first file per observed cohort/family; reuse pinned dot evidence. Regression tests plus exact source hash/design parity; inspect actual labels and reader linkage. Check scientific status independently of Actions status. Then freeze development-only calibration and commit held predictions before held evaluation. Karami complementary mechanism deferred. No automatic retries or independent qualification claim.
