@@ -50,11 +50,13 @@ jobs:
           set -euo pipefail
           cd experiments/canonical-skeleton
           py=python3
-          "$py" -m unittest test_recognition_task_provenance -v
           id=$(python3 -c 'import json;print(json.load(open("recognition-task-provenance-request.json"))["id"])')
           out="results/recognition-task-provenance/$id"
           mkdir -p "$out"
-          "$py" recognition_task_provenance.py "$out/source.json"
+          case "$id" in
+            *-katakana) "$py" -m unittest test_non_latin_provenance -v; "$py" non_latin_provenance.py "$out/source.json" ;;
+            *) "$py" -m unittest test_recognition_task_provenance -v; "$py" recognition_task_provenance.py "$out/source.json" ;;
+          esac
           sha256sum "$out"/*.json
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'
