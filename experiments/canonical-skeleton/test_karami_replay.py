@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from karami_replay import load_prior, source_code, chronology, phase_runs, diagnostic
+from karami_replay import load_prior, source_code, chronology, phase_runs, diagnostic, certify
 from karami_design import geometry
 
 class Replay(unittest.TestCase):
@@ -26,12 +26,28 @@ class Replay(unittest.TestCase):
         return a
 
     def test_prior_only(self):
-        a=self.fixture([(6,1),(6,4),(5,-1),(6,5),(7,-1),(8,-1)])
-        np.testing.assert_array_equal(chronology(a),[0,1,2,2,3,3])
-        self.assertEqual(len(phase_runs(a)),6)
+        a=self.fixture([(5,-1),(6,1),(6,2),(6,3),(6,4),(6,5),(7,-1)])
+        np.testing.assert_array_equal(chronology(a),[[3,0,1,2,3,4,3],[4,0,1,2,3,4,4],[5,0,1,2,3,4,5]])
+        self.assertEqual(len(phase_runs(a)),7)
+        normal=self.fixture([(5,-1),(6,1),(6,2),(6,3),(6,4),(8,-1)])
+        np.testing.assert_array_equal(chronology(normal),np.tile([4,0,1,2,3,4],(3,1)))
 
-    def test_reject_future_or_interleaved(self):
-        for ph in ([(5,-1),(6,1),(7,-1)],[(6,1),(5,-1),(7,-1),(6,5)],
-                   [(6,1),(5,-1),(6,5),(5,-1),(8,-1)],[(6,4),(6,1),(5,-1)]):
+    def test_reject_bad_schedule(self):
+        for ph in ([(6,1),(5,-1),(6,2),(6,3),(6,4),(7,-1)],
+                   [(5,-1),(6,2),(6,1),(6,3),(6,4),(7,-1)],
+                   [(5,-1),(6,1),(6,2),(6,3),(6,4),(7,-1),(8,-1)]):
             with self.assertRaises(ValueError):
                 chronology(self.fixture(ph))
+
+    def test_full_conditional_design(self):
+        d,grid=load_prior()
+        coords=geometry(grid)
+        for exp,n in ((1,74772),(2,69084)):
+            raw,j=diagnostic(d[d[:,0]==exp],coords)
+            a,sc,meta=certify(raw,coords)
+            self.assertEqual(a.shape,(n,11))
+            self.assertEqual(sc.shape,(3,n))
+            self.assertEqual(meta["uncertain_schedule_readers"],3)
+            self.assertTrue(np.all(sc[:,a[:,3]==6]==sc[0,a[:,3]==6]))
+            self.assertTrue(np.any(sc[0]!=sc[2]))
+            self.assertEqual(meta["held_readers"],6)

@@ -2,7 +2,6 @@
 import io
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -16,8 +15,18 @@ DESIGN_BLOB="7ce2f8566586ad08c009c8cd11b62a0924469ebc"
 DESIGN_SHA="2c7f4a1e4626fb239f17d5c2a47419fd0a7c14a1216c4e6734fd8bba0b0063a6"
 ROW_SHA="4802538c62ab75a7f4afc0582e802d177833565208dec9fb2daeaf25f396aebb"
 COUNTS={1:(94152,74772,19),2:(81144,69084,18)}
+CHRON_REPORT=ROOT/"results/karami-design/karami-design-20261213-04/source.json"
+CHRON_BLOB="5727945838cd063646f44ca299794c62258befc6"
+CHRON_SHA="b8e42f846e34d042f2fc03443bf002e0294996125de30b8a826383b00fabeb54"
+SCENARIOS=("conservative","through_day4","all_scheduled")
 
 def load_prior():
+    raw=CHRON_REPORT.read_bytes()
+    require(blob(raw)==CHRON_BLOB and digest(raw)==CHRON_SHA,"chronology report pin")
+    c=json.loads(raw)
+    require(c["status"]=="KARAMI_DESIGN_PARTIAL" and not c["human_outcome_values_read"] and
+            not c["protected_outcomes_read"] and c["errors"]==[{"stage":"certification","exception":"ValueError","check":"day1-4 before test"}],
+            "chronology report status")
     raw=(PRIOR/"source.json").read_bytes()
     require(blob(raw)==REPORT_BLOB and digest(raw)==REPORT_SHA,"report pin")
     j=json.loads(raw)
@@ -76,22 +85,31 @@ def diagnostic(d,coords):
     return elig,result
 
 def chronology(rows):
+    """Conditional schedule scenarios; file phase order is not chronological."""
     phase=rows[:,3]; day=rows[:,4]; block=rows[:,7]
     train=phase==6
-    require(np.any(train) and np.any(phase==5),"training and test support")
+    test=phase==5
+    transfer=np.isin(phase,[7,8])
+    require(np.all(np.isin(phase,[5,6,7,8])) and np.any(train) and np.any(test) and np.any(transfer),"phase support")
+    require(len(set(phase[transfer]))==1,"one transfer phase per reader")
     require(np.all(np.isin(day[train],[1,2,3,4,5])) and np.all(day[~train]==-1),"phase day parity")
     require(np.all(np.isin(block,[0,1,2])) and np.all(block[~train]==0),"phase block parity")
-    require(np.all(np.diff(day[train])>=0),"chronological training days")
-    early=np.flatnonzero(train&(day<=4)); late=np.flatnonzero(train&(day==5))
-    tests=np.flatnonzero(phase==5); transfers=np.flatnonzero(np.isin(phase,[7,8]))
-    require(len(early)>0 and early[-1]<tests[0],"day1-4 before test")
-    if len(transfers):
-        require(tests[-1]<transfers[0] and np.flatnonzero(train)[-1]<transfers[0],"test and training before transfer")
-    if len(late):
-        require(early[-1]<late[0],"day5 after early training")
-        require(late[-1]<tests[0] or tests[-1]<late[0],"day5 not interleaved with test")
-    # Raw row order defines only earlier scheduled conjunction trials.
-    return np.cumsum(train,dtype=np.int64)-train
+    require(np.all(np.diff(day[train])>=0) and {1,2,3,4}.issubset(set(day[train])),"chronological training days")
+    # The original file is grouped by phase: 5, then 6, then exactly one transfer.
+    # Author README establishes day4 reminder before test, not file order.
+    require(np.array_equal(phase,np.sort(phase,kind="stable")),"source phase grouping")
+    total=int(train.sum())
+    through3=int(np.sum(train&(day<=3)))
+    through4=int(np.sum(train&(day<=4)))
+    unusual=bool(np.any(train&(day==5)))
+    # Within training, prior scheduled exposure uses source training row order;
+    # no actual prior response, choice or correctness is a feature.
+    result=np.tile(np.cumsum(train,dtype=np.int64)-train,(3,1))
+    if unusual:
+        result[:,~train]=np.array([through3,through4,total])[:,None]
+    else:
+        result[:,~train]=total
+    return result
 
 def certify(elig,coords):
     exp=int(elig[0,0])
@@ -99,16 +117,23 @@ def certify(elig,coords):
     groups=np.unique(elig[:,2])
     held=held_groups(exp,list(range(len(groups))))
     all_rows=[]
+    scenario_rows=[]
+    uncertain_readers=0
     for r,key in enumerate(groups):
         rows=elig[elig[:,2]==key]
-        prior=chronology(rows)
+        priors=chronology(rows)
+        uncertain_readers+=int(np.any(rows[:,4]==5))
+        scenario_rows.append(priors.T)
         all_rows.append(np.column_stack([rows[:,:2],np.full(len(rows),r),rows[:,3:6],
-            coords[rows[:,5]],np.full(len(rows),int(r in held)),prior,rows[:,7]]))
+            coords[rows[:,5]],np.full(len(rows),int(r in held)),priors[0],rows[:,7]]))
     a=np.concatenate(all_rows)
-    a=a[np.argsort(a[:,1],kind="stable")].astype(np.int64)
+    order=np.argsort(a[:,1],kind="stable")
+    a=a[order].astype(np.int64)
+    scenarios=np.concatenate(scenario_rows)[order].T.astype(np.int64)
+    require(np.array_equal(scenarios[0],a[:,9]) and np.all(np.diff(scenarios,axis=0)>=0),"scenario parity")
     counts={str(k):[int(np.sum((a[:,3]==k)&(a[:,8]==h))) for h in (0,1)] for k in (5,6,7,8)}
     require(all(min(v)>0 for v in counts.values()),"partition phase support")
-    return a,{"experiment":exp,"eligible_readers":len(groups),"held_readers":len(held),
+    return a,scenarios,{"experiment":exp,"uncertain_schedule_readers":uncertain_readers,"eligible_readers":len(groups),"held_readers":len(held),
               "held_groups":sorted(held),"eligible_rows":len(a),"phase_reader_partition_counts":counts,
               "readers_missing_phase":{str(k):int(sum(not np.any((a[:,2]==r)&(a[:,3]==k)) for r in range(len(groups)))) for k in (5,6,7,8)},
               "training_rows_per_reader_range":[int(min(np.sum((a[:,2]==r)&(a[:,3]==6)) for r in range(len(groups)))),
@@ -117,7 +142,8 @@ def certify(elig,coords):
 def inspect(dest):
     report={"status":"KARAMI_DESIGN_PARTIAL","stage":"pins","errors":[],"human_outcome_values_read":False,
             "response_columns_selected":False,"protected_outcomes_read":False,"independent_qualified":False,
-            "source_reacquired":False,"prior_report_blob":REPORT_BLOB,"prior_design_sha256":DESIGN_SHA,
+            "source_reacquired":False,"exact_cross_phase_chronology_verified":False,
+            "schedule_scenarios":list(SCENARIOS),"chronology_report_blob":CHRON_BLOB,"prior_report_blob":REPORT_BLOB,"prior_design_sha256":DESIGN_SHA,
             "columns":list(COLS),"target_code_order":"color MSB, orientation LSB","source_experiments":[1,2]}
     try:
         d,grid=load_prior()
@@ -132,25 +158,30 @@ def inspect(dest):
         report["stage"]="certification"
         report["experiments"]=[]
         arrays=[]
+        prior_scenarios=[]
         for eligible in selected:
-            a,j=certify(eligible,coords)
+            a,sc,j=certify(eligible,coords)
             arrays.append(a)
+            prior_scenarios.append(sc)
             report["experiments"].append(j)
         design=np.concatenate(arrays)
         path=dest/"design.npz"
-        np.savez_compressed(path,design=design,levels=LEVELS,stimulus_grid=grid)
+        scenarios=np.concatenate(prior_scenarios,axis=1)
+        require(design.shape==(143856,11) and scenarios.shape==(3,143856) and
+                sum(j["uncertain_schedule_readers"] for j in report["experiments"])==6,"scenario coverage")
+        np.savez_compressed(path,design=design,levels=LEVELS,stimulus_grid=grid,prior_scenarios=scenarios)
         report["design"]={"sha256":digest(path.read_bytes()),"shape":list(design.shape),
-                          "rows_sha256":digest(design.tobytes())}
+                          "rows_sha256":digest(design.tobytes()),"scenario_sha256":digest(scenarios.tobytes()),"scenario_shape":list(scenarios.shape)}
         report["status"]="KARAMI_DESIGN_ONLY"
         report["stage"]="complete"
     except Exception as e:
         report["errors"].append({"stage":report["stage"],"exception":type(e).__name__,
             "check":str(e) if isinstance(e,ValueError) and str(e) in {
-                "report pin","prior status","design pin","archive keys","archive parity","grid parity","experiment support",
+                "chronology report pin","chronology report status","report pin","prior status","design pin","archive keys","archive parity","grid parity","experiment support",
                 "raw row and phase parity","frozen cohort counts","actual target parity","training and test support",
                 "phase day parity","phase block parity","chronological training days","day1-4 before test",
                 "test and training before transfer","day5 after early training","day5 not interleaved with test",
-                "partition phase support"} else None})
+                "partition phase support","phase support","one transfer phase per reader","source phase grouping","scenario parity","scenario coverage"} else None})
     (dest/"source.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":
