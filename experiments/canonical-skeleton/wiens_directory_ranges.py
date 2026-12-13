@@ -100,7 +100,8 @@ def directory_location(read, size):
     require(magic == b"PK\x05\x06" and comment == 0, "EOCD absent or ZIP comment unsupported")
     require(disk == cd_disk == 0 and disk_count == count, "multidisk archive unsupported")
     end = size - EOCD.size
-    zip64 = count == 0xffff or length == 0xffffffff or offset == 0xffffffff
+    zip64 = (count == 0xffff or length == 0xffffffff or offset == 0xffffffff
+             or offset + length != end)
     if zip64:
         loc = end - LOCATOR.size
         sig, record_disk, record_offset, disks = LOCATOR.unpack(read(loc, LOCATOR.size))
