@@ -1,4 +1,4 @@
-# Phase 186 — Garrett held predictions frozen; synthesis HOLD
+# Phase 187 — Garrett frozen held execution authorized; synthesis HOLD
 
 **Observer and solver NOT qualified.** Preserve acceptance-v1, machine gates, German seal, former Sablé HOLD, reserves, original observer/inventory and rejected diagnostic 7673a284ba04dc585b3399913cc7d574ad548cd5. No synthesis, generator work or new diagnostic generation. ChatGPT/GitHub only, public CPU Actions, zero paid compute.
 
@@ -10,6 +10,6 @@
 - Contour/Diel retired; Pető/Beukema closed; Jacoby deferred; Karami source linkage verified, unexposed complementary evidence.
 
 ## Next
-[Handoff](experiments/canonical-skeleton/HANDOFF.md): create separate explicit held-only workflow using frozen evaluator, verify exact fit/prediction pins, then evaluate splits 2/3/4 unchanged. Record exposure even on failure; retire evaluated cells. Conditional matching cannot qualify fully learned recognition.
+[Handoff](experiments/canonical-skeleton/HANDOFF.md): separate explicit held-only workflow and archive regression checks committed; execute only a fresh request, verify exact fit/prediction pins, then evaluate splits 2/3/4 unchanged. Record exposure even on failure; retire evaluated cells. Conditional matching cannot qualify fully learned recognition.
 
 Roadmap: (1–2) independent evidence acquisition + empirical mechanisms active; (3–4) freeze unified observer + independent qualification pending; (5–10) repair generator, synthesize 36 empty-start bases jointly, validate mutual/native/sequence/digit robustness, optimize common advance, vector font/overlines/styles, validate learned reading vs Latin all blocked.
