@@ -57,6 +57,38 @@ def decimal(x):
     return v
 
 
+def key_format(value):
+    # Mask numeric identity components and arbitrary alphabetic runs.
+    value=value.strip()
+    words={"subject","subj","sub","participant","reader","s","p","block","b","high","low","hs","ls","h","l","interleaved","blocked"}
+    return re.sub(r"[A-Za-z]+|[0-9]+",lambda m:
+                  "#" if m.group().isdigit() else m.group().lower() if m.group().lower() in words else "@",
+                  value)
+
+
+def aggregate_key_diagnostics(path):
+    counts={k:Counter() for k in AGG_HEADER[:4]}
+    unique={k:set() for k in AGG_HEADER[:4]}
+    failures=Counter()
+    n=0
+    with path.open(encoding="utf-8-sig",newline="") as f:
+        reader=csv.reader(f,strict=True)
+        require(tuple(x.strip().lower() for x in next(reader))==AGG_HEADER,"training aggregate header")
+        for row in reader:
+            require(len(row)==6 and all(0<len(x)<=120 for x in row),"aggregate row width")
+            n+=1
+            require(n<=1000,"aggregate row count bound")
+            for k,x in zip(AGG_HEADER[:4],row[:4]):
+                counts[k][key_format(x)]+=1
+                unique[k].add(x.strip())
+                if k in ("subject","block"):
+                    try: aggregate_int(x)
+                    except ValueError: failures[k]+=1
+    return {"rows":n,"key_formats":{k:dict(v) for k,v in counts.items()},
+            "distinct_keys":{k:len(v) for k,v in unique.items()},
+            "noninteger_key_rows":dict(failures)}
+
+
 def aggregate(path):
     rows=[]
     with path.open(encoding="utf-8-sig",newline="") as f:
@@ -282,7 +314,13 @@ def main(dest):
             root=Path(t)
             agpath=download(prior,root)
             report["human_outcome_values_read"]=report["training_outcome_values_read"]=True
-            ar=aggregate(agpath)
+            report["aggregate_key_diagnostics"]=aggregate_key_diagnostics(agpath)
+            try:
+                ar=aggregate(agpath)
+            except ValueError as exc:
+                ar=None
+                allowed={"noninteger aggregate key","invalid aggregate number","aggregate number bound","training aggregate range","unique training aggregate keys"}
+                report["aggregate_parse_error"]=str(exc) if str(exc) in allowed else "aggregate parser rejected data"
             def one(m):
                 ident=m["public_file_id"]
                 try:
@@ -303,7 +341,7 @@ def main(dest):
         offsets=set.intersection(*(set(x["group_number_offsets"]) for x in complete)) if complete else set()
         codes={tuple((k,tuple(v)) for k,v in x["phase_codes"].items()) for x in complete}
         layout=not report["source_errors"] and len(entries)==77 and len(readers)==75 and all(r["layout_checks_pass"] for r in complete)
-        summary,eligible=reconcile(ar,readers)
+        summary,eligible=reconcile(ar,readers) if ar is not None else ({"status":"AGGREGATE_KEY_UNRESOLVED"},None)
         report["training_summary"]=summary
         report["layout"]={"complete_files":len(readers),"all_layout_checks":layout,
                           "unique_group_offsets":sorted(offsets),"phase_code_layouts":len(codes),
