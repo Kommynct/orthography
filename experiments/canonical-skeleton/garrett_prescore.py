@@ -32,7 +32,7 @@ ALIAS={
  "english":"arabic","englishnumerals":"arabic","englishnumbers":"arabic","eng":"arabic","en":"arabic",
  "western":"arabic","westernnumerals":"arabic","arabicnumeral":"arabic","arabicnumber":"arabic","ara":"arabic",
  "chinese":"chinese","chinesenumerals":"chinese","chinesenumbers":"chinese","chinesenumeral":"chinese","chinesenumber":"chinese","chi":"chinese","chn":"chinese","cn":"chinese",
- "mandarin":"chinese","thai":"thai","thainumerals":"thai","thainumbers":"thai","thainumeral":"thai","thainumber":"thai","tha":"thai",
+ "mandarin":"chinese","thai":"thai","thainumerals":"thai","thainumbers":"thai","thainumeral":"thai","thainumber":"thai","tha":"thai","thi":"thai",
  "dot":"dots","dots":"dots","dotpatterns":"dots","dotnumerals":"dots","dotnumbers":"dots","dotpattern":"dots",
  "number":"arabic","numeral":"arabic","numbers":"arabic","numerals":"arabic",
 }
@@ -161,6 +161,38 @@ def mapping_check(j,x,root,header):
     return report,{k:sorted(v) for k,v in sorted(combined.items())}
 
 
+COMPLETE_MAPPING=ROOT/"results/garrett-prescore/garrett-prescore-20261213-03/source.json"
+COMPLETE_MAPPING_BLOB="df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+
+def archived_mapping(j,x):
+    """Reuse the exact eight successful design-only samples; no repeat downloads."""
+    raw=COMPLETE_MAPPING.read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes(1)+raw).hexdigest()==COMPLETE_MAPPING_BLOB,"mapping archive blob")
+    old=json.loads(raw)
+    require(old["status"]=="GARRETT_PRESCORE_PARTIAL" and
+            old["errors"]==[{"exception":"ValueError","check":"family label unresolved"}] and
+            not old["human_outcome_values_read"] and not old["protected_outcomes_read"] and
+            old["prior_design_blob"]==BLOB,"mapping archive status")
+    strata=select_mapping_files(x)
+    require(old["mapping_strata"]==[{"cohort":c,"code":k,"file_index":i} for (c,k),i in sorted(strata.items())] and
+            old["reader_linkage"]==linkage(j,x),"mapping archive strata")
+    dots=prior_dot_samples(j,x,strata)
+    samples=old["mapping_samples"]
+    require(len(samples)==len(set(strata.values())) and
+            {s["file_index"] for s in samples}==set(strata.values()),"mapping archive coverage")
+    require(all(s in samples for s in [{**s,"labels":{str(k):v for k,v in s["labels"].items()}} for s in dots]),"prior dot mapping")
+    combined={}
+    for s in samples:
+        i=s["file_index"]
+        require(s["id"]==j["files"][i]["id"] and s["design_parity"] is True,"mapping archive parity")
+        require(set(map(int,s["labels"]))==set(x[x[:,C["file"]]==i,C["family"]]),"sample family coverage")
+        for k,v in s["labels"].items():
+            combined.setdefault(int(k),set()).update(v)
+    labels={k:sorted(v) for k,v in sorted(combined.items())}
+    require({str(k):v for k,v in labels.items()}==old["source_label_sets"],"mapping archive labels")
+    return [{**s,"verified_mapping_archive":COMPLETE_MAPPING_BLOB} for s in samples],labels
+
+
 def split(x,mapping):
     n=len(x)
     reader=x[:,C["reader"]].astype(int); cohort=x[:,C["cohort"]].astype(int); code=x[:,C["family"]].astype(int)
@@ -237,15 +269,13 @@ def main(dest):
             "prior_design_blob":BLOB,"errors":[]}
     try:
         j,x,op,d2=load_prior()
-        _,_,header=manifest()
         report["dot_disposition"]={"primary_excluded":True,"mismatch_identity":1,
             "main_foreground":j["geometry"]["fbrkm"]["cells"][1][0]["foreground_pixels"],
             "separate_foreground":j["geometry"]["qbemf"]["cells"][0][0]["foreground_pixels"],
             "exact_matches":8,"reason":"author arrays differ; no outcome-based geometry selection"}
         report["reader_linkage"]=linkage(j,x)
         report["mapping_strata"]=[{"cohort":c,"code":k,"file_index":i} for (c,k),i in sorted(select_mapping_files(x).items())]
-        with tempfile.TemporaryDirectory() as t:
-            samples,labels=mapping_check(j,x,Path(t),header)
+        samples,labels=archived_mapping(j,x)
         report["mapping_samples"]=samples
         report["source_label_sets"]=labels
         mapping=mapping_from_labels(labels)
@@ -272,7 +302,7 @@ def main(dest):
                             "split_hash":digest(arrays["split"].tobytes())}
         report["status"]="GARRETT_FROZEN_PRESCORE_ONLY"
     except Exception as e:
-        report["errors"].append({"exception":type(e).__name__,"check":str(e) if isinstance(e,ValueError) and str(e) in {"mapping strata","file linkage","failed mapping blob","prior dot mapping","sample family coverage","family label unresolved","family mapping not bijective","nonstandard family label","invalid contrast/noise","sample design parity","crossed split","non-Euclidean squared distances","source blob","prior design","archive shape","NPZ hash","observer pin","nonempty split","reader cohort"} else None})
+        report["errors"].append({"exception":type(e).__name__,"check":str(e) if isinstance(e,ValueError) and str(e) in {"mapping archive blob","mapping archive status","mapping archive strata","mapping archive coverage","mapping archive parity","mapping archive labels","mapping strata","file linkage","failed mapping blob","prior dot mapping","sample family coverage","family label unresolved","family mapping not bijective","nonstandard family label","invalid contrast/noise","sample design parity","crossed split","non-Euclidean squared distances","source blob","prior design","archive shape","NPZ hash","observer pin","nonempty split","reader cohort"} else None})
     (dest/"source.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":main(sys.argv[1])

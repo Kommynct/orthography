@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 import numpy as np
-from garrett_prescore import load_prior,mapping_from_labels,split,gram,competition,select_mapping_files,prior_dot_samples,mapping_check,linkage,C
+from garrett_prescore import load_prior,mapping_from_labels,split,gram,competition,select_mapping_files,prior_dot_samples,mapping_check,linkage,C,archived_mapping
 
 class Prescore(unittest.TestCase):
     def test_pins_and_split(self):
@@ -68,6 +68,22 @@ class Prescore(unittest.TestCase):
         self.assertEqual(acq.call_count,len(set(strata.values()))-2)
         self.assertEqual(mapping_from_labels(info),{0:"thai",1:"arabic",2:"chinese",3:"dots"})
         self.assertEqual(len(samples),len(set(strata.values())))
+
+    def test_exact_archived_mapping(self):
+        j,x,_,_=load_prior()
+        with patch("garrett_prescore.acquire",side_effect=AssertionError("no reacquisition")):
+            samples,labels=archived_mapping(j,x)
+        self.assertEqual(len(samples),8)
+        self.assertEqual(labels,{0:["eng"],1:["chn"],2:["thi"],3:["dot"]})
+        m=mapping_from_labels(labels)
+        self.assertEqual(m,{0:"arabic",1:"chinese",2:"thai",3:"dots"})
+        a,held,counts=split(x,m)
+        self.assertEqual(len(held),28)
+        self.assertEqual(len(counts),4)
+        self.assertTrue(np.all(a["family"][a["split"]==3]==3))
+        self.assertTrue(np.all(a["split"][a["family"]==1]==0))
+        with self.assertRaises(ValueError):
+            mapping_from_labels({0:["eng"],1:["chn"],2:["thi","unverified"],3:["dot"]})
 
     def test_gaussian_basis(self):
         x=np.random.default_rng(1).normal(size=(9,12))
