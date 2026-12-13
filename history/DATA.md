@@ -46,3 +46,5 @@
 
 ## Karami design-only authorization
 [Protocol](../experiments/canonical-skeleton/KARAMI_CONJUNCTION_PROTOCOL.md). Existing exact linkage and archive pins reused. Only fresh design request; MAT decompression materializes raw mixed arrays, only documented design columns selected, source-defined exclusions and block schedule; no response interpretation, author fits, protected access, or individual psychometric values. Separate development calibration and held evaluation later, only after verified frozen designs and predictions.
+
+Karami design -01 [49106377486](https://github.com/Kommynct/orthography/actions/runs/49106377486), archive 6fae1f374492c572dfce683b20da3df86257ee29, blob 74e1c4ea68398f1b731b4de18ffbb43f0344f7b5, SHA256 890e9e7bf36a584f09517f05129edf9903d53dac1f0dceec1bba3f10bb01a5cd. 3/3 tests, all original ZIP/member pins, actual matrix 94,152×7; failed width check before design projection. No response interpretation, protected access or qualification. Correct source layout only, five design columns and explicit target-only packed mapping, inspect bounded exact source mapping lines, no outcome fields 6–7. Fresh -02 request.

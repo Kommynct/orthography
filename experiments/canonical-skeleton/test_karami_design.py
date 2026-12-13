@@ -1,14 +1,15 @@
 import unittest
 import numpy as np
-from karami_design import geometry, project, held_groups
+from karami_design import geometry, project, held_groups, target_mapping
 
 class Design(unittest.TestCase):
     def fixture(self):
-        coords=geometry(np.arange(1,37).reshape(6,6,order="F"))
+        coords=geometry(np.arange(1,37).reshape(6,6))
         rows=[]
         for r in range(6):
-            for phase,day,stim in [(6,1,1),(6,2,36),(5,np.nan,1),(7,np.nan,36),(8,np.nan,7)]:
-                rows.append([r,phase,day,stim,*map(int,coords[stim]>=3),np.nan,np.inf,-99])
+            for phase,day,stim in [(6,1,1),(6,2,36),(5,np.nan,4),(7,np.nan,19),(8,np.nan,1)]:
+                o,c=map(int,coords[stim]>=3)
+                rows.append([r,phase,day,stim,10*o+c,np.nan,np.inf])
         return np.asarray(rows),coords
 
     def test_projection_ignores_response_fields(self):
@@ -19,7 +20,7 @@ class Design(unittest.TestCase):
         self.assertEqual(j["held_readers"],1)
         self.assertEqual(j["eligible_readers"],5)
         self.assertTrue(np.all(d[d[:,3]!=6,9]==2))
-        x[:,6:]=42
+        x[:,5:]=42
         np.testing.assert_array_equal(project(1,x,np.array([5]),b,coords)[0],d)
 
     def test_geometry_and_partition(self):
@@ -29,6 +30,14 @@ class Design(unittest.TestCase):
         self.assertEqual(len(held_groups(1,list(range(9)))),3)
         with self.assertRaises(ValueError):
             geometry(np.ones((6,6)))
+
+    def test_packed_mapping(self):
+        x,coords=self.fixture()
+        mapping=target_mapping(x[:,3].astype(int),x[:,4],coords)
+        self.assertEqual([m["source_code"] for m in mapping],[0,1,10,11])
+        x[0,4]=1
+        with self.assertRaises(ValueError):
+            target_mapping(x[:,3].astype(int),x[:,4],coords)
 
     def test_bad_design_fails(self):
         x,coords=self.fixture()

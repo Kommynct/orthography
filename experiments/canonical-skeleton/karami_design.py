@@ -17,6 +17,7 @@ LINK=ROOT/"results/numeral-conjunction-linkage/numeral-conjunction-linkage-20261
 LINK_BLOB="c0ec5b596e591cd8e3420dc8db3efac5ded5bc39"
 LINK_SHA="97f20bf7c7dd77aca82a1952137c7d8fa772258db84ddae7fc3da977f00b3752"
 VARIABLES=("MainChoiceData","STIM","ExcludedSubjects","TrainingBlock_IX","SubjectsPerceptualLevels")
+DOC_NAMES=("README_DATA.txt","mixedGLM_on_Choice.m","RLDVmodel.m")
 COLS=("experiment","source_row","reader","phase","day","stimulus","orientation_level","color_level","held_reader","prior_training","block")
 LEVELS=np.array([.2,.3,.4,.6,.7,.8])
 SEED="karami-design-v1"
@@ -39,6 +40,29 @@ def pinned_members():
         members[v]=hits[0]
     return members
 
+def source_statements(z,byhash):
+    j=json.loads(LINK.read_bytes())
+    result={}
+    for name in DOC_NAMES:
+        hits=[m for m in j["karami"]["members"] if m.get("source_name")==name]
+        require(len(hits)==1,"unique source statement pin")
+        pin=hits[0]
+        raw=z.read(byhash[pin["path_sha256"]])
+        require(len(raw)==pin["bytes"] and digest(raw)==pin["sha256"],"source statement pin")
+        lines=raw.decode("utf-8-sig").splitlines()
+        if name=="README_DATA.txt":
+            # Exact schema lines only, including previously omitted binary code notation.
+            numbers=list(range(38,64))+list(range(119,122))
+            selected=[(n,lines[n-1]) for n in numbers]
+        else:
+            # Limited static mapping expressions, not author fitted parameters/results.
+            bounds=(15,80) if name=="mixedGLM_on_Choice.m" else (23,65)
+            selected=[(i,line.strip()) for i,line in enumerate(lines,1)
+                      if bounds[0]<=i<=bounds[1] and len(line)<=250 and
+                      any(s in line.lower() for s in ("oricolormat","chc(","chc =","chc=","num2str","dec2bin","str2num","sprintf","str2double","stimx","[o c]"))]
+        result[name]={"sha256":pin["sha256"],"lines":[{"line":i,"text":line} for i,line in selected]}
+    return result
+
 def source(path):
     _,prior=manifest()
     require(zip_directory(path)["members"]==prior["members"],"zip directory parity")
@@ -57,6 +81,7 @@ def source(path):
             arr=loadmat(io.BytesIO(raw),variable_names=[v],verify_compressed_data_integrity=True)[v]
             require(tuple(arr.shape)==tuple(m["variables"][0]["shape"]),"variable shape")
             result[v]=arr
+        result["source_statements"]=source_statements(z,byhash)
     return result
 
 def integers(a,msg):
@@ -77,17 +102,41 @@ def held_groups(exp,readers):
     require(len(ordered)>=3,"reader support")
     return set(ordered[:len(ordered)//3])
 
+def target_mapping(stim,packed,coords):
+    # Establish packed code semantics from target-only rows and documented STIM axes.
+    # Do not infer response code semantics from choices.
+    codes=integers(packed,"target packed codes")
+    bits=(coords[stim]>=3).astype(int)
+    pairs=np.unique(np.column_stack((bits,codes)),axis=0)
+    require(pairs.shape==(4,3) and len(np.unique(pairs[:,:2],axis=0))==4 and
+            len(set(pairs[:,2]))==4,"target packed-code bijection")
+    return [{"orientation":int(o),"color":int(c),"source_code":int(k)} for o,c,k in pairs]
+
+def design_metadata(raw,blocks,coords):
+    require(raw.ndim==2 and raw.shape[1]==7,"documented choice matrix width")
+    d=np.asarray(raw[:,:5],dtype=float)
+    stim=integers(d[:,3],"stimulus codes")
+    require(np.all((stim>=1)&(stim<=36)),"stimulus support")
+    phase=integers(d[:,1],"phase codes")
+    days=integers(np.where(np.isnan(d[:,2]),-1,d[:,2]),"day codes")
+    b=integers(np.asarray(blocks).ravel(),"block codes")
+    return {"target_mapping":target_mapping(stim,d[:,4],coords),
+            "phase_day_counts":[[int(ph),int(day),int(np.sum((phase==ph)&(days==day)))]
+                                for ph,day in np.unique(np.column_stack((phase,days)),axis=0)],
+            "block_counts":{str(k):int(np.sum(b==k)) for k in np.unique(b)},
+            "row_count":len(d)}
+
 def project(exp,raw,excluded,blocks,coords):
-    require(raw.ndim==2 and raw.shape[1]==9,"documented choice matrix width")
-    # MAT decompression is unavoidable. Select only documented design columns; never inspect 7-9.
-    d=np.asarray(raw[:,:6],dtype=float)
+    require(raw.ndim==2 and raw.shape[1]==7,"documented choice matrix width")
+    # Only columns 1-5: source reader, phase, day, stimulus, packed target.
+    # MAT decompression materializes columns 6-7; never select or interpret them.
+    d=np.asarray(raw[:,:5],dtype=float)
     ids=integers(d[:,0],"reader codes")
     phases=integers(d[:,1],"phase codes")
     days=integers(np.where(np.isnan(d[:,2]),-1,d[:,2]),"day codes")
     stim=integers(d[:,3],"stimulus codes")
-    bits=integers(d[:,4:6],"target feature bits")
     require(np.all(np.isin(phases,[5,6,7,8])) and np.all((stim>=1)&(stim<=36)),"phase or stimulus support")
-    require(np.all(bits==(coords[stim]>=3)),"target feature mapping")
+    mapping=target_mapping(stim,d[:,4],coords)
     require(np.all(np.isin(days[phases==6],[1,2,3,4])) and np.all(days[phases!=6]==-1),"phase day mapping")
     ex=set(integers(np.asarray(excluded).ravel(),"source exclusion codes").tolist())
     groups=sorted(set(ids)-ex)
@@ -110,7 +159,7 @@ def project(exp,raw,excluded,blocks,coords):
     table=table[np.argsort(table[:,1],kind="stable")]
     info={"experiment":exp,"source_rows":len(d),"source_reader_count":len(set(ids)),
           "source_excluded_reader_count":len(set(ids)&ex),"eligible_readers":len(groups),
-          "held_readers":len(held),"eligible_rows":len(table),
+          "held_readers":len(held),"eligible_rows":len(table),"target_mapping":mapping,
           "phase_reader_partition_counts":{str(k):[int(np.sum((table[:,3]==k)&(table[:,8]==h))) for h in (0,1)] for k in (5,6,7,8)},
           "training_rows_per_reader_range":[int(min(np.sum((table[:,2]==r)&(table[:,3]==6)) for r in range(len(groups)))),
               int(max(np.sum((table[:,2]==r)&(table[:,3]==6)) for r in range(len(groups))))]}
@@ -127,6 +176,7 @@ def inspect(dest):
             report["stage"]="member_verification"
             a=source(p)
             report["verified_variables"]=list(VARIABLES)
+            report["source_statements"]=a["source_statements"]
             report["stage"]="design_projection"
             coords=geometry(a["STIM"])
             report["stimulus_grid"]=a["STIM"].astype(int).tolist()
@@ -135,9 +185,13 @@ def inspect(dest):
             for exp in (1,2):
                 i=exp-1
                 raw=a["MainChoiceData"][0,i]
-                # Report dimensions only on partial failure, not original reader identifiers or choices.
                 report.setdefault("source_shapes",{})[str(exp)]={"choice_matrix":list(raw.shape),
                     "block_array":list(a["TrainingBlock_IX"][0,i].shape),"exclusion_array":list(a["ExcludedSubjects"][0,i].shape)}
+                report.setdefault("design_metadata",{})[str(exp)]=design_metadata(raw,a["TrainingBlock_IX"][0,i],coords)
+            require(report["design_metadata"]["1"]["target_mapping"]==report["design_metadata"]["2"]["target_mapping"],"cross-experiment target mapping")
+            for exp in (1,2):
+                i=exp-1
+                raw=a["MainChoiceData"][0,i]
                 table,info=project(exp,raw,a["ExcludedSubjects"][0,i],a["TrainingBlock_IX"][0,i],coords)
                 tables.append(table)
                 report["experiments"].append(info)
@@ -153,7 +207,8 @@ def inspect(dest):
             "check":str(e) if isinstance(e,ValueError) and str(e) in {
                 "linkage pin","linkage status","linkage members","unique variable pin","zip directory parity","member path pin",
                 "member pin","variable shape","stimulus integers","stimulus grid","reader codes","phase codes","day codes",
-                "stimulus codes","target feature bits","phase or stimulus support","target feature mapping","phase day mapping",
+                "stimulus codes","target packed codes","target packed-code bijection","phase or stimulus support","stimulus support","phase day mapping",
+                "cross-experiment target mapping","unique source statement pin","source statement pin",
                 "source exclusion codes","eligible readers","block codes","source block row parity","reader phase coverage",
                 "chronological training days","training before test/transfer","documented choice matrix width","reader support"
             } else None})
