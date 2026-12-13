@@ -1,4 +1,4 @@
-name: Karami outcome-blind design projection
+name: Karami outcome-blind design projection and replay
 on:
   push:
     branches: [experiment/canonical-skeleton-local-v1]
@@ -56,11 +56,11 @@ jobs:
           set -euo pipefail
           cd experiments/canonical-skeleton
           py="$RUNNER_TEMP/ambiguity-env/bin/python"
-          "$py" -m unittest test_karami_design -v
+          "$py" -m unittest test_karami_design test_karami_replay -v
           id=$(python3 -c 'import json;print(json.load(open("karami-design-request.json"))["id"])')
           out="results/karami-design/$id"
           mkdir -p "$out"
-          "$py" karami_design.py "$out"
+          "$py" karami_replay.py "$out"
           sha256sum "$out"/*
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'

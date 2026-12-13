@@ -1,0 +1,37 @@
+import unittest
+
+import numpy as np
+
+from karami_replay import load_prior, source_code, chronology, phase_runs, diagnostic
+from karami_design import geometry
+
+class Replay(unittest.TestCase):
+    def test_exact_archive(self):
+        d,grid=load_prior()
+        coords=geometry(grid)
+        for exp,n in ((1,74772),(2,69084)):
+            a,j=diagnostic(d[d[:,0]==exp],coords)
+            self.assertEqual(len(a),n)
+            self.assertEqual(j["actual_encoding_mismatches"],0)
+            self.assertEqual(j["documented_encoding_mismatches"],n//2)
+
+    def test_code(self):
+        coords=geometry(np.arange(1,37).reshape(6,6))
+        np.testing.assert_array_equal(source_code(np.array([1,4,19,36]),coords),[0,2,1,3])
+
+    def fixture(self,phases):
+        a=np.zeros((len(phases),9),dtype=np.int64)
+        for i,(ph,day) in enumerate(phases):
+            a[i,3:5]=ph,day
+        return a
+
+    def test_prior_only(self):
+        a=self.fixture([(6,1),(6,4),(5,-1),(6,5),(7,-1),(8,-1)])
+        np.testing.assert_array_equal(chronology(a),[0,1,2,2,3,3])
+        self.assertEqual(len(phase_runs(a)),6)
+
+    def test_reject_future_or_interleaved(self):
+        for ph in ([(5,-1),(6,1),(7,-1)],[(6,1),(5,-1),(7,-1),(6,5)],
+                   [(6,1),(5,-1),(6,5),(5,-1),(8,-1)],[(6,4),(6,1),(5,-1)]):
+            with self.assertRaises(ValueError):
+                chronology(self.fixture(ph))
