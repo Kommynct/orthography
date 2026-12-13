@@ -40,7 +40,7 @@ def pinned_members():
         members[v]=hits[0]
     return members
 
-def source_statements(z,byhash):
+def source_statements(z,byhash,prior):
     j=json.loads(LINK.read_bytes())
     result={}
     for name in DOC_NAMES:
@@ -52,15 +52,22 @@ def source_statements(z,byhash):
         lines=raw.decode("utf-8-sig").splitlines()
         if name=="README_DATA.txt":
             # Exact schema lines only, including previously omitted binary code notation.
-            numbers=list(range(38,64))+list(range(119,122))
+            numbers=list(range(38,64))+list(range(83,93))+list(range(119,122))
             selected=[(n,lines[n-1]) for n in numbers]
         else:
             # Limited static mapping expressions, not author fitted parameters/results.
             bounds=(15,80) if name=="mixedGLM_on_Choice.m" else (23,65)
             selected=[(i,line.strip()) for i,line in enumerate(lines,1)
                       if bounds[0]<=i<=bounds[1] and len(line)<=250 and
-                      any(s in line.lower() for s in ("oricolormat","chc(","chc =","chc=","num2str","dec2bin","str2num","sprintf","str2double","stimx","[o c]"))]
+                      any(s in line.lower() for s in ("oricolormat","chc(","chc =","chc=","num2str","dec2bin","str2num","sprintf","str2double","stimx","[o c]","cds=","cds =","cdsp(","secsp","de2bi2"))]
         result[name]={"sha256":pin["sha256"],"lines":[{"line":i,"text":line} for i,line in selected]}
+    helpers=[m for m in prior["members"] if m.get("source_name")=="de2bi2.m"]
+    require(len(helpers)==1,"helper path pin")
+    h=helpers[0]
+    raw=z.read(byhash[h["path_sha256"]])
+    require(len(raw)==h["bytes"]==301,"helper size pin")
+    result["de2bi2.m"]={"sha256":digest(raw),"lines":[{"line":i,"text":v}
+        for i,v in enumerate(raw.decode("utf-8-sig").splitlines(),1)]}
     return result
 
 def source(path):
@@ -81,7 +88,7 @@ def source(path):
             arr=loadmat(io.BytesIO(raw),variable_names=[v],verify_compressed_data_integrity=True)[v]
             require(tuple(arr.shape)==tuple(m["variables"][0]["shape"]),"variable shape")
             result[v]=arr
-        result["source_statements"]=source_statements(z,byhash)
+        result["source_statements"]=source_statements(z,byhash,prior)
     return result
 
 def integers(a,msg):
@@ -103,24 +110,42 @@ def held_groups(exp,readers):
     return set(ordered[:len(ordered)//3])
 
 def target_mapping(stim,packed,coords):
-    # Establish packed code semantics from target-only rows and documented STIM axes.
-    # Do not infer response code semantics from choices.
     codes=integers(packed,"target packed codes")
     bits=(coords[stim]>=3).astype(int)
-    pairs=np.unique(np.column_stack((bits,codes)),axis=0)
-    require(pairs.shape==(4,3) and len(np.unique(pairs[:,:2],axis=0))==4 and
-            len(set(pairs[:,2]))==4,"target packed-code bijection")
-    return [{"orientation":int(o),"color":int(c),"source_code":int(k)} for o,c,k in pairs]
+    require(np.array_equal(codes,2*bits[:,0]+bits[:,1]),"exact documented target parity")
+    return [{"orientation":o,"color":c,"source_code":2*o+c} for o in (0,1) for c in (0,1)]
 
-def design_metadata(raw,blocks,coords):
+RAW_COLS=("experiment","source_row","anonymous_group","phase","day","stimulus","target_code","block","source_excluded")
+
+def raw_projection(exp,raw,excluded,blocks):
     require(raw.ndim==2 and raw.shape[1]==7,"documented choice matrix width")
     d=np.asarray(raw[:,:5],dtype=float)
-    stim=integers(d[:,3],"stimulus codes")
-    require(np.all((stim>=1)&(stim<=36)),"stimulus support")
+    ids=integers(d[:,0],"reader codes")
     phase=integers(d[:,1],"phase codes")
     days=integers(np.where(np.isnan(d[:,2]),-1,d[:,2]),"day codes")
+    stim=integers(d[:,3],"stimulus codes")
+    code=integers(d[:,4],"target packed codes")
+    require(np.all((stim>=1)&(stim<=36)),"stimulus support")
+    ex=integers(np.asarray(excluded).ravel(),"source exclusion codes")
     b=integers(np.asarray(blocks).ravel(),"block codes")
-    return {"target_mapping":target_mapping(stim,d[:,4],coords),
+    require(len(b)==len(d),"source block row parity")
+    _,anon=np.unique(ids,return_inverse=True)
+    return np.column_stack([np.full(len(d),exp),np.arange(len(d)),anon,phase,days,stim,code,b,np.isin(ids,ex)]).astype(np.int64)
+
+def design_metadata(d,coords):
+    phase,days,stim,code,b,excluded=d[:,3:].T
+    expected=2*(coords[stim,0]>=3).astype(int)+(coords[stim,1]>=3).astype(int)
+    counts=[]
+    for (ph,st,k,ex),n in zip(*np.unique(np.column_stack([phase,stim,code,excluded]),axis=0,return_counts=True)):
+        counts.append([int(ph),int(st),int(k),int(ex),int(n)])
+    summary=[]
+    for ph in np.unique(phase):
+        for ex in (0,1):
+            mask=(phase==ph)&(excluded==ex)
+            summary.append({"phase":int(ph),"source_excluded":bool(ex),"rows":int(mask.sum()),
+                            "target_mismatches":int(np.sum(mask&(code!=expected))),
+                            "observed_target_codes":sorted(set(map(int,code[mask])))})
+    return {"phase_target_parity":summary,"phase_stimulus_target_counts":counts,
             "phase_day_counts":[[int(ph),int(day),int(np.sum((phase==ph)&(days==day)))]
                                 for ph,day in np.unique(np.column_stack((phase,days)),axis=0)],
             "block_counts":{str(k):int(np.sum(b==k)) for k in np.unique(b)},
@@ -136,9 +161,10 @@ def project(exp,raw,excluded,blocks,coords):
     days=integers(np.where(np.isnan(d[:,2]),-1,d[:,2]),"day codes")
     stim=integers(d[:,3],"stimulus codes")
     require(np.all(np.isin(phases,[5,6,7,8])) and np.all((stim>=1)&(stim<=36)),"phase or stimulus support")
-    mapping=target_mapping(stim,d[:,4],coords)
     require(np.all(np.isin(days[phases==6],[1,2,3,4])) and np.all(days[phases!=6]==-1),"phase day mapping")
     ex=set(integers(np.asarray(excluded).ravel(),"source exclusion codes").tolist())
+    eligible=~np.isin(ids,list(ex))
+    mapping=target_mapping(stim[eligible],d[eligible,4],coords)
     groups=sorted(set(ids)-ex)
     require(len(groups)>=3,"eligible readers")
     b=integers(np.asarray(blocks).ravel(),"block codes")
@@ -181,14 +207,25 @@ def inspect(dest):
             coords=geometry(a["STIM"])
             report["stimulus_grid"]=a["STIM"].astype(int).tolist()
             tables=[]
+            projections=[]
             report["experiments"]=[]
             for exp in (1,2):
                 i=exp-1
                 raw=a["MainChoiceData"][0,i]
                 report.setdefault("source_shapes",{})[str(exp)]={"choice_matrix":list(raw.shape),
                     "block_array":list(a["TrainingBlock_IX"][0,i].shape),"exclusion_array":list(a["ExcludedSubjects"][0,i].shape)}
-                report.setdefault("design_metadata",{})[str(exp)]=design_metadata(raw,a["TrainingBlock_IX"][0,i],coords)
-            require(report["design_metadata"]["1"]["target_mapping"]==report["design_metadata"]["2"]["target_mapping"],"cross-experiment target mapping")
+                d=raw_projection(exp,raw,a["ExcludedSubjects"][0,i],a["TrainingBlock_IX"][0,i])
+                projections.append(d)
+                report.setdefault("design_metadata",{})[str(exp)]=design_metadata(d,coords)
+            # Preserve exact minimal anonymized design even if a subsequent certification fails.
+            raw_design=np.concatenate(projections)
+            raw_path=dest/"unvalidated_design.npz"
+            np.savez_compressed(raw_path,design=raw_design,stimulus_grid=a["STIM"].astype(np.int64))
+            report["unvalidated_design"]={"sha256":digest(raw_path.read_bytes()),"shape":list(raw_design.shape),
+                "columns":list(RAW_COLS),"rows_sha256":digest(raw_design.tobytes()),
+                "certified_for_prediction":False}
+            require(all(v["target_mismatches"]==0 for j in report["design_metadata"].values()
+                        for v in j["phase_target_parity"] if not v["source_excluded"]),"exact documented target parity")
             for exp in (1,2):
                 i=exp-1
                 raw=a["MainChoiceData"][0,i]
@@ -207,8 +244,8 @@ def inspect(dest):
             "check":str(e) if isinstance(e,ValueError) and str(e) in {
                 "linkage pin","linkage status","linkage members","unique variable pin","zip directory parity","member path pin",
                 "member pin","variable shape","stimulus integers","stimulus grid","reader codes","phase codes","day codes",
-                "stimulus codes","target packed codes","target packed-code bijection","phase or stimulus support","stimulus support","phase day mapping",
-                "cross-experiment target mapping","unique source statement pin","source statement pin",
+                "stimulus codes","target packed codes","exact documented target parity","phase or stimulus support","stimulus support","phase day mapping",
+                "helper path pin","helper size pin","unique source statement pin","source statement pin",
                 "source exclusion codes","eligible readers","block codes","source block row parity","reader phase coverage",
                 "chronological training days","training before test/transfer","documented choice matrix width","reader support"
             } else None})
