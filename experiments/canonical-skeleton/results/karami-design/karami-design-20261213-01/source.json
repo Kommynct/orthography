@@ -1,0 +1,108 @@
+{
+  "status": "KARAMI_DESIGN_PARTIAL",
+  "stage": "design_projection",
+  "errors": [
+    {
+      "stage": "design_projection",
+      "exception": "ValueError",
+      "check": "documented choice matrix width"
+    }
+  ],
+  "human_outcome_values_read": false,
+  "response_columns_selected": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "zip_sha256": "f52ce139bdade092ae67fe69d34994580d5f2aa0f3044c954201d862ccd3940e",
+  "linkage_blob": "c0ec5b596e591cd8e3420dc8db3efac5ded5bc39",
+  "columns": [
+    "experiment",
+    "source_row",
+    "reader",
+    "phase",
+    "day",
+    "stimulus",
+    "orientation_level",
+    "color_level",
+    "held_reader",
+    "prior_training",
+    "block"
+  ],
+  "source_experiments": [
+    1,
+    2
+  ],
+  "verified_variables": [
+    "MainChoiceData",
+    "STIM",
+    "ExcludedSubjects",
+    "TrainingBlock_IX",
+    "SubjectsPerceptualLevels"
+  ],
+  "stimulus_grid": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  ],
+  "experiments": [],
+  "source_shapes": {
+    "1": {
+      "choice_matrix": [
+        94152,
+        7
+      ],
+      "block_array": [
+        94152,
+        1
+      ],
+      "exclusion_array": [
+        1,
+        1
+      ]
+    }
+  }
+}
