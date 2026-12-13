@@ -1,12 +1,12 @@
-# Phase186 — independent learned-identity qualification blocked
+# Phase186 — independent numeral evidence acquisition; synthesis paused
 
-**Observer and solver NOT qualified.** Preserve Phase186, acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer and accepted inventory. Diagnostic exception exhausted. No synthesis or generator-directed work. Public CPU GitHub Actions only.
+**Observer and solver NOT qualified.** Preserve Phase186, acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer and accepted inventory. Diagnostic exception exhausted; no synthesis or generator-directed work. Public CPU GitHub Actions only.
 
 ## Evidence
-- [Contract](docs/CONTRACT.md), [exposure ledger](history/DATA.md), [previous state](https://github.com/Kommynct/orthography/blob/8ec7c1a2face6d5db543f2f77512fb631c0c9440/PROJECT_STATE.md).
-- Contour categorical [49056767787](https://github.com/Kommynct/orthography/actions/runs/49056767787): 60 readers/5760 choices, all eligible outcomes exposed and retired; sequential learning failed. Original RT gate unchanged. Pető and Beukema closed.
-- [Learned identity schema](https://github.com/Kommynct/orthography/actions/runs/49068081492), archive 8ec7c1a2face6d5db543f2f77512fb631c0c9440, blob 9ea06d086de7a328476ba3bd6ddfa447c9a1fa11: 108 exact files/11,369,828 bytes, zero errors; no human outcome rows, images or protected data read. Jacoby two trial-like files with 58092 physical records including headers, answer meaning and exact stimulus mapping not certified; no original images/code in archive. Deferred.
-- **Diel already retired**: [48973517270](https://github.com/Kommynct/orthography/actions/runs/48973517270), 2520 exposed naming choices; lead fails, only eight one-to-one named keys. Re-auditing metadata/schema was redundant. Do not reacquire or refit. [Prior definitive report](experiments/canonical-skeleton/TRAINING_SOURCE_REPORT.md).
+- [Contract](docs/CONTRACT.md), [ledger](history/DATA.md), [previous state](https://github.com/Kommynct/orthography/blob/5b017ae9c09f18d38f05cdc5a3ab570a0370bbfa/PROJECT_STATE.md).
+- Contour categorical 49056767787 failed; all eligible folds retired. Pető/Beukema closed. Diel already exposed and retired, no repeat. Jacoby schema 49068081492 deferred: answer/geometry unverified, no image/task code.
+- New Garrett 2022 DOI 10.1007/s42113-021-00122-1, OSF 8sgy3: four nine-way numeral/dot sets, two language cohorts, cross-familiarity visual identification. Public source code/data link verified from publisher; exact selected responses, stimulus parity, learning status and script independence not established.
+- New Karami 2024 DOI 10.1038/s41539-024-00226-w, Figshare 21268509: four-choice conjunction learning, two feedback conditions, 37 participants in Exp1/2; auxiliary feature-integration evidence only.
 
-## Next decision
-Independent family actual learned-identity wrong-choice evidence remains unavailable in verified sources. [Recognition report](experiments/canonical-skeleton/RECOGNITION_SOURCE_REPORT.md) records dispositions and limitations. Suchow/Pelli artificial Gabor alphabet raw archive unverified; McCarter binary association, Dosher frequency-only, sensorimotor old/new do not qualify. Before any new request, check full ledger by DOI/OSF ID/author/family; require a concrete new source/access or method not a repeated closed audit. No reserve spending, diagnostic generation, gate changes or unverified source claims. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
+## Next
+[Recognition report](experiments/canonical-skeleton/RECOGNITION_SOURCE_REPORT.md) freezes bounded metadata-only inventory. Full ledger checked by DOI/OSF ID/author/family; no previous Garrett or Karami route found. No outcomes or assets, source-code execution or protected reads. Check scientific status, then decide if exact response/geometry/schema audit is justified; no assumed independence or synthesis. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
