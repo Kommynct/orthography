@@ -127,7 +127,7 @@ def linkage(j,x):
 
 def prior_dot_samples(j,x,strata):
     raw=FAILED.read_bytes()
-    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()==FAILED_BLOB,"failed mapping blob")
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes(1)+raw).hexdigest()==FAILED_BLOB,"failed mapping blob")
     previous=json.loads(raw)
     require(previous["status"]=="GARRETT_PRESCORE_PARTIAL" and
             not previous["human_outcome_values_read"] and not previous["protected_outcomes_read"] and
