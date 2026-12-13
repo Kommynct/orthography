@@ -11,4 +11,4 @@
 
 ## Next decision
 
-Request narrow authorization for a separate categorical-only developmental contour endpoint (retain all source records and published eligibility; ignore RT; freeze design, exact identities, predictions, reader/stimulus splits and admission criteria before any test access). Original full source gate stays failed. No independent qualification from category generalization. If not authorized, stop contour evaluation. Independent exact-display source-disjoint glyph-family and reader evidence still required. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
+User authorized separate categorical-only development. [Frozen protocol](experiments/canonical-skeleton/CONTOUR_CATEGORICAL_PROTOCOL.md). First run must verify and commit exact 60-reader eligibility, all 5760 eligible test rows, study history, image prescores and two structure-disjoint folds without selected test access. Then pin pretest archive and explicitly evaluate. Original full source gate failed unchanged. No RT use; no independent qualification or synthesis. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
