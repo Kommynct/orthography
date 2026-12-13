@@ -1,0 +1,2306 @@
+{
+  "status": "NUMERAL_CONJUNCTION_LINKAGE_ONLY",
+  "prior_blob": "322edec738ff33230fd6b78f1bbfb3cb10e1b81f",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "stimuli_decoded": false,
+  "independent_qualified": false,
+  "garrett": [
+    {
+      "public_file_id": "wgd3s",
+      "extension": ".m",
+      "size": 2944,
+      "sha256": "f321aa23146f106a07a0d46753ac90faa0409602ef8b74c359472052c15fa1a9",
+      "source_name": "s_DataOrganisation.m",
+      "line_count": 100,
+      "selected_static_expressions": [
+        {
+          "line": 5,
+          "expression": "Contrast = nan( size(Data.exp,1) / numel(unique(Data.exp(:,13,1))), numel(unique(Data.exp(:,13,1))), size(Data.exp,3) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 7,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 8,
+          "expression": "data = sortrows(Data.exp(:,:,p), 13);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 9,
+          "expression": "acc  = data(:, 8);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 10,
+          "expression": "Contrast(:,:,p) = reshape(acc, [ length(acc)/numel(unique(Data.exp(:,13,1))), numel(unique(Data.exp(:,13,1)))]);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 11,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 12,
+          "expression": "Data.ContrastLvl = Contrast;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 13,
+          "expression": "clear Contrast p data acc",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 17,
+          "expression": "Response = nan( size(Data.exp,1) / numel(unique(Data.exp(:,6,1))), numel(unique(Data.exp(:,6,1))), size(Data.exp,3) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 18,
+          "expression": "RespAcc  = Response;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 20,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 21,
+          "expression": "data = sortrows(Data.exp(:,:,p), 6);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 22,
+          "expression": "acc  = data(:, 8);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 23,
+          "expression": "rsp  = data(:, 7);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 24,
+          "expression": "Response(:,:,p) = reshape(rsp, [ length(rsp)/numel(unique(Data.exp(:,6,1))), numel(unique(Data.exp(:,6,1)))]);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 25,
+          "expression": "RespAcc(:,:,p) = reshape(acc, [ length(acc)/numel(unique(Data.exp(:,6,1))), numel(unique(Data.exp(:,6,1)))]);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 26,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 27,
+          "expression": "Data.Response = Response;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 28,
+          "expression": "Data.RespAcc  = RespAcc;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 29,
+          "expression": "clear Response RespAcc p data acc rsp",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 33,
+          "expression": "BlockAcc = nan( size(Data.exp,1) / numel(unique(Data.exp(:,4,1))), numel(unique(Data.exp(:,4,1))), size(Data.exp,3) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 34,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 35,
+          "expression": "data = sortrows(Data.exp(:,:,p), 4);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 36,
+          "expression": "acc  = data(:, 8);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 37,
+          "expression": "BlockAcc(:,:,p) = reshape(acc, [ length(acc)/numel(unique(Data.exp(:,4,1))), numel(unique(Data.exp(:,4,1)))]);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 38,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 39,
+          "expression": "Data.BlockAcc = BlockAcc;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 40,
+          "expression": "Data.Acc = permute( nanmean(Data.BlockAcc), [3,2,1] );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 41,
+          "expression": "Data.TotalAcc = nanmean( Data.Acc, 2);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 42,
+          "expression": "clear p data acc BlockAcc",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 45,
+          "expression": "Data.ContrastBlockAcc = nan( size(Data.exp,1) / ( numel(unique(Data.exp(:,4,1))) * numel(unique(Data.exp(:,13,1))) ), numel(unique(Data.exp(:,4,1))), numel(unique(Data.exp(:,13,1))), size(Data.exp,3) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 46,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 47,
+          "expression": "ExpData = sortrows(Data.exp(:,:,p), [13,4] );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 48,
+          "expression": "Data.ContrastBlockAcc(:,:,:,p) = reshape( ExpData(:,8), [size(ExpData,1)/numel(unique(ExpData(:,4)))/numel(unique(ExpData(:,13))), numel(unique(ExpData(:,4))), numel(unique(ExpData(:,13)))] );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 49,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 50,
+          "expression": "clear p ExpData",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 52,
+          "expression": "Rsp = Data.exp(:,7,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 53,
+          "expression": "Cnd = Data.exp(:,6,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 54,
+          "expression": "Fq = nan(9,9,size(Data.exp,3));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 56,
+          "expression": "for cnds = 1:9",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 57,
+          "expression": "for rsps = 1:9",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 58,
+          "expression": "Fq(cnds, rsps, :) = sum(Rsp == rsps & Cnd==cnds);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 59,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 60,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 61,
+          "expression": "Data.RespFq = Fq;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 62,
+          "expression": "Data.RespPropFq = Data.RespFq ./ repmat( sum(Data.RespFq,2), [1,9,1]);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 63,
+          "expression": "clear cnds rsps Fq Cnd Rsp",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 68,
+          "expression": "Data.PracticeContrast = Data.prac(:,12,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 69,
+          "expression": "Data.PracticeContrast = permute(Data.PracticeContrast, [1,3,2]);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "612d97154e5ee5006c290e97",
+      "extension": ".m",
+      "size": 3541,
+      "sha256": "5284ce0fb1bf4f94f80642e3fca072399e3677a1de8c3b4466b5ee57b168b286",
+      "source_name": "s_LoadDataScript.m",
+      "line_count": 78,
+      "selected_static_expressions": [
+        {
+          "line": 2,
+          "expression": "Data.raw = nan( 1305, 18, length(v.files) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 8,
+          "expression": "[NumData, fname, StrData] = f_LoadSave( fullfile(v.path.data, f), v.path.mat );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 14,
+          "expression": "TrialVect = [1:135, repmat(1:90, [1,13])] ;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 15,
+          "expression": "while any(TrialVect~=NumData(:,5))",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 18,
+          "expression": "P1 = find( TrialVect == NumData(:,5) == 0, 1,  );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 19,
+          "expression": "P2 = find( TrialVect(P1:end) == NumData(P1,5), 1,  )-1;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 26,
+          "expression": "tmp(P1:P1+P2-1,5) = TrialVect(P1:P1+P2-1);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 38,
+          "expression": "for Block = 1:13",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 42,
+          "expression": "Idx = length(find( NumData(:,4)==Block & NumData(:,6)==Cnds & NumData(:,13)==CntLvl ));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 45,
+          "expression": "Fill = find( NumData(:,4)==Block & isnan(NumData(:,6))==1, 1,  );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 62,
+          "expression": "Data.raw(1:size(NumData,1),1:size(NumData,2),fn) = NumData;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 63,
+          "expression": "Data.txt(1:size(StrData,1),1:size(StrData,2),fn) = StrData;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 69,
+          "expression": "Data.raw(1:size(NumData,1),1:size(NumData,2),fn) = NumData;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 70,
+          "expression": "Data.txt(1:size(StrData,1),1:size(StrData,2),fn) = StrData;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 76,
+          "expression": "Data.raw = Data.raw(:,:,1:size(Data.txt,3));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 77,
+          "expression": "v.ID = v.ID(1:size(Data.txt,3));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "3y27s",
+      "extension": ".m",
+      "size": 5020,
+      "sha256": "e557650b5a99d7c667c3eb0cc154ce378cb7e72080d85b4ce1c1e542b9073af9",
+      "source_name": "s_AustralianBaseAnalysis.m",
+      "line_count": 137,
+      "selected_static_expressions": [
+        {
+          "line": 16,
+          "expression": "v.path.mat  = fullfile( v.path.home,  );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 34,
+          "expression": "v.KMcolors = [.8     .2     1;            ...",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 48,
+          "expression": "imgarray = load( );",
+          "geometry_file_literals": [
+            "DotStim.mat"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 60,
+          "expression": "PracRowEnd = find(Data.raw(:,4)==0,1, );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 61,
+          "expression": "Data.exp = Data.raw(PracRowEnd+1:end,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 62,
+          "expression": "Data.prac = Data.raw(1:PracRowEnd,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 63,
+          "expression": "Data.txt = Data.txt(PracRowEnd+2:end,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 66,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 67,
+          "expression": "Data.exp(Data.exp(:,7,p)==666,7,p) = nan;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 92,
+          "expression": "Cmat = confusionmat( Data.exp(:,6,Parts(lang,p)), Data.exp(:,7,Parts(lang,p)) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 124,
+          "expression": "Data.Output.Stress = Stress;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 125,
+          "expression": "Data.Output.MDS2 = MDS2;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 126,
+          "expression": "Data.Output.MDS3 = MDS3;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 127,
+          "expression": "Data.Output.RawConfusionMat = RawConfusionMat;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 128,
+          "expression": "Data.Output.BiasConfusionMat = ConfusionMat;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 129,
+          "expression": "Data.Output.BiasMDS2 = BiasMDS2;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 130,
+          "expression": "Data.Output.BiasMDS3 = BiasMDS3;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 131,
+          "expression": "Data.Output.UnbiasConfusionMat = UnbiasConfusionMat;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 135,
+          "expression": "save( ,  , );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "rcjyp",
+      "extension": ".m",
+      "size": 5005,
+      "sha256": "06305155e43df2d84b11f76292aa0ad56ad8bb4a734d63e3cb5de59936f78bc0",
+      "source_name": "s_TaiwanBaseAnalysis.m",
+      "line_count": 137,
+      "selected_static_expressions": [
+        {
+          "line": 16,
+          "expression": "v.path.mat  = fullfile( v.path.home,  );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 34,
+          "expression": "v.KMcolors = [.8     .2     1;            ...",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 48,
+          "expression": "imgarray = load( );",
+          "geometry_file_literals": [
+            "DotStim.mat"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 60,
+          "expression": "PracRowEnd = find(Data.raw(:,4)==0,1, );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 61,
+          "expression": "Data.exp = Data.raw(PracRowEnd+1:end,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 62,
+          "expression": "Data.prac = Data.raw(1:PracRowEnd,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 63,
+          "expression": "Data.txt = Data.txt(PracRowEnd+2:end,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 66,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 67,
+          "expression": "Data.exp(Data.exp(:,7,p)==666,7,p) = nan;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 92,
+          "expression": "Cmat = confusionmat( Data.exp(:,6,Parts(lang,p)), Data.exp(:,7,Parts(lang,p)) );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 124,
+          "expression": "Data.Output.Stress = Stress;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 125,
+          "expression": "Data.Output.MDS2 = MDS2;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 126,
+          "expression": "Data.Output.MDS3 = MDS3;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 127,
+          "expression": "Data.Output.RawConfusionMat = RawConfusionMat;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 128,
+          "expression": "Data.Output.BiasConfusionMat = ConfusionMat;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 129,
+          "expression": "Data.Output.BiasMDS2 = BiasMDS2;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 130,
+          "expression": "Data.Output.BiasMDS3 = BiasMDS3;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 131,
+          "expression": "Data.Output.UnbiasConfusionMat = UnbiasConfusionMat;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 135,
+          "expression": "save( ,  , );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "612d9872af610c0061dfe1b5",
+      "extension": ".m",
+      "size": 2718,
+      "sha256": "293dc9d05cb5f0d742eeea52c29a6ef552a502f3c7f7fa6c7aed1e6fb98bb741",
+      "source_name": "s_VariableDataLoad.m",
+      "line_count": 77,
+      "selected_static_expressions": [
+        {
+          "line": 20,
+          "expression": "v.path.mat  = fullfile( v.path.home,  );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 38,
+          "expression": "v.KMcolors = [.8     .2     1;            ...",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 52,
+          "expression": "imgarray = load( );",
+          "geometry_file_literals": [
+            "DotStim.mat"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 64,
+          "expression": "PracRowEnd = find(Data.raw(:,4)==0,1, );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 65,
+          "expression": "Data.exp = Data.raw(PracRowEnd+1:end,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 66,
+          "expression": "Data.prac = Data.raw(1:PracRowEnd,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 67,
+          "expression": "Data.txt = Data.txt(PracRowEnd+2:end,:,:);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 70,
+          "expression": "for p = 1:size(Data.exp,3)",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 71,
+          "expression": "Data.exp(Data.exp(:,7,p)==666,7,p) = nan;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "7zgtb",
+      "extension": ".m",
+      "size": 829,
+      "sha256": "ba96edeca521738f6333aa83831df01fb402dc43a324873ff625755fb61a1ff0",
+      "source_name": "s_StimArray.m",
+      "line_count": 33,
+      "selected_static_expressions": [
+        {
+          "line": 2,
+          "expression": "clear; close; clc;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 3,
+          "expression": "cd( );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 5,
+          "expression": "fn = { ,  ,  ,  };",
+          "geometry_file_literals": [],
+          "command_labels": [
+            "dots",
+            "chinese",
+            "thai"
+          ]
+        },
+        {
+          "line": 7,
+          "expression": "BG = 0;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 8,
+          "expression": "Targ = .1;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 9,
+          "expression": "imgarray = num2cell(nan(4,9));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 11,
+          "expression": "for lang = 1:4",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 13,
+          "expression": "for im = 1:9",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 15,
+          "expression": "RawImg = imread( strcat( fn{lang}, num2str(im),    ));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 16,
+          "expression": "Img = zeros(221, 221);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 17,
+          "expression": "Img(1:size(RawImg,1), 1:size(RawImg,2)) = RawImg(:,:,4);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 18,
+          "expression": "Img = mat2gray(Img);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 20,
+          "expression": "Img(Img~=0) = .99;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 21,
+          "expression": "Img(Img==0) = BG;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 22,
+          "expression": "Img(Img==.99) = Targ;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 23,
+          "expression": "imgarray{lang,im} = Img;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 25,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 27,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 30,
+          "expression": "cd( );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 31,
+          "expression": "save( ,  );",
+          "geometry_file_literals": [
+            "StimArrayImages.mat"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 32,
+          "expression": "fprintf( );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "fbrkm",
+      "extension": ".mat",
+      "size": 96001,
+      "sha256": "5dc780016936a8730b1aa81474efabf83feb5460f8c0a3f5cbe89c982e0f18df",
+      "variables": [
+        {
+          "name": "imgarray",
+          "shape": [
+            4,
+            9
+          ],
+          "class": "cell"
+        }
+      ],
+      "array_values_read": false
+    },
+    {
+      "public_file_id": "qbemf",
+      "extension": ".mat",
+      "size": 5212,
+      "sha256": "3ee83b3f8363309da7be961db7fe98325403d340878130c384873ebf6c727824",
+      "variables": [
+        {
+          "name": "imgarray",
+          "shape": [
+            1,
+            9
+          ],
+          "class": "cell"
+        }
+      ],
+      "array_values_read": false
+    },
+    {
+      "public_file_id": "ah48u",
+      "extension": ".csv",
+      "size": 916768,
+      "sha256": "a7b3c9052b17b73d287ce4b1cc0124840e77742bd30b369c480d0d2717212ea6",
+      "fields": [
+        "NativeLangNumber",
+        "LanuageNumber",
+        "SessionNumber",
+        "Block",
+        "TrialNum",
+        "ConditionNumber",
+        "Response",
+        "Accuracy",
+        "RT",
+        "MovementOnsetTime",
+        "TimeInMotion",
+        "SignalContrast",
+        "SignalContrastNumber",
+        "StimDisplayTime",
+        "MaskTime",
+        "MaxResponseTime",
+        "MousePositionXY",
+        "MouseAngle",
+        "WheelOrder",
+        "NoiseMuSigma",
+        "ParticipantID",
+        "LanuageTested",
+        "SessionTested",
+        "NativeLanuage",
+        "Date",
+        "ResponseDevice"
+      ],
+      "header_sha256": "6a084be0d61597b97051a8c5692c9b8cdc3709c0256c8ddb94dfb191028407f0",
+      "participant_rows_interpreted": 0
+    },
+    {
+      "public_file_id": "612d9960af610c0060dfdcb7",
+      "extension": ".mat",
+      "size": 22860,
+      "sha256": "30e44742adc2d767e1299a2f8d8c635af71808bec96787243c6fb37202608339",
+      "variables": [
+        {
+          "name": "data",
+          "shape": [
+            1305,
+            18
+          ],
+          "class": "double"
+        }
+      ],
+      "array_values_read": false
+    },
+    {
+      "public_file_id": "75y9s",
+      "extension": ".m",
+      "size": 1092,
+      "sha256": "9540b2b7da1a894a3e548f8c85e6d971417f501a5aa49fb8fed74c2463fd34af",
+      "source_name": "s_Dots2Mat.m",
+      "line_count": 26,
+      "selected_static_expressions": [
+        {
+          "line": 1,
+          "expression": "clear; close; clc;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 2,
+          "expression": "cd( );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 4,
+          "expression": "fn = { , , , , ,...",
+          "geometry_file_literals": [
+            "Dots1.tif",
+            "Dots2.tif",
+            "Dots3.tif",
+            "Dots4.tif",
+            "Dots5.tif"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 5,
+          "expression": ", , , };",
+          "geometry_file_literals": [
+            "Dots6.tif",
+            "Dots7.tif",
+            "Dots8.tif",
+            "Dots9.tif"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 8,
+          "expression": "BG = 1;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 9,
+          "expression": "T  = 0;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 10,
+          "expression": "imgarray = num2cell(nan(1,9));",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 11,
+          "expression": "rawimgarray = imgarray;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 13,
+          "expression": "for img = 1:9",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 14,
+          "expression": "RawImg = imread( fn{img} );",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 15,
+          "expression": "Img = zeros(221,221,3);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 16,
+          "expression": "Img(1:size(RawImg,1), 1:size(RawImg,2), 1:3) = RawImg(:,:,1:3);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 17,
+          "expression": "Img = mat2gray(Img);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 18,
+          "expression": "Img = Img(:,:,1);",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 19,
+          "expression": "Img(Img~=0) = 99;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 20,
+          "expression": "Img(Img==0) = BG;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 21,
+          "expression": "Img(Img==99) = T;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 22,
+          "expression": "imgarray{img} = Img;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 23,
+          "expression": "end",
+          "geometry_file_literals": [],
+          "command_labels": []
+        },
+        {
+          "line": 25,
+          "expression": "save( ,  )",
+          "geometry_file_literals": [
+            "DotStim.mat"
+          ],
+          "command_labels": []
+        },
+        {
+          "line": 26,
+          "expression": "clear; close; clc;",
+          "geometry_file_literals": [],
+          "command_labels": []
+        }
+      ],
+      "source_executed": false,
+      "note": "Comments, most literals and long numeric arrays removed; not executable source."
+    },
+    {
+      "public_file_id": "6jpmr",
+      "extension": ".mat",
+      "size": 222996,
+      "sha256": "ed24168fb334289ab819275d52a4e375210d26b2c1ce856e6bc3be433eb9979e",
+      "variables": [
+        {
+          "name": "txt",
+          "shape": [
+            1306,
+            26
+          ],
+          "class": "cell"
+        }
+      ],
+      "array_values_read": false
+    }
+  ],
+  "errors": [],
+  "karami": {
+    "members": [
+      {
+        "path_sha256": "16625a750f5603129ae5dc0b3ee662b39b1da5c4beb1f06a9eb5bbbebe82cdfb",
+        "bytes": 18595,
+        "sha256": "186323eff9105b2fd6382135968f711e69db7553e3b5d43b6af2d7a6e12d345c",
+        "variables": [
+          {
+            "name": "AccuracyDATA",
+            "shape": [
+              1,
+              4
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "58803a2d8c82d6183e9c8dfe3219357568430ad91f34f8fa595c029ee03d83e0",
+        "bytes": 377,
+        "sha256": "70062cd8ba222986f784bf6f385e855772ed64bbf59c08324eeed4c85d62fe99",
+        "variables": [
+          {
+            "name": "AgeSexHandedness",
+            "shape": [
+              3,
+              6
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "9b3f5b6e21d6323dd6af2dd37bf01837c7795fbc4abb9f0d1a65ea3f5a167af1",
+        "bytes": 793,
+        "sha256": "c5ae9b0da272b8b0bebce1cb29189a72eabd8ba586c3e26f2f3263f530cee646",
+        "variables": [
+          {
+            "name": "BaseDATA",
+            "shape": [
+              4,
+              3
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "8718227279a243dcff970bd7fe12c20dd67b8c2badc1e48032015703ea2960fa",
+        "bytes": 230,
+        "sha256": "1fdd5e1ff01b196370454414306963504a5633105f308e5b3e142a09a2074375",
+        "variables": [
+          {
+            "name": "ExcludedSubjects",
+            "shape": [
+              1,
+              4
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "b2fdef054748db9d3c637b7593efae3fe35d857a7859599ffc556481426053fe",
+        "bytes": 846367,
+        "sha256": "36011def44bd5bb25a8998d1461d100c5e8989a4d20f2466eef5d0c47c2ece0b",
+        "variables": [
+          {
+            "name": "MainChoiceData",
+            "shape": [
+              1,
+              4
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "1becb590bf92b89761dbd205da48ab09bf67a04dd40268ece51955756cd2f65f",
+        "bytes": 3710,
+        "sha256": "e61a78ac40c264c75f7c65609aee538ed20a89a4a81f2391fdbd511647ac299a",
+        "variables": [
+          {
+            "name": "PrePost",
+            "shape": [
+              4,
+              1
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "29444edd041f68e667fbd8f45f52c670714ebfaeaa9139866ba18db389a58f8c",
+        "bytes": 6236,
+        "sha256": "da76a91ee779bcaceceb0b1b65ba0ab79fc75692a03a5ef809aa842a2d555e7f",
+        "source_name": "README_DATA.txt",
+        "line_count": 174,
+        "schema_documentation": [
+          {
+            "line": 2,
+            "documentation": "The Data folder contains the dataset used to generate the results can be found in the paper (Visual perceptual learning of feature conjunctions leverages non-linear mixed selectivity 2024)."
+          },
+          {
+            "line": 4,
+            "documentation": "The excel files are self-explanatory tables with column labels, however, to avoid confusions:"
+          },
+          {
+            "line": 5,
+            "documentation": "Exp: experiment, LI: learning index, Cond (1: near transfer, 2: far transfer), Ftr (1: orientation, 2: color, 3: conjunction),"
+          },
+          {
+            "line": 6,
+            "documentation": "PF (task performance/probability correct)."
+          },
+          {
+            "line": 10,
+            "documentation": "* the data matrices are mostly cells constructed in a way that each experiment data can be found inside the corresponding cell (1-4)"
+          },
+          {
+            "line": 15,
+            "documentation": "The grand matrices for each experiment ({experiment}) coded in the following way:"
+          },
+          {
+            "line": 16,
+            "documentation": "each row is a single trial/observation"
+          },
+          {
+            "line": 19,
+            "documentation": "subject--condition--day--condition--repetition number--stimulus--response"
+          },
+          {
+            "line": 21,
+            "documentation": "subject: subjects ID (by number)"
+          },
+          {
+            "line": 23,
+            "documentation": "1: pre orientation (gray gratings)"
+          },
+          {
+            "line": 24,
+            "documentation": "2: post orientation"
+          },
+          {
+            "line": 25,
+            "documentation": "3: pre color (colored disc)"
+          },
+          {
+            "line": 26,
+            "documentation": "4: post color"
+          },
+          {
+            "line": 28,
+            "documentation": "stimulus: levels 1-15  ( anticlockwise to clockwise tilt  / red to purple )"
+          },
+          {
+            "line": 29,
+            "documentation": "response code:"
+          },
+          {
+            "line": 35,
+            "documentation": "day: always NaN"
+          },
+          {
+            "line": 38,
+            "documentation": "subject--condition--day--stimulus--stimulus binary code--response binary code--response accuracy"
+          },
+          {
+            "line": 41,
+            "documentation": "experiment phases code:"
+          },
+          {
+            "line": 42,
+            "documentation": "5: test"
+          },
+          {
+            "line": 43,
+            "documentation": "7: near transfer"
+          },
+          {
+            "line": 44,
+            "documentation": "8: far transfer"
+          },
+          {
+            "line": 45,
+            "documentation": "6: training"
+          },
+          {
+            "line": 46,
+            "documentation": "only for experiment 3:"
+          },
+          {
+            "line": 47,
+            "documentation": "9: seperate test"
+          },
+          {
+            "line": 48,
+            "documentation": "12: seperate transfer"
+          },
+          {
+            "line": 50,
+            "documentation": "day: training/experiment day, for test and transfer phase is NaN"
+          },
+          {
+            "line": 52,
+            "documentation": "stimulus: 1:36 (6 orientation levels * 6 color levels)"
+          },
+          {
+            "line": 53,
+            "documentation": "* for orientation-color strength configuration look at STIM matrix"
+          },
+          {
+            "line": 55,
+            "documentation": "stimulus binary code:"
+          },
+          {
+            "line": 57,
+            "documentation": "for orientation: 0: anticlockwise, 1: clockwise"
+          },
+          {
+            "line": 58,
+            "documentation": "for color: 0: red, 1: purple"
+          },
+          {
+            "line": 60,
+            "documentation": "response binary code: combined orientation-color response based on gaze toward 1 out of 4 choices"
+          },
+          {
+            "line": 61,
+            "documentation": "response accuracy:"
+          },
+          {
+            "line": 62,
+            "documentation": "1: correct"
+          },
+          {
+            "line": 69,
+            "documentation": "ID number of subjects excluded from analysis for each experiment (inside {})"
+          },
+          {
+            "line": 75,
+            "documentation": "Accuracy(performance) matrices for each experiment"
+          },
+          {
+            "line": 78,
+            "documentation": "1: orientation"
+          },
+          {
+            "line": 79,
+            "documentation": "2: color"
+          },
+          {
+            "line": 83,
+            "documentation": "for experiment 1 and 2"
+          },
+          {
+            "line": 84,
+            "documentation": "1: day 1 of training (block 1)"
+          },
+          {
+            "line": 85,
+            "documentation": "2: day 2 first half (block 2)"
+          },
+          {
+            "line": 86,
+            "documentation": "3: day 2 second half (block 3)"
+          },
+          {
+            "line": 87,
+            "documentation": "4: day 3 first half (block 4)"
+          },
+          {
+            "line": 88,
+            "documentation": "5: day 3 second half (block 5)"
+          },
+          {
+            "line": 89,
+            "documentation": "6: day 4 (reminder before test)"
+          },
+          {
+            "line": 90,
+            "documentation": "7: test (block 6)"
+          },
+          {
+            "line": 91,
+            "documentation": "8: near transfer"
+          },
+          {
+            "line": 92,
+            "documentation": "9: far transfer"
+          },
+          {
+            "line": 94,
+            "documentation": "for experiment 3:"
+          },
+          {
+            "line": 95,
+            "documentation": "1-6 same as experiment 1 and 2"
+          },
+          {
+            "line": 96,
+            "documentation": "7: conjunction test"
+          },
+          {
+            "line": 97,
+            "documentation": "8: conjunction transfer"
+          },
+          {
+            "line": 98,
+            "documentation": "9: separate test"
+          },
+          {
+            "line": 99,
+            "documentation": "10: separate transfer"
+          },
+          {
+            "line": 101,
+            "documentation": "for experiment 4 (only orientation)"
+          },
+          {
+            "line": 103,
+            "documentation": "6: test"
+          },
+          {
+            "line": 104,
+            "documentation": "7: transfer"
+          },
+          {
+            "line": 110,
+            "documentation": "Baseline accuracy matrices (based on first 144 trials in the first training day)"
+          },
+          {
+            "line": 111,
+            "documentation": "columns are experiments and rows represent features (1: orientation, 2: color, 3: conjunction)"
+          },
+          {
+            "line": 113,
+            "documentation": "Note that for experiment 3 their conjunction data are NaNs and for experiment 4 only orientation data (column 1) is relevant"
+          },
+          {
+            "line": 119,
+            "documentation": "The 6*6 matrix that shows orientation and color level of each of 36 stimuli used for training"
+          },
+          {
+            "line": 120,
+            "documentation": "rows are orientation perceptual levels from 1-6 : 0.2, 0.3, 0.4, 0.6, 0.7, 0.8"
+          },
+          {
+            "line": 121,
+            "documentation": "columns: the same codes for color"
+          },
+          {
+            "line": 127,
+            "documentation": "Orientation and color perceptual levels defined for the main course based on pre-measurement psychometric curves"
+          },
+          {
+            "line": 128,
+            "documentation": "Structure matrix for each experiment"
+          },
+          {
+            "line": 130,
+            "documentation": "Color: Lab values (rows are perceptual levels (1-6), columns are L, a , b values respectively)"
+          },
+          {
+            "line": 136,
+            "documentation": "For the 4 main experiments (cells 1-4) and XOR experiment 1 group (cell 5) and XOR experiment 2 group (cell 6)"
+          },
+          {
+            "line": 142,
+            "documentation": "columns are data points"
+          },
+          {
+            "line": 148,
+            "documentation": "The two groups that performed XOR task months after learning conjunctions ({experiment})"
+          },
+          {
+            "line": 149,
+            "documentation": "codings of ChoiceData matrix are identical to main experiments except for condition (column 2)"
+          },
+          {
+            "line": 150,
+            "documentation": "5: test"
+          },
+          {
+            "line": 158,
+            "documentation": "Identical to XORexpChoiceData except that the last column shows response times instead of accuracies."
+          },
+          {
+            "line": 163,
+            "documentation": "Pre and Post measurements for each experiment ({experiment}). Inside each experiment cell, rows are features"
+          },
+          {
+            "line": 164,
+            "documentation": "(orientation=1, color=2) and columns are timepoint (pre=1, post=2)."
+          },
+          {
+            "line": 169,
+            "documentation": "the training days with relatively large trial numbers (~1000) are blocked into two block (each ~500 trials) and are"
+          },
+          {
+            "line": 170,
+            "documentation": "refered to training block in the paper. This vector identifies that block number in each training day"
+          },
+          {
+            "line": 171,
+            "documentation": "(0: no training, 1: block 1 (first half), 2: block 2 (second half))."
+          },
+          {
+            "line": 172,
+            "documentation": "Again the data for each experiment can be found inside each cell {experiment (=1,2,3)}."
+          }
+        ]
+      },
+      {
+        "path_sha256": "f1fd060a87a1909fc814df36d8f47aa1d7e943bf850a191fc42e1761e8ff276b",
+        "bytes": 212,
+        "sha256": "9e44a307179bcab08dd92ac45ea5f7c2ccb15efb4ce42bb49b74e8fb7c51c8d6",
+        "variables": [
+          {
+            "name": "STIM",
+            "shape": [
+              6,
+              6
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "87f545b5cb4308c9a366617dd0bdddcea3689f661ac87ed66713253381b9b89f",
+        "bytes": 1546,
+        "sha256": "71a0ec7b1a14cea71f6e240ac7159886506d67ff1ca7a969689a2dc36c273903",
+        "variables": [
+          {
+            "name": "SubjectsPerceptualLevels",
+            "shape": [
+              1,
+              4
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "ce52567773895bd84c764a6242d77c098195b031028b4376232516c47fd95f07",
+        "bytes": 2107,
+        "sha256": "4e34201c35cfe4b63460b48d2948a5b2145fbfdb2a50715edaffe8b7aa045a27",
+        "variables": [
+          {
+            "name": "TrainingBlock_IX",
+            "shape": [
+              1,
+              3
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "c20a4d41859902a134267b274fd338d2601d92fe8e8c53dff78b70e30a7d169d",
+        "bytes": 54931,
+        "sha256": "f3bd021b2b40d050fc51f92992eee7146a010ce810f152ab03ef1321a2e38573",
+        "variables": [
+          {
+            "name": "XORexpChoiceData",
+            "shape": [
+              1,
+              2
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "d67b455e6652a55869683775b3369c0526e21919db762f3f37da48f48b02f7bf",
+        "bytes": 89235,
+        "sha256": "c775af06cb657f3b86905ebe0d89693327d1b5ead6abaafe16399ea195c26703",
+        "variables": [
+          {
+            "name": "XORrespTimes",
+            "shape": [
+              1,
+              2
+            ],
+            "class": "cell"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "ab1c54d142f0683ca62528a1a13fc5eeea6084cec8828b72d351e36f6913af07",
+        "bytes": 6297,
+        "sha256": "c9de0808ead7bc34a68bf32779914cb29cf0efeeee5e8fa5551e001f879496c0",
+        "source_name": "mixedGLM_on_Choice.m",
+        "line_count": 210,
+        "selected_static_expressions": [
+          {
+            "line": 10,
+            "expression": "load MainChoiceData.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 11,
+            "expression": "load TrainingBlock_IX.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 12,
+            "expression": "load ExcludedSubjects.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 17,
+            "expression": "OriColorMat=(1:36);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 20,
+            "expression": "OriColorMat=reshape(OriColorMat,[6 6]) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 25,
+            "expression": "ExSb=ExcludedSubjects{ex};",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 26,
+            "expression": "ChoiceData = MainChoiceData{ex};",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 27,
+            "expression": "SectTD = TrainingBlock_IX{ex};",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 29,
+            "expression": "ChoiceData(ismember(ChoiceData(:,1),ExSb),:)=[];",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 30,
+            "expression": "SBs=unique(ChoiceData(:,1)) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 34,
+            "expression": "CDSP=ChoiceData(ChoiceData(:,1)==Sb,:);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 35,
+            "expression": "SecSP=SectTD(ChoiceData(:,1)==Sb,:);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 59,
+            "expression": "stim=Chc(i,1);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 60,
+            "expression": "[o c]=find(OriColorMat==stim);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 104,
+            "expression": "Expr_Cat=categorical(ChMatD(:,10));",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 131,
+            "expression": "load MainChoiceData.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 132,
+            "expression": "load ExcludedSubjects.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 137,
+            "expression": "OriColorMat=(1:36);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 140,
+            "expression": "OriColorMat=reshape(OriColorMat,[6 6]) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 147,
+            "expression": "ExSb=ExcludedSubjects{ex};",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 148,
+            "expression": "ChoiceData = MainChoiceData{ex};",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 150,
+            "expression": "ChoiceData(ismember(ChoiceData(:,1),ExSb),:)=[];",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 151,
+            "expression": "SBs=unique(ChoiceData(:,1)) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 155,
+            "expression": "CDSP=ChoiceData(ChoiceData(:,1)==Sb,:);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 167,
+            "expression": "stim=Chc(i,1);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 168,
+            "expression": "[o c]=find(OriColorMat==stim);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 201,
+            "expression": "Expr_Cat=categorical(ChMatD(:,9));",
+            "geometry_file_literals": [],
+            "command_labels": []
+          }
+        ],
+        "source_executed": false,
+        "note": "Comments, most literals and long numeric arrays removed; not executable source."
+      },
+      {
+        "path_sha256": "e27af9bb5000ebfdc88c0ff68566bb144ab4de741def10fba9a8909adb3d01f5",
+        "bytes": 617,
+        "sha256": "a71f3c4aa6f9962dd3b89b6cc2d05571aa9ca3889f07575f5b6783f1a18ff29a",
+        "source_name": "README.txt",
+        "line_count": 7,
+        "schema_documentation": [
+          {
+            "line": 1,
+            "documentation": "This directory contains relevant codes and data used in \"Visual perceptual learning of feature conjunctions leverages non-linear mixed selectivity,"
+          },
+          {
+            "line": 4,
+            "documentation": "It contains the data (look at README_DATA for more info), figures_code (used to generate the figures), RL_model (Reinforcement Learning modeling matlab codes),"
+          },
+          {
+            "line": 5,
+            "documentation": "GLM_mixed_model (matlab codes to fit mixed GLM on choice data), and R_codes (to compute Aligned-Rank-Transformed mixed ANOVA as well as contrast tests)."
+          }
+        ]
+      },
+      {
+        "path_sha256": "58adc446d22a3c691c21b7a8e9769002ee1fdb582872e852934657473ea48fc0",
+        "bytes": 190247,
+        "sha256": "d3067a9d9d8abec83c41ffb290373eb3ac510ff8213340aaaa8f6f0d81748b9b",
+        "variables": [
+          {
+            "name": "ChMat",
+            "shape": [
+              98280,
+              7
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "a89e05fac84be1d49614cd1585d6e4b21ffbac2f849e3de2bde6f12417d5fe6d",
+        "bytes": 31197,
+        "sha256": "7b59ba1ff13b995bb17e3628f74b30b43b9b66669b3ad7987f3a28b0e004435f",
+        "variables": [
+          {
+            "name": "ChMatTest",
+            "shape": [
+              15984,
+              7
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "ef99d5c0c60e0f09f7f45b5ec4795f5c4308ea3b2abfb8f63b90e4873fbc485a",
+        "bytes": 558,
+        "sha256": "b0478a54fdcd30de44a8d2446c16b2de87aab7a0735b4d738bcbe19f64e8e35a",
+        "variables": [
+          {
+            "name": "E1Sep_ConjPF",
+            "shape": [
+              19,
+              3
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "776cd83212bc61f7d6d6751f7caad3b7b4b3e1fe2307ef4b8a0ad484664ea5a7",
+        "bytes": 1802,
+        "sha256": "8687b8dbec6197df04a79218e54a77a0af3f1ffda45e4579a83c38c8388a2beb",
+        "variables": [
+          {
+            "name": "E1_Mix",
+            "shape": [
+              57,
+              9
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "0db931cacfd2af638a5462c07268f303322e63dfb6cdd9af0646eb60cff648ab",
+        "bytes": 2218,
+        "sha256": "35b4f4a52429de2fb28353a91861350c075bbdadd889ebf0fb053e669dd9bfd8",
+        "variables": [
+          {
+            "name": "E1_Sep",
+            "shape": [
+              38,
+              9
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "38eeb0d0993073570ebb0b83b1eea89ab839a84a95a030e4b54f965744b99cc7",
+        "bytes": 538,
+        "sha256": "5f9b2bb9eb79293eb567bc41c79d53cd4d066f3cc652fc5276ded792514bceb9",
+        "variables": [
+          {
+            "name": "E2Sep_ConjPF",
+            "shape": [
+              18,
+              3
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "dfc39e19d5d4aedee7a8bd1c9e03f65f795973d28bbd076dfa8a6ce17da595e5",
+        "bytes": 1721,
+        "sha256": "d3478d973eee5fc94be5fae0cd7c64af10789b167bf3da316d29bd1cb1b82d9a",
+        "variables": [
+          {
+            "name": "E2_Mix",
+            "shape": [
+              54,
+              9
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "d513fc395748032be5cc9fbfe8990370bd20d39b8ed2888e87c43d727777db53",
+        "bytes": 2160,
+        "sha256": "b98ca2340abd8cd62d73775af53acce37df43beb686dbf03d2dfad9b94b3ab35",
+        "variables": [
+          {
+            "name": "E2_Sep",
+            "shape": [
+              36,
+              9
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "7f9a50b2dada5acec3940643d711ba30fd52f01c1cc6492286404e56bf155059",
+        "bytes": 4005,
+        "sha256": "097c62caa74af8bc7ba072db391afe2af12da41c53e2c8385604a96f810f8753",
+        "variables": [
+          {
+            "name": "GrandPMat",
+            "shape": [
+              222,
+              7
+            ],
+            "class": "double"
+          }
+        ],
+        "array_values_read": false
+      },
+      {
+        "path_sha256": "64b395e68da374e2bc8027ed25389c3fcc467ab138cddc4c7cbe529cef893c58",
+        "bytes": 7620,
+        "sha256": "19925c694aa770614ac7a79bba2210090b4f06bd619a154606c0a34fdbfcd76a",
+        "source_name": "RLDVmodel.m",
+        "line_count": 382,
+        "selected_static_expressions": [
+          {
+            "line": 14,
+            "expression": "load ExcludedSubjects.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 20,
+            "expression": "ExSBexp=ExcludedSubjects;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 23,
+            "expression": "OriColorMat=(1:36);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 24,
+            "expression": "OriColorMat=reshape(OriColorMat,[6 6]) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 27,
+            "expression": "StimX=[-3 -2 -1 1 2 3];",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 32,
+            "expression": "ChoiceData=MainChoiceData{expr};",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 33,
+            "expression": "ChoiceData(ismember(ChoiceData(:,1),ExSb),:)=[];",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 34,
+            "expression": "SBs=unique(ChoiceData(:,1)) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 38,
+            "expression": "CDSP=ChoiceData(ChoiceData(:,1)==Sb,:);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 48,
+            "expression": "stim=Chc(i,1);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 49,
+            "expression": "[o c]=find(OriColorMat==stim);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 51,
+            "expression": "OS=StimX(o);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 52,
+            "expression": "CS=StimX(c);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 72,
+            "expression": "load ChMat.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 141,
+            "expression": "Ori=unique(data(:,1)) ; Color=unique(data(:,2)) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 144,
+            "expression": "RLMdl_Out = conjModelprediction(Features{ftr},Ori,Color,beta,bias,RLmodel.w);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 172,
+            "expression": "load ChMat.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 173,
+            "expression": "load E1_Mix.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 251,
+            "expression": "Ori=unique(data(:,1)) ; Color=unique(data(:,2)) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 252,
+            "expression": "RLMdl_Out = conjModelprediction(ChanType,Ori,Color,beta,bias,RLmodel.w);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 282,
+            "expression": "load ChMat.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 355,
+            "expression": "Ori=unique(data(:,1)) ; Color=unique(data(:,2)) ;",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 356,
+            "expression": "RLMdl_Out = conjModelprediction(ChanType,Ori,Color,beta,bias,RLmodel.w);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          }
+        ],
+        "source_executed": false,
+        "note": "Comments, most literals and long numeric arrays removed; not executable source."
+      },
+      {
+        "path_sha256": "7b0bbff2e2fe1c0f72601269e7a6985afc87f6b9d294f3ab18ed1f8278204f7d",
+        "bytes": 21418,
+        "sha256": "007fe6c5b95882bfc58e39229becdb10ef78bae5acbedccb180364b7c8f63114",
+        "source_name": "RLmodel_compare_Exps_fig_4.m",
+        "line_count": 676,
+        "selected_static_expressions": [
+          {
+            "line": 3,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 4,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 5,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 6,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 7,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 8,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 9,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 10,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 11,
+            "expression": "load( )",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 68,
+            "expression": "Choice=double(OC(1)==OC(2));",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 70,
+            "expression": "Choice=double(CC(1)==CC(2));",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 72,
+            "expression": "Choice=sbCM(i,end);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 94,
+            "expression": "Color=sbCM(i,2);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 99,
+            "expression": "RLMdl_Out = conjModelprediction(Features{ftr},Ori,Color,beta,bias,w);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 102,
+            "expression": "d = abs(Choice-PM);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 104,
+            "expression": "Ds=[Ds; Choice d];",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 215,
+            "expression": "load GrandPMat.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 318,
+            "expression": "load GrandPMat.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 416,
+            "expression": "load GrandPMat.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 641,
+            "expression": "load E1_Mix.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 642,
+            "expression": "load E1_Mix_lm.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 643,
+            "expression": "load E1_Mix_nlm.mat",
+            "geometry_file_literals": [],
+            "command_labels": []
+          }
+        ],
+        "source_executed": false,
+        "note": "Comments, most literals and long numeric arrays removed; not executable source."
+      },
+      {
+        "path_sha256": "abda74516addc68636b62b4e18ae79f8621effd959d760ef5d3dd3c661f670f8",
+        "bytes": 1783,
+        "sha256": "19e467944362e55eb8c562cb377a85ac42b2e5800db3d29c52688d8c9c6a1002",
+        "source_name": "RL_MixedChannel.m",
+        "line_count": 95,
+        "selected_static_expressions": [
+          {
+            "line": 81,
+            "expression": "Ori=[-3 -2 -1 1 2 3]; Color=[-3 -2 -1 1 2 3];",
+            "geometry_file_literals": [],
+            "command_labels": []
+          },
+          {
+            "line": 82,
+            "expression": "Out = conjModelprediction(ChanType,Ori,Color,beta,bias,w);",
+            "geometry_file_literals": [],
+            "command_labels": []
+          }
+        ],
+        "source_executed": false,
+        "note": "Comments, most literals and long numeric arrays removed; not executable source."
+      }
+    ],
+    "errors": [],
+    "expected_members": 26,
+    "data_workbooks_opened": 0,
+    "array_values_read": false
+  }
+}
