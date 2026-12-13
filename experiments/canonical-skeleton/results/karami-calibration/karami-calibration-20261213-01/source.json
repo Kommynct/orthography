@@ -1,0 +1,47 @@
+{
+  "status": "KARAMI_CALIBRATION_PARTIAL",
+  "stage": "development_choices",
+  "errors": [
+    {
+      "stage": "development_choices",
+      "exception": "ValueError",
+      "check": "response accuracy parity"
+    }
+  ],
+  "human_outcome_values_read": true,
+  "held_outcomes_read": false,
+  "transfer_outcomes_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "exposed_experiments": [
+    1
+  ],
+  "selected_development_opportunities": 39816,
+  "design_blob": "948b4b2d02349d622c7ec9fddeb8cd0c1f95517a",
+  "design_sha256": "a145472c3d07e5f6a068d638bf61c0b7c699ac64981cadc3f36989f55434bd57",
+  "scenarios": [
+    "conservative",
+    "through_day4",
+    "all_scheduled"
+  ],
+  "models": [
+    "independent",
+    "mixed"
+  ],
+  "columns": [
+    "experiment",
+    "source_row",
+    "reader",
+    "phase",
+    "day",
+    "stimulus",
+    "orientation_level",
+    "color_level",
+    "held_reader",
+    "prior_training",
+    "block"
+  ],
+  "choice_order": "color MSB, orientation LSB; codes 0,1,2,3",
+  "source_zip_sha256": "f52ce139bdade092ae67fe69d34994580d5f2aa0f3044c954201d862ccd3940e",
+  "source_design_linkage_verified": true
+}
