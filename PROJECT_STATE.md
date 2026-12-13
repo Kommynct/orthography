@@ -1,11 +1,10 @@
-# Phase186 — Garrett verified mapping; probability basis pending
+# Phase186 — Garrett frozen prescore; development calibration next
 
-**Observer and solver NOT qualified.** Preserve acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer/inventory. No generator work or synthesis, diagnostic exception exhausted. Public CPU GitHub Actions only.
+**Observer and solver NOT qualified.** Preserve acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer/inventory. No generator work, synthesis or diagnostic alphabets. Public CPU GitHub Actions only.
 
 ## Evidence
 - [Ledger](history/DATA.md), [contract](docs/CONTRACT.md). Contour/Diel retired; Pető/Beukema closed; Jacoby deferred. Karami complementary linkage verified.
-- Garrett design [49069410877](https://github.com/Kommynct/orthography/actions/runs/49069410877) / 4f5860ccd0141dbfd13d8a50ef308cb269c80d82: 88 source keys, 102924 nonpractice rows, all wheel/noise fields. Dots excluded due to mismatched author masks.
-- Prescore -01 insufficient sample coverage; -02 regression pin header bug; -03 [49072149168](https://github.com/Kommynct/orthography/actions/runs/49072149168) / 5f5dc131ea2695d2f6992ee6d00059f7272b48af / df2d1c88d3d4ca55e3c8b72f33b343155114d2aa: eight exact samples, both cohorts agree eng/chn/thi/dot for numeric 0/1/2/3. Alias thi omitted; all samples verified, 88 groups, 44 per cohort, no groups spanning files/families. No outcomes interpreted.
+- Garrett prescore [49103051435](https://github.com/Kommynct/orthography/actions/runs/49103051435) / 8fcbca83fcd7882b86ae7cca368a4d378feaec63 / a956c07a3c8cefd2a90d48ec45a845a1c9c44c07: GARRETT_FROZEN_PRESCORE_ONLY, 6/6 tests; verified source labels, 88 source keys, no groups spanning files/families. Dots excluded due author mask mismatch. NPZ e1cf902688959be55ee7ec205a47e72d41b937ad80435e31040a7c7b9ef12c4e. Split 1/2/3/4 rows 36266/15210/10530/15208, readers 31/13/9/13. Primary Thai plus held readers. Probability basis complete. No outcomes interpreted.
 
 ## Next
-[Frozen protocol](experiments/canonical-skeleton/GARRETT_COMPETITION_PROTOCOL.md) alias repair and pinned -03 sample reuse; fresh -04 prescore. Verify scientific status; freeze development-only calibration, commit held predictions, then held evaluation. Conditional matching not independent fully learned qualification. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
+[Frozen protocol](experiments/canonical-skeleton/GARRETT_COMPETITION_PROTOCOL.md): run explicit development-only five-model calibration, verify whole authorized file set before decoding; archive fit and exact held log probabilities. Verify scientific status and exposure, then separate held evaluation request only. Conditional matching cannot qualify fully learned observer. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
