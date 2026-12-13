@@ -1,0 +1,123 @@
+{
+  "status": "FROZEN_PRETEST",
+  "original_full_source_gate": "FAILED_UNCHANGED",
+  "training_outcomes_previously_exposed": true,
+  "training_outcome_values_read": true,
+  "test_outcome_values_read": false,
+  "human_outcome_values_read": true,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "rt_used": false,
+  "stages": {
+    "pretest": {
+      "file": "pretest.npz",
+      "sha256": "7ecd36cdfbfc8b2894fe5da5825643b6e4c58af7ffdbf786181b5ac641a7f55b",
+      "arrays": {
+        "records": {
+          "shape": [
+            5760,
+            10
+          ],
+          "dtype": "<i4",
+          "sha256": "124be6af8779d59c50a273aff938ec681013f4db5ddb2f19a3dc62debe6b67af"
+        },
+        "features": {
+          "shape": [
+            5760,
+            3,
+            17
+          ],
+          "dtype": "<f8",
+          "sha256": "580eff35832aac71f5f79946e452abda00fcc85fc404e7c0fa44049516dfea5e"
+        },
+        "scores": {
+          "shape": [
+            5760,
+            3,
+            5
+          ],
+          "dtype": "<f4",
+          "sha256": "74578638d8ddc01479df825f3c9820680eb41ebfbd931e8ce867e46020ca186a"
+        },
+        "studied": {
+          "shape": [
+            5760
+          ],
+          "dtype": "|b1",
+          "sha256": "b9b75b2642fedcd5ee8924da19dad04a37814b1244cbd428f3e3f4df65b2dcf1"
+        },
+        "blocked": {
+          "shape": [
+            5760
+          ],
+          "dtype": "<i8",
+          "sha256": "9abe1343997848d7aad9e36f6d6c5f8854270610eb2d0603f2bd962b2905689b"
+        },
+        "fold": {
+          "shape": [
+            5760
+          ],
+          "dtype": "<i8",
+          "sha256": "b2075bb949175a80bc5da96fdf803738bfded879e409846918d144295d180cd4"
+        },
+        "eligible": {
+          "shape": [
+            60
+          ],
+          "dtype": "<i4",
+          "sha256": "8b25ef248c552928522dbc37da1213f07bea874f41c310590b0ea46a5486f39c"
+        },
+        "offer_codes": {
+          "shape": [
+            5760,
+            3
+          ],
+          "dtype": "<i4",
+          "sha256": "8c8d3c6d535d9a179e83eff66e57d6654a7f34eb85eda2c42a4203f3a39cb258"
+        }
+      }
+    }
+  },
+  "model_order": [
+    "uniform",
+    "design",
+    "history",
+    "optical_global_exposure_mean",
+    "dinov2_global_exposure_mean",
+    "dinov2_global_distinct_exemplar_mean",
+    "dinov2_local_uniform",
+    "dinov2_local_sequential"
+  ],
+  "design_features": [
+    "target",
+    "slot0",
+    "slot1",
+    "target_blocked",
+    "target_novel",
+    "target_half",
+    "target_test_position",
+    "exposure_log",
+    "distinct_log",
+    "query_exposure_log",
+    "last_exposure",
+    "response_rank0",
+    "response_rank1"
+  ],
+  "history_features": [
+    "training_choice_log",
+    "training_confusion_log",
+    "last_block_confusion_log",
+    "last_study_choice"
+  ],
+  "source_errors": [],
+  "verified_DAT_files": 77,
+  "eligible_readers": 60,
+  "eligible_test_opportunities": 5760,
+  "studied_opportunities": 2869,
+  "novel_opportunities": 2891,
+  "fold_test_counts": [
+    2688,
+    3072
+  ],
+  "exact_training_aggregate_matches": 480
+}
