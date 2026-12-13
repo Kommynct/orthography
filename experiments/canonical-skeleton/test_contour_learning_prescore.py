@@ -1,7 +1,9 @@
+import copy
+import json
 import unittest
 import numpy as np
-from contour_dat_design import similarity_signals
-from contour_learning_prescore import local_cosine, sequential_weights, score_condition
+from contour_dat_design import phase_summary, similarity_signals
+from contour_learning_prescore import local_cosine, sequential_weights, score_condition, verify_frozen_design
 
 
 class ContourPrescoreTest(unittest.TestCase):
@@ -48,3 +50,36 @@ class ContourPrescoreTest(unittest.TestCase):
         group[288,4]=2
         b=score_condition(e,e,local,group)
         np.testing.assert_array_equal(a[1:],b[1:])
+
+    def test_frozen_design_json_round_trip(self):
+        train = [(i, f"{'abc'[i % 3]}01.gif", "S") for i in range(288)]
+        test = [(288 + i, f"{'abc'[i // 16]}{i % 16 + 1:02d}.gif", "T")
+                for i in range(48)]
+        actual = {"source_row_filename_sha256": "pinned", "structural_phase_runs": [["S", 288], ["T", 48]],
+                  "phase_diagnostics": [phase_summary(train, test)]}
+        expected = json.loads(json.dumps(actual))
+        self.assertNotEqual(actual["phase_diagnostics"], expected["phase_diagnostics"])
+        self.assertEqual(len(verify_frozen_design(actual, expected, 0)), 4)
+        self.assertEqual(actual["phase_diagnostics"][0]["study_block_diagnostics"][0]
+                         ["category_run_lengths_histogram"], {1: 72})
+        for field in ("source_row_filename_sha256", "structural_phase_runs"):
+            changed = copy.deepcopy(expected)
+            changed[field] = None
+            with self.assertRaisesRegex(ValueError, field):
+                verify_frozen_design(actual, changed, 0)
+        changed = copy.deepcopy(expected)
+        changed["phase_diagnostics"][0]["study_block_diagnostics"][0]["category_run_lengths_histogram"]["1"] += 1
+        with self.assertRaisesRegex(ValueError, r"file\[0\]\.phase_diagnostics\[0\]\.study_block_diagnostics\[0\]\.category_run_lengths_histogram\.1"):
+            verify_frozen_design(actual, changed, 0)
+        changed = copy.deepcopy(expected)
+        changed["phase_diagnostics"][0]["study_block_diagnostics"][0]["category_run_lengths_histogram"]["01"] = 72
+        with self.assertRaisesRegex(ValueError, "category_run_lengths_histogram"):
+            verify_frozen_design(actual, changed, 0)
+        changed = copy.deepcopy(expected)
+        changed["phase_diagnostics"][0]["test_old_count_from_filename"] += 1
+        with self.assertRaisesRegex(ValueError, "test_old_count_from_filename"):
+            verify_frozen_design(actual, changed, 0)
+        changed = copy.deepcopy(actual)
+        changed["phase_diagnostics"][0]["study_block_diagnostics"][0]["category_run_lengths_histogram"]["1"] = 72
+        with self.assertRaisesRegex(ValueError, "invalid live histogram key"):
+            verify_frozen_design(changed, expected, 0)
