@@ -8,7 +8,7 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path, PurePosixPath
 
 from contour_schema_headers import pin, SUBJECT, source_error, AGGREGATES
@@ -53,7 +53,7 @@ def decimal(x):
     require(re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?",x.strip()) is not None,
             "invalid aggregate number")
     v=Decimal(x)
-    require(v.is_finite() and -12<=v.as_tuple().exponent<=12,"aggregate number bound")
+    require(v.is_finite() and -24<=v.as_tuple().exponent<=12,"aggregate number bound")
     return v
 
 
@@ -61,12 +61,13 @@ def aggregate(path):
     rows=[]
     with path.open(encoding="utf-8-sig",newline="") as f:
         reader=csv.reader(f,strict=True)
-        require(tuple(next(reader))==AGG_HEADER,"training aggregate header")
+        require(tuple(x.strip().lower() for x in next(reader))==AGG_HEADER,"training aggregate header")
         for row in reader:
             require(len(row)==6 and all(0<len(x)<=120 for x in row),"aggregate row width")
             subject,block,schedule,structure,acc,rt=row
-            a,r=decimal(acc),decimal(rt)
-            require(0<=a<=100 and r>=0,"training aggregate range")
+            a=decimal(acc)
+            r=None if rt.strip().lower() in ("na","nan") else decimal(rt)
+            require(0<=a<=100 and (r is None or r>=0),"training aggregate range")
             rows.append((aggregate_int(subject),aggregate_int(block),schedule.strip(),structure.strip(),a,r))
             require(len(rows)<=1000,"aggregate row count bound")
     require(rows and len({x[:4] for x in rows})==len(rows),"unique training aggregate keys")
@@ -247,11 +248,12 @@ def reconcile(rows,readers):
         count=0
         for row,(_,_,b) in zip(rows,matched):
             n=72 if kind=="all" else b["hits"]
-            if n:
+            if n and row[5] is not None:
                 pred=Decimal(b["rt_"+kind])/n/(1000 if unit=="seconds" else 1)
                 count+=close_printed(row[5],pred)
         rt[kind+"_"+unit]=count
     summary["rt_matching_rows_by_predeclared_mean"]=rt
+    summary["explicit_missing_rt_rows"]=sum(r[5] is None for r in rows)
     eligible={d["file_index"] for d in readers if d["eligible"]}
     author=set(counts)
     summary.update(criterion_eligible_count=len(eligible),author_summary_readers=len(author),
@@ -287,7 +289,10 @@ def main(dest):
                     require(m["sha256"]==old[ident]["sha256"],"original file lineage")
                     return inspect(download(m,root),names,old[ident]),None
                 except Exception as exc:
-                    return None,source_error(ident,exc)
+                    err=source_error(ident,exc)
+                    if isinstance(exc,ValueError) and str(exc) in ("original file lineage","DAT line bound","original phase signature","noninteger DAT field","exact filename locator digest","explicit subject header","frozen phase order"):
+                        err["check"]=str(exc)
+                    return None,err
             with ThreadPoolExecutor(max_workers=4) as pool:
                 done=list(pool.map(one,files))
         report["source_errors"]=[err for v,err in done if err is not None]
