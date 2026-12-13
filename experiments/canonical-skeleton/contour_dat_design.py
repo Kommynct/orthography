@@ -22,7 +22,7 @@ PRIOR_BLOB = "e3a0d2ed956f91499a66e16951191362ed5d2164"
 SAFE_WORDS = HEADER_TERMS | set("""
     experiment experimental experiments file data subject number participant session block trial
     condition category categories similarity high low highsimilarity lowsimilarity
-    interleaved interleave interleaving blocked blockwise sequential simultaneous
+    sim sim. interleaved interleave interleaving blocked blockwise sequential simultaneous
     response responses correct incorrect key pressed choice selected feedback
     target stimulus stimuli filename image fileinfo type code label
     program version started ended start end date time run total
@@ -53,7 +53,7 @@ def similarity_signals(s):
     words = re.sub(r"[_-]+", " ", s.lower())
     out = set()
     for value in ("high", "low"):
-        if re.search(r"\b" + value + r"\s*similarity\b", words) or words.strip() == value:
+        if re.search(r"\b" + value + r"\s*(?:similarity\b|sim\.?(?=\s|$))", words) or words.strip() == value:
             out.add(value)
     return sorted(out)
 
@@ -95,6 +95,7 @@ def metadata(files, fetch=get):
                 stem = PurePosixPath(name).stem
                 result[ident] = {
                     "folder_similarity_signals": folder_signals,
+                    "literal_condition_folders": [p for p in parents if re.fullmatch(r"(?:high|low)[ _-]+(?:sim\.?|similarity)[ _-]+condition",p,re.I)],
                     "file_similarity_signals": similarity_signals(stem),
                     "folder_schema_tokens": [safe_schema(p.replace("_", " ").replace("-", " "))
                                              for p in parents],

@@ -46,6 +46,8 @@
 
 - [Original Experiment 1 DAT corpus](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): 49048064706 / 6ad0d0e49e288571666e75dda955b76ccba01fee / e3a0d2ed956f91499a66e16951191362ed5d2164. 77/77 original byte hashes, 51332 exact filename-bearing trial-format records at zero-based column 9; 75 files with 672 records, two partial 308/624. 44064/7268 two structural signatures. b04-f04 present. No response decoding or certified eligibility.
 
+- [Experiment 1 schedule diagnostics](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): 49051204124 / e64e75e66e78dbf1095c1fa799ff8ea3dca4c058 / 43bf7943e179176dbe68fb1838829cccf1f249ea. 75 complete schedules, 150/150 complete exact test image sets, 75 disjoint three-category pairs, 136/150 study coverage as expected. Explicit similarity label parser missed middle directory token. No outcomes decoded.
+
 ## Next decision
 
-Run exact Experiment 1 design diagnostics against pinned file and filename histograms: two expected study/test structural runs, original three-category image membership, study/test completeness, chronological file ordering diagnostics, explicit similarity metadata and sanitized schema tokens. Do not infer response-column semantics or structure from numeric codes. Need independently documented semantics and frozen development protocol before outcomes. Same-family auxiliary only. Continue independent learned-identity acquisition; no synthesis or protected reads.
+Execute combined explicit folder metadata and frozen image/design prescore, with exact prior source row/filename digests, 192 original GIFs, pinned optical/DINOv2 global and local cosine, uniform vs fixed sequential context weighting using actual study exposures only. No selected response access; require certified response semantics and separate frozen evaluation. Same-family auxiliary only, no independent qualification or synthesis. Continue independent source search.

@@ -1,8 +1,7 @@
-# Continue orthography — Experiment 1 original contour design diagnostics
+# Continue orthography — frozen contour sequential encoding prescore
 
 Read AGENTS.md, PROJECT_STATE.md, history/DATA.md and [CONTOUR_LEARNING_SOURCE_PROTOCOL.md](CONTOUR_LEARNING_SOURCE_PROTOCOL.md). ChatGPT/GitHub only, free public CPU Actions; no local, paid, self-hosted compute, private access or outreach. Preserve Phase186/acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer and accepted inventory. No synthesis.
 
-- Exp2 closed for exact-image evaluation absent independent original records (3378 mismatches, all a04).
-- Exp1 original DAT audit 49048064706 / 6ad0d0e49e288571666e75dda955b76ccba01fee / e3a0d2ed956f91499a66e16951191362ed5d2164. All 77 bytes verified; 51332 exact GIF-name trial-format records, 75 complete-length 672 and two partial 308/624. 44064/7268 structural signatures, b04-f04 present. No response values interpreted.
-- Run exact pinned design diagnostics, literal similarity signals, masked schema tokens, two 288+48 structural runs, study/test image membership and category order. No guessed column codes or participant eligibility. Require independently documented semantics and frozen observer predictions before outcome access. Same-family auxiliary only, not independent fixed-identity qualification.
-- Continue searching new independent learned fixed-identity response families. No protected reads, retrospective tuning, acceptance changes or synthesis.
+- Exp2 closed for exact-image evaluation absent new independent original evidence; 3378 a04 mismatches.
+- Exp1 77 original byte hashes, 51332 trial-format rows, design audit 49051204124 / e64e75e66e78dbf1095c1fa799ff8ea3dca4c058 / 43bf7943e179176dbe68fb1838829cccf1f249ea. 75 complete schedules, 150 complete test sets, 136 intended study exemplar sets; actual exposures retained. Explicit structure directory mapping unresolved; response semantics not certified.
+- Run frozen contour prescore. Explicit similarity metadata only; exact source-row and filename digest joins; 192 verified GIFs, optical/DINOv2 global/local cosine, fixed SAT-M-inspired sequential weighting compared to uniform local/static global. No outcomes, no numeric condition guessing, no test exposure/feedback. Require separate source semantics and frozen evaluation before scoring. Same-family category development only. No protected reads, acceptance changes, or generation.
