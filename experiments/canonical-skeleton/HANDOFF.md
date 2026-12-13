@@ -7,3 +7,6 @@ Read AGENTS.md, PROJECT_STATE.md, history/DATA.md, CONTOUR_LEARNING_SOURCE_PROTO
 
 
 Main next decision: verify the scientific status of contour-training-schema-20261212-01. The candidate column ordering must pass independent target/header/chronology/hit/aggregate checks. No posthoc guessing or selected test response access. If certified, freeze separate developmental multiway evaluation with reader/stimulus-disjoint folds and explicit eligibility, then access only development test outcomes. If failed, report precise diagnostics and require independently justified next schema hypothesis. Contour category learning remains auxiliary, independent qualification blocked.
+
+
+- Contour training-only -01: run 49055095040 / b370efd79dbdc794afe3bcccbcf1ec53d1af0672 / a27605ac2e5707d272eca3f51c0475f06ce0f6d2. Workflow success, scientific TRAINING_SCHEMA_INCOMPLETE; noninteger aggregate key, training summary accessed; no selected test or protected outcomes read. Isolated masked key diagnostics and independent unchanged DAT checks in 9048027b9d3f8d52cde66fe3b62f6ef6e46a6006; regression df40875c975cf962f3d0326881581e754f55f708; prospective amendment 0fde33f473d66315f45fc200f1d3df6c3cde339b. Next explicit -02 request, verify scientific status before proceeding. No fitting, independent qualification or synthesis.
