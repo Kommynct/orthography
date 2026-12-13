@@ -240,6 +240,30 @@ def admission(results):
     return checks
 
 
+def standard_schedule_mask(a, pred):
+    uncertain = set(zip(a[a[:, 4] == 5, 0].tolist(), a[a[:, 4] == 5, 2].tolist()))
+    require(len(uncertain) == 6, "uncertain schedule reader count")
+    return np.array([(e, r) not in uncertain for e, r in zip(pred[:, 0], pred[:, 2])], dtype=bool)
+
+
+def standard_sensitivity(lp, y, pred, standard):
+    # A descriptive sensitivity only; never change the full-sample admission gates.
+    require(np.allclose(lp[:, :, standard], lp[0:1, :, standard], rtol=0, atol=1e-12),
+            "standard schedule scenario parity")
+    out = {}
+    for name, mask in groups(pred).items():
+        m = mask & standard
+        valid = m & (y >= 0)
+        v = pred[m]
+        n = int(valid.sum())
+        out[name] = {"opportunities": int(m.sum()), "valid_choices": n,
+                     "omissions": int(m.sum()) - n,
+                     "readers": len(set(zip(v[:, 0].tolist(), v[:, 2].tolist()))),
+                     "nll": {model: -float(lp[0, i, valid][np.arange(n), y[valid]].mean()) if n else None
+                             for i, model in enumerate(MODELS)}}
+    return out
+
+
 def inspect(dest):
     report = {"status": "KARAMI_HELD_EVALUATION_PARTIAL", "stage": "frozen_prediction_verification",
               "fit_report_blob": REPORT_BLOB, "prediction_blob": PRED_BLOB, "prediction_sha256": PRED_SHA,
@@ -276,6 +300,8 @@ def inspect(dest):
             scenarios[name] = {"groups": result, "admission_checks": checks,
                                "all_checks_pass": all(checks.values())}
         report["scenarios"] = scenarios
+        standard = standard_schedule_mask(a, pred)
+        report["standard_schedule_sensitivity_descriptive_only"] = standard_sensitivity(lp, y, pred, standard)
         report["auxiliary_mechanism_admitted"] = all(v["all_checks_pass"] for v in scenarios.values())
         report["status"] = "KARAMI_HELD_EVALUATED_AUXILIARY_ONLY"
         report["stage"] = "complete"
@@ -286,7 +312,8 @@ def inspect(dest):
                  "evaluation-only selector", "evaluation source selector", "evaluation coverage",
                  "unrecognized response or omission", "response accuracy parity", "metric support",
                  "directed cell support", "bootstrap reader support", "bootstrap denominator",
-                 "group response support", "primary phase support", "evaluation partition parity"}
+                 "group response support", "primary phase support", "evaluation partition parity",
+                 "uncertain schedule reader count", "standard schedule scenario parity"}
         report["errors"].append({"stage": report["stage"], "exception": type(exc).__name__,
                                  "check": str(exc) if isinstance(exc, ValueError) and str(exc) in known else None})
     (Path(dest) / "source.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

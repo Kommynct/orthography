@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 
 from karami_calibration import load_certified, target
-from karami_held import FIT, load_predictions, evaluation_choices, metrics, paired_bootstrap, admission, groups
+from karami_held import FIT, load_predictions, evaluation_choices, metrics, paired_bootstrap, admission, groups, standard_schedule_mask
 
 
 class HeldTests(unittest.TestCase):
@@ -18,6 +18,12 @@ class HeldTests(unittest.TestCase):
         a, lp = load_predictions(self.a, self.sc)
         self.assertEqual(lp.shape, (3, 2, 69156, 4))
         self.assertEqual(int(groups(a)["held_transfer_pooled"].sum()), 5184)
+
+    def test_standard_sensitivity_selection(self):
+        pred, _ = load_predictions(self.a, self.sc)
+        standard = standard_schedule_mask(self.a, pred)
+        self.assertEqual(len(set(zip(pred[~standard, 0], pred[~standard, 2]))), 6)
+        self.assertTrue(np.any(standard))
 
     def test_corrupt_archive(self):
         with tempfile.TemporaryDirectory() as tmp:

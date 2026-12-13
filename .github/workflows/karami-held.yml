@@ -57,7 +57,7 @@ jobs:
           cd experiments/canonical-skeleton
           py="$RUNNER_TEMP/ambiguity-env/bin/python"
           "$py" -m unittest test_karami_design test_karami_replay test_karami_conjunction test_karami_held -v
-          test "$(git ls-remote origin \"refs/heads/$GITHUB_REF_NAME\" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           id=$(python3 -c 'import json;print(json.load(open("karami-held-request.json"))["id"])')
           out="results/karami-held/$id"
           mkdir -p "$out"
