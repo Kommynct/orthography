@@ -59,6 +59,7 @@ jobs:
             *-schema) "$py" -m unittest test_familiar_family_schema -v; "$py" familiar_family_schema.py "$out/source.json" ;;
             *-design) "$py" -m unittest test_familiar_family_design -v; "$py" familiar_family_design.py "$out/source.json" ;;
             *-position) "$py" -m unittest test_familiar_position_audit -v; "$py" familiar_position_audit.py "$out/source.json" ;;
+            *-directory) "$py" -m unittest test_wiens_directory_ranges -v; "$py" wiens_directory_ranges.py "$out/source.json" ;;
             *) "$py" -m unittest test_recognition_task_provenance -v; "$py" recognition_task_provenance.py "$out/source.json" ;;
           esac
           sha256sum "$out"/*.json
