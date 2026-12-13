@@ -61,9 +61,9 @@ class Prescore(unittest.TestCase):
             return x[x[:,C["file"]]==i,2:],None,None,None,None
         def labels(i,header):
             return {int(k):[fake[int(k)]] for k in set(x[x[:,C["file"]]==i,C["family"]])}
-        with patch("garrett_prescore.acquire",side_effect=get) as acq, \\
-             patch("garrett_prescore.project",side_effect=projection), \\
-             patch("garrett_prescore.label_info",side_effect=labels):
+        with (patch("garrett_prescore.acquire",side_effect=get) as acq,
+              patch("garrett_prescore.project",side_effect=projection),
+              patch("garrett_prescore.label_info",side_effect=labels)):
             samples,info=mapping_check(j,x,Path("."),[])
         self.assertEqual(acq.call_count,len(set(strata.values()))-2)
         self.assertEqual(mapping_from_labels(info),{0:"thai",1:"arabic",2:"chinese",3:"dots"})
