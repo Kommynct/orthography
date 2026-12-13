@@ -61,6 +61,7 @@ jobs:
             *-position) "$py" -m unittest test_familiar_position_audit -v; "$py" familiar_position_audit.py "$out/source.json" ;;
             *-directory) "$py" -m unittest test_wiens_directory_ranges -v; "$py" wiens_directory_ranges.py "$out/source.json" ;;
             *-members) "$py" -m unittest test_wiens_directory_ranges test_wiens_member_schema -v; "$py" wiens_member_schema.py "$out/source.json" ;;
+            *-direct) "$py" -m unittest test_direct_identification_registration -v; "$py" direct_identification_registration.py "$out/source.json" ;;
             *) "$py" -m unittest test_recognition_task_provenance -v; "$py" recognition_task_provenance.py "$out/source.json" ;;
           esac
           sha256sum "$out"/*.json
