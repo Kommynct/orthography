@@ -1,7 +1,7 @@
 # Orthography
 
-Computer-only English orthography research. Fully learned fluency first, narrower monospace advance second. No qualifying alphabet; synthesis paused.
+Computer-only English orthography research: fully learned fluency first, narrower monospace advance second. **No qualified observer or alphabet. Synthesis on HOLD.**
 
-Start: [AGENTS.md](AGENTS.md) → [PROJECT_STATE.md](PROJECT_STATE.md). Only these two are default reads. [Topic index](history/INDEX.md) routes precise evidence and code; [data ledger](history/DATA.md) tracks acquisition and reserve boundaries. [Detailed contract](docs/CONTRACT.md). All older plans are historical.
+Start with [AGENTS.md](AGENTS.md) and [PROJECT_STATE.md](PROJECT_STATE.md). [Continuation handoff](experiments/canonical-skeleton/HANDOFF.md) · [Evidence router](history/INDEX.md) · [Exposure ledger](history/DATA.md) · [Standing contract](docs/CONTRACT.md).
 
-Separate, nonqualifying [canonical-skeleton/Collins observer experiment](experiments/canonical-skeleton/README.md). [Current continuation handoff](experiments/canonical-skeleton/HANDOFF.md); this work does not lift the Phase186 stop.
+[Canonical-skeleton observer experiments](experiments/canonical-skeleton/README.md) are auxiliary research, not qualification. All older phase directories, root START_HERE/RUN/NEXT_CHAT_PROMPT files, manifests, and frozen protocols are historical evidence, not active instructions.

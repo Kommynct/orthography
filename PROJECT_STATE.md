@@ -1,10 +1,15 @@
-# Phase186 — Garrett frozen prescore; development calibration next
+# Phase 186 — Garrett held predictions frozen; synthesis HOLD
 
-**Observer and solver NOT qualified.** Preserve acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer/inventory. No generator work, synthesis or diagnostic alphabets. Public CPU GitHub Actions only.
+**Observer and solver NOT qualified.** Preserve acceptance-v1, machine gates, German seal, former Sablé HOLD, reserves, original observer/inventory and rejected diagnostic 7673a284ba04dc585b3399913cc7d574ad548cd5. No synthesis, generator work or new diagnostic generation. ChatGPT/GitHub only, public CPU Actions, zero paid compute.
 
-## Evidence
-- [Ledger](history/DATA.md), [contract](docs/CONTRACT.md). Contour/Diel retired; Pető/Beukema closed; Jacoby deferred. Karami complementary linkage verified.
-- Garrett prescore [49103051435](https://github.com/Kommynct/orthography/actions/runs/49103051435) / 8fcbca83fcd7882b86ae7cca368a4d378feaec63 / a956c07a3c8cefd2a90d48ec45a845a1c9c44c07: GARRETT_FROZEN_PRESCORE_ONLY, 6/6 tests; verified source labels, 88 source keys, no groups spanning files/families. Dots excluded due author mask mismatch. NPZ e1cf902688959be55ee7ec205a47e72d41b937ad80435e31040a7c7b9ef12c4e. Split 1/2/3/4 rows 36266/15210/10530/15208, readers 31/13/9/13. Primary Thai plus held readers. Probability basis complete. No outcomes interpreted.
+## Decisive evidence
+- [Exposure ledger](history/DATA.md) · [evidence router](history/INDEX.md) · [contract](docs/CONTRACT.md).
+- Garrett [prescore 49103051435](https://github.com/Kommynct/orthography/actions/runs/49103051435), 8fcbca83fcd7882b86ae7cca368a4d378feaec63: 88 single-family source keys; 66 eligible readers after dots excluded. Crossed Thai/reader holdout; 32,768 Sobol draws, fixed 114-point grid.
+- [Calibration 49105081894](https://github.com/Kommynct/orthography/actions/runs/49105081894), b54a9ba1dd95bea8a7ae2fb59da0debbcba167e9, [report](experiments/canonical-skeleton/results/garrett-calibration/garrett-calibration-20261213-01/source.json): 14/14 tests, 31/31 files verified, 36,257 valid development choices, 9 omissions. All five fits and 40,948 held-row predictions frozen. **Split 1 exposed; splits 2–4 sealed.**
+- Development NLL uniform/optical/pixel/diagonal/full = 1.568821/1.550158/1.559532/1.637313/1.637313. Both Gaussians saturate maximum grid on every row, with strength/familiarity/lapse at upper bounds. This is a failed development diagnostic for calibrated competition, not physical SNR evidence. Do not repair/refit using held results.
+- Contour/Diel retired; Pető/Beukema closed; Jacoby deferred; Karami source linkage verified, unexposed complementary evidence.
 
 ## Next
-[Frozen protocol](experiments/canonical-skeleton/GARRETT_COMPETITION_PROTOCOL.md): run explicit development-only five-model calibration, verify whole authorized file set before decoding; archive fit and exact held log probabilities. Verify scientific status and exposure, then separate held evaluation request only. Conditional matching cannot qualify fully learned observer. [Handoff](experiments/canonical-skeleton/HANDOFF.md).
+[Handoff](experiments/canonical-skeleton/HANDOFF.md): create separate explicit held-only workflow using frozen evaluator, verify exact fit/prediction pins, then evaluate splits 2/3/4 unchanged. Record exposure even on failure; retire evaluated cells. Conditional matching cannot qualify fully learned recognition.
+
+Roadmap: (1–2) independent evidence acquisition + empirical mechanisms active; (3–4) freeze unified observer + independent qualification pending; (5–10) repair generator, synthesize 36 empty-start bases jointly, validate mutual/native/sequence/digit robustness, optimize common advance, vector font/overlines/styles, validate learned reading vs Latin all blocked.

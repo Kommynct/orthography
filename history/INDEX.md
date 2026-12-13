@@ -6,9 +6,9 @@ Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical ins
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
-| Separate canonical-skeleton/Collins observer development | `experiments/canonical-skeleton/README.md`, `experiments/canonical-skeleton/HANDOFF.md`; exposed, nonqualifying human choices |
+| Canonical-skeleton auxiliary observer experiments | [Experiment router](../experiments/canonical-skeleton/README.md) and [current handoff](../experiments/canonical-skeleton/HANDOFF.md); exact protocol/result routes, no qualification |
 | Current experiment / decisive recent findings | PROJECT_STATE.md; phase186/REPORT.md (registration and independent evidence blocker); [180–185 causal ledger](sections/180-185.md); [178–179 causal ledger](sections/178-179.md); [169–177](sections/169-177.md) (exact replay routes inside) |
-| Data/exposure/reserves and download hashes | history/DATA.md (live, overrides old manifests) |
+| Data/exposure/reserves and download hashes | [DATA.md](DATA.md) (live) + [exact archived predecessor](DATA-ARCHIVE-20261213-PRESCORE.md); search both before requests/splits |
 | Direct confusion/sequence metrics and partition | phase156/metrics.py, trials.py, partition.py, PROTOCOL.md |
 | Russian split/geometry/reference | phase167/reference.py, PROTOCOL.md, REPORT.md; phase168/REPORT.md, source.tar.gz, results.json.gz; phase169/REPORT.md |
 | Frozen elastic, spatial gate, shared noise | phase153/REPORT.md; phase161/elastic_replay.js, INPUTS.json; phase163/structural.js; phase164/distances.js, noise.js, FITS.json, DISTANCES.json |
