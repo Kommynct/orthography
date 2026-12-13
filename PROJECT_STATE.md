@@ -48,6 +48,9 @@
 
 - [Experiment 1 schedule diagnostics](experiments/canonical-skeleton/CONTOUR_LEARNING_SOURCE_PROTOCOL.md): 49051204124 / e64e75e66e78dbf1095c1fa799ff8ea3dca4c058 / 43bf7943e179176dbe68fb1838829cccf1f249ea. 75 complete schedules, 150/150 complete exact test image sets, 75 disjoint three-category pairs, 136/150 study coverage as expected. Explicit similarity label parser missed middle directory token. No outcomes decoded.
 
+
+- Contour prescore attempt 49052221049 / f685e99d3454bcbfa64d86160b14674455dc14f3 / 4c2f12534e87ac27ec5324cb313823c92152c638: workflow success, scientific status FAILED_BEFORE_RESPONSE_ACCESS, ValueError frozen design drift, zero numerical stages, no outcomes. Source inspection confirms live integer histogram keys versus JSON string keys in 600 archived study blocks. Narrow canonicalization preserves all original design checks, strict values/types and exact mismatch paths; repair d2e2d19fe1268c3c27a67f55fc7a9a17688782a6, regression 577b3316f59f555ee42edfac9644545de84f0d5a. Full original-file equivalence and test execution remain to be verified by fresh request contour-learning-prescore-20261212-02. No source eligibility, response semantics, independent qualification or synthesis.
+
 ## Next decision
 
-Execute combined explicit folder metadata and frozen image/design prescore, with exact prior source row/filename digests, 192 original GIFs, pinned optical/DINOv2 global and local cosine, uniform vs fixed sequential context weighting using actual study exposures only. No selected response access; require certified response semantics and separate frozen evaluation. Same-family auxiliary only, no independent qualification or synthesis. Continue independent source search.
+Verify fresh explicit repaired frozen image/design prescore, with exact prior source row/filename digests, 192 original GIFs, pinned optical/DINOv2 global and local cosine, uniform vs fixed sequential context weighting using actual study exposures only. No selected response access; require certified response semantics and separate frozen evaluation. Same-family auxiliary only, no independent qualification or synthesis. Continue independent source search.
