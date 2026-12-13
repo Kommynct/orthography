@@ -125,7 +125,7 @@ def annotate(record,ledger_text):
         if x and x.casefold() in ledger_text:
             markers.append("doi:"+x)
     url=record.get("url") or ""
-    for candidate in (url, "https://doi.org/"+record.get("doi","")):
+    for candidate in (url, "https://doi.org/"+record["doi"] if record.get("doi") else ""):
         if candidate and candidate.casefold() in ledger_text:
             markers.append("url:"+candidate)
     if record["id"].startswith("osf:"):

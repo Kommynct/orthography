@@ -26,7 +26,9 @@ class Discovery(unittest.TestCase):
         self.assertEqual(x["url"],"https://osf.io/abcde/")
         self.assertTrue(annotate(x,"previous 10.1000/other")["ledger_matches"])
         self.assertIsNone(osf_record({"id":"abcde","attributes":{"title":"Private","public":False}}))
-        self.assertEqual(osf_record({"id":"abcde","attributes":{"title":"Public","public":True}})["id"],"osf:abcde")
+        r=osf_record({"id":"abcde","attributes":{"title":"Public","public":True}})
+        self.assertEqual(r["id"],"osf:abcde")
+        self.assertFalse(annotate(r,"https://doi.org/10.1000/elsewhere")["ledger_matches"])
     def test_bounded_pagination(self):
         p,label,q=next(iter(requests()))
         calls=[]
