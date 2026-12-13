@@ -32,6 +32,19 @@ class Audit(unittest.TestCase):
         self.assertNotIn("PRIVATE",str(r))
         self.assertFalse(r["source_executed"])
 
+
+    def test_literals_and_comments(self):
+        raw=b"Screen('DrawText',win,'PRIVATE.csv'); % response = SECRET.target\nA = data'; response = A(:,2);\n%{\nresponse = COMMENT.target;\n%}\n"
+        r=static_code(raw)
+        self.assertIn("drawtext",r["signals"])
+        self.assertNotIn("PRIVATE",str(r))
+        self.assertNotIn("SECRET",str(r))
+        self.assertNotIn("COMMENT",str(r))
+        self.assertTrue(any(["A",2] in x["column_refs"] for x in r["statement_index"]))
+        r=static_code(b'response <- readtable("PRIVATE.csv") # SECRET.target\n',".r")
+        self.assertNotIn("PRIVATE",str(r))
+        self.assertNotIn("SECRET",str(r))
+
     def test_zip_directory(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"sample.zip"

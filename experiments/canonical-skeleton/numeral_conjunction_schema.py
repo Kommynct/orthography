@@ -115,12 +115,59 @@ def acquire(url,dest,size,sha256=None,md5=None):
     if md5 is not None:require(hashlib.md5(raw).hexdigest()==md5,"original source MD5")
     return raw
 
-def static_code(raw):
+def static_lines(text,extension=".m"):
+    """Conservatively isolate code from strings and comments; do not export literals."""
+    quote=None
+    block_comment=False
+    for line_no,line in enumerate(text.splitlines(),1):
+        out=[]
+        literal_signals=[]
+        if block_comment:
+            if line.strip()=="%}":block_comment=False
+            continue
+        if quote is None and extension==".m" and line.strip()=="%{":
+            block_comment=True
+            continue
+        i=0
+        while i<len(line):
+            c=line[i]
+            if quote is not None:
+                if extension==".r" and c=="\\":
+                    i+=2
+                    continue
+                if c==quote:
+                    if extension==".m" and i+1<len(line) and line[i+1]==quote:
+                        i+=2
+                        continue
+                    quote=None
+                i+=1
+                continue
+            if c==("%" if extension==".m" else "#"):
+                break
+            if c in {"'",'"'}:
+                # MATLAB adjacent apostrophes following an expression are transpose.
+                if extension==".m" and c=="'" and i>0 and re.fullmatch(r"[\w)\]}.]",line[i-1]):
+                    out.append(" ")
+                    i+=1
+                    continue
+                # Retain only explicit allowlisted command labels, not arbitrary literals.
+                match=re.match(r"['\"]([A-Za-z]+)['\"]",line[i:])
+                if match and SIGNALS.fullmatch(match[1]):
+                    literal_signals.append(match[1].lower())
+                quote=c
+                out.append(" ")
+                i+=1
+                continue
+            out.append(c)
+            i+=1
+        yield line_no,"".join(out),literal_signals
+
+def static_code(raw,extension=".m"):
     require(len(raw)<=100_000,"static code bound")
     text=raw.decode("utf-8-sig")
     signals=Counter(); fields=Counter(); statements=[]
-    for line_no,line in enumerate(text.splitlines(),1):
-        matches=SIGNALS.findall(line)
+    for line_no,line,literal_signals in static_lines(text,extension):
+        matches=SIGNALS.findall(line)+literal_signals
         if not matches:continue
         signals.update(x.lower() for x in matches)
         fields.update(FIELD.findall(line))
@@ -143,7 +190,7 @@ def sample_one(m,root):
         if m["extension"]==".csv":
             result,_=csv_schema(raw)
         else:
-            result=static_code(raw)
+            result=static_code(raw,m["extension"])
         return dict(meta,**result),None
     except Exception as exc:
         return None,error(ident,exc)
