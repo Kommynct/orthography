@@ -4,6 +4,8 @@ import io
 import itertools
 import json
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +28,8 @@ DESIGN = ROOT / "results/contour-dat-design/contour-dat-design-20261212-01/sourc
 DESIGN_BLOB = "43bf7943e179176dbe68fb1838829cccf1f249ea"
 ASSETS = ROOT / "results/contour-learning-linkage/contour-learning-linkage-20261212-01/source.json"
 ASSET_BLOB = "1463fdb63aa8b98b125a854724355f44847c6713"
+VERIFIED_DESIGN = ROOT / "results/contour-learning-prescore/contour-learning-prescore-20261212-02/source.json"
+VERIFIED_DESIGN_BLOB = "3f5c3e5539ae7e7042380f78aaa73b52c8d73024"
 SCORES = ("optical_global_exposure_mean", "dinov2_global_exposure_mean",
           "dinov2_global_distinct_exemplar_mean", "dinov2_local_uniform",
           "dinov2_local_sequential")
@@ -161,20 +165,87 @@ def design_rows(root, prior, assets):
     return values,info
 
 
-def acquire(root,assets):
-    def one(a):
-        p=download(a,root)
-        raw=p.read_bytes()
-        require(sha(raw)==a["sha256"],"original GIF bytes")
-        with Image.open(io.BytesIO(raw)) as im:
-            require(im.format=="GIF" and im.size==(340,400) and im.n_frames==1,"static GIF source")
-            rgb=im.convert("RGB")
-            resized=np.asarray(rgb.resize((224,224),Image.Resampling.BICUBIC),dtype=np.uint8).copy()
-            return resized,{"path":a["path"],"sha256":a["sha256"],"rgb_sha256":sha(rgb.tobytes()),
-                            "resized_sha256":sha(resized.tobytes())}
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        data=list(pool.map(one,assets))
-    return np.stack([x[0] for x in data]),[x[1] for x in data]
+def verify_design_archive(path, stage):
+    require(stage["file"] == "design.npz" and path.name == stage["file"], "design archive name")
+    require(sha(path.read_bytes()) == stage["sha256"], "design archive hash")
+    with np.load(path, allow_pickle=False) as z:
+        require(z.files == ["records"] and set(stage["arrays"]) == {"records"}, "design array membership")
+        rows = z["records"]
+    meta = stage["arrays"]["records"]
+    require(list(rows.shape) == meta["shape"] == [50400, 10] and
+            rows.dtype.str == meta["dtype"] == "<i4" and
+            sha(np.ascontiguousarray(rows).tobytes()) == meta["sha256"], "design array integrity")
+    require(int(np.sum(rows[:,6] == 1)) == 7200, "design test count")
+    return rows
+
+
+def reuse_design(dest, prior):
+    previous = verified_json(VERIFIED_DESIGN, VERIFIED_DESIGN_BLOB)
+    require(previous["status"] == "FAILED_BEFORE_RESPONSE_ACCESS" and
+            previous["design_blob"] == DESIGN_BLOB and previous["asset_blob"] == ASSET_BLOB and
+            not previous["human_outcome_values_read"] and not previous["protected_outcomes_read"] and
+            set(previous["stages"]) == {"design"}, "verified design provenance")
+    summary = previous["source_summary"]
+    require(summary == {"verified_files":77, "literal_structure_counts":{"high":44,"low":33,"unresolved":0},
+                        "complete_structure_linked_files":75, "design_rows":50400, "test_rows":7200,
+                        "verified_json_histogram_key_count":600}, "verified design summary")
+    info = previous["source_files"]
+    old = {x["public_file_id"]: x for x in prior["files"]}
+    require(len(info) == len(old) == 77 and {x["public_file_id"] for x in info} == set(old), "design file membership")
+    for i, entry in enumerate(info):
+        orig = old[entry["public_file_id"]]
+        require(entry["file_index"] == i and entry["sha256"] == orig["sha256"] and
+                entry["source_row_filename_sha256"] == orig["source_row_filename_sha256"] and
+                entry["complete_schedule"] == orig["complete_published_schedule_candidate"] and
+                entry["eligible_for_design_prescore"] == entry["complete_schedule"] and
+                entry["literal_condition_folders"] == [{"high":"High Sim Condition","low":"Low Sim Condition"}[entry["structure"]]],
+                f"verified source lineage: file[{i}]")
+    stage = previous["stages"]["design"]
+    path = VERIFIED_DESIGN.parent / stage["file"]
+    rows = verify_design_archive(path, stage)
+    shutil.copyfile(path, dest.parent / stage["file"])
+    require(sha((dest.parent / stage["file"]).read_bytes()) == stage["sha256"], "copied design archive hash")
+    return rows, info, summary, stage
+
+
+def asset_error(a, exc):
+    error = {"path":a["path"], "public_file_id":a["public_file_id"],
+             "exception":type(exc).__name__}
+    if isinstance(exc, subprocess.CalledProcessError):
+        error["curl_exit_code"] = exc.returncode
+        stderr = exc.stderr or b""
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
+        http = re.search(r"returned error: ([1-5][0-9]{2})\b", stderr)
+        if http:
+            error["http_status"] = int(http[1])
+    elif isinstance(exc, ValueError) and str(exc) in ("source hash/size", "original GIF bytes", "static GIF source"):
+        error["check"] = str(exc)
+    return error
+
+
+def acquire(root, assets):
+    def one(item):
+        i,a = item
+        try:
+            p = download(a,root)
+            raw = p.read_bytes()
+            require(sha(raw)==a["sha256"],"original GIF bytes")
+            with Image.open(io.BytesIO(raw)) as im:
+                require(im.format=="GIF" and im.size==(340,400) and im.n_frames==1,"static GIF source")
+                rgb=im.convert("RGB")
+                resized=np.asarray(rgb.resize((224,224),Image.Resampling.BICUBIC),dtype=np.uint8).copy()
+                return i,resized,{"path":a["path"],"sha256":a["sha256"],"rgb_sha256":sha(rgb.tobytes()),
+                                  "resized_sha256":sha(resized.tobytes())},None
+        except Exception as exc:
+            return i,None,None,asset_error(a,exc)
+    # One transfer per exact manifest asset; no automatic retries.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        data=list(pool.map(one,enumerate(assets)))
+    good=[x for x in data if x[3] is None]
+    indices=np.asarray([x[0] for x in good],dtype=np.int32)
+    images=np.stack([x[1] for x in good]) if good else np.empty((0,224,224,3),dtype=np.uint8)
+    return indices,images,[x[2] for x in good],[x[3] for x in data if x[3] is not None]
 
 
 def center_unit(a):
@@ -264,29 +335,38 @@ def main(dest):
         require(torch.__version__=="2.8.0+cpu","pinned CPU torch")
         with tempfile.TemporaryDirectory() as t:
             root=Path(t)
-            rows,info=design_rows(root,prior,assets)
+            rows,info,summary,stage=reuse_design(dest,prior)
+            report["design_reused_from_blob"]=VERIFIED_DESIGN_BLOB
             report["source_files"]=info
-            report["source_summary"]={"verified_files":len(info),
-                "literal_structure_counts":{v:sum(x["structure"]==v for x in info) for v in ("high","low",None)},
-                "complete_structure_linked_files":sum(x["eligible_for_design_prescore"] for x in info),
-                "design_rows":len(rows),"test_rows":int(np.sum(rows[:,6]==1)),
-                "verified_json_histogram_key_count":sum(len(x["verified_json_histogram_key_paths"]) for x in info)}
-            # JSON keys cannot be null; use explicit string labels.
-            report["source_summary"]["literal_structure_counts"]={
-                "high":sum(x["structure"]=="high" for x in info),
-                "low":sum(x["structure"]=="low" for x in info),
-                "unresolved":sum(x["structure"] is None for x in info)}
-            report["stages"]["design"]=archive(dest,"design",{"records":rows})
+            report["source_summary"]=summary
+            report["stages"]["design"]=stage
             save()
-            images,meta=acquire(root,assets)
+            indices,images,meta,errors=acquire(root,assets)
             report["assets"]=meta
+            report["asset_errors"]=errors
             report["verified_asset_count"]=len(images)
-            op=pair_cosine(optical(images))
-            report["stages"]["optical"]=archive(dest,"optical",{"cosine":op})
+            report["asset_attempt_count"]=len(images)+len(errors)
             save()
+            require(len(images)>0,"no verified GIFs")
+            op_features=optical(images)
+            complete=len(images)==len(assets) and not errors
+            if not complete:
+                report["stages"]["partial_optical"]=archive(dest,"partial-optical",{
+                    "asset_indices":indices,"embeddings":op_features})
+                save()
+            else:
+                require(np.array_equal(indices,np.arange(len(assets))),"full asset order")
+                op=pair_cosine(op_features)
+                report["stages"]["optical"]=archive(dest,"optical",{"cosine":op})
+                save()
             source,_=sources()
             model,_=load_model(root,source)
             global_emb,regions=neural(model,images)
+            if not complete:
+                report["stages"]["partial_neural"]=archive(dest,"partial-neural",{
+                    "asset_indices":indices,"global_embeddings":global_emb,"region_embeddings":regions})
+                save()
+                raise ValueError("incomplete original GIF acquisition; partial features preserved")
             gl=pair_cosine(global_emb)
             local=local_cosine(regions)
             report["stages"]["neural"]=archive(dest,"neural",{
