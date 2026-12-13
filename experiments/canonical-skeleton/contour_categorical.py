@@ -9,8 +9,9 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import logsumexp
 
-from contour_categorical_source import (preflight, acquire, build_pretest, read_test_choices,
+from contour_categorical_source import (preflight, acquire, acquire_eligible, build_pretest, read_test_choices,
     require, SCORES, DESIGN_NAMES, HISTORY_NAMES)
+from hobj_learning import verify_npz
 
 NAMES=("uniform","design","history")+SCORES
 LEAD=len(NAMES)-1
@@ -191,39 +192,85 @@ def metrics(p,y,g):
             "developmental_admission":all(all(c.values()) for c in checks.values())}
 
 
-def main(dest):
+def pinned_pretest(inputs):
+    root=Path(__file__).parent
+    q=json.loads((root/"contour-categorical-input.json").read_text())
+    require(set(q)=={"id","report_blob","pretest_sha256"} and
+            q["id"] in ("contour-categorical-pretest-20261212-01","contour-categorical-pretest-20261212-02"),"explicit frozen pretest request")
+    folder=root/"results/contour-categorical"/q["id"]
+    raw=(folder/"results.json").read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==q["report_blob"],
+            "frozen pretest report blob")
+    report=json.loads(raw)
+    require(report["status"]=="FROZEN_PRETEST" and not report["test_outcome_values_read"]
+            and not report["protected_outcomes_read"] and report["original_full_source_gate"]=="FAILED_UNCHANGED"
+            and report["model_order"]==list(NAMES) and report["design_features"]==list(DESIGN_NAMES)
+            and report["history_features"]==list(HISTORY_NAMES)
+            and report["stages"]["pretest"]["sha256"]==q["pretest_sha256"],"frozen pretest provenance")
+    g=verify_npz(folder,report["stages"]["pretest"])
+    require(set(g)=={"records","features","scores","studied","blocked","fold","eligible","offer_codes"},
+            "frozen array membership")
+    r=g["records"];eligible=g["eligible"];tests=inputs[-1];take=np.isin(tests["records"][:,0],eligible)
+    require(r.shape==(5760,10) and len(eligible)==len(set(eligible))==60
+            and np.array_equal(r,tests["records"][take])
+            and np.array_equal(g["scores"],tests["scores"][take])
+            and g["features"].shape==(5760,3,len(DESIGN_NAMES)+len(HISTORY_NAMES))
+            and g["offer_codes"].shape==(5760,3)
+            and np.all(np.sort(g["offer_codes"],axis=1)[:,1:]!=np.sort(g["offer_codes"],axis=1)[:,:-1])
+            and np.array_equal(g["fold"],inputs[3][r[:,4]])
+            and np.array_equal(np.bincount(g["fold"]),[2688,3072])
+            and g["studied"].shape==g["blocked"].shape==(5760,)
+            and g["studied"].dtype==np.dtype(bool) and np.isin(g["blocked"],[0,1]).all(),
+            "frozen eligible predictions and folds")
+    return g,q
+
+
+def main(dest,mode):
     dest=Path(dest)
-    report={"status":"PRETEST_INCOMPLETE","original_full_source_gate":"FAILED_UNCHANGED",
+    report={"status":"PRETEST_INCOMPLETE" if mode=="pretest" else "EVALUATION_PREFLIGHT_INCOMPLETE",
+            "original_full_source_gate":"FAILED_UNCHANGED",
             "training_outcomes_previously_exposed":True,"training_outcome_values_read":False,
-            "test_outcome_values_read":False,"protected_outcomes_read":False,"independent_qualified":False,
+            "test_outcome_values_read":False,"human_outcome_values_read":False,
+            "protected_outcomes_read":False,"independent_qualified":False,
             "rt_used":False,"stages":{},"model_order":list(NAMES),
             "design_features":list(DESIGN_NAMES),"history_features":list(HISTORY_NAMES)}
     def save():
         dest.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     save()
     try:
+        require(mode in ("pretest","evaluate"),"explicit categorical mode")
         inputs=preflight()
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            paths,errors=acquire(root,inputs[0])
-            report["source_errors"]=errors;report["verified_DAT_files"]=len(paths);save()
-            require(not errors and len(paths)==77,"complete original corpus acquisition")
-            report["training_outcome_values_read"]=True;save()
-            g,selected=build_pretest(root,inputs,paths)
-            report["stages"]["pretest"]=archive(dest,"pretest",g)
+            if mode=="pretest":
+                paths,errors=acquire(root,inputs[0])
+                report["source_errors"]=errors;report["verified_DAT_files"]=len(paths);save()
+                require(not errors and len(paths)==77,"complete original corpus acquisition")
+                report["training_outcome_values_read"]=report["human_outcome_values_read"]=True;save()
+                g,_=build_pretest(root,inputs,paths)
+                report["stages"]["pretest"]=archive(dest,"pretest",g)
+                report["eligible_readers"]=len(g["eligible"])
+                report["eligible_test_opportunities"]=len(g["records"])
+                report["studied_opportunities"]=int(g["studied"].sum())
+                report["novel_opportunities"]=int((~g["studied"]).sum())
+                report["fold_test_counts"]=np.bincount(g["fold"]).tolist()
+                report["exact_training_aggregate_matches"]=480
+                report["status"]="FROZEN_PRETEST"
+                save()
+                return
+            g,q=pinned_pretest(inputs)
+            report["frozen_pretest"]=q
             report["eligible_readers"]=len(g["eligible"])
             report["eligible_test_opportunities"]=len(g["records"])
-            report["studied_opportunities"]=int(g["studied"].sum())
-            report["novel_opportunities"]=int((~g["studied"]).sum())
             report["fold_test_counts"]=np.bincount(g["fold"]).tolist()
-            report["exact_training_aggregate_matches"]=480
-            report["status"]="FROZEN_PRETEST"
-            save()
-            report["test_outcome_values_read"]=True
+            paths,errors=acquire_eligible(root,inputs[0],g["eligible"])
+            report["source_errors"]=errors;report["verified_DAT_files"]=len(paths);save()
+            require(not errors and len(paths)==60,"complete eligible acquisition")
+            report["test_outcome_values_read"]=report["human_outcome_values_read"]=True
             report["retire_eligible_test_folds"]=True
             report["status"]="TEST_EXPOSED_INCOMPLETE"
             save()
-            y=read_test_choices(paths,selected,g)
+            y=read_test_choices(paths,g,inputs[2])
             report["validated_categorical_test_choices"]=len(y)
             save()
         prediction=np.full((len(NAMES),len(y),3),np.nan)
@@ -250,4 +297,4 @@ def main(dest):
 
 
 if __name__=="__main__":
-    main(sys.argv[1])
+    main(sys.argv[1],sys.argv[2])
