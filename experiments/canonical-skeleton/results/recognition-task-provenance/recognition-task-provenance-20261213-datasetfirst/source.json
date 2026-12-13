@@ -1,0 +1,3759 @@
+{
+  "status": "DATASET_FILE_INDEX_METADATA_ONLY",
+  "ledger_sha256": {
+    "history/DATA.md": "2669e8c002e5bda52d2bd7c6e483fc4603bfc98d3e74571691ab6ce3a962a9c9",
+    "history/DATA-ARCHIVE-20261213-PRESCORE.md": "6efcc16c63b098b8eac5fb4d1864284521c357b9bd21e118657920431f12098e"
+  },
+  "dataverse": [
+    {
+      "host": "dataverse.harvard.edu",
+      "queries": [
+        {
+          "id": "control",
+          "q": "variableName:response",
+          "pages": 1,
+          "total": 1408,
+          "retrieved": 1,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "identity",
+          "q": "variableName:target_identity AND variableName:response_identity",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "target_choice",
+          "q": "variableName:target AND variableName:choice AND variableName:trial",
+          "pages": 1,
+          "total": 2,
+          "retrieved": 2,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "target_response",
+          "q": "variableName:target AND variableName:response AND variableName:subject",
+          "pages": 1,
+          "total": 5,
+          "retrieved": 5,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "trial_response",
+          "q": "variableName:stimulus AND variableName:response AND variableName:trial",
+          "pages": 2,
+          "total": 104,
+          "retrieved": 80,
+          "complete": false,
+          "status": "ok"
+        },
+        {
+          "id": "stim_choice",
+          "q": "variableName:stimulus AND variableName:choice AND variableName:participant",
+          "pages": 1,
+          "total": 1,
+          "retrieved": 1,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "letter_response",
+          "q": "variableName:target_letter AND variableName:response",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "flanked",
+          "q": "variableName:target AND variableName:response AND variableName:flanker",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "masked",
+          "q": "variableName:stimulus AND variableName:response AND variableName:mask",
+          "pages": 1,
+          "total": 1,
+          "retrieved": 1,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "explicit_answer",
+          "q": "variableName:correct_response AND variableName:response AND variableName:stimulus",
+          "pages": 1,
+          "total": 1,
+          "retrieved": 1,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "offers",
+          "q": "variableName:target AND variableName:response AND variableName:alternatives",
+          "pages": 1,
+          "total": 1,
+          "retrieved": 1,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "identity_label",
+          "q": "variableLabel:\"stimulus identity\" AND variableLabel:response",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "trial_file",
+          "q": "fileDescription:\"trial-level\" AND fileDescription:response AND fileDescription:stimulus",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "codebook",
+          "q": "fileName:codebook AND fileDescription:response AND fileDescription:stimulus",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        }
+      ],
+      "files": [
+        {
+          "file_id": "13438560",
+          "name_sha256": "296f70e443e3ef8080ec33023a35b1f3fed5066a4e88810b2605270a340e8b19",
+          "extension": "other",
+          "role_hints": [],
+          "bytes": 36869147,
+          "md5": "5ce1bc93012dccebf71900e626d4c080",
+          "dataset_citation": "Bailey, Michael; Reese, Benjamin, 2026, \"Replication Data for: Ideological Moderation and Success in U.S. Elections, 2020-2022\", https://doi.org/10.7910/DVN/JWXTSH, Harvard Dataverse, V1, UNF:6:aSb6gDY8qKDVm75slHaxEg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/jwxtsh"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "target_choice",
+            "target_response",
+            "stim_choice",
+            "masked"
+          ]
+        },
+        {
+          "file_id": "4299737",
+          "name_sha256": "6080275f8669588e2b1556e8fea4d8d1f8f65b8d681a2cbe7071aab4bf2fc725",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 16937074,
+          "md5": "6dc9a2a2b0baf550ab5fa5c696483de0",
+          "dataset_citation": "Sinykin, Daniel; Edwin Roland, 2021, \"Replication Data for: Against Conglomeration\", https://doi.org/10.7910/DVN/EUPMKL, Harvard Dataverse, V1, UNF:6:eRco/GKzax8bLys6ddqQcw== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/eupmkl"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "target_choice",
+            "target_response",
+            "offers"
+          ]
+        },
+        {
+          "file_id": "6153894",
+          "name_sha256": "f80de5b5a73d4a1c25d2373552eb8356e386edcc6798fdd0b70d10c3cbfbe7a2",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 27714721,
+          "md5": "b8a7913adfe48872c5c144dab0c70fd2",
+          "dataset_citation": "Rebecca Cordell; K. Chad Clay; Christopher J. Fariss; Reed M. Wood; Thorin M. Wright, 2021, \"Replication Data for: Disaggregating Repression: Identifying Physical Integrity Rights Allegations in Human Rights Reports\", https://doi.org/10.7910/DVN/GB77Q2, Harvard Dataverse, V2, UNF:6://wAzbL8zMrDgGOWHzRLsw== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gb77q2"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "target_response"
+          ]
+        },
+        {
+          "file_id": "3157684",
+          "name_sha256": "8a1d9c879557b022831f148b912a70b539fb6d983c0c905126b25ef25c8a18ea",
+          "extension": "other",
+          "role_hints": [],
+          "bytes": 3049319,
+          "md5": "125af32b35f215fe2efc10ba96b429e6",
+          "dataset_citation": "Lim, Chloe, 2018, \"Checking how Fact-checkers Check\", https://doi.org/10.7910/DVN/CUPPCQ, Harvard Dataverse, V1, UNF:6:bV+qTDmdO9GToZetF0PItg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/cuppcq"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "target_response"
+          ]
+        },
+        {
+          "file_id": "3157687",
+          "name_sha256": "026325e25c53e4335771878b8b0b8450ab3acf05b3d52f8563638d9e4a27ced8",
+          "extension": "other",
+          "role_hints": [],
+          "bytes": 804579,
+          "md5": "e18ae3271cc5a4220cee226b9f76fe96",
+          "dataset_citation": "Lim, Chloe, 2018, \"Checking how Fact-checkers Check\", https://doi.org/10.7910/DVN/CUPPCQ, Harvard Dataverse, V1, UNF:6:bV+qTDmdO9GToZetF0PItg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/cuppcq"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "target_response"
+          ]
+        },
+        {
+          "file_id": "10192043",
+          "name_sha256": "6d0344bd6e6b3a2d5c524d72c4251cb6277823bbd86bb32cc7bba2f9616caf09",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 1979962,
+          "md5": "323b47545864a8286a6969e6f9331ec9",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"Materials for Connecting the Dots: A Meta-Analysis of the Dot Perspective Task\", https://doi.org/10.7910/DVN/MBRXFK, Harvard Dataverse, V1, UNF:6:XDixI4Li1IaWcON2i3yW0A== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/mbrxfk"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10273961",
+          "name_sha256": "b6161922e9d936c724df01c67d434b0473f90529d592e430fa40ec4426a5125c",
+          "extension": "other",
+          "role_hints": [
+            "trial"
+          ],
+          "bytes": 1437299,
+          "md5": "a4f50f186c70e9286286661d3f13b1ec",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"We focus on what others know when reasoning from positions of ignorance\", https://doi.org/10.7910/DVN/3K6HBZ, Harvard Dataverse, V1, UNF:6:uZdUuSgeKBAT62dNBnD7JQ== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/3k6hbz"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10273964",
+          "name_sha256": "d83ee151e940e590aaaff1b0bb4613b269e986d418fb0a01f973fb67bf9937b8",
+          "extension": "other",
+          "role_hints": [
+            "experiment",
+            "trial"
+          ],
+          "bytes": 1505236,
+          "md5": "20476e51a53a9503dbaef9e77001fc44",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"We focus on what others know when reasoning from positions of ignorance\", https://doi.org/10.7910/DVN/3K6HBZ, Harvard Dataverse, V1, UNF:6:uZdUuSgeKBAT62dNBnD7JQ== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/3k6hbz"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10273956",
+          "name_sha256": "c75c0d5b63f7dc622758b450e328b48401015fa9071cefd004ec294de6b18417",
+          "extension": "other",
+          "role_hints": [
+            "experiment",
+            "trial"
+          ],
+          "bytes": 1462658,
+          "md5": "a025f8fc94b52e9d17e1fe6922f04abf",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"We focus on what others know when reasoning from positions of ignorance\", https://doi.org/10.7910/DVN/3K6HBZ, Harvard Dataverse, V1, UNF:6:uZdUuSgeKBAT62dNBnD7JQ== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/3k6hbz"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10273962",
+          "name_sha256": "aa3c316573420bab0bce5b6e0415a51064867e41067d9f3c0d76715699cc5c4f",
+          "extension": "other",
+          "role_hints": [
+            "experiment",
+            "trial"
+          ],
+          "bytes": 1489575,
+          "md5": "c60d64cdc32b717a20d020584b606fa8",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"We focus on what others know when reasoning from positions of ignorance\", https://doi.org/10.7910/DVN/3K6HBZ, Harvard Dataverse, V1, UNF:6:uZdUuSgeKBAT62dNBnD7JQ== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/3k6hbz"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10273967",
+          "name_sha256": "5705306c86424597cb79010c4a16735a63ffa7af46956a72b7630736d7be0310",
+          "extension": "other",
+          "role_hints": [
+            "trial"
+          ],
+          "bytes": 868617,
+          "md5": "f9d1b260e56c91c30559e94e18d975da",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"We focus on what others know when reasoning from positions of ignorance\", https://doi.org/10.7910/DVN/3K6HBZ, Harvard Dataverse, V1, UNF:6:uZdUuSgeKBAT62dNBnD7JQ== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/3k6hbz"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10273965",
+          "name_sha256": "a4ca3cf022e8fd92f206e8141cecc84e19b185d3c124bc47bb0bfcc614f6ef41",
+          "extension": "other",
+          "role_hints": [],
+          "bytes": 97479,
+          "md5": "2dbea22c1ea1ff95db2fc360cba5a67a",
+          "dataset_citation": "Phillips, Jonathan, 2024, \"We focus on what others know when reasoning from positions of ignorance\", https://doi.org/10.7910/DVN/3K6HBZ, Harvard Dataverse, V1, UNF:6:uZdUuSgeKBAT62dNBnD7JQ== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/3k6hbz"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response",
+            "explicit_answer"
+          ]
+        },
+        {
+          "file_id": "10735384",
+          "name_sha256": "ec49f49444aa55be7aa48b50130792bd6e0d06686b48cf32256440b4e3025e6f",
+          "extension": "other",
+          "role_hints": [],
+          "bytes": 15356898,
+          "md5": "3dddc016def068ef6cd7f8fa977bbf85",
+          "dataset_citation": "Barsbai, Toman; Bartos, Vojtech; Licuanan, Victoria; Steinmayr, Andreas; Tiongson, Erwin; Yang, Dean, 2024, \"Replication Data for: Picture This: Social Distance and the Mistreatment of Migrant Workers\", https://doi.org/10.7910/DVN/STFGQB, Harvard Dataverse, V1, UNF:6:BhqbUAuIB6PPnf78hSNIsA== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/stfgqb"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "10735396",
+          "name_sha256": "ec49f49444aa55be7aa48b50130792bd6e0d06686b48cf32256440b4e3025e6f",
+          "extension": "other",
+          "role_hints": [],
+          "bytes": 16218845,
+          "md5": "c60df59dd8d1609859a7150e25b07acf",
+          "dataset_citation": "Barsbai, Toman; Bartos, Vojtech; Licuanan, Victoria; Steinmayr, Andreas; Tiongson, Erwin; Yang, Dean, 2024, \"Replication Data for: Picture This: Social Distance and the Mistreatment of Migrant Workers\", https://doi.org/10.7910/DVN/STFGQB, Harvard Dataverse, V1, UNF:6:BhqbUAuIB6PPnf78hSNIsA== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/stfgqb"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804849",
+          "name_sha256": "356d12398f1a267b5d577d0c9ac421e68b0a33a13107f7600cf27f6704f33466",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 7396512,
+          "md5": "63990a64004bf19c3d9e6228247d8966",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805310",
+          "name_sha256": "fc0c9a2161c64e0dea89debc7942a764eab0d58e59dc26d7179ae26c3488908a",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5766735,
+          "md5": "eccc1e5a331df60ac859ab360aacd51e",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804748",
+          "name_sha256": "d5d199cb7b04ca43e14df8b0041e8f6428489c7dcd23d3350d1b4900722441ac",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5681244,
+          "md5": "ad1ce39968225a131fd6b7417efd40b0",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804778",
+          "name_sha256": "38c84dafd88e38406a3950de1279ae33b78934e94bba02836779b3fd35ca964f",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5700455,
+          "md5": "fe953e1a9284d5fe6004ece9f7db3cfb",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804786",
+          "name_sha256": "f97d3c43bd606dc5d92e81ffa8ced5ce9b114e6fa73e0f0efd3d9cfabfa30999",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5853790,
+          "md5": "7a757f9782d460e698ed6184d837d6ce",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805335",
+          "name_sha256": "766525abcbf9b9a91c21ba5430f87e9a5e6c090f0ec9a5cfaf985ca89798d07a",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5863901,
+          "md5": "1e169c01862e33f58bab7b086db18366",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804795",
+          "name_sha256": "6c5bfad76fc2e57a4b302e1bb97503b0fe9076b9316346abe0bd8b6e9d84b7f8",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5946752,
+          "md5": "27892bad078fc5b6e9339d5410acb41a",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804478",
+          "name_sha256": "8693f1b4dd649870be7e455cbddc6b4f71cbd4f6ff24db0d552a39bdfb401006",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6881425,
+          "md5": "c03cc7cb94a640051c5d092607f36d29",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805282",
+          "name_sha256": "857fdf2c43d5bbb4c9e3fea7c2fa0a81bf7b33dfb95457d4c266a2a7a037202d",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5593129,
+          "md5": "14d0d412312262afae9436b757029a15",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804486",
+          "name_sha256": "bec7382e5c0970d330b74b904e09dd9c2db547ff5a9159335ce5b6b1380fc43d",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6051384,
+          "md5": "215ce2e75649c8c45a0850885bb70f1e",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805290",
+          "name_sha256": "8a81753e08e6d1091255cb431ea836da6b0e0372bee9a5e8ac7130a4e3178072",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 8055425,
+          "md5": "8799e4ba207b1fc6c6b30bf68acaf341",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804490",
+          "name_sha256": "5e4c2f3d9146ea65ac6ab6f9ef61fe2188fa125d9ee0faaabff40aa3d1f1e775",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5789013,
+          "md5": "19ed03813d0c4aa5fc29150cbfe5927b",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805298",
+          "name_sha256": "ae920fa4ecd91389849e02a3d717933c764abe432ecda872ac9dad85d59c3300",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5424286,
+          "md5": "0f3d451781f771597fb0969cbc0529a9",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804493",
+          "name_sha256": "da68736d7580f593d361c7c2e199f6c8fe58dcb3ca70b27838c1556f4b1ab1cd",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5922779,
+          "md5": "f694b0a29623810c2c2132e0a2677eaa",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805303",
+          "name_sha256": "d7bad2558f0aa8db966c5e9ce099148aab52ef59ccc97568ed21f226950667a5",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5723358,
+          "md5": "f7ce9ebe2b4e62b57bc13c874159b886",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11816000",
+          "name_sha256": "6c81f7c43d967e5fb76c6139fc84818416b1249eeb1f6ecc591d26897e4d8980",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5437899,
+          "md5": "0eb1245856e8a533cfe9462e857f55c4",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804729",
+          "name_sha256": "6c81f7c43d967e5fb76c6139fc84818416b1249eeb1f6ecc591d26897e4d8980",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5770194,
+          "md5": "6bcaf9658deadd4a60956a1c9c2ac158",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11816008",
+          "name_sha256": "6c81f7c43d967e5fb76c6139fc84818416b1249eeb1f6ecc591d26897e4d8980",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6261590,
+          "md5": "165a1b57254c020c25f3522883cc2b62",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805319",
+          "name_sha256": "d29509e36c67bfdec4a2f7ecab04bc90fbc3e510a7d425d6bf8908d1077a5db3",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5597520,
+          "md5": "7a0fb332755e0d85f98b57ce7ca4df0a",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805321",
+          "name_sha256": "ddf275fa67cd8293630a9043a0d6405aa1aec4074f14aa2efc560f5face43bde",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6034011,
+          "md5": "0287bcef781dff9d57d92a56a4be2bb3",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805327",
+          "name_sha256": "ea10e188c2f952e62c7f0c43e031bad5e2ff97e638d2b85358e7a66aea903a61",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6071980,
+          "md5": "36330a21af47933977c4fecbd1a6ebaf",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805340",
+          "name_sha256": "10abaf05e7875c48b39915c1760e0874eeb60185a2726f0026e22467859b6262",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5684987,
+          "md5": "ec3b5aa98de1849b7a2a16469fd1845d",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11797082",
+          "name_sha256": "f4b4da31bab5e98f74729256b03452edc398ef3bedd2d0e783c675d1364c9947",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5324180,
+          "md5": "02712ea69859c8691f5934837d2bb31c",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805140",
+          "name_sha256": "05915585b5f671cc98d0cfdce5ffe934ccdffe79f551926bc5c1b1a3d6a82278",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5815045,
+          "md5": "b620c2ec2142d98293b05310c80fd21f",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805357",
+          "name_sha256": "d401ddec0a2066faa09810decded9df798ecd6e8a91fad2b516094ca57d0716e",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6084643,
+          "md5": "fbd35e61613e743a0e0f229f854aa293",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804856",
+          "name_sha256": "472c7e4b152bf48c0817d45264cafe9c2087a0778aba939b92e518b130d71d2b",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5845084,
+          "md5": "8a41d8916ef871d05ca5404059dc9f96",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805360",
+          "name_sha256": "add7907ab3a2d4d5322d33857c0372edcb69bb675650ed99d7ba8f9657603c94",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5900834,
+          "md5": "76ed486f5cce8aea70716acbbe3f8ec5",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804862",
+          "name_sha256": "9de62c388caf7b1aeacbf241df9ac1d13da1a895189541a85c35e4630601049d",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6110602,
+          "md5": "5163082cace1cbad4050091221f493c3",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805365",
+          "name_sha256": "c27d63ec137874fc4e6883d546ae3e496b2598eabaca014c01349a2372a88db8",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 7837842,
+          "md5": "e43b188a93c1b12c8701cfdea55827dc",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804865",
+          "name_sha256": "f62f755bd19e73b49abbddc01fd6a697a8c88a411b5cb828911ee0aa05d04db8",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6387965,
+          "md5": "5e1e59d1e0e40efa9e8b7598abe87cea",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805376",
+          "name_sha256": "c1b399cd94e2357adcc8705540ba164f36a54f347d87a316160e06336736d5df",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5913692,
+          "md5": "92329cbc2006c5b85d935bfb2f8df472",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804874",
+          "name_sha256": "bd2b2f29684f281094972bc2f8b0dfd4593e391b90aaacae3fb936420eb763c3",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6109062,
+          "md5": "debb8655beea957261c4442a09984357",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804880",
+          "name_sha256": "a83973dacb17b11abe8f1a4448a706949f3e178613a3e7e1666f82f501efc803",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5798205,
+          "md5": "c00f267d4c8686ccb647da7f47537e99",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805407",
+          "name_sha256": "51b6f30367a93656be7185dc366ba45d4c3d86d710343766dfafb8a5b6b0e709",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5336441,
+          "md5": "e476db61ecc129b8eea54ce93cee920a",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804892",
+          "name_sha256": "ce23cf8d0f51164c277051392d1c0c1dbfb120afc4f825e55f17a933f8958aec",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5738550,
+          "md5": "c58e81551d25f7dddfce20c5552c30fd",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805414",
+          "name_sha256": "f03d8a0fb09416522656aeadc485fe870360b561e362161190f5acd2cdea8e91",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5728533,
+          "md5": "05c0a59213ab554d57e1f82c08383aa8",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804897",
+          "name_sha256": "e89bdac29fce8bcc786a8e71750b9ea90e92bf951df1dd74c643d15ed29c02c2",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5752718,
+          "md5": "c827f9e02d074619d73e676fc161136c",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805422",
+          "name_sha256": "fc1852b77b30e2aa4c7d5093fc218d4f8a84274cd17613557c6eaf3c9a03abf4",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5883779,
+          "md5": "d3b9a937dc6e194598c89b5e0ba21e41",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804931",
+          "name_sha256": "828c07080d931e57e906ae6d411e6ca989ac1c3d228092d75c288d9a76480526",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 7158970,
+          "md5": "8d24a23e227355568beb7169c4370f62",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805428",
+          "name_sha256": "e6658c1cfc82a609541142a3c03963aee69e71109586b2283e1253eb399e241c",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6224483,
+          "md5": "006667113df2acc42ceb56e6f7e0beb0",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804962",
+          "name_sha256": "962c6cafa5ba4140e49c967fd2ccea34049aac927a26464c043f1e56b7925896",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5760350,
+          "md5": "6f69724d6634fecd3b4473b7eea7d9d4",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805433",
+          "name_sha256": "a6cba9da04eeadda9f4061d6ef83b86aa494683e0c799704f3c0bfbecff2c2f6",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5921375,
+          "md5": "e68786b038b1bddee7e6e50043734b77",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11797171",
+          "name_sha256": "2de5f9764ca6ad8ea3b90f92fb5cc12b8020a4c069e5c776cd07e50a402c1892",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5693245,
+          "md5": "6b102707dd423659219a2f7e83930118",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805347",
+          "name_sha256": "887c4f282c102572ef0cf2a0f063fa1675598717abb521157ed6adb2ecbf87c5",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6133221,
+          "md5": "93bd0dde8eb0a961c84634d5db5b2d8a",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804966",
+          "name_sha256": "5dc2310dc2476e4eb598a2b2079f626acae133ac8d520da6151521371edb8559",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5628927,
+          "md5": "abee487a1de305f570efd42434e10496",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805447",
+          "name_sha256": "ce2309751ffe1006c409912ceceb46719042995060e5b3814e6b17a3753b46b8",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5811147,
+          "md5": "ab88a9e5950f7855fdbe470bd0a7d3d5",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804974",
+          "name_sha256": "32814d5d54ca2f7c8198c04748f1e48d1576796c379f4c181ad8aa59e2c9a1ad",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5729598,
+          "md5": "45d48ed886db34956779f43bfca8770b",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805454",
+          "name_sha256": "664fa9d13028ce28f1ddf057b3f22dc6635c47d6519001135997cc125e7606d0",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5892840,
+          "md5": "a5388ecbfa32dd5dc5096d33b5741e5c",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11815816",
+          "name_sha256": "660c1d233dac81316e907a57f295289faa7bdc47dac7f46c55b8afbe26bc8ae2",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5729598,
+          "md5": "45d48ed886db34956779f43bfca8770b",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805461",
+          "name_sha256": "5f31fadeae3f72b7d24036472761bc9da63dd43de7dceb704198647d87d70c7d",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5774841,
+          "md5": "ab0f825d708f0041c5fe91838a370b65",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805012",
+          "name_sha256": "3bc94cc959963f434dfb7561e550e38f720ee86a464a793b8423e29b716a4ab1",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6027164,
+          "md5": "0c9aecd5bdf9d0dc83792be8b54760f8",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805468",
+          "name_sha256": "3e89f8ddd3673a34d5670bf4cce6b8ecba97dcd5c779676e700b485a8ae04414",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5976403,
+          "md5": "67969d6b3f39b29800e7f13fdf4493f7",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805015",
+          "name_sha256": "c69d417649e074a8abd11bb40d4239949f78b277bff18016e51d309b200ee5a2",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5678528,
+          "md5": "9e47d99edc6533dd88a1c251f9d914a8",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805474",
+          "name_sha256": "2dfc31275cad0cb973229580569ef43898ce6d9cd85f6f163c1db05a1811f213",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5961195,
+          "md5": "85e4370b06e36e2b682f61b171a11a4a",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805026",
+          "name_sha256": "b3252123becad1d6c4e5ea2b171552ac35f5cee4b21bfaccb07a834a86ffb6ea",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5960736,
+          "md5": "723ca5d96b24e083985ce016d1c7f442",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805481",
+          "name_sha256": "b4630571d9893fe85a742b4dc2716a02a231e9cc88b3e6a0a3fd92fa69873032",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5839571,
+          "md5": "5d2def56d617c5ed37efe29dca473ec0",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805028",
+          "name_sha256": "da4429a63bd6930bf2d01d4c6404f1484889dec8c10ef80c9993b184abddd0fc",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5992712,
+          "md5": "2be21c588a942690b4439d425a229754",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805488",
+          "name_sha256": "cfcc47b03b9c44ed460f506562020281198227accc34a2bee6c7b51aa911d144",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5852258,
+          "md5": "c2c27e9e70dec3e1ee9f06277a996fcb",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805034",
+          "name_sha256": "b025841c3a2604f3db3808e1ccbabc35d1d8105a4c1526272901ae7ca61ecd4a",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6033306,
+          "md5": "dbf95714d9e9e0de2a18ef806e4f0fd7",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11815996",
+          "name_sha256": "b025841c3a2604f3db3808e1ccbabc35d1d8105a4c1526272901ae7ca61ecd4a",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5565445,
+          "md5": "309fb0bfb33c70320ad471895e289fd7",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805495",
+          "name_sha256": "d9ce5152fb4ceed51c5197106b5c58aded9db6fa85fe0673f0da0ca04a94e929",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5904126,
+          "md5": "123eb5f3f2a5a9dfcdd774a9d246d52a",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805042",
+          "name_sha256": "8e31f680324db2cf0df61c7db6cda6afb39d3e2f978702b884abf578f8ad01c8",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5923473,
+          "md5": "b158f5e168ea404408c463f45e447b0d",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805048",
+          "name_sha256": "b97a47dee6ecf75a2a98751778143593c5959c4e7fdae9be24623825b66fe800",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 6972125,
+          "md5": "8ab38b34044495191d75546da331cd33",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11804095",
+          "name_sha256": "7cfee3f5805d35a1ef5cf9fbb2bd8c4ad38630da62e1d73ad8b07cc51a957b5a",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5793828,
+          "md5": "8a61c45050a7caaf769c515549fe1150",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805438",
+          "name_sha256": "afcfc3614524e306be7e01145ceede587977707d2e6638fb51c6af6d903b87ce",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5845070,
+          "md5": "3626af98ee1254b978a26d2b37527589",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805056",
+          "name_sha256": "8c77eadbf6d236ccb49f9ce95ce610044da7ab08ec32ab003de5cb94748eea99",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5667749,
+          "md5": "47628af1f380116b3747a6a6c4a9eaba",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805535",
+          "name_sha256": "c8d08c461756ae4fa75147bdcbd81fca7986677780db69b95840b450d9b91cac",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5920514,
+          "md5": "e5f80df5c6e397d87065c6109389a9d9",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805061",
+          "name_sha256": "637c70e747cc5db0876edf925bf0aa1acc4c33085cd4ad1e228d584bad7c0ac7",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5864885,
+          "md5": "4669697f3b6a8e91b6372359c83d2cf8",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805546",
+          "name_sha256": "5d9503158d5d8d2c7092bcfaa8fd2f4151d6247f7db78c89c4232c3e62fe9ef2",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5733998,
+          "md5": "d5e34df43715d1bac9fe3a06dce40bed",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805069",
+          "name_sha256": "f1b7bfde0da52670f3390854a6de31c4e8aabdd7c3fb8a1cce9f643a47429829",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 7120746,
+          "md5": "23242cdb726a3f4ed7acfe018842e89b",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        },
+        {
+          "file_id": "11805547",
+          "name_sha256": "432323ea27209e2e9bf7497877315594287556055b8884f99fece5c15c5a22a5",
+          "extension": "other",
+          "role_hints": [
+            "data"
+          ],
+          "bytes": 5864279,
+          "md5": "cd028f80f71f952e6d268ef5efe5b8dd",
+          "dataset_citation": "Smith, Cybelle, 2024, \"Rapid Learning of Temporal Dependencies at Multiple Timescales\", https://doi.org/10.7910/DVN/GULYJP, Harvard Dataverse, V2, UNF:6:zenCUNzYrY5Zm/48B5/npg== [fileUNF]",
+          "dataset_dois": [
+            "10.7910/dvn/gulyjp"
+          ],
+          "ledger_doi_matches": [],
+          "restricted": false,
+          "queries": [
+            "trial_response"
+          ]
+        }
+      ],
+      "unique_file_count": 85,
+      "all_noncontrol_queries_complete": false
+    },
+    {
+      "host": "dataverse.nl",
+      "queries": [
+        {
+          "id": "control",
+          "q": "variableName:response",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "identity",
+          "q": "variableName:target_identity AND variableName:response_identity",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "target_choice",
+          "q": "variableName:target AND variableName:choice AND variableName:trial",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "target_response",
+          "q": "variableName:target AND variableName:response AND variableName:subject",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "trial_response",
+          "q": "variableName:stimulus AND variableName:response AND variableName:trial",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "stim_choice",
+          "q": "variableName:stimulus AND variableName:choice AND variableName:participant",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "letter_response",
+          "q": "variableName:target_letter AND variableName:response",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "flanked",
+          "q": "variableName:target AND variableName:response AND variableName:flanker",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "masked",
+          "q": "variableName:stimulus AND variableName:response AND variableName:mask",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "explicit_answer",
+          "q": "variableName:correct_response AND variableName:response AND variableName:stimulus",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "offers",
+          "q": "variableName:target AND variableName:response AND variableName:alternatives",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "identity_label",
+          "q": "variableLabel:\"stimulus identity\" AND variableLabel:response",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "trial_file",
+          "q": "fileDescription:\"trial-level\" AND fileDescription:response AND fileDescription:stimulus",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        },
+        {
+          "id": "codebook",
+          "q": "fileName:codebook AND fileDescription:response AND fileDescription:stimulus",
+          "pages": 1,
+          "total": 0,
+          "retrieved": 0,
+          "complete": true,
+          "status": "ok"
+        }
+      ],
+      "files": [],
+      "unique_file_count": 0,
+      "all_noncontrol_queries_complete": true
+    },
+    {
+      "host": "borealisdata.ca",
+      "queries": [
+        {
+          "id": "control",
+          "q": "variableName:response",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "http_error",
+          "http_status": 403
+        },
+        {
+          "id": "identity",
+          "q": "variableName:target_identity AND variableName:response_identity",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "target_choice",
+          "q": "variableName:target AND variableName:choice AND variableName:trial",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "target_response",
+          "q": "variableName:target AND variableName:response AND variableName:subject",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "trial_response",
+          "q": "variableName:stimulus AND variableName:response AND variableName:trial",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "stim_choice",
+          "q": "variableName:stimulus AND variableName:choice AND variableName:participant",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "letter_response",
+          "q": "variableName:target_letter AND variableName:response",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "flanked",
+          "q": "variableName:target AND variableName:response AND variableName:flanker",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "masked",
+          "q": "variableName:stimulus AND variableName:response AND variableName:mask",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "explicit_answer",
+          "q": "variableName:correct_response AND variableName:response AND variableName:stimulus",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "offers",
+          "q": "variableName:target AND variableName:response AND variableName:alternatives",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "identity_label",
+          "q": "variableLabel:\"stimulus identity\" AND variableLabel:response",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "trial_file",
+          "q": "fileDescription:\"trial-level\" AND fileDescription:response AND fileDescription:stimulus",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        },
+        {
+          "id": "codebook",
+          "q": "fileName:codebook AND fileDescription:response AND fileDescription:stimulus",
+          "pages": 0,
+          "total": null,
+          "retrieved": 0,
+          "complete": false,
+          "status": "not_attempted",
+          "reason": "provider_auth_or_rate_limit"
+        }
+      ],
+      "files": [],
+      "unique_file_count": 0,
+      "all_noncontrol_queries_complete": false
+    }
+  ],
+  "linked_osf": [
+    {
+      "node": "tye24",
+      "title": "Stage 2: Modeling Face Recognition in the Predictive Coding Framework:  A Combined Computational Modeling and Functional Imaging Study",
+      "inventory": {
+        "root": "tye24",
+        "pages": 3,
+        "nodes": [
+          "tye24"
+        ],
+        "extensions": {
+          "other": 3,
+          ".pdf": 2
+        },
+        "files": [
+          {
+            "node": "tye24",
+            "extension": "other",
+            "size": 13783,
+            "sha256": "f7c6e674fc4fa380266bc85e264ed16341a2d4564b8a20e28cefe7992d60f9ec",
+            "public_file_id": "yhwpr",
+            "role_hints": []
+          },
+          {
+            "node": "tye24",
+            "extension": "other",
+            "size": 39812,
+            "sha256": "088aaa95678e3747c771f17c6371e1d7f55106f3b1a5b9a8c852b2698d46cb78",
+            "public_file_id": "h2cq3",
+            "role_hints": [
+              "readme"
+            ]
+          },
+          {
+            "node": "tye24",
+            "extension": ".pdf",
+            "size": 141521,
+            "sha256": "5d530b1af88e7f788985446abd56532b7b5bb45c22db7bbac4daf11435eec0d5",
+            "public_file_id": "kmj5p",
+            "role_hints": [
+              "readme"
+            ]
+          },
+          {
+            "node": "tye24",
+            "extension": "other",
+            "size": 634767769,
+            "sha256": "85312f1ccfe3c33f67a97cb08c99da8a104cb2164dbbb6cef9f8d1b1699e73d0",
+            "public_file_id": "xepd5",
+            "role_hints": []
+          },
+          {
+            "node": "tye24",
+            "extension": ".pdf",
+            "size": 2110506,
+            "sha256": "9c3108bc8b8de675e5c53508c702cf4844c33cfcd7bd8e6ce3f3cf13586add4c",
+            "public_file_id": "tjhd3",
+            "role_hints": [
+              "script"
+            ]
+          }
+        ],
+        "file_count": 5,
+        "complete": true,
+        "errors": [],
+        "outcomes_read": false
+      },
+      "status": "ok"
+    },
+    {
+      "node": "e8htb",
+      "title": "Blended-face Similarity Ratings and Categorization Tasks",
+      "inventory": {
+        "root": "e8htb",
+        "pages": 32,
+        "nodes": [
+          "4pvda",
+          "e8htb",
+          "mysc7",
+          "teks8",
+          "ztb3k"
+        ],
+        "extensions": {
+          ".m": 15,
+          ".sav": 2,
+          ".zip": 1,
+          "other": 3,
+          ".csv": 2,
+          ".jpg": 140,
+          ".pdf": 1
+        },
+        "files": [
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 4000,
+            "sha256": "05f8fe8539aceb1a1b7f33f5d8c1d45dc08e1dc1d1fbedfa32798655748b4ff3",
+            "public_file_id": "rx85b",
+            "role_hints": [
+              "categorization"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 1541,
+            "sha256": "a3f0256408a8e794f275b335b54605c6aa3b7ecb7de5359e0f93b9ded2ec4e4f",
+            "public_file_id": "mup4s",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 4581,
+            "sha256": "b6a1e995a97a6d0863f75e9d849aac11cf964f80f356503e4dc5ba8ec5e91099",
+            "public_file_id": "dafb2",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 3172,
+            "sha256": "c5ae9a8e60fd61e123558a4e0c6df2f1ce74b39dfff7c035269302ffc24b45f4",
+            "public_file_id": "2cj9g",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 11824,
+            "sha256": "cd9c30032c6f695fc6226a946a98356f1caf602a1705038d688d639ca61ec299",
+            "public_file_id": "yxaf3",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 2748,
+            "sha256": "fad5c61e55fa8d4a9d0d3b214990c5a4b2d2e1f1045b3c3ded8e41fea9c74058",
+            "public_file_id": "n5a6h",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 5335,
+            "sha256": "76b60350bda6f9537ba4881b5fe1a546aab476dc7e4e4f2781b03bddb844287e",
+            "public_file_id": "49fd6",
+            "role_hints": [
+              "training"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 12811,
+            "sha256": "b1643a6f39c046f87637b4a28380492123932ce1d5f91e249b722bc49f5aed46",
+            "public_file_id": "zr2mj",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 3563,
+            "sha256": "28372ea2ac2408a763b841897a9a4dea48286014df0e9c9ec49d556db70296d2",
+            "public_file_id": "5dd5e37283135e000dc19e29",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 3994,
+            "sha256": "7b6750a0a8eca7c542b2bc7556c7ecdbad0ce3213030887296fad1c6be7d98b0",
+            "public_file_id": "rdeyg",
+            "role_hints": [
+              "categorization"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 2740,
+            "sha256": "cd5e1fca0e3a57b0acc7e6f8938b9d5b7300ee14918413c355edcf41ef7b6ffd",
+            "public_file_id": "5dd5e3742fefe5000e7ddd54",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 4810,
+            "sha256": "50a2a65f15fa5380d2f027368c4a2695219040b7453071523ce20c42c8222dfa",
+            "public_file_id": "5zq4k",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 1541,
+            "sha256": "a3f0256408a8e794f275b335b54605c6aa3b7ecb7de5359e0f93b9ded2ec4e4f",
+            "public_file_id": "jd4q2",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 3172,
+            "sha256": "c5ae9a8e60fd61e123558a4e0c6df2f1ce74b39dfff7c035269302ffc24b45f4",
+            "public_file_id": "z5msh",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".m",
+            "size": 5042,
+            "sha256": "f21f2439c4df21c31ffedc3989dd3415dc9bbb7dccf79ae2f76ab5045a95ecbc",
+            "public_file_id": "uyhxa",
+            "role_hints": []
+          },
+          {
+            "node": "4pvda",
+            "extension": ".sav",
+            "size": 18332,
+            "sha256": "b47fdea1219be2e145962b2e7ab039fc9b30fa1b3979934c94dac9b480cd79c1",
+            "public_file_id": "jtxn8",
+            "role_hints": [
+              "data"
+            ]
+          },
+          {
+            "node": "ztb3k",
+            "extension": ".zip",
+            "size": 1802976,
+            "sha256": "edbcf99261d7fce0f52bc8867ade8c0365f62e51defd600c9a7292f950163b40",
+            "public_file_id": "ueap4",
+            "role_hints": [
+              "data"
+            ]
+          },
+          {
+            "node": "ztb3k",
+            "extension": "other",
+            "size": 2292,
+            "sha256": "03fdb79d58d39e87d8462e04805c11a7ae51b2d87937924f7fb4e5768b29163c",
+            "public_file_id": "qyzxt",
+            "role_hints": [
+              "data",
+              "readme"
+            ]
+          },
+          {
+            "node": "teks8",
+            "extension": ".csv",
+            "size": 2707,
+            "sha256": "ff17b6bbcae246fd2cbd036b829ef27c6c58045b11b13ff964f060e64459f7eb",
+            "public_file_id": "bxpqc",
+            "role_hints": [
+              "data",
+              "script"
+            ]
+          },
+          {
+            "node": "teks8",
+            "extension": ".csv",
+            "size": 8407,
+            "sha256": "76ed7fea77d4c3df75e8a8cfa5ca85a7e1e8abc61915e12917f308cd60a6d6ab",
+            "public_file_id": "y6aej",
+            "role_hints": [
+              "behavior",
+              "data"
+            ]
+          },
+          {
+            "node": "teks8",
+            "extension": ".sav",
+            "size": 15144,
+            "sha256": "8aab440d73a4024e6cc1c63594a75ddc50b41341086e668f496e0109531da51e",
+            "public_file_id": "am8st",
+            "role_hints": [
+              "behavior",
+              "data"
+            ]
+          },
+          {
+            "node": "teks8",
+            "extension": "other",
+            "size": 21844952,
+            "sha256": "225b86cacaf2dc4dd14b4f79a77b9071abd389c10b4fbdb45ba80776b5c52be1",
+            "public_file_id": "qpczt",
+            "role_hints": []
+          },
+          {
+            "node": "teks8",
+            "extension": "other",
+            "size": 21911214,
+            "sha256": "b4a46adc8a291b664b76a7da72c0437893e64a848a7102f9df8799fa550ce2e3",
+            "public_file_id": "rb9e3",
+            "role_hints": []
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25630,
+            "sha256": "513464cb1d06e029f9134735b650ab068c35aa715e8d8f2f1ceb25eeacc7f1f4",
+            "public_file_id": "bk2cx",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25555,
+            "sha256": "c9e2eab2e8a3f239e8a166d5af942df99ab97d765047b89bbd5323b12af8c753",
+            "public_file_id": "5dd5d9d41d56d2000be01040",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 26978,
+            "sha256": "94da135285b93bbab7a621466f07248de4a76e9737f98ff1ce1320397a288b3f",
+            "public_file_id": "5dd5d9d483135e000bc1c81a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 24814,
+            "sha256": "0abe54a9ec445972f10450520c4fd50956e564d67a36899e8cde3b8d861a8a66",
+            "public_file_id": "5dd5d9d483135e000cc1b851",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 26311,
+            "sha256": "793b99360d90c998a2fb72977035d872b581537c34577a0b184c4a31bfe21e39",
+            "public_file_id": "5dd5d9d42fefe5000e7dd1c1",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 30279,
+            "sha256": "5535ec9dfa4c79734fe2944da8f311ea94183f2f155cac6e2fff1044e69d384a",
+            "public_file_id": "5dd5d9d41d56d2000cdffe55",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 31127,
+            "sha256": "a240ed56ae486f6d367b586d39b0f6fb5f3204b4e1175c478a024d84aaede6a5",
+            "public_file_id": "cwx9e",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25584,
+            "sha256": "f8a92cd2753dcbc77d595d7878c5ebbcbd7151fca25aa29b59d0d82935b6e121",
+            "public_file_id": "u4vxj",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25090,
+            "sha256": "531481badb78db9e3dc0076c854b54066a6ae6153335e1532a4a338282295c79",
+            "public_file_id": "jk3rq",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 24834,
+            "sha256": "f387bf18c9fff8a3847aed2fcfe8cca6fa5131d8197ade677f8ab35b6cb7e26c",
+            "public_file_id": "5dd5d9d783135e000bc1c824",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8813,
+            "sha256": "6a1e41c976fbfa1e62f95992ad1ee41c557e4ce2e777a656d7dddd1380a573a1",
+            "public_file_id": "5dd5da031d56d2000de04be6",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8989,
+            "sha256": "ac058a35504a19e4e1d67aad91a556eac3445a6e05bc45ee401217db44362d07",
+            "public_file_id": "5dd5da042fefe5000e7dd1f3",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9280,
+            "sha256": "b92198300a398ef2ed1b5f545d41d6ae8a2dc92e055d896a107af5a7c8f8be07",
+            "public_file_id": "5dd5da042fefe5000d7cd889",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8956,
+            "sha256": "92187355312837c2d9a2461d130c79ba02e3769b2eb5ed5f8f7010f489f76591",
+            "public_file_id": "5dd5da041d56d2000de04beb",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8826,
+            "sha256": "2945e5fef8a02381ee42c5759c59da5009ce186c6f29d01d8a60a169208ed956",
+            "public_file_id": "5dd5da0482d216000e532815",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8828,
+            "sha256": "6ecca5eb3d60a2b71be16ebc01e9ca1b20ad715fcfab3db484acdfceb2d254a8",
+            "public_file_id": "5dd5da0583135e000dc19816",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9016,
+            "sha256": "a96530d7b1d9611ab50c06317a63cac916768e97ea001fd88fb8c9e0c698b644",
+            "public_file_id": "5dd5da062fefe5000c7c7116",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8726,
+            "sha256": "a61e3bd14199dc5555653e3a08a09ebbe6c223d47b3a56299a179560d3352a07",
+            "public_file_id": "5dd5da0783135e000ec27d54",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8782,
+            "sha256": "6ff4c4e8a7278318ea4c46bc23d8b4233b539eaae90a9de1fd4da8512c671204",
+            "public_file_id": "5dd5da0783135e000bc1c84e",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9059,
+            "sha256": "760472724d35051b131ecc7bc60f51753058b44d8dde6342acbb2d415a4a903a",
+            "public_file_id": "5dd5da082fefe5000d7cd893",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 24311,
+            "sha256": "775478b6776ce1955aaf431babb46af1dc8550cc69a688d2d2975c4ee279fbff",
+            "public_file_id": "5dd5d9d883135e000ec27d27",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25038,
+            "sha256": "554491f61cd370ffa1bd376e237382369d4e13f7a94c82316576de6e3649cefa",
+            "public_file_id": "5dd5d9d882d216000d51b43a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25882,
+            "sha256": "234b43474b8a2cfa6738a766f4b8a758510acd165b85253447dec4b76984f9f1",
+            "public_file_id": "943hf",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25186,
+            "sha256": "253cff7b6287a40a9b471ef5161a80b159365db9ee143ffc7fcc902aad298c2c",
+            "public_file_id": "5dd5d9da82d216000c51044a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 21608,
+            "sha256": "2c99498252804ebab6796676d1e380ff8c5a2a58b48c7053056ee1b9a1e827b5",
+            "public_file_id": "5dd5d9db1d56d2000be01049",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 25230,
+            "sha256": "1e4971c7e481ee55984be1d5357d51a8b1978801c18efddeb79c354b9706657c",
+            "public_file_id": "5dd5d9db83135e000ec27d37",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 27109,
+            "sha256": "3e0e0de60baf7499de0f4d7792a9c4d8a2aaba7dc90b36ccbf671e35e6f8e459",
+            "public_file_id": "5dd5d9dc2fefe5000b7c6c23",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 28521,
+            "sha256": "c84f732d903535b5e37b6140d29354af8d40418b7a9107aed27baf960d1019d9",
+            "public_file_id": "5dd5d9dc82d216000e5327ea",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 28955,
+            "sha256": "6127bd7222f5a39bdee79656d84c21cd6b3a77467039dd28faf2bb460677277f",
+            "public_file_id": "frbcp",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 27019,
+            "sha256": "7ae391f0892325684cc52a057bef4610da710696dcd73a460f2563542ec0f484",
+            "public_file_id": "5dd5d9de2fefe5000c7c70fa",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9027,
+            "sha256": "b5ee587ff1074a9626a900ff9217d94a5bd239ccbe3e3dd6b9e2168157bb8a83",
+            "public_file_id": "5dd5da091d56d2000ee14a0c",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8930,
+            "sha256": "23277a5ea56b7bda6e79130c3c773a2d505631ed3b8eaef62478e271610182e2",
+            "public_file_id": "5dd5da0982d216000d51b462",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8737,
+            "sha256": "40f408efe8855c83d20f9a8ddf8a0ce722fa228fe61985c3475213356897ea50",
+            "public_file_id": "5dd5da0a82d216000e532829",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8678,
+            "sha256": "74ad3de196f1e5d7867b6db29fe35673c48598ff9d53dda5d712120f984f353d",
+            "public_file_id": "5dd5da0b83135e000bc1c859",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8920,
+            "sha256": "1b857534ce0a50ab3bf963d4beecbd4a00cdfc33cc7dd4ce3da9db8234c8529a",
+            "public_file_id": "5dd5da0b83135e000cc1b881",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8605,
+            "sha256": "368c7ff2b868e91c69da4850a1cf4e6eae341771855c06dad97e520f7476eb29",
+            "public_file_id": "5dd5da0b2fefe5000e7dd1fc",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8508,
+            "sha256": "27a64e87bf59f9ec6794a4ab758dccd480d3b9ae407ca7615157243ea5814a98",
+            "public_file_id": "5dd5da0b83135e000dc19821",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8322,
+            "sha256": "a3127ef3833df8084b27f3e1cdb5bdd146ea15bc270e8548d0190f60b07b700d",
+            "public_file_id": "5dd5da0b83135e000cc1b885",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8852,
+            "sha256": "2929e57c64f4b62dedb80d014807edb7cecbbc7f77757f9d0dee0aa28933c5dc",
+            "public_file_id": "5dd5da0f82d216000e532835",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9343,
+            "sha256": "a566370c2f1a04f988f0adae7c7bacc22c6208e2211e4a95dd517160a0b1e646",
+            "public_file_id": "5dd5da0f1d56d2000be0106f",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".pdf",
+            "size": 550566,
+            "sha256": "c9009f944ee65ef9cb66d377d9929883745720bf59f933868fc3d967ea295079",
+            "public_file_id": "bzft8",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8628,
+            "sha256": "c4ff4a0828c2c270c9c0563e9832dcbc03a90609cedbeb7a12d242828ff84b9c",
+            "public_file_id": "5dd5da0f1d56d2000de04bfa",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8843,
+            "sha256": "884623b5097a4558376a4836b3e600fe63c0848875ba8d821dcc58b13eadd28c",
+            "public_file_id": "5dd5da0f82d216000d51b46e",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8987,
+            "sha256": "305c2493d049d6d3656b0bd0071c40925d68b8f65f0835ea3afa89917064425e",
+            "public_file_id": "5dd5da112fefe5000b7c6c43",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8897,
+            "sha256": "3cc4d6c6c54ec24f2e9e0b915651abd8c6a6c85cfa72e1ca65354b0619db7504",
+            "public_file_id": "5dd5da1183135e000ec27d6c",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8872,
+            "sha256": "10cab46196f85ab3905d0f58fceab6423749643e0b82f11c31aa5576d52c0ab9",
+            "public_file_id": "5dd5da121d56d2000de04c03",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9047,
+            "sha256": "24712e1c397684c7276806f8b9e6239b7fc3ad611e1a1d2e437e338955d0aa3e",
+            "public_file_id": "5dd5da122fefe5000c7c712c",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9088,
+            "sha256": "93ede93cc2189c84427b83d5bde9490652a2542c6716b6cd46af6b0aedbe8940",
+            "public_file_id": "5dd5da1682d216000b514195",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8696,
+            "sha256": "0583d7fa67904d3cbf5ee7c469a57c488b0d284beebd72a0ef53abf5dfcafec2",
+            "public_file_id": "5dd5da1683135e000ec27d70",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9003,
+            "sha256": "673d379f4f74d7cfe0eeaaf39b8df9aab8dd29adcb284096e6158a17d224b199",
+            "public_file_id": "5dd5da161d56d2000ee14a26",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8959,
+            "sha256": "83f55ab7483f342834fac692cdd984e1a35b637c2eaf3fe0fb865a9e7c40bed4",
+            "public_file_id": "5dd5da1683135e000ec27d75",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8832,
+            "sha256": "ab1175d7d51d5b87445753774c31483a79fd963e594f9c7719fc5693220ae474",
+            "public_file_id": "5dd5da181d56d2000ee14a2e",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8789,
+            "sha256": "5d7ff525624e0c1ab517503b77da5fa524d5e4374262070f9d8485a8eae16a09",
+            "public_file_id": "5dd5da181d56d2000be01079",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8976,
+            "sha256": "2e75c1f6f308cb1c8f9db2933e73cbdd89d0ebddd2bedb4c40ab780395fc623e",
+            "public_file_id": "5dd5da1883135e000ec27d80",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8612,
+            "sha256": "89cda3953c161a3c4f73c39161cb74a8bd367c57ba850429b0dbd77e11153f46",
+            "public_file_id": "5dd5da191d56d2000cdffe85",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8531,
+            "sha256": "0d0ace0d4af2094bd5e3e5eacd3d821509034ea143a456a5820a15fbc989bf89",
+            "public_file_id": "5dd5da1b1d56d2000cdffe8a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8459,
+            "sha256": "60532c3719f97fcd6c6aa051a35fb34121201103b09578dba756b5564d1793a8",
+            "public_file_id": "5dd5da1b83135e000ec27d86",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8998,
+            "sha256": "3a78f566fabfceaf5d9ebd3502c5025ee7578febd971f1ba1f945289cd13396f",
+            "public_file_id": "5dd5da1b83135e000cc1b898",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8771,
+            "sha256": "db1dc305ce2922856bfd219b46f9eecfcadbb062a708ecb59295de6f367322d5",
+            "public_file_id": "5dd5da1c2fefe5000d7cd8a1",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8801,
+            "sha256": "72e9a6efa96f64e58639415efe0c07988a1f0e2552a8421e104226b56295594f",
+            "public_file_id": "5dd5da1c1d56d2000de04c0d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8865,
+            "sha256": "11582cb2332f4a863a94b0bbc398fd1607dd3c6ed0d51ca6336af5580f7ac15d",
+            "public_file_id": "5dd5da1d2fefe5000b7c6c4b",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8682,
+            "sha256": "5f7441e9ea004d65366cce013298b3fb1880ad0c6d8fffd3485cdf1d5c062af8",
+            "public_file_id": "5dd5da1f1d56d2000ee14a39",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8738,
+            "sha256": "8c1aa9c142d4146cbd9ebbb9b1b53604741b8692c86a97afdf14775e6a6b33dd",
+            "public_file_id": "5dd5da1f82d216000d51b47f",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8736,
+            "sha256": "aba2316a5d821d478bd8e76fcb9c80b3dec7ad007865b608ff4bfeea33459f91",
+            "public_file_id": "5dd5da1f83135e000dc19833",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9166,
+            "sha256": "b5b600b2e9b3fc8660944fe070f30fa99765b5a0640231d22d64057e249bb020",
+            "public_file_id": "5dd5da202fefe5000d7cd8a8",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8561,
+            "sha256": "c80c59917fac36da93b9d4cde06d4f47336f2554e7e0b17875f4373e69ea1b2f",
+            "public_file_id": "5dd5da202fefe5000b7c6c54",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8592,
+            "sha256": "caf21b39a5c45b750053396c586d24247216ec9b5c9f538372014c3bcafceb78",
+            "public_file_id": "5dd5da2282d216000e532856",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8859,
+            "sha256": "7476cc36baac47edfb6c5197e556a51806d3fecc87906277f4e517a4f784153c",
+            "public_file_id": "5dd5da2382d216000e53285b",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8905,
+            "sha256": "19a2a935cece8e6c97222b5a2bed693af683acb3f5b64a2801b85e24cb042e07",
+            "public_file_id": "5dd5da231d56d2000de04c16",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8829,
+            "sha256": "daff129babac454d86578768a4401a676cb7b2d6e08c309dd36584e276983b4b",
+            "public_file_id": "5dd5da2383135e000dc19839",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8650,
+            "sha256": "8ad5a606586858fce110136912e2e84d1356fd56fe193df0ff78e610667820ee",
+            "public_file_id": "5dd5da242fefe5000e7dd228",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8561,
+            "sha256": "7fd85227a3ee3cfd760385e80a8cccd310498f201e0b35969f370ee5844932ca",
+            "public_file_id": "5dd5da251d56d2000ee14a44",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8619,
+            "sha256": "3c74e8b2d2936e3eaaac40ceb97494da69ce5d11c0d4f0ec1da8599efe62a477",
+            "public_file_id": "5dd5da262fefe5000c7c7145",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8273,
+            "sha256": "557b4ec6dd9adcc5628f1470018aa0acf84c5c0d96f48c43e14cf22c05d06f01",
+            "public_file_id": "5dd5da272fefe5000d7cd8b1",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8790,
+            "sha256": "0ffea8ee9e009f528297e845352d248b205acc7bc7a5d7871e76e3c53810bc85",
+            "public_file_id": "5dd5da282fefe5000e7dd232",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8350,
+            "sha256": "e5bb259c35077a585b36fad49bc0f3f9d53a42c3425b15f2126319d83949edea",
+            "public_file_id": "5dd5da2883135e000dc1983d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8518,
+            "sha256": "389fc4798fd05484a50141ec22f78e96bcafd894409b392de6902a64aa59d2bc",
+            "public_file_id": "5dd5da281d56d2000ee14a50",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8090,
+            "sha256": "f41152f9d614af6b140aa0618453b4adcf31b1359e8eae0d0972cdda4f9ef3cd",
+            "public_file_id": "5dd5da2982d216000c510494",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8847,
+            "sha256": "be06e8159c26744f85f9b72a6ebe74eb8c30460a2527f4c063f391ecf19d2d98",
+            "public_file_id": "5dd5da291d56d2000be0108d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8947,
+            "sha256": "a031b3f626fb81aa736184c966cb68f45db149e6d1f2b457c9532cfc0a764796",
+            "public_file_id": "5dd5da2b1d56d2000ee14a57",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9114,
+            "sha256": "a96b95ab4f94ef9544ca8a349a10471c62da7e5b73c69af75b9e556c58c1a0e3",
+            "public_file_id": "5dd5da2b82d216000e53287b",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8750,
+            "sha256": "53a68f1b7a8c6a2a57164d22471e011839c248f4456dd3b61b4f080132023f16",
+            "public_file_id": "5dd5da2c83135e000cc1b8a5",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8652,
+            "sha256": "2b6f9e660e634c1102dffa78a4c60ce9fd9a5a9aa985bede28757fe9f3ddab29",
+            "public_file_id": "5dd5da2c1d56d2000ee14a5c",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8866,
+            "sha256": "73881363a0701517036b787819a24a058175ae52770af34c64ab4f67b5929463",
+            "public_file_id": "5dd5da2c82d216000e532880",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8832,
+            "sha256": "27922fb625979847d96c5d5d82710fd94a21c1fd4736c946ed1e258fe89670f7",
+            "public_file_id": "5dd5da2e83135e000bc1c872",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8583,
+            "sha256": "81067a040fd4ba7958b8f4dcab49a3816d4d35756f4cc79d1f1c79e91c4aeece",
+            "public_file_id": "5dd5da2f82d216000d51b49b",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8713,
+            "sha256": "471d29f7556106c05630700c1c1411607aa4c1679e1678bb5bf3fc03dee18c1a",
+            "public_file_id": "5dd5da2f2fefe5000e7dd245",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9034,
+            "sha256": "48e7bf796233de2295cac98bd423e502b336e8a791707ef2f70e2bc6a4cc439b",
+            "public_file_id": "5dd5da2f1d56d2000de04c2b",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8964,
+            "sha256": "e8c9bbe4b2d4a4d8a0074ed1a0fe85a3e518c4e2ca6cb4da24e68c087f865190",
+            "public_file_id": "5dd5da2f1d56d2000cdffea9",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8732,
+            "sha256": "89066b5fa63c19e01165adb52909757d2f05f48ae996b119aa5abe07435a7d57",
+            "public_file_id": "5dd5da3182d216000e53288e",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8879,
+            "sha256": "fb0149d06f812f3e49b80f9770bf3511a8a8df640c1c279d339144765e34b440",
+            "public_file_id": "5dd5da322fefe5000e7dd250",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8514,
+            "sha256": "7eec10b9d5d1b3529cd49a2ea0519eb2f91dcdd4d6ddb2ad5f14a76f04b7a8b7",
+            "public_file_id": "5dd5da322fefe5000c7c7151",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8681,
+            "sha256": "a5de1468700714d69dddb190fcac833622d560bd64748d080f32829f06db1623",
+            "public_file_id": "5dd5da3283135e000ec27da7",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8798,
+            "sha256": "42e97a929ee11955a855c59997f8f321ec92deb97e2c75c591d21234059224ee",
+            "public_file_id": "5dd5da3283135e000ec27dab",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8471,
+            "sha256": "83683867a10e07aecede7b0e34f9207c2dfdde341144c4aa19f240dc29928e29",
+            "public_file_id": "5dd5da3383135e000dc1984d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9213,
+            "sha256": "27d76358d9618440429730877f4fb729d6d7d31c5ca66edfc5253241c31ce299",
+            "public_file_id": "5dd5da3583135e000ec27db1",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8674,
+            "sha256": "55d854ef282cc294b53af5b425ff7164d3675cf7efe5a86ca9afd1561b71effe",
+            "public_file_id": "5dd5da352fefe5000e7dd25a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8296,
+            "sha256": "0f673a1985c2029a4ac3a464fa3a2ab742d17ce1da489d96f8504f01cf445861",
+            "public_file_id": "5dd5da3582d216000b5141b5",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9082,
+            "sha256": "6db47dd2e94607d6590445b05e83d38b8601461048781982fdd28b371c025f1d",
+            "public_file_id": "5dd5da3582d216000e53289a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9019,
+            "sha256": "dce30aaee6d8d18113c7c3d5998c6cc0dc5eda41de5139d91e3e38c0cb039877",
+            "public_file_id": "5dd5da362fefe5000d7cd8c7",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8960,
+            "sha256": "4d320e6a7a306c701eb8cf8a6aa0c0f2cc26fbe050e518065dc10db96bb21317",
+            "public_file_id": "5dd5da3982d216000c5104b5",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9130,
+            "sha256": "5532a4b4f001b36a2d2b66ab713aa57b086dd75984165142c04ec670d22faad0",
+            "public_file_id": "5dd5da391d56d2000cdffeb7",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8986,
+            "sha256": "2dc33fc1a9a008063ee7bc847603b6b74af5f8665eaece03a5bf287f4898d546",
+            "public_file_id": "5dd5da3982d216000e5328a6",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9082,
+            "sha256": "1210094df20444decb40607a0012aaa80d7d14e8dd2dcd20d5d9399560a2db26",
+            "public_file_id": "5dd5da3982d216000b5141bc",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9051,
+            "sha256": "56154f95e479a722136a7e9458bdf22bc0ed6f9e964a324665d5808f4c89e419",
+            "public_file_id": "5dd5da392fefe5000d7cd8cc",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8876,
+            "sha256": "e40d4f6ad6b1e4b30087f6d815f9d72803174d8ec6f56b9b0265c1bd72e6bec3",
+            "public_file_id": "5dd5da3b1d56d2000cdffebf",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8925,
+            "sha256": "82ad0324e913bfb86d4799989e46af18abcb48351c96fc47831367c5acfb867e",
+            "public_file_id": "5dd5da3c2fefe5000e7dd267",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9062,
+            "sha256": "b9b50f1e6e1ebde2352fecb8f746904fd95b936069789660fc5f3170d6601cb1",
+            "public_file_id": "5dd5da3d2fefe5000d7cd8d7",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9106,
+            "sha256": "82674e98643a6bc5020e447240fa6b69639659f787b26ee118ec7ed2b7a3895f",
+            "public_file_id": "5dd5da3d1d56d2000cdffec5",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9200,
+            "sha256": "0c5d0443090d5137aec2687133ce6d5f35a8f12e966f2bd0205635d7cd1129ad",
+            "public_file_id": "5dd5da3d1d56d2000de04c3d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8928,
+            "sha256": "95c8a70ab00977aa85a116b768e08a740ef7debdec5f6e8cabb56c6ce75b2292",
+            "public_file_id": "5dd5da3e82d216000e5328b8",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8672,
+            "sha256": "89fe632e67e238b012c87430092130f39813d083f333fe4c661a66ce7cd72c8c",
+            "public_file_id": "5dd5da3f83135e000cc1b8c5",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8639,
+            "sha256": "10ad75da11ab9b7de26280ba819525b840c72d83cc3c1402dd0fdf34ba19da1a",
+            "public_file_id": "5dd5da402fefe5000d7cd8dd",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8781,
+            "sha256": "7a53c9570ed613d896a009d5a985d1ad217955115f101d914e690f59dc4a5e65",
+            "public_file_id": "5dd5da4083135e000ec27dc6",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8704,
+            "sha256": "f4d64b7a5d294eccf98249d7b54e792a6b3d9ace25ec691c9b77b1b4b314a4a7",
+            "public_file_id": "5dd5da4182d216000c5104c6",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 9142,
+            "sha256": "2d6a1853c3055d3ef38885ddac32cb757d33e3f37d15f27c18eeb4a4b49483e5",
+            "public_file_id": "5dd5da422fefe5000d7cd8e2",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8776,
+            "sha256": "6873c45ac026e6b0d47e2f9b8280b28cd6f7aab459b0d8156afc94503225d8d0",
+            "public_file_id": "5dd5da4282d216000b5141cd",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8919,
+            "sha256": "0937258a460c84304483f2c010fa64b774af83dec4c4cc8eab45e977d7a37a2c",
+            "public_file_id": "5dd5da4383135e000cc1b8d0",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8575,
+            "sha256": "a34ea9d33fcb07dca0d716620e7d3687acf87eef05a1ae0d4011117feee345a7",
+            "public_file_id": "5dd5da432fefe5000c7c7164",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8722,
+            "sha256": "197fd45102678d6b9263008217c2c9f3a90ab07dbeb3d15b93d52cfe5e718d91",
+            "public_file_id": "5dd5da442fefe5000d7cd8ea",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8771,
+            "sha256": "4227d3d3568ec3d337dd0162f9e5a3a56091c36279d35e1c8e24a4e5b7240f40",
+            "public_file_id": "5dd5da451d56d2000de04c51",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8945,
+            "sha256": "0455815c262daf37f79fa261b842838015fb8e7cdf925200b460ee389f42987c",
+            "public_file_id": "5dd5da462fefe5000c7c7168",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8540,
+            "sha256": "109534022d6163752e1d5c3e1afdb0682ac0ee79dbd0d33c459e9fe68694ba06",
+            "public_file_id": "5dd5da4683135e000bc1c890",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8795,
+            "sha256": "e4da0e1922c32b034ee59172f2457c616a36c76fe349f4a7de09a9266295c8e0",
+            "public_file_id": "5dd5da4682d216000c5104ce",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8732,
+            "sha256": "15132a7014b678164f8268d2e2f1c1887ebbf192921e336c5e5304a47993020e",
+            "public_file_id": "5dd5da472fefe5000e7dd293",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8484,
+            "sha256": "1a87b426ce2bc529c410021ab477ec8d5c73ce85f64ecaf48861c1db6deb51bb",
+            "public_file_id": "5dd5da482fefe5000e7dd297",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8970,
+            "sha256": "f747212a73bcd26aeb33446a266d8b7453bfec239f48ec3f9b2a7fe0997ab13d",
+            "public_file_id": "5dd5da492fefe5000e7dd29c",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8641,
+            "sha256": "b1956f3c2b544351a8581c4eff61eacd1f648ef8af6a4196ae240684d69c2f2e",
+            "public_file_id": "5dd5da4a1d56d2000de04c5a",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8560,
+            "sha256": "30f3c4d75234cf0dbcaa3648d44389498335fb2cacb124c4d9962457cc333166",
+            "public_file_id": "5dd5da4b83135e000bc1c89d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8756,
+            "sha256": "51db176a4447e1ff29e60f3694a102b4a73ca3f71b55f2386977c19172a4a777",
+            "public_file_id": "5dd5da4b1d56d2000cdffedd",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8445,
+            "sha256": "e034728caa4036ea931f0f55aa9d3aa23ad6eacdce8e72b3decca336fd42d00a",
+            "public_file_id": "5dd5da4c82d216000e5328d4",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8354,
+            "sha256": "783e48dd567ae14f3e412aa523d454cd5bb7b1b1c5524fb1655c2acd3ca93131",
+            "public_file_id": "5dd5da4e83135e000ec27dde",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8242,
+            "sha256": "37d4f05d55095271bb21bd4da9f34b18f70dee57c8ebf3f247f19538c3e82fec",
+            "public_file_id": "5dd5da4e2fefe5000b7c6c8e",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8529,
+            "sha256": "5b868ee305f85c4c181eae2c619b65c70f263f5d86c17545c39cea1c7d922301",
+            "public_file_id": "5dd5da4e1d56d2000ee14a9d",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8671,
+            "sha256": "516d3a65c3e4c72dcbd1b7f0e8c1e829f2331d64d3d93af657c9d9d6952c8f1f",
+            "public_file_id": "5dd5da4f2fefe5000e7dd2a7",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8551,
+            "sha256": "4cf0a32ae83f5c7bf0cb364b6a2d20aca5565f05c2ef4a3c7f5916b186a37225",
+            "public_file_id": "5dd5da512fefe5000e7dd2af",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8866,
+            "sha256": "cf26a64a09a24b55479b939780c29a5e44ea4f4c1c75654a45c688de52262f4f",
+            "public_file_id": "5dd5da511d56d2000cdffee5",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8945,
+            "sha256": "619108521fff67a2bbe2f14042f2eb26102a336219acdfc72029449838465821",
+            "public_file_id": "5dd5da5183135e000ec27dec",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8590,
+            "sha256": "da6733fc7a71ffed22e3258f894c992f5367d108a5bcdb2210228acdcfb64b24",
+            "public_file_id": "5dd5da5283135e000dc19877",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8564,
+            "sha256": "3b42518c49653ff3418d5a43840c17bdbd22c7165bb60c5f83cfb052e7125b97",
+            "public_file_id": "5dd5da532fefe5000e7dd2b6",
+            "role_hints": [
+              "stimuli"
+            ]
+          },
+          {
+            "node": "mysc7",
+            "extension": ".jpg",
+            "size": 8614,
+            "sha256": "2882c1959a405873d3605f24b5485b10c3cc2e02842e504d7c23caab9f9c1795",
+            "public_file_id": "5dd5da5483135e000ec27df3",
+            "role_hints": [
+              "stimuli"
+            ]
+          }
+        ],
+        "file_count": 164,
+        "complete": false,
+        "errors": [],
+        "outcomes_read": false
+      },
+      "status": "ok"
+    }
+  ],
+  "participant_payloads_downloaded": false,
+  "human_outcome_values_interpreted": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false
+}
