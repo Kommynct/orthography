@@ -1,15 +1,13 @@
-# Phase 187 — Garrett frozen held execution authorized; synthesis HOLD
+# Phase 188 — Karami design; synthesis HOLD
 
-**Observer and solver NOT qualified.** Preserve acceptance-v1, machine gates, German seal, former Sablé HOLD, reserves, original observer/inventory and rejected diagnostic 7673a284ba04dc585b3399913cc7d574ad548cd5. No synthesis, generator work or new diagnostic generation. ChatGPT/GitHub only, public CPU Actions, zero paid compute.
+**Observer/solver NOT qualified.** Preserve acceptance-v1, machine gates, German seal, former Sablé HOLD, reserves, original observer/inventory, negative diagnostic 7673a284ba04dc585b3399913cc7d574ad548cd5. No synthesis/generator work. ChatGPT/GitHub only, public CPU Actions.
 
 ## Decisive evidence
-- [Exposure ledger](history/DATA.md) · [evidence router](history/INDEX.md) · [contract](docs/CONTRACT.md).
-- Garrett [prescore 49103051435](https://github.com/Kommynct/orthography/actions/runs/49103051435), 8fcbca83fcd7882b86ae7cca368a4d378feaec63: 88 single-family source keys; 66 eligible readers after dots excluded. Crossed Thai/reader holdout; 32,768 Sobol draws, fixed 114-point grid.
-- [Calibration 49105081894](https://github.com/Kommynct/orthography/actions/runs/49105081894), b54a9ba1dd95bea8a7ae2fb59da0debbcba167e9, [report](experiments/canonical-skeleton/results/garrett-calibration/garrett-calibration-20261213-01/source.json): 14/14 tests, 31/31 files verified, 36,257 valid development choices, 9 omissions. All five fits and 40,948 held-row predictions frozen. **Split 1 exposed; splits 2–4 sealed.**
-- Development NLL uniform/optical/pixel/diagonal/full = 1.568821/1.550158/1.559532/1.637313/1.637313. Both Gaussians saturate maximum grid on every row, with strength/familiarity/lapse at upper bounds. This is a failed development diagnostic for calibrated competition, not physical SNR evidence. Do not repair/refit using held results.
-- Contour/Diel retired; Pető/Beukema closed; Jacoby deferred; Karami source linkage verified, unexposed complementary evidence.
+- [Exposure ledger](history/DATA.md) · [router](history/INDEX.md) · [contract](docs/CONTRACT.md).
+- Garrett [calibration](https://github.com/Kommynct/orthography/commit/b54a9ba1dd95bea8a7ae2fb59da0debbcba167e9): 36,257 valid dev choices; Gaussian fits identical, grid saturated every row.
+- [Held run 49105923889](https://github.com/Kommynct/orthography/actions/runs/49105923889), archive 36827e0b5dedb7bcbe6cd3e694012fae08b3573a, report blob 590683e0d33a5eea720018edaf3ac4f51b44daef. 17/17 tests, 35/35 files, 40,932 valid choices/16 omissions. Primary NLL uniform/optical/pixel/diagonal/full 1.450260/1.412992/1.413694/1.488302/1.488302. Full-optical paired +.075310 [+.040576,+.105754]; severe hits 0/4/5/1/1. 2/14 gates pass; no admission. Splits 1–4 exposed/retired. No tuning; retain observer.
+- Karami Figshare 21268509 verified linkage, unexposed complementary nonlinear conjunction mechanism. [Frozen protocol](experiments/canonical-skeleton/KARAMI_CONJUNCTION_PROTOCOL.md): design-only projection and reader partition, conditional ordinal feature levels; not fixed-glyph qualification.
 
 ## Next
-[Handoff](experiments/canonical-skeleton/HANDOFF.md): separate explicit held-only workflow and archive regression checks committed; execute only a fresh request, verify exact fit/prediction pins, then evaluate splits 2/3/4 unchanged. Record exposure even on failure; retire evaluated cells. Conditional matching cannot qualify fully learned recognition.
-
-Roadmap: (1–2) independent evidence acquisition + empirical mechanisms active; (3–4) freeze unified observer + independent qualification pending; (5–10) repair generator, synthesize 36 empty-start bases jointly, validate mutual/native/sequence/digit robustness, optimize common advance, vector font/overlines/styles, validate learned reading vs Latin all blocked.
+Execute fresh Karami design request only, verify exact source and full design before calibration; freeze predictions before held response access. [Handoff](experiments/canonical-skeleton/HANDOFF.md). Independent fully learned selected-wrong-identity evidence still missing; search both ledger versions before genuinely new leads. No repeat closed leads.
+Roadmap: 1–2 evidence/mechanisms active; 3–4 unified observer/independent qualification pending; 5–10 joint empty-start synthesis, native/context/digit validation, common advance, font styles, learned reading vs Latin blocked.
