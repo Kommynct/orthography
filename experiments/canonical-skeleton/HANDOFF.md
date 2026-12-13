@@ -6,4 +6,6 @@ Contour prescore -03 completed: 49053318625 / 4e569c41f7c321300f3b24a304d7f05931
 
 Diagnostic exception exhausted: [rejected report](results/diagnostic-joint-field/diagnostic-joint-field-20261212-01/REPORT.md), all 36 fragmented. Preserve exact negative fixture, no seed reuse or further diagnostic generation.
 
-Verify fresh contour-schema-headers-20261212-01 scientific status. Paper key sets Q/Y/P and A/G/L, 34% training each condition eligibility; sample-count discrepancy unresolved. Exact two aggregate CSV headers and masked DAT pretrial metadata only, no response values. Use results to freeze falsifiable column/eligibility validation and separate developmental evaluation before outcome access. Same-family auxiliary only; independent gate remains blocked.
+Verify fresh contour-schema-headers-20261212-02 scientific status. Paper key sets Q/Y/P and A/G/L, 34% training each condition eligibility; sample-count discrepancy unresolved. Exact two aggregate CSV headers and masked DAT pretrial metadata only, no response values. Use results to freeze falsifiable column/eligibility validation and separate developmental evaluation before outcome access. Same-family auxiliary only; independent gate remains blocked.
+
+- Header-only contour request 49054444023 failed before job creation (zero jobs, no archive). Workflow name contained an unquoted colon; fixed in bb726c7efe6a79876cd5655b10d885f15e3f26c9. No data or outcomes accessed, no protocol or eligibility changes. Fresh explicit request contour-schema-headers-20261212-02.
