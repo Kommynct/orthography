@@ -319,28 +319,48 @@ def build_pretest(root,inputs,paths):
         held_assets=set(records[np.isin(records[:,0],held[:,0]),4])
         require(len(train_assets)==len(held_assets)==96 and not train_assets&held_assets,
                 "study and test assets disjoint")
+    offer_codes=np.repeat(np.stack([h["offers"] for h in groups]),48,axis=0).astype(np.int32)
+    require(offer_codes.shape==(5760,3),"frozen response-code mapping")
     return {"records":rec,"features":x,"scores":tests["scores"][take],"studied":studied,
-            "blocked":schedule,"fold":fold,"eligible":eligible},selected
+            "blocked":schedule,"fold":fold,"eligible":eligible,"offer_codes":offer_codes},selected
 
 
-def read_test_choices(paths,selected,pretest):
-    # Decode only selected eligible test records, never RT. Verify exact target/hit consistency.
-    y=[]
-    for d in selected:
-        i=d["file_index"]
-        with paths[i].open("rb") as f:
+def read_test_choices(paths,pretest,assets):
+    # Test-only pass over exact pinned eligible files, never RT or training choices.
+    rec=pretest["records"];codes=pretest["offer_codes"]
+    y=np.full(len(rec),-1,np.int32)
+    require(set(paths)==set(pretest["eligible"]),"eligible acquisition membership")
+    for i,path in sorted(paths.items()):
+        with path.open("rb") as f:
             lines=list(f)
-        for h in d["halves"]:
-            for r in h["design"][288:]:
-                tok=lines[int(r[3])].decode("utf-8-sig").split()
-                require(len(tok)==12 and signature(tok)=="T" and ord(tok[9][0])-97==r[5],
-                        "test locator and phase")
-                selected_code,target,hit=(integer(tok[j]) for j in (5,6,7))
-                offers=h["offers"]
-                pos=np.flatnonzero(offers==selected_code)
-                expected=np.flatnonzero(r[7:10]==r[5])
-                require(len(pos)==len(expected)==1 and target==offers[expected[0]]
-                        and hit==int(selected_code==target),"test categorical choice/hit consistency")
-                y.append(pos[0])
-    require(len(y)==len(pretest["records"])==5760,"eligible test coverage")
-    return np.asarray(y,dtype=np.int32)
+        for j in np.flatnonzero(rec[:,0]==i):
+            r=rec[j]
+            tok=lines[int(r[3])].decode("utf-8-sig").split()
+            require(len(tok)==12 and signature(tok)=="T" and
+                    tok[9]==PurePosixPath(assets[r[4]]["path"]).name and ord(tok[9][0])-97==r[5],
+                    "test locator and phase")
+            selected_code,target,hit=(integer(tok[k]) for k in (5,6,7))
+            offers=codes[j]
+            pos=np.flatnonzero(offers==selected_code)
+            expected=np.flatnonzero(r[7:10]==r[5])
+            require(len(pos)==len(expected)==1 and target==offers[expected[0]]
+                    and hit==int(selected_code==target),"test categorical choice/hit consistency")
+            y[j]=pos[0]
+    require(len(y)==5760 and np.all(y>=0),"eligible test coverage")
+    return y
+
+
+def acquire_eligible(root,old,eligible):
+    files={m["public_file_id"]:m for m in manifest()}
+    require(len(files)==77,"original DAT manifest")
+    def one(i):
+        i=int(i)
+        v=old[i];m=files[v["public_file_id"]]
+        try:
+            require(v["complete_schedule"] and m["sha256"]==v["sha256"],"eligible DAT lineage")
+            return i,download(m,root),None
+        except Exception as exc:
+            return i,None,source_error(m["public_file_id"],exc)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        data=list(pool.map(one,eligible))
+    return {i:path for i,path,err in data if err is None},[err for i,path,err in data if err is not None]
