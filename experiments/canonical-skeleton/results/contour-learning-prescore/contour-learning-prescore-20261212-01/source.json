@@ -1,0 +1,22 @@
+{
+  "status": "FAILED_BEFORE_RESPONSE_ACCESS",
+  "design_blob": "43bf7943e179176dbe68fb1838829cccf1f249ea",
+  "asset_blob": "1463fdb63aa8b98b125a854724355f44847c6713",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "response_semantics_certified": false,
+  "offer_set_semantics_certified": false,
+  "physical_order_not_independently_certified_chronological": true,
+  "reader_eligibility_unverified": true,
+  "stages": {},
+  "score_fields": [
+    "optical_global_exposure_mean",
+    "dinov2_global_exposure_mean",
+    "dinov2_global_distinct_exemplar_mean",
+    "dinov2_local_uniform",
+    "dinov2_local_sequential"
+  ],
+  "exception": "ValueError",
+  "error": "frozen design drift"
+}
