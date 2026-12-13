@@ -1,0 +1,101 @@
+# Existing-evidence sufficiency audit — Phase 188
+
+**Decision:** development evidence is substantial; independent qualification remains unproven. A failed prospective observer test is evidence against that observer, not proof of a shortage of data. Do not repeat broad searches, spend reserves, refit retired cells or generate an alphabet. The next test must resolve a concrete missing qualification component.
+
+This audit covers the source groups and explicit unused partitions recorded in the two exposure ledgers at 11b85630aa4cb409c4f872c4742580ad6ec58133 (live blob da8d3639a89345d8814f9db477d079839a2cfcce; predecessor blob 5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc), source reports and [Phase156 protocol](../../phase156/PROTOCOL.md). It is a ledger/provenance review, not a new inspection of every raw file or every untracked Library item. No response or protected payload opened. A = archived predecessor line; L = live ledger line. Original dispositions override this index.
+
+## Requirement coverage (not a substitute acceptance rubric)
+
+| Requirement | Existing useful evidence | Unresolved |
+|---|---|---|
+| Absolute wrong-identity probability and omissions | Collins, RTNet, Sloan, Russian, Garrett, WSE | Exposure, approximate geometry, failure of calibrated transfer; no successful novel-family witness |
+| Severe directed pairs and asymmetry | Collins, Loomis, Russian, Garrett, RTNet, Karami | Severe tail prediction fails; more observations alone do not correct this |
+| Contextual interference and report order | Yeaton, Shechter, Sloan, VBT, WSE, Loaiza, Wyllie, Ngiam | Source/reader/family-disjoint direct sequence evidence and exact context geometry; do not equate memory/phonology with visual choice |
+| Learning and category/exemplar transfer | Rastle, Hooper, SFU, HOBJ, contour, German, Karami | No successful direct long-term learned identity transfer; task-specific readouts not interchangeable |
+| Structural correspondence, rendering/perturbations, adversarial controls | Phase109–119 witnesses and invariance tests; de4n7, Tiedemann, VCS, RTNet, Loomis, Fumpered | Prior controls and negative results preserved; not qualified by aggregate similarity alone |
+| Numeric and mixed alphanumeric | RTNet, Garrett, AttentionMNIST, Sloan/VBT contexts | Familiar digit family, conditional task limitations, no qualifying blind witness |
+| Fully learned sustained reading | Conventional reading research; no accepted generated candidate | Separate final human gate; not resolvable by pre-existing direct-confusion datasets alone |
+
+Unchanged [acceptance-v1](../../ci/protocols/acceptance-v1.json), [prescore](INDEPENDENT_PRESCORE_V1.json), machine state and contract. Independent experiments can cover different requirements; their distinct likelihoods and uncertainty must remain separate, and the direct unseen-family actual-choice gate cannot be substituted by their sum. Solver certification also remains blocked.
+
+## Existing inventory: direct and near-direct evidence
+
+| Source / partition | Exposure or availability | Limitation and disposition | Ledger |
+|---|---|---|---|
+| Collins 9-way | 15,679 actual choices; 11 readers, exposed | Exact displayed pixels unavailable; development history only | A20 |
+| Loomis Latin/Braille | 11,316 valid presentations, 4,313 wrong, six shared readers, exposed | Pooled/approximate print geometry, reciprocal transfer fails; closed nuisance branch | A37, Phase186 |
+| Auckland pictograms | Ten source SVGs, published rounded matrix | No reader-level opportunities or deployed rasters, exposed model-only | A14 |
+| Sloan central report | 49 shared readers, 196 MATs, 11 PNGs | Same Latin family; flankers not recorded, exposed | A23 |
+| Russian Alexeeva | 22 fit +12 development readers exposed; 12 reader/3,809 trial reserve | Same 33 identity family; preserve reserve, no blind family relabeling | L9/A9 |
+| Shechter Hebrew 643b2 | Actual center/flanker/response fields, decoded; Exp2 exposed | Exact font/rendering unresolved; preserve unused cells, same script; do not relabel as Cutler | L79/A26 |
+| VBT | 80 readers, 19,200 nominal string trials | All designated reserves evaluated; alignment/length confounds | A25 |
+| Rastle G/H | Same 24 readers; original word images, exposed both directions | Spoken code, silent fourth symbol, approximate templates | A24 |
+| Garrett Arabic/Chinese/Thai | 36,257 development +40,932 evaluated valid choices; all splits retired | Failed auxiliary test (2/14); individually calibrated contrast and conditional matching, not exact noisy display | L18,42,45 |
+| Garrett dots/practice | 37,590 design rows excluded together, outcomes not authorized | Dot numeral1 raster discrepancy; practice not eligible; source/reader linkage not newly independent | A279, GARRETT_COMPETITION_PROTOCOL |
+| RTNet | 61,440 archived choice slots decoded; 57,600 primary reconstructed choices | All exposed; digits, original cohort selection uncertainty; failures | A78–102 |
+| AttentionMNIST | Letter response sets exposed, 8,746 retained sequences; digit outcomes not interpreted | Digit family already represented, response sets not single choices, reserve not authorized | A104–106 |
+| WSE, Yeaton | 5,278 retained WSE responses and 138,200 Yeaton opportunities, exposed | Familiar Latin; contextual task limitations and missing source conditions; no family transfer | A90,114–116 |
+| Wyllie | English/Hebrew temporal selection; evaluated choices exposed | Nonstream foil geometry and exact display uncertain; both scripts previously exposed | A127 |
+| Comay | Actual choices/confidence evaluated | Existing development only; no novel-family qualification | A118 |
+| Sablé-Meyer/Pajot | DEV 50 readers/3,400 trials and former HOLD 75/5,100 exposed | Same 68 shapes, short-term matching, ceiling; preserve seal/restrictions | L12/A21 |
+| German Experiment 2 | 320 source PNGs; 123x160 slots, SEALED | Prior Devanagari oddity exposure; no exact browser pixels/visual angle, variable exemplars and no frozen adapter, short training, archive rights unresolved | L11/A50–54 |
+| German Experiment 1 | Published 141 readers, 160 presentations each; not newly inspected | Four familiar MNIST digits 3/5/6/8, same source archive, digits already exposed; cannot create unseen family | original methods |
+| Petrov/Popple, Lupker | Published eight/12-way confusion evidence | Original reader logs/rasters unverified; qualitative or matrix exposure | A18–19 |
+| Omniglot | Original glyph images and published 20-way human benchmark | Human chosen-identity logs not verified; machine schedule is not human record | A15 |
+| Kanji Tester / pooled choices | Semantic/phonological and auxiliary confusability records | Not direct visual identity; no new outcome access | A32,43; L97 |
+| Matsuda, Xie, Kannada | Published aggregate, accuracy-only, or wrong identities not retained | Data semantics/original records insufficient; do not reacquire | L66–81 |
+| Hussaindeen, Coates, Suchow/Pelli, He/Kwon/Legge | Methodologically promising; public raw records unverified | Source absence not established; close attempted routes until concrete lead | L21,97–108 |
+| Burt, Scaltritti, Wiens, 6ej8g | Source schema/partial task linkage | Familiar family, exact condition/response/geometry unresolved; defer | L77–95 |
+
+## Complementary mechanisms and unused cells
+
+| Source | Status | Boundary / unused partition |
+|---|---|---|
+| Morgenstern contour reserve | 500 readers x20 classes, untouched | Binary category generalization. Preserve; not multiclass identity. A8 |
+| Hooper Study2 | 28,296 selected choices scored (Ziggerins FIT, Greebles EVAL) | Other 28,296 cells unscored but same exposed two families; Study1 119 readers correctness-only. Membership task, not fixed labels. A35, Phase176 |
+| Karami | 143,856 interpreted Exp1/2 rows retired; other source cells not authorized | Four conjunction classes, ordinal calibration, 5/9 auxiliary gates; other experiments not automatically eligible. L89–91 |
+| Jabar/Fougnie | Exp1 first bets exposed; Exp2 3,000 trials schema sample only, other five bets unscored | Continuous 360-morph family, sparse exact pairs, no original mapping; dependent responses. A33, Phase175 |
+| Březina de4n7 | 96,376 oddity records total; designated partitions exposed | Other readers remain reserved; oddity not direct identity, shared script/typefaces. A27, Phase124 |
+| Tiedemann contour swapping | Development/eval exposed | Marked-part attribution/category decisions, lineage with Morgenstern; not direct recognition. A22 |
+| Kim/Glyph Project ewp68 | Exposed similarity | Multiple project components not separate families. A28 |
+| 29enc, kvdxt, p4q9u | Feature contrast/appearance, familiar two-choice letter recognition | p4q9u two-choice task verified Phase141, unused data not a direct multiclass witness. A29–31 |
+| Loaiza E6 | 18,000 test choices exposed, pilot calibration-only | Target/lure/new, 34,699 family-specific directed pairs, none >=5 offers; not learned fixed identities. A124 |
+| Ngiam E4, VCS/Li | 108,000 shape reports and similarity/binary/continuous outcomes exposed | Working-memory feature binding, same-family circle continuum. Other experiments not deemed blind. A137–146 |
+| Saito/Fukuda | Source directory/schema only, unopened arrays | Continuous memory and same-trial comparison, not verified direct identity. A137,143 |
+| SFU feature learning | Binary learning prefixes evaluated, other cells not authorized | Task-specific category learning, not fixed learned glyph identity. A130–133 |
+| Conditional decision/postcue | Selected aggregate first/second counts exposed | Conditional and aggregate, not new reader-level independent identity witnesses. A108–114 |
+| Soft digits / DreamSim / Geirhos | Development or similarity/semantic evaluation exposed | Familiar digits/objects or relative similarity, not independent fixed identity. A102,170,174–176 |
+| Diel Greeble, ALICE | Exposed naming/similarity comparisons failed | Retire evaluated cells; no relabel. A148–162 |
+| Fumpered | Exp1 896 opportunities, exposed; Exp2/3 unopened | Transformation/shape matching rather than learned identity, exact repetition discrepancy, shared family. A166–168 |
+| THINGS-Mooney, HOBJ | Evaluated folds exposed; HOBJ highvar unopened | Old/new or binary category learning. Other HOBJ tasks not presumed independent, some cross-task worker overlap. A172–194 |
+| Carvalho/Goldstone contour | Training and 5,760 categorical test responses exposed; full RT source gate failed | Same source lineage; no new held split. L24, A197–244 |
+| Patchwork, Pető, Beukema | Closed: missing selected response or complete identity linkage | Structural data insufficiency for direct gate, not observer failure. A196,246–252 |
+| Viviani, developmental matching, Jang/Tong, NOMT | Source/schema screened, choice or asset linkage uncertain; some task aggregates visible | Immediate matching/category or semantic tasks, not certified learned identity. A164, TARGETED_CHOICE_FOLLOWUP |
+| Jacoby, Schmalz, Frank | Source/schema only, outcomes not interpreted | Exact choices/offers/stimulus join unresolved; Schmalz phonological transcription; do not guess mapping. L20/A166,178,257 |
+| Seyll, Solaja, Turoman, Ibaibarriaga, Popov/Reder | Empty/unverified archive or wrong task | Binary, rotation/novelty or association; no direct gate. A16–17,51,56 |
+| Antoun, Liu, Long, Foldnes | Public inventory or schema screens | Ambiguous morph classes, orientation, semantic choices, or no raw logs; complementary only. L66–70 |
+| NoiseDiscrimination | Historical response retention failed; no verified novel family | Closed unless exact deployed version and family evidence changes. L102–108 |
+
+Prior model failures remain negative evidence. These are NOT permission to access additional cells. A new hypothesis must be justified from existing eligible development information, not held-test residual tuning or another routine familiar-family fit.
+
+## German: exact published task clarification, no seal change
+
+[Original Methods sections 2.3–2.4](https://doi.org/10.1371/journal.pcbi.1011445) specify Experiment1 MNIST digits and Experiment2 four handwritten categories named by the authors as tabala, waw, patalosaw, ha (paper spelling). [Březina original methods/appendix](https://doi.org/10.1080/13506285.2026.2627306) use varied selections of basic Devanagari consonants across typefaces. Distinct asset and participant cohorts are not proof of disjoint identity sets. Exact Unicode/category overlap is not established by these method descriptions. Preserve the German seal and existing gate; even verified disjoint characters alone would not establish script-family independence, exact rendered geometry, or fully learned status. No new German archive/payload access.
+
+## Previously executed Trove expansion
+
+[49170320248](https://github.com/Kommynct/orthography/actions/runs/49170320248), archive 11b85630aa4cb409c4f872c4742580ad6ec58133, source blob 359a76a88c6ba73a335c965b2690ae69d1fb4d1a, SHA256 7b4a2abfb169ba91b27bf8c5b064a7537826d0a439df0bcb3ab6803ac5d75bb9. 11/11 tests, all ten queries HTTP success; 365 distinct file IDs (320 not in first pass), 184 project IDs (149 new IDs). Masking 43/43 and choice 54/54; seven queries complete, native_other/unfamiliar_family/codebook_rare truncated. Project IDs are not independent experimental lineages. Six exact node checks: sqn6x nine ZIPs complete; 6n4ua, dbj3e, 3ntx4 nested folders, partial; 8w2nm HTTP404; p39qc skipped on generic title match, not proof of exposure. No outcome reads. Full indexed evidence retained; no broad new searches.
+
+## Resolve specific existing indexed leads
+
+Both ledgers checked by exact IDs, authors/title and DOI; no exact matches for the following candidate projects. Public method summaries visible; no human trial values. No assumed admission.
+
+- s9n2d/hkgps: indexed Arabic-language dual-RSVP experiment files rg9hs/zpxfy. Same title; version/registration lineage unverified. [Ransley et al. 2018](https://doi.org/10.1037/xlm0000540) actually tested experienced bilingual readers with briefly presented Arabic/English letter reports; possible direct temporal/contextual evidence. Need author/task/version linkage, actual chosen letters, complete streams/offers and exact fonts/display. Indexed item may be experiment definition only, not records.
+- cpqh6: indexed 22 PNGs with stimulus/symbol/task roles and pwcbe CSV response/script/symbol roles. Generic project title. The CSV may be a response script/map, not behavioral choices. Resolve parent/root and file inventory first.
+- pcvxe: 8bkth MAT in artificial-symbol query; generic Data component. Resolve parent/root, task and source inventory before assuming contents.
+- 6n4ua: masking/spatial interference, 11 indexed files including three raw-role CSVs and task text; root folder only in first inventory. Resolve full file metadata and task before any schema probe.
+- 3ntx4 Vision360, dbj3e visual acuity: known nested stimulus/data folders, inspect bounded inventory; acuity may be accuracy only or orientation, do not assume.
+- sqn6x Location and Identity Binding: complete nine ZIP metadata inventory; ~7.8 MB smallest, others up to ~801 MB. No large fetch; verify task methods before any directory-only archive request.
+- wkc85: OSF parent is Adam/Vogel practice/feedback visual working-memory project, not certified learned identity. No new payload. e53z4 is Roberts/MacLeod/Fernandes symbol memorability study (free recall, binary symbol-word matching and old/new recognition, [original methods](https://www.sciencedirect.com/science/article/abs/pii/S0010027723000690)); not fixed multiclass identity. Ngiam/Khaw 2019 DOI 10.1037/xlm0000682, separate from Ngiam 2023, [lab data/code link](https://osf.io/4by2f/); unfamiliar-letter visual working-memory arrays, not established direct identity. Defer pending contrary task evidence.
+
+**Next bounded source-only step:** exact previously indexed six node IDs s9n2d, cpqh6, pcvxe, 6n4ua, 3ntx4, dbj3e. Verify prior result digest and both ledger versions; resolve public parent/root links and bounded recursive metadata inventories. Stop provider on 401/403/429; no payloads, no cursor guessing, no duplicate downloads. Only if original code/role and task certify actual independent rival identities should a separate schema-only probe be frozen. Review existing decisive evidence first; no broad search until specific gaps remain. No gate or model changes.
