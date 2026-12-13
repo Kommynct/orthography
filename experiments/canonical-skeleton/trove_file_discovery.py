@@ -106,7 +106,7 @@ def file_record(meta, ledgers):
             "sha256_versions": checksums, "projects": parents,
             "file_id_ledger_matches": ledger_matches([fid], ledgers)}
 
-def parse_page(doc, ledgers):
+def parse_page(doc, ledgers, limit=PAGE_SIZE):
     data = doc["data"]
     if data.get("type") != "index-card-search":
         raise ValueError("search type")
@@ -114,7 +114,7 @@ def parse_page(doc, ledgers):
     if not isinstance(total, (int, str)) or isinstance(total, bool):
         raise ValueError("total count")
     result_refs = data.get("relationships", {}).get("searchResultPage", {}).get("data", [])
-    if not isinstance(result_refs, list) or len(result_refs) > PAGE_SIZE:
+    if not isinstance(result_refs, list) or len(result_refs) > limit:
         raise ValueError("result page bound")
     included = {(r["type"], r["id"]): r for r in doc.get("included", [])}
     records = []
