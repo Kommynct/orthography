@@ -1,0 +1,3137 @@
+{
+  "queries": [
+    {
+      "id": "control",
+      "field": "fileName",
+      "terms": "codebook",
+      "status": "ok",
+      "total": 2014,
+      "retrieved": 20,
+      "complete": false
+    },
+    {
+      "id": "crowding",
+      "field": "fileName,filePath",
+      "terms": "crowding | flanker | uncrowded",
+      "status": "ok",
+      "total": 341,
+      "retrieved": 20,
+      "complete": false
+    },
+    {
+      "id": "masking",
+      "field": "fileName,filePath",
+      "terms": "masking | tachistoscope | backwardmask",
+      "status": "ok",
+      "total": 43,
+      "retrieved": 20,
+      "complete": false
+    },
+    {
+      "id": "identification",
+      "field": "fileName,filePath",
+      "terms": "identification | optotype | visualspan",
+      "status": "ok",
+      "total": 711,
+      "retrieved": 20,
+      "complete": false
+    },
+    {
+      "id": "glyph",
+      "field": "fileName,filePath",
+      "terms": "glyph | falsefont | novelletter | artificialscript",
+      "status": "ok",
+      "total": 131,
+      "retrieved": 20,
+      "complete": false
+    },
+    {
+      "id": "choice",
+      "field": "fileName,filePath",
+      "terms": "4afc | 6afc | 8afc | 10afc | confusion",
+      "status": "ok",
+      "total": 54,
+      "retrieved": 20,
+      "complete": false
+    },
+    {
+      "id": "crowding_project",
+      "field": "isContainedBy.title",
+      "terms": "crowding | \"visual span\" | \"letter identification\"",
+      "status": "ok",
+      "total": 0,
+      "retrieved": 0,
+      "complete": true
+    },
+    {
+      "id": "symbol_project",
+      "field": "isContainedBy.title",
+      "terms": "\"symbol recognition\" | \"shape identification\" | \"optotype\"",
+      "status": "ok",
+      "total": 0,
+      "retrieved": 0,
+      "complete": true
+    },
+    {
+      "id": "learning_project",
+      "field": "isContainedBy.title",
+      "terms": "\"artificial orthography\" | \"novel symbols\" | \"visual expertise\"",
+      "status": "ok",
+      "total": 0,
+      "retrieved": 0,
+      "complete": true
+    },
+    {
+      "id": "degradation_project",
+      "field": "isContainedBy.title",
+      "terms": "\"visual masking\" | \"visual identification\" | \"peripheral recognition\"",
+      "status": "ok",
+      "total": 0,
+      "retrieved": 0,
+      "complete": true
+    }
+  ],
+  "files": [
+    {
+      "id": "4vy9n",
+      "name_sha256": "8f25a0e4f702a314b5d8d7a4e1062bb9492e9166e6d10b2a3f61010021b06011",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "305e0ec71143d526387d325f1dacf0c53bf8f9c72b10c37c22721e41a282ad73"
+      ],
+      "projects": [
+        {
+          "id": "x5q2r",
+          "title": "Russian Sentence Corpus (RSC) - Data and script for published analyses",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/X5Q2R"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "gaer3",
+      "name_sha256": "8f25a0e4f702a314b5d8d7a4e1062bb9492e9166e6d10b2a3f61010021b06011",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "1dd5e0f333c845851dcd58a1d0528eea8f81356f665ab197cc58cc37d92d7477"
+      ],
+      "projects": [
+        {
+          "id": "hn9uk",
+          "title": "final_data",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "9arf3",
+      "name_sha256": "b2e8e3f3cbdc19686448509c70e9161ed1c05ccbc9f498a73267ef9cadaf575a",
+      "extension": "other",
+      "role_hints": [
+        "codebook",
+        "data"
+      ],
+      "sha256_versions": [
+        "e0fd0cdb04662d90ed47bd681d64e4d02ac55c79eb5e277c4fb0d9e3dafcf467"
+      ],
+      "projects": [
+        {
+          "id": "fpxej",
+          "title": "Dynamic Source Credibility and its Impacts on Knowledge Revision",
+          "author_surnames": [
+            "Johnson"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "p96kd",
+      "name_sha256": "b2e8e3f3cbdc19686448509c70e9161ed1c05ccbc9f498a73267ef9cadaf575a",
+      "extension": "other",
+      "role_hints": [
+        "codebook",
+        "data"
+      ],
+      "sha256_versions": [
+        "ded1dcc3f9d78a69eea2b4a9e8468813c16cc7a5f56a3ca13287b214e3e92e09"
+      ],
+      "projects": [
+        {
+          "id": "w7q6j",
+          "title": "To Apply or Not to Apply: How Applicant Numbers and Individual Differences Shape Applicants\u2019 Decision to Pursue A Job",
+          "author_surnames": [
+            "Lagerkvist",
+            "Vogel"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/W7Q6J"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "867ja",
+      "name_sha256": "b2e8e3f3cbdc19686448509c70e9161ed1c05ccbc9f498a73267ef9cadaf575a",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "d200f18340368c27b152f0326b7918688222767af032eecdcc457701b60e593e"
+      ],
+      "projects": [
+        {
+          "id": "wnzs3",
+          "title": "Mnemonic and representational consequences of PE size",
+          "author_surnames": [
+            "Boeltzig"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "bt4jc",
+      "name_sha256": "b2e8e3f3cbdc19686448509c70e9161ed1c05ccbc9f498a73267ef9cadaf575a",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "5f32bae1fda7855f800b70bd2a36030e834620dad6ddcd215838806c50008925"
+      ],
+      "projects": [
+        {
+          "id": "fp9mu",
+          "title": "Job Prospects",
+          "author_surnames": [
+            "Reed",
+            "Wagner"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/FP9MU"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "q8nmb",
+      "name_sha256": "b2e8e3f3cbdc19686448509c70e9161ed1c05ccbc9f498a73267ef9cadaf575a",
+      "extension": "other",
+      "role_hints": [
+        "codebook",
+        "data"
+      ],
+      "sha256_versions": [
+        "7e14d1813691aed7fa69cbc3bbe26ff3af311a738c4b4bcd999f8064da4aa73a"
+      ],
+      "projects": [
+        {
+          "id": "eawg5",
+          "title": "Agreement attraction in grammatical sentences -- judgment data",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/EAWG5"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "jtvfk",
+      "name_sha256": "8f25a0e4f702a314b5d8d7a4e1062bb9492e9166e6d10b2a3f61010021b06011",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "59669a63b75e58559ef35101ac030f208728db3648a353a6df93a82435f38e6e"
+      ],
+      "projects": [
+        {
+          "id": "4v6pa",
+          "title": "Paper24",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "qnpav",
+      "name_sha256": "b2e8e3f3cbdc19686448509c70e9161ed1c05ccbc9f498a73267ef9cadaf575a",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "f0bd88f05c122aa81263f153df826759f1473ebe2000b1caa84e60f6fc2cee8b"
+      ],
+      "projects": [
+        {
+          "id": "awvnx",
+          "title": "Circles_Time_Space",
+          "author_surnames": [
+            "Pierson"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "m6vdj",
+      "name_sha256": "02916982d9233c9e7a0c6f6779a17ac528843c63def421234a94fced044d6da9",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "dd42c405d2959b9fecb13c8ac339ff2ec3ddb5da8f7c3231ce4b804a02848038"
+      ],
+      "projects": [
+        {
+          "id": "tk4x5",
+          "title": "Data and Scripts",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "4ny6c",
+      "name_sha256": "8f25a0e4f702a314b5d8d7a4e1062bb9492e9166e6d10b2a3f61010021b06011",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "38a497fe543045ab8a46de5f766351ea61230d04969cd383c67669232e900d97"
+      ],
+      "projects": [
+        {
+          "id": "7etsd",
+          "title": "final_data",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "y39cp",
+      "name_sha256": "add51eee580dae09dfb1a6e58df1213d484d853dea5cf421d9fc09a47e26c3ba",
+      "extension": ".pdf",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "6387529a36bbeb43628c8f29b2513fa273d06ee148622704f8a8ebcfac74c26a"
+      ],
+      "projects": [
+        {
+          "id": "qje83",
+          "title": "Literature Review of Cybersecurity Self-Efficacy",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/QJE83"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "kbrgw",
+      "name_sha256": "cf96c137e941f4da61b0e2522117818e857aa7b5eeec75d2a9dea034dcbc1aeb",
+      "extension": ".txt",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "0a77f5dba918b53c1ccaa0f646917058cf0107c9ead1879a057c0633c6290acc"
+      ],
+      "projects": [
+        {
+          "id": "r4a8q",
+          "title": "Visual attention and time preference reversals",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "dvs8p",
+      "name_sha256": "1aeeab243819f94638f6200875344822eba2ea4445e573738f7ad9dc18727e89",
+      "extension": ".pdf",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "64027615023e24dc3510033780b75a3ca0a9bf476edda65874da8d4a09bebad0"
+      ],
+      "projects": [
+        {
+          "id": "gjcqm",
+          "title": "RepliCATS aggregation methods",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/GJCQM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "3h5pu",
+      "name_sha256": "080f239cf63f94c43dc82e3cd8384733b466b997254a93b6454d9944eec67075",
+      "extension": "other",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "aae8af3aefd60335824773aa115cf2f2230d96048aead50abb36b23bd05d9cfc"
+      ],
+      "projects": [
+        {
+          "id": "vxby5",
+          "title": "Dismissing Attachment and Subjective Well-Being",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "n2b3q",
+      "name_sha256": "cccafdee0b07eeedfad26c01cf3a40105a1ef38cd719d230098edc772ff3124e",
+      "extension": "other",
+      "role_hints": [
+        "codebook",
+        "data"
+      ],
+      "sha256_versions": [
+        "b8bc159c08dd8cb1c165e79dafe7179393884c57378d75258e049cad08d1eb57"
+      ],
+      "projects": [
+        {
+          "id": "yxpwn",
+          "title": "Document Languages Moderates the Text-Belief Consistency Effect",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "rmdtg",
+      "name_sha256": "0c9aba5a95d1d4759be914404ca4214261328f081f8714c4f15b1c42238e97e9",
+      "extension": ".pdf",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "38a62c7a822c9e8c8b854841915b8dbac310814a1a2c8d89faa458308a258367"
+      ],
+      "projects": [
+        {
+          "id": "tw2vf",
+          "title": "Problem solutions for physical activity plans: building on classifications of behaviour change techniques",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/TW2VF"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "qpx7r",
+      "name_sha256": "d29c38852d70ff17096cac35c7ca7e62cc17b7c9bda936dc4c2da832a9da2487",
+      "extension": ".xlsx",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "bc929f261d81711ecbb45447411ec39dcd82538812567b8f19a6c25c87edbda8"
+      ],
+      "projects": [
+        {
+          "id": "pzw4n",
+          "title": "Maths Disorder and Self-Esteem",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "c2458",
+      "name_sha256": "938a549836a332d15ed12da972eb38c90551cee8d15be8cee156e7bace98ce29",
+      "extension": "other",
+      "role_hints": [
+        "codebook",
+        "data"
+      ],
+      "sha256_versions": [
+        "0621c9c14a01fdfedd414314b23d5efe764188d1b8c5734151958eb46e46b2f3"
+      ],
+      "projects": [
+        {
+          "id": "87vp2",
+          "title": "Time in suspense: Investigating boredom and related states in a virtual waiting room",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "2ksx4",
+      "name_sha256": "901d02f456717f13c63546c021285029348b45abf69424901caef86133d4e0bf",
+      "extension": ".xlsx",
+      "role_hints": [
+        "codebook"
+      ],
+      "sha256_versions": [
+        "9f1fa4df774cdef45af78f08e4db36fde75ef59f2e79d70072c84f965a06a9d8"
+      ],
+      "projects": [
+        {
+          "id": "b8jyn",
+          "title": "Preregistration",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "control"
+      ]
+    },
+    {
+      "id": "ycwd8",
+      "name_sha256": "29afd59cab7226c3e71dd1fcb80e1bdb99b5869248f409643478300108eb2af8",
+      "extension": ".sav",
+      "role_hints": [],
+      "sha256_versions": [
+        "d05ee6750ef81309e1f3e4de260516d0d43e85732bbc9b3ec51b893c748febed"
+      ],
+      "projects": [
+        {
+          "id": "xwtvg",
+          "title": "Crowding Behavioral Immune System",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "cj2qt",
+      "name_sha256": "00f93d5670d33f9ec37210860bf81f9bed10dd39bbc2a2bce8e1274f0a9424f8",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "10b2de98e05b5c69e2a65c0bfcc92cbaddb68b6c1ed792297784b72fe5a9dea5"
+      ],
+      "projects": [
+        {
+          "id": "n8u6m",
+          "title": "Crowding Disease Faces",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "ea5zn",
+      "name_sha256": "9c91da820ef475c9c2eb49b022a1780df1e0f2bbfcc63c856a4a7022a6360280",
+      "extension": ".r",
+      "role_hints": [],
+      "sha256_versions": [
+        "4a1dd1914fd7a2060570612a697d53508e96e5dada5c264cb90edbc09aabca6c"
+      ],
+      "projects": [
+        {
+          "id": "n8u6m",
+          "title": "Crowding Disease Faces",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "3y9pp",
+      "name_sha256": "0d5db58e2f23d837b01d4daa907faf6e2f0714a73c0d995eb5a61bd6709034ea",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "4da363f8717722ebd3a2dbada8f0156b0f0f11d853833a1ae1bada6bfd91f507"
+      ],
+      "projects": [
+        {
+          "id": "jdfmn",
+          "title": "Is In-out asymmetry diagnostic of visual crowding?",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "qbsfn",
+      "name_sha256": "ea7f3521f38c3b53259c5034198aa06ce2bcca30475c3db62049923b802d2858",
+      "extension": "other",
+      "role_hints": [
+        "task"
+      ],
+      "sha256_versions": [
+        "d76644ff18af4cda9f65bd3e3b33ec3648667dbbca39272e9719e89db66f11a2"
+      ],
+      "projects": [
+        {
+          "id": "9sq2g",
+          "title": "Latent State-Trait and Latent Growth Curve Modelling of Inhibitory Control",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/9SQ2G"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "m6nfs",
+      "name_sha256": "881f828c12673a718515b5f5cf2e4fd83524852d34eb2832af21abc3b29b356e",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "85d77874df88d63a208a32f2b54c2242f0c3c77671b8845e5f07b02555af38f1"
+      ],
+      "projects": [
+        {
+          "id": "kvpbt",
+          "title": "Data set: Social isolation during COVID-19 lockdown impairs cognitive function",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/KVPBT"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "hjnt3",
+      "name_sha256": "cf7ec92bbbf7bfd60ce5743cb3e6d0a58eecec6e1560f3b4a1233205481fe8c5",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "de2228d2d689a248a9a68aa92f75f8b9d0e2ee0bceba373c713d470143c1cbe4"
+      ],
+      "projects": [
+        {
+          "id": "kvpbt",
+          "title": "Data set: Social isolation during COVID-19 lockdown impairs cognitive function",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/KVPBT"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "skq54",
+      "name_sha256": "cf7ec92bbbf7bfd60ce5743cb3e6d0a58eecec6e1560f3b4a1233205481fe8c5",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "de302b09d01af556d1ad45a30256fa76be30fafc1d5c624ee97fc0e221cdfc98"
+      ],
+      "projects": [
+        {
+          "id": "qsbuk",
+          "title": "Data set: The impact of COVID-19 restrictions on health behaviours, wellbeing, and cognitive function in Scotland and Japan",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/QSBUK"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "c9kps",
+      "name_sha256": "9d1f011581e455e445c2f1fae7bc13f768137a6cd59c7412ba4b2775c8e8f23f",
+      "extension": ".zip",
+      "role_hints": [
+        "task"
+      ],
+      "sha256_versions": [
+        "cedf91156e292262d9b63ec13e7bd232e16e0173abdbf554bb959a7e38218996"
+      ],
+      "projects": [
+        {
+          "id": "bj7v5",
+          "title": "Constraints on integration of orthographic information across multiple stimuli:  Effects of contiguity, eccentricity, and attentional span",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "5vgq3",
+      "name_sha256": "42682c5e674f4839d4ec0025b8ff59c84aa7090bbddeb80a75aaec883777a403",
+      "extension": ".ipynb",
+      "role_hints": [],
+      "sha256_versions": [
+        "b5f44c4cb25f7c9629c374767c3448c839c9a7081cbd4188e12c06356b38e4ce"
+      ],
+      "projects": [
+        {
+          "id": "n2z49",
+          "title": "Who Is and Is Not \"Average'\"? Random Effects Selection with Spike-and-Slab Priors",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "f6pem",
+      "name_sha256": "2f0c7ff1b6605b1205f4618cce8c8a9034b663cfcc41ce2aaba4d7fef5d6ce8c",
+      "extension": ".r",
+      "role_hints": [],
+      "sha256_versions": [
+        "6d6a17cad4e97b75d48d62e4c73612076bd1a8562e7dbabefadfcaa37c5586e9"
+      ],
+      "projects": [
+        {
+          "id": "n2z49",
+          "title": "Who Is and Is Not \"Average'\"? Random Effects Selection with Spike-and-Slab Priors",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "gk2cy",
+      "name_sha256": "99f0542f0ad6c9700de019ec5121c762049b5bf40bdf6870dec1a7b2023869b9",
+      "extension": ".gz",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "1c729ed2817c2d39a44233ae1d2109eb10469a2bba4bf6b7f0c60e893e555cb3"
+      ],
+      "projects": [
+        {
+          "id": "k4wy9",
+          "title": "uiowa-mri-course-labdata",
+          "author_surnames": [
+            "Gilliam",
+            "Kent",
+            "Madero",
+            "Voss"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "bxej5",
+      "name_sha256": "aface049e95a8ee49a888bd279d675388f956d2cf01cfece23091917eede51e6",
+      "extension": ".r",
+      "role_hints": [],
+      "sha256_versions": [
+        "34e6397be19614e3e83967a8eff87dc62693b52332a4e385b155fe908d9b15d0"
+      ],
+      "projects": [
+        {
+          "id": "n2z49",
+          "title": "Who Is and Is Not \"Average'\"? Random Effects Selection with Spike-and-Slab Priors",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "z5jyu",
+      "name_sha256": "881f828c12673a718515b5f5cf2e4fd83524852d34eb2832af21abc3b29b356e",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "840b87d5000aed82680d6e67926045af1a1790ec2b41be7cccf72bc4a5a6f2fb"
+      ],
+      "projects": [
+        {
+          "id": "qsbuk",
+          "title": "Data set: The impact of COVID-19 restrictions on health behaviours, wellbeing, and cognitive function in Scotland and Japan",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/QSBUK"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "3bgt2",
+      "name_sha256": "24ea9df0d3602f76a9efe9be952796706efdd525623725479456fc69539320f5",
+      "extension": ".csv",
+      "role_hints": [
+        "data",
+        "experiment",
+        "task"
+      ],
+      "sha256_versions": [
+        "d330e35ce5b95be8d323bd5788f62716e85702978df538a295326e3598804e9c"
+      ],
+      "projects": [
+        {
+          "id": "rq2nw",
+          "title": "Appraisal manipulation and breadth of attention",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/RQ2NW"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "wg2fv",
+      "name_sha256": "d76254050510f44196b9b6f22e2a7aac3ae62c85a370fef26f1ffff623d5b488",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "98fe49206cc9687fb1eb3892594c718c16e15f1e45a91e2aca48e3035f0cc5aa"
+      ],
+      "projects": [
+        {
+          "id": "n8u6m",
+          "title": "Crowding Disease Faces",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "n3hcr",
+      "name_sha256": "895a8b256aeb82aaf23c87a07be130653c937c3d24651352bfd979c09ec18258",
+      "extension": ".csv",
+      "role_hints": [
+        "behavior",
+        "data"
+      ],
+      "sha256_versions": [
+        "59b3e79c6504ec49c3b3df6036850a3f81beca184cbe0363c2eafe9c64464d5a"
+      ],
+      "projects": [
+        {
+          "id": "2sruf",
+          "title": "A longitudinal fMRI study",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "v29aj",
+      "name_sha256": "35fe65beac68aefc2bc9aa4737db9fd8a71174bc7c64afb4eb65e5956eaa0c94",
+      "extension": "other",
+      "role_hints": [
+        "task"
+      ],
+      "sha256_versions": [
+        "c2b746214cbddd3e43bb264a8864cc0b1e7af428344ab389916d5d6524b5e0c7"
+      ],
+      "projects": [
+        {
+          "id": "rtzcg",
+          "title": "Supplementary &amp; Method Files",
+          "author_surnames": [
+            "Dean",
+            "Opitz",
+            "Topor"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "dwb9n",
+      "name_sha256": "be27593c4d924c71c15dfcb8106f2b155beb18dd5f26f70a5df3c2a8c3667b4c",
+      "extension": ".csv",
+      "role_hints": [
+        "data",
+        "experiment",
+        "task"
+      ],
+      "sha256_versions": [
+        "2b9e0169c1533c9769e4061cfb0356a31346afcc41afbcb4c746c4e8467af9ae"
+      ],
+      "projects": [
+        {
+          "id": "rq2nw",
+          "title": "Appraisal manipulation and breadth of attention",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/RQ2NW"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "6btvs",
+      "name_sha256": "e59d745dd6936606f3af64a907659e642a00217064bbf55aa462f27f8269b986",
+      "extension": ".csv",
+      "role_hints": [
+        "data",
+        "experiment",
+        "task"
+      ],
+      "sha256_versions": [
+        "38abcbbb77d85a9c83a58b7dff1f5fe553e5d0e7f49c3950d89b024320b33e20"
+      ],
+      "projects": [
+        {
+          "id": "rq2nw",
+          "title": "Appraisal manipulation and breadth of attention",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/RQ2NW"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "crowding"
+      ]
+    },
+    {
+      "id": "2vbh8",
+      "name_sha256": "b33aaf224c6816f8e86c34612b8cf9366c2b32a55a602ca67739fa45d77f6372",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "094b5337779ae7f36977ffa5a3f574c2289f7adc6ba72d07389396caee3dc3b6"
+      ],
+      "projects": [
+        {
+          "id": "rgfxy",
+          "title": "Visual Masking, Task Relevance, and the P3b",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "dxc6q",
+      "name_sha256": "1fdde06bfbccd65adde89c0647031afbe8f6922b9be57dcedb2d628c65273aa0",
+      "extension": "other",
+      "role_hints": [
+        "analysis"
+      ],
+      "sha256_versions": [
+        "05152340f63c8540ba5d97eff4a98a34aa53808503b420679bc4831d2baa83dc"
+      ],
+      "projects": [
+        {
+          "id": "jh82s",
+          "title": "Auditory Masking Analysis",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "kcdm4",
+      "name_sha256": "5240bd85e3424feed0205340f1c81faa9bc8907bedfe259d553fe50d33f7e921",
+      "extension": ".zip",
+      "role_hints": [
+        "analysis"
+      ],
+      "sha256_versions": [
+        "747716d7e8f7acf86f2e528696d8ab0496aaafc14658a01628068455e40f5d3a"
+      ],
+      "projects": [
+        {
+          "id": "sqn6x",
+          "title": "Location and Identity Binding",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "87hfx",
+      "name_sha256": "3e4fb1a7d73e6dd5d14c3062854ba1ba30d1e247012f0c54cb04730b16b2fc24",
+      "extension": "other",
+      "role_hints": [
+        "stimuli"
+      ],
+      "sha256_versions": [
+        "0cf7537d54158eec51eec5458a246410d64a53ea62492f0dd1d77e5505f84743"
+      ],
+      "projects": [
+        {
+          "id": "p39qc",
+          "title": "Stimuli",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": [
+            "Stimuli"
+          ]
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "6sbfr",
+      "name_sha256": "b33aaf224c6816f8e86c34612b8cf9366c2b32a55a602ca67739fa45d77f6372",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "094b5337779ae7f36977ffa5a3f574c2289f7adc6ba72d07389396caee3dc3b6"
+      ],
+      "projects": [
+        {
+          "id": "8w2nm",
+          "title": "Visual Masking, Task Relevance, and the P3b",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/8W2NM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "6ae32",
+      "name_sha256": "3e4fb1a7d73e6dd5d14c3062854ba1ba30d1e247012f0c54cb04730b16b2fc24",
+      "extension": "other",
+      "role_hints": [
+        "stimuli"
+      ],
+      "sha256_versions": [
+        "0cf7537d54158eec51eec5458a246410d64a53ea62492f0dd1d77e5505f84743"
+      ],
+      "projects": [
+        {
+          "id": "wc2ax",
+          "title": "ManyBabies 1: Materials",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/WC2AX"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "rbyfj",
+      "name_sha256": "86aaea5f51517d164b821b482086ef9197db94856ec123923a4a53800ddbafbb",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "913c88841685aa4d64a81549ef99076b2f592d4c92d6e442f75223b8e8eb0d66"
+      ],
+      "projects": [
+        {
+          "id": "3a46y",
+          "title": "Using internet-based simulation to strengthen clinical competence and classroom instruction",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/3A46Y"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "zrbc4",
+      "name_sha256": "d776fddf5bab319374cb3996d2e700a78e84cbd1a84e8d1d56da24c5e3c6e6de",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "764e5f355ed52e1d437aac94cc9ea38cdfe1563b03a0844689c65a221e939644"
+      ],
+      "projects": [
+        {
+          "id": "xt4f7",
+          "title": "(Un)Masking Threat",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "6u8xf",
+      "name_sha256": "6b57ea2f8f6a3b41b7ed212e691ea5a23e86f3818e1e6e9e3dac45a02a574f98",
+      "extension": ".txt",
+      "role_hints": [],
+      "sha256_versions": [
+        "c5798521a341c816e388919b6a02bfb427ad93512f42a0afe6b16912d71091b8"
+      ],
+      "projects": [
+        {
+          "id": "f3mrt",
+          "title": "CLDI025",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "w8b4x",
+      "name_sha256": "6acec576eef8b8f70e1dfc6594e254f80cde6db37e73d8b86eb0a22b4b20b622",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "9fa61dc162506d67413bae47d1e5ba4e9d18be9d379dd474dafb605df72b5cfa"
+      ],
+      "projects": [
+        {
+          "id": "f3mrt",
+          "title": "CLDI025",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "e7kjv",
+      "name_sha256": "d698a8aac004bfa1f632e8780d028736b6e3a52c66fc6879fb235fc7119fe6a2",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "ae2288d8853173e3b283970b1b8eb0fa39ea3d0de0b5e80456e4bace348a471c"
+      ],
+      "projects": [
+        {
+          "id": "f3mrt",
+          "title": "CLDI025",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "uw3tc",
+      "name_sha256": "7993bbc908f5b240595765ba5270d1ca2f2cedcc64b6a5018dde9e8db91a1d84",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "b3352a9f23dce93a8b1cc5d1aab75e1e843c1ef9bc5e352ec7bdb4cae17c73bd"
+      ],
+      "projects": [
+        {
+          "id": "f3mrt",
+          "title": "CLDI025",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "4g3md",
+      "name_sha256": "9f876e151adc21fe998864190b0ef173c212b108b1ec859ddd9bbf12bcd9a735",
+      "extension": ".pdf",
+      "role_hints": [
+        "analysis",
+        "experiment"
+      ],
+      "sha256_versions": [
+        "958969c54f24057701b672003afd218a018329b3f92ffc3f3148909a3e408152"
+      ],
+      "projects": [
+        {
+          "id": "6n4ua",
+          "title": "The relationship between various forms of masking and spatial interference",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "cdn76",
+      "name_sha256": "02764029e7f46a43ffecc8f9ada8d95b71595c0eb79c3c6bdbfd358c5a2538a7",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "1f8e6d86617cc614f71d9ca83ccc3a4ca7ae5b9bec6de3b3fe1ea5e559f06084"
+      ],
+      "projects": [
+        {
+          "id": "d6hya",
+          "title": "Neurodiversity, Intersectionality, Masking, &amp; Mental Health",
+          "author_surnames": [
+            "Digard",
+            "Eldridge-Montero",
+            "Henderson",
+            "Orr"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/D6HYA"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "wvc2p",
+      "name_sha256": "2d899bc202807ba335d9567edd1e9540f207b65e093244157f983f6ab274f093",
+      "extension": ".pdf",
+      "role_hints": [
+        "behavior"
+      ],
+      "sha256_versions": [
+        "b17b451e99bb3e376d1dce1961d4b3e0ee59e0c7aafd0c8a9b6324296af27acf"
+      ],
+      "projects": [
+        {
+          "id": "e27kn",
+          "title": "Linguistic Biases",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "pkcgz",
+      "name_sha256": "71806a41acb9f8c21aad89c741f5fb528e9f60b8abc39b87d841407a4083c904",
+      "extension": ".pdf",
+      "role_hints": [
+        "analysis",
+        "experiment"
+      ],
+      "sha256_versions": [
+        "b5d0ed79bcd3832d73b4cd796ecad25988cf5452807e6c62a67102092ebdab40"
+      ],
+      "projects": [
+        {
+          "id": "6n4ua",
+          "title": "The relationship between various forms of masking and spatial interference",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "qg2yp",
+      "name_sha256": "5a405c379e25ac5696d1ed9d12da764baf51a9ead8ff1468908d366be0e6d357",
+      "extension": ".pdf",
+      "role_hints": [
+        "analysis",
+        "experiment"
+      ],
+      "sha256_versions": [
+        "ac0ed1570579c9f0ea6c4e3e77a672828e3ac42778c8cf59f3869d1794e94143"
+      ],
+      "projects": [
+        {
+          "id": "6n4ua",
+          "title": "The relationship between various forms of masking and spatial interference",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "6vraf",
+      "name_sha256": "cda2b73681865bf35ad2c9c38962f3691b23f21e9bea7a046f7439cc6822928e",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "2749fb77ca9c2a8992713a0578a22e9fbb1b942665cde524f4b7a3f73dc48942"
+      ],
+      "projects": [
+        {
+          "id": "jznwb",
+          "title": "Getting along and/or getting ahead",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "4f9bz",
+      "name_sha256": "de89de8e7ba2d7e925e21b1b15ac416adfa9c5b01832c75064b47cb98df9d345",
+      "extension": ".pdf",
+      "role_hints": [
+        "practice"
+      ],
+      "sha256_versions": [
+        "40ff0e1d6ede29d27cff9d94f95c324864d0e643ceeaecc8efc2a5e994699a99"
+      ],
+      "projects": [
+        {
+          "id": "u4nzw",
+          "title": "Patient Safety in Focus: Universal Masking Practices in Healthcare",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/U4NZW"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "9fqvt",
+      "name_sha256": "7189ece6ad1b25f5e98b3ba69a8bf7fba733349b285037a4ed0a856a3c81eca8",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "61185f2bae202f9db414860369049d87d961e285e06ac5e7d17222738159bbba"
+      ],
+      "projects": [
+        {
+          "id": "6n4ua",
+          "title": "The relationship between various forms of masking and spatial interference",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "masking"
+      ]
+    },
+    {
+      "id": "rcyz7",
+      "name_sha256": "caebd81d3799a1a96bedbf0682dbf94651c0c6d498e27a0150d45ba85c6ded81",
+      "extension": ".png",
+      "role_hints": [],
+      "sha256_versions": [
+        "209c6ea26041ea73ed9fd3a0d25b921676189b36391ea5f0c2e007fdd3358c2a"
+      ],
+      "projects": [
+        {
+          "id": "dbj3e",
+          "title": "Evaluating the Precision of an Online Visual Acuity Self-Test Tool",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/DBJ3E"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "83dcs",
+      "name_sha256": "edff0e624868e06cc051fb01fbacf6f6450e157edbb755631aa3798163397837",
+      "extension": ".txt",
+      "role_hints": [],
+      "sha256_versions": [
+        "48ff496dc298e0680d4795ba81fed322bca58b9e035fe60389773c61211f5e34"
+      ],
+      "projects": [
+        {
+          "id": "vnm46",
+          "title": "P17944_Understanding Asphaltene Fraction Behavior through Combined Quartz Crystal Resonator Sensor, FT-ICR MS, GPC ICP HR-MS, and AFM Characterization. Part I: Extrography Fractionations",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/VNM46"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "43jke",
+      "name_sha256": "81c82292381db0d45274fe3c44ba7983a02b1cdc73df2d169fee2405d2b50efe",
+      "extension": ".py",
+      "role_hints": [
+        "script"
+      ],
+      "sha256_versions": [
+        "42ebb79b2be42c22dcc6583e5f66bc31394a00f177bc29231ac446922ff8017d"
+      ],
+      "projects": [
+        {
+          "id": "htr4j",
+          "title": "3 - Analysis scripts",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "wqdjx",
+      "name_sha256": "b2853c5e7e56e42355f5276317283b6dee6fa5f268829aec5a3dfc854a6b60e5",
+      "extension": "other",
+      "role_hints": [
+        "script"
+      ],
+      "sha256_versions": [
+        "0f040ca1fbc590060970af7d8693cc1afef144dfe40aea02e951e7ddea9dad10"
+      ],
+      "projects": [
+        {
+          "id": "gpzmj",
+          "title": "Code R",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "g4hqa",
+      "name_sha256": "b4526245271150232bc051a8162a16f1965292fd84cf2a27efe869ec3b8bcaea",
+      "extension": ".xlsx",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "63095dde3286e2cf2313d9bb50d3c7d18352fe15cbdb0c814cc39b954765589c"
+      ],
+      "projects": [
+        {
+          "id": "gz5uh",
+          "title": "Watercress springs survey datasets",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/GZ5UH"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "e8fds",
+      "name_sha256": "5eaf095b6efa16d782fbf88f8abbe8e50123d6047dc37eda51a97e3e751f0530",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "27b7019a5036a9eb4629161424e255fb3a6f1b88bc1a36e58ff9169eecbb8927"
+      ],
+      "projects": [
+        {
+          "id": "sudb8",
+          "title": "How do Observable Users Decompose D3 Code? A Qualitative Study",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "tx3af",
+      "name_sha256": "07b0c92e82d576a343149af70d167fd951d2bbe1e30f4eb427a070dc17fc0f64",
+      "extension": ".pdf",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "c28563fb2723f8685a593ddc1d858393a753a22ba9e9798d25ee151446143cff"
+      ],
+      "projects": [
+        {
+          "id": "n6kwj",
+          "title": "Day 2",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "qwv2y",
+      "name_sha256": "5568d7a7eb56111ba40e6e230c7be4346c89e782cf153895f71cd2f2f2ff0ae5",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "2dca898889f1c950fa6101ff10a9147072388763a699d445e859021da042108c"
+      ],
+      "projects": [
+        {
+          "id": "xndu4",
+          "title": "Religious Identity and Perceived Privilege",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "74nqr",
+      "name_sha256": "7d649b28797e2ad915ab3f8c8f4c880119c5c7674b1379edc2c39e783c228bc6",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "04b3a0f67caaca26a372c229d767a13436a90c19d51a674042574d2531879d37"
+      ],
+      "projects": [
+        {
+          "id": "kzjr3",
+          "title": "Methods and Measures",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "g7kcu",
+      "name_sha256": "2cbf8586583a2099eb66b3a8aa17313e7766750ed4ad9e251c0e293978f48840",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "9aa93c9077a74dce4bfcd7c43dcf324ce35cf4683caeaf53e539148dfe30b3b6"
+      ],
+      "projects": [
+        {
+          "id": "f9mjc",
+          "title": "Religious Identity and Perceived Privilege Study 2",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "2sw9f",
+      "name_sha256": "eac0e4fe738331b18a73044a234a6005677ce9b5de2748580109a701cb81214a",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "d598afcb4aefa14229def3ae515841e7b090d1ea000bdecec3826044e6cd27db"
+      ],
+      "projects": [
+        {
+          "id": "at37y",
+          "title": "Survey and Annotations",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "7g9tp",
+      "name_sha256": "e757d36f61b84d435911e0418d7d2d068b0d0e2181a501aa5e49f0f88e9a8bc9",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "cabb2c98b616def8a7d96e10a450d317ab50790300e36ce13c5c2212e9210230"
+      ],
+      "projects": [
+        {
+          "id": "5kaqz",
+          "title": "Usability testing of the 'PhysViz': a novel tendinopathy telerehabilitation intervention",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/5KAQZ"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "qs942",
+      "name_sha256": "d51536503e4d1c35d0651c2cea7636c49ce52b20b32615e14fed74db6817fd66",
+      "extension": ".xlsx",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "c730b36209d37393d14338181416df5d59919e65687e8257b1fe4c62e4468ca9"
+      ],
+      "projects": [
+        {
+          "id": "hc63e",
+          "title": "Social Identification &amp; Charitable Giving Meta-Analysis",
+          "author_surnames": [
+            "Chapman",
+            "Dixon",
+            "Hornsey",
+            "Spence"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "s94fc",
+      "name_sha256": "639f78426c2d7eb929142806513a23ede200c0ac74febf905bf8d6969ad6117a",
+      "extension": "other",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "59c17f7b90afbb0504c13871722096c8fadb51079b16e7100b7fae51bc1d7027"
+      ],
+      "projects": [
+        {
+          "id": "2whbp",
+          "title": "Temporal Discounting in Japan and Germany",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "pq29e",
+      "name_sha256": "639f78426c2d7eb929142806513a23ede200c0ac74febf905bf8d6969ad6117a",
+      "extension": "other",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "dddd8d49c51d211356f8707cc5c60115d90ccff9238cfa74641a6421cc61090d"
+      ],
+      "projects": [
+        {
+          "id": "pz4re",
+          "title": "Paradoxical effects of power on moral thinking: Why power both increases and decreases deontological and utilitarian moral decisions",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "v7hez",
+      "name_sha256": "639f78426c2d7eb929142806513a23ede200c0ac74febf905bf8d6969ad6117a",
+      "extension": "other",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "ad009e1a08c7d958b91cd765b0a5abc9e5ddfd488b3f35eda14ff92347c7e8f3"
+      ],
+      "projects": [
+        {
+          "id": "8867z",
+          "title": "You can leave your glasses on: Glasses can increase electoral success",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "bj3cx",
+      "name_sha256": "86f77edcade7286c6fb1f2666625140bde0b91b6a33356f2ae6b99fad7a06f3f",
+      "extension": "other",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "ff19874f35d23bab41489f1e46dbd5ece68ddebb0030abe4b3608f2be79e6ee8"
+      ],
+      "projects": [
+        {
+          "id": "jk3cx",
+          "title": "Abstract thinking increases support for affirmative action",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "px5jv",
+      "name_sha256": "86f77edcade7286c6fb1f2666625140bde0b91b6a33356f2ae6b99fad7a06f3f",
+      "extension": "other",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "ba7b45a15365784ac5f0dbddaeda90d95b43cef7455d0b7d2592bf06cdbd22e9"
+      ],
+      "projects": [
+        {
+          "id": "2e9aq",
+          "title": "Kant be compared: People high in social comparison orientation make fewer\u2014not more\u2014deontological decisions in sacrificial dilemmas",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "a2wdj",
+      "name_sha256": "639f78426c2d7eb929142806513a23ede200c0ac74febf905bf8d6969ad6117a",
+      "extension": "other",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "3199b1cba91562b00843f68bee0262228ea7d2cbd6a08f2174e65f0aa75a0ba1"
+      ],
+      "projects": [
+        {
+          "id": "fd6at",
+          "title": "More threatening and more diagnostic: How moral comparisons differ from social comparisons",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "bwvjc",
+      "name_sha256": "62dc9bb6feb37e85975ab16f4cce3d1d22992d9f30037c7ba12385b47da3b08f",
+      "extension": ".r",
+      "role_hints": [
+        "analysis"
+      ],
+      "sha256_versions": [
+        "a8e49ce5a0b8a849416e6201ee98998d03357e0396a7fe63830a530b0d6d039c"
+      ],
+      "projects": [
+        {
+          "id": "4xznc",
+          "title": "Unskilled, Underperforming, or Unaware? Testing Three Accounts of Individual Differences in Metacognitive Monitoring Sensitivity",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/4XZNC"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "identification"
+      ]
+    },
+    {
+      "id": "ea53m",
+      "name_sha256": "38aecb41b3e4b02aaf400728901abd3ab0d3f783c747c940715db1646114a02e",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "488f40f263db111b2e81bb5d1d43e28e03f0b538d0ac04ea3723313a3acbc124"
+      ],
+      "projects": [
+        {
+          "id": "sz56j",
+          "title": "videos",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "sa8k9",
+      "name_sha256": "38aecb41b3e4b02aaf400728901abd3ab0d3f783c747c940715db1646114a02e",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "488f40f263db111b2e81bb5d1d43e28e03f0b538d0ac04ea3723313a3acbc124"
+      ],
+      "projects": [
+        {
+          "id": "awg7f",
+          "title": "videos",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/AWG7F"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "fpkcw",
+      "name_sha256": "38aecb41b3e4b02aaf400728901abd3ab0d3f783c747c940715db1646114a02e",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "488f40f263db111b2e81bb5d1d43e28e03f0b538d0ac04ea3723313a3acbc124"
+      ],
+      "projects": [
+        {
+          "id": "9pzfc",
+          "title": "videos",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/9PZFC"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "p7ym6",
+      "name_sha256": "ddb004f347fed7e0eb4d3f19cf1cb76a6c8ce1a522b2c11a8a93176def60def7",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "f75bc7cb865014be141f1e3131439d52f209bbd0d11f270f8eb7f68cdabefe6a"
+      ],
+      "projects": [
+        {
+          "id": "fmcjp",
+          "title": "Morgan Dynamic Research Publications",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/FMCJP"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "rkeax",
+      "name_sha256": "2be39b9bab4a88b8fd5d8a816865904d570ced737e7dd8c074f551b1eb533243",
+      "extension": ".txt",
+      "role_hints": [
+        "data",
+        "raw"
+      ],
+      "sha256_versions": [
+        "e72bbaf71b9dd4e72aeaf45d7d3aa00f4f7706026ef71ab8bc86da3168addf08"
+      ],
+      "projects": [
+        {
+          "id": "ewp68",
+          "title": "Open code and data \u2014 June 2024",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [],
+          "ledger_string_matches": [
+            "ewp68"
+          ]
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "8kv9g",
+      "name_sha256": "bc37d034bad564583790a46f19d807abfe519c5671395fd494d8cce506c42947",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "4e8c4e68121232e71a38bb244784bcc3a9801097b1bc1f040cea559da9e074f3"
+      ],
+      "projects": [
+        {
+          "id": "cqkvu",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/CQKVU"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "u28n9",
+      "name_sha256": "a241946f207fcda13046888d45194a7eaf1ff48933a1441edad00525d18ac7ff",
+      "extension": ".txt",
+      "role_hints": [
+        "data",
+        "raw"
+      ],
+      "sha256_versions": [
+        "917da21e60c4cd474cc6415b54ba298e697ec266ef47a9737584e77389c41ba3"
+      ],
+      "projects": [
+        {
+          "id": "ewp68",
+          "title": "Open code and data \u2014 June 2024",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [],
+          "ledger_string_matches": [
+            "ewp68"
+          ]
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "w9rng",
+      "name_sha256": "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+      "extension": ".md",
+      "role_hints": [
+        "readme"
+      ],
+      "sha256_versions": [
+        "3e995e30e5f0f6c2507ebeeb42b136630e5c85812726c8e161ec979adc653de5"
+      ],
+      "projects": [
+        {
+          "id": "bzfdm",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/BZFDM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "8f9s7",
+      "name_sha256": "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+      "extension": ".md",
+      "role_hints": [
+        "readme"
+      ],
+      "sha256_versions": [
+        "3e995e30e5f0f6c2507ebeeb42b136630e5c85812726c8e161ec979adc653de5"
+      ],
+      "projects": [
+        {
+          "id": "89tgh",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/89TGH"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "9zesa",
+      "name_sha256": "a7ca388e15dca30e48cfaf27ecb3ac7c4b91742b529eb834c9671df47665bd1e",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "20e1294ef06bb735430080f51a76857dd53b869655b3284bf4819e8efa47fbeb"
+      ],
+      "projects": [
+        {
+          "id": "bzfdm",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/BZFDM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "bfe3w",
+      "name_sha256": "51e4f558fae534656963876761c95b83b6ef5da5103c4adef6768219ed76c2de",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "a1ee83a990fd6a003ea4604213c8f741ce11db7f26ebf91e518d265c12d2300c"
+      ],
+      "projects": [
+        {
+          "id": "89tgh",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/89TGH"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "udgvp",
+      "name_sha256": "dd2c0eb6ea5cfc6c4bd4eac30934e2d5746747af48fef6da689e85b752f39557",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "01fd986ab617a9736810216800e2d17e99c4dabb04e445edf632035f89680b65"
+      ],
+      "projects": [
+        {
+          "id": "89tgh",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/89TGH"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "sz927",
+      "name_sha256": "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+      "extension": ".md",
+      "role_hints": [
+        "readme"
+      ],
+      "sha256_versions": [
+        "b476c3f6ae9ef6a3737bfd8ee1c6e18a31130b480c1a2196af1afaf8b5628e04"
+      ],
+      "projects": [
+        {
+          "id": "bzfdm",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/BZFDM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "dy7hn",
+      "name_sha256": "979a4a52db5287c891eac28a141bfa97bf8b0732ed5afae848d90956ef80e78d",
+      "extension": ".json",
+      "role_hints": [],
+      "sha256_versions": [
+        "081337891d0f5748005d34049bf4dc8e08cab489fde8fac6c618ace9cca33dc2"
+      ],
+      "projects": [
+        {
+          "id": "bzfdm",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/BZFDM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "cyhr9",
+      "name_sha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+      "extension": ".json",
+      "role_hints": [],
+      "sha256_versions": [
+        "bd0b0b9fa4b5b4ffad702e5030715047111bd90e8b727b3ba6c47142af69796c"
+      ],
+      "projects": [
+        {
+          "id": "89tgh",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/89TGH"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "v5up2",
+      "name_sha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+      "extension": ".json",
+      "role_hints": [],
+      "sha256_versions": [
+        "13406c34e73884a73cb13e69f5ee73c85904837b9b340b43e4d27d023ef0efb6"
+      ],
+      "projects": [
+        {
+          "id": "bzfdm",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/BZFDM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "me5z9",
+      "name_sha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+      "extension": ".json",
+      "role_hints": [],
+      "sha256_versions": [
+        "bd0b0b9fa4b5b4ffad702e5030715047111bd90e8b727b3ba6c47142af69796c"
+      ],
+      "projects": [
+        {
+          "id": "bzfdm",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/BZFDM"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "jdgv5",
+      "name_sha256": "c9958284608cd67e1e2a6f0a69ea795e80315f008efaec4e12d3a0115a7a7d8b",
+      "extension": ".txt",
+      "role_hints": [
+        "data",
+        "raw",
+        "script"
+      ],
+      "sha256_versions": [
+        "50825893059ab153095e694b703748cfe9a85058748c7ec1859da2536c20dd01"
+      ],
+      "projects": [
+        {
+          "id": "ewp68",
+          "title": "Open code and data \u2014 June 2024",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [],
+          "ledger_string_matches": [
+            "ewp68"
+          ]
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "6qsc4",
+      "name_sha256": "a7ca388e15dca30e48cfaf27ecb3ac7c4b91742b529eb834c9671df47665bd1e",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "20e1294ef06bb735430080f51a76857dd53b869655b3284bf4819e8efa47fbeb"
+      ],
+      "projects": [
+        {
+          "id": "89tgh",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/89TGH"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "24wbc",
+      "name_sha256": "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+      "extension": ".md",
+      "role_hints": [
+        "readme"
+      ],
+      "sha256_versions": [
+        "3e995e30e5f0f6c2507ebeeb42b136630e5c85812726c8e161ec979adc653de5"
+      ],
+      "projects": [
+        {
+          "id": "cqkvu",
+          "title": "The glyph project: The distinctiveness of written characters \u2014 online crowdsourcing for a typology of letter shapes",
+          "author_surnames": [
+            "Allassonni\u00e8re-Tang",
+            "Kim",
+            "Miton",
+            "Morin"
+          ],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/CQKVU"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "glyph"
+      ]
+    },
+    {
+      "id": "fq6ud",
+      "name_sha256": "4556a33dc22eddcfa2be1b28ead638926cace10b5ca9b571997ce7f2234101be",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "4f99a336e35e70aaab3b8b4347cdbc2d7750a74e9a4a653bc4bf4ba62fa0ddfd"
+      ],
+      "projects": [
+        {
+          "id": "3ntx4",
+          "title": "Vision360",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/3NTX4"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "vthxs",
+      "name_sha256": "adf9eb9d9c22aaaf24a3da5bbff74f8fcb60db61f28626093545fb43c5b2629a",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "0bd6dddb935d196fbb4cf4a3422260f7e3f1dafa788546ad5f0439a2053536c5"
+      ],
+      "projects": [
+        {
+          "id": "cvgqr",
+          "title": "Feature distortion and memory updating: Experimental and modeling evidence",
+          "author_surnames": [
+            "Dillon",
+            "Keshev",
+            "Meltzer-Asscher",
+            "Saul"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "q5gz4",
+      "name_sha256": "7cd5aabb24a1d9e0ff8328b856fdc2cb91120123788d5af7aaec1541f4057d81",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "429a359fbe7f4bb9946abbc407105099683eb0cac954cf9edee727fb42af0fad"
+      ],
+      "projects": [
+        {
+          "id": "w6e9d",
+          "title": "Happiness and Sadness in Adolescents\u2019 Instagram Direct Messaging:  A Neural Topic Modelling Approach",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "bmkd3",
+      "name_sha256": "118dde59fda859a2e67136b8b4176feea0276cee36178ac8076b355a954b7f6c",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "98453ea4c4922f1ef5fdc1b276a9c943ab37d24e98bdaec16502ed7f68cc8960"
+      ],
+      "projects": [
+        {
+          "id": "u92hf",
+          "title": "Reproducibility Hackathon 2025: Do Large Language Models Write Like Humans?",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/U92HF"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "zefu5",
+      "name_sha256": "dd1123dfce5ab842881429b0018f10d8a6cd24a4391bf1b2c36e77494eda9a6e",
+      "extension": ".xlsx",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "dc0de74cecae4e6f0d511e52a82fb4fd82602a954b673d2f97519287059e95a1"
+      ],
+      "projects": [
+        {
+          "id": "469gw",
+          "title": "Representing Social Categories Based on Shared Cultural Knowledge in Adults",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/469GW"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "kjt2u",
+      "name_sha256": "d34463d0d06b057677d25640ed1b2657fc1d28918c1cf4668814174bea132d4b",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "5d1b3cdda2bdfa94f820143110eafd36e70506b5a32979188a2c1e5a758c75de"
+      ],
+      "projects": [
+        {
+          "id": "ewq7j",
+          "title": "Decoding Affective Information From Neuronal Populations in Human Hippocampus\u200b",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "ynxb3",
+      "name_sha256": "5337a6e076f5dd5e5f84fd62d369d8e4883206ff676face05f0e4a9ea42468d8",
+      "extension": "other",
+      "role_hints": [],
+      "sha256_versions": [
+        "5c35af1d1f6a5dcaa565ef36aa63844b423da98d4878dd6029314fc66373b3f9"
+      ],
+      "projects": [
+        {
+          "id": "dzgb6",
+          "title": "Notes on process",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "3vfhj",
+      "name_sha256": "482fedbae9b4b917a5bd33a5f347ef2d0cb5b2fcda3c317ebd876f37a9fec5fa",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "8e952610f74a508c2dd80e4e6f36873a53cb153e0400b33793f528f47e52afba"
+      ],
+      "projects": [
+        {
+          "id": "zgtq5",
+          "title": "Supplemental materials for preprint: BODILY CONFUSION: LOWER DIFFERENTIATION OF EMOTIONAL AND PHYSIOLOGICAL STATES IN STUDENT ALCOHOL USERS",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/ZGTQ5"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "bt86q",
+      "name_sha256": "e8e596ce38cd4ec89b57ad96e14aee96269b11aef2fa86ae0910d2e5385b2db1",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "c6111238a9ec0a3231cc4174469d3f0cdd93ea172da0b9544f57fffe2f8e0a1e"
+      ],
+      "projects": [
+        {
+          "id": "q9yv6",
+          "title": "Digit-AI Meta-analysis",
+          "author_surnames": [
+            "El-nemr"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "6a38g",
+      "name_sha256": "414f1a26ffb458feacbad25d00ac0bd6b3caae6e61e62fd8f6dafdc60c03bd97",
+      "extension": ".xlsx",
+      "role_hints": [
+        "data",
+        "script"
+      ],
+      "sha256_versions": [
+        "7a32e5ca3d064a04cd85db00db7391f753dfbfe9c965427e3da54c7f32b27c9b"
+      ],
+      "projects": [
+        {
+          "id": "3w8db",
+          "title": "Beyond Sentiment: An algorithmic strategy for identifying evaluations within large text corpora",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "p9fuw",
+      "name_sha256": "7f8d60bd4b7a8ffe026214fc1461456fb64f6c7cb84eeefc82f5412144130ffb",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "6d8321039d3bd4c35de48941f3339c63a4dd97bf48845662cce3e5a9c6c099bc"
+      ],
+      "projects": [
+        {
+          "id": "qp684",
+          "title": "Figures",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": [
+            "Figures"
+          ]
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "z3u4e",
+      "name_sha256": "ab8271dcdf89436ba9107a4ff7e1172bf5a39f63ff3b2c315f9ca947b42ac4d4",
+      "extension": ".pdf",
+      "role_hints": [],
+      "sha256_versions": [
+        "a87926ccad64988fb033b883879b030ad31f7a5bfb09e123491b5c747abc5cf2"
+      ],
+      "projects": [
+        {
+          "id": "w6qet",
+          "title": "Machine Learning Code and Notes",
+          "author_surnames": [
+            "Howie",
+            "Youngstrom"
+          ],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "yjdw2",
+      "name_sha256": "6d1a42847684a7398e8cc058377afbcfe9b0802e53d76110058a518092929b4f",
+      "extension": ".xlsx",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "7225c07696d46f8a0583bee33c8e8ef8011c84e1c2f6d93afa5141ceca7a9a71"
+      ],
+      "projects": [
+        {
+          "id": "57nfe",
+          "title": "The effects of face coverings, own ethnicity biases, and attitudes on emotion recognition.",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "pk4yq",
+      "name_sha256": "3f62c25fd69eb163b1ddff389848a7982542c91242ca991ed352fe51b1b1522b",
+      "extension": ".png",
+      "role_hints": [],
+      "sha256_versions": [
+        "f911bbd0d8a13c4cea6463ad942468fb497e133d2ac6b49d99c55bc76d52f3c3"
+      ],
+      "projects": [
+        {
+          "id": "fc3u5",
+          "title": "Load data and inspection, Spindle detection",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/FC3U5"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "aef8d",
+      "name_sha256": "2efbe994cc1b492c21af81570f316c51141f8811aa73afda1ed5db1c09e0a0e2",
+      "extension": ".zip",
+      "role_hints": [],
+      "sha256_versions": [
+        "09063c7113662b0aa68f346156130be3852a1ab166b7ac8b9076e4c6b0e95838"
+      ],
+      "projects": [
+        {
+          "id": "6hfpz",
+          "title": "GoldenCheetah OpenData Project",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/6HFPZ"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "ujeyd",
+      "name_sha256": "b5c552901923bfa96e6795d906059fc4df61c3602c49985134c7b347b6776711",
+      "extension": ".png",
+      "role_hints": [],
+      "sha256_versions": [
+        "5fea5b9a6f77e00a591c3d0d4a8347d798c6df4e2796d693b2dbd4cbe18d4bbc"
+      ],
+      "projects": [
+        {
+          "id": "fc3u5",
+          "title": "Load data and inspection, Spindle detection",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/FC3U5"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "73asu",
+      "name_sha256": "9b9424e3a2a9e7ff197c2b1ad465a3a5abc5914fe244428d6ff66ae61a1c2762",
+      "extension": ".r",
+      "role_hints": [
+        "data"
+      ],
+      "sha256_versions": [
+        "6a9605a06b40d49659a5656e11232cdfe8def48a1ef6f5d9806007ab82136dba"
+      ],
+      "projects": [
+        {
+          "id": "a8de7",
+          "title": "The Time Course of Emotion Recognition in Speech and Music",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "8pxa5",
+      "name_sha256": "2564665aaf9596224cea989266cf80b9ee4d519a63eeb247ab14e775efc77233",
+      "extension": ".sav",
+      "role_hints": [
+        "data",
+        "response"
+      ],
+      "sha256_versions": [
+        "2ae96b27cd3038bd9c885b9ba3c934865ae85f377f4bb87d7cbe91bebb446327"
+      ],
+      "projects": [
+        {
+          "id": "57nfe",
+          "title": "The effects of face coverings, own ethnicity biases, and attitudes on emotion recognition.",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "u793d",
+      "name_sha256": "58895c6925018c9845ec4ed82b3478514529d1dc9032d3f5d35131306f151bba",
+      "extension": ".csv",
+      "role_hints": [],
+      "sha256_versions": [
+        "fcc37d121415f2a2b3c051e00d7b88ae73be743927f8de8d26ee23398c9e897a"
+      ],
+      "projects": [
+        {
+          "id": "mq6r7",
+          "title": "Characterizing the Response Space of Questions",
+          "author_surnames": [],
+          "dois": [
+            "https://doi.org/10.17605/OSF.IO/MQ6R7"
+          ],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    },
+    {
+      "id": "zfsth",
+      "name_sha256": "d8f1ff20a277155328839957f81977536fd55f517059b64ff5c94760a2c331b1",
+      "extension": "other",
+      "role_hints": [
+        "materials"
+      ],
+      "sha256_versions": [
+        "d74a68d996ac77d26ad12f506333bd4f6272600782a71eec2b36d20bf3139519"
+      ],
+      "projects": [
+        {
+          "id": "yk8ax",
+          "title": "Demographic Inference in the Digital Age: Using Neural Networks to Assess Gender and Ethnicity at Scale",
+          "author_surnames": [],
+          "dois": [],
+          "ledger_string_matches": []
+        }
+      ],
+      "file_id_ledger_matches": [],
+      "queries": [
+        "choice"
+      ]
+    }
+  ],
+  "unique_files": 120,
+  "unique_project_ids": 92,
+  "control_positive": true,
+  "status": "TROVE_FILE_INDEX_METADATA_ONLY",
+  "ledger_sha256": {
+    "history/DATA.md": "e61a61be1d4eba47490df96b57ca09a1727828fa1517d2417d8f9bafe0b3fd0e",
+    "history/DATA-ARCHIVE-20261213-PRESCORE.md": "6efcc16c63b098b8eac5fb4d1864284521c357b9bd21e118657920431f12098e"
+  },
+  "participant_payloads_downloaded": false,
+  "human_outcome_values_interpreted": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false
+}
