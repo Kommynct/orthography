@@ -1,0 +1,218 @@
+"""Outcome-blind Garrett split, mapping and noise-competition probability basis."""
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from scipy.special import ndtri
+from scipy.stats import qmc
+from garrett_design import manifest,project
+from numeral_conjunction_schema import acquire,require
+from numeral_conjunction_linkage import digest
+
+ROOT=Path(__file__).parent
+PRIOR=ROOT/"results/garrett-design/garrett-design-20261212-02"
+BLOB="f73f97ad3ed904522c2cac4d3519d1265cb2066e"
+DESIGN_SHA="b8ba4fdfae56e69d1a6da21ee9b9531fcd2f15a6a91c8a010a3e8987c907e451"
+GEOM_SHA="53a5bfa43211697139196a79598963a23cb64f1ec7a618e5d1428fd57568616c"
+MODEL_SHA="876815992bb841ebd5f64694baa05e8cd16d6f1fc67f41a3e012502849214505"
+FAMILIES=("arabic","dots","chinese","thai")
+GRID=np.r_[0.,np.geomspace(1e-6,10.,113)]
+SEED=20261213
+POINTS=2**15
+ALPHA=.5
+# Source label only (never participant IDs). No inferred mappings from numeric codes.
+ALIAS={
+ "arabic":"arabic","arabicnumerals":"arabic","arabicnumbers":"arabic",
+ "english":"arabic","englishnumerals":"arabic","englishnumbers":"arabic","eng":"arabic","en":"arabic",
+ "western":"arabic","westernnumerals":"arabic","arabicnumeral":"arabic","arabicnumber":"arabic","ara":"arabic",
+ "chinese":"chinese","chinesenumerals":"chinese","chinesenumbers":"chinese","chinesenumeral":"chinese","chinesenumber":"chinese","chi":"chinese","chn":"chinese","cn":"chinese",
+ "mandarin":"chinese","thai":"thai","thainumerals":"thai","thainumbers":"thai","thainumeral":"thai","thainumber":"thai","tha":"thai",
+ "dot":"dots","dots":"dots","dotpatterns":"dots","dotnumerals":"dots","dotnumbers":"dots","dotpattern":"dots",
+ "number":"arabic","numeral":"arabic","numbers":"arabic","numerals":"arabic",
+}
+SAFE_LABEL=re.compile(r"[A-Za-z][A-Za-z0-9 _()-]{0,40}\Z")
+# Pure source semantics: exact design columns fixed by preceding run.
+C={"file":0,"reader":1,"row":2,"cohort":3,"family":4,"session":5,"block":6,"trial":7,
+   "target":8,"contrast":9,"level":10,"duration":11,"mask":12,"max_response":13,
+   "noise_mu":23,"noise_sigma":24}
+
+def load_prior():
+    raw=(PRIOR/"source.json").read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==BLOB,"source blob")
+    j=json.loads(raw)
+    require(j["status"]=="GARRETT_DESIGN_AND_GEOMETRY_ONLY" and not j["human_outcome_values_read"] and not j["protected_outcomes_read"] and
+            not j["source_errors"] and j["reader_groups"]==88 and len(j["files"])==88 and
+            j["programs"]["7zgtb"]["family_order"]==list(FAMILIES) and j["dot_array_exact_mask_matches"]==[0,8,0,0],
+            "prior design")
+    require(digest((ROOT/"geometry_observer.py").read_bytes())==MODEL_SHA,"observer pin")
+    arrays=[]
+    for name,sha in (("design.npz",DESIGN_SHA),("geometry-prescore.npz",GEOM_SHA)):
+        raw=(PRIOR/name).read_bytes()
+        require(digest(raw)==sha,"NPZ hash")
+        with np.load(io.BytesIO(raw),allow_pickle=False) as archive:
+            arrays.append({k:archive[k] for k in archive.files})
+    x=arrays[0]["design"]; op=arrays[1]["optical"]; d2=arrays[1]["squared_pixel"]
+    require(x.shape==(114804,25) and op.shape==d2.shape==(5,9,9) and np.isfinite(x).all() and np.isfinite(op).all() and np.isfinite(d2).all(),"archive shape")
+    require(np.count_nonzero(x[:,C["block"]]!=0)==102924,"nonpractice count")
+    return j,x,op,d2
+
+def label_info(raw,header):
+    rows=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
+    require(next(rows)==header,"header order")
+    family_i=header.index("LanuageNumber"); label_i=header.index("LanuageTested")
+    result={}
+    for row in rows:
+        require(len(row)==26,"row width")
+        code=int(row[family_i])
+        name=row[label_i].strip()
+        require(SAFE_LABEL.fullmatch(name) is not None,"nonstandard family label")
+        name=re.sub(r"[\s_-]+","",name.lower())
+        result.setdefault(code,set()).add(name)
+    return {k:sorted(v) for k,v in sorted(result.items())}
+
+def mapping_from_labels(label_sets):
+    result={}
+    for code,ls in label_sets.items():
+        mapped={ALIAS.get(v,"unknown") for v in ls}
+        require(len(mapped)==1 and "unknown" not in mapped,"family label unresolved")
+        result[int(code)]=mapped.pop()
+    require(set(result)=={0,1,2,3} and set(result.values())==set(FAMILIES),"family mapping not bijective")
+    return result
+
+def mapping_check(j,x,root,header):
+    # Deterministic first file per cohort, both already exact-pinned.
+    selected=[]
+    for cohort in (1,2):
+        idx=int(np.min(x[x[:,C["cohort"]]==cohort,C["file"]]))
+        selected.append(idx)
+    report=[]; combined={}
+    for idx in selected:
+        f=j["files"][idx]; ident=f["id"]
+        raw=acquire(f"https://osf.io/download/{ident}/",root/ident,f["size"],sha256=f["sha256"])
+        a,_,_,_,_=project(raw,header)
+        expected=x[x[:,C["file"]]==idx,2:]
+        require(np.array_equal(a,expected),"sample design parity")
+        info=label_info(raw,header)
+        for k,v in info.items():combined.setdefault(k,set()).update(v)
+        report.append({"file_index":idx,"id":ident,"labels":info,"design_parity":True})
+    return report,{k:sorted(v) for k,v in sorted(combined.items())}
+
+def split(x,mapping):
+    n=len(x)
+    reader=x[:,C["reader"]].astype(int); cohort=x[:,C["cohort"]].astype(int); code=x[:,C["family"]].astype(int)
+    target=x[:,C["target"]].astype(int)-1
+    family=np.array([FAMILIES.index(mapping[int(k)]) for k in code],dtype=np.int8)
+    require(np.array_equal(x[:,C["target"]],target+1) and np.all((target>=0)&(target<9)),"target identity")
+    require(set(cohort)=={1,2},"cohorts")
+    held=[]
+    for c in (1,2):
+        groups=np.unique(reader[cohort==c]).tolist()
+        require(len(groups)>=12 and not any(np.any(cohort[reader==g]!=c) for g in groups),"reader cohort")
+        ordered=sorted(groups,key=lambda g:hashlib.sha256(f"garrett-v1|{c}|{g}".encode()).digest())
+        held.extend(ordered[:len(ordered)//3])
+    h=np.isin(reader,held)
+    nonpractice=x[:,C["block"]]>0
+    s=np.zeros(n,dtype=np.uint8)
+    # 1 train: Arabic/Chinese, development readers only.
+    s[nonpractice&~h&np.isin(family,[0,2])]=1
+    # 2 secondary: familiar-family transfer to held readers (not used in calibration).
+    s[nonpractice&h&np.isin(family,[0,2])]=2
+    # 3 primary: Thai family AND reader held out.
+    s[nonpractice&h&(family==3)]=3
+    # 4 secondary: Thai family transfer to development readers; never fit.
+    s[nonpractice&~h&(family==3)]=4
+    familiar=((family==0)|((family==2)&(cohort==2))).astype(np.uint8)
+    active=s>0
+    sig=x[:,C["noise_sigma"]]
+    contrast=x[:,C["contrast"]]
+    require(np.all(sig[active]>0) and np.all(contrast[active]>=0),"invalid contrast/noise")
+    snr=np.divide(contrast,sig,out=np.zeros(n,dtype=float),where=sig>0)
+    require(np.isfinite(snr[active]).all(),"finite SNR")
+    require(set(reader[s==1]).isdisjoint(reader[s==3]) and set(family[s==1]).isdisjoint(family[s==3]),"crossed split")
+    require(all(np.any(s==k) for k in (1,2,3,4)),"nonempty split")
+    counts=[]
+    for k in range(1,5):
+        m=s==k
+        counts.append({"split":k,"trials":int(m.sum()),"readers":len(np.unique(reader[m])),
+                       "families":[FAMILIES[i] for i in sorted(set(family[m]))],
+                       "cohort_counts":{str(c):int((m&(cohort==c)).sum()) for c in (1,2)},
+                       "snr_range":[float(snr[m].min()),float(snr[m].max())],
+                       "contrast_range":[float(contrast[m].min()),float(contrast[m].max())],
+                       "noise_sigma_range":[float(sig[m].min()),float(sig[m].max())],
+                       "display_durations":np.unique(x[m,C["duration"]]).tolist(),
+                       "target_counts":np.bincount(target[m],minlength=9).tolist()})
+    return {"split":s,"family":family,"target":target.astype(np.int8),"familiar":familiar,"snr":snr},sorted(held),counts
+
+def gram(d):
+    require(d.shape==(9,9) and np.isfinite(d).all() and np.all(d>=0) and np.allclose(d,d.T) and np.allclose(np.diag(d),0),"distance matrix")
+    h=np.eye(9)-np.ones((9,9))/9
+    g=-.5*h@d@h
+    v,u=np.linalg.eigh(g)
+    require(v.min()>=-1e-8*max(v.max(),1.),"non-Euclidean squared distances")
+    return g,(u*np.sqrt(np.maximum(v,0)))@u.T
+
+def competition(d,normal,grid=GRID):
+    """Uncalibrated response basis P(choice|target,h), h=effective contrast/(2 noise).
+    Equal mean offsets; only off-diagonal score covariance differs across ablation.
+    """
+    g,L=gram(d)
+    noise=[normal@L,normal*np.sqrt(np.maximum(np.diag(g),0))]
+    result=np.empty((2,len(grid),9,9),dtype=np.float64)
+    for model,z in enumerate(noise):
+        for gi,h in enumerate(grid):
+            for t in range(9):
+                winners=np.argmax(z-h*d[t],axis=1)
+                counts=np.bincount(winners,minlength=9)
+                result[model,gi,t]=(counts+ALPHA)/(len(z)+9*ALPHA)
+    return result
+
+def main(dest):
+    dest=Path(dest)
+    report={"status":"GARRETT_PRESCORE_PARTIAL","human_outcome_values_read":False,
+            "protected_outcomes_read":False,"independent_qualified":False,
+            "prior_design_blob":BLOB,"errors":[]}
+    try:
+        j,x,op,d2=load_prior()
+        _,_,header=manifest()
+        report["dot_disposition"]={"primary_excluded":True,"mismatch_identity":1,
+            "main_foreground":j["geometry"]["fbrkm"]["cells"][1][0]["foreground_pixels"],
+            "separate_foreground":j["geometry"]["qbemf"]["cells"][0][0]["foreground_pixels"],
+            "exact_matches":8,"reason":"author arrays differ; no outcome-based geometry selection"}
+        with tempfile.TemporaryDirectory() as t:
+            samples,labels=mapping_check(j,x,Path(t),header)
+        report["mapping_samples"]=samples
+        report["source_label_sets"]=labels
+        mapping=mapping_from_labels(labels)
+        report["family_mapping"]=mapping
+        arrays,held,counts=split(x,mapping)
+        report["held_reader_groups"]=held
+        report["splits"]=counts
+        report["ignored_practice_or_dots"]=int((arrays["split"]==0).sum())
+        # Frozen low-discrepancy normal draws, same points across both models and all families.
+        u=qmc.Sobol(d=9,scramble=True,seed=SEED).random_base2(m=15)
+        normal=ndtri(np.clip(u,1e-12,1.-1e-12))
+        require(normal.shape==(POINTS,9) and np.isfinite(normal).all(),"normal basis")
+        tables=np.stack([competition(d2[i],normal) for i in (0,2,3)])
+        require(np.isfinite(tables).all() and np.all(tables>0) and np.allclose(tables.sum(axis=-1),1),"choice basis")
+        dest.mkdir(parents=True,exist_ok=True)
+        out=dest/"prescore.npz"
+        np.savez_compressed(out,**arrays,optical=op[[0,2,3]],squared_pixel=d2[[0,2,3]],grid=GRID,
+                            competition=tables,geometry_rows=np.array([0,2,3],dtype=np.int8))
+        report["prescore"]={"sha256":digest(out.read_bytes()),"table_shape":list(tables.shape),
+                            "model_order":["correlated_gaussian","diagonal_gaussian"],
+                            "family_order":["arabic","chinese","thai"],"grid_count":len(GRID),
+                            "points":POINTS,"seed":SEED,"pseudocount":ALPHA,
+                            "design_sha256":DESIGN_SHA,"geometry_sha256":GEOM_SHA,
+                            "split_hash":digest(arrays["split"].tobytes())}
+        report["status"]="GARRETT_FROZEN_PRESCORE_ONLY"
+    except Exception as e:
+        report["errors"].append({"exception":type(e).__name__,"check":str(e) if isinstance(e,ValueError) and str(e) in {"family label unresolved","family mapping not bijective","nonstandard family label","invalid contrast/noise","sample design parity","crossed split","non-Euclidean squared distances","source blob","prior design","archive shape","NPZ hash","observer pin","nonempty split","reader cohort"} else None})
+    (dest/"source.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+
+if __name__=="__main__":main(sys.argv[1])
