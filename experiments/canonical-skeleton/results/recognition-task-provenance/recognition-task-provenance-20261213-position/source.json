@@ -1,0 +1,306 @@
+{
+  "status": "FAMILIAR_POSITION_AND_ROLE_ONLY",
+  "prior_design_blob": "b87669d5631f10e17ba547f11fe2480252252423",
+  "tables": [
+    {
+      "id": "fsdcp",
+      "sha256": "bf8d3def76f07a1947df991fd67fa6610fe10729c70942e51fa14441bbc7031e",
+      "outcome_columns_indexed": 0,
+      "counts": {
+        "rows": 13102,
+        "complete_design_rows": 13100,
+        "unclassified_design_rows": 2
+      },
+      "position_counts": {
+        "1": 2620,
+        "2": 2620,
+        "4": 2620,
+        "3": 2620,
+        "5": 2620,
+        "unclassified": 2
+      },
+      "target_counts": {
+        "B": 1310,
+        "R": 1310,
+        "P": 1310,
+        "H": 1310,
+        "M": 1310,
+        "L": 1310,
+        "S": 1310,
+        "F": 1310,
+        "D": 1310,
+        "T": 1310,
+        "unclassified": 2
+      },
+      "distinct_reader_codes": 264,
+      "distinct_reader_trial_keys": 6550,
+      "position_binding_hypotheses": {
+        "position_base_0": {
+          "available": 10480,
+          "matches": 0
+        },
+        "position_base_1": {
+          "available": 13100,
+          "matches": 13100
+        }
+      },
+      "matching_complete_rows": {
+        "1": 13100
+      },
+      "interpretation": "Design parity only; no response-key meaning or task exclusions inferred."
+    },
+    {
+      "id": "v94zf",
+      "sha256": "2dadf232d5f619814de559dc69834fccb82c9d780563a449b500edb7c7a4d85e",
+      "outcome_columns_indexed": 0,
+      "counts": {
+        "rows": 5940,
+        "classifiable_letter": 5940,
+        "classifiable_target_word": 5940
+      },
+      "target_letter_counts": {
+        "P": 198,
+        "O": 616,
+        "T": 308,
+        "R": 264,
+        "A": 550,
+        "B": 176,
+        "C": 374,
+        "N": 220,
+        "D": 176,
+        "S": 440,
+        "L": 330,
+        "F": 176,
+        "G": 154,
+        "I": 528,
+        "M": 132,
+        "V": 110,
+        "Q": 44,
+        "E": 462,
+        "U": 484,
+        "Z": 66,
+        "X": 110,
+        "Y": 22
+      },
+      "word_position_counts": {
+        "3": 1980,
+        "2": 1980,
+        "1": 1980
+      },
+      "letter_position_counts": {
+        "1": 1980,
+        "2": 1980,
+        "3": 1980
+      },
+      "distinct_reader_codes": 22,
+      "distinct_reader_trial_target_keys": 5940,
+      "binding_hypotheses": {
+        "W_word_base_0": {
+          "available": 3960,
+          "matches": 0
+        },
+        "W_word_base_0_letter_base_0": {
+          "available": 2640,
+          "matches": 105
+        },
+        "W_word_base_0_letter_base_1": {
+          "available": 3960,
+          "matches": 364
+        },
+        "W_word_base_1": {
+          "available": 5940,
+          "matches": 5940
+        },
+        "W_word_base_1_letter_base_0": {
+          "available": 3960,
+          "matches": 22
+        },
+        "W_word_base_1_letter_base_1": {
+          "available": 5940,
+          "matches": 5940
+        },
+        "WS_word_base_0": {
+          "available": 3960,
+          "matches": 0
+        },
+        "WS_word_base_0_letter_base_0": {
+          "available": 2640,
+          "matches": 89
+        },
+        "WS_word_base_0_letter_base_1": {
+          "available": 3960,
+          "matches": 110
+        },
+        "WS_word_base_1": {
+          "available": 5940,
+          "matches": 0
+        },
+        "WS_word_base_1_letter_base_0": {
+          "available": 3960,
+          "matches": 233
+        },
+        "WS_word_base_1_letter_base_1": {
+          "available": 5940,
+          "matches": 5940
+        },
+        "target_word_letter_base_0": {
+          "available": 3960,
+          "matches": 22
+        },
+        "target_word_letter_base_1": {
+          "available": 5940,
+          "matches": 5940
+        }
+      },
+      "condition_binding": {
+        "fcaec72b4301d5a03bbc9a4f150967393543fee37aadacbc4f78a7008f94b89c": {
+          "rows": 2160,
+          "binding": {
+            "W_word_base_0_letter_base_0": {
+              "available": 960,
+              "matches": 56
+            },
+            "W_word_base_0_letter_base_1": {
+              "available": 1440,
+              "matches": 112
+            },
+            "W_word_base_1_letter_base_0": {
+              "available": 1440,
+              "matches": 8
+            },
+            "W_word_base_1_letter_base_1": {
+              "available": 2160,
+              "matches": 2160
+            },
+            "WS_word_base_0_letter_base_0": {
+              "available": 960,
+              "matches": 40
+            },
+            "WS_word_base_0_letter_base_1": {
+              "available": 1440,
+              "matches": 40
+            },
+            "WS_word_base_1_letter_base_0": {
+              "available": 1440,
+              "matches": 72
+            },
+            "WS_word_base_1_letter_base_1": {
+              "available": 2160,
+              "matches": 2160
+            }
+          }
+        },
+        "73211454062502225e5ab1c71b26cca9ff103581791d26789a679c24e514dbbf": {
+          "rows": 1890,
+          "binding": {
+            "W_word_base_0_letter_base_0": {
+              "available": 840,
+              "matches": 42
+            },
+            "W_word_base_0_letter_base_1": {
+              "available": 1260,
+              "matches": 119
+            },
+            "W_word_base_1_letter_base_0": {
+              "available": 1260,
+              "matches": 7
+            },
+            "W_word_base_1_letter_base_1": {
+              "available": 1890,
+              "matches": 1890
+            },
+            "WS_word_base_0_letter_base_0": {
+              "available": 840,
+              "matches": 14
+            },
+            "WS_word_base_0_letter_base_1": {
+              "available": 1260,
+              "matches": 35
+            },
+            "WS_word_base_1_letter_base_0": {
+              "available": 1260,
+              "matches": 49
+            },
+            "WS_word_base_1_letter_base_1": {
+              "available": 1890,
+              "matches": 1890
+            }
+          }
+        },
+        "6874161d1bb3d417935482d92465648ab0988a0b4abfda6e2e835bb1a0cef07c": {
+          "rows": 1890,
+          "binding": {
+            "W_word_base_0_letter_base_0": {
+              "available": 840,
+              "matches": 7
+            },
+            "W_word_base_0_letter_base_1": {
+              "available": 1260,
+              "matches": 133
+            },
+            "W_word_base_1_letter_base_0": {
+              "available": 1260,
+              "matches": 7
+            },
+            "W_word_base_1_letter_base_1": {
+              "available": 1890,
+              "matches": 1890
+            },
+            "WS_word_base_0_letter_base_0": {
+              "available": 840,
+              "matches": 35
+            },
+            "WS_word_base_0_letter_base_1": {
+              "available": 1260,
+              "matches": 35
+            },
+            "WS_word_base_1_letter_base_0": {
+              "available": 1260,
+              "matches": 112
+            },
+            "WS_word_base_1_letter_base_1": {
+              "available": 1890,
+              "matches": 1890
+            }
+          }
+        }
+      },
+      "interpretation": "Compare all literal design hypotheses, do not select presented context or assign condition meanings without source methods."
+    }
+  ],
+  "errors": [],
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "wiens": {
+    "doi": "10.17045/sthlmuni.26879077.v1",
+    "files": [
+      {
+        "id": 61809187,
+        "filename": "CompleteResults.zip",
+        "size": 11246344
+      },
+      {
+        "id": 61809217,
+        "filename": "Experiment_1.zip",
+        "size": 5235818560
+      },
+      {
+        "id": 61809229,
+        "filename": "Experiment_2.zip",
+        "size": 6692919697
+      }
+    ],
+    "large_archive_downloads": 0,
+    "small_archive_downloaded": false,
+    "schema_probe": {
+      "status": "ROLE_UNRESOLVED_NO_DOWNLOAD"
+    },
+    "small_archive_role": {
+      "filename": "CompleteResults.zip",
+      "explicit_filename_role": false,
+      "filename_linked_description_clauses": [],
+      "role_certified": false
+    }
+  }
+}
