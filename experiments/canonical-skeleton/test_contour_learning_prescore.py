@@ -1,9 +1,12 @@
 import copy
 import json
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 import numpy as np
 from contour_dat_design import phase_summary, similarity_signals
-from contour_learning_prescore import local_cosine, sequential_weights, score_condition, verify_frozen_design
+from contour_learning_prescore import local_cosine, sequential_weights, score_condition, verify_frozen_design, verify_design_archive, asset_error, sha
 
 
 class ContourPrescoreTest(unittest.TestCase):
@@ -83,3 +86,28 @@ class ContourPrescoreTest(unittest.TestCase):
         changed["phase_diagnostics"][0]["study_block_diagnostics"][0]["category_run_lengths_histogram"]["1"] = 72
         with self.assertRaisesRegex(ValueError, "invalid live histogram key"):
             verify_frozen_design(changed, expected, 0)
+
+    def test_asset_failure_reports_specific_source_without_raw_stderr(self):
+        a = {"path": "LowSimilarity/d/d02.gif", "public_file_id": "s27mc"}
+        e = subprocess.CalledProcessError(22, ["curl"], stderr=b"curl: (22) The requested URL returned error: 503\nsecret")
+        self.assertEqual(asset_error(a,e), {"path":a["path"],"public_file_id":"s27mc",
+                                           "exception":"CalledProcessError","curl_exit_code":22,"http_status":503})
+        self.assertEqual(asset_error(a, subprocess.CalledProcessError(28,["curl"]))["curl_exit_code"],28)
+        self.assertEqual(asset_error(a,ValueError("source hash/size"))["check"],"source hash/size")
+
+    def test_reused_design_archive_exact_integrity(self):
+        rows=np.zeros((50400,10),dtype="<i4")
+        rows[:7200,6]=1
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"design.npz"
+            np.savez_compressed(path,records=rows)
+            stage={"file":"design.npz","sha256":sha(path.read_bytes()),"arrays":{
+                "records":{"shape":[50400,10],"dtype":"<i4","sha256":sha(rows.tobytes())}}}
+            np.testing.assert_array_equal(verify_design_archive(path,stage),rows)
+            changed=copy.deepcopy(stage)
+            changed["arrays"]["records"]["sha256"]="invalid"
+            with self.assertRaisesRegex(ValueError,"design array integrity"):
+                verify_design_archive(path,changed)
+            path.write_bytes(path.read_bytes()+b"x")
+            with self.assertRaisesRegex(ValueError,"design archive hash"):
+                verify_design_archive(path,stage)
