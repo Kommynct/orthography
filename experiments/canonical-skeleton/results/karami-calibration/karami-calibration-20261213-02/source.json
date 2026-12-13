@@ -1,0 +1,179 @@
+{
+  "status": "KARAMI_DEVELOPMENT_FIT_HELD_PREDICTIONS_FROZEN",
+  "stage": "complete",
+  "errors": [],
+  "human_outcome_values_read": true,
+  "held_outcomes_read": false,
+  "transfer_outcomes_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "exposed_experiments": [
+    1,
+    2
+  ],
+  "selected_development_opportunities": 74700,
+  "design_blob": "948b4b2d02349d622c7ec9fddeb8cd0c1f95517a",
+  "design_sha256": "a145472c3d07e5f6a068d638bf61c0b7c699ac64981cadc3f36989f55434bd57",
+  "scenarios": [
+    "conservative",
+    "through_day4",
+    "all_scheduled"
+  ],
+  "models": [
+    "independent",
+    "mixed"
+  ],
+  "columns": [
+    "experiment",
+    "source_row",
+    "reader",
+    "phase",
+    "day",
+    "stimulus",
+    "orientation_level",
+    "color_level",
+    "held_reader",
+    "prior_training",
+    "block"
+  ],
+  "choice_order": "color MSB, orientation LSB; codes 0,1,2,3",
+  "response_audit_blob": "e59daca0df02e21704b91ed2b988cffd8c5d20e6",
+  "accuracy_check": "binary target-response equality; original selected identity unchanged",
+  "source_zip_sha256": "f52ce139bdade092ae67fe69d34994580d5f2aa0f3044c954201d862ccd3940e",
+  "source_design_linkage_verified": true,
+  "development": [
+    {
+      "experiment": 1,
+      "opportunities": 39816,
+      "valid": 39816,
+      "omissions": 0
+    },
+    {
+      "experiment": 2,
+      "opportunities": 34884,
+      "valid": 34884,
+      "omissions": 0
+    }
+  ],
+  "fits": {
+    "independent": {
+      "success": true,
+      "status": 0,
+      "iterations": 111,
+      "objective": 0.9428642457823639,
+      "initial_objective": 1.3862943611198904,
+      "projected_gradient_inf": 3.323805148197634e-07,
+      "nll": 0.9426970040138203,
+      "bound_parameters": 0,
+      "theta": [
+        0.24998565205735718,
+        0.06221293851489679,
+        -0.048172978013746856,
+        0.3202948305028482,
+        0.10683614314185841,
+        0.14577115629512263,
+        -0.07758103788703123,
+        -0.14525947259484845,
+        0.037198322617363506,
+        0.2871796798076868,
+        -0.08254139397691834,
+        0.2621448911941247,
+        0.07294301999353951,
+        -0.021522547589256563,
+        0.0038406680479074677,
+        -0.046016308619219466
+      ]
+    },
+    "mixed": {
+      "success": true,
+      "status": 0,
+      "iterations": 191,
+      "objective": 0.9420448451677926,
+      "initial_objective": 0.9428642457823639,
+      "projected_gradient_inf": 8.388833874272382e-06,
+      "nll": 0.941886819358693,
+      "bound_parameters": 0,
+      "theta": [
+        0.24942701216373364,
+        0.10695805314635284,
+        -0.04782486270513866,
+        0.2895397151336282,
+        0.1076912542617253,
+        0.11365882257096259,
+        -0.07806273990270307,
+        -0.12849683814109755,
+        0.03838160982050289,
+        0.2967116760238488,
+        -0.08332745090295772,
+        0.2546323737993917,
+        0.0725209379054999,
+        -0.06068384345427429,
+        0.004180125149391825,
+        -0.021275916978860603,
+        -0.016970020097020085,
+        0.00622384921968444,
+        0.01486909731228308,
+        -0.00979792899532328,
+        0.0013301252492995508,
+        -0.0055331568762344375,
+        0.018096067338487377,
+        -0.012843769131051102,
+        -0.012179622411052367,
+        0.025346578756276356,
+        0.017846166236540523,
+        0.0031187927592693505
+      ]
+    }
+  },
+  "predictions": {
+    "sha256": "50b478c94fcdfb6e3e14c89f253bc029953943d5d8986268bb20717c40c3a508",
+    "shape": [
+      3,
+      2,
+      69156,
+      4
+    ],
+    "logp_sha256": "344d579eca76572d5edee712782a329cdd508dcee8df95acae28cab14713b1de",
+    "design_rows_sha256": "d152519a4c824bd9d8b14882a8b3d85e8767ba994b70085fffabbbe90f91d84a",
+    "scenario_sha256": "19b8794b6ef4b9f3c634e49fdae4b16c080f3951c54b6f1ba7dfb16d981ce8f5",
+    "rows": 69156,
+    "phase_partition_counts": {
+      "1": {
+        "5": [
+          5616,
+          2592
+        ],
+        "6": [
+          0,
+          18540
+        ],
+        "7": [
+          3024,
+          1296
+        ],
+        "8": [
+          2592,
+          1296
+        ]
+      },
+      "2": {
+        "5": [
+          5184,
+          2592
+        ],
+        "6": [
+          0,
+          18648
+        ],
+        "7": [
+          2592,
+          1296
+        ],
+        "8": [
+          2592,
+          1296
+        ]
+      }
+    }
+  }
+}
