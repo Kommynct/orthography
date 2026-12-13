@@ -29,7 +29,7 @@ PROGRAM_IDS={"7zgtb","3y27s","rcjyp"}
 FIELDS=("NativeLangNumber","LanuageNumber","SessionNumber","Block","TrialNum","ConditionNumber",
         "SignalContrast","SignalContrastNumber","StimDisplayTime","MaskTime","MaxResponseTime",
         "WheelOrder","NoiseMuSigma","ParticipantID","LanuageTested","NativeLanuage")
-DENIED={"Response","Accuracy","RT","MovementOnsetTime","TimeInMotion","MousePositionXY","MouseAngle","Date","ResponseDevice"}
+DENIED={"Response","Accuracy","RT","MovementOnsetTime","TimeInMotion","MousePositionXY","MouseAngle","Date","ResponseDevice","SessionTested"}
 NUMERIC_FIELDS=FIELDS[:11]
 LABELS=("arabic","chinese","thai","dots","english","mandarin","western","numeric","numbers","dot","dotnumerals","arabicnumerals","chinesenumerals","thainumerals","australian","taiwanese")
 GEOM_LABELS={"arabic":"arabic","english":"arabic","western":"arabic","numeric":"arabic","numbers":"arabic",

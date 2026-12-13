@@ -12,6 +12,8 @@ class Design(unittest.TestCase):
         self.assertEqual(len(other),5)
         self.assertEqual(len(header),26)
         self.assertFalse(set(g.FIELDS)&g.DENIED)
+        self.assertEqual(set(header),set(g.FIELDS)|g.DENIED)
+        self.assertIn('SessionTested',g.DENIED)
 
     def test_projection(self):
         _,_,header=g.manifest()
