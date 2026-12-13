@@ -1,7 +1,8 @@
-# Continue orthography — original Experiment 1 contour DAT structure
+# Continue orthography — Experiment 1 original contour design diagnostics
 
 Read AGENTS.md, PROJECT_STATE.md, history/DATA.md and [CONTOUR_LEARNING_SOURCE_PROTOCOL.md](CONTOUR_LEARNING_SOURCE_PROTOCOL.md). ChatGPT/GitHub only, free public CPU Actions; no local, paid, self-hosted compute, private access or outreach. Preserve Phase186/acceptance-v1, German seal, former Sable HOLD, reserves, negatives, original observer and accepted inventory. No synthesis.
 
-- Exp2 exact asset audit 49036337987: all 192 images verified; 3378 mismatched rows, all a04, no complete unique test sets. Original-source audit 49039166663 / 2f5d667f7d7f0dc526ed890e0e5911ffb0097ded / 89ea03f166b4922ae3c487ca82b5c1c9a4f5626c confirms no raw backup/code in complete Exp2 source. Close exact-image route unless independently verified new original evidence.
-- Exp1 77 original DATs, 1883014 bytes, 2 aggregate CSVs. Three samples headerless/unrecognized. Published 60 retained readers x672 trials does not identify files. Full exact hash/row-count/syntax/asset-token audit prepared. Do not interpret responses, guess columns, repair filenames, or choose a subset to match published count.
-- Require exact documented design and response semantics before prescore, otherwise record closure. Search independent fixed learned identity families; no protected reads, retrospective tuning or acceptance changes.
+- Exp2 closed for exact-image evaluation absent independent original records (3378 mismatches, all a04).
+- Exp1 original DAT audit 49048064706 / 6ad0d0e49e288571666e75dda955b76ccba01fee / e3a0d2ed956f91499a66e16951191362ed5d2164. All 77 bytes verified; 51332 exact GIF-name trial-format records, 75 complete-length 672 and two partial 308/624. 44064/7268 structural signatures, b04-f04 present. No response values interpreted.
+- Run exact pinned design diagnostics, literal similarity signals, masked schema tokens, two 288+48 structural runs, study/test image membership and category order. No guessed column codes or participant eligibility. Require independently documented semantics and frozen observer predictions before outcome access. Same-family auxiliary only, not independent fixed-identity qualification.
+- Continue searching new independent learned fixed-identity response families. No protected reads, retrospective tuning, acceptance changes or synthesis.
