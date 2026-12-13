@@ -1,0 +1,1652 @@
+{
+  "status": "KARAMI_EXPOSED_RESPONSE_AUDIT_ONLY",
+  "stage": "complete",
+  "errors": [],
+  "failed_calibration_blob": "636455dfa5b4424ffa32a1b2b0809d0f28a948e9",
+  "human_outcome_values_read": true,
+  "new_outcomes_read": false,
+  "held_outcomes_read": false,
+  "transfer_outcomes_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "model_fit": false,
+  "selected_exposed_opportunities": 39816,
+  "accuracy_labels": [
+    "0",
+    "1",
+    "2",
+    "nan",
+    "other"
+  ],
+  "choice_labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "nan",
+    "other"
+  ],
+  "target_labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_zip_sha256": "f52ce139bdade092ae67fe69d34994580d5f2aa0f3044c954201d862ccd3940e",
+  "source_design_linkage_verified": true,
+  "static_accuracy_statements": {
+    "mixedGLM_on_Choice.m": {
+      "sha256": "c9de0808ead7bc34a68bf32779914cb29cf0efeeee5e8fa5551e001f879496c0",
+      "lines": [
+        {
+          "line": 52,
+          "text": "Chc=CDs(2:end,:);"
+        },
+        {
+          "line": 54,
+          "text": "BiS=de2bi2(Chc(:,2));RiS=de2bi2(Chc(:,3));"
+        },
+        {
+          "line": 55,
+          "text": "Acc=double(BiS==RiS);"
+        },
+        {
+          "line": 56,
+          "text": "OriPC=Acc(:,1);ClrPC=Acc(:,2);"
+        },
+        {
+          "line": 58,
+          "text": "for i=1:size(Chc,1)"
+        },
+        {
+          "line": 59,
+          "text": "stim=Chc(i,1);"
+        },
+        {
+          "line": 81,
+          "text": "P_OC_preCh=[P_OC_preCh;[Chc(i,4) OriPC(i,1) ClrPC(i,1) OS CS OSCS OSxCS d expr PreCh(i,4)]];"
+        },
+        {
+          "line": 161,
+          "text": "Chc=CDs(2:end,:); PreCh=CDs(1:end-1,:);"
+        },
+        {
+          "line": 162,
+          "text": "BiS=de2bi2(Chc(:,2));RiS=de2bi2(Chc(:,3));"
+        },
+        {
+          "line": 163,
+          "text": "Acc=double(BiS==RiS);"
+        },
+        {
+          "line": 164,
+          "text": "OriPC=Acc(:,1);ClrPC=Acc(:,2);"
+        },
+        {
+          "line": 166,
+          "text": "for i=1:size(Chc,1)"
+        },
+        {
+          "line": 167,
+          "text": "stim=Chc(i,1);"
+        },
+        {
+          "line": 188,
+          "text": "P_OC_preCh=[P_OC_preCh;[Chc(i,4) OriPC(i,1) ClrPC(i,1) OS CS OSCS OSxCS expr]];"
+        }
+      ]
+    },
+    "RLDVmodel.m": {
+      "sha256": "19925c694aa770614ac7a79bba2210090b4f06bd619a154606c0a34fdbfcd76a",
+      "lines": [
+        {
+          "line": 44,
+          "text": "Chc=CDs;"
+        },
+        {
+          "line": 47,
+          "text": "for i=1:size(Chc,1)"
+        },
+        {
+          "line": 48,
+          "text": "stim=Chc(i,1);"
+        },
+        {
+          "line": 54,
+          "text": "P_OC_preCh=[P_OC_preCh;[ex OS CS Chc(i,2:4)]];"
+        }
+      ]
+    },
+    "RLmodel_compare_Exps_fig_4.m": {
+      "sha256": "007fe6c5b95882bfc58e39229becdb10ef78bae5acbedccb180364b7c8f63114",
+      "lines": [
+        {
+          "line": 207,
+          "text": "ylabel('Probablity correct')"
+        },
+        {
+          "line": 282,
+          "text": "ylabel('Probablity correct')"
+        },
+        {
+          "line": 408,
+          "text": "ylabel('Probablity correct')"
+        },
+        {
+          "line": 563,
+          "text": "ylabel('Probablity correct')"
+        },
+        {
+          "line": 614,
+          "text": "ylabel('Probablity correct')"
+        }
+      ]
+    },
+    "RL_MixedChannel.m": {
+      "sha256": "19e467944362e55eb8c562cb377a85ac42b2e5800db3d29c52688d8c9c6a1002",
+      "lines": []
+    }
+  },
+  "aggregate": {
+    "rows": 39816,
+    "target_choice_accuracy_counts": [
+      [
+        [
+          0,
+          6330,
+          0,
+          0,
+          0
+        ],
+        [
+          2090,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1164,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          370,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1182,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7196,
+          0,
+          0,
+          0
+        ],
+        [
+          368,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1208,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1393,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          572,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6624,
+          0,
+          0,
+          0
+        ],
+        [
+          1365,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          319,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1557,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1655,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6423,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "choice_counts": [
+      9224,
+      11415,
+      9811,
+      9366,
+      0,
+      0
+    ],
+    "accuracy_counts": [
+      13243,
+      26573,
+      0,
+      0,
+      0
+    ],
+    "diagnostic_agreement": {
+      "source_code": {
+        "documented_1_correct_2_incorrect": {
+          "supported": 26573,
+          "agree": 26573,
+          "disagree": 0,
+          "unsupported": 13243
+        },
+        "reversed_2_correct_1_incorrect": {
+          "supported": 26573,
+          "agree": 0,
+          "disagree": 26573,
+          "unsupported": 13243
+        },
+        "binary_1_correct_0_incorrect": {
+          "supported": 39816,
+          "agree": 39816,
+          "disagree": 0,
+          "unsupported": 0
+        },
+        "binary_0_correct_1_incorrect": {
+          "supported": 39816,
+          "agree": 0,
+          "disagree": 39816,
+          "unsupported": 0
+        }
+      },
+      "swap_two_bits": {
+        "documented_1_correct_2_incorrect": {
+          "supported": 26573,
+          "agree": 12753,
+          "disagree": 13820,
+          "unsupported": 13243
+        },
+        "reversed_2_correct_1_incorrect": {
+          "supported": 26573,
+          "agree": 13820,
+          "disagree": 12753,
+          "unsupported": 13243
+        },
+        "binary_1_correct_0_incorrect": {
+          "supported": 39816,
+          "agree": 25056,
+          "disagree": 14760,
+          "unsupported": 0
+        },
+        "binary_0_correct_1_incorrect": {
+          "supported": 39816,
+          "agree": 14760,
+          "disagree": 25056,
+          "unsupported": 0
+        }
+      }
+    }
+  },
+  "by_training_day": {
+    "1": {
+      "rows": 7452,
+      "target_choice_accuracy_counts": [
+        [
+          [
+            0,
+            852,
+            0,
+            0,
+            0
+          ],
+          [
+            563,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            279,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            169,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            331,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1073,
+            0,
+            0,
+            0
+          ],
+          [
+            142,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            317,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            312,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            205,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            893,
+            0,
+            0,
+            0
+          ],
+          [
+            453,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            113,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            353,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            447,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            950,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "choice_counts": [
+        1608,
+        2194,
+        1761,
+        1889,
+        0,
+        0
+      ],
+      "accuracy_counts": [
+        3684,
+        3768,
+        0,
+        0,
+        0
+      ],
+      "diagnostic_agreement": {
+        "source_code": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 3768,
+            "agree": 3768,
+            "disagree": 0,
+            "unsupported": 3684
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 3768,
+            "agree": 0,
+            "disagree": 3768,
+            "unsupported": 3684
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 7452,
+            "agree": 7452,
+            "disagree": 0,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 7452,
+            "agree": 0,
+            "disagree": 7452,
+            "unsupported": 0
+          }
+        },
+        "swap_two_bits": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 3768,
+            "agree": 1802,
+            "disagree": 1966,
+            "unsupported": 3684
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 3768,
+            "agree": 1966,
+            "disagree": 1802,
+            "unsupported": 3684
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 7452,
+            "agree": 5139,
+            "disagree": 2313,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 7452,
+            "agree": 2313,
+            "disagree": 5139,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "rows": 14040,
+      "target_choice_accuracy_counts": [
+        [
+          [
+            0,
+            2208,
+            0,
+            0,
+            0
+          ],
+          [
+            745,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            439,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            118,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            417,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2527,
+            0,
+            0,
+            0
+          ],
+          [
+            118,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            448,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            478,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            197,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2371,
+            0,
+            0,
+            0
+          ],
+          [
+            464,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            98,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            525,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            633,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2254,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "choice_counts": [
+        3201,
+        3994,
+        3561,
+        3284,
+        0,
+        0
+      ],
+      "accuracy_counts": [
+        4680,
+        9360,
+        0,
+        0,
+        0
+      ],
+      "diagnostic_agreement": {
+        "source_code": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 9360,
+            "agree": 9360,
+            "disagree": 0,
+            "unsupported": 4680
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 9360,
+            "agree": 0,
+            "disagree": 9360,
+            "unsupported": 4680
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 14040,
+            "agree": 14040,
+            "disagree": 0,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 14040,
+            "agree": 0,
+            "disagree": 14040,
+            "unsupported": 0
+          }
+        },
+        "swap_two_bits": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 9360,
+            "agree": 4462,
+            "disagree": 4898,
+            "unsupported": 4680
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 9360,
+            "agree": 4898,
+            "disagree": 4462,
+            "unsupported": 4680
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 14040,
+            "agree": 8827,
+            "disagree": 5213,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 14040,
+            "agree": 5213,
+            "disagree": 8827,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "rows": 14040,
+      "target_choice_accuracy_counts": [
+        [
+          [
+            0,
+            2491,
+            0,
+            0,
+            0
+          ],
+          [
+            596,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            350,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            73,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            319,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2753,
+            0,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            356,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            454,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            121,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2594,
+            0,
+            0,
+            0
+          ],
+          [
+            341,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            84,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            483,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            450,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2493,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "choice_counts": [
+        3348,
+        3953,
+        3476,
+        3263,
+        0,
+        0
+      ],
+      "accuracy_counts": [
+        3709,
+        10331,
+        0,
+        0,
+        0
+      ],
+      "diagnostic_agreement": {
+        "source_code": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 10331,
+            "agree": 10331,
+            "disagree": 0,
+            "unsupported": 3709
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 10331,
+            "agree": 0,
+            "disagree": 10331,
+            "unsupported": 3709
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 14040,
+            "agree": 14040,
+            "disagree": 0,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 14040,
+            "agree": 0,
+            "disagree": 14040,
+            "unsupported": 0
+          }
+        },
+        "swap_two_bits": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 10331,
+            "agree": 4984,
+            "disagree": 5347,
+            "unsupported": 3709
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 10331,
+            "agree": 5347,
+            "disagree": 4984,
+            "unsupported": 3709
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 14040,
+            "agree": 8490,
+            "disagree": 5550,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 14040,
+            "agree": 5550,
+            "disagree": 8490,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "4": {
+      "rows": 3924,
+      "target_choice_accuracy_counts": [
+        [
+          [
+            0,
+            715,
+            0,
+            0,
+            0
+          ],
+          [
+            172,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            108,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            770,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            79,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            137,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            44,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            704,
+            0,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            175,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            662,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "choice_counts": [
+        984,
+        1161,
+        932,
+        847,
+        0,
+        0
+      ],
+      "accuracy_counts": [
+        1073,
+        2851,
+        0,
+        0,
+        0
+      ],
+      "diagnostic_agreement": {
+        "source_code": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 2851,
+            "agree": 2851,
+            "disagree": 0,
+            "unsupported": 1073
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 2851,
+            "agree": 0,
+            "disagree": 2851,
+            "unsupported": 1073
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 3924,
+            "agree": 3924,
+            "disagree": 0,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 3924,
+            "agree": 0,
+            "disagree": 3924,
+            "unsupported": 0
+          }
+        },
+        "swap_two_bits": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 2851,
+            "agree": 1377,
+            "disagree": 1474,
+            "unsupported": 1073
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 2851,
+            "agree": 1474,
+            "disagree": 1377,
+            "unsupported": 1073
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 3924,
+            "agree": 2382,
+            "disagree": 1542,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 3924,
+            "agree": 1542,
+            "disagree": 2382,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "5": {
+      "rows": 360,
+      "target_choice_accuracy_counts": [
+        [
+          [
+            0,
+            64,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            73,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            62,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            21,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            64,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "choice_counts": [
+        83,
+        113,
+        81,
+        83,
+        0,
+        0
+      ],
+      "accuracy_counts": [
+        97,
+        263,
+        0,
+        0,
+        0
+      ],
+      "diagnostic_agreement": {
+        "source_code": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 263,
+            "agree": 263,
+            "disagree": 0,
+            "unsupported": 97
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 263,
+            "agree": 0,
+            "disagree": 263,
+            "unsupported": 97
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 360,
+            "agree": 360,
+            "disagree": 0,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 360,
+            "agree": 0,
+            "disagree": 360,
+            "unsupported": 0
+          }
+        },
+        "swap_two_bits": {
+          "documented_1_correct_2_incorrect": {
+            "supported": 263,
+            "agree": 128,
+            "disagree": 135,
+            "unsupported": 97
+          },
+          "reversed_2_correct_1_incorrect": {
+            "supported": 263,
+            "agree": 135,
+            "disagree": 128,
+            "unsupported": 97
+          },
+          "binary_1_correct_0_incorrect": {
+            "supported": 360,
+            "agree": 218,
+            "disagree": 142,
+            "unsupported": 0
+          },
+          "binary_0_correct_1_incorrect": {
+            "supported": 360,
+            "agree": 142,
+            "disagree": 218,
+            "unsupported": 0
+          }
+        }
+      }
+    }
+  }
+}
