@@ -1,7 +1,8 @@
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from contour_schema_headers import mask_header, csv_schema, dat_header
+from contour_schema_headers import mask_header, csv_schema, dat_header, first_record, source_error
 
 class Headers(unittest.TestCase):
     def test_subject_and_unknown_mask(self):
@@ -23,3 +24,26 @@ class Headers(unittest.TestCase):
             self.assertEqual(h,("data for subject # in condition #",))
             self.assertEqual(s,("271","8"))
             self.assertEqual(n,1)
+
+    def test_cr_only_and_crlf_first_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"source.csv"
+            for ending,expected in ((b"\r","CR"),(b"\r\n","CR"),(b"\n","LF")):
+                p.write_bytes(b"Subject,Block,Prop.Correct"+ending+b"PRIVATE,12,0.7"+ending)
+                raw,term=first_record(p)
+                self.assertEqual(raw,b"Subject,Block,Prop.Correct")
+                self.assertEqual(term,expected)
+                v=csv_schema(p)
+                self.assertEqual(v["masked_header"],["subject","block","prop.correct"])
+                self.assertEqual(v["data_rows_interpreted"],0)
+            p.write_bytes(b"x"*8192+b"\r")
+            with self.assertRaisesRegex(ValueError,"first-line bound"):
+                first_record(p)
+            p.write_bytes(b"Subject,Block")
+            with self.assertRaisesRegex(ValueError,"unterminated"):
+                first_record(p)
+
+    def test_sanitized_source_failure(self):
+        v=source_error("65sv6",subprocess.CalledProcessError(22,["curl"],stderr=b"curl: returned error: 503\nSECRET"))
+        self.assertEqual(v,{"id":"65sv6","exception":"CalledProcessError","curl_exit_code":22,"http_status":503})
+        self.assertEqual(source_error("65sv6",ValueError("SECRET")),{"id":"65sv6","exception":"ValueError"})
