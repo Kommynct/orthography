@@ -5,7 +5,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-from contour_training_schema import physical_records, reconcile, decimal, close_printed, options
+from contour_training_schema import physical_records, reconcile, decimal, close_printed, options, aggregate_key_diagnostics
 
 class TrainingSchema(unittest.TestCase):
     def test_test_branch_never_decodes_selected_hit_or_rt(self):
@@ -52,3 +52,17 @@ class TrainingSchema(unittest.TestCase):
         self.assertTrue(close_printed(decimal("0.416666666666667"),Decimal(30)/72,1))
         self.assertFalse(close_printed(Decimal("0.4"),Decimal(30)/72,1))
         self.assertEqual(options(["unexpected","other"],("high","low"),{}),[])
+
+    def test_masked_key_diagnostics_do_not_read_outcomes(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"summary.csv"
+            path.write_text("subject,block,schedule,cat_structure,mean_acc,mean_rt\n"
+                            "high_271,Block1,blocked,high,PRIVATE,PRIVATE\n"
+                            "low_271,Block2,interleaved,low,PRIVATE,PRIVATE\n")
+            result=aggregate_key_diagnostics(path)
+        self.assertEqual(result["rows"],2)
+        self.assertEqual(result["noninteger_key_rows"],{"subject":2,"block":2})
+        self.assertEqual(result["key_formats"]["subject"],{"high_#":1,"low_#":1})
+        self.assertEqual(result["key_formats"]["block"],{"block#":2})
+        self.assertNotIn("271",json.dumps(result))
+        self.assertNotIn("PRIVATE",json.dumps(result))
