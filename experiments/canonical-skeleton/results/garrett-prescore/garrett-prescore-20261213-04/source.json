@@ -1,0 +1,394 @@
+{
+  "status": "GARRETT_FROZEN_PRESCORE_ONLY",
+  "human_outcome_values_read": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "prior_design_blob": "f73f97ad3ed904522c2cac4d3519d1265cb2066e",
+  "errors": [],
+  "dot_disposition": {
+    "primary_excluded": true,
+    "mismatch_identity": 1,
+    "main_foreground": 1441,
+    "separate_foreground": 1467,
+    "exact_matches": 8,
+    "reason": "author arrays differ; no outcome-based geometry selection"
+  },
+  "reader_linkage": {
+    "key": "NativeLangNumber + ParticipantID (prior source projection)",
+    "reader_groups": 88,
+    "groups_with_multiple_files": 0,
+    "groups_with_multiple_families": 0,
+    "groups_per_cohort": {
+      "1": 44,
+      "2": 44
+    },
+    "interpretation": "Distinct source keys within cohorts; cross-cohort aliases or unreported repeated readers cannot be ruled out."
+  },
+  "mapping_strata": [
+    {
+      "cohort": 1,
+      "code": 0,
+      "file_index": 2
+    },
+    {
+      "cohort": 1,
+      "code": 1,
+      "file_index": 3
+    },
+    {
+      "cohort": 1,
+      "code": 2,
+      "file_index": 33
+    },
+    {
+      "cohort": 1,
+      "code": 3,
+      "file_index": 1
+    },
+    {
+      "cohort": 2,
+      "code": 0,
+      "file_index": 25
+    },
+    {
+      "cohort": 2,
+      "code": 1,
+      "file_index": 7
+    },
+    {
+      "cohort": 2,
+      "code": 2,
+      "file_index": 34
+    },
+    {
+      "cohort": 2,
+      "code": 3,
+      "file_index": 0
+    }
+  ],
+  "mapping_samples": [
+    {
+      "file_index": 1,
+      "id": "3yntb",
+      "labels": {
+        "3": [
+          "dot"
+        ]
+      },
+      "design_parity": true,
+      "reused_from": "d24472122eba97b8613faf2efd2e4d97c6462c8c",
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 0,
+      "id": "2j9f7",
+      "labels": {
+        "3": [
+          "dot"
+        ]
+      },
+      "design_parity": true,
+      "reused_from": "d24472122eba97b8613faf2efd2e4d97c6462c8c",
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 2,
+      "id": "4d28q",
+      "labels": {
+        "0": [
+          "eng"
+        ]
+      },
+      "design_parity": true,
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 3,
+      "id": "4dx6j",
+      "labels": {
+        "1": [
+          "chn"
+        ]
+      },
+      "design_parity": true,
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 7,
+      "id": "612d9a2c4e5ee5006c29140a",
+      "labels": {
+        "1": [
+          "chn"
+        ]
+      },
+      "design_parity": true,
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 25,
+      "id": "612d9a5aaf610c0066dfcad4",
+      "labels": {
+        "0": [
+          "eng"
+        ]
+      },
+      "design_parity": true,
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 33,
+      "id": "612d9a74ab8bca006aedc85b",
+      "labels": {
+        "2": [
+          "thi"
+        ]
+      },
+      "design_parity": true,
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    },
+    {
+      "file_index": 34,
+      "id": "612d9a754e5ee5007129023e",
+      "labels": {
+        "2": [
+          "thi"
+        ]
+      },
+      "design_parity": true,
+      "verified_mapping_archive": "df2d1c88d3d4ca55e3c8b72f33b343155114d2aa"
+    }
+  ],
+  "source_label_sets": {
+    "0": [
+      "eng"
+    ],
+    "1": [
+      "chn"
+    ],
+    "2": [
+      "thi"
+    ],
+    "3": [
+      "dot"
+    ]
+  },
+  "family_mapping": {
+    "0": "arabic",
+    "1": "chinese",
+    "2": "thai",
+    "3": "dots"
+  },
+  "held_reader_groups": [
+    1,
+    5,
+    7,
+    15,
+    19,
+    28,
+    29,
+    31,
+    33,
+    34,
+    37,
+    38,
+    43,
+    45,
+    46,
+    53,
+    54,
+    55,
+    56,
+    61,
+    64,
+    65,
+    67,
+    70,
+    73,
+    74,
+    75,
+    82
+  ],
+  "splits": [
+    {
+      "split": 1,
+      "trials": 36266,
+      "readers": 31,
+      "families": [
+        "arabic",
+        "chinese"
+      ],
+      "cohort_counts": {
+        "1": 21060,
+        "2": 15206
+      },
+      "snr_range": [
+        520.0,
+        560.0
+      ],
+      "contrast_range": [
+        130.0,
+        140.0
+      ],
+      "noise_sigma_range": [
+        0.25,
+        0.25
+      ],
+      "display_durations": [
+        500.0
+      ],
+      "target_counts": [
+        4029,
+        4030,
+        4030,
+        4029,
+        4030,
+        4030,
+        4029,
+        4029,
+        4030
+      ]
+    },
+    {
+      "split": 2,
+      "trials": 15210,
+      "readers": 13,
+      "families": [
+        "arabic",
+        "chinese"
+      ],
+      "cohort_counts": {
+        "1": 4680,
+        "2": 10530
+      },
+      "snr_range": [
+        524.0,
+        564.0
+      ],
+      "contrast_range": [
+        131.0,
+        141.0
+      ],
+      "noise_sigma_range": [
+        0.25,
+        0.25
+      ],
+      "display_durations": [
+        500.0
+      ],
+      "target_counts": [
+        1690,
+        1690,
+        1690,
+        1690,
+        1690,
+        1690,
+        1690,
+        1690,
+        1690
+      ]
+    },
+    {
+      "split": 3,
+      "trials": 10530,
+      "readers": 9,
+      "families": [
+        "thai"
+      ],
+      "cohort_counts": {
+        "1": 7020,
+        "2": 3510
+      },
+      "snr_range": [
+        524.0,
+        576.0
+      ],
+      "contrast_range": [
+        131.0,
+        144.0
+      ],
+      "noise_sigma_range": [
+        0.25,
+        0.25
+      ],
+      "display_durations": [
+        500.0
+      ],
+      "target_counts": [
+        1170,
+        1170,
+        1170,
+        1170,
+        1170,
+        1170,
+        1170,
+        1170,
+        1170
+      ]
+    },
+    {
+      "split": 4,
+      "trials": 15208,
+      "readers": 13,
+      "families": [
+        "thai"
+      ],
+      "cohort_counts": {
+        "1": 5850,
+        "2": 9358
+      },
+      "snr_range": [
+        524.0,
+        576.0
+      ],
+      "contrast_range": [
+        131.0,
+        144.0
+      ],
+      "noise_sigma_range": [
+        0.25,
+        0.25
+      ],
+      "display_durations": [
+        500.0
+      ],
+      "target_counts": [
+        1690,
+        1690,
+        1690,
+        1690,
+        1690,
+        1690,
+        1689,
+        1690,
+        1689
+      ]
+    }
+  ],
+  "ignored_practice_or_dots": 37590,
+  "prescore": {
+    "sha256": "e1cf902688959be55ee7ec205a47e72d41b937ad80435e31040a7c7b9ef12c4e",
+    "table_shape": [
+      3,
+      2,
+      114,
+      9,
+      9
+    ],
+    "model_order": [
+      "correlated_gaussian",
+      "diagonal_gaussian"
+    ],
+    "family_order": [
+      "arabic",
+      "chinese",
+      "thai"
+    ],
+    "grid_count": 114,
+    "points": 32768,
+    "seed": 20261213,
+    "pseudocount": 0.5,
+    "design_sha256": "b8ba4fdfae56e69d1a6da21ee9b9531fcd2f15a6a91c8a010a3e8987c907e451",
+    "geometry_sha256": "53a5bfa43211697139196a79598963a23cb64f1ec7a618e5d1428fd57568616c",
+    "split_hash": "c86e05c40010c6fffd8e927a343e124fdb1e94d15a204887f6a79ea3d3fe36d0"
+  }
+}
