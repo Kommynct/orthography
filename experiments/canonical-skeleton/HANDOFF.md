@@ -1,7 +1,7 @@
-# Current handoff — Garrett/Karami source schemas
+# Current handoff — numeral and conjunction source linkage
 
-Read [state](../../PROJECT_STATE.md), [contract](../../docs/CONTRACT.md), [ledger](../../history/DATA.md). Observer/solver unqualified, all gates, seals, reserves, negatives, observer and inventory preserved. No synthesis/generator work, protected access, paid compute or recruitment.
+Read [state](../../PROJECT_STATE.md), [contract](../../docs/CONTRACT.md), [ledger](../../history/DATA.md). Observer/solver unqualified; all gates, seals, reserves, negatives, original observer and inventory preserved. No generator/synthesis, paid compute, recruitment or protected access.
 
-[49068411460](https://github.com/Kommynct/orthography/actions/runs/49068411460) / 9f71a3a2b11c002131c11ca4cd48a83bc212d990 / 3e647af126b19bb9465c1e803793696f378f0724: NEW_NUMERAL_CONJUNCTION_METADATA_PARTIAL; Garrett 206 files/32-page cap/zero errors, Karami one pinned ZIP. No outcomes. Prior failed/retired routes unchanged.
+49068689987 / 8f00ae078e6ee3c6a21576026fb8a6259a953571 / 322edec738ff33230fd6b78f1bbfb3cb10e1b81f: NUMERAL_CONJUNCTION_SCHEMA_ONLY, 9 tests, complete Garrett 340 files/46 pages, 206 prior pins; seven identical 26-column response headers, geometry candidate s_StimArray/s_Dots2Mat; Karami 59 verified ZIP members, not opened. No participant outcomes.
 
-Initial -01 run 49068607365 failed one synthetic literal masking test before acquisition. Lexer-only repair; next explicit numeral-conjunction-schema-20261212-02 request. [Frozen scope](RECOGNITION_SOURCE_REPORT.md): complete bounded metadata with prior pins, 34 static code files, seven CSV headers, one exact ZIP directory. No MAT/image acquisition, row values, author code execution or ZIP member access. Verify scientific status independently; report missing geometry/mapping/reader and family independence. No retries or qualification from schema. 
+Next explicit numeral-conjunction-linkage-20261212-01. [Frozen scope](RECOGNITION_SOURCE_REPORT.md): 7 Garrett static scripts, exact one CSV header, 4 MAT variable headers; Karami 2 codebook docs, 4 choice-model programs, 20 MAT variable headers. No array values, workbook data, images or author code execution. Verify scientific status; require actual mapping and original geometry before prospective prescore. No automatic retries. 
