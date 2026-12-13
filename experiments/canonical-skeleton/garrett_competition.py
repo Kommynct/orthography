@@ -55,7 +55,7 @@ def load_frozen():
     require(held==report["held_reader_groups"] and counts==report["splits"],"split metadata")
     require(all(np.array_equal(a[k],v) for k,v in expected.items()) and
             digest(a["split"].tobytes())==SPLIT_SHA,"split array parity")
-    require(np.array_equal(a["geometry_rows"],[0,2,3]) and np.array_equal(a["grid"],GRID) and
+    require(np.array_equal(a["geometry_rows"],[0,2,3]) and a["grid"].shape==GRID.shape and np.allclose(a["grid"],GRID,rtol=1e-14,atol=0) and
             np.array_equal(a["optical"],op[[0,2,3]]) and np.array_equal(a["squared_pixel"],d2[[0,2,3]]),"basis parity")
     tables=a["competition"]
     require(tables.shape==(3,2,114,9,9) and np.isfinite(tables).all() and

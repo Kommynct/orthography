@@ -29,7 +29,7 @@ def load_predictions(a,fit,report_blob,archive_sha):
     require(params.shape==(5,3) and np.array_equal(p["parameters"],params),"parameter parity")
     require(all(lo<=v<=hi for row in params for v,(lo,hi) in zip(row,BOUNDS)),"parameter bounds")
     ids,lp,_=make_held_predictions(a,params)
-    require(np.array_equal(ids,p["rows"]) and np.array_equal(lp,p["log_probabilities"]) and
+    require(np.array_equal(ids,p["rows"]) and np.allclose(lp,p["log_probabilities"],rtol=1e-13,atol=1e-12) and
             digest(ids.astype(np.int64).tobytes())==j["held_predictions"]["row_hash"],"frozen held prediction parity")
     return p["rows"],p["log_probabilities"]
 

@@ -7,7 +7,7 @@ import numpy as np
 from scipy.special import logsumexp
 
 from garrett_competition import (MODELS, STARTS, BOUNDS, load_frozen, decode_choices, design_features,
-    fit_counts, log_prob, make_held_predictions, selected_rows)
+    fit_counts, log_prob, make_held_predictions, selected_rows, outcomes)
 from garrett_evaluate import metrics, paired_bootstrap, admission
 
 class Competition(unittest.TestCase):
@@ -38,6 +38,19 @@ class Competition(unittest.TestCase):
         # Development accuracy is never interpreted.
         np.testing.assert_array_equal(decode_choices(b"Response,Accuracy,unused\n2,INVALID,x\n",
                                                       header,np.array([True]),np.array([1]),False),[1])
+
+    def test_preflight_failure_never_decodes(self):
+        report={"human_outcome_values_read":False}
+        with (patch("garrett_competition.verify_file",side_effect=ValueError("synthetic")),
+              patch("garrett_competition.decode_choices") as decode):
+            with self.assertRaises(ValueError):
+                outcomes(self.j,self.x,self.a,self.mapping,(1,),report)
+        decode.assert_not_called()
+        self.assertFalse(report["human_outcome_values_read"])
+        self.assertEqual(report["source_files_expected"],31)
+        self.assertEqual(report["source_files_verified"],0)
+        self.assertEqual(len(report["source_errors"]),31)
+        self.assertEqual(report["attempted_outcome_files"],[])
 
     def test_counts_seal(self):
         a=self.a
