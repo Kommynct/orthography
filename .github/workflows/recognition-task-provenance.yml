@@ -55,6 +55,7 @@ jobs:
           mkdir -p "$out"
           case "$id" in
             *-katakana) "$py" -m unittest test_non_latin_provenance -v; "$py" non_latin_provenance.py "$out/source.json" ;;
+            *-familiar) "$py" -m unittest test_familiar_family_provenance -v; "$py" familiar_family_provenance.py "$out/source.json" ;;
             *) "$py" -m unittest test_recognition_task_provenance -v; "$py" recognition_task_provenance.py "$out/source.json" ;;
           esac
           sha256sum "$out"/*.json
