@@ -89,8 +89,18 @@ def aggregate_key_diagnostics(path):
             "noninteger_key_rows":dict(failures)}
 
 
+def aggregate_subject(value):
+    value=value.strip()
+    # Retain the explicit suffix partition; never join by bare subject alone.
+    m=re.fullmatch(r"([0-9]+)_([A-Za-z]+)",value)
+    require(m is not None,"aggregate subject suffix syntax")
+    return int(m.group(1)),m.group(2)
+
+
 def aggregate(path):
     rows=[]
+    suffixes=defaultdict(set)
+    identities=defaultdict(set)
     with path.open(encoding="utf-8-sig",newline="") as f:
         reader=csv.reader(f,strict=True)
         require(tuple(x.strip().lower() for x in next(reader))==AGG_HEADER,"training aggregate header")
@@ -100,8 +110,15 @@ def aggregate(path):
             a=decimal(acc)
             r=None if rt.strip().lower() in ("na","nan") else decimal(rt)
             require(0<=a<=100 and (r is None or r>=0),"training aggregate range")
-            rows.append((aggregate_int(subject),aggregate_int(block),schedule.strip(),structure.strip(),a,r))
+            sid,suffix=aggregate_subject(subject)
+            label=structure.strip()
+            suffixes[label].add(suffix)
+            identities[(sid,label)].add(subject.strip())
+            rows.append((sid,aggregate_int(block),schedule.strip(),label,a,r))
             require(len(rows)<=1000,"aggregate row count bound")
+    require(len(suffixes)==2 and all(len(v)==1 for v in suffixes.values())
+            and len(set().union(*suffixes.values()))==2
+            and all(len(v)==1 for v in identities.values()),"aggregate subject suffix partition")
     require(rows and len({x[:4] for x in rows})==len(rows),"unique training aggregate keys")
     return rows
 
@@ -319,7 +336,7 @@ def main(dest):
                 ar=aggregate(agpath)
             except ValueError as exc:
                 ar=None
-                allowed={"noninteger aggregate key","invalid aggregate number","aggregate number bound","training aggregate range","unique training aggregate keys"}
+                allowed={"noninteger aggregate key","invalid aggregate number","aggregate number bound","training aggregate range","unique training aggregate keys","aggregate subject suffix syntax","aggregate subject suffix partition"}
                 report["aggregate_parse_error"]=str(exc) if str(exc) in allowed else "aggregate parser rejected data"
             def one(m):
                 ident=m["public_file_id"]
@@ -347,6 +364,9 @@ def main(dest):
                           "unique_group_offsets":sorted(offsets),"phase_code_layouts":len(codes),
                           "complete_files_with_wrong_training_choices":sum(r["checks"]["wrong_selected_differs"]>0 for r in complete)}
         certified=layout and len(offsets)==len(codes)==1 and all(r["checks"]["wrong_selected_differs"]>0 for r in complete) and eligible is not None
+        # Original full gate remains unchanged. These report only the already
+        # required checks, not an alternative admission.
+        report["negative_training_rt_count"]=sum(576-r["checks"]["nonnegative_rt"] for r in complete)
         report["response_semantics_certified"]=bool(certified)
         report["offer_set_semantics_certified"]=bool(certified)
         report["chronological_order_certified"]=bool(certified)
