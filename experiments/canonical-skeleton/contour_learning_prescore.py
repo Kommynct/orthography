@@ -55,6 +55,54 @@ def pinned():
     return d,rows
 
 
+def first_difference(actual, expected, path):
+    """Return the first exact structural/value mismatch path, never values."""
+    if type(actual) is not type(expected):
+        return path
+    if isinstance(actual, dict):
+        if actual.keys() != expected.keys():
+            return path + ".<keys>"
+        for key in sorted(actual):
+            mismatch = first_difference(actual[key], expected[key], f"{path}.{key}")
+            if mismatch is not None:
+                return mismatch
+    elif isinstance(actual, list):
+        if len(actual) != len(expected):
+            return path + ".<length>"
+        for i, (a, b) in enumerate(zip(actual, expected)):
+            mismatch = first_difference(a, b, f"{path}[{i}]")
+            if mismatch is not None:
+                return mismatch
+    elif actual != expected:
+        return path
+    return None
+
+
+def verify_frozen_design(actual, expected, file_index):
+    """Compare all pinned fields; normalize only generated run-length histogram keys."""
+    for field in ("source_row_filename_sha256", "structural_phase_runs"):
+        mismatch = first_difference(actual[field], expected[field], field)
+        require(mismatch is None, f"frozen design drift: file[{file_index}].{mismatch}")
+    phases = actual["phase_diagnostics"]
+    canonical = []
+    normalized = []
+    for h, phase in enumerate(phases):
+        blocks = []
+        for b, block in enumerate(phase["study_block_diagnostics"]):
+            histogram = block["category_run_lengths_histogram"]
+            path = f"phase_diagnostics[{h}].study_block_diagnostics[{b}].category_run_lengths_histogram"
+            require(all(type(k) is int and k > 0 for k in histogram),
+                    f"invalid live histogram key: file[{file_index}].{path}")
+            normalized_histogram = {str(k): v for k, v in histogram.items()}
+            if histogram != normalized_histogram:
+                normalized.append(path)
+            blocks.append({**block, "category_run_lengths_histogram": normalized_histogram})
+        canonical.append({**phase, "study_block_diagnostics": blocks})
+    mismatch = first_difference(canonical, expected["phase_diagnostics"], "phase_diagnostics")
+    require(mismatch is None, f"frozen design drift: file[{file_index}].{mismatch}")
+    return normalized
+
+
 def design_rows(root, prior, assets):
     names = {PurePosixPath(a["path"]).name for a in assets}
     paths = {a["path"]: i for i,a in enumerate(assets)}
@@ -71,9 +119,7 @@ def design_rows(root, prior, assets):
         p = download(m,root)
         result = scan(p,names,previous[ident],meta[ident])
         old = stored[ident]
-        require(result["source_row_filename_sha256"] == old["source_row_filename_sha256"] and
-                result["structural_phase_runs"] == old["structural_phase_runs"] and
-                result["phase_diagnostics"] == old["phase_diagnostics"],"frozen design drift")
+        normalized = verify_frozen_design(result, old, n)
         # Exact author folder label only; header tokens and numeric condition codes cannot resolve the join.
         folder_labels = meta[ident]["folder_similarity_signals"]
         folder_literal = meta[ident]["literal_condition_folders"]
@@ -84,6 +130,7 @@ def design_rows(root, prior, assets):
                      "literal_condition_folders":folder_literal,
                      "structure":structure,"complete_schedule":old["complete_published_schedule_candidate"],
                      "source_row_filename_sha256":old["source_row_filename_sha256"],
+                     "verified_json_histogram_key_paths":normalized,
                      "eligible_for_design_prescore":eligible})
         if not eligible:
             continue
@@ -222,7 +269,8 @@ def main(dest):
             report["source_summary"]={"verified_files":len(info),
                 "literal_structure_counts":{v:sum(x["structure"]==v for x in info) for v in ("high","low",None)},
                 "complete_structure_linked_files":sum(x["eligible_for_design_prescore"] for x in info),
-                "design_rows":len(rows),"test_rows":int(np.sum(rows[:,6]==1))}
+                "design_rows":len(rows),"test_rows":int(np.sum(rows[:,6]==1)),
+                "verified_json_histogram_key_count":sum(len(x["verified_json_histogram_key_paths"]) for x in info)}
             # JSON keys cannot be null; use explicit string labels.
             report["source_summary"]["literal_structure_counts"]={
                 "high":sum(x["structure"]=="high" for x in info),
