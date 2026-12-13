@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -69,11 +70,24 @@ def mask_header(line):
                     "#" if p.isdigit() else "?" for p in parts)
 
 
-def csv_schema(path):
+def first_record(path):
+    # Stop at the first physical line ending, including classic Mac CR-only files.
+    # Never decode subsequent data records or silently relax the original 8192-byte bound.
     with path.open("rb") as f:
-        raw=f.readline(8193)
-    require(0<len(raw)<=8192 and raw.endswith((b"\n",b"\r")), "aggregate first-line bound")
-    line=raw.decode("utf-8-sig").rstrip("\r\n")
+        raw=bytearray()
+        for _ in range(8192):
+            b=f.read(1)
+            if b in (b"\r",b"\n"):
+                require(bool(raw),"empty aggregate first record")
+                return bytes(raw), "CR" if b==b"\r" else "LF"
+            require(bool(b),"unterminated aggregate first record")
+            raw.extend(b)
+    raise ValueError("aggregate first-line bound")
+
+
+def csv_schema(path):
+    raw,ending=first_record(path)
+    line=raw.decode("utf-8-sig")
     options=[]
     for delim in (",","\t",";","|"):
         try:
@@ -93,7 +107,8 @@ def csv_schema(path):
         parts=re.split(r"[\s_.:/()-]+",w)
         masked.append(w if w and all(x in WORDS for x in parts if x)
                       and any(x in WORDS for x in parts) else "?" if w else "")
-    return {"delimiter":repr(delimiter),"columns":len(fields),"masked_header":masked,
+    return {"first_record_terminator":ending,"first_record_bytes":len(raw),
+            "delimiter":repr(delimiter),"columns":len(fields),"masked_header":masked,
             "recognized_fields":sum(x not in ("?","") for x in masked),"data_rows_interpreted":0}
 
 
@@ -124,6 +139,27 @@ def dat_header(path,names):
     return tuple(headers),subjects[0] if subjects else None,nonblank-1
 
 
+def source_error(ident,exc):
+    result={"id":ident,"exception":type(exc).__name__}
+    if isinstance(exc,subprocess.CalledProcessError):
+        result["curl_exit_code"]=exc.returncode
+        stderr=exc.stderr or b""
+        if isinstance(stderr,bytes):
+            stderr=stderr.decode("utf-8",errors="replace")
+        match=re.search(r"returned error: ([1-5][0-9]{2})\b",stderr)
+        if match:
+            result["http_status"]=int(match[1])
+    elif isinstance(exc,ValueError):
+        # Only constant messages emitted by bounded parser/checks are allowed.
+        allowed={"empty aggregate first record","unterminated aggregate first record",
+                 "aggregate first-line bound","unrecognized aggregate delimiter",
+                 "aggregate field width","source hash/size","header line bound",
+                 "pretrial prefix bound","ambiguous explicit subject header","no exact trial start"}
+        if str(exc) in allowed:
+            result["check"]=str(exc)
+    return result
+
+
 def main(dest):
     result={"status":"HEADER_SCHEMA_AUDIT_INCOMPLETE","prescore_blob":PRESCORE_BLOB,
             "human_outcome_values_read":False,"protected_outcomes_read":False,
@@ -131,7 +167,7 @@ def main(dest):
             "offer_set_semantics_certified":False,"reader_eligibility_verified":False,
             "published_key_sets":[["q","y","p"],["a","g","l"]],
             "published_training_eligibility_fraction":.34,
-            "aggregate_schemas":[],"dat_header_diagnostics":{}}
+            "aggregate_schemas":[],"aggregate_errors":[],"dat_errors":[],"dat_header_diagnostics":{}}
     try:
         frozen=pin()
         old={x["public_file_id"]:x for x in frozen["source_files"]}
@@ -145,15 +181,23 @@ def main(dest):
                 m=prior[ident]
                 require(m["node"]=="t8wzy" and m["extension"]==".csv"
                         and (m["size"],m["sha256"])==(size,digest),"aggregate provenance")
-                result["aggregate_schemas"].append({"id":ident,"sha256":digest,
-                    **csv_schema(download(m,root))})
+                try:
+                    result["aggregate_schemas"].append({"id":ident,"sha256":digest,
+                        **csv_schema(download(m,root))})
+                except Exception as exc:
+                    result["aggregate_errors"].append(source_error(ident,exc))
             def one(m):
                 ident=m["public_file_id"]
                 require(m["sha256"]==old[ident]["sha256"],"DAT hash lineage")
-                header,subject,prefix=dat_header(download(m,root),names)
-                return ident,header,subject,prefix
+                try:
+                    header,subject,prefix=dat_header(download(m,root),names)
+                    return (ident,header,subject,prefix),None
+                except Exception as exc:
+                    return None,source_error(ident,exc)
             with ThreadPoolExecutor(max_workers=4) as pool:
-                data=list(pool.map(one,files))
+                acquired=list(pool.map(one,files))
+            data=[v for v,e in acquired if e is None]
+            result["dat_errors"]=[e for v,e in acquired if e is not None]
         signatures=Counter(x[1] for x in data)
         prefix=Counter(x[3] for x in data)
         # Compute membership counts internally; do not export subject or condition tokens.
@@ -168,7 +212,9 @@ def main(dest):
             "distinct_subject_tokens_without_structure":len(set(bare)),
             "subject_tokens_exported":False,
             "selected_response_fields_interpreted":0}
-        result["status"]="HEADER_SCHEMA_ONLY"
+        result["status"]=("HEADER_SCHEMA_ONLY" if not result["aggregate_errors"] and not result["dat_errors"]
+                          and len(data)==77 and len(result["aggregate_schemas"])==2
+                          else "HEADER_SCHEMA_PARTIAL")
     except Exception as exc:
         result.update(exception=type(exc).__name__)
         if isinstance(exc,ValueError):
