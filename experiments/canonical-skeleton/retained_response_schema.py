@@ -87,7 +87,7 @@ def bounded_zip(raw):
     require(len({v.filename for v in files}) == len(files), "duplicate member")
     return z
 
-def xlsx_structure(raw):
+def xlsx_structure(raw, *, literal_header=False):
     with bounded_zip(raw) as z:
         book = ET.fromstring(z.read("xl/workbook.xml"))
         rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
@@ -141,8 +141,13 @@ def xlsx_structure(raw):
             require(wanted == found.keys(), "shared header parity")
         for sh in sheets:
             cells = sh.pop("cells")
-            labels = [schema_name(found.get(v, "") if k == "shared" else (v or ""))
+            values = [found.get(v, "") if k == "shared" else (v or "")
                       for k, v in cells]
+            labels = [schema_name(v) for v in values]
+            if literal_header:
+                require(all(len(v) <= 120 and all(c.isprintable() for c in v)
+                            for v in values), "literal header grammar")
+                sh["literal_header"] = [v or None for v in values]
             confirmed = sum(v is not None for v in labels) >= 2
             sh.update(first_row_cells=len(cells),
                       recognized_header=labels if confirmed else None,
