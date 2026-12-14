@@ -1,0 +1,11 @@
+# Phase217 — connected curved bodies, intrinsic distinction regression
+
+[Run 49398897996](https://github.com/Kommynct/orthography/actions/runs/49398897996) · [summary](summary.json) · [tests](tests.log) · [filled](controls.png) · [axes](generated-axes.png) · [raw](raw-controls.png) · [minimized](minimized-controls.png).
+
+32/32 tests passed. Joint birth MILP reached .4468085 sampled normalized mismatch with .099688 relative MIP gap and verified incumbent. All four actual bodies connected; zero corrected physical failures; two legacy per-cubic subdivision flags retained. Actual skeleton flags 30/42, worst .9662041664, excess 2.8671384335; minimum affine residual .221946. Both joint witness exchange and free cubic trial rejected. Exchange proxy improved to .4615385 while actual flags deteriorated to 42/42, worst .9766069. Continuous trial predicted .098305 gain but actual worst .9752908 and new passing-row violations. No exact transaction accepted.
+
+Visual inspection: near-straight stroke, curved fork, double curved hook and short S-like stroke; exchange produced four essentially unbranched curved paths. Phase216 fragmentation was not the solution, but Phase217's physical support flow and center constraints did work. Preserve them and continuous curved layers.
+
+Causal defect: Phase217 normalized *mismatch by union mass*, not *shape coordinates by translation and uniform scale*. The initial D4 physical-cell comparison rewarded differences in size and location. Subsequent witness masks were computed from the previous geometry's affine and skeleton normalization; new gate activations changed the centroid and span, invalidating those alignments. Exact evaluation correctly rejected the surrogate improvement. Do not merely add more stale physical-space witnesses.
+
+Phase218 makes each selected support set choose a shape-relative coordinate frame within its own joint optimization. Quantized frames are engineering proposals, not exact transform-invariant descriptors. Add exact conditional cuts for every observed failing pair assignment on the unchanged latent curve chart, not a glyph bank or a rejection of just the whole inventory. Preserve actual all-pair continuous affine and full legacy grid evaluation and the verified cubic solver. No prior exported glyphs as seeds; no threshold change or recognition work.
