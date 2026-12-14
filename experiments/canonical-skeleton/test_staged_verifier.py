@@ -72,13 +72,32 @@ class VerifierTests(unittest.TestCase):
             return v.checked_read(root,path,sha)
         report = v.replay(self.reg, reader=reader)
         self.assertEqual(set(paths), set(v.LEDGERS) | {r["path"] for r in self.reg["sources"]})
-        self.assertEqual(len(paths), 12)
-        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,2,2,2,0])
+        self.assertEqual(len(paths), 20)
+        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,9,3,2,0])
         self.assertEqual(report["stages"][5]["status"],"blocked_no_independent_witness")
         for flag in ("independent_qualified","synthesis_authorized","new_outcomes_read",
                      "protected_outcomes_read","fit_performed"):
             self.assertIs(report[flag],False)
         self.assertEqual(report, v.replay(self.reg))
+
+    def test_loss_decomposition(self):
+        self.assertAlmostEqual(v.loss_components(1.2,2.,.25)["event_loss_remainder"],.7)
+        for args in ((.1,2.,.5),(1.,2.,1.1),(float("nan"),1.,.1)):
+            with self.assertRaises(ValueError):
+                v.loss_components(*args)
+
+    def test_direct_diagnostics(self):
+        d = v.replay(self.reg)["diagnostics"]
+        c = d["collins_recorded_choice_decomposition"]
+        self.assertAlmostEqual(c["v2_factorized"]["event_loss_remainder"],
+                               c["v3_geometric_attraction"]["event_loss_remainder"],places=12)
+        self.assertLess(c["v3_geometric_attraction"]["severe_recall"],c["v2_factorized"]["severe_recall"])
+        self.assertGreater(d["rtnet_choice_decomposition"]["primary"]["multiscale_kernel/factorial"]["signed_wrong_risk_bias"],0)
+        self.assertGreater(d["sable_dev_bound"]["observed_to_model_bound_ratio"],15)
+
+    def test_report_wrong_table(self):
+        with self.assertRaises(ValueError):
+            v.report_rows("| a | 1 |\\n| a | 2 |",("a",),2)
 
     def test_karami_interval_scope(self):
         row = next(r for r in self.reg["sources"] if r["id"] == "karami")

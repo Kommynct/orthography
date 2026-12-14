@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,7 +14,7 @@ STAGES = ("provenance", "sensory_structure", "direct_recognition", "context_sequ
           "learning_transfer", "independent_integration")
 BASE = "experiments/canonical-skeleton/results/"
 # Trusted source-specific routing. No runtime path, operation or exposure escalation.
-ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"]}
+ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"],"collins-base":[2,"development_exposed","fixed_nine_identity_choice","collins/collins-freeze-verified-20261211/report.json","b54ca4c16a6a9ef9b7b0c43091ae20d99f6ef8f5"],"collins-attraction":[2,"development_exposed","fixed_nine_identity_choice","factorized-v3/collins-geometric-attraction-20261211/results.json","62950d9d6ac2356a35917d84fca4f68f2f69bbe5"],"sable-dev-bound":[2,"development_exposed","conditional_matching_risk_bound","task-fusion-v3/fusion-v3-matched-20261211/risk-ceiling.json","d6dc98c873885b7487ad995f1ecae7eb17117538"],"sable-dev-reliability":[2,"development_exposed","conditional_matching_risk_reliability","absolute-risk-reliability/absolute-risk-reliability-20261211/results.json","596f3842d809af5cb982052521f746d18371685d"],"russian-dev":[2,"development_exposed","fixed_cyrillic_identity_choice","phase169/REPORT.md","4056cccc57a4e8e915dbf208ec0fed356546e141"],"loomis-registration":[2,"retired_negative","pooled_print_identity_choice","phase186/REPORT.md","6d02b8cad37251fc5e3f43da2fa7d11630524350"],"sloan-phase156":[2,"development_exposed","central_letter_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rastle-phase156":[3,"development_exposed","spoken_sequence_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"]}
 LEDGERS = {"history/DATA.md":"581126b09add06ee7af3efd753852e9abf094734","history/DATA-ARCHIVE-20261213-PRESCORE.md":"5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc"}
 REQUIRED_BLOCKED = ["german","morgenstern","russian-reserve","sable-former-hold","hobj-highvar","garrett-dots-practice","karami-other-cells","marzouki","unseen-family-direct"]
 SOURCE_COMMIT = "33fe7a504a42bd46e9e518b0112a85ad92090659"
@@ -106,6 +107,53 @@ def adapt(name, j):
     for flag in ("independent_qualified", "protected_outcomes_read"):
         if flag in j:
             rejected(j, flag)
+    if name == "collins-base":
+        rejected(j, "human_validated_observer")
+        c = j["source_counts"]
+        require(j["folds"] == len(c["readers"]) == 11 and len(c["identities"]) == 9
+                and c["presentations"] == 15840 and c["recorded_responses"] == 15679
+                and c["correct"] == 6947 and c["wrong_selections"] == 8732 and c["omissions"] == 161
+                and c["correct"]+c["wrong_selections"] == c["recorded_responses"]
+                and c["recorded_responses"]+c["omissions"] == c["presentations"], "Collins counts")
+        models = {k:compact_model(m, ("full_response_nll","wrong_choice_conditional_nll",
+                    "absolute_wrong_mae_reader_target","absolute_wrong_mae_target_pooled",
+                    "actual_wrong_fraction","mean_expected_wrong_fraction","response_brier",
+                    "nll_delta_vs_identity_95pct_reader_bootstrap","tail")) for k,m in j["models"].items()}
+        close(models["anchored_optical"]["full_response_nll"],1.7207113473325493,1e-12)
+        return "historical_descriptive", {"counts":{k:c[k] for k in ("presentations","recorded_responses",
+               "correct","wrong_selections","omissions")},"reader_count":11,"models":models}
+    if name == "collins-attraction":
+        require(j["status"] == "EXPOSED_SAME_FAMILY_ONLY_NOT_QUALIFIED"
+                and j["no_new_human_data"] is True and len(j["attraction_weight_by_reader"]) == 11,
+                "Collins attraction scope")
+        require(set(j["models"]) == {"v1_optical_bias","v2_factorized","v3_geometric_attraction"},
+                "Collins attraction models")
+        close(j["models"]["v3_geometric_attraction"]["directed_top10_recall"],.7)
+        return "historical_failure", compact_model(j, ("models","fit","counts_sha256","attraction"))
+    if name == "sable-dev-bound":
+        require(j["status"] == "EXPOSED_POSTHOC_STRUCTURAL_BOUND_NOT_INDEPENDENT"
+                and j["supported_pairs"] == 499 and j["supported_nonzero_wrong_pairs"] == 24,
+                "Sable bound scope")
+        bound = max(1/(1+math.exp(-b[0])) for b in j["coefficients"])
+        close(bound,j["maximum_possible_wrong_probability"],1e-12)
+        require(len(j["nonzero_supported_pairs"]) == 24, "Sable pair coverage")
+        for pair in j["nonzero_supported_pairs"]:
+            close(pair["observed"]/pair["opportunities"],pair["observed_rate"],1e-12)
+            close(pair["opportunities"]*bound,pair["maximum_model_expected_count"],1e-12)
+        close(bound,.022018368865420287,1e-12)
+        return "historical_failure", {"bound":bound,"pairs":j["nonzero_supported_pairs"],
+                  "supported_pairs":499,"scope":j["scope"],"uncertainty":j["uncertainty"]}
+    if name == "sable-dev-reliability":
+        require(j["status"] == "EXPOSED_ABSOLUTE_RISK_RELIABILITY"
+                and j["support"]["readers"] == 50 and j["support"]["responses"] == 3400
+                and j["support"]["wrong"] == 65 and len(j["pairs"]) == 499
+                and len(j["splits"]) == 1000,"Sable reliability scope")
+        require(sum(p["errors"] for p in j["pairs"]) == 63
+                and sum(p["errors"] > 0 for p in j["pairs"]) == 24,"Sable support")
+        close(j["split_summary"]["top1_agree"]["mean"],.349)
+        require(j["split_summary"]["top10_valid_splits"] == 976,"Sable split support")
+        return "historical_descriptive", compact_model(j, ("support","split_summary","split_note",
+             "simultaneous_interval_note","historical_prediction_comparison","pairs"))
     if name == "phase163-structure":
         names = ["elbow", "rotated_elbow", "disconnected", "relocated_component", "counter",
                  "junction_faint", "translated_disconnected", "offset_counter", "faded_component",
@@ -289,6 +337,145 @@ def adapt(name, j):
     raise ValueError("unknown adapter")
 
 
+def report_rows(text, names, width):
+    rows = {}
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            continue
+        parts = [v.strip() for v in line.strip("|").split("|")]
+        if parts[0] in names:
+            require(parts[0] not in rows and len(parts) == width, "report table structure")
+            rows[parts[0]] = parts[1:]
+    require(set(rows) == set(names), "report row coverage")
+    return rows
+
+
+def adapt_report(name, text):
+    # Pinned aggregate reports only. Their decimal precision and uncertainty limits remain explicit.
+    if name == "russian-dev":
+        require("7,117 DEV-FIT / 3,799 exposed DEV-EVAL trials, 1,073 wrong, 23 omissions" in text
+                and "neither reserve's outcomes accessed" in text, "Russian partition scope")
+        names = ("Courier crowded","Courier uncrowded","Georgia crowded","Georgia uncrowded")
+        rows = report_rows(text,names,6)
+        models = ("credit","displacement","visibility","combined_ownership","shared")
+        scores = {k:{m:dict(zip(("rank","conditional_wrong_nll"),map(float,v.split("/")),strict=True))
+                    for m,v in zip(models,row,strict=True)} for k,row in rows.items()}
+        tail = re.search(r"Absolute severe directed residuals remain: (.*?)\. Worst-target ranks",text)
+        require(tail is not None, "Russian tail missing")
+        pairs = []
+        for cell in tail[1].split("; "):
+            m = re.fullmatch(r"(Georgia|Courier) (uncrowded|crowded) (.+?) (\d+)/(\d+) vs credit ([\d.]+)/displacement ([\d.]+)",cell)
+            require(m is not None,"Russian tail schema")
+            f,c,p,e,n,credit,disp = m.groups()
+            pairs.append({"condition":f+" "+c,"pair":p,"errors":int(e),"offers":int(n),
+                          "credit_expected":float(credit),"displacement_expected":float(disp)})
+        require(len(pairs)==4,"Russian pair coverage")
+        require("[-.0628,-.0298]" in text and "[-.0857,-.0144]" in text,"Russian CI scope")
+        return "historical_failure",{"dev_fit":7117,"dev_eval":3799,"wrong":1073,"omissions":23,
+                "scores":scores,"pairs":pairs,"displacement_wrong_nll_delta_reader_ci":[-.0628,-.0298],
+                "displacement_wrong_nll_delta_family_ci":[-.0857,-.0144],
+                "precision":"rounded aggregate report, not original trial-level recomputation"}
+    if name == "loomis-registration":
+        require("46 valid rows/11316 trials/4313 errors, six shared readers" in text
+                and "Close pooled Loomis nuisance branch" in text,"Loomis scope")
+        names = tuple(f"{rep} {state}" for rep in ("pixel","DINO") for state in ("intact","mismatch","marginal","known"))
+        rows = report_rows(text,names,3)
+        keys = ("full_nll","conditional_wrong_nll","rank","absolute_wrong_l1","orientation_nll")
+        scores = {k:{direction:dict(zip(keys,map(float,v.split("/")),strict=True))
+                for direction,v in zip(("latin_fit_braille","braille_fit_latin"),row,strict=True)}
+                for k,row in rows.items()}
+        pairs = []
+        for m in re.finditer(r"(Braille|Latin) ([A-Z]→[A-Z])(\d+)/246, expected intact([\d.]+)/mismatch([\d.]+)/marginal([\d.]+)/known([\d.]+)|([A-Z]→[A-Z])(\d+) expected([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)",text):
+            a=m.groups()
+            if a[0]:
+                pairs.append({"family":a[0],"pair":a[1],"errors":int(a[2]),"offers":246,
+                    **dict(zip(("intact","mismatch","marginal","known"),map(float,a[3:7]),strict=True))})
+            else:
+                pairs.append({"family":"Latin","pair":a[7],"errors":int(a[8]),"offers":246,
+                    **dict(zip(("intact","mismatch","marginal","known"),map(float,a[9:13]),strict=True))})
+        require(len(pairs)==3,"Loomis tail coverage")
+        return "historical_failure", {"trials":11316,"errors":4313,"shared_readers":6,"scores":scores,
+                "pairs":pairs,"precision":"rounded aggregate report; shared readers; no new fits"}
+    if name == "sloan-phase156":
+        names = ("Sloan 5deg","Sloan 10deg")
+        rows = report_rows(text,names,7)
+        keys = ("frozen_micro_rank","frozen_macro_rank","frozen_worst_target",
+                "frozen_wrong_nll","uniform_wrong_nll","nested_combined_wrong_nll")
+        require("49" in text or "Sloan" in text,"Sloan source report")
+        require("observed 194, conditional predicted count 18.59" in text
+                and ".9798/.9800 Sloan5/10 correct versus observed .7077/.6852" in text,"Sloan risk evidence")
+        return "historical_failure", {"conditions":{k:dict(zip(keys,map(float,v),strict=True))
+                for k,v in rows.items()},"frozen_correct":[.9798,.9800],"observed_correct":[.7077,.6852],
+                "directed_pair":{"pair":"S→R","condition":"5deg","observed_errors":194,
+                                 "expected_conditional_errors":18.59},
+                "precision":"rounded aggregate report; conditional expected count, not absolute pair risk"}
+    if name == "rastle-phase156":
+        rows = report_rows(text,("G","H"),6)
+        keys = ("factorized_full_nll","joint_full_nll","observed_triple_errors",
+                "factorized_expected_triple_errors","joint_expected_triple_errors")
+        require("Same 24 readers across G/H (not 48 independent readers)" in text
+                and "NO_RESPONSE/OTHER (G 1125, H 1150)" in text,"Rastle scope")
+        return "historical_descriptive", {"shared_readers":24,
+            "scripts":{k:dict(zip(keys,map(float,v),strict=True)) for k,v in rows.items()},
+            "valid_cvc":{"G":18842,"H":18818},"no_response_or_other":{"G":1125,"H":1150},
+            "note":"Empirical joint-pattern reference, not visual observer; phonological confounding."}
+    raise ValueError("unregistered aggregate report")
+
+
+def loss_components(full, wrong_nll, wrong_fraction):
+    require(all(math.isfinite(x) for x in (full,wrong_nll,wrong_fraction))
+            and full >= 0 and wrong_nll >= 0 and 0 <= wrong_fraction <= 1,"loss component input")
+    conditional_contribution = wrong_fraction*wrong_nll
+    residual = full-conditional_contribution
+    require(residual >= -1e-10,"negative loss remainder")
+    return {"full_nll":full,"conditional_wrong_nll":wrong_nll,"wrong_fraction":wrong_fraction,
+            "weighted_wrong_nll":conditional_contribution,"event_loss_remainder":residual}
+
+
+def diagnose(stages):
+    by = {r["id"]:r["metrics"] for s in stages for r in s["results"]}
+    c = by["collins-base"]["counts"]
+    q = c["wrong_selections"]/c["recorded_responses"]
+    cm = by["collins-attraction"]["models"]
+    c_loss = {k:{**loss_components(m["full_choice_nll"],m["conditional_wrong_nll"],q),
+                "severe_recall":m["directed_top10_recall"],
+                "wrong_risk_mae_per_presentation":m["absolute_wrong_mae_reader_target"]}
+              for k,m in cm.items()}
+    close(c_loss["v2_factorized"]["event_loss_remainder"],c_loss["v3_geometric_attraction"]["event_loss_remainder"],1e-12)
+    rt = {}
+    for cohort in ("primary","sensitivity"):
+        rt[cohort] = {k:{**loss_components(m["full_nll"],m["wrong_nll"],m["observed_error"]),
+                   "observed_wrong":m["observed_error"],"predicted_wrong":m["predicted_error"],
+                   "signed_wrong_risk_bias":m["predicted_error"]-m["observed_error"],
+                   "severe_recall":m["top10_recall"],"max_pair_error":m["max_pair_abs_error"]}
+                   for k,m in by["rtnet"][cohort]["models"].items()}
+    bound = by["sable-dev-bound"]["bound"]
+    reliability = by["sable-dev-reliability"]
+    strongest = max(by["sable-dev-bound"]["pairs"],key=lambda p:p["observed_rate"])
+    pairs = {(p["target"],p["rival"]):p for p in reliability["pairs"]}
+    pair = pairs[(strongest["target"],strongest["rival"])]
+    require(pair["offers"] == strongest["opportunities"] and pair["errors"] == strongest["observed"],
+            "Sable cross-archive pair parity")
+    close(pair["observed"],strongest["observed_rate"],1e-12)
+    # Retain separate source-specific evidence and units: no weighted global score or model admission.
+    return {"collins_recorded_choice_decomposition":c_loss,"rtnet_choice_decomposition":rt,
+            "nll_note":"Full loss minus empirical wrong fraction times conditional wrong loss; exact chain rule for positive normalized distributions, reported loss remainder may reflect archived numerical clipping. Collins conditional on recorded choices; RTNet reconstructed cohort. No omission NLL inferred.",
+            "sable_dev_bound":{"frozen_model_max_rival_probability":bound,"strongest_pair":strongest,
+                "simultaneous_interval":pair["simultaneous95"],"historical_predictions":pair["predictions"],
+                "observed_to_model_bound_ratio":strongest["observed_rate"]/bound,
+                "lower_interval_above_bound":pair["simultaneous95"][0]>bound,
+                "top1_reader_half_agreement":reliability["split_summary"]["top1_agree"]["mean"],
+                "note":"Same exposed 50 DEV readers in both archives. Not a new independent test."},
+            "failure_classes":{
+                "structural":"synthetic attachment collision corrected; human specificity not established",
+                "risk":"global error-head bound can exclude observed severe risks; RTNet digit probability miscalibrated",
+                "rivals":"Collins attraction improves conditional mean NLL with lower severe recall; Russian/Loomis directional tails persist",
+                "context":"Rastle empirical joint errors not predicted by independent positions; phonology not isolated",
+                "uncertainty":"Sable sparse pairs and overlapping repeated reader splits limit tail inference",
+                "eligibility":"no newly admitted independent source; never tune retired or held outcomes"},
+            "next_development_decision":"Use exposed development-only exact legal choices and a fixed, source-specific readout to test rival-conditioned evidence against risk-only recalibration. First establish an identifiable, non-retired development partition and verified geometry; do not repeat global temperature, shared head, erasure, registration or held tuning."}
+
+
 def replay(reg, root=ROOT, reader=checked_read):
     validate(reg)  # Entire registry validated before any evidence access.
     for path, sha in LEDGERS.items():
@@ -298,7 +485,8 @@ def replay(reg, root=ROOT, reader=checked_read):
     stages[0]["status"] = "archive_provenance_verified_only"
     for row in sorted(reg["sources"], key=lambda r:(r["stage"],r["id"])):
         data = reader(root, row["path"], row["blob"])
-        status, metrics = adapt(row["id"], strict_json(data))
+        status, metrics = (adapt(row["id"], strict_json(data)) if row["path"].endswith(".json")
+                           else adapt_report(row["id"], data.decode("utf-8")))
         stages[row["stage"]]["results"].append({**row, "status": status,
             "sha256": hashlib.sha256(data).hexdigest(), "metrics":metrics})
     for row in reg["blocked"]:
@@ -309,12 +497,14 @@ def replay(reg, root=ROOT, reader=checked_read):
         stage["status"] = "historical_failures_and_incomplete_coverage"
     stages[5]["status"] = "blocked_no_independent_witness"
     return {"schema":1, "mode":"pinned_aggregate_archive_replay", "source_commit":SOURCE_COMMIT,
-            "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":7, "nonhuman_control_count":3, "ledgers":LEDGERS,
+            "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":13,
+            "human_archive_count":15, "nonhuman_control_count":3, "ledgers":LEDGERS,
+            "diagnostics":diagnose(stages),
             "independent_qualified":False, "synthesis_authorized":False, "new_outcomes_read":False,
             "protected_outcomes_read":False, "fit_performed":False, "stages":stages,
-            "first_actionable_blocker":{"stage":1,"kind":"scientific_and_coverage",
-              "decision":"Compare existing structural diagnostics with exposed direct-risk and directed-tail failures before selecting a falsifiable development mechanism.",
-              "reason":"Phase163 numerical controls pass but do not establish human discrimination; VCS gates fail and qualitative rejected fixture persists."},
+            "first_actionable_blocker":{"stage":2,"kind":"scientific_and_identifiability",
+              "decision":"Localize risk-head versus conditional rival mechanism on explicitly authorized development evidence; freeze source-specific likelihood and negative controls before any fit.",
+              "reason":"Risk calibration, conditional directed ranks and severe tails fail separately. Numerical structural repair and average NLL cannot compensate. Stage1 coverage remains incomplete."},
             "highest_impact_qualification_blocker":{"stage":5,"kind":"data_and_science",
               "reason":"No admitted independent unseen-family complete actual-choice witness; direct risk and severe-rival failures remain."},
             "unresolved_downstream":["exact physical geometry and independent lineage/reader certification",
