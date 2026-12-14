@@ -1,0 +1,75 @@
+name: Identity mediation exposed development
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/identity-cascade-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-identity-cascade
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[identity-cascade]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 3
+          persist-credentials: true
+      - name: Verify exact explicit request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/identity-cascade-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='exposed-development-only' and req['protected']=='never_read'
+          assert req['id']=='identity-cascade-20261214-01'
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          changed=set(git('diff','--name-only','5a2e8ee73c995fcd6de8f2a10bd0fa1535496a29','HEAD').splitlines())
+          assert changed=={rel,'experiments/canonical-skeleton/identity_cascade.py','experiments/canonical-skeleton/test_identity_cascade.py','experiments/canonical-skeleton/IDENTITY_CASCADE_PROTOCOL.md','.github/workflows/identity-cascade.yml','PROJECT_STATE.md'}
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/identity-cascade')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Test, freeze predictions, score and archive
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton/"
+          python3 -m unittest test_identity_cascade -v
+          out="experiments/canonical-skeleton/results/identity-cascade/identity-cascade-20261214-01"
+          mkdir -p "$out"
+          python3 experiments/canonical-skeleton/identity_cascade.py prescore "$out/prescore.json"
+          sha256sum "$out/prescore.json"
+          python3 experiments/canonical-skeleton/identity_cascade.py score "$out/prescore.json" "$out/results.json"
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          j=json.loads((p/'results.json').read_text())
+          assert j['status']=='EXPOSED_SOURCE_TRANSFER_DEVELOPMENT_ONLY'
+          assert j['prediction_sha256']==hashlib.sha256((p/'prescore.json').read_bytes()).hexdigest()
+          assert j['fit_performed'] is True
+          assert all(j[k] is False for k in ('independent_qualified','synthesis_authorized','protected_outcomes_read','new_outcomes_read'))
+          assert set(j['primary_checks'])=={'Collins','Sloan/5deg','Sloan/10deg'}
+          assert len(j['source_groups'])==7
+          print(j['decision'])
+          PY
+          sha256sum "$out"/*.json
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/prescore.json" "$out/results.json"
+          git commit -m 'Archive exposed identity mediation comparison'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
