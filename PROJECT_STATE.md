@@ -5,7 +5,7 @@
 | Milestone | State |
 |---|---|
 | Evidence consolidation / staged verifier | Operational |
-| Cross-source observer development | Active; first protocol frozen |
+| Cross-source observer development | Active; first mechanism rejected |
 | Transferable mechanism validation | Pending |
 | Independent qualification | Blocked |
 | Joint synthesis / human reading validation | HOLD / pending |
@@ -14,7 +14,7 @@ User correction, Dec 14: do not require a new independent family before developm
 
 Verified [49211511422](https://github.com/Kommynct/orthography/actions/runs/49211511422), archive 31c3a36d340ecd3396c6e7e5c635ca510d7b996e: 31/31 tests; 25 adapters, 21 human archives, 18 human groups, three controls. [Registry](experiments/canonical-skeleton/staged-verifier-registry.json) archive-only; new fitting requires a separate exact authorization audit. No retired or protected reopening.
 
-First experiment: [sequential identity mediation](experiments/canonical-skeleton/IDENTITY_CASCADE_PROTOCOL.md). Existing Collins and Sloan counts/optical matrices, Rastle auxiliary only. Freeze low-to-high gain transition, matched direct/factorized/reversed/equal-gain/mixture/blind controls, source-held transfer, separate scoring. No new source payload or independent admission. Execution unverified.
+First experiment: [identity mediation result](experiments/canonical-skeleton/results/identity-cascade/identity-cascade-20261214-01/REPORT.md), 49221037332, 9/9 tests. Fixed lead rejected (8/16, 8/16, 5/20 checks); conditional wrong NLL worse than direct and factorized in all primary conditions. Forward/reverse near identical. Retire transition hypothesis; no grid rescue. Next: test a genuinely different sensory representation on verified permitted existing inputs, not another reweighting of the same optical distances. No new outcomes or qualification.
 
 Prior failures constrain the next mechanism: scalar-only risk rescue, Collins attraction, Russian displacement, covariance and shared-temperature fusion. [Failure routes](experiments/canonical-skeleton/STAGED_VERIFIER.md#completed-evidence-and-negative-results). Watanabe binary and qfdum hash drift/missing assets closed/deferred; no repeat search.
 

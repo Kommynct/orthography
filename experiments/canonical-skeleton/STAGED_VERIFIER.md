@@ -48,6 +48,8 @@ Preserve exact archive hashes and partitions, task/operation checks, original me
 
 ## Completed evidence and negative results
 
+- [Phase197 identity mediation](results/identity-cascade/identity-cascade-20261214-01/REPORT.md), 49221037332, 9/9 tests, fixed lead rejected; all three primary conditional wrong losses worse than direct/factorized, forward/reverse nearly identical, no new outcome access. Retire fixed transition; next target sensory representation, not another reweighting of frozen optical distances.
+
 - [Phase156](../../phase156/PROTOCOL.md) scoring and retrospective Sloan/Rastle source-held comparison; spoken and visual endpoints separate; linear-distance transfer failed.
 - [Phase169](../../phase169/REPORT.md) Russian directional displacement improves mean wrong NLL, severe directional residuals remain. Approximate geometry, within-family development only.
 - [Collins attraction](results/factorized-v3/collins-geometric-attraction-20261211/results.json): conditional loss improves, severe top-10 recall falls .90 to .70.
