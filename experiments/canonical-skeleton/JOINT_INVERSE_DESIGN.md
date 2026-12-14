@@ -2,6 +2,10 @@
 
 **Active architecture decision. User approved 2026-12-14.** Supersedes Phase205–209 constructor iteration. Phase119 constrained bilevel architecture and Phase152 audit are relevant prior evidence; their old stop instructions are superseded by the standing contract and current development scope. This is not formal observer qualification, synthesis authorization, or acceptance-v1 modification.
 
+## Phase212 binding correction after Phase211
+
+Follow [structural restoration](STRUCTURAL_RESTORATION_PROTOCOL.md) before the remainder of this plan. Phase211 produced fragmented blobs despite proxy improvement. User explicitly requires the valuable earlier restrictions back: actual minimized-skeleton constraints DURING construction, strong central radial mass weighting (ink and skeleton), few cohesive primary bodies and clean structures, no mirror/rotation/scaling-only distinctions including combined transforms. Preserve complementary boundaries and optics; never reduce all state to one skeleton. The Phase210 all-identity solver is retained, but Phase211's weak geometry feasible set and post-hoc skeleton checking are rejected. No new full alphabet until actual structural restoration works. [Rejection](results/adaptive-reader-diagnostic/adaptive-reader-diagnostic-20261214-01/REPORT.md).
+
 ## Why stop the previous method
 
 [Phase209 rejection](results/visible-chain/visible-chain-20261214-01/REPORT.md) and [Phase208](results/joint-birth/joint-birth-20261214-01/REPORT.md) demonstrate that increasingly sophisticated random trajectory/finite-subset births, worst-pair local edits, and reconstruction from one aggressive skeleton still favor overlaps, knots, forks, fragile counters and fragmentation. Region and visible-chain arms all fail legacy checks. Phase209 chain reconstruction improves cohesion but worsens collisions at both widths; 19/24 proposals per chain arm fail body retention. Phase207 exact vector export and feasibility restoration are useful components, not a solver. Phase152 independently diagnosed essentially the same architecture defect. Do not start Phase211 as another random constructor with more scoring or repair.

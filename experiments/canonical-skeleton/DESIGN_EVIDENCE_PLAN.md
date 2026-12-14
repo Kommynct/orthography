@@ -2,6 +2,10 @@
 
 **User approved 2026-12-14.** Supersedes the absolute observer-first research strategy in Phase119/197. Formal observer, solver, candidate and human gates remain unpassed. Acceptance-v1 is immutable. This is a development-track revision, not a gate waiver.
 
+## Phase212 binding structural restoration
+
+[Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md): Phase211 failed because structural requirements were weakened. Retain exact minimized-skeleton all-pair checks in constructive feasibility, physical radial center weighting of ink and axes, coherent primary body and clean curves, continuous bidirectional transform-only equivalence including independent scaling and combined reflection/rotation, every pair. Do not let recognition metrics compensate. Reuse earlier geometry mechanisms and preserve all gates; no new alphabet before structural restoration works.
+
 ## Phase210 active architecture
 
 **User approved after Phase209.** Follow [joint perceptual inverse design](JOINT_INVERSE_DESIGN.md), including all seven mandatory architecture corrections, numerical-core verification, causal intervention falsifiers and adaptive all-identity geometry integration. The earlier Phase205–209 protocols are archived controls, not active constructors. Stop random trajectory pools, subset selection, pair-only repairs and single-skeleton reconstruction. Return to genuine continuous joint optimization with complementary geometry and reading representations, separate transform equivalence witnesses and actual native/context/sequence evidence. No full alphabet until a new bounded frozen protocol is justified. [Phase209 rejection](results/visible-chain/visible-chain-20261214-01/REPORT.md); prior archive chain retained via reports and [history router](../../history/INDEX.md).
