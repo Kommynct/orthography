@@ -109,7 +109,7 @@ def birth(empty):
             p=np.stack((point(l),point(l)+tangent(l)*(h-l)/3,
                         point(h)-tangent(h)*(h-l)/3,point(h)))
             handles.append(p[1:3]-np.asarray(c.line(p[0],p[-1]))[1:3])
-        result.append(recenter(Graph(nodes,((0,1),(1,2)),np.asarray(handles))))
+        result.append(fit_parameter_chart(recenter(Graph(nodes,((0,1),(1,2)),np.asarray(handles)))))
     return tuple(result),{"empty_identities":N,"joint_birth_transactions":1,
                           "free_continuous_modes":coeff.tolist()}
 
@@ -271,8 +271,21 @@ def unpack(graphs,z):
     off=offsets(graphs)
     return tuple(g.unpack(z[off[i]:off[i+1]]) for i,g in enumerate(graphs))
 
+def parameter_bounds(graphs):
+    lo=[];hi=[]
+    for g in graphs:
+        for node in g.nodes:
+            lo.extend((2.5,3.,float(node[2])));hi.extend((21.5,21.,float(node[2])))
+        lo.extend([-7.]*g.handles.size);hi.extend([7.]*g.handles.size)
+    base=np.concatenate([g.pack() for g in graphs])
+    lo,hi=np.asarray(lo),np.asarray(hi)
+    if not np.isfinite(base).all() or np.any(base<lo) or np.any(base>hi):
+        raise ValueError("initial parameter chart out of bounds")
+    return lo,hi
+
 def smooth_proposal(graphs,desc,rows,limits,radius):
     base=np.concatenate([g.pack() for g in graphs])
+    lo,hi=parameter_bounds(graphs)
     off=offsets(graphs)
     predict=frozen_transport(graphs,desc,rows)
     p=np.array([r["similarity"] for r in rows])
@@ -295,14 +308,7 @@ def smooth_proposal(graphs,desc,rows,limits,radius):
     g=np.r_[g,p[passing]]
     K=np.vstack((K,J[passing]))
     ceilings=np.r_[limits["generated_peripheral"],np.full(int(passing.sum()),sr.LIMIT)]
-    lo=[];hi=[]
-    for g0 in graphs:
-        for node in g0.nodes:
-            # Radius changes have no derivative under frozen axis transport.
-            # Freeze them here rather than allowing arbitrary LP null moves.
-            lo.extend((2.5,3.,float(node[2])));hi.extend((21.5,21.,float(node[2])))
-        lo.extend([-7.]*g0.handles.size);hi.extend([7.]*g0.handles.size)
-    lo,hi=np.asarray(lo),np.asarray(hi)
+    # Radius is frozen by parameter_bounds: no thickness derivative in transport.
     bounds=list(zip(np.maximum(lo-base,-radius),np.minimum(hi-base,radius)))
     if any(a>b for a,b in bounds):
         return None,{"reason":"parameter_bounds"}
@@ -315,7 +321,19 @@ def smooth_proposal(graphs,desc,rows,limits,radius):
             "rows":len(p),"parameters":len(base),"linearization":"frozen observed-chain transport"}
     if gain<=0:
         return None,{**record,"reason":"no_predicted_gain"}
-    return unpack(graphs,base+delta),record
+    expected=J@delta
+    checks=[]
+    for h in (.05,.025):
+        observed=(predict(unpack(graphs,base+h*delta))-predict(unpack(graphs,base-h*delta)))/(2*h)
+        err=float(np.max(abs(observed-expected)))
+        scale=max(float(np.max(abs(observed))),float(np.max(abs(expected))),1e-12)
+        checks.append({"fraction":h,"max_absolute_error":err,"relative_error":err/scale})
+    record["directional_derivative_checks"]=checks
+    if checks[-1]["relative_error"]>.35 and checks[-1]["max_absolute_error"]>.02:
+        return None,{**record,"reason":"local_derivative_unreliable"}
+    trial=unpack(graphs,base+delta)
+    parameter_bounds(trial)
+    return trial,record
 
 def as_handle(p):
     return p[1:3]-np.asarray(c.line(p[0],p[-1]))[1:3]
@@ -333,6 +351,16 @@ def attach(g,e,t):
     edges=list(g.edges);edges[e]=(i,k);edges.append((k,j))
     handles=g.handles.copy();handles[e]=as_handle(l);handles=np.concatenate((handles,as_handle(h)[None]))
     return Graph(nodes,tuple(edges),handles),k
+
+def fit_parameter_chart(g):
+    # Exact subdivision, not clipping or loosening the optimizer box.
+    for _ in range(64):
+        bad=np.flatnonzero(np.max(abs(g.handles),axis=(1,2))>7.)
+        if not len(bad):
+            parameter_bounds([g])
+            return g
+        g,_=attach(g,int(bad[0]),.5)
+    raise ValueError("unable to subdivide cubic into bounded chart")
 
 def aligned_rival(i,j,desc,rows):
     q=next(r for r in rows if r["channel"]=="axis" and r["pair"]==sorted([i,j]))
@@ -469,6 +497,7 @@ def main(out):
             "initial":summary(ds,rows,w),"initial_guard_violations":bad,"limits":limits,"trace":[]}
     states=[("Initial joint birth",gs,ds)]
     (out/"partial.json").write_text(json.dumps(result,allow_nan=False)+"\n")
+    seen=set()
     if not bad:
         for k in range(STEPS):
             # One continuous LP proposal followed by two deterministic
@@ -483,10 +512,15 @@ def main(out):
                 elif all(a.serial()==b.serial() for a,b in zip(gs,trial)):
                     record={"reason":"unchanged_proposal"}
                 else:
-                    accepted,record=accept_trial(gs,ds,rows,w,trial,limits)
-                    if accepted is not None:
-                        gs,ds,rows,w=accepted
-                        states.append((f"{k+1}/{kind}",gs,ds))
+                    signature=json.dumps([g.serial() for g in gs]+[g.serial() for g in trial],sort_keys=True)
+                    if signature in seen:
+                        record={"reason":"duplicate_proposal_not_evaluated"}
+                    else:
+                        seen.add(signature)
+                        accepted,record=accept_trial(gs,ds,rows,w,trial,limits)
+                        if accepted is not None:
+                            gs,ds,rows,w=accepted
+                            states.append((f"{k+1}/{kind}",gs,ds))
                 result["trace"].append({"round":k+1,"kind":kind,"proposal":proposal,"result":record})
                 print(k+1,kind,record["reason"],flush=True)
                 (out/"partial.json").write_text(json.dumps(result,allow_nan=False)+"\n")
