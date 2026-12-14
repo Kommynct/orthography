@@ -311,6 +311,23 @@
       "operation": "archive_metrics_only",
       "qualification": false,
       "blocker": "independent positional model badly misses triple errors; not pure visual sequence validation"
+    },
+    {
+      "id": "rtnet-density",
+      "stage": 2,
+      "partition": "RTNet density comparison, same primary and sensitivity cohorts as rtnet; all 10 frozen models and four conditions",
+      "exposure": "development_exposed",
+      "task": "fixed_digit_choice",
+      "geometry": "stored noisy digits; approximate physical transformation, not certified deployed pixels",
+      "response": "complete eight-choice aggregated pair counts; all 7 rivals offered per target; no trial-level predictions",
+      "path": "experiments/canonical-skeleton/results/rtnet-density/rtnet-density-20261211-01/results.json",
+      "blob": "a2298b1469c35ddfcd61fd91bad9579ce54a96a2",
+      "protocol": "experiments/canonical-skeleton/RTNET_DENSITY_PROTOCOL.md",
+      "ledger": "A96; A82-84 same exposed RTNet source",
+      "lineage": "same RTNet participants, bases and digit family; same cohort and crossed folds; not independent from earlier rtnet",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "original density lead failed; diagnose aggregate risk-vs-rival residual without new fit or model selection"
     }
   ],
   "blocked": [

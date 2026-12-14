@@ -14,7 +14,7 @@ STAGES = ("provenance", "sensory_structure", "direct_recognition", "context_sequ
           "learning_transfer", "independent_integration")
 BASE = "experiments/canonical-skeleton/results/"
 # Trusted source-specific routing. No runtime path, operation or exposure escalation.
-ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"],"collins-base":[2,"development_exposed","fixed_nine_identity_choice","collins/collins-freeze-verified-20261211/report.json","b54ca4c16a6a9ef9b7b0c43091ae20d99f6ef8f5"],"collins-attraction":[2,"development_exposed","fixed_nine_identity_choice","factorized-v3/collins-geometric-attraction-20261211/results.json","62950d9d6ac2356a35917d84fca4f68f2f69bbe5"],"sable-dev-bound":[2,"development_exposed","conditional_matching_risk_bound","task-fusion-v3/fusion-v3-matched-20261211/risk-ceiling.json","d6dc98c873885b7487ad995f1ecae7eb17117538"],"sable-dev-reliability":[2,"development_exposed","conditional_matching_risk_reliability","absolute-risk-reliability/absolute-risk-reliability-20261211/results.json","596f3842d809af5cb982052521f746d18371685d"],"russian-dev":[2,"development_exposed","fixed_cyrillic_identity_choice","phase169/REPORT.md","4056cccc57a4e8e915dbf208ec0fed356546e141"],"loomis-registration":[2,"retired_negative","pooled_print_identity_choice","phase186/REPORT.md","6d02b8cad37251fc5e3f43da2fa7d11630524350"],"sloan-phase156":[2,"development_exposed","central_letter_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rastle-phase156":[3,"development_exposed","spoken_sequence_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"]}
+ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"],"collins-base":[2,"development_exposed","fixed_nine_identity_choice","collins/collins-freeze-verified-20261211/report.json","b54ca4c16a6a9ef9b7b0c43091ae20d99f6ef8f5"],"collins-attraction":[2,"development_exposed","fixed_nine_identity_choice","factorized-v3/collins-geometric-attraction-20261211/results.json","62950d9d6ac2356a35917d84fca4f68f2f69bbe5"],"sable-dev-bound":[2,"development_exposed","conditional_matching_risk_bound","task-fusion-v3/fusion-v3-matched-20261211/risk-ceiling.json","d6dc98c873885b7487ad995f1ecae7eb17117538"],"sable-dev-reliability":[2,"development_exposed","conditional_matching_risk_reliability","absolute-risk-reliability/absolute-risk-reliability-20261211/results.json","596f3842d809af5cb982052521f746d18371685d"],"russian-dev":[2,"development_exposed","fixed_cyrillic_identity_choice","phase169/REPORT.md","4056cccc57a4e8e915dbf208ec0fed356546e141"],"loomis-registration":[2,"retired_negative","pooled_print_identity_choice","phase186/REPORT.md","6d02b8cad37251fc5e3f43da2fa7d11630524350"],"sloan-phase156":[2,"development_exposed","central_letter_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rastle-phase156":[3,"development_exposed","spoken_sequence_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rtnet-density":[2,"development_exposed","fixed_digit_choice","rtnet-density/rtnet-density-20261211-01/results.json","a2298b1469c35ddfcd61fd91bad9579ce54a96a2"]}
 LEDGERS = {"history/DATA.md":"581126b09add06ee7af3efd753852e9abf094734","history/DATA-ARCHIVE-20261213-PRESCORE.md":"5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc"}
 REQUIRED_BLOCKED = ["german","morgenstern","russian-reserve","sable-former-hold","hobj-highvar","garrett-dots-practice","karami-other-cells","marzouki","unseen-family-direct"]
 SOURCE_COMMIT = "33fe7a504a42bd46e9e518b0112a85ad92090659"
@@ -102,11 +102,145 @@ def compact_model(m, keys):
     return {k: m[k] for k in keys}
 
 
+def fixed_rival_minimax(observed, q):
+    """Exact min_{0<=r<=1} max_j |observed_j-r*q_j|, aggregate diagnostic only."""
+    require(len(observed)==len(q)>0 and all(math.isfinite(x) and 0<=x<=1 for x in (*observed,*q)),
+            "minimax probability domain")
+    close(sum(q),1,1e-12)
+    require(sum(observed)<=1+1e-12,"observed wrong mass")
+    bound = 0.
+    witness = None
+    for j,(a,b) in enumerate(zip(observed,q,strict=True)):
+        if a-b > bound:
+            bound,witness = a-b,[j]
+        for k,(c,d) in enumerate(zip(observed,q,strict=True)):
+            if b+d:
+                candidate = (a*d-c*b)/(b+d)
+                if candidate > bound:
+                    bound,witness = candidate,[j,k]
+    lo,hi = 0.,1.
+    for a,b in zip(observed,q,strict=True):
+        if b:
+            lo=max(lo,(a-bound)/b)
+            hi=min(hi,(a+bound)/b)
+        else:
+            require(a<=bound+1e-12,"zero-rival constraint")
+    require(lo<=hi+1e-12,"minimax bound feasibility")
+    r = (lo+hi)/2
+    close(max(abs(a-r*b) for a,b in zip(observed,q,strict=True)),bound,1e-12)
+    return bound,witness
+
+
+def aggregate_digit_diagnostic(m):
+    """Eight fixed choices: aggregate row KL chain rule and risk-only lower bound."""
+    labels=set(range(1,9))
+    pairs={(x["target"],x["rival"]):x for x in m["pairs"]}
+    require(len(m["pairs"])==56 and set(pairs)=={(i,j) for i in labels for j in labels if i!=j},
+            "digit legal offer coverage")
+    def kl(a,b):
+        if a==0:
+            return 0.
+        require(b>0,"impossible archived positive response")
+        return a*math.log(a/b)
+    n=errors=0
+    expected=ev=rv=full=0.
+    original_max=corrected_max=minimum_max=0.
+    original_worst=corrected_worst=bound_witness=None
+    rows=[]
+    for i in sorted(labels):
+        rivals=sorted(labels-{i})
+        ps=[pairs[i,j] for j in rivals]
+        N=ps[0]["offers"]
+        require(type(N) is int and N>0 and all(x["offers"]==N for x in ps),"common target opportunities")
+        for x in ps:
+            require(type(x["observed_count"]) is int and 0<=x["observed_count"]<=N
+                    and math.isfinite(x["expected_count"]) and 0<=x["expected_count"]<=N,"pair counts")
+            close(x["observed_count"]/N,x["observed_risk"],1e-12)
+            close(x["expected_count"]/N,x["predicted_risk"],1e-12)
+        o=[x["observed_count"]/N for x in ps]
+        p=[x["expected_count"]/N for x in ps]
+        e,f=sum(o),sum(p)
+        require(0<=e<=1 and 0<f<1,"row error probability")
+        q=[x/f for x in p]
+        event=kl(e,f)+kl(1-e,1-f)
+        rival=sum(kl(a,e*b) for a,b in zip(o,q,strict=True))
+        direct=kl(1-e,1-f)+sum(kl(a,b) for a,b in zip(o,p,strict=True))
+        close(direct,event+rival,1e-12)
+        bound,witness=fixed_rival_minimax(o,q)
+        for j,a,b,c in zip(rivals,o,p,q,strict=True):
+            if abs(a-b)>original_max:
+                original_max,original_worst=abs(a-b),[i,j]
+            if abs(a-e*c)>corrected_max:
+                corrected_max,corrected_worst=abs(a-e*c),[i,j]
+        if bound>minimum_max:
+            minimum_max=bound
+            bound_witness={"target":i,"rivals":[rivals[k] for k in witness]}
+        n+=N
+        errors+=sum(x["observed_count"] for x in ps)
+        expected+=sum(x["expected_count"] for x in ps)
+        ev+=N*event
+        rv+=N*rival
+        full+=N*direct
+        rows.append({"target":i,"opportunities":N,"observed_wrong":e,"predicted_wrong":f,
+                     "event_kl":event,"weighted_rival_kl":rival,"minimum_max_pair_error_fixed_aggregate_q":bound})
+    require(n==m["n"] and errors==m["errors"],"digit aggregate denominator parity")
+    close(errors/n,m["observed_error"],1e-12)
+    close(expected/n,m["predicted_error"],1e-12)
+    close(original_max,m["max_pair_abs_error"],1e-12)
+    return {"n":n,"errors":errors,"event_kl":ev/n,"weighted_rival_kl":rv/n,"full_aggregate_kl":full/n,
+            "archived_max_pair_error":original_max,"perfect_aggregate_event_correction_max_pair_error":corrected_max,
+            "minimum_max_pair_error_any_aggregate_target_scalar":minimum_max,"original_worst":original_worst,
+            "event_corrected_worst":corrected_worst,"lower_bound_witness":bound_witness,"targets":rows}
+
+
+def adapt_density(j):
+    require(j["status"]=="RTNET_DENSITY_COMPETITION_DEVELOPMENT_ONLY"
+            and j["exact_physical_transform_verified"] is False
+            and j["protected_outcomes_read"] is False and j["independent_qualified"] is False,
+            "RTNet density scope")
+    sizes={"published_zero_exclusions":(57600,17111),"literal_preregistered_thresholds":(54720,15617)}
+    require(set(j["cohorts"])==set(sizes),"density cohort coverage")
+    out={}
+    for cohort,(n,errors) in sizes.items():
+        c=j["cohorts"][cohort]
+        require(c["folds"]==25 and c["lead"]=="density_7_bias/factorial" and c["development_success"] is False
+                and c["inclusion"]["included_trials"]==n and len(c["models"])==10,"density archived gate")
+        models={}
+        reference=None
+        for name,m in c["models"].items():
+            require(m["n"]==n and m["errors"]==errors and set(m["conditions"])=={"0","1","2","3"},
+                    "density comparison scope")
+            signature={(p["target"],p["rival"]):(p["offers"],p["observed_count"]) for p in m["pairs"]}
+            if reference is None:
+                reference=signature
+            require(signature==reference,"density model observation parity")
+            agg=aggregate_digit_diagnostic(m)
+            conditions={key:aggregate_digit_diagnostic(v) for key,v in m["conditions"].items()}
+            require(sum(v["n"] for v in conditions.values())==n
+                    and sum(v["errors"] for v in conditions.values())==errors,"condition count parity")
+            maps=[{(p["target"],p["rival"]):p for p in v["pairs"]} for v in m["conditions"].values()]
+            for p in m["pairs"]:
+                cells=[a[p["target"],p["rival"]] for a in maps]
+                require(sum(x["offers"] for x in cells)==p["offers"]
+                        and sum(x["observed_count"] for x in cells)==p["observed_count"],"condition pair parity")
+                close(sum(x["expected_count"] for x in cells),p["expected_count"],1e-8)
+            models[name]={"archived":compact_model(m,("full_nll","wrong_nll","brier","observed_error","predicted_error",
+                           "top10_recall","max_pair_abs_error","worst_observed_pair")),
+                          "aggregate":agg,"conditions":conditions,
+                          "paired_vs_deformation":m.get("paired_vs_deformation")}
+        out[cohort]={"lead":c["lead"],"original_lead_criteria":c["lead_criteria"],
+                     "original_development_success":False,"models":models}
+    return "historical_failure",{"cohorts":out,
+        "scope":"Retrospective aggregate fixed-target marginal rows only. Oracle diagnostic, not trial likelihood, fit, or predictor. The minimum bound is exact only for scalar rescaling of fixed aggregate conditional rival vectors. Stimulus-specific risk reweighting can change the aggregate rival vector; not ruled out. No prospective or independent evidence."}
+
+
 def adapt(name, j):
     # Reports describe prior exposure, not access performed by this replay.
     for flag in ("independent_qualified", "protected_outcomes_read"):
         if flag in j:
             rejected(j, flag)
+    if name == "rtnet-density":
+        return adapt_density(j)
     if name == "collins-base":
         rejected(j, "human_validated_observer")
         c = j["source_counts"]
@@ -473,6 +607,7 @@ def diagnose(stages):
     close(pair["observed"],strongest["observed_rate"],1e-12)
     # Retain separate source-specific evidence and units: no weighted global score or model admission.
     return {"collins_recorded_choice_decomposition":c_loss,"rtnet_choice_decomposition":rt,
+            "rtnet_density_aggregate_diagnostic":by["rtnet-density"],
             "nll_note":"Full loss minus empirical wrong fraction times conditional wrong loss; exact chain rule for positive normalized distributions, reported loss remainder may reflect archived numerical clipping. Collins conditional on recorded choices; RTNet reconstructed cohort. No omission NLL inferred.",
             "sable_dev_bound":{"frozen_model_max_rival_probability":bound,"strongest_pair":strongest,
                 "simultaneous_interval":pair["simultaneous95"],"historical_predictions":pair["predictions"],
@@ -487,7 +622,7 @@ def diagnose(stages):
                 "context":"Rastle empirical joint errors not predicted by independent positions; phonology not isolated",
                 "uncertainty":"Sable sparse pairs and overlapping repeated reader splits limit tail inference",
                 "eligibility":"no newly admitted independent source; never tune retired or held outcomes"},
-            "next_development_decision":"Use exposed development-only exact legal choices and a fixed, source-specific readout to test rival-conditioned evidence against risk-only recalibration. First establish an identifiable, non-retired development partition and verified geometry; do not repeat global temperature, shared head, erasure, registration or held tuning."}
+            "next_development_decision":"Prioritize conditional rival evidence separately from event risk. RTNet aggregate oracle event correction and minimax fixed-rival bounds test the limitation without fitting. Do not promote a historical model or use pair-specific learned constants. Before a new prospective mechanistic comparison, verify non-retired development partition and geometry. No repeat global temperature, shared head, erasure, registration or held tuning."}
 
 
 def replay(reg, root=ROOT, reader=checked_read):
@@ -512,7 +647,7 @@ def replay(reg, root=ROOT, reader=checked_read):
     stages[5]["status"] = "blocked_no_independent_witness"
     return {"schema":1, "mode":"pinned_aggregate_archive_replay", "source_commit":SOURCE_COMMIT,
             "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":13,
-            "human_adapter_count":15, "human_archive_count":14, "nonhuman_control_count":3, "ledgers":LEDGERS,
+            "human_adapter_count":16, "human_archive_count":15, "nonhuman_control_count":3, "ledgers":LEDGERS,
             "diagnostics":diagnose(stages),
             "independent_qualified":False, "synthesis_authorized":False, "new_outcomes_read":False,
             "protected_outcomes_read":False, "fit_performed":False, "stages":stages,

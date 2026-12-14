@@ -72,10 +72,10 @@ class VerifierTests(unittest.TestCase):
             return v.checked_read(root,path,sha)
         report = v.replay(self.reg, reader=reader)
         self.assertEqual(set(paths), set(v.LEDGERS) | {r["path"] for r in self.reg["sources"]})
-        self.assertEqual(len(paths), 20)
+        self.assertEqual(len(paths), 21)
         human_paths = {r["path"] for r in self.reg["sources"] if r["stage"] != 1 or r["id"] == "vcs"}
         self.assertEqual(report["human_archive_count"],len(human_paths))
-        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,9,3,2,0])
+        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,10,3,2,0])
         self.assertEqual(report["stages"][5]["status"],"blocked_no_independent_witness")
         for flag in ("independent_qualified","synthesis_authorized","new_outcomes_read",
                      "protected_outcomes_read","fit_performed"):
@@ -91,6 +91,31 @@ class VerifierTests(unittest.TestCase):
         j["models"]["anchored_optical"].pop("nll_delta_vs_identity_95pct_reader_bootstrap")
         with self.assertRaises(ValueError):
             v.adapt(row["id"],j)
+
+    def test_fixed_rival_minimax(self):
+        b,w=v.fixed_rival_minimax([.4,.1],[.2,.8])
+        self.assertAlmostEqual(b,.3)
+        self.assertEqual(w,[0,1])
+        self.assertAlmostEqual(v.fixed_rival_minimax([.2,.4],[0.,1.])[0],.2)
+        self.assertAlmostEqual(v.fixed_rival_minimax([.2,.3],[.4,.6])[0],0.)
+        for o,q in (([.8,.8],[.5,.5]),([.2,.1],[.3,.3]),([float("nan"),0],[.5,.5])):
+            with self.assertRaises(ValueError):
+                v.fixed_rival_minimax(o,q)
+
+    def test_density_aggregate_oracle(self):
+        row=next(r for r in self.reg["sources"] if r["id"]=="rtnet-density")
+        j=v.strict_json(v.checked_read(v.ROOT,row["path"],row["blob"]))
+        _,d=v.adapt(row["id"],j)
+        m=d["cohorts"]["published_zero_exclusions"]["models"]["density_7_bias/factorial"]["aggregate"]
+        self.assertAlmostEqual(m["event_kl"],.04481137117872705,places=12)
+        self.assertAlmostEqual(m["weighted_rival_kl"],.033016886297154616,places=12)
+        self.assertAlmostEqual(m["perfect_aggregate_event_correction_max_pair_error"],.09829977336604834,places=12)
+        self.assertAlmostEqual(m["minimum_max_pair_error_any_aggregate_target_scalar"],.07785361618446494,places=12)
+        self.assertEqual(m["lower_bound_witness"],{"target":1,"rivals":[7,8]})
+        bad=copy.deepcopy(j["cohorts"]["published_zero_exclusions"]["models"]["uniform"])
+        bad["pairs"][0]["rival"]=bad["pairs"][1]["rival"]
+        with self.assertRaises(ValueError):
+            v.aggregate_digit_diagnostic(bad)
 
     def test_loss_decomposition(self):
         self.assertAlmostEqual(v.loss_components(1.2,2.,.25)["event_loss_remainder"],.7)
