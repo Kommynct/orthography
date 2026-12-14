@@ -257,6 +257,7 @@ def feature_audit(a,mat,key):
     for k,q in enumerate(transforms(canon)):
         D=distance(embed(q,"optical"),t,"optical").detach().numpy()
         mat[key+"__canonical__"+str(k)]=D
+        D=D.copy()
         np.fill_diagonal(D,np.inf)
         i,j=np.unravel_index(np.argmin(D),D.shape)
         trans.append({"transform":("identity","mirror_x","mirror_y","rotate180","rotate90","rotate270")[k],"minimum":float(D[i,j]),"pair":LABELS[i]+LABELS[j]})
@@ -372,6 +373,7 @@ def main(out):
     (out/"chart.svg").write_text(chart(paths))
     cairosvg.svg2png(url=str(out/"chart.svg"),write_to=str(out/"chart.png"))
     result=evaluate(paths,out)
+    (out/"details.json").write_text(json.dumps(result,separators=(",",":"),allow_nan=False)+"\n")
     summary={"status":"EXPLORATORY_UNQUALIFIED","source_commit":os.environ.get("GITHUB_SHA"),
              "seed":SEED,"advance":ADV,"em":24,"stages":STAGES,"steps":300,"pins":inputs,
              "empty_start":True,"prior_geometry_seed_used":False,"protected_outcomes_read":False,
@@ -383,7 +385,6 @@ def main(out):
                                       "canonical":r["canonical_cross_other"],
                                       "feature_margins":{k:{x:v[x] for x in ("minimum","nonpositive")} for k,v in r["models"].items()}} for name,r in result["features"].items()},
              "files":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(out.iterdir()) if f.is_file()}}
-    (out/"details.json").write_text(json.dumps(result,separators=(",",":"),allow_nan=False)+"\n")
     (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":
