@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: true
       - name: Verify fresh explicit request
         run: |
@@ -47,6 +47,13 @@ jobs:
               suffix=next(s for s in ('marzouki-project','marzouki-opportunities') if req['id'].endswith('-'+s))
               assert [p for p in patterns if fnmatchcase(req['id'],p)]==['*-'+suffix]
               assert '['+suffix+']' in git('log','-1','--format=%B')
+          if req['id'].endswith('-developmental-mask'):
+              from fnmatch import fnmatchcase
+              patterns=re.findall(r'^\s+(\*-[a-z-]+)\)',pathlib.Path('.github/workflows/recognition-task-provenance.yml').read_text(),re.M)
+              assert [p for p in patterns if fnmatchcase(req['id'],p)]==['*-developmental-mask']
+              assert '[developmental-mask]' in git('log','-1','--format=%B')
+              changed=set(git('diff','--name-only','31c3a36d340ecd3396c6e7e5c635ca510d7b996e','HEAD').splitlines())
+              assert changed=={rel,'experiments/canonical-skeleton/developmental_mask_source.py','experiments/canonical-skeleton/test_developmental_mask_source.py','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md','.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md'}
           assert not req['id'].endswith('-marzouki-design'), 'retired ambiguous selector'
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -83,6 +90,7 @@ jobs:
             *-marzouki) "$py" -m unittest test_retained_response_schema test_marzouki_source -v; "$py" marzouki_source.py "$out/source.json" ;;
             *-retained) "$py" -m unittest test_retained_response_schema -v; "$py" retained_response_schema.py "$out/source.json" ;;
             *-arabicmask) "$py" -m unittest test_arabic_masking_schema -v; "$py" arabic_masking_schema.py "$out/source.json" ;;
+            *-developmental-mask) "$py" -m unittest test_developmental_mask_source -v; "$py" developmental_mask_source.py "$out/source.json" ;;
             *-existing) "$py" -m unittest test_existing_indexed_provenance -v; "$py" existing_indexed_provenance.py "$out/source.json" ;;
             *-troveexpand) "$py" -m unittest test_trove_file_discovery test_trove_file_expansion -v; "$py" trove_file_expansion.py "$out/source.json" ;;
             *-trove) "$py" -m unittest test_trove_file_discovery -v; "$py" trove_file_discovery.py "$out/source.json" ;;
@@ -110,6 +118,16 @@ jobs:
           assert j['prior_pdf_reused'] is True
           assert j['human_outcomes_interpreted'] is False and j['protected_outcomes_read'] is False
           assert j['independent_qualified'] is False
+          PY
+          fi
+          if [[ "$id" == *-developmental-mask ]]; then
+            "$py" - "$out/source.json" <<'PY'
+          import json,sys
+          j=json.load(open(sys.argv[1]))
+          assert j['status'] in {'DEVELOPMENTAL_MASK_SOURCE_ONLY','DEVELOPMENTAL_MASK_SOURCE_PARTIAL'}
+          assert j['project']=='r4uyx'
+          assert j['prior_sha256']=='7b4a2abfb169ba91b27bf8c5b064a7537826d0a439df0bcb3ab6803ac5d75bb9'
+          assert all(j[k] is False for k in ('participant_payloads_downloaded','human_outcome_values_interpreted','protected_outcomes_read','independent_qualified','code_executed'))
           PY
           fi
           sha256sum "$out"/*.json
