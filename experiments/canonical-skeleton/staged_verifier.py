@@ -327,13 +327,40 @@ def adapt_retired(name,j):
         require(j["status"]=="DEVELOPMENT_EXPOSED" and j["protected_access"] is False and j["raw_outcomes_exported"] is False
                 and j["gaze_values_interpreted"] is False and set(j["experiments"])=={"Feedback2","Feedback3"},"SFU scope")
         out={}
+        mappings={"Feedback2":(0,0,1,1,2,3,2,3),"Feedback3":(0,0,1,1,2,2,3,3)}
         for name,other,n,w,short,sw in (("Feedback2","Feedback3",17856,8008,1616,709),("Feedback3","Feedback2",12816,5127,685,376)):
             c=j["experiments"][name]; out[name]={}
+            targets=mappings[name]
+            legal={(i,t,r) for i,t in enumerate(targets) for r in range(4) if r!=t}
             for k,N,W in (("complete",n,w),("shorter_prefix",short,sw),("transfer_from_"+other,n,w)):
                 d=c[k]; require(d["lead_admitted"] is False and len(d["models"])==8,"SFU admission")
+                reference=None
                 for m in d["models"].values():
-                    require(m["n"]==N and m["wrong"]==W and len(m["pair_risks"])==12,"SFU counts")
-                out[name][k]=compact_model(d,("models","comparisons","lead_admitted"))
+                    require(m["n"]==N and m["wrong"]==W and len(m["pair_risks"])==24,"SFU counts")
+                    pairs={(p["stimulus"],p["target"],p["rival"]):p for p in m["pair_risks"]}
+                    require(set(pairs)==legal,"SFU stimulus-conditioned offer coverage")
+                    total=errors=0
+                    signature={}
+                    for i,t in enumerate(targets):
+                        row=[pairs[i,t,r] for r in range(4) if r!=t]
+                        count=row[0]["n"]
+                        require(type(count) is int and count>0 and all(p["n"]==count for p in row),"SFU stimulus denominators")
+                        total+=count
+                        for p in row:
+                            require(0<=p["observed"]<=1 and 0<=p["predicted"]<=1,"SFU probability bounds")
+                            observed=round(count*p["observed"])
+                            close(count*p["observed"],observed,1e-8)
+                            close(abs(p["observed"]-p["predicted"]),p["abs_error"],1e-12)
+                            signature[(i,t,p["rival"])]=(count,observed)
+                            errors+=observed
+                        require(sum(p["observed"] for p in row)<=1+1e-12
+                                and sum(p["predicted"] for p in row)<=1+1e-12,"SFU wrong mass")
+                    require(total==N and errors==W,"SFU actual count parity")
+                    if reference is None: reference=signature
+                    require(signature==reference,"SFU observation parity across models")
+                out[name][k]={**compact_model(d,("models","comparisons","lead_admitted")),
+                              "directed_cell_unit":"stimulus_state × wrong_category",
+                              "directed_cell_count":24}
         return out
     raise ValueError("unregistered retired adapter")
 

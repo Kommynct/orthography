@@ -39,9 +39,9 @@ jobs:
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/staged-verifier')/req['id']).exists()
-          base='15793f1ba90f0274ea193a22adf4df9f17510c02'
+          base='b22551b45e7143b5238c70ec8ca668108fc97c1e'
           changed=set(git('diff','--name-only',base,'HEAD').splitlines())
-          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','experiments/canonical-skeleton/staged-verifier-registry.json','.github/workflows/staged-verifier.yml','PROJECT_STATE.md','experiments/canonical-skeleton/STAGED_VERIFIER.md','experiments/canonical-skeleton/HANDOFF.md'}
+          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','.github/workflows/staged-verifier.yml','PROJECT_STATE.md'}
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:

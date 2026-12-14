@@ -136,6 +136,17 @@ class VerifierTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.adapt(r["id"],j)
 
+    def test_sfu_stimulus_conditioned_cells(self):
+        r=next(x for x in self.reg["sources"] if x["id"]=="sfu")
+        j=v.strict_json(v.checked_read(v.ROOT,r["path"],r["blob"]))
+        _,m=v.adapt(r["id"],j)
+        for experiment in m.values():
+            for partition in experiment.values():
+                self.assertEqual(partition["directed_cell_count"],24)
+        j["experiments"]["Feedback2"]["complete"]["models"]["joint_rule"]["pair_risks"][0]["target"]=1
+        with self.assertRaises(ValueError):
+            v.adapt(r["id"],j)
+
     def test_loss_decomposition(self):
         self.assertAlmostEqual(v.loss_components(1.2,2.,.25)["event_loss_remainder"],.7)
         for args in ((.1,2.,.5),(1.,2.,1.1),(float("nan"),1.,.1)):
