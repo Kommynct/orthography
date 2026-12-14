@@ -54,6 +54,13 @@ jobs:
               assert '[developmental-mask]' in git('log','-1','--format=%B')
               changed=set(git('diff','--name-only','31c3a36d340ecd3396c6e7e5c635ca510d7b996e','HEAD').splitlines())
               assert changed=={rel,'experiments/canonical-skeleton/developmental_mask_source.py','experiments/canonical-skeleton/test_developmental_mask_source.py','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md','.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md'}
+          if req['id'].endswith('-mask-task'):
+              from fnmatch import fnmatchcase
+              patterns=re.findall(r'^\s+(\*-[a-z-]+)\)',pathlib.Path('.github/workflows/recognition-task-provenance.yml').read_text(),re.M)
+              assert [p for p in patterns if fnmatchcase(req['id'],p)]==['*-mask-task']
+              assert '[mask-task]' in git('log','-1','--format=%B')
+              changed=set(git('diff','--name-only','106ee57c8777fc4001c399044846be63f7350175','HEAD').splitlines())
+              assert changed=={rel,'experiments/canonical-skeleton/developmental_mask_task.py','experiments/canonical-skeleton/test_developmental_mask_task.py','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md','.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md'}
           assert not req['id'].endswith('-marzouki-design'), 'retired ambiguous selector'
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -90,6 +97,7 @@ jobs:
             *-marzouki) "$py" -m unittest test_retained_response_schema test_marzouki_source -v; "$py" marzouki_source.py "$out/source.json" ;;
             *-retained) "$py" -m unittest test_retained_response_schema -v; "$py" retained_response_schema.py "$out/source.json" ;;
             *-arabicmask) "$py" -m unittest test_arabic_masking_schema -v; "$py" arabic_masking_schema.py "$out/source.json" ;;
+            *-mask-task) "$py" -m unittest test_developmental_mask_source test_developmental_mask_task -v; "$py" developmental_mask_task.py "$out/source.json" ;;
             *-developmental-mask) "$py" -m unittest test_developmental_mask_source -v; "$py" developmental_mask_source.py "$out/source.json" ;;
             *-existing) "$py" -m unittest test_existing_indexed_provenance -v; "$py" existing_indexed_provenance.py "$out/source.json" ;;
             *-troveexpand) "$py" -m unittest test_trove_file_discovery test_trove_file_expansion -v; "$py" trove_file_expansion.py "$out/source.json" ;;
@@ -128,6 +136,15 @@ jobs:
           assert j['project']=='r4uyx'
           assert j['prior_sha256']=='7b4a2abfb169ba91b27bf8c5b064a7537826d0a439df0bcb3ab6803ac5d75bb9'
           assert all(j[k] is False for k in ('participant_payloads_downloaded','human_outcome_values_interpreted','protected_outcomes_read','independent_qualified','code_executed'))
+          PY
+          fi
+          if [[ "$id" == *-mask-task ]]; then
+            "$py" - "$out/source.json" <<'PY'
+          import json,sys
+          j=json.load(open(sys.argv[1]))
+          assert j['status'] in {'DEVELOPMENTAL_MASK_TASK_DEFINITIONS_ONLY','DEVELOPMENTAL_MASK_TASK_DEFINITIONS_PARTIAL'}
+          assert j['project']=='r4uyx' and j['prior_sha256']=='f51be5a8b8ef21ea79bcf0bf7e9e5e467c2b45ddaf7a7a9239335f13e7f67171'
+          assert all(j[k] is False for k in ('inventory_complete','participant_payloads_downloaded','human_outcome_values_interpreted','protected_outcomes_read','independent_qualified','code_executed','choice_semantics_certified'))
           PY
           fi
           sha256sum "$out"/*.json
