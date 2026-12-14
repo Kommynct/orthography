@@ -9,11 +9,13 @@ class VisibleSkeleton(unittest.TestCase):
     def test_transformed_point_cloud(self):
         self.assertEqual(len(v.VISIBLE),80)
         points=np.array([[0.,0.],[2.,0.],[4.,0.],[4.,2.],[4.,4.],[2.,5.]])
-        ref=v.point_vectors(points,[(1.,1.,False,0)])[0]
         for grid in [[(1.6,1.6,False,0)],[(1.,1.,True,0)],[(1.,1.,False,90)],[(.75,1.,True,135)]]:
             moved=points@v.transform_matrices(grid)[0].T+[9.,17.]
-            q=v.point_vectors(moved,v.VISIBLE)
-            self.assertGreater(float((q@ref).max()),.98)
+            # Forward coverage is exact for the frozen grid. General
+            # rotate-then-inverse-scale is not closed under axis scaling
+            # followed by rotation; all real pair checks use both directions.
+            q=v.point_vectors(moved,[(1.,1.,False,0)])[0]
+            self.assertGreater(float((v.point_vectors(points,v.VISIBLE)@q).max()),.98)
 
     def test_gate_no_regression(self):
         self.assertFalse(v.better({"violations":1,"objective":0.},{"violations":0,"objective":1.}))
