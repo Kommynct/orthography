@@ -158,6 +158,23 @@ def merge_cuts(old,new):
     fresh=[c for c in new if cut_key(c) not in keys]
     return old+fresh,len(fresh)
 
+def sampled_mismatch(charts,bits,frames):
+    scores=[]
+    for brush in BRUSHES:
+        z=[[np.any(normalized_cover(ch,center,radius,brush,ang)[:,np.asarray(bb,bool)],axis=1)
+            for ang in ANGLES] for ch,bb,(center,radius) in zip(charts,bits,frames)]
+        for i,j in combinations(range(N),2):
+            values=[]
+            for source,target in ((i,j),(j,i)):
+                u=z[target][0]
+                for ang in range(len(ANGLES)):
+                    for perm in physical.dihedral():
+                        v=z[source][ang][perm]
+                        total=int(u.sum()+v.sum())
+                        values.append(float(np.count_nonzero(u!=v)/max(total,1)))
+            scores.append({"pair":[i,j],"brush":brush,"minimum":min(values)})
+    return {"minimum":min(q["minimum"] for q in scores),"pairs":scores}
+
 def solve(charts,blank,cuts=(),seconds=180.):
     if len(blank)!=N or any(len(q)!=len(ch.paths) or np.any(q) for q,ch in zip(blank,charts)):
         raise ValueError("all latent supports must start inactive")
@@ -197,7 +214,7 @@ def solve(charts,blank,cuts=(),seconds=180.):
     info["incumbent_max_violation"]=err
     if not np.isfinite(y).all() or err>1e-5:return None,{**info,"reason":"invalid_incumbent"}
     bits=[np.rint(y[q]).astype(int) for q in x]
-    selected=[]
+    selected=[];chosen_frames=[];exact_frames=[]
     for ch,fs,bb in zip(charts,frames,bits):
         choices=[(center,radius) for center,radius,f,_ in fs if y[f]>.5]
         if len(choices)!=1:raise ValueError("ambiguous normalization frame")
@@ -205,6 +222,7 @@ def solve(charts,blank,cuts=(),seconds=180.):
         exact_center,exact_radius=exact_frame(ch,bb)
         about_selected=max(float(np.linalg.norm(p.points-center,axis=1).max())
                            for p,k in zip(ch.paths,bb) if k)
+        chosen_frames.append((center,radius));exact_frames.append((exact_center,exact_radius))
         selected.append({"center":center.tolist(),"radius":radius,
                          "actual_arc_center":exact_center.tolist(),"actual_arc_radius":exact_radius,
                          "center_error":float(np.linalg.norm(center-exact_center)),
@@ -212,7 +230,11 @@ def solve(charts,blank,cuts=(),seconds=180.):
     for cut in cuts:
         if all(np.array_equal(bits[i],pattern) for i,pattern in cut["patterns"]):
             raise ValueError("violated exact conflict cut")
-    info.update(normalized_minimum_mismatch=float(y[t]),bits=[q.tolist() for q in bits],frames=selected)
+    sampled=sampled_mismatch(charts,bits,chosen_frames)
+    if y[t]>sampled["minimum"]+1e-6:
+        raise ValueError("selected-frame objective parity")
+    info.update(normalized_minimum_mismatch=float(y[t]),bits=[q.tolist() for q in bits],frames=selected,
+                selected_frame_mismatch=sampled,exact_arc_frame_mismatch=sampled_mismatch(charts,bits,exact_frames))
     return bits,info
 
 def rank(data):
