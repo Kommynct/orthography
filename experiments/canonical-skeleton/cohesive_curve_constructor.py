@@ -85,7 +85,7 @@ def intervals(p):
             yield clean(np.vstack((at(q,s,lo),q[(s>lo)&(s<hi)],at(q,s,hi))))
 
 @dataclass
-class Path:
+class CurvePath:
     ends: tuple
     controls: tuple
     points: np.ndarray
@@ -101,7 +101,7 @@ def path(ends,controls,kind):
     s=arclength(p)
     # Numerically uniform sampling of the true fitted curved path.
     t=np.linspace(0,s[-1],max(2,math.ceil(s[-1]/.15)+1))
-    return Path(ends,controls,at(p,s,t),t,kind)
+    return CurvePath(ends,controls,at(p,s,t),t,kind)
 
 @dataclass
 class Chart:
