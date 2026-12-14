@@ -1,0 +1,433 @@
+{
+  "status": "MARZOUKI_OPPORTUNITIES_ONLY",
+  "prior_sha256": "a630fc2983baddad8e460e63870b3705869e69d99e958420d81f6fbdb38f8c9b",
+  "prior_pdf_reused": true,
+  "files": [
+    {
+      "id": "925ns",
+      "size": 399424,
+      "sha256": "12aef5f68c10336b0fd53052b01c6b1fb57db07ce2746368694b1c5ac3b90440",
+      "physical_data_rows": 5760,
+      "nominal_rows": 5760,
+      "complete_design_rows": 5664,
+      "distinct_resolved_reader_keys": 32,
+      "rows_per_reader_histogram": {
+        "180": 32
+      },
+      "field_status_counts": {
+        "subject_nr": {
+          "present": 5760,
+          "resolved_nonempty": 5760
+        },
+        "condition": {
+          "present": 5760,
+          "resolved_nonempty": 5760
+        },
+        "language": {
+          "present": 5760,
+          "resolved_nonempty": 5760
+        },
+        "mask": {
+          "present": 5760,
+          "resolved_nonempty": 5760
+        },
+        "position": {
+          "present": 5760,
+          "resolved_nonempty": 5760
+        },
+        "target": {
+          "nonprinting_value": 192,
+          "present": 5760,
+          "resolved_nonempty": 5664,
+          "unresolved_nonprinting_value": 96
+        }
+      },
+      "distinct_resolved_design_values": {
+        "subject_nr": 32,
+        "condition": 3,
+        "language": 2,
+        "mask": 3,
+        "position": 3,
+        "target": 32
+      },
+      "stratum_rows": 5760,
+      "distinct_strata": 18,
+      "language_target_rows": 5664,
+      "design_columns": [
+        "subject_nr",
+        "condition",
+        "language",
+        "mask",
+        "position",
+        "target"
+      ],
+      "unread_columns": [
+        "count",
+        "CR",
+        "file",
+        "response(key)",
+        "accuracy",
+        "response_time",
+        "token"
+      ],
+      "raw_reader_keys_exported": false,
+      "outcome_rows_interpreted": 0,
+      "valid_response_trials_certified": false,
+      "offered_response_set_certified": false,
+      "warning": "Partial design rows are counted, not outcome-based exclusions. No inferred mappings, no formula evaluation.",
+      "condition_opportunities": [
+        {
+          "language": "Arabic",
+          "condition": "non-word",
+          "mask": "mask 1",
+          "position": "1",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "non-word",
+          "mask": "mask 3",
+          "position": "3",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "non-word",
+          "mask": "mask 5",
+          "position": "5",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "pseudoword",
+          "mask": "mask 1",
+          "position": "1",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "pseudoword",
+          "mask": "mask 3",
+          "position": "3",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "pseudoword",
+          "mask": "mask 5",
+          "position": "5",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "word",
+          "mask": "mask 1",
+          "position": "1",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "word",
+          "mask": "mask 3",
+          "position": "3",
+          "rows": 320
+        },
+        {
+          "language": "Arabic",
+          "condition": "word",
+          "mask": "mask 5",
+          "position": "5",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "non-word",
+          "mask": "mask 1",
+          "position": "5",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "non-word",
+          "mask": "mask 3",
+          "position": "3",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "non-word",
+          "mask": "mask 5",
+          "position": "1",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "pseudoword",
+          "mask": "mask 1",
+          "position": "5",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "pseudoword",
+          "mask": "mask 3",
+          "position": "3",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "pseudoword",
+          "mask": "mask 5",
+          "position": "1",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "word",
+          "mask": "mask 1",
+          "position": "5",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "word",
+          "mask": "mask 3",
+          "position": "3",
+          "rows": 320
+        },
+        {
+          "language": "English",
+          "condition": "word",
+          "mask": "mask 5",
+          "position": "1",
+          "rows": 320
+        }
+      ],
+      "target_field_codes_by_language": {
+        "Arabic": [
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00A8"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00A9"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00AA"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00AC"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00AD"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00AE"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00AF"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00B0"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00B1"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00B2"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00B3"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D8",
+              "U+00B9"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+00D9",
+              "U+201A"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D9",
+              "U+201E"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+00D9",
+              "U+2020"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D9",
+              "U+2021"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+00D9",
+              "U+2026"
+            ],
+            "opportunities": 192
+          }
+        ],
+        "English": [
+          {
+            "codepoints": [
+              "U+0062"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+0063"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+0064"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+0066"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+0067"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+0068"
+            ],
+            "opportunities": 192
+          },
+          {
+            "codepoints": [
+              "U+0069"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+006B"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+006C"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+006D"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+006E"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+0070"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+0072"
+            ],
+            "opportunities": 288
+          },
+          {
+            "codepoints": [
+              "U+0073"
+            ],
+            "opportunities": 96
+          },
+          {
+            "codepoints": [
+              "U+0074"
+            ],
+            "opportunities": 96
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "human_outcomes_interpreted": false,
+  "protected_outcomes_read": false,
+  "response_mapping_certified": false,
+  "deployed_geometry_certified": false,
+  "independent_qualified": false,
+  "original_projection": {
+    "status": "ORIGINAL_PROJECTION_FAILED",
+    "reason": "design value bound"
+  }
+}
