@@ -1,0 +1,140 @@
+{
+  "status": "EXACT_RETAINED_RESPONSE_SCHEMA_ONLY",
+  "prior_sha256": {
+    "recognition-task-provenance-20261213-arabicmask": "ecd112a5dda581baabbebe099e671ffc7341e716480c68126bf5e184c113b65e",
+    "recognition-task-provenance-20261213-existing": "eb15e150f962d7b6326dabd5cfa2c6d83a668325916d287e048a86ede9260946"
+  },
+  "ledger_sha256": {
+    "history/DATA.md": "e61a61be1d4eba47490df96b57ca09a1727828fa1517d2417d8f9bafe0b3fd0e",
+    "history/DATA-ARCHIVE-20261213-PRESCORE.md": "6efcc16c63b098b8eac5fb4d1864284521c357b9bd21e118657920431f12098e"
+  },
+  "files": [
+    {
+      "id": "925ns",
+      "node": "x6gb8",
+      "mode": "xlsx_header",
+      "size": 399424,
+      "sha256": "12aef5f68c10336b0fd53052b01c6b1fb57db07ce2746368694b1c5ac3b90440",
+      "sheets": [
+        {
+          "sheet_index": 1,
+          "dimension": "A1:M5761",
+          "first_row_cells": 13,
+          "recognized_header": [
+            null,
+            "subject_nr",
+            null,
+            "condition",
+            null,
+            "language",
+            "mask",
+            "position",
+            "response(key)",
+            "accuracy",
+            "response_time",
+            "target",
+            null
+          ],
+          "recognized_fields": 9,
+          "header_confirmed": true
+        }
+      ],
+      "embedded_images": 0,
+      "outcome_rows_interpreted": 0
+    },
+    {
+      "id": "baim7",
+      "node": "s9n2d",
+      "mode": "docx_structure",
+      "size": 157008,
+      "sha256": "6d63d6a0091d1b126f3ebb7645dc79db04efc32f7a36bbe3c126079484106b01",
+      "table_count": 0,
+      "tables": [],
+      "embedded_object_count": 0,
+      "embedded_image_count": 0,
+      "body_prose_inspected": false,
+      "outcome_rows_interpreted": 0
+    },
+    {
+      "id": "c3d49",
+      "node": "s9n2d",
+      "mode": "docx_structure",
+      "size": 145913,
+      "sha256": "9c20517131f4a52104288787fffa50865976ed12de940af797854961af8f5a28",
+      "table_count": 0,
+      "tables": [],
+      "embedded_object_count": 0,
+      "embedded_image_count": 0,
+      "body_prose_inspected": false,
+      "outcome_rows_interpreted": 0
+    },
+    {
+      "id": "cz8vx",
+      "node": "s9n2d",
+      "mode": "docx_structure",
+      "size": 122853,
+      "sha256": "8e360e6e333dd2a2f54946771465ca5fc4661271aabf3ef12028369b8250ce77",
+      "table_count": 0,
+      "tables": [],
+      "embedded_object_count": 0,
+      "embedded_image_count": 0,
+      "body_prose_inspected": false,
+      "outcome_rows_interpreted": 0
+    },
+    {
+      "id": "yptmq",
+      "node": "s9n2d",
+      "mode": "docx_structure",
+      "size": 64931,
+      "sha256": "a262ac51c9efdc4875d188ef221f48bff3fc74a2dee5b738b87a3062d90e7d3e",
+      "table_count": 1,
+      "tables": [
+        {
+          "rows": 20,
+          "first_row_cells": 1,
+          "recognized_header": null
+        }
+      ],
+      "embedded_object_count": 0,
+      "embedded_image_count": 0,
+      "body_prose_inspected": false,
+      "outcome_rows_interpreted": 0
+    },
+    {
+      "id": "a5u4f",
+      "node": "6n4ua",
+      "mode": "documentation",
+      "size": 445,
+      "sha256": "fd89c0314af92f040fdebf5aa6d3154ba0f28821b28c7714dcd85f32497b1e8d",
+      "field_documentation": [
+        "Data file definitions (csv files, labled by participant (P) numbers",
+        "AZ, Distance: 0 (control), 1 (forward pattern mask), 2 (metacontrast), 3 (crowding distance near), 4 (crowding distance far)",
+        "BL, Mask",
+        "BZ, Target",
+        "CA, Target Accuracy: 0 (error), 1 (correct)",
+        "CB, Target Correct Response; see also AF",
+        "CG, Target Response: 1 (diamond), 3 (square)",
+        "CH, Target RT (ms)"
+      ],
+      "physical_lines": 12,
+      "outcome_rows_interpreted": 0
+    },
+    {
+      "id": "qsp8r",
+      "node": "6n4ua",
+      "mode": "csv_header",
+      "size": 256661,
+      "sha256": "6c162214b100ab59812f6f1988c77e4ed1fd3184dc10a2b949c8795bbbf73895",
+      "encoding": "utf-8",
+      "column_count": 96,
+      "delimiter": "','",
+      "recognized_header": null,
+      "header_confirmed": false,
+      "outcome_rows_interpreted": 0
+    }
+  ],
+  "errors": [],
+  "human_outcomes_interpreted": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false
+}
