@@ -1,0 +1,2978 @@
+{
+  "status": "DEVELOPMENTAL_MASK_TASK_DEFINITIONS_ONLY",
+  "project": "r4uyx",
+  "prior_sha256": "f51be5a8b8ef21ea79bcf0bf7e9e5e467c2b45ddaf7a7a9239335f13e7f67171",
+  "inventory_complete": false,
+  "all_original_indexed_files_verified": true,
+  "participant_payloads_downloaded": false,
+  "human_outcome_values_interpreted": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false,
+  "code_executed": false,
+  "planned_files": [
+    {
+      "id": "fe6ch",
+      "extension": ".psyexp",
+      "size": 55001,
+      "sha256": "a3e8a28d7fee9b8654fc359351409714e9fe22f86823e2485fc76bdabe4551cb"
+    },
+    {
+      "id": "cxhmu",
+      "extension": ".psyexp",
+      "size": 55001,
+      "sha256": "9e1818635fab4636cb5bff2bac4b6405d1f1a9993d55d85e8eb93d4e02fbb78e"
+    },
+    {
+      "id": "6q7mz",
+      "extension": ".psyexp",
+      "size": 51656,
+      "sha256": "30e0d729b94ac8b0e3508fa1f9f22a2127967ef4d89bc0179a6ff2be56382a83"
+    },
+    {
+      "id": "tcu74",
+      "extension": ".psyexp",
+      "size": 52644,
+      "sha256": "adeb3f1106dc6af8403875ce4a087bfeb5f3e8b0017969413e31c70170536a59"
+    },
+    {
+      "id": "wn4y5",
+      "extension": ".psyexp",
+      "size": 52661,
+      "sha256": "0d9ab84724437e4b85de15672ccae29b5766da8de90311f3267a855f140008b1"
+    },
+    {
+      "id": "nja4z",
+      "extension": ".psyexp",
+      "size": 52671,
+      "sha256": "d01fd4c167e998a0386b843f7d6125e5a0737fe935aed5521ff66cc4ac765c2d"
+    },
+    {
+      "id": "c7b62",
+      "extension": ".r",
+      "size": 28032,
+      "sha256": "6c8482890f17cdbf77fb0216f6a479dc3ab57a9f6713f0e6727f180d720a2c77"
+    },
+    {
+      "id": "q7yxr",
+      "extension": ".r",
+      "size": 6197,
+      "sha256": "b8c4dab6b836f48366c0df298f708d52e883f505aa3a9a13915e747ef1caab52"
+    },
+    {
+      "id": "hw73z",
+      "extension": ".r",
+      "size": 22299,
+      "sha256": "a2e8324b849edd0f36d338ebd67390564f265dfd6f9adc38beea0c865dc8bb25"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "fe6ch",
+      "sha256": "a3e8a28d7fee9b8654fc359351409714e9fe22f86823e2485fc76bdabe4551cb",
+      "components": [
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "start2",
+          "settings": {
+            "name": "start2",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "start3",
+          "settings": {
+            "name": "start3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "objective",
+          "kind": "MouseComponent",
+          "name": "res1",
+          "settings": {
+            "name": "res1",
+            "startVal": "0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS11",
+          "settings": {
+            "name": "PAS11",
+            "ori": "0",
+            "pos": "(-0.70, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS21",
+          "settings": {
+            "name": "PAS21",
+            "ori": "0",
+            "pos": "(-0.30, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS31",
+          "settings": {
+            "name": "PAS31",
+            "ori": "0",
+            "pos": "(0.30, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS41",
+          "settings": {
+            "name": "PAS41",
+            "ori": "0",
+            "pos": "(0.70, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "MouseComponent",
+          "name": "res2",
+          "settings": {
+            "name": "res2",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "end",
+          "kind": "TextComponent",
+          "name": "end1",
+          "settings": {
+            "name": "end1",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "120",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "TextComponent",
+          "name": "rest1",
+          "settings": {
+            "name": "rest1",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "KeyboardComponent",
+          "name": "rest2",
+          "settings": {
+            "allowedKeys": "'space'",
+            "correctAns": "",
+            "forceEndRoutine": "True",
+            "name": "rest2",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "TextComponent",
+          "name": "start2_2",
+          "settings": {
+            "name": "start2_2",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "MouseComponent",
+          "name": "start3_2",
+          "settings": {
+            "name": "start3_2",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        }
+      ],
+      "loops": [
+        {
+          "name": "mainroop2",
+          "settings": {
+            "conditions": "None",
+            "conditionsFile": "",
+            "loopType": "sequential",
+            "nReps": "5",
+            "name": "mainroop2"
+          }
+        },
+        {
+          "name": "mainroop",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "figure.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "mainroop"
+          }
+        }
+      ],
+      "code_components_ignored": 0,
+      "task_code_executed": false,
+      "component_timing": [
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "start2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "start3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        },
+        {
+          "routine": "objective",
+          "kind": "MouseComponent",
+          "name": "res1",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS11",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.70, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS21",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.30, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS31",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.30, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS41",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.70, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "MouseComponent",
+          "name": "res2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        },
+        {
+          "routine": "end",
+          "kind": "TextComponent",
+          "name": "end1",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "120",
+            "pos": "(0, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "TextComponent",
+          "name": "rest1",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "KeyboardComponent",
+          "name": "rest2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "TextComponent",
+          "name": "start2_2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "MouseComponent",
+          "name": "start3_2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        }
+      ],
+      "literal_instruction_hints": [
+        {
+          "routine": "start",
+          "name": "start2",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS11",
+          "literal_text_sha256": "270d1da89aca6dbaabccef130328cc39ac207d0bbd0ab911f37b66349d3a25e5",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS21",
+          "literal_text_sha256": "992c610e66e139afe49563b571ac14f3aedb70332e54c611dc3fb4b00baf38d7",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS31",
+          "literal_text_sha256": "babba337cd81e1bcfb4685bbc41c9f8db3b5d248dc77c96cf1450eaa2b8f9ba7",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS41",
+          "literal_text_sha256": "77d95950a4e6b1c1acd3301d6a3b23ea4e3b49deb73cec88966abd7603886437",
+          "hints": []
+        },
+        {
+          "routine": "end",
+          "name": "end1",
+          "literal_text_sha256": "a68199a9cf172e68f119e5a7160acb78b4b40153968cb59b4d66d11616a08116",
+          "hints": []
+        },
+        {
+          "routine": "rest",
+          "name": "rest1",
+          "literal_text_sha256": "57354998bdcfdfbc37f674eecc404245021ca03ba98f629935d9fd132d9506b2",
+          "hints": []
+        },
+        {
+          "routine": "start_gene",
+          "name": "start2_2",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        }
+      ],
+      "flow": [
+        {
+          "kind": "LoopInitiator",
+          "name": "mainroop2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "mainroop"
+        },
+        {
+          "kind": "Routine",
+          "name": "fixstim"
+        },
+        {
+          "kind": "Routine",
+          "name": "main1"
+        },
+        {
+          "kind": "Routine",
+          "name": "maskstim"
+        },
+        {
+          "kind": "Routine",
+          "name": "objective"
+        },
+        {
+          "kind": "Routine",
+          "name": "subjective"
+        },
+        {
+          "kind": "Routine",
+          "name": "blank"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "mainroop"
+        },
+        {
+          "kind": "Routine",
+          "name": "rest"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "mainroop2"
+        },
+        {
+          "kind": "Routine",
+          "name": "end"
+        }
+      ]
+    },
+    {
+      "id": "cxhmu",
+      "sha256": "9e1818635fab4636cb5bff2bac4b6405d1f1a9993d55d85e8eb93d4e02fbb78e",
+      "components": [
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "start2",
+          "settings": {
+            "name": "start2",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "start3",
+          "settings": {
+            "name": "start3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "objective",
+          "kind": "MouseComponent",
+          "name": "res1",
+          "settings": {
+            "name": "res1",
+            "startVal": "0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS11",
+          "settings": {
+            "name": "PAS11",
+            "ori": "0",
+            "pos": "(-0.70, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS21",
+          "settings": {
+            "name": "PAS21",
+            "ori": "0",
+            "pos": "(-0.30, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS31",
+          "settings": {
+            "name": "PAS31",
+            "ori": "0",
+            "pos": "(0.30, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS41",
+          "settings": {
+            "name": "PAS41",
+            "ori": "0",
+            "pos": "(0.70, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "MouseComponent",
+          "name": "res2",
+          "settings": {
+            "name": "res2",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "end",
+          "kind": "TextComponent",
+          "name": "end1",
+          "settings": {
+            "name": "end1",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "120",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "TextComponent",
+          "name": "rest1",
+          "settings": {
+            "name": "rest1",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "height"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "KeyboardComponent",
+          "name": "rest2",
+          "settings": {
+            "allowedKeys": "'space'",
+            "correctAns": "",
+            "forceEndRoutine": "True",
+            "name": "rest2",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "TextComponent",
+          "name": "start2_2",
+          "settings": {
+            "name": "start2_2",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "MouseComponent",
+          "name": "start3_2",
+          "settings": {
+            "name": "start3_2",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        }
+      ],
+      "loops": [
+        {
+          "name": "mainroop2",
+          "settings": {
+            "conditions": "None",
+            "conditionsFile": "",
+            "loopType": "sequential",
+            "nReps": "5",
+            "name": "mainroop2"
+          }
+        },
+        {
+          "name": "mainroop",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "figure.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "mainroop"
+          }
+        }
+      ],
+      "code_components_ignored": 0,
+      "task_code_executed": false,
+      "component_timing": [
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "start2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "start3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        },
+        {
+          "routine": "objective",
+          "kind": "MouseComponent",
+          "name": "res1",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS11",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.70, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS21",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.30, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS31",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.30, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "TextComponent",
+          "name": "PAS41",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.70, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "subjective",
+          "kind": "MouseComponent",
+          "name": "res2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        },
+        {
+          "routine": "end",
+          "kind": "TextComponent",
+          "name": "end1",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "120",
+            "pos": "(0, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "TextComponent",
+          "name": "rest1",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "height",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "rest",
+          "kind": "KeyboardComponent",
+          "name": "rest2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "TextComponent",
+          "name": "start2_2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "start_gene",
+          "kind": "MouseComponent",
+          "name": "start3_2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        }
+      ],
+      "literal_instruction_hints": [
+        {
+          "routine": "start",
+          "name": "start2",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS11",
+          "literal_text_sha256": "270d1da89aca6dbaabccef130328cc39ac207d0bbd0ab911f37b66349d3a25e5",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS21",
+          "literal_text_sha256": "992c610e66e139afe49563b571ac14f3aedb70332e54c611dc3fb4b00baf38d7",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS31",
+          "literal_text_sha256": "babba337cd81e1bcfb4685bbc41c9f8db3b5d248dc77c96cf1450eaa2b8f9ba7",
+          "hints": []
+        },
+        {
+          "routine": "subjective",
+          "name": "PAS41",
+          "literal_text_sha256": "77d95950a4e6b1c1acd3301d6a3b23ea4e3b49deb73cec88966abd7603886437",
+          "hints": []
+        },
+        {
+          "routine": "end",
+          "name": "end1",
+          "literal_text_sha256": "a68199a9cf172e68f119e5a7160acb78b4b40153968cb59b4d66d11616a08116",
+          "hints": []
+        },
+        {
+          "routine": "rest",
+          "name": "rest1",
+          "literal_text_sha256": "57354998bdcfdfbc37f674eecc404245021ca03ba98f629935d9fd132d9506b2",
+          "hints": []
+        },
+        {
+          "routine": "start_gene",
+          "name": "start2_2",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        }
+      ],
+      "flow": [
+        {
+          "kind": "LoopInitiator",
+          "name": "mainroop2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "mainroop"
+        },
+        {
+          "kind": "Routine",
+          "name": "fixstim"
+        },
+        {
+          "kind": "Routine",
+          "name": "main1"
+        },
+        {
+          "kind": "Routine",
+          "name": "maskstim"
+        },
+        {
+          "kind": "Routine",
+          "name": "objective"
+        },
+        {
+          "kind": "Routine",
+          "name": "subjective"
+        },
+        {
+          "kind": "Routine",
+          "name": "blank"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "mainroop"
+        },
+        {
+          "kind": "Routine",
+          "name": "rest"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "mainroop2"
+        },
+        {
+          "kind": "Routine",
+          "name": "end"
+        }
+      ]
+    },
+    {
+      "id": "6q7mz",
+      "sha256": "30e0d729b94ac8b0e3508fa1f9f22a2127967ef4d89bc0179a6ff2be56382a83",
+      "components": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "name": "res3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "name": "text_5",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "allowedKeys": "'space'",
+            "correctAns": "",
+            "forceEndRoutine": "True",
+            "name": "key_resp",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "name": "res4",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "name": "pas11",
+            "ori": "0",
+            "pos": "(-0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "name": "pas22",
+            "ori": "0",
+            "pos": "(-0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "name": "pas33",
+            "ori": "0",
+            "pos": "(0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "name": "pas44",
+            "ori": "0",
+            "pos": "(0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "name": "text_6",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "text",
+          "settings": {
+            "name": "text",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "mouse",
+          "settings": {
+            "name": "mouse",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        }
+      ],
+      "loops": [
+        {
+          "name": "trials_2",
+          "settings": {
+            "conditions": "None",
+            "conditionsFile": "",
+            "loopType": "random",
+            "nReps": "4",
+            "name": "trials_2"
+          }
+        },
+        {
+          "name": "trials",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials"
+          }
+        },
+        {
+          "name": "trials_3",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials_3"
+          }
+        }
+      ],
+      "code_components_ignored": 0,
+      "task_code_executed": false,
+      "component_timing": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "startType": "time (s)",
+            "stopType": "duration (s)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "text",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "frame N",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.08"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "mouse",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        }
+      ],
+      "literal_instruction_hints": [
+        {
+          "routine": "trial2",
+          "name": "text_5",
+          "literal_text_sha256": "029db62230152f006dcd33d4fc87afa2d861a1d64a752a73fba10c002263c763",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas11",
+          "literal_text_sha256": "270d1da89aca6dbaabccef130328cc39ac207d0bbd0ab911f37b66349d3a25e5",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas22",
+          "literal_text_sha256": "992c610e66e139afe49563b571ac14f3aedb70332e54c611dc3fb4b00baf38d7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas33",
+          "literal_text_sha256": "babba337cd81e1bcfb4685bbc41c9f8db3b5d248dc77c96cf1450eaa2b8f9ba7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas44",
+          "literal_text_sha256": "77d95950a4e6b1c1acd3301d6a3b23ea4e3b49deb73cec88966abd7603886437",
+          "hints": []
+        },
+        {
+          "routine": "trial4",
+          "name": "text_6",
+          "literal_text_sha256": "a68199a9cf172e68f119e5a7160acb78b4b40153968cb59b4d66d11616a08116",
+          "hints": []
+        },
+        {
+          "routine": "start",
+          "name": "text",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        }
+      ],
+      "flow": [
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "routine_1"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial2"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "routine_1"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial4"
+        }
+      ]
+    },
+    {
+      "id": "tcu74",
+      "sha256": "adeb3f1106dc6af8403875ce4a087bfeb5f3e8b0017969413e31c70170536a59",
+      "components": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "name": "res3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "name": "text_5",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "allowedKeys": "'space'",
+            "correctAns": "",
+            "forceEndRoutine": "True",
+            "name": "key_resp",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "name": "res4",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "name": "pas11",
+            "ori": "0",
+            "pos": "(-0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "name": "pas22",
+            "ori": "0",
+            "pos": "(-0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "name": "pas33",
+            "ori": "0",
+            "pos": "(0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "name": "pas44",
+            "ori": "0",
+            "pos": "(0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "name": "text_6",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "sstart2",
+          "settings": {
+            "name": "sstart2",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "sstart3",
+          "settings": {
+            "name": "sstart3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        }
+      ],
+      "loops": [
+        {
+          "name": "trials_2",
+          "settings": {
+            "conditions": "None",
+            "conditionsFile": "",
+            "loopType": "random",
+            "nReps": "4",
+            "name": "trials_2"
+          }
+        },
+        {
+          "name": "trials",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials"
+          }
+        },
+        {
+          "name": "trials_3",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials_3"
+          }
+        }
+      ],
+      "code_components_ignored": 0,
+      "task_code_executed": false,
+      "component_timing": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "startType": "time (s)",
+            "stopType": "duration (s)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "sstart2",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.08"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "sstart3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        }
+      ],
+      "literal_instruction_hints": [
+        {
+          "routine": "trial2",
+          "name": "text_5",
+          "literal_text_sha256": "57354998bdcfdfbc37f674eecc404245021ca03ba98f629935d9fd132d9506b2",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas11",
+          "literal_text_sha256": "270d1da89aca6dbaabccef130328cc39ac207d0bbd0ab911f37b66349d3a25e5",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas22",
+          "literal_text_sha256": "992c610e66e139afe49563b571ac14f3aedb70332e54c611dc3fb4b00baf38d7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas33",
+          "literal_text_sha256": "babba337cd81e1bcfb4685bbc41c9f8db3b5d248dc77c96cf1450eaa2b8f9ba7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas44",
+          "literal_text_sha256": "77d95950a4e6b1c1acd3301d6a3b23ea4e3b49deb73cec88966abd7603886437",
+          "hints": []
+        },
+        {
+          "routine": "trial4",
+          "name": "text_6",
+          "literal_text_sha256": "a68199a9cf172e68f119e5a7160acb78b4b40153968cb59b4d66d11616a08116",
+          "hints": []
+        },
+        {
+          "routine": "start",
+          "name": "sstart2",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        }
+      ],
+      "flow": [
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial5"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial2"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial5"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial4"
+        }
+      ]
+    },
+    {
+      "id": "wn4y5",
+      "sha256": "0d9ab84724437e4b85de15672ccae29b5766da8de90311f3267a855f140008b1",
+      "components": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "name": "res3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "name": "text_5",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "allowedKeys": "'space'",
+            "correctAns": "",
+            "forceEndRoutine": "True",
+            "name": "key_resp",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "name": "res4",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "name": "pas44",
+            "ori": "0",
+            "pos": "(-0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "name": "pas33",
+            "ori": "0",
+            "pos": "(-0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "name": "pas22",
+            "ori": "0",
+            "pos": "(0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "name": "pas11",
+            "ori": "0",
+            "pos": "(0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "name": "text_6",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "text",
+          "settings": {
+            "name": "text",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "mouse",
+          "settings": {
+            "name": "mouse",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        }
+      ],
+      "loops": [
+        {
+          "name": "trials_2",
+          "settings": {
+            "conditions": "None",
+            "conditionsFile": "",
+            "loopType": "random",
+            "nReps": "4",
+            "name": "trials_2"
+          }
+        },
+        {
+          "name": "trials",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials"
+          }
+        },
+        {
+          "name": "trials_3",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials_3"
+          }
+        }
+      ],
+      "code_components_ignored": 0,
+      "task_code_executed": false,
+      "component_timing": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "startType": "time (s)",
+            "stopType": "duration (s)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "text",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.08"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "mouse",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        }
+      ],
+      "literal_instruction_hints": [
+        {
+          "routine": "trial2",
+          "name": "text_5",
+          "literal_text_sha256": "029db62230152f006dcd33d4fc87afa2d861a1d64a752a73fba10c002263c763",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas44",
+          "literal_text_sha256": "77d95950a4e6b1c1acd3301d6a3b23ea4e3b49deb73cec88966abd7603886437",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas33",
+          "literal_text_sha256": "babba337cd81e1bcfb4685bbc41c9f8db3b5d248dc77c96cf1450eaa2b8f9ba7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas22",
+          "literal_text_sha256": "992c610e66e139afe49563b571ac14f3aedb70332e54c611dc3fb4b00baf38d7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas11",
+          "literal_text_sha256": "270d1da89aca6dbaabccef130328cc39ac207d0bbd0ab911f37b66349d3a25e5",
+          "hints": []
+        },
+        {
+          "routine": "trial4",
+          "name": "text_6",
+          "literal_text_sha256": "a68199a9cf172e68f119e5a7160acb78b4b40153968cb59b4d66d11616a08116",
+          "hints": []
+        },
+        {
+          "routine": "start",
+          "name": "text",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        }
+      ],
+      "flow": [
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "routine_1"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial2"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "routine_1"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial4"
+        }
+      ]
+    },
+    {
+      "id": "nja4z",
+      "sha256": "d01fd4c167e998a0386b843f7d6125e5a0737fe935aed5521ff66cc4ac765c2d",
+      "components": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "name": "res3",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "name": "text_5",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "allowedKeys": "'space'",
+            "correctAns": "",
+            "forceEndRoutine": "True",
+            "name": "key_resp",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "name": "res4",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "name": "pas44",
+            "ori": "0",
+            "pos": "(-0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "name": "pas33",
+            "ori": "0",
+            "pos": "(-0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "name": "pas22",
+            "ori": "0",
+            "pos": "(0.25, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "name": "pas11",
+            "ori": "0",
+            "pos": "(0.65, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "name": "text_6",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "text",
+          "settings": {
+            "name": "text",
+            "ori": "0",
+            "pos": "(0, 0)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "units": "from exp settings"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "mouse",
+          "settings": {
+            "name": "mouse",
+            "startVal": "0.0",
+            "stopVal": ""
+          }
+        }
+      ],
+      "loops": [
+        {
+          "name": "trials_2",
+          "settings": {
+            "conditions": "None",
+            "conditionsFile": "",
+            "loopType": "random",
+            "nReps": "4",
+            "name": "trials_2"
+          }
+        },
+        {
+          "name": "trials",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials"
+          }
+        },
+        {
+          "name": "trials_3",
+          "settings": {
+            "conditions": null,
+            "conditionsFile": "condition.xlsx",
+            "loopType": "random",
+            "nReps": "1",
+            "name": "trials_3"
+          }
+        }
+      ],
+      "code_components_ignored": 0,
+      "task_code_executed": false,
+      "component_timing": [
+        {
+          "routine": "trial",
+          "kind": "MouseComponent",
+          "name": "res3",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "TextComponent",
+          "name": "text_5",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "trial2",
+          "kind": "KeyboardComponent",
+          "name": "key_resp",
+          "settings": {
+            "startType": "time (s)",
+            "stopType": "duration (s)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "store": "last key",
+            "storeCorrect": "False"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "MouseComponent",
+          "name": "res4",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "routine"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas44",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas33",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(-0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas22",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.25, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial3",
+          "kind": "TextComponent",
+          "name": "pas11",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0.65, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.05"
+          }
+        },
+        {
+          "routine": "trial4",
+          "kind": "TextComponent",
+          "name": "text_6",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "48",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "1",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Arial",
+            "letterHeight": "0.1"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "TextComponent",
+          "name": "text",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "pos": "(0, 0)",
+            "units": "from exp settings",
+            "opacity": "",
+            "contrast": "1",
+            "colorSpace": "rgb",
+            "font": "Open Sans",
+            "letterHeight": "0.08"
+          }
+        },
+        {
+          "routine": "start",
+          "kind": "MouseComponent",
+          "name": "mouse",
+          "settings": {
+            "startType": "frame N",
+            "stopType": "duration (frames)",
+            "startVal": "0.0",
+            "stopVal": "",
+            "timeRelativeTo": "mouse onset"
+          }
+        }
+      ],
+      "literal_instruction_hints": [
+        {
+          "routine": "trial2",
+          "name": "text_5",
+          "literal_text_sha256": "029db62230152f006dcd33d4fc87afa2d861a1d64a752a73fba10c002263c763",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas44",
+          "literal_text_sha256": "77d95950a4e6b1c1acd3301d6a3b23ea4e3b49deb73cec88966abd7603886437",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas33",
+          "literal_text_sha256": "babba337cd81e1bcfb4685bbc41c9f8db3b5d248dc77c96cf1450eaa2b8f9ba7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas22",
+          "literal_text_sha256": "992c610e66e139afe49563b571ac14f3aedb70332e54c611dc3fb4b00baf38d7",
+          "hints": []
+        },
+        {
+          "routine": "trial3",
+          "name": "pas11",
+          "literal_text_sha256": "270d1da89aca6dbaabccef130328cc39ac207d0bbd0ab911f37b66349d3a25e5",
+          "hints": []
+        },
+        {
+          "routine": "trial4",
+          "name": "text_6",
+          "literal_text_sha256": "7655bdd4c6b2a6424092daf6f2bd519bcb80017f6584a9145f74994e09899e55",
+          "hints": []
+        },
+        {
+          "routine": "start",
+          "name": "text",
+          "literal_text_sha256": "37f4d6761acbb8b5e6e038cc14c000ec9fad05b35a699ad8ca9fd1cb6b09e95e",
+          "hints": []
+        }
+      ],
+      "flow": [
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "routine_1"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial2"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_2"
+        },
+        {
+          "kind": "Routine",
+          "name": "start"
+        },
+        {
+          "kind": "LoopInitiator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial3"
+        },
+        {
+          "kind": "Routine",
+          "name": "routine_1"
+        },
+        {
+          "kind": "LoopTerminator",
+          "name": "trials_3"
+        },
+        {
+          "kind": "Routine",
+          "name": "trial4"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "c7b62",
+      "sha256": "6c8482890f17cdbf77fb0216f6a479dc3ab57a9f6713f0e6727f180d720a2c77",
+      "size": 28032,
+      "semantic_identifiers": [
+        "accuracy",
+        "correct",
+        "key_#",
+        "left_?",
+        "participant",
+        "response",
+        "subject_?",
+        "subject_?_#",
+        "target",
+        "trials"
+      ],
+      "source_lines": 913,
+      "code_executed": false,
+      "participant_data_rows_interpreted": 0
+    },
+    {
+      "id": "q7yxr",
+      "sha256": "b8c4dab6b836f48366c0df298f708d52e883f505aa3a9a13915e747ef1caab52",
+      "size": 6197,
+      "semantic_identifiers": [
+        "?_correct",
+        "accuracy",
+        "participant"
+      ],
+      "source_lines": 187,
+      "code_executed": false,
+      "participant_data_rows_interpreted": 0
+    },
+    {
+      "id": "hw73z",
+      "sha256": "a2e8324b849edd0f36d338ebd67390564f265dfd6f9adc38beea0c865dc8bb25",
+      "size": 22299,
+      "semantic_identifiers": [
+        "?_correct",
+        "accuracy",
+        "participant",
+        "response"
+      ],
+      "source_lines": 709,
+      "code_executed": false,
+      "participant_data_rows_interpreted": 0
+    }
+  ],
+  "errors": [],
+  "choice_semantics_certified": false,
+  "decision": "review_static_task_roles_only",
+  "ledger_sha256": {
+    "history/DATA.md": "4bf152e97d37dc15a5c9f0a837221d4871ea7d4cfb0c6162b2c3ee7b56e441c6",
+    "history/DATA-ARCHIVE-20261213-PRESCORE.md": "6efcc16c63b098b8eac5fb4d1864284521c357b9bd21e118657920431f12098e"
+  }
+}
