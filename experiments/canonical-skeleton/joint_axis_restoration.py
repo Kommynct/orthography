@@ -113,8 +113,8 @@ def birth(empty):
     return tuple(result),{"empty_identities":N,"joint_birth_transactions":1,
                           "free_continuous_modes":coeff.tolist()}
 
-def region(g,tol=v.TOL):
-    if not connected(g):
+def region(g,tol=v.TOL,*,allow_disconnected=False):
+    if not allow_disconnected and not connected(g):
         raise ValueError("disconnected graph in connected-body control")
     return v.polygonal(S.union_all([v.sweep(p,r,tol) for p,r in curves(g)]))
 
@@ -152,8 +152,8 @@ def axis_quality(g):
             "minimum_relative_speed":min(speed),"max_sample_turn":max(turn),
             "ideal_area":ideal,"radius_range":[float(g.nodes[:,2].min()),float(g.nodes[:,2].max())]}
 
-def describe(g):
-    z=region(g)
+def describe(g,*,allow_disconnected=False):
+    z=region(g,allow_disconnected=allow_disconnected)
     if z.is_empty or not z.is_valid:
         raise ValueError("invalid vector sweep")
     ink=v.raster(v.path(z),c.CFG["analysis_px"])
@@ -468,21 +468,24 @@ def charts(states,out):
     im=Image.new("L",(180+N*120,32+len(states)*120),255)
     axes=Image.new("L",im.size,255)
     mini=Image.new("L",(180+N*3*68,32+len(states)*78),255)
-    di,da,dm=ImageDraw.Draw(im),ImageDraw.Draw(axes),ImageDraw.Draw(mini)
+    raw=Image.new("L",mini.size,255)
+    di,da,dm,dr=ImageDraw.Draw(im),ImageDraw.Draw(axes),ImageDraw.Draw(mini),ImageDraw.Draw(raw)
     di.text((8,8),"Actual vector controls (not an alphabet)",fill=0)
     da.text((8,8),"Original generated cubic axes",fill=0)
     dm.text((8,8),"Extracted minimized 14 / 18 / 24 px",fill=0)
+    dr.text((8,8),"Extracted raw 14 / 18 / 24 px",fill=0)
     for row,(label,gs,ds) in enumerate(states):
         y=32+row*120;yy=32+row*78
-        di.text((8,y),label,fill=0);da.text((8,y),label,fill=0);dm.text((8,yy),label,fill=0)
+        di.text((8,y),label,fill=0);da.text((8,y),label,fill=0);dm.text((8,yy),label,fill=0);dr.text((8,yy),label,fill=0)
         for i,(g,d) in enumerate(zip(gs,ds)):
             x0=180+i*120
             im.paste(Image.fromarray(np.uint8(np.rint((1-d["ink"])*255))),(x0,y))
             for p,r in curves(g):
                 da.line([tuple(z) for z in (c.bezier(97)@p)*112/24+[x0,y]],fill=0,width=2)
-            for j,(_,m) in enumerate(d["stages"]):
+            for j,(r,m) in enumerate(d["stages"]):
                 mini.paste(Image.fromarray(np.uint8(255-255*m)),(180+i*204+j*68,yy))
-    im.save(out/"controls.png");axes.save(out/"generated-axes.png");mini.save(out/"minimized-controls.png")
+                raw.paste(Image.fromarray(np.uint8(255-255*r)),(180+i*204+j*68,yy))
+    im.save(out/"controls.png");axes.save(out/"generated-axes.png");mini.save(out/"minimized-controls.png");raw.save(out/"raw-controls.png")
 
 def main(out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
