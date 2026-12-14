@@ -40,12 +40,13 @@ jobs:
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/recognition-task-provenance')/req['id']).exists()
-          if req['id'].endswith('-marzouki-project'):
+          if req['id'].endswith(('-marzouki-project','-marzouki-opportunities')):
               from fnmatch import fnmatchcase
               workflow=pathlib.Path('.github/workflows/recognition-task-provenance.yml').read_text()
               patterns=re.findall(r'^\s+(\*-[a-z-]+)\)',workflow,re.M)
-              assert [p for p in patterns if fnmatchcase(req['id'],p)]==['*-marzouki-project']
-              assert '[marzouki-project]' in git('log','-1','--format=%B')
+              suffix=next(s for s in ('marzouki-project','marzouki-opportunities') if req['id'].endswith('-'+s))
+              assert [p for p in patterns if fnmatchcase(req['id'],p)]==['*-'+suffix]
+              assert '['+suffix+']' in git('log','-1','--format=%B')
           assert not req['id'].endswith('-marzouki-design'), 'retired ambiguous selector'
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -73,6 +74,7 @@ jobs:
             *-katakana) "$py" -m unittest test_non_latin_provenance -v; "$py" non_latin_provenance.py "$out/source.json" ;;
             *-familiar) "$py" -m unittest test_familiar_family_provenance -v; "$py" familiar_family_provenance.py "$out/source.json" ;;
             *-schema) "$py" -m unittest test_familiar_family_schema -v; "$py" familiar_family_schema.py "$out/source.json" ;;
+            *-marzouki-opportunities) "$py" -m unittest test_retained_response_schema test_marzouki_source test_marzouki_opportunities -v; "$py" marzouki_opportunities.py "$out/source.json" ;;
             *-marzouki-project) export PYTHONPATH="$GITHUB_WORKSPACE/.source-pypdf"; "$py" -m unittest test_retained_response_schema test_marzouki_source test_marzouki_design -v; "$py" marzouki_design.py "$out/source.json" ;;
             *-design) "$py" -m unittest test_familiar_family_design -v; "$py" familiar_family_design.py "$out/source.json" ;;
             *-position) "$py" -m unittest test_familiar_position_audit -v; "$py" familiar_position_audit.py "$out/source.json" ;;
@@ -95,6 +97,17 @@ jobs:
           j=json.load(open(sys.argv[1]))
           assert j['status'] in {'MARZOUKI_DESIGN_AND_STIMULUS_LIST_ONLY','MARZOUKI_DESIGN_AND_STIMULUS_LIST_PARTIAL'}
           assert j['prior_sha256']=='449214c014dc50edbac02df72c0b5031a5558fff87206adee823df4b0fe51273'
+          assert j['human_outcomes_interpreted'] is False and j['protected_outcomes_read'] is False
+          assert j['independent_qualified'] is False
+          PY
+          fi
+          if [[ "$id" == *-marzouki-opportunities ]]; then
+            "$py" - "$out/source.json" <<'PY'
+          import json,sys
+          j=json.load(open(sys.argv[1]))
+          assert j['status'] in {'MARZOUKI_OPPORTUNITIES_ONLY','MARZOUKI_OPPORTUNITIES_PARTIAL'}
+          assert j['prior_sha256']=='a630fc2983baddad8e460e63870b3705869e69d99e958420d81f6fbdb38f8c9b'
+          assert j['prior_pdf_reused'] is True
           assert j['human_outcomes_interpreted'] is False and j['protected_outcomes_read'] is False
           assert j['independent_qualified'] is False
           PY
