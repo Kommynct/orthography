@@ -45,6 +45,15 @@ jobs:
         with:
           python-version: '3.13.5'
           check-latest: false
+      - name: Fetch pinned PDF parser for Marzouki design audit
+        if: contains(github.event.head_commit.message, '[marzouki-design]')
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          repository: py-pdf/pypdf
+          ref: bacdedfed0816feefba26955263afafe5dd94755
+          path: .source-pypdf
+          fetch-depth: 1
+          persist-credentials: false
       - name: Test and archive source-only evidence
         run: |
           set -euo pipefail
@@ -61,6 +70,7 @@ jobs:
             *-position) "$py" -m unittest test_familiar_position_audit -v; "$py" familiar_position_audit.py "$out/source.json" ;;
             *-directory) "$py" -m unittest test_wiens_directory_ranges -v; "$py" wiens_directory_ranges.py "$out/source.json" ;;
             *-members) "$py" -m unittest test_wiens_directory_ranges test_wiens_member_schema -v; "$py" wiens_member_schema.py "$out/source.json" ;;
+            *-marzouki-design) export PYTHONPATH="$GITHUB_WORKSPACE/.source-pypdf"; "$py" -m unittest test_retained_response_schema test_marzouki_source test_marzouki_design -v; "$py" marzouki_design.py "$out/source.json" ;;
             *-marzouki) "$py" -m unittest test_retained_response_schema test_marzouki_source -v; "$py" marzouki_source.py "$out/source.json" ;;
             *-retained) "$py" -m unittest test_retained_response_schema -v; "$py" retained_response_schema.py "$out/source.json" ;;
             *-arabicmask) "$py" -m unittest test_arabic_masking_schema -v; "$py" arabic_masking_schema.py "$out/source.json" ;;
