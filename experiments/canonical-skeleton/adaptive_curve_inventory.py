@@ -285,7 +285,7 @@ def incumbent(m,objective,seconds):
     y=np.asarray(res.x);z=A@y;i=np.asarray(m.integer,bool)
     err=max(float(np.max(np.asarray(m.lo)-y)),float(np.max(y-np.asarray(m.hi))),
             float(np.max(np.asarray(m.rl)-z)),float(np.max(z-np.asarray(m.ru))),
-            float(np.max(abs(y[i]-np.rint(y[i])))))
+            float(np.max(abs(y[i]-np.rint(y[i])))) if i.any() else 0.)
     info["max_violation"]=err
     if not np.isfinite(y).all() or err>1e-5:return None,{**info,"reason":"invalid_incumbent"}
     return y,info
