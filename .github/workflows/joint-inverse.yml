@@ -1,0 +1,96 @@
+name: Phase210 joint inverse numerical verification
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/joint-inverse-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-joint-inverse
+  cancel-in-progress: false
+jobs:
+  numerical-core:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[joint-inverse]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify fresh numerical-only request and pins
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/joint-inverse-request.json'
+          r=json.loads(pathlib.Path(rel).read_text())
+          assert set(r)=={'schema','mode','source_commit','protected','id'}
+          assert r['schema']==1 and r['mode']=='numerical-core-only' and r['protected']=='never_read'
+          assert r['id']=='joint-inverse-20261214-01'
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==r['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-inverse')/r['id']).exists()
+          pins=json.loads(pathlib.Path('experiments/canonical-skeleton/joint-inverse-pins.json').read_text())
+          assert len(pins)==15
+          for path,sha in pins.items():
+              assert git('hash-object',path)==sha,path
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install pinned runtime
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/inverse-env"
+          "$RUNNER_TEMP/inverse-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
+          "$RUNNER_TEMP/inverse-env/bin/python" -m pip check
+      - name: Verify and archive numerical core only
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton"
+          py="$RUNNER_TEMP/inverse-env/bin/python"
+          out="experiments/canonical-skeleton/results/joint-inverse/joint-inverse-20261214-01"
+          mkdir -p "$out"
+          rc=0
+          "$py" -m unittest test_joint_inverse_core -v 2>&1 | tee "$out/tests.log" || rc=$?
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/joint_inverse_core.py "$out/summary.json" || rc=$?
+          fi
+          if test "$rc" = 0; then
+            "$py" - "$out/summary.json" <<'PY' || rc=$?
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='NUMERICAL_CORE_UNQUALIFIED'
+          assert r['primary_rows']==45 and r['birth']['empty_identities']==3
+          assert not r['guard_violations_after']
+          assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used'))
+          if r['accepted']:
+              assert r['worst_primary_after']<r['worst_primary_before']
+              assert sum(v>1e-10 for v in r['identity_parameter_changes'])>=2
+          else:
+              assert r['identity_parameter_changes']==[0.,0.,0.]
+          PY
+          fi
+          if test "$rc" != 0; then
+            printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"source":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          find "$out" -type f -print0 | sort -z | xargs -0 sha256sum
+          test "$(du -sb "$out" | cut -f1)" -le 1048576
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Phase210 numerical verification or failure'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$rc"
