@@ -72,10 +72,10 @@ class VerifierTests(unittest.TestCase):
             return v.checked_read(root,path,sha)
         report = v.replay(self.reg, reader=reader)
         self.assertEqual(set(paths), set(v.LEDGERS) | {r["path"] for r in self.reg["sources"]})
-        self.assertEqual(len(paths), 21)
-        human_paths = {r["path"] for r in self.reg["sources"] if r["stage"] != 1 or r["id"] == "vcs"}
+        self.assertEqual(len(paths), 27)
+        human_paths = {r["path"] for r in self.reg["sources"] if r["exposure"] not in ("synthetic_control","qualitative_negative_control")}
         self.assertEqual(report["human_archive_count"],len(human_paths))
-        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,10,3,2,0])
+        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,5,12,5,3,0])
         self.assertEqual(report["stages"][5]["status"],"blocked_no_independent_witness")
         for flag in ("independent_qualified","synthesis_authorized","new_outcomes_read",
                      "protected_outcomes_read","fit_performed"):
@@ -116,6 +116,25 @@ class VerifierTests(unittest.TestCase):
         bad["pairs"][0]["rival"]=bad["pairs"][1]["rival"]
         with self.assertRaises(ValueError):
             v.aggregate_digit_diagnostic(bad)
+
+    def test_retired_covariance_not_admitted(self):
+        r=next(x for x in self.reg["sources"] if x["id"]=="rtnet-covariance")
+        j=v.strict_json(v.checked_read(v.ROOT,r["path"],r["blob"]))
+        _,m=v.adapt(r["id"],j)
+        self.assertFalse(m["original_replay_admitted"])
+        self.assertFalse(m["diagnostic_all_checks_pass"])
+        j["original_replay_admitted"]=True
+        with self.assertRaises(ValueError):
+            v.adapt(r["id"],j)
+
+    def test_sparse_context_not_identity_gate(self):
+        r=next(x for x in self.reg["sources"] if x["id"]=="loaiza")
+        j=v.strict_json(v.checked_read(v.ROOT,r["path"],r["blob"]))
+        _,m=v.adapt(r["id"],j)
+        self.assertFalse(m["individual_directed_pair_tail_identifiable"])
+        j["individual_directed_pair_tail_identifiable"]=True
+        with self.assertRaises(ValueError):
+            v.adapt(r["id"],j)
 
     def test_loss_decomposition(self):
         self.assertAlmostEqual(v.loss_components(1.2,2.,.25)["event_loss_remainder"],.7)

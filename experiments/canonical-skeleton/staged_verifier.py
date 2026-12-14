@@ -14,7 +14,7 @@ STAGES = ("provenance", "sensory_structure", "direct_recognition", "context_sequ
           "learning_transfer", "independent_integration")
 BASE = "experiments/canonical-skeleton/results/"
 # Trusted source-specific routing. No runtime path, operation or exposure escalation.
-ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"],"collins-base":[2,"development_exposed","fixed_nine_identity_choice","collins/collins-freeze-verified-20261211/report.json","b54ca4c16a6a9ef9b7b0c43091ae20d99f6ef8f5"],"collins-attraction":[2,"development_exposed","fixed_nine_identity_choice","factorized-v3/collins-geometric-attraction-20261211/results.json","62950d9d6ac2356a35917d84fca4f68f2f69bbe5"],"sable-dev-bound":[2,"development_exposed","conditional_matching_risk_bound","task-fusion-v3/fusion-v3-matched-20261211/risk-ceiling.json","d6dc98c873885b7487ad995f1ecae7eb17117538"],"sable-dev-reliability":[2,"development_exposed","conditional_matching_risk_reliability","absolute-risk-reliability/absolute-risk-reliability-20261211/results.json","596f3842d809af5cb982052521f746d18371685d"],"russian-dev":[2,"development_exposed","fixed_cyrillic_identity_choice","phase169/REPORT.md","4056cccc57a4e8e915dbf208ec0fed356546e141"],"loomis-registration":[2,"retired_negative","pooled_print_identity_choice","phase186/REPORT.md","6d02b8cad37251fc5e3f43da2fa7d11630524350"],"sloan-phase156":[2,"development_exposed","central_letter_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rastle-phase156":[3,"development_exposed","spoken_sequence_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rtnet-density":[2,"development_exposed","fixed_digit_choice","rtnet-density/rtnet-density-20261211-01/results.json","a2298b1469c35ddfcd61fd91bad9579ce54a96a2"]}
+ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"],"collins-base":[2,"development_exposed","fixed_nine_identity_choice","collins/collins-freeze-verified-20261211/report.json","b54ca4c16a6a9ef9b7b0c43091ae20d99f6ef8f5"],"collins-attraction":[2,"development_exposed","fixed_nine_identity_choice","factorized-v3/collins-geometric-attraction-20261211/results.json","62950d9d6ac2356a35917d84fca4f68f2f69bbe5"],"sable-dev-bound":[2,"development_exposed","conditional_matching_risk_bound","task-fusion-v3/fusion-v3-matched-20261211/risk-ceiling.json","d6dc98c873885b7487ad995f1ecae7eb17117538"],"sable-dev-reliability":[2,"development_exposed","conditional_matching_risk_reliability","absolute-risk-reliability/absolute-risk-reliability-20261211/results.json","596f3842d809af5cb982052521f746d18371685d"],"russian-dev":[2,"development_exposed","fixed_cyrillic_identity_choice","phase169/REPORT.md","4056cccc57a4e8e915dbf208ec0fed356546e141"],"loomis-registration":[2,"retired_negative","pooled_print_identity_choice","phase186/REPORT.md","6d02b8cad37251fc5e3f43da2fa7d11630524350"],"sloan-phase156":[2,"development_exposed","central_letter_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rastle-phase156":[3,"development_exposed","spoken_sequence_report","phase156/REPORT.md","452b13b4d8b2aacc89c16bba46f9bdb4afc80718"],"rtnet-density":[2,"development_exposed","fixed_digit_choice","rtnet-density/rtnet-density-20261211-01/results.json","a2298b1469c35ddfcd61fd91bad9579ce54a96a2"],"rtnet-covariance":[2,"retired_negative","fixed_digit_choice","rtnet-covariance/rtnet-covariance-20261213-03/results.json","2d4d2fc8571040cd638c00a921fbbafd9bf66491"],"alice":[1,"retired_negative","continuous_arrangement_similarity","alice-similarity/alice-similarity-20261212-02/results.json","2bd9e95f5dbe1648c59c82dcdd2c68f7082bd070"],"greeble":[2,"retired_negative","open_key_naming","greeble-transfer/greeble-transfer-20261212-03/metrics.json","a9881d0458e031e3c848c7c09078a2b8c64f6c30"],"loaiza":[3,"retired_negative","contextual_three_choice_role","loaiza-binding/loaiza-binding-20261212-02/binding.json","23c3bb9a42befd7c9b0ad8aeb28e0d8f42da4acf"],"ngiam":[3,"retired_negative","short_term_whole_report","ngiam-binding/ngiam-binding-20261212-01/binding.json","003a5dafdf979f7e5ea1959a91a8e3fd80e7908f"],"sfu":[4,"retired_negative","prequential_four_category_learning","sfu-learning/sfu-learning-20261212-01/learning.json","6acd935a582d26f2945a421bedd5ba4927d4317e"]}
 LEDGERS = {"history/DATA.md":"581126b09add06ee7af3efd753852e9abf094734","history/DATA-ARCHIVE-20261213-PRESCORE.md":"5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc"}
 REQUIRED_BLOCKED = ["german","morgenstern","russian-reserve","sable-former-hold","hobj-highvar","garrett-dots-practice","karami-other-cells","marzouki","unseen-family-direct"]
 SOURCE_COMMIT = "33fe7a504a42bd46e9e518b0112a85ad92090659"
@@ -234,11 +234,117 @@ def adapt_density(j):
         "scope":"Retrospective aggregate fixed-target marginal rows only. Oracle diagnostic, not trial likelihood, fit, or predictor. The minimum bound is exact only for scalar rescaling of fixed aggregate conditional rival vectors. Stimulus-specific risk reweighting can change the aggregate rival vector; not ruled out. No prospective or independent evidence."}
 
 
+def adapt_retired(name,j):
+    rejected(j,"independent_qualified")
+    if name=="rtnet-covariance":
+        require(j["status"]=="RTNET_COVARIANCE_ARCHIVE_DIAGNOSTIC" and j["reference_parity_passed"] is True
+                and j["new_model_fit_performed"] is True and j["archive_comparison_only"] is True
+                and j["new_human_sources"] is False,"covariance scope")
+        for key in ("original_replay_admitted","development_success","diagnostic_all_checks_pass","clean_test_images_read"):
+            rejected(j,key)
+        require(j["prior_density_sha256"]=="1257d1e33fb8d57fdfc2bee4eea5a0161ac43364c0a11313591857bbf3dcd78b"
+                and j["failed_replay_sha256"]=="e627abc3ea5d37bc95131e993daa78b236fe56ab9d65e1819dbc9e038b87ac43","covariance lineage")
+        require(j["lead"]=="cov_class_bias/factorial" and len(j["controls"])==10,"covariance fixed comparison")
+        sizes={"published_zero_exclusions":(57600,17111),"literal_preregistered_thresholds":(54720,15617)}
+        require(set(j["cohorts"])==set(j["reference_replay"])==set(j["prior_failed_replay"])==set(sizes),"covariance cohorts")
+        out={}
+        for k,(n,wrong) in sizes.items():
+            c=j["cohorts"][k]; r=j["reference_replay"][k]; f=j["prior_failed_replay"][k]
+            require(r["passed"] is True and r["tolerance"]==1e-7 and r["max_delta"]<=1e-7 and not r["mismatches"]
+                    and f["passed"] is False and f["tolerance"]==1e-7 and len(f["mismatches"])==3,"covariance replay scope")
+            require(c["folds"]==25 and c["inclusion"]["included_trials"]==n and len(c["models"])==6 and len(c["archived_controls"])==6,"covariance model coverage")
+            require(c["diagnostic_all_checks_pass"] is False and c["original_density_development_success"] is False
+                    and c["wrong_below_uniform"] is True and set(c["lead_criteria"])==set(j["controls"]),"covariance admission history")
+            lead=c["models"][j["lead"]]
+            for m in c["models"].values():
+                require(m["n"]==n and m["errors"]==wrong and len(m["pairs"])==56,"covariance observation parity")
+            require(lead["paired_vs_deformation"]["crossed"]["full_nll_delta_ci"][0]>0
+                    and lead["paired_vs_deformation"]["crossed"]["wrong_nll_delta_ci"][0]>0,"covariance loss direction")
+            keys=("n","errors","full_nll","wrong_nll","brier","observed_error","predicted_error","top10_recall",
+                  "max_pair_abs_error","worst_observed_pair","pairs","conditions","paired_vs_deformation")
+            out[k]={"models":{a:compact_model(m,keys) for a,m in c["models"].items()},
+                    "archived_controls":c["archived_controls"],"lead_criteria":c["lead_criteria"],
+                    "reference_replay":r,"prior_failed_replay":f}
+        close(out["published_zero_exclusions"]["models"][j["lead"]]["max_pair_abs_error"],.1228421291980144,1e-12)
+        return {"cohorts":out,"sensory_diagnostics":j["sensory_diagnostics"],"lead":j["lead"],
+                "diagnostic_all_checks_pass":False,"original_replay_admitted":False}
+    if name=="alice":
+        require(j["status"]=="DEVELOPMENT_EXPOSED_SIMILARITY_ONLY","ALICE scope")
+        d=j["design"]
+        require(d["eligible_readers"]==96 and d["eligible_trials"]==576 and d["pair_opportunities"]==69120
+                and d["pair_count"]==435 and d["duplicate_reader_count"]==1,"ALICE denominator")
+        require(d["eligible_trials"]*120==d["pair_opportunities"],"ALICE set size")
+        for k,n,folds in (("crossed",21409,9),("reader_only",69120,3)):
+            c=j[k]
+            require(c["readers"]==96 and c["pair_opportunities"]==n and len(c["folds"])==folds
+                    and c["developmental_admission"] is False,"ALICE fold scope")
+            m=c["models"]
+            require(m["learned"]["mse"]>m["uniform"]["mse"] and m["uniform"]["learned_minus_model_mse_ci"][0]>0,
+                    "ALICE uniform negative")
+        close(j["crossed"]["models"]["learned"]["mse"],.2552774272286882,1e-12)
+        return {"design":d,**{k:compact_model(j[k],("groups","readers","pair_opportunities","models","developmental_admission")) for k in ("crossed","reader_only")}}
+    if name=="greeble":
+        require(j["status"]=="DEVELOPMENT_EXPOSED" and j["prior_prescore_exact_match"] is True
+                and j["lead_admitted"] is False and j["n"]==2520 and j["reader_groups"]==21 and len(j["folds"])==15,"Greeble scope")
+        counts=dict(zip(j["classes"],j["actual_class_counts"],strict=True))
+        require(len(counts)==17 and sum(counts.values())==2520 and counts["other"]==536 and counts["omission"]==0,"Greeble response categories")
+        require(sum(x["passes_all"] for x in j["comparisons"].values())==1 and j["comparisons"]["shuffled"]["passes_all"] is True,"Greeble comparator gates")
+        for m in j["models"].values():
+            require(m["actual_wrong"]==1767 and m["actual_omitted"]==0,"Greeble wrong count")
+            close(m["actual_wrong_rate"],1767/2520,1e-12)
+            for tail,count in (("named_tails",286),("unique_tails",56)):
+                t=m[tail]
+                require(t["eligible_pairs"]==count and len(t["pairs"])==count,"Greeble tail coverage")
+        close(j["models"]["learned"]["named_tails"]["max_directed_error"],.2827787414872499,1e-12)
+        return {"n":2520,"readers":21,"response_counts":counts,"models":j["models"],"comparisons":j["comparisons"],"lead_admitted":False}
+    if name=="loaiza":
+        require(j["status"]=="LOAIZA_BINDING_DEVELOPMENT_EXPOSED" and j["retained_cohort_conditioned"] is True
+                and j["individual_directed_pair_tail_identifiable"] is False and j["development_lead_admitted"] is False,"Loaiza scope")
+        src=j["source"]; hist=src["pair_offer_histogram"]
+        require(src["readers"]==60 and src["test_rows"]==18000 and len(j["folds"])==125
+                and sum(hist.values())==34699 and max(map(int,hist))==4,"Loaiza support")
+        require(sum(int(k)*v for k,v in hist.items())==36000,"Loaiza two rivals per trial")
+        require(all(x["passed"] is False for x in j["lead_checks"].values()),"Loaiza admission")
+        for m in j["overall"].values():
+            require(m["n"]==18000,"Loaiza denominator")
+            for x,y in zip(m["observed_roles"],[11825,3713,2462,0],strict=True):
+                close(x,y/18000,1e-12)
+        close(j["overall"]["binding"]["max_condition_role_error"],.05921438673006876,1e-12)
+        require(all(j["paired_intervals"]["shuffled_binding"][k][0]<0<j["paired_intervals"]["shuffled_binding"][k][1] for k in ("full_nll","wrong_nll")),"Loaiza shuffled uncertainty")
+        return compact_model(j,("source","geometry","overall","by_family","paired_intervals","lead_checks","individual_directed_pair_tail_identifiable"))
+    if name=="ngiam":
+        require(j["status"]=="DEVELOPMENT_EXPOSED" and j["raw_outcomes_exported"] is False and j["shape_responses"]==108000,"Ngiam scope")
+        out={}
+        for k in ("rank_conditioned","rank_free"):
+            c=j[k]
+            require(c["folds"]==20 and c["lead_admitted"] is False,"Ngiam admission")
+            for m in c["models"].values():
+                require(m["n"]==108000 and m["wrong"]==53685 and len(m["pairs"])==56,"Ngiam counts")
+            rejected(c["comparisons"]["retrieval_shuffled_geometry"],"admitted")
+            out[k]=compact_model(c,("folds","models","comparisons","lead_admitted"))
+        return out
+    if name=="sfu":
+        require(j["status"]=="DEVELOPMENT_EXPOSED" and j["protected_access"] is False and j["raw_outcomes_exported"] is False
+                and j["gaze_values_interpreted"] is False and set(j["experiments"])=={"Feedback2","Feedback3"},"SFU scope")
+        out={}
+        for name,other,n,w,short,sw in (("Feedback2","Feedback3",17856,8008,1616,709),("Feedback3","Feedback2",12816,5127,685,376)):
+            c=j["experiments"][name]; out[name]={}
+            for k,N,W in (("complete",n,w),("shorter_prefix",short,sw),("transfer_from_"+other,n,w)):
+                d=c[k]; require(d["lead_admitted"] is False and len(d["models"])==8,"SFU admission")
+                for m in d["models"].values():
+                    require(m["n"]==N and m["wrong"]==W and len(m["pair_risks"])==12,"SFU counts")
+                out[name][k]=compact_model(d,("models","comparisons","lead_admitted"))
+        return out
+    raise ValueError("unregistered retired adapter")
+
+
 def adapt(name, j):
     # Reports describe prior exposure, not access performed by this replay.
     for flag in ("independent_qualified", "protected_outcomes_read"):
         if flag in j:
             rejected(j, flag)
+    if name in ("rtnet-covariance","alice","greeble","loaiza","ngiam","sfu"):
+        return "historical_failure", adapt_retired(name,j)
     if name == "rtnet-density":
         return adapt_density(j)
     if name == "collins-base":
@@ -606,8 +712,26 @@ def diagnose(stages):
             "Sable cross-archive pair parity")
     close(pair["observed"],strongest["observed_rate"],1e-12)
     # Retain separate source-specific evidence and units: no weighted global score or model admission.
+    cov=by["rtnet-covariance"]
+    for cohort,c in cov["cohorts"].items():
+        density=by["rtnet-density"]["cohorts"][cohort]["models"]
+        for k,m in c["archived_controls"].items():
+            for metric in ("full_nll","wrong_nll","brier","top10_recall","max_pair_abs_error","observed_error","predicted_error"):
+                close(m[metric],density[k]["archived"][metric],1e-12)
+    cross_task={
+        "digit_covariance":{k:{"full_delta_ci":v["models"][cov["lead"]]["paired_vs_deformation"]["crossed"]["full_nll_delta_ci"],
+            "wrong_delta_ci":v["models"][cov["lead"]]["paired_vs_deformation"]["crossed"]["wrong_nll_delta_ci"]}
+            for k,v in cov["cohorts"].items()},
+        "arrangement_mse_delta_vs_shuffled":by["alice"]["crossed"]["models"]["shuffled"]["learned_minus_model_mse_ci"],
+        "naming_learned_vs_optical":by["greeble"]["comparisons"]["optical"],
+        "context_binding_vs_shuffled":by["loaiza"]["paired_intervals"]["shuffled_binding"],
+        "whole_report_vs_shuffled_geometry":{k:v["comparisons"]["retrieval_shuffled_geometry"] for k,v in by["ngiam"].items()},
+        "learning_lead_vs_naive_bayes":{k:v["complete"]["comparisons"]["naive_bayes"] for k,v in by["sfu"].items()},
+        "interpretation":"Real structure sometimes beats a shuffled or weak control, but neither this nor average loss establishes severe-rival specificity. Distinct tasks, supports and populations; no pooled estimates or shared parameter claim."
+    }
     return {"collins_recorded_choice_decomposition":c_loss,"rtnet_choice_decomposition":rt,
             "rtnet_density_aggregate_diagnostic":by["rtnet-density"],
+            "cross_task_specificity_negative_controls":cross_task,
             "nll_note":"Full loss minus empirical wrong fraction times conditional wrong loss; exact chain rule for positive normalized distributions, reported loss remainder may reflect archived numerical clipping. Collins conditional on recorded choices; RTNet reconstructed cohort. No omission NLL inferred.",
             "sable_dev_bound":{"frozen_model_max_rival_probability":bound,"strongest_pair":strongest,
                 "simultaneous_interval":pair["simultaneous95"],"historical_predictions":pair["predictions"],
@@ -622,7 +746,7 @@ def diagnose(stages):
                 "context":"Rastle empirical joint errors not predicted by independent positions; phonology not isolated",
                 "uncertainty":"Sable sparse pairs and overlapping repeated reader splits limit tail inference",
                 "eligibility":"no newly admitted independent source; never tune retired or held outcomes"},
-            "next_development_decision":"Prioritize conditional rival evidence separately from event risk. RTNet aggregate oracle event correction and minimax fixed-rival bounds test the limitation without fitting. Do not promote a historical model or use pair-specific learned constants. Before a new prospective mechanistic comparison, verify non-retired development partition and geometry. No repeat global temperature, shared head, erasure, registration or held tuning."}
+            "next_development_decision":"Close covariance and repeated exposed-fold tuning. Audit existing source inventory for a concrete eligible learned multiway direct-choice partition with actual alternatives and exact stimulus linkage; no protected access or broad search. If none, document specific missing geometry/choice provenance before new mechanism. Context and learning negatives do not substitute for direct choices."}
 
 
 def replay(reg, root=ROOT, reader=checked_read):
@@ -646,13 +770,13 @@ def replay(reg, root=ROOT, reader=checked_read):
         stage["status"] = "historical_failures_and_incomplete_coverage"
     stages[5]["status"] = "blocked_no_independent_witness"
     return {"schema":1, "mode":"pinned_aggregate_archive_replay", "source_commit":SOURCE_COMMIT,
-            "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":13,
-            "human_adapter_count":16, "human_archive_count":15, "nonhuman_control_count":3, "ledgers":LEDGERS,
+            "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":18,
+            "human_adapter_count":22, "human_archive_count":21, "nonhuman_control_count":3, "ledgers":LEDGERS,
             "diagnostics":diagnose(stages),
             "independent_qualified":False, "synthesis_authorized":False, "new_outcomes_read":False,
             "protected_outcomes_read":False, "fit_performed":False, "stages":stages,
             "first_actionable_blocker":{"stage":2,"kind":"scientific_and_identifiability",
-              "decision":"Localize risk-head versus conditional rival mechanism on explicitly authorized development evidence; freeze source-specific likelihood and negative controls before any fit.",
+              "decision":"Stop covariance refitting. Establish a distinct eligible direct-choice development partition before another mechanism comparison; use existing evidence ledger for targeted geometry and actual-choice certification.",
               "reason":"Risk calibration, conditional directed ranks and severe tails fail separately. Numerical structural repair and average NLL cannot compensate. Stage1 coverage remains incomplete."},
             "highest_impact_qualification_blocker":{"stage":5,"kind":"data_and_science",
               "reason":"No admitted independent unseen-family complete actual-choice witness; direct risk and severe-rival failures remain."},
