@@ -360,10 +360,12 @@ def main(out):
             "formal_synthesis_authorized":False,"historical_seed_used":False,"protected_outcomes_read":False,
             "legacy_threshold":c.LIMIT,"reachability":reachability(),"births":{},"interventions":{}}
     groups=[]
+    (out/"partial.json").write_text(json.dumps(result,allow_nan=False)+"\n")
     for advance in (18,22):
         initial,ds,info=j.finite_birth(advance,np.random.default_rng(SEED))
         result["births"][str(advance)]=info
         groups.append((f"{advance}/joint birth",initial))
+        (out/"partial.json").write_text(json.dumps(result,allow_nan=False)+"\n")
         for arm in ARMS:
             gs,dd,r=solve(initial,ds,advance,arm,native,SEED+1)
             name=f"{advance}/{arm}"
@@ -373,6 +375,26 @@ def main(out):
             print("Completed "+name,flush=True)
             (out/"partial.json").write_text(json.dumps(result,allow_nan=False)+"\n")
     j.charts(groups,out)
+    from PIL import Image,ImageDraw
+    with Image.open(out/"controls.png") as old_chart:
+        chart=old_chart.copy()
+    draw=ImageDraw.Draw(chart)
+    draw.rectangle((0,0,chart.width,27),fill=255)
+    draw.text((8,8),"Phase209 anonymous joint controls - not an alphabet",fill=0)
+    chart.save(out/"controls.png")
+    rt=Image.new("L",(420,32+len(result["reachability"])*120),255)
+    draw=ImageDraw.Draw(rt)
+    draw.text((8,8),"Round trip: source / visible-chain reconstruction",fill=0)
+    for row,(name,record) in enumerate(result["reachability"].items()):
+        y=32+row*120
+        draw.text((8,y),name,fill=0)
+        if "unavailable" in record:
+            draw.text((180,y),record["unavailable"],fill=0)
+            continue
+        for i,key in enumerate(("initial_path","reconstructed_path")):
+            a=v.raster(record[key],112)
+            rt.paste(Image.fromarray(np.uint8(np.rint((1-a)*255))),(180+i*120,y))
+    rt.save(out/"roundtrip.png")
     (out/"partial.json").unlink()
     result["files"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.glob("*.png"))}
     (out/"summary.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
