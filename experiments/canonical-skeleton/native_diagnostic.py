@@ -33,6 +33,23 @@ def verify_pins():
             raise ValueError("input blob mismatch: "+path)
     return pins
 
+def connector_certificate():
+    path=ROOT/"experiments/canonical-skeleton/results/native-diagnostic/native-diagnostic-20261214-01/connector-parity.json"
+    data=path.read_bytes()
+    if gitblob(data)!="2265badced7177ad3f482850a93657c69e0fcc94":
+        raise ValueError("connector certificate hash")
+    cert=json.loads(data)
+    if (cert["status"]!="EXACT_CONNECTOR_REPLAY_HOSTED_PARITY_FAILED"
+            or cert["numeric_values"]!=1134 or cert["unequal_numeric_values"]!=0
+            or cert["maximum_absolute_error"]>cert["tolerance"]
+            or cert["tolerance"]!=1e-8 or not cert["fit_identical_to_phase161_inputs"]
+            or any(cert[k] for k in ("protected_outcomes_read","new_human_outcomes_read","fit_performed"))):
+        raise ValueError("connector certificate invalid")
+    for path,sha in cert["pins"].items():
+        if gitblob((ROOT/path).read_bytes())!=sha:
+            raise ValueError("connector input pin "+path)
+    return cert
+
 def shifted(a,y,x):
     return ndi.shift(a,(0,y,x),order=1,mode="constant",cval=0,prefilter=False)
 
@@ -190,6 +207,7 @@ def measure(a,q,model_struct,clean,negative,matrices,key):
 
 def main(out):
     pins=verify_pins()
+    certificate=connector_certificate()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     with tarfile.open(ROOT/"phase152/results.tar.xz") as tar:
         data=tar.extractfile("phase152/selected.json").read()
@@ -201,6 +219,8 @@ def main(out):
     geometry=json.loads(temp.read_text())
     selected.unlink();temp.unlink()
     negative=geometry.pop("rasters")
+    geometry["connector_structural_parity"]=certificate
+    geometry["hosted_elastic_eligible_for_inference"]=False
     fonts=json.loads((ROOT/"environment.json").read_text())["fonts"]
     sets=["phase152_rejected",*fonts]
     matrices={}

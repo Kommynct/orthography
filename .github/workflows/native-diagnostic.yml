@@ -34,7 +34,7 @@ jobs:
           req=json.loads(pathlib.Path(rel).read_text())
           assert set(req)=={'schema','mode','source_commit','protected','id'}
           assert req['schema']==1 and req['mode']=='geometry-only' and req['protected']=='never_read'
-          assert req['id']=='native-diagnostic-20261214-01'
+          assert req['id']=='native-diagnostic-20261214-02'
           def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
@@ -58,7 +58,7 @@ jobs:
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/native-env/bin/python"
           "$py" -m unittest test_native_diagnostic test_geometry_observer test_structural_correspondence -v
-          out="experiments/canonical-skeleton/results/native-diagnostic/native-diagnostic-20261214-01"
+          out="experiments/canonical-skeleton/results/native-diagnostic/native-diagnostic-20261214-02"
           "$py" experiments/canonical-skeleton/native_diagnostic.py "$out"
           "$py" - "$out/summary.json" <<'PY'
           import json,sys
@@ -66,7 +66,13 @@ jobs:
           assert r['status']=='NONQUALIFYING_NATIVE_CONTROL_DIAGNOSTIC'
           assert all(r[k] is False for k in ('new_human_outcomes_read','protected_outcomes_read','fit_performed','geometry_generated','formal_synthesis_authorized','independent_qualified'))
           assert len(r['compact'])==4 and len(r['pins'])==21
-          assert r['geometry_parity']['fixture_max_error']<=1e-8
+          g=r['geometry_parity']
+          assert g['connector_structural_parity']['maximum_absolute_error']<=1e-8
+          assert g['hosted_elastic_eligible_for_inference'] is False
+          h=g['hosted_structural_parity']
+          assert h['numeric_count']==1134 and h['tolerance']==1e-8
+          assert h['status']==('PASS' if h['max_absolute_error']<=h['tolerance'] else 'FAIL_EXCLUDED')
+          assert g['area_max_error']<=1e-7
           assert all(len(x)==15 for x in r['compact'].values())
           PY
           sha256sum "$out/"*

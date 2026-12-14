@@ -37,6 +37,11 @@ class NativeDiagnostic(unittest.TestCase):
     def test_clean_optical(self):
         a=np.tile(self.a,(12,1,1))
         self.assertLess(d.parity(a,d.optical(a,a)),5e-5)
+    def test_connector_certificate(self):
+        cert=d.connector_certificate()
+        self.assertEqual(cert["numeric_values"],1134)
+        self.assertEqual(cert["maximum_absolute_error"],0)
+        self.assertGreater(cert["hosted_failure"]["maximum_absolute_error"],cert["tolerance"])
     def test_structural_empty(self):
         q=self.a.copy();q[0]=0
         for z in d.structural(q,self.a).values():

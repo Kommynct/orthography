@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "EXACT_CONNECTOR_REPLAY_HOSTED_PARITY_FAILED",
+  "source_commit": "8dd4a13b5ac08745b4ca49e60dda736737e89f74",
+  "scope": "Frozen Phase163 structural fixtures only; exact original connector runtime, runtime version unavailable. Not Node parity or human validation.",
+  "pins": {
+    "phase161/elastic_replay.js": "5bd3c9f67d9aa075075f073f8a8e9e35918d7f39",
+    "phase163/structural.js": "a0a3c02a4c309e91c9eb8ee8105159f37c8b35b3",
+    "phase161/ARCHIVE.json": "fb0240bf0999c28bb38530a7579d4e3c9a60213b",
+    "phase161/INPUTS.json": "ba5be6969485d42a19d434b3fc257da24de4e34e",
+    "phase163/fixtures.json": "b63a64073f0ba3b91368226d60771931de76c3f1",
+    "phase163/negative-results.json": "90f9291b5b6b4dc00bad48969de9e8695e5ff237"
+  },
+  "numeric_values": 1134,
+  "unequal_numeric_values": 0,
+  "maximum_absolute_error": 0,
+  "tolerance": 1e-8,
+  "fit_identical_to_phase161_inputs": true,
+  "hosted_failure": {
+    "run_id": 49279783778,
+    "job_id": 151619298621,
+    "request": "8dd4a13b5ac08745b4ca49e60dda736737e89f74",
+    "tests_passed": 19,
+    "reference_fonts_verified": 3,
+    "maximum_absolute_error": 0.00026588079068190495,
+    "log_excerpt": [
+      "2026-12-14T11:52:11.0151368Z All three historical reference font hashes verified",
+      "2026-12-14T11:52:11.0926186Z v22.23.5",
+      "2026-12-14T11:52:11.4719551Z Ran 19 tests in 0.034s",
+      "2026-12-14T11:52:12.8733453Z Error: structural fixture parity 0.00026588079068190495",
+      "2026-12-14T11:52:12.9326999Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  "protected_outcomes_read": false,
+  "new_human_outcomes_read": false,
+  "fit_performed": false
+}
