@@ -1,0 +1,81 @@
+{
+  "status": "NUMERICAL_CORE_UNQUALIFIED",
+  "alphabet_generated": false,
+  "protected_outcomes_read": false,
+  "historical_seed_used": false,
+  "formal_synthesis_authorized": false,
+  "birth": {
+    "empty_identities": 3,
+    "accepted_joint_transactions": 1,
+    "neutral_soft_mass": 0.18000000000000005,
+    "tangent_rank": 7,
+    "nuisance_rank": 3,
+    "selected_eigenvalues": [
+      0.004206335474932092,
+      0.015867179065836724
+    ],
+    "first_order_nuisance_max": 8.322088102095099e-18,
+    "tangent_pair_distances": [
+      0.009464254818597214,
+      0.009464254818597221,
+      0.009464254818597218
+    ],
+    "initial_soft_masses": [
+      0.1848899158704821,
+      0.1848899158704821,
+      0.18428132232890515
+    ]
+  },
+  "primary_rows": 45,
+  "guard_rows": 28,
+  "guard_families": [
+    "boundary",
+    "center_squared",
+    "context",
+    "ink_gradient_energy",
+    "mass_lower",
+    "mass_upper",
+    "void_proxy"
+  ],
+  "accepted": true,
+  "reason": "accepted",
+  "trace": {
+    "base_worst": -0.0061076817191448255,
+    "primary_rows": 45,
+    "guard_rows": 28,
+    "lp": [
+      {
+        "active_primary": 45,
+        "active_guards": 28,
+        "status": 0,
+        "added_primary": 0,
+        "added_guards": 0,
+        "max_primary_violation": 1.1102230246251565e-15,
+        "max_guard_violation": -0.22899186699796847,
+        "epigraph": -0.011368770473966418
+      }
+    ],
+    "predicted_gain": 0.005261088754821562,
+    "actual_gain": 0.004785891248148084,
+    "ratio": 0.9096769644423923,
+    "trial_worst": -0.01089357296729291,
+    "violated_guards": []
+  },
+  "worst_primary_before": -0.0061076817191448255,
+  "worst_primary_after": -0.01089357296729291,
+  "identity_parameter_changes": [
+    0.3609196889389352,
+    0.37704165234579856,
+    0.3793683945856662
+  ],
+  "guard_violations_after": [],
+  "limitations": [
+    "engineering optical distances only",
+    "no human calibration",
+    "no affine witness exchange yet",
+    "no skeleton/configural guard integration yet",
+    "no exact continuous vector export or adaptive topology transactions yet",
+    "context optical strips not human context recognition",
+    "small numerical control only"
+  ]
+}
