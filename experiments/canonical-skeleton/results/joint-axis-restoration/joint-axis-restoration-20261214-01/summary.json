@@ -1,0 +1,4002 @@
+{
+  "status": "JOINT_AXIS_RESTORATION_CONTROLS_ONLY",
+  "source_commit": "159d76af5b3b4b3279e75caa14066d54110cc238",
+  "alphabet_generated": false,
+  "formal_synthesis_authorized": false,
+  "protected_outcomes_read": false,
+  "historical_seed_used": false,
+  "birth": {
+    "empty_identities": 4,
+    "joint_birth_transactions": 1,
+    "free_continuous_modes": [
+      [
+        2.3628462102436583,
+        0.5003834871982069,
+        0.6885304295937434
+      ],
+      [
+        -0.0049938744467474564,
+        -1.867456597492199,
+        -1.6793096550966626
+      ],
+      [
+        -1.332547503076417,
+        -0.6835365551469961,
+        2.016084058223413
+      ],
+      [
+        -1.025304832720494,
+        2.0506096654409878,
+        -1.0253048327204939
+      ]
+    ]
+  },
+  "initial_graphs": [
+    {
+      "nodes": [
+        [
+          14.28741143788657,
+          5.429663224207794,
+          1.0
+        ],
+        [
+          10.8131940912232,
+          11.629663224207794,
+          1.18
+        ],
+        [
+          15.288178412282985,
+          17.829663224207792,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            -2.499108218938602,
+            0.0
+          ],
+          [
+            -0.9078807052886866,
+            0.0
+          ]
+        ],
+        [
+          [
+            -1.7418531839523634,
+            -1.7763568394002505e-15
+          ],
+          [
+            -4.167053176265954,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "nodes": [
+        [
+          12.21834347463661,
+          4.690920218780403,
+          1.0
+        ],
+        [
+          11.407946223249947,
+          10.890920218780403,
+          1.18
+        ],
+        [
+          8.483430279652211,
+          17.090920218780404,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            2.137911946913446,
+            0.0
+          ],
+          [
+            -1.2038607158749866,
+            0.0
+          ]
+        ],
+        [
+          [
+            1.9085669466120123,
+            -1.7763568394002505e-15
+          ],
+          [
+            8.362767271887442,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "nodes": [
+        [
+          13.610045588012717,
+          6.180617837498077,
+          1.0
+        ],
+        [
+          13.665277751090713,
+          12.380617837498077,
+          1.18
+        ],
+        [
+          12.242972477718725,
+          18.580617837498075,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            -6.773216522321615,
+            0.0
+          ],
+          [
+            -0.3233575565474993,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.8158700353641599,
+            -1.7763568394002505e-15
+          ],
+          [
+            -4.4947613384982965,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "nodes": [
+        [
+          8.118606441108163,
+          7.014164826556757,
+          1.0
+        ],
+        [
+          12.347988876080201,
+          13.214164826556758,
+          1.18
+        ],
+        [
+          12.21982577199014,
+          19.414164826556757,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            7.134412794346769,
+            0.0
+          ],
+          [
+            2.4350989777111742,
+            0.0
+          ]
+        ],
+        [
+          [
+            -0.982583798023807,
+            -1.7763568394002505e-15
+          ],
+          [
+            0.29904724287681006,
+            0.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "initial": {
+    "rank": [
+      0.25180448055267335,
+      41,
+      6.451394591331482,
+      0.9918044805526733
+    ],
+    "channels": {
+      "axis": {
+        "flags": 5,
+        "max": 0.9103268980979919,
+        "pairs": [
+          {
+            "channel": "axis",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.7398087978363037,
+            "target": 0,
+            "source": 1,
+            "transform": 360
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.775996208190918,
+            "target": 2,
+            "source": 0,
+            "transform": 456
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.8011796474456787,
+            "target": 3,
+            "source": 0,
+            "transform": 11
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.7691799998283386,
+            "target": 1,
+            "source": 2,
+            "transform": 144
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9103268980979919,
+            "target": 1,
+            "source": 3,
+            "transform": 84
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8359802961349487,
+            "target": 2,
+            "source": 3,
+            "transform": 35
+          }
+        ]
+      },
+      "14/raw": {
+        "flags": 6,
+        "max": 0.9716620445251465,
+        "pairs": [
+          {
+            "channel": "14/raw",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8823406100273132,
+            "target": 1,
+            "source": 0,
+            "transform": 408
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8938674926757812,
+            "target": 2,
+            "source": 0,
+            "transform": 204
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9090478420257568,
+            "target": 0,
+            "source": 3,
+            "transform": 60
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8943623900413513,
+            "target": 1,
+            "source": 2,
+            "transform": 481
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9716620445251465,
+            "target": 1,
+            "source": 3,
+            "transform": 372
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.891286313533783,
+            "target": 3,
+            "source": 2,
+            "transform": 755
+          }
+        ]
+      },
+      "14/minimized": {
+        "flags": 6,
+        "max": 0.9918044805526733,
+        "pairs": [
+          {
+            "channel": "14/minimized",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.9894276261329651,
+            "target": 1,
+            "source": 0,
+            "transform": 457
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.9047051072120667,
+            "target": 2,
+            "source": 0,
+            "transform": 228
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9918044805526733,
+            "target": 3,
+            "source": 0,
+            "transform": 107
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.9634323120117188,
+            "target": 2,
+            "source": 1,
+            "transform": 204
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9794084429740906,
+            "target": 3,
+            "source": 1,
+            "transform": 789
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.9198528528213501,
+            "target": 2,
+            "source": 3,
+            "transform": 216
+          }
+        ]
+      },
+      "18/raw": {
+        "flags": 6,
+        "max": 0.9684368968009949,
+        "pairs": [
+          {
+            "channel": "18/raw",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8881741762161255,
+            "target": 1,
+            "source": 0,
+            "transform": 408
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8903030753135681,
+            "target": 2,
+            "source": 0,
+            "transform": 216
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9160963892936707,
+            "target": 0,
+            "source": 3,
+            "transform": 60
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8710397481918335,
+            "target": 2,
+            "source": 1,
+            "transform": 192
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9684368968009949,
+            "target": 1,
+            "source": 3,
+            "transform": 372
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8922538757324219,
+            "target": 2,
+            "source": 3,
+            "transform": 228
+          }
+        ]
+      },
+      "18/minimized": {
+        "flags": 6,
+        "max": 0.9833824634552002,
+        "pairs": [
+          {
+            "channel": "18/minimized",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.9187081456184387,
+            "target": 1,
+            "source": 0,
+            "transform": 120
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8978756666183472,
+            "target": 2,
+            "source": 0,
+            "transform": 204
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9833824634552002,
+            "target": 0,
+            "source": 3,
+            "transform": 493
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.9086059331893921,
+            "target": 2,
+            "source": 1,
+            "transform": 192
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9254759550094604,
+            "target": 1,
+            "source": 3,
+            "transform": 420
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.9132566452026367,
+            "target": 2,
+            "source": 3,
+            "transform": 145
+          }
+        ]
+      },
+      "24/raw": {
+        "flags": 6,
+        "max": 0.9753797650337219,
+        "pairs": [
+          {
+            "channel": "24/raw",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8188524842262268,
+            "target": 0,
+            "source": 1,
+            "transform": 72
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8603528738021851,
+            "target": 2,
+            "source": 0,
+            "transform": 216
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.8692219853401184,
+            "target": 0,
+            "source": 3,
+            "transform": 924
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8349752426147461,
+            "target": 2,
+            "source": 1,
+            "transform": 192
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9753797650337219,
+            "target": 1,
+            "source": 3,
+            "transform": 84
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8503902554512024,
+            "target": 2,
+            "source": 3,
+            "transform": 228
+          }
+        ]
+      },
+      "24/minimized": {
+        "flags": 6,
+        "max": 0.9131081700325012,
+        "pairs": [
+          {
+            "channel": "24/minimized",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8403591513633728,
+            "target": 1,
+            "source": 0,
+            "transform": 445
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.9041086435317993,
+            "target": 2,
+            "source": 0,
+            "transform": 204
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9131081700325012,
+            "target": 0,
+            "source": 3,
+            "transform": 541
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8922509551048279,
+            "target": 2,
+            "source": 1,
+            "transform": 228
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9096583127975464,
+            "target": 1,
+            "source": 3,
+            "transform": 372
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8652672171592712,
+            "target": 2,
+            "source": 3,
+            "transform": 192
+          }
+        ]
+      }
+    },
+    "geometry": [
+      {
+        "ink_center": {
+          "centroid_squared": 0.0003795899416749632,
+          "radial_second_moment": 0.24527170311746385,
+          "peripheral_excess": 0.00843797010216788
+        },
+        "physical_area": 37.92893157262905,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6559241706161137
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7044804575786463
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7729083665338645
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 4.362291396627969e-31,
+            "radial_second_moment": 0.21208348691294526,
+            "peripheral_excess": 0.0037321673430478594
+          },
+          "length": 16.271424888097457,
+          "shortest_edge": 7.5622390215716795,
+          "minimum_relative_speed": 0.7075223134928053,
+          "max_sample_turn": 0.0378746836219029,
+          "ideal_area": 35.00552283754894,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.0835273164766561
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          9.476104006595845,
+          4.429663224207794,
+          16.288178412282985,
+          18.829663224207792
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0009731413575147531,
+            "radial_second_moment": 0.19565149126874704,
+            "peripheral_excess": 0.0029011084329046283,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.384045505143565,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0014132835815065723,
+            "radial_second_moment": 0.18913380409853003,
+            "peripheral_excess": 0.0027593304339786,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.101707170686097,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.001488626848702189,
+            "radial_second_moment": 0.17983972602999615,
+            "peripheral_excess": 0.00147202585026916,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.373464919704022,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.0016112257355904297,
+            "radial_second_moment": 0.17646616153118386,
+            "peripheral_excess": 0.001427712266985594,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 17.056672567255674,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.0001834577276510962,
+            "radial_second_moment": 0.20720049975283847,
+            "peripheral_excess": 0.003655418327399617,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.84489330149502,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0012423668384166906,
+            "radial_second_moment": 0.19580287786229814,
+            "peripheral_excess": 0.0031261882792391928,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.52762241432069,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ink_center": {
+          "centroid_squared": 0.00036728846812345256,
+          "radial_second_moment": 0.22657190833742755,
+          "peripheral_excess": 0.007880555847001515
+        },
+        "physical_area": 40.200900360144054,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6764705882352942
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7078449053201082
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.779868297271872
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 5.079436998641056e-31,
+            "radial_second_moment": 0.19354582052560168,
+            "peripheral_excess": 0.0035697823764411804
+          },
+          "length": 17.310541077476692,
+          "shortest_edge": 6.678470939427706,
+          "minimum_relative_speed": 0.5774985393137922,
+          "max_sample_turn": 0.09924081700638905,
+          "ideal_area": 37.30568718201756,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.0776217964768857
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          7.483430279652211,
+          3.690920218780403,
+          14.931036180720417,
+          18.090920218780404
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0015327169396415557,
+            "radial_second_moment": 0.17716516436990387,
+            "peripheral_excess": 0.0018410217900133772,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.688073851855135,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0011880802330748036,
+            "radial_second_moment": 0.17791608094775904,
+            "peripheral_excess": 0.0021380687823321755,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.0974133805462,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.000417073546469691,
+            "radial_second_moment": 0.18963843393127777,
+            "peripheral_excess": 0.0033201641283832203,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.58273582647248,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.0002481004607948262,
+            "radial_second_moment": 0.194403427557032,
+            "peripheral_excess": 0.003359499685514381,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.6059237121718,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.002031204244465975,
+            "radial_second_moment": 0.18813432973817018,
+            "peripheral_excess": 0.0029661051929198035,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 17.370524108681554,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0021380970189421203,
+            "radial_second_moment": 0.1981484070911472,
+            "peripheral_excess": 0.003709320307484624,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.100834874673673,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ink_center": {
+          "centroid_squared": 0.0001533916241544774,
+          "radial_second_moment": 0.2128004104785493,
+          "peripheral_excess": 0.0048656991445613085
+        },
+        "physical_area": 39.68319327731092,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6855855855855856
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7272727272727273
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.779467680608365
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 5.175744262537468e-31,
+            "radial_second_moment": 0.18420116378436302,
+            "peripheral_excess": 0.0019365983166823417
+          },
+          "length": 16.99891252979396,
+          "shortest_edge": 7.820263509315096,
+          "minimum_relative_speed": 0.6703870060387633,
+          "max_sample_turn": 0.10471996452744088,
+          "ideal_area": 36.80337160674834,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.078332284523465
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          9.483795599670508,
+          5.180617837498077,
+          14.854230995339417,
+          19.580617837498075
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0022487642189184687,
+            "radial_second_moment": 0.13641495319322292,
+            "peripheral_excess": 0.00030160974826370354,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 13.167613249908907,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0030314756621311984,
+            "radial_second_moment": 0.12474801799818785,
+            "peripheral_excess": 0.00015685952881844663,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 12.386479591836734,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.00012199780632259976,
+            "radial_second_moment": 0.15292816962673522,
+            "peripheral_excess": 0.0007614313509718932,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 14.59825926777059,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.000730555394817879,
+            "radial_second_moment": 0.15755150978478052,
+            "peripheral_excess": 0.0008471895766344195,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 13.417256898267242,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.0005220429065031439,
+            "radial_second_moment": 0.16149261163180187,
+            "peripheral_excess": 0.0011699726903003443,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.511132070073444,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0002097342326778043,
+            "radial_second_moment": 0.14814872769649698,
+            "peripheral_excess": 0.0008164071481278739,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.639229557177828,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ink_center": {
+          "centroid_squared": 0.00040822020077667447,
+          "radial_second_moment": 0.2316633667219438,
+          "peripheral_excess": 0.00873526180615957
+        },
+        "physical_area": 38.60996398559423,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6657329598506069
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6934720908230843
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7821393523061825
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 2.679969444144605e-32,
+            "radial_second_moment": 0.19616133190515217,
+            "peripheral_excess": 0.0038141251715824494
+          },
+          "length": 16.55965673356699,
+          "shortest_edge": 6.286904665793028,
+          "minimum_relative_speed": 0.5979083009935324,
+          "max_sample_turn": 0.07377066096541512,
+          "ideal_area": 35.667151886746105,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.0825102541828413
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          7.118606441108163,
+          6.014164826556757,
+          14.91454116234426,
+          20.414164826556757
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0015998378941910587,
+            "radial_second_moment": 0.1797844819100481,
+            "peripheral_excess": 0.0020640347810027475,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.006818173536075,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0021919825387016973,
+            "radial_second_moment": 0.18191372635760114,
+            "peripheral_excess": 0.0023817559443435675,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.603988865908267,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.0003097609455568757,
+            "radial_second_moment": 0.18033501464402826,
+            "peripheral_excess": 0.0023932473799869658,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.195106671344718,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.0003220801768913019,
+            "radial_second_moment": 0.18871005878675484,
+            "peripheral_excess": 0.0030134580011804525,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.681980515339465,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.000727403973943172,
+            "radial_second_moment": 0.21201848419255392,
+            "peripheral_excess": 0.005819594150492708,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 17.88418411918093,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0026081082760313784,
+            "radial_second_moment": 0.21321738177103516,
+            "peripheral_excess": 0.005740623775405363,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.274027479183328,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "affine": {
+      "pairs": [
+        {
+          "pair": [
+            "0",
+            "1"
+          ],
+          "residual": 0.36537810031629114,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.36537810031629114,
+              "whitened_residual": 0.3653781003162911,
+              "coarse_residual": 0.37839584389085085,
+              "matrix": [
+                [
+                  -0.8753445236580232,
+                  -0.09393401036656668
+                ],
+                [
+                  -0.16530159059294994,
+                  0.9701599664324161
+                ]
+              ],
+              "offset": [
+                23.659263307078767,
+                2.2847854297547006
+              ],
+              "reflection": true,
+              "singular_values": [
+                0.9911479367269884,
+                0.8724748576573296
+              ],
+              "axis_ratio": 1.1360189099182827,
+              "boundary_hausdorff": 2.0382505235521067,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.36537810031629175,
+              "whitened_residual": 0.3653781003162912,
+              "coarse_residual": 0.3783958438908511,
+              "matrix": [
+                [
+                  -1.1218943159091948,
+                  -0.10862541843315214
+                ],
+                [
+                  -0.19115498609883438,
+                  1.0122496078306085
+                ]
+              ],
+              "offset": [
+                26.791378796147775,
+                2.2098129933264232
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.1461648335461534,
+                1.0089311221311998
+              ],
+              "axis_ratio": 1.1360189099183204,
+              "boundary_hausdorff": 2.3075771050777165,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "0",
+            "2"
+          ],
+          "residual": 0.4061132491278788,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.4061132491278788,
+              "whitened_residual": 0.4061132491278789,
+              "coarse_residual": 0.40656618076620576,
+              "matrix": [
+                [
+                  -0.7502250666042213,
+                  0.08367740943581942
+                ],
+                [
+                  0.6763600339215268,
+                  0.8904999073543345
+                ]
+              ],
+              "offset": [
+                20.230650158932885,
+                -6.827203736006268
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.2086348630202788,
+                0.5995784417301524
+              ],
+              "axis_ratio": 2.0158077390718456,
+              "boundary_hausdorff": 2.0516253537082885,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.40611324912787927,
+              "whitened_residual": 0.4061132491278788,
+              "coarse_residual": 0.4065661807662059,
+              "matrix": [
+                [
+                  -1.2288326789188688,
+                  0.1154694507379161
+                ],
+                [
+                  0.9333334067547964,
+                  1.035262407961906
+                ]
+              ],
+              "offset": [
+                25.648417496690172,
+                -11.813994255716151
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.6678384850913834,
+                0.8273797411009757
+              ],
+              "axis_ratio": 2.015807738864899,
+              "boundary_hausdorff": 2.546598328544929,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "0",
+            "3"
+          ],
+          "residual": 0.2575774007521276,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.2575774007521276,
+              "whitened_residual": 0.2575774007521275,
+              "coarse_residual": 0.2603489861459522,
+              "matrix": [
+                [
+                  -0.9166218123285899,
+                  -0.1281231617577744
+                ],
+                [
+                  0.22257723268578772,
+                  -0.9716773298414829
+                ]
+              ],
+              "offset": [
+                24.574824759728486,
+                21.052309975151125
+              ],
+              "reflection": false,
+              "singular_values": [
+                1.0149589606272182,
+                0.90563064076687
+              ],
+              "axis_ratio": 1.120720650272799,
+              "boundary_hausdorff": 1.3925713982660337,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.25757740075212765,
+              "whitened_residual": 0.25757740075212765,
+              "coarse_residual": 0.260348986145952,
+              "matrix": [
+                [
+                  -1.0571155964937073,
+                  0.1393888571918119
+                ],
+                [
+                  -0.24214814616693853,
+                  -0.9972191221724973
+                ]
+              ],
+              "offset": [
+                23.043973105921026,
+                26.944514331103566
+              ],
+              "reflection": false,
+              "singular_values": [
+                1.1042029222332712,
+                0.9852615118381318
+              ],
+              "axis_ratio": 1.1207206502700373,
+              "boundary_hausdorff": 1.5179093360679163,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "1",
+            "2"
+          ],
+          "residual": 0.3689583148394757,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.3689583148394757,
+              "whitened_residual": 0.36895831483947583,
+              "coarse_residual": 0.37047288002165063,
+              "matrix": [
+                [
+                  -0.7098927569006328,
+                  0.08359869767064197
+                ],
+                [
+                  1.763698328409708,
+                  0.9727780991111294
+                ]
+              ],
+              "offset": [
+                19.54549118288375,
+                -20.458956672733432
+              ],
+              "reflection": true,
+              "singular_values": [
+                2.099659657358455,
+                0.3991175460425734
+              ],
+              "axis_ratio": 5.260755078741858,
+              "boundary_hausdorff": 2.210307665953041,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.36895831483947594,
+              "whitened_residual": 0.36895831483947583,
+              "coarse_residual": 0.37047288002165063,
+              "matrix": [
+                [
+                  -1.1608178025643858,
+                  0.09975847175138797
+                ],
+                [
+                  2.1046242917934443,
+                  0.8471162651365725
+                ]
+              ],
+              "offset": [
+                24.72970837640295,
+                -23.804800573980785
+              ],
+              "reflection": true,
+              "singular_values": [
+                2.505527531682258,
+                0.4762676639084232
+              ],
+              "axis_ratio": 5.260755078606431,
+              "boundary_hausdorff": 2.463356767743478,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "1",
+            "3"
+          ],
+          "residual": 0.1730736925994351,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.17307369259943553,
+              "whitened_residual": 0.17307369259943536,
+              "coarse_residual": 0.17750009146237486,
+              "matrix": [
+                [
+                  1.0577835015588875,
+                  -0.025186243499343407
+                ],
+                [
+                  -0.030787431633592707,
+                  -1.0041404523733575
+                ]
+              ],
+              "offset": [
+                -0.38317571539487716,
+                24.43098684772209
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.0583091185391713,
+                1.0043744355009216
+              ],
+              "axis_ratio": 1.0536997768281013,
+              "boundary_hausdorff": 0.9541631031886164,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.1730736925994351,
+              "whitened_residual": 0.17307369259943525,
+              "coarse_residual": 0.17750009146237483,
+              "matrix": [
+                [
+                  0.9446833807296674,
+                  -0.023694917977476842
+                ],
+                [
+                  -0.028964449077766463,
+                  -0.9951501226455374
+                ]
+              ],
+              "offset": [
+                0.9408699596980572,
+                24.301401084366994
+              ],
+              "reflection": true,
+              "singular_values": [
+                0.9956446168417775,
+                0.9449035092699093
+              ],
+              "axis_ratio": 1.0536997768280847,
+              "boundary_hausdorff": 0.9100097495301867,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "2",
+            "3"
+          ],
+          "residual": 0.3449394798668321,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.3449394798668329,
+              "whitened_residual": 0.34493947986683243,
+              "coarse_residual": 0.3493722814954305,
+              "matrix": [
+                [
+                  1.1283390513165938,
+                  -0.18649713252666697
+                ],
+                [
+                  -0.6993358073422743,
+                  -1.0085464909992168
+                ]
+              ],
+              "offset": [
+                0.4814248899497162,
+                32.75991202072419
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.4199311829642525,
+                0.8932873147819478
+              ],
+              "axis_ratio": 1.5895570881479033,
+              "boundary_hausdorff": 2.6812356028124307,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.3449394798668321,
+              "whitened_residual": 0.34493947986683254,
+              "coarse_residual": 0.3493722814954304,
+              "matrix": [
+                [
+                  0.7951287542136792,
+                  -0.1470326196888534
+                ],
+                [
+                  -0.5513499022853335,
+                  -0.8895721042232663
+                ]
+              ],
+              "offset": [
+                4.433980912202018,
+                29.407737436376355
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.1194606521881296,
+                0.7042594824315459
+              ],
+              "axis_ratio": 1.5895570881389465,
+              "boundary_hausdorff": 2.2355785912673567,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        }
+      ],
+      "tested": 6,
+      "expected": 6,
+      "exact_flags": 0,
+      "limitation": "Bounded moment-whitened continuous search; exact-copy numerical tolerance only. Near similarity needs separate review."
+    },
+    "paths": [
+      "M 12.082299162057138 10.079663224207795 L 11.9931940912232 11.629663224207794 L 11.935440780451483 11.994303277570232 L 11.830909287710281 12.597758350208702 L 11.746104006595845 13.179663224207793 L 11.724223762039504 13.567163224207793 L 11.739065493620181 13.940812406004863 L 11.749038313493511 14.001858259152383 L 11.871497969432943 14.392834700339101 L 11.92970747057041 14.511551399799473 L 12.183182698042136 14.877202467385578 L 12.396216841376024 15.108008990512579 L 12.780744257933174 15.434240465085974 L 13.360091869173896 15.830841906272692 L 13.695049479538683 16.029142626866047 L 13.973162671225905 16.179446733817194 L 14.178720848208293 16.28130762920016 L 14.615139554522218 16.48040732210432 L 15.08752033995736 16.679507015008475 L 15.597195406657931 16.878606707912638 L 15.875963664575458 17.020646229832845 L 16.097195406657931 17.241877971915319 L 16.239234928578139 17.520646229832845 L 16.288178412282985 17.829663224207792 L 16.239234928578139 18.138680218582738 L 16.097195406657931 18.417448476500265 L 15.875963664575458 18.638680218582738 L 15.597195406657931 18.780719740502946 L 15.288178412282985 18.829663224207792 L 14.979161417908037 18.780719740502946 L 14.466009910020746 18.592319433407106 L 13.990152683398888 18.403919126311266 L 13.550257535898243 18.215518819215429 L 13.144992265374601 18.027118512119589 L 12.773024669683741 17.838718205023746 L 12.486416054512285 17.692683821549537 L 12.144845860059208 17.503484542142896 L 11.552273080641905 17.125085983329615 L 11.071575766248298 16.746687424516335 L 10.692096299724666 16.36828886570305 L 10.455931415051625 16.132123981030009 L 10.164523322145813 15.751236565118299 L 9.9530178428025327 15.370349149206589 L 9.7981947639095086 15.066491748076487 L 9.6543363363534347 14.682468189263206 L 9.5690652880524496 14.298444630449925 L 9.5146156624308063 13.954663224207795 L 9.4767237620395051 13.567163224207793 L 9.4761040065958451 13.179663224207793 L 9.5440504619365676 12.404663224207795 L 9.633194091223201 11.629663224207794 L 9.8122991620571387 10.079663224207795 L 9.867850016062139 9.7289289355922293 L 10.000059658861838 8.9608818179656637 L 10.101578510824289 8.5768582591523828 L 10.236030315207936 8.1928347003391018 L 10.410407771047371 7.8088111415258208 L 10.563632905318793 7.5080898832972895 L 10.783330767027008 7.1272024673855805 L 11.056939678260202 6.7463150514738706 L 11.391452338052964 6.3654276355621597 L 11.622639508529151 6.1342404650859743 L 12.022559758817653 5.7558419062726927 L 12.497369155734914 5.3774433474594101 L 13.054060398315533 4.9990447886461284 L 13.699626185594097 4.6206462298328468 L 13.978394443511624 4.4786067079126406 L 14.28741143788657 4.4296632242077942 L 14.596428432261519 4.4786067079126406 L 14.875196690179044 4.6206462298328468 L 15.096428432261519 4.8418779719153209 L 15.238467954181724 5.1206462298328468 L 15.28741143788657 5.4296632242077942 L 15.238467954181724 5.7386802185827417 L 15.096428432261517 6.0174484765002676 L 14.875196690179044 6.2386802185827417 L 14.242856071077059 6.6352816597694604 L 13.699389996673021 7.0318831009561773 L 13.273207634702898 7.3980666237919825 L 13.082297856296606 7.5938988128534284 L 12.765988078877276 7.9880113969417197 L 12.51058205001752 8.382123981030011 L 12.460608824805767 8.4798687337203837 L 12.30933352073137 8.8664917480764878 L 12.196280487964366 9.2574681892632054 L 12.150570245632826 9.4805287228451771 Z",
+      "M 12.419554039410132 10.211442526705101 L 12.509353425162477 10.466978630645109 L 12.577100835092908 10.591446205163576 L 12.869790490862675 10.985558789251865 L 13.212292058898496 11.379671373340155 L 13.576242354177193 11.773783957428446 L 13.93327819167558 12.167896541516734 L 14.255036386370477 12.562009125605028 L 14.513153753238702 12.956121709693317 L 14.669574776753329 13.263115253724992 L 14.834090186150091 13.65409169491171 L 14.872982890710032 13.849579915505069 L 14.926055980852475 14.184670218780402 L 14.931036180720417 14.378420218780402 L 14.878238397673815 14.711772301462377 L 14.84631130891354 14.903784080869018 L 14.773656226301316 15.095795860275658 L 14.622029036651496 15.393380975602616 L 14.505899534370219 15.583824683558474 L 14.341951241981191 15.77426839151433 L 14.108275214406577 16.007944419088943 L 13.894207162331115 16.197143698495584 L 13.625229523892109 16.386342977902224 L 13.297796900961659 16.575542257308864 L 13.008052142888632 16.723174585404681 L 12.620187208789627 16.911574892500521 L 12.166776493943384 17.099975199596358 L 11.644274600222005 17.288375506692201 L 11.04913612949759 17.476775813788041 L 10.377815683642241 17.665176120883878 L 9.6267678645280643 17.853576427979718 L 8.7924472740271575 18.041976735075558 L 8.483430279652211 18.090920218780404 L 8.1744132852772626 18.041976735075558 L 7.8956450273597376 17.899937213155351 L 7.6744132852772635 17.678705471072877 L 7.5323737633570573 17.399937213155351 L 7.483430279652211 17.090920218780404 L 7.5323737633570573 16.781903224405458 L 7.6744132852772635 16.503134966487931 L 7.8956450273597376 16.281903224405458 L 8.1744132852772644 16.13986370248525 L 9.0052574345914511 15.940764009581089 L 9.7528288125189118 15.74166431667693 L 10.42067281718754 15.542564623772773 L 11.012334846725238 15.343464930868612 L 11.531360299259898 15.144365237964449 L 11.948946663142642 14.959579766669295 L 12.075938307758681 14.893798180251943 L 12.396758346600841 14.695497459658583 L 12.659123400951556 14.497196739065224 L 12.665461327922618 14.49113849679461 L 12.766400387761832 14.362684629635567 L 12.768279078163497 14.356756815687646 L 12.760786980626657 14.327748742649096 L 12.70785113928426 14.218404689009546 L 12.454973573886221 13.86983131195578 L 12.115012496817887 13.488943896044068 L 11.785301162407306 13.154269216940204 L 11.611207483655965 12.980755948582686 L 11.357620599293929 12.72716906422065 L 10.996916148884671 12.34628164830894 L 10.686023610741469 11.965394232397232 L 10.45330616988751 11.584506816485522 L 10.285699534021667 11.255560272142841 L 10.172146417571801 10.864583830956121 L 10.114943720991763 10.503420218780402 L 10.093793976648982 10.115920218780403 L 10.149811465824586 9.7284202187804034 L 10.205912934021267 9.3742094889781207 L 10.323861518126558 8.9901859301648379 L 10.489606286956194 8.6061623713515569 L 10.649223199714026 8.2928965415167379 L 10.846480684249386 7.9120091256050253 L 11.281585536714008 7.1502342937816081 L 11.41829761369344 6.9004605547755826 L 11.521279548073885 6.6860445772851467 L 11.665405412912188 6.3020210184718657 L 11.710182732848981 6.109080109016249 L 11.722785405470876 5.8647320698207297 L 11.709025993510275 5.7818900955287855 L 11.613159168097312 5.5533394596661951 L 11.564132275505557 5.4757617631170215 L 11.409326480261662 5.2787054710728762 L 11.267286958341456 4.9999372131553503 L 11.21834347463661 4.6909202187804029 L 11.267286958341456 4.3819032244054554 L 11.409326480261663 4.1031349664879295 L 11.630558222344137 3.8819032244054554 L 11.909326480261663 3.7398637024852492 L 12.21834347463661 3.6909202187804029 L 12.527360469011558 3.7398637024852492 L 12.806128726929083 3.8819032244054554 L 13.027360469011558 4.1031349664879295 L 13.191267705442172 4.2935786744437854 L 13.324903105412439 4.4840223823996395 L 13.468540571954248 4.7659267832187373 L 13.653936569333863 5.1499503420320183 L 13.740273507467634 5.5339739008453019 L 13.790868833747519 5.8534202187804034 L 13.793382851224136 6.2409202187804027 L 13.742236910752572 6.5638429779022225 L 13.674512303585699 6.9548194190889419 L 13.551785210364038 7.3457958602756595 L 13.388741155484603 7.7367723014623788 L 13.200065663344418 8.1277487426490964 L 12.804562464869871 8.9097016250225316 L 12.627105807329551 9.3006780662092527 L 12.482759810116557 9.6916545073959703 L 12.425400531561225 9.9239297031788389 L 12.408793976648983 10.115920218780403 Z",
+      "M 14.732775739019624 11.823966004728996 L 14.787524440318993 12.015977784135639 L 14.845277751090713 12.380617837498077 L 14.854230995339417 12.574367837498077 L 14.830203987334645 12.768117837498078 L 14.773001290754607 13.129281449673798 L 14.63822599994114 13.513305008487078 L 14.473815253318502 13.835979267026616 L 14.243723501407228 14.216866682938324 L 13.940055079306212 14.597754098850032 L 13.586147722545123 14.978641514761742 L 13.20533916665363 15.35952893067345 L 12.45636939959811 16.121303762496872 L 12.13488365949342 16.50219117840858 L 11.94345730946932 16.788079792653132 L 11.86586007584495 16.966682115024149 L 11.863802126298195 17.001243879760292 L 11.879009729369836 17.050885555128261 L 11.99095581438743 17.204607417029024 L 11.998796963357236 17.212770343104765 L 12.194513965976506 17.37499940193641 L 12.485367720002463 17.573300122529766 L 12.830757730011198 17.771600843123128 L 13.051989472093673 17.992832585205601 L 13.194028994013879 18.271600843123128 L 13.242972477718725 18.580617837498075 L 13.194028994013879 18.889634831873021 L 13.051989472093672 19.168403089790548 L 12.830757730011198 19.389634831873021 L 12.551989472093672 19.531674353793228 L 12.242972477718725 19.580617837498075 L 11.933955483343777 19.531674353793228 L 11.655187225426252 19.389634831873021 L 11.303184631329225 19.200435552466381 L 11.005718293214979 19.01123627305974 L 10.759870994142304 18.822036993653104 L 10.562725517169993 18.63283771424646 L 10.336516060890663 18.406628257967128 L 10.18391076052829 18.216184550011274 L 10.074172848383867 18.02574084205542 L 9.9273394925988541 17.73756415543318 L 9.8567527794203667 17.545552376026539 L 9.8231990205774018 17.353540596619897 L 9.7720530801058381 17.030617837498077 L 9.7723397515613559 16.836867837498076 L 9.8237609991287602 16.512206857782896 L 9.8555214981332302 16.316718637189538 L 10.000969189736669 15.925742196002822 L 10.152596379386489 15.628157080675864 L 10.389429494129471 15.23404449658757 L 10.692712351860724 14.83993191249928 L 11.405276354169374 14.051706744322699 L 11.767882027687429 13.657594160234408 L 12.103586502075082 13.26348157614612 L 12.38905204180266 12.869368992057829 L 12.447150888869206 12.761305332084136 L 12.503140552741113 12.5682262035401 L 12.498981746371383 12.549769670267155 L 12.478378129017091 12.497052841976481 L 12.351289864831735 12.285979267026613 L 12.027091400173308 11.891866682938325 L 11.798929992776946 11.656935612219469 L 11.062647407822405 10.955649243740204 L 10.816527094755653 10.709528930673452 L 10.428163045079595 10.315416346585163 L 10.094617866107104 9.9213037624968727 L 9.8442356646213582 9.5271911784085841 L 9.691010530349935 9.2264699201800529 L 9.6066620518451398 9.0309816995866932 L 9.5537333577557249 8.8354934789933353 L 9.5014861889008024 8.5056178374980789 L 9.4837955996705077 8.3118678374980792 L 9.5046108215513936 8.1181178374980796 L 9.5563073762146384 7.7917186371895415 L 9.6188961154587602 7.5997068577828992 L 9.7681263881761762 7.3068259568082983 L 9.8755079929164715 7.1163822488524433 L 10.032024448811642 6.9259385408965874 L 10.261967190738615 6.6959957989696157 L 10.469917082587344 6.5067965195629753 L 10.734087852286741 6.3175972401563349 L 11.058022513184712 6.1283979607496937 L 11.343063056905383 5.9831625495862824 L 11.728736550899031 5.7947622424904424 L 12.181259962787047 5.6063619353946033 L 12.704176305917326 5.4179616282987633 L 13.301028593637771 5.2295613212029233 L 13.610045588012717 5.1806178374980769 L 13.919062582387664 5.2295613212029233 L 14.19783084030519 5.3716008431231295 L 14.419062582387664 5.5928325852056036 L 14.561102104307871 5.8716008431231295 L 14.610045588012717 6.1806178374980769 L 14.561102104307871 6.4896348318730244 L 14.419062582387664 6.7684030897905503 L 14.19783084030519 6.9896348318730244 L 13.919062582387664 7.1316743537932306 L 13.325686735853939 7.3307740466973916 L 12.806246833910377 7.5298737396015509 L 12.39904997095133 7.7104178155142975 L 12.26004335412282 7.7828377142464609 L 11.94272127731314 7.9811384348398207 L 11.696800227482436 8.170479423070482 L 11.617584755156207 8.276370314035729 L 11.631483706155942 8.3183134673987471 L 11.85827491384449 8.6399319124992822 L 12.10425935711212 8.9062940882911921 L 12.370469594173157 9.1555864312559478 L 13.229705929053218 9.9123835488825129 L 13.628175975415839 10.290782107695794 L 13.881762859777876 10.54436899205783 L 14.224164206809739 10.925256407969538 L 14.479663890629224 11.306143823881248 L 14.645672581873466 11.631954225322357 Z",
+      "M 13.508864031797865 13.513638840173586 L 13.436220137551214 13.65246037226404 L 13.292886596398681 13.962828438732476 L 13.162972995115963 14.346851997545757 L 13.094688006394868 14.64446776129877 L 13.078474078795944 14.764164826556755 L 13.059478538673407 15.539164826556757 L 13.117581115855046 16.314164826556755 L 13.284851257004211 17.86416482655676 L 13.303904138408413 18.639164826556758 L 13.277572445007189 19.026664826556758 L 13.21982577199014 19.414164826556757 L 13.170882288285293 19.723181820931703 L 13.028842766365086 20.00195007884923 L 12.807611024282613 20.223181820931703 L 12.528842766365086 20.36522134285191 L 12.21982577199014 20.414164826556757 L 11.910808777615191 20.36522134285191 L 11.632040519697666 20.223181820931703 L 11.410808777615191 20.00195007884923 L 11.268769255694986 19.723181820931703 L 11.21982577199014 19.414164826556757 L 11.255072445007189 19.026664826556758 L 11.258904138408411 18.639164826556758 L 11.197304169392613 17.893843539822051 L 10.990929513093329 16.650993350425448 L 10.937581115855046 16.314164826556755 L 10.834478538673405 15.539164826556757 L 10.808474078795944 14.764164826556755 L 10.838464061996801 14.376664826556755 L 10.894565530193482 14.022454096754473 L 10.961277159892683 13.631477655567755 L 11.069791989558759 13.240501214381037 L 11.225742186851921 12.84952477319432 L 11.393348822717764 12.520578228851639 L 11.617786807446427 12.13969081293993 L 11.874641046041617 11.75880339702822 L 12.402993159148544 10.997028565204801 L 12.580442276371434 10.703416435468331 L 12.655175942536214 10.545383420314629 L 12.721582818326194 10.315148402335383 L 12.728739479650807 10.175252887116912 L 12.702857867046056 10.093308228361112 L 12.618306323506781 9.9666255833789723 L 12.516247005669108 9.8482410197679773 L 12.471275210541062 9.806189026865292 L 12.215681706682572 9.6078883062719349 L 11.913982652561216 9.409587585678576 L 11.626838524844651 9.2470785668424362 L 11.45011893944176 9.1598195002768712 L 10.993046702015439 8.9607198073727119 L 10.479543273615874 8.7616201144685508 L 9.9070272440654623 8.5625204215643915 L 9.2729172031866138 8.3634207286602322 L 8.5746317408017276 8.1643210357560712 L 7.8095894467332156 7.965221342851911 L 7.5308211888156897 7.8231818209317048 L 7.3095894467332156 7.6019500788492307 L 7.1675499248130095 7.3231818209317048 L 7.1186064411081631 7.0141648265567573 L 7.1675499248130095 6.7051478321818099 L 7.3095894467332156 6.426379574264284 L 7.5308211888156897 6.2051478321818099 L 7.8095894467332156 6.0631083102616037 L 8.1186064411081631 6.0141648265567573 L 8.4276234354831097 6.0631083102616037 L 9.1961421707383408 6.2515086173574437 L 9.8979040743099436 6.4399089244532837 L 10.535490556375512 6.6283092315491228 L 11.111483027112641 6.8167095386449628 L 11.628462896698926 7.0051098457408019 L 12.089011575311963 7.193510152836641 L 12.495710473129348 7.3819104599324801 L 12.785455231202375 7.5295427880282944 L 13.142453829852485 7.7187420674349356 L 13.450765468062132 7.907941346841576 L 13.712971556008913 8.0971406262482173 L 13.93165350387042 8.2863399056548595 L 14.166573959994247 8.5212603617786868 L 14.345557606497293 8.7117040697345427 L 14.486179933270256 8.9021477776903968 L 14.59102235049073 9.0925914856462509 L 14.744247484762152 9.3933127438747821 L 14.816690374918538 9.5853245232814235 L 14.858516175877627 9.7773363026880631 L 14.91186457311591 10.114164826556756 L 14.914541162344261 10.501664826556755 L 14.860642150914298 10.841969791612167 L 14.771276691292929 11.232946232798888 L 14.611071078434279 11.623922673985605 L 14.451454165676447 11.937188503820424 L 14.239461736379674 12.331301087908713 L 13.747515388019622 13.119526256085297 Z"
+    ],
+    "structurally_feasible": false
+  },
+  "initial_guard_violations": [],
+  "limits": {
+    "peripheral": 0.013735261806159572,
+    "generated_peripheral": [
+      0.00673216734304786,
+      0.00656978237644118,
+      0.004936598316682342,
+      0.0068141251715824495
+    ],
+    "erosion_dominant": 1.0,
+    "erosion_retained": 0.4919431279620853
+  },
+  "trace": [
+    {
+      "round": 1,
+      "kind": "smooth",
+      "proposal": {
+        "reason": "parameter_bounds"
+      },
+      "result": {
+        "reason": "unavailable_proposal"
+      }
+    },
+    {
+      "round": 1,
+      "kind": "extend",
+      "proposal": [
+        {
+          "id": 0,
+          "rival": 3,
+          "operation": "continuous_extension",
+          "target": [
+            19.016585785091888,
+            9.291349628115709
+          ]
+        },
+        {
+          "id": 1,
+          "rival": 0,
+          "operation": "continuous_extension",
+          "target": [
+            5.236006456557743,
+            11.53002561227068
+          ]
+        },
+        {
+          "id": 2,
+          "rival": 1,
+          "operation": "continuous_extension",
+          "target": [
+            19.22169130122534,
+            8.539151901596442
+          ]
+        },
+        {
+          "id": 3,
+          "rival": 0,
+          "operation": "continuous_extension",
+          "target": [
+            6.02466377945345,
+            12.906057405760878
+          ]
+        }
+      ],
+      "result": {
+        "reason": "geometry_guard",
+        "violations": [
+          [
+            2,
+            "radial_center"
+          ],
+          [
+            3,
+            "curve_regularity_or_overlap"
+          ]
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "kind": "bridge",
+      "proposal": [
+        {
+          "id": 0,
+          "rival": 3,
+          "operation": "gap_bridge",
+          "nodes": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": 1,
+          "operation": "unavailable"
+        },
+        {
+          "id": 2,
+          "rival": 1,
+          "operation": "gap_bridge",
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": 3,
+          "rival": 0,
+          "operation": "gap_bridge",
+          "nodes": [
+            0,
+            3
+          ]
+        }
+      ],
+      "result": {
+        "reason": "new_skeleton_violation",
+        "rank": [
+          0.2557494139671326,
+          42,
+          6.717007918357849,
+          0.9957494139671326
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "kind": "smooth",
+      "proposal": {
+        "reason": "parameter_bounds"
+      },
+      "result": {
+        "reason": "unavailable_proposal"
+      }
+    },
+    {
+      "round": 2,
+      "kind": "extend",
+      "proposal": [
+        {
+          "id": 0,
+          "rival": 3,
+          "operation": "continuous_extension",
+          "target": [
+            19.016585785091888,
+            9.291349628115709
+          ]
+        },
+        {
+          "id": 1,
+          "rival": 0,
+          "operation": "continuous_extension",
+          "target": [
+            5.236006456557743,
+            11.53002561227068
+          ]
+        },
+        {
+          "id": 2,
+          "rival": 1,
+          "operation": "continuous_extension",
+          "target": [
+            19.22169130122534,
+            8.539151901596442
+          ]
+        },
+        {
+          "id": 3,
+          "rival": 0,
+          "operation": "continuous_extension",
+          "target": [
+            6.02466377945345,
+            12.906057405760878
+          ]
+        }
+      ],
+      "result": {
+        "reason": "geometry_guard",
+        "violations": [
+          [
+            2,
+            "radial_center"
+          ],
+          [
+            3,
+            "curve_regularity_or_overlap"
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "kind": "bridge",
+      "proposal": [
+        {
+          "id": 0,
+          "rival": 3,
+          "operation": "gap_bridge",
+          "nodes": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": 1,
+          "operation": "unavailable"
+        },
+        {
+          "id": 2,
+          "rival": 1,
+          "operation": "gap_bridge",
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": 3,
+          "rival": 0,
+          "operation": "gap_bridge",
+          "nodes": [
+            0,
+            3
+          ]
+        }
+      ],
+      "result": {
+        "reason": "new_skeleton_violation",
+        "rank": [
+          0.2557494139671326,
+          42,
+          6.717007918357849,
+          0.9957494139671326
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "kind": "smooth",
+      "proposal": {
+        "reason": "parameter_bounds"
+      },
+      "result": {
+        "reason": "unavailable_proposal"
+      }
+    },
+    {
+      "round": 3,
+      "kind": "extend",
+      "proposal": [
+        {
+          "id": 0,
+          "rival": 3,
+          "operation": "continuous_extension",
+          "target": [
+            19.016585785091888,
+            9.291349628115709
+          ]
+        },
+        {
+          "id": 1,
+          "rival": 0,
+          "operation": "continuous_extension",
+          "target": [
+            5.236006456557743,
+            11.53002561227068
+          ]
+        },
+        {
+          "id": 2,
+          "rival": 1,
+          "operation": "continuous_extension",
+          "target": [
+            19.22169130122534,
+            8.539151901596442
+          ]
+        },
+        {
+          "id": 3,
+          "rival": 0,
+          "operation": "continuous_extension",
+          "target": [
+            6.02466377945345,
+            12.906057405760878
+          ]
+        }
+      ],
+      "result": {
+        "reason": "geometry_guard",
+        "violations": [
+          [
+            2,
+            "radial_center"
+          ],
+          [
+            3,
+            "curve_regularity_or_overlap"
+          ]
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "kind": "bridge",
+      "proposal": [
+        {
+          "id": 0,
+          "rival": 3,
+          "operation": "gap_bridge",
+          "nodes": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": 1,
+          "operation": "unavailable"
+        },
+        {
+          "id": 2,
+          "rival": 1,
+          "operation": "gap_bridge",
+          "nodes": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": 3,
+          "rival": 0,
+          "operation": "gap_bridge",
+          "nodes": [
+            0,
+            3
+          ]
+        }
+      ],
+      "result": {
+        "reason": "new_skeleton_violation",
+        "rank": [
+          0.2557494139671326,
+          42,
+          6.717007918357849,
+          0.9957494139671326
+        ]
+      }
+    }
+  ],
+  "final": {
+    "rank": [
+      0.25180448055267335,
+      41,
+      6.451394591331482,
+      0.9918044805526733
+    ],
+    "channels": {
+      "axis": {
+        "flags": 5,
+        "max": 0.9103268980979919,
+        "pairs": [
+          {
+            "channel": "axis",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.7398087978363037,
+            "target": 0,
+            "source": 1,
+            "transform": 360
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.775996208190918,
+            "target": 2,
+            "source": 0,
+            "transform": 456
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.8011796474456787,
+            "target": 3,
+            "source": 0,
+            "transform": 11
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.7691799998283386,
+            "target": 1,
+            "source": 2,
+            "transform": 144
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9103268980979919,
+            "target": 1,
+            "source": 3,
+            "transform": 84
+          },
+          {
+            "channel": "axis",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8359802961349487,
+            "target": 2,
+            "source": 3,
+            "transform": 35
+          }
+        ]
+      },
+      "14/raw": {
+        "flags": 6,
+        "max": 0.9716620445251465,
+        "pairs": [
+          {
+            "channel": "14/raw",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8823406100273132,
+            "target": 1,
+            "source": 0,
+            "transform": 408
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8938674926757812,
+            "target": 2,
+            "source": 0,
+            "transform": 204
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9090478420257568,
+            "target": 0,
+            "source": 3,
+            "transform": 60
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8943623900413513,
+            "target": 1,
+            "source": 2,
+            "transform": 481
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9716620445251465,
+            "target": 1,
+            "source": 3,
+            "transform": 372
+          },
+          {
+            "channel": "14/raw",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.891286313533783,
+            "target": 3,
+            "source": 2,
+            "transform": 755
+          }
+        ]
+      },
+      "14/minimized": {
+        "flags": 6,
+        "max": 0.9918044805526733,
+        "pairs": [
+          {
+            "channel": "14/minimized",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.9894276261329651,
+            "target": 1,
+            "source": 0,
+            "transform": 457
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.9047051072120667,
+            "target": 2,
+            "source": 0,
+            "transform": 228
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9918044805526733,
+            "target": 3,
+            "source": 0,
+            "transform": 107
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.9634323120117188,
+            "target": 2,
+            "source": 1,
+            "transform": 204
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9794084429740906,
+            "target": 3,
+            "source": 1,
+            "transform": 789
+          },
+          {
+            "channel": "14/minimized",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.9198528528213501,
+            "target": 2,
+            "source": 3,
+            "transform": 216
+          }
+        ]
+      },
+      "18/raw": {
+        "flags": 6,
+        "max": 0.9684368968009949,
+        "pairs": [
+          {
+            "channel": "18/raw",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8881741762161255,
+            "target": 1,
+            "source": 0,
+            "transform": 408
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8903030753135681,
+            "target": 2,
+            "source": 0,
+            "transform": 216
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9160963892936707,
+            "target": 0,
+            "source": 3,
+            "transform": 60
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8710397481918335,
+            "target": 2,
+            "source": 1,
+            "transform": 192
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9684368968009949,
+            "target": 1,
+            "source": 3,
+            "transform": 372
+          },
+          {
+            "channel": "18/raw",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8922538757324219,
+            "target": 2,
+            "source": 3,
+            "transform": 228
+          }
+        ]
+      },
+      "18/minimized": {
+        "flags": 6,
+        "max": 0.9833824634552002,
+        "pairs": [
+          {
+            "channel": "18/minimized",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.9187081456184387,
+            "target": 1,
+            "source": 0,
+            "transform": 120
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8978756666183472,
+            "target": 2,
+            "source": 0,
+            "transform": 204
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9833824634552002,
+            "target": 0,
+            "source": 3,
+            "transform": 493
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.9086059331893921,
+            "target": 2,
+            "source": 1,
+            "transform": 192
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9254759550094604,
+            "target": 1,
+            "source": 3,
+            "transform": 420
+          },
+          {
+            "channel": "18/minimized",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.9132566452026367,
+            "target": 2,
+            "source": 3,
+            "transform": 145
+          }
+        ]
+      },
+      "24/raw": {
+        "flags": 6,
+        "max": 0.9753797650337219,
+        "pairs": [
+          {
+            "channel": "24/raw",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8188524842262268,
+            "target": 0,
+            "source": 1,
+            "transform": 72
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.8603528738021851,
+            "target": 2,
+            "source": 0,
+            "transform": 216
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.8692219853401184,
+            "target": 0,
+            "source": 3,
+            "transform": 924
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8349752426147461,
+            "target": 2,
+            "source": 1,
+            "transform": 192
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9753797650337219,
+            "target": 1,
+            "source": 3,
+            "transform": 84
+          },
+          {
+            "channel": "24/raw",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8503902554512024,
+            "target": 2,
+            "source": 3,
+            "transform": 228
+          }
+        ]
+      },
+      "24/minimized": {
+        "flags": 6,
+        "max": 0.9131081700325012,
+        "pairs": [
+          {
+            "channel": "24/minimized",
+            "pair": [
+              0,
+              1
+            ],
+            "similarity": 0.8403591513633728,
+            "target": 1,
+            "source": 0,
+            "transform": 445
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              0,
+              2
+            ],
+            "similarity": 0.9041086435317993,
+            "target": 2,
+            "source": 0,
+            "transform": 204
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              0,
+              3
+            ],
+            "similarity": 0.9131081700325012,
+            "target": 0,
+            "source": 3,
+            "transform": 541
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              1,
+              2
+            ],
+            "similarity": 0.8922509551048279,
+            "target": 2,
+            "source": 1,
+            "transform": 228
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              1,
+              3
+            ],
+            "similarity": 0.9096583127975464,
+            "target": 1,
+            "source": 3,
+            "transform": 372
+          },
+          {
+            "channel": "24/minimized",
+            "pair": [
+              2,
+              3
+            ],
+            "similarity": 0.8652672171592712,
+            "target": 2,
+            "source": 3,
+            "transform": 192
+          }
+        ]
+      }
+    },
+    "geometry": [
+      {
+        "ink_center": {
+          "centroid_squared": 0.0003795899416749632,
+          "radial_second_moment": 0.24527170311746385,
+          "peripheral_excess": 0.00843797010216788
+        },
+        "physical_area": 37.92893157262905,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6559241706161137
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7044804575786463
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7729083665338645
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 4.362291396627969e-31,
+            "radial_second_moment": 0.21208348691294526,
+            "peripheral_excess": 0.0037321673430478594
+          },
+          "length": 16.271424888097457,
+          "shortest_edge": 7.5622390215716795,
+          "minimum_relative_speed": 0.7075223134928053,
+          "max_sample_turn": 0.0378746836219029,
+          "ideal_area": 35.00552283754894,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.0835273164766561
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          9.476104006595845,
+          4.429663224207794,
+          16.288178412282985,
+          18.829663224207792
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0009731413575147531,
+            "radial_second_moment": 0.19565149126874704,
+            "peripheral_excess": 0.0029011084329046283,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.384045505143565,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0014132835815065723,
+            "radial_second_moment": 0.18913380409853003,
+            "peripheral_excess": 0.0027593304339786,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.101707170686097,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.001488626848702189,
+            "radial_second_moment": 0.17983972602999615,
+            "peripheral_excess": 0.00147202585026916,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.373464919704022,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.0016112257355904297,
+            "radial_second_moment": 0.17646616153118386,
+            "peripheral_excess": 0.001427712266985594,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 17.056672567255674,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.0001834577276510962,
+            "radial_second_moment": 0.20720049975283847,
+            "peripheral_excess": 0.003655418327399617,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.84489330149502,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0012423668384166906,
+            "radial_second_moment": 0.19580287786229814,
+            "peripheral_excess": 0.0031261882792391928,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.52762241432069,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ink_center": {
+          "centroid_squared": 0.00036728846812345256,
+          "radial_second_moment": 0.22657190833742755,
+          "peripheral_excess": 0.007880555847001515
+        },
+        "physical_area": 40.200900360144054,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6764705882352942
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7078449053201082
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.779868297271872
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 5.079436998641056e-31,
+            "radial_second_moment": 0.19354582052560168,
+            "peripheral_excess": 0.0035697823764411804
+          },
+          "length": 17.310541077476692,
+          "shortest_edge": 6.678470939427706,
+          "minimum_relative_speed": 0.5774985393137922,
+          "max_sample_turn": 0.09924081700638905,
+          "ideal_area": 37.30568718201756,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.0776217964768857
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          7.483430279652211,
+          3.690920218780403,
+          14.931036180720417,
+          18.090920218780404
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0015327169396415557,
+            "radial_second_moment": 0.17716516436990387,
+            "peripheral_excess": 0.0018410217900133772,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.688073851855135,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0011880802330748036,
+            "radial_second_moment": 0.17791608094775904,
+            "peripheral_excess": 0.0021380687823321755,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.0974133805462,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.000417073546469691,
+            "radial_second_moment": 0.18963843393127777,
+            "peripheral_excess": 0.0033201641283832203,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.58273582647248,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.0002481004607948262,
+            "radial_second_moment": 0.194403427557032,
+            "peripheral_excess": 0.003359499685514381,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.6059237121718,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.002031204244465975,
+            "radial_second_moment": 0.18813432973817018,
+            "peripheral_excess": 0.0029661051929198035,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 17.370524108681554,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0021380970189421203,
+            "radial_second_moment": 0.1981484070911472,
+            "peripheral_excess": 0.003709320307484624,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.100834874673673,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ink_center": {
+          "centroid_squared": 0.0001533916241544774,
+          "radial_second_moment": 0.2128004104785493,
+          "peripheral_excess": 0.0048656991445613085
+        },
+        "physical_area": 39.68319327731092,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6855855855855856
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7272727272727273
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.779467680608365
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 5.175744262537468e-31,
+            "radial_second_moment": 0.18420116378436302,
+            "peripheral_excess": 0.0019365983166823417
+          },
+          "length": 16.99891252979396,
+          "shortest_edge": 7.820263509315096,
+          "minimum_relative_speed": 0.6703870060387633,
+          "max_sample_turn": 0.10471996452744088,
+          "ideal_area": 36.80337160674834,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.078332284523465
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          9.483795599670508,
+          5.180617837498077,
+          14.854230995339417,
+          19.580617837498075
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0022487642189184687,
+            "radial_second_moment": 0.13641495319322292,
+            "peripheral_excess": 0.00030160974826370354,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 13.167613249908907,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0030314756621311984,
+            "radial_second_moment": 0.12474801799818785,
+            "peripheral_excess": 0.00015685952881844663,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 12.386479591836734,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.00012199780632259976,
+            "radial_second_moment": 0.15292816962673522,
+            "peripheral_excess": 0.0007614313509718932,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 14.59825926777059,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.000730555394817879,
+            "radial_second_moment": 0.15755150978478052,
+            "peripheral_excess": 0.0008471895766344195,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 13.417256898267242,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.0005220429065031439,
+            "radial_second_moment": 0.16149261163180187,
+            "peripheral_excess": 0.0011699726903003443,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.511132070073444,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0002097342326778043,
+            "radial_second_moment": 0.14814872769649698,
+            "peripheral_excess": 0.0008164071481278739,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 15.639229557177828,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ink_center": {
+          "centroid_squared": 0.00040822020077667447,
+          "radial_second_moment": 0.2316633667219438,
+          "peripheral_excess": 0.00873526180615957
+        },
+        "physical_area": 38.60996398559423,
+        "views": {
+          "14/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "14/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6657329598506069
+          },
+          "18/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "18/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.6934720908230843
+          },
+          "24/0.0": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 1.0
+          },
+          "24/0.35": {
+            "components": 1,
+            "dominant_share": 1.0,
+            "retained_fraction": 0.7821393523061825
+          }
+        },
+        "native_components": 1,
+        "span": 14.142857142857142,
+        "generated_axis": {
+          "center": {
+            "centroid_squared": 2.679969444144605e-32,
+            "radial_second_moment": 0.19616133190515217,
+            "peripheral_excess": 0.0038141251715824494
+          },
+          "length": 16.55965673356699,
+          "shortest_edge": 6.286904665793028,
+          "minimum_relative_speed": 0.5979083009935324,
+          "max_sample_turn": 0.07377066096541512,
+          "ideal_area": 35.667151886746105,
+          "radius_range": [
+            1.0,
+            1.18
+          ],
+          "coverage": 1.0825102541828413
+        },
+        "vector_topology": [
+          1,
+          0
+        ],
+        "bounds": [
+          7.118606441108163,
+          6.014164826556757,
+          14.91454116234426,
+          20.414164826556757
+        ],
+        "axes": {
+          "14/raw": {
+            "centroid_squared": 0.0015998378941910587,
+            "radial_second_moment": 0.1797844819100481,
+            "peripheral_excess": 0.0020640347810027475,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.006818173536075,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "14/minimized": {
+            "centroid_squared": 0.0021919825387016973,
+            "radial_second_moment": 0.18191372635760114,
+            "peripheral_excess": 0.0023817559443435675,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.603988865908267,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/raw": {
+            "centroid_squared": 0.0003097609455568757,
+            "radial_second_moment": 0.18033501464402826,
+            "peripheral_excess": 0.0023932473799869658,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.195106671344718,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "18/minimized": {
+            "centroid_squared": 0.0003220801768913019,
+            "radial_second_moment": 0.18871005878675484,
+            "peripheral_excess": 0.0030134580011804525,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 16.681980515339465,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/raw": {
+            "centroid_squared": 0.000727403973943172,
+            "radial_second_moment": 0.21201848419255392,
+            "peripheral_excess": 0.005819594150492708,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 17.88418411918093,
+            "topology": [
+              1,
+              0
+            ]
+          },
+          "24/minimized": {
+            "centroid_squared": 0.0026081082760313784,
+            "radial_second_moment": 0.21321738177103516,
+            "peripheral_excess": 0.005740623775405363,
+            "chains": 1,
+            "isolated": 0,
+            "arc_length": 18.274027479183328,
+            "topology": [
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "affine": {
+      "pairs": [
+        {
+          "pair": [
+            "0",
+            "1"
+          ],
+          "residual": 0.36537810031629114,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.36537810031629114,
+              "whitened_residual": 0.3653781003162911,
+              "coarse_residual": 0.37839584389085085,
+              "matrix": [
+                [
+                  -0.8753445236580232,
+                  -0.09393401036656668
+                ],
+                [
+                  -0.16530159059294994,
+                  0.9701599664324161
+                ]
+              ],
+              "offset": [
+                23.659263307078767,
+                2.2847854297547006
+              ],
+              "reflection": true,
+              "singular_values": [
+                0.9911479367269884,
+                0.8724748576573296
+              ],
+              "axis_ratio": 1.1360189099182827,
+              "boundary_hausdorff": 2.0382505235521067,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.36537810031629175,
+              "whitened_residual": 0.3653781003162912,
+              "coarse_residual": 0.3783958438908511,
+              "matrix": [
+                [
+                  -1.1218943159091948,
+                  -0.10862541843315214
+                ],
+                [
+                  -0.19115498609883438,
+                  1.0122496078306085
+                ]
+              ],
+              "offset": [
+                26.791378796147775,
+                2.2098129933264232
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.1461648335461534,
+                1.0089311221311998
+              ],
+              "axis_ratio": 1.1360189099183204,
+              "boundary_hausdorff": 2.3075771050777165,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "0",
+            "2"
+          ],
+          "residual": 0.4061132491278788,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.4061132491278788,
+              "whitened_residual": 0.4061132491278789,
+              "coarse_residual": 0.40656618076620576,
+              "matrix": [
+                [
+                  -0.7502250666042213,
+                  0.08367740943581942
+                ],
+                [
+                  0.6763600339215268,
+                  0.8904999073543345
+                ]
+              ],
+              "offset": [
+                20.230650158932885,
+                -6.827203736006268
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.2086348630202788,
+                0.5995784417301524
+              ],
+              "axis_ratio": 2.0158077390718456,
+              "boundary_hausdorff": 2.0516253537082885,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.40611324912787927,
+              "whitened_residual": 0.4061132491278788,
+              "coarse_residual": 0.4065661807662059,
+              "matrix": [
+                [
+                  -1.2288326789188688,
+                  0.1154694507379161
+                ],
+                [
+                  0.9333334067547964,
+                  1.035262407961906
+                ]
+              ],
+              "offset": [
+                25.648417496690172,
+                -11.813994255716151
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.6678384850913834,
+                0.8273797411009757
+              ],
+              "axis_ratio": 2.015807738864899,
+              "boundary_hausdorff": 2.546598328544929,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "0",
+            "3"
+          ],
+          "residual": 0.2575774007521276,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.2575774007521276,
+              "whitened_residual": 0.2575774007521275,
+              "coarse_residual": 0.2603489861459522,
+              "matrix": [
+                [
+                  -0.9166218123285899,
+                  -0.1281231617577744
+                ],
+                [
+                  0.22257723268578772,
+                  -0.9716773298414829
+                ]
+              ],
+              "offset": [
+                24.574824759728486,
+                21.052309975151125
+              ],
+              "reflection": false,
+              "singular_values": [
+                1.0149589606272182,
+                0.90563064076687
+              ],
+              "axis_ratio": 1.120720650272799,
+              "boundary_hausdorff": 1.3925713982660337,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.25757740075212765,
+              "whitened_residual": 0.25757740075212765,
+              "coarse_residual": 0.260348986145952,
+              "matrix": [
+                [
+                  -1.0571155964937073,
+                  0.1393888571918119
+                ],
+                [
+                  -0.24214814616693853,
+                  -0.9972191221724973
+                ]
+              ],
+              "offset": [
+                23.043973105921026,
+                26.944514331103566
+              ],
+              "reflection": false,
+              "singular_values": [
+                1.1042029222332712,
+                0.9852615118381318
+              ],
+              "axis_ratio": 1.1207206502700373,
+              "boundary_hausdorff": 1.5179093360679163,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "1",
+            "2"
+          ],
+          "residual": 0.3689583148394757,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.3689583148394757,
+              "whitened_residual": 0.36895831483947583,
+              "coarse_residual": 0.37047288002165063,
+              "matrix": [
+                [
+                  -0.7098927569006328,
+                  0.08359869767064197
+                ],
+                [
+                  1.763698328409708,
+                  0.9727780991111294
+                ]
+              ],
+              "offset": [
+                19.54549118288375,
+                -20.458956672733432
+              ],
+              "reflection": true,
+              "singular_values": [
+                2.099659657358455,
+                0.3991175460425734
+              ],
+              "axis_ratio": 5.260755078741858,
+              "boundary_hausdorff": 2.210307665953041,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.36895831483947594,
+              "whitened_residual": 0.36895831483947583,
+              "coarse_residual": 0.37047288002165063,
+              "matrix": [
+                [
+                  -1.1608178025643858,
+                  0.09975847175138797
+                ],
+                [
+                  2.1046242917934443,
+                  0.8471162651365725
+                ]
+              ],
+              "offset": [
+                24.72970837640295,
+                -23.804800573980785
+              ],
+              "reflection": true,
+              "singular_values": [
+                2.505527531682258,
+                0.4762676639084232
+              ],
+              "axis_ratio": 5.260755078606431,
+              "boundary_hausdorff": 2.463356767743478,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "1",
+            "3"
+          ],
+          "residual": 0.1730736925994351,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.17307369259943553,
+              "whitened_residual": 0.17307369259943536,
+              "coarse_residual": 0.17750009146237486,
+              "matrix": [
+                [
+                  1.0577835015588875,
+                  -0.025186243499343407
+                ],
+                [
+                  -0.030787431633592707,
+                  -1.0041404523733575
+                ]
+              ],
+              "offset": [
+                -0.38317571539487716,
+                24.43098684772209
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.0583091185391713,
+                1.0043744355009216
+              ],
+              "axis_ratio": 1.0536997768281013,
+              "boundary_hausdorff": 0.9541631031886164,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.1730736925994351,
+              "whitened_residual": 0.17307369259943525,
+              "coarse_residual": 0.17750009146237483,
+              "matrix": [
+                [
+                  0.9446833807296674,
+                  -0.023694917977476842
+                ],
+                [
+                  -0.028964449077766463,
+                  -0.9951501226455374
+                ]
+              ],
+              "offset": [
+                0.9408699596980572,
+                24.301401084366994
+              ],
+              "reflection": true,
+              "singular_values": [
+                0.9956446168417775,
+                0.9449035092699093
+              ],
+              "axis_ratio": 1.0536997768280847,
+              "boundary_hausdorff": 0.9100097495301867,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        },
+        {
+          "pair": [
+            "2",
+            "3"
+          ],
+          "residual": 0.3449394798668321,
+          "exact_control_tolerance_flag": false,
+          "witnesses": {
+            "a_to_b": {
+              "residual": 0.3449394798668329,
+              "whitened_residual": 0.34493947986683243,
+              "coarse_residual": 0.3493722814954305,
+              "matrix": [
+                [
+                  1.1283390513165938,
+                  -0.18649713252666697
+                ],
+                [
+                  -0.6993358073422743,
+                  -1.0085464909992168
+                ]
+              ],
+              "offset": [
+                0.4814248899497162,
+                32.75991202072419
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.4199311829642525,
+                0.8932873147819478
+              ],
+              "axis_ratio": 1.5895570881479033,
+              "boundary_hausdorff": 2.6812356028124307,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            },
+            "b_to_a": {
+              "residual": 0.3449394798668321,
+              "whitened_residual": 0.34493947986683254,
+              "coarse_residual": 0.3493722814954304,
+              "matrix": [
+                [
+                  0.7951287542136792,
+                  -0.1470326196888534
+                ],
+                [
+                  -0.5513499022853335,
+                  -0.8895721042232663
+                ]
+              ],
+              "offset": [
+                4.433980912202018,
+                29.407737436376355
+              ],
+              "reflection": true,
+              "singular_values": [
+                1.1194606521881296,
+                0.7042594824315459
+              ],
+              "axis_ratio": 1.5895570881389465,
+              "boundary_hausdorff": 2.2355785912673567,
+              "topology_target": [
+                1,
+                0
+              ],
+              "topology_source": [
+                1,
+                0
+              ],
+              "angular_samples_per_reflection": 72
+            }
+          }
+        }
+      ],
+      "tested": 6,
+      "expected": 6,
+      "exact_flags": 0,
+      "limitation": "Bounded moment-whitened continuous search; exact-copy numerical tolerance only. Near similarity needs separate review."
+    },
+    "paths": [
+      "M 12.082299162057138 10.079663224207795 L 11.9931940912232 11.629663224207794 L 11.935440780451483 11.994303277570232 L 11.830909287710281 12.597758350208702 L 11.746104006595845 13.179663224207793 L 11.724223762039504 13.567163224207793 L 11.739065493620181 13.940812406004863 L 11.749038313493511 14.001858259152383 L 11.871497969432943 14.392834700339101 L 11.92970747057041 14.511551399799473 L 12.183182698042136 14.877202467385578 L 12.396216841376024 15.108008990512579 L 12.780744257933174 15.434240465085974 L 13.360091869173896 15.830841906272692 L 13.695049479538683 16.029142626866047 L 13.973162671225905 16.179446733817194 L 14.178720848208293 16.28130762920016 L 14.615139554522218 16.48040732210432 L 15.08752033995736 16.679507015008475 L 15.597195406657931 16.878606707912638 L 15.875963664575458 17.020646229832845 L 16.097195406657931 17.241877971915319 L 16.239234928578139 17.520646229832845 L 16.288178412282985 17.829663224207792 L 16.239234928578139 18.138680218582738 L 16.097195406657931 18.417448476500265 L 15.875963664575458 18.638680218582738 L 15.597195406657931 18.780719740502946 L 15.288178412282985 18.829663224207792 L 14.979161417908037 18.780719740502946 L 14.466009910020746 18.592319433407106 L 13.990152683398888 18.403919126311266 L 13.550257535898243 18.215518819215429 L 13.144992265374601 18.027118512119589 L 12.773024669683741 17.838718205023746 L 12.486416054512285 17.692683821549537 L 12.144845860059208 17.503484542142896 L 11.552273080641905 17.125085983329615 L 11.071575766248298 16.746687424516335 L 10.692096299724666 16.36828886570305 L 10.455931415051625 16.132123981030009 L 10.164523322145813 15.751236565118299 L 9.9530178428025327 15.370349149206589 L 9.7981947639095086 15.066491748076487 L 9.6543363363534347 14.682468189263206 L 9.5690652880524496 14.298444630449925 L 9.5146156624308063 13.954663224207795 L 9.4767237620395051 13.567163224207793 L 9.4761040065958451 13.179663224207793 L 9.5440504619365676 12.404663224207795 L 9.633194091223201 11.629663224207794 L 9.8122991620571387 10.079663224207795 L 9.867850016062139 9.7289289355922293 L 10.000059658861838 8.9608818179656637 L 10.101578510824289 8.5768582591523828 L 10.236030315207936 8.1928347003391018 L 10.410407771047371 7.8088111415258208 L 10.563632905318793 7.5080898832972895 L 10.783330767027008 7.1272024673855805 L 11.056939678260202 6.7463150514738706 L 11.391452338052964 6.3654276355621597 L 11.622639508529151 6.1342404650859743 L 12.022559758817653 5.7558419062726927 L 12.497369155734914 5.3774433474594101 L 13.054060398315533 4.9990447886461284 L 13.699626185594097 4.6206462298328468 L 13.978394443511624 4.4786067079126406 L 14.28741143788657 4.4296632242077942 L 14.596428432261519 4.4786067079126406 L 14.875196690179044 4.6206462298328468 L 15.096428432261519 4.8418779719153209 L 15.238467954181724 5.1206462298328468 L 15.28741143788657 5.4296632242077942 L 15.238467954181724 5.7386802185827417 L 15.096428432261517 6.0174484765002676 L 14.875196690179044 6.2386802185827417 L 14.242856071077059 6.6352816597694604 L 13.699389996673021 7.0318831009561773 L 13.273207634702898 7.3980666237919825 L 13.082297856296606 7.5938988128534284 L 12.765988078877276 7.9880113969417197 L 12.51058205001752 8.382123981030011 L 12.460608824805767 8.4798687337203837 L 12.30933352073137 8.8664917480764878 L 12.196280487964366 9.2574681892632054 L 12.150570245632826 9.4805287228451771 Z",
+      "M 12.419554039410132 10.211442526705101 L 12.509353425162477 10.466978630645109 L 12.577100835092908 10.591446205163576 L 12.869790490862675 10.985558789251865 L 13.212292058898496 11.379671373340155 L 13.576242354177193 11.773783957428446 L 13.93327819167558 12.167896541516734 L 14.255036386370477 12.562009125605028 L 14.513153753238702 12.956121709693317 L 14.669574776753329 13.263115253724992 L 14.834090186150091 13.65409169491171 L 14.872982890710032 13.849579915505069 L 14.926055980852475 14.184670218780402 L 14.931036180720417 14.378420218780402 L 14.878238397673815 14.711772301462377 L 14.84631130891354 14.903784080869018 L 14.773656226301316 15.095795860275658 L 14.622029036651496 15.393380975602616 L 14.505899534370219 15.583824683558474 L 14.341951241981191 15.77426839151433 L 14.108275214406577 16.007944419088943 L 13.894207162331115 16.197143698495584 L 13.625229523892109 16.386342977902224 L 13.297796900961659 16.575542257308864 L 13.008052142888632 16.723174585404681 L 12.620187208789627 16.911574892500521 L 12.166776493943384 17.099975199596358 L 11.644274600222005 17.288375506692201 L 11.04913612949759 17.476775813788041 L 10.377815683642241 17.665176120883878 L 9.6267678645280643 17.853576427979718 L 8.7924472740271575 18.041976735075558 L 8.483430279652211 18.090920218780404 L 8.1744132852772626 18.041976735075558 L 7.8956450273597376 17.899937213155351 L 7.6744132852772635 17.678705471072877 L 7.5323737633570573 17.399937213155351 L 7.483430279652211 17.090920218780404 L 7.5323737633570573 16.781903224405458 L 7.6744132852772635 16.503134966487931 L 7.8956450273597376 16.281903224405458 L 8.1744132852772644 16.13986370248525 L 9.0052574345914511 15.940764009581089 L 9.7528288125189118 15.74166431667693 L 10.42067281718754 15.542564623772773 L 11.012334846725238 15.343464930868612 L 11.531360299259898 15.144365237964449 L 11.948946663142642 14.959579766669295 L 12.075938307758681 14.893798180251943 L 12.396758346600841 14.695497459658583 L 12.659123400951556 14.497196739065224 L 12.665461327922618 14.49113849679461 L 12.766400387761832 14.362684629635567 L 12.768279078163497 14.356756815687646 L 12.760786980626657 14.327748742649096 L 12.70785113928426 14.218404689009546 L 12.454973573886221 13.86983131195578 L 12.115012496817887 13.488943896044068 L 11.785301162407306 13.154269216940204 L 11.611207483655965 12.980755948582686 L 11.357620599293929 12.72716906422065 L 10.996916148884671 12.34628164830894 L 10.686023610741469 11.965394232397232 L 10.45330616988751 11.584506816485522 L 10.285699534021667 11.255560272142841 L 10.172146417571801 10.864583830956121 L 10.114943720991763 10.503420218780402 L 10.093793976648982 10.115920218780403 L 10.149811465824586 9.7284202187804034 L 10.205912934021267 9.3742094889781207 L 10.323861518126558 8.9901859301648379 L 10.489606286956194 8.6061623713515569 L 10.649223199714026 8.2928965415167379 L 10.846480684249386 7.9120091256050253 L 11.281585536714008 7.1502342937816081 L 11.41829761369344 6.9004605547755826 L 11.521279548073885 6.6860445772851467 L 11.665405412912188 6.3020210184718657 L 11.710182732848981 6.109080109016249 L 11.722785405470876 5.8647320698207297 L 11.709025993510275 5.7818900955287855 L 11.613159168097312 5.5533394596661951 L 11.564132275505557 5.4757617631170215 L 11.409326480261662 5.2787054710728762 L 11.267286958341456 4.9999372131553503 L 11.21834347463661 4.6909202187804029 L 11.267286958341456 4.3819032244054554 L 11.409326480261663 4.1031349664879295 L 11.630558222344137 3.8819032244054554 L 11.909326480261663 3.7398637024852492 L 12.21834347463661 3.6909202187804029 L 12.527360469011558 3.7398637024852492 L 12.806128726929083 3.8819032244054554 L 13.027360469011558 4.1031349664879295 L 13.191267705442172 4.2935786744437854 L 13.324903105412439 4.4840223823996395 L 13.468540571954248 4.7659267832187373 L 13.653936569333863 5.1499503420320183 L 13.740273507467634 5.5339739008453019 L 13.790868833747519 5.8534202187804034 L 13.793382851224136 6.2409202187804027 L 13.742236910752572 6.5638429779022225 L 13.674512303585699 6.9548194190889419 L 13.551785210364038 7.3457958602756595 L 13.388741155484603 7.7367723014623788 L 13.200065663344418 8.1277487426490964 L 12.804562464869871 8.9097016250225316 L 12.627105807329551 9.3006780662092527 L 12.482759810116557 9.6916545073959703 L 12.425400531561225 9.9239297031788389 L 12.408793976648983 10.115920218780403 Z",
+      "M 14.732775739019624 11.823966004728996 L 14.787524440318993 12.015977784135639 L 14.845277751090713 12.380617837498077 L 14.854230995339417 12.574367837498077 L 14.830203987334645 12.768117837498078 L 14.773001290754607 13.129281449673798 L 14.63822599994114 13.513305008487078 L 14.473815253318502 13.835979267026616 L 14.243723501407228 14.216866682938324 L 13.940055079306212 14.597754098850032 L 13.586147722545123 14.978641514761742 L 13.20533916665363 15.35952893067345 L 12.45636939959811 16.121303762496872 L 12.13488365949342 16.50219117840858 L 11.94345730946932 16.788079792653132 L 11.86586007584495 16.966682115024149 L 11.863802126298195 17.001243879760292 L 11.879009729369836 17.050885555128261 L 11.99095581438743 17.204607417029024 L 11.998796963357236 17.212770343104765 L 12.194513965976506 17.37499940193641 L 12.485367720002463 17.573300122529766 L 12.830757730011198 17.771600843123128 L 13.051989472093673 17.992832585205601 L 13.194028994013879 18.271600843123128 L 13.242972477718725 18.580617837498075 L 13.194028994013879 18.889634831873021 L 13.051989472093672 19.168403089790548 L 12.830757730011198 19.389634831873021 L 12.551989472093672 19.531674353793228 L 12.242972477718725 19.580617837498075 L 11.933955483343777 19.531674353793228 L 11.655187225426252 19.389634831873021 L 11.303184631329225 19.200435552466381 L 11.005718293214979 19.01123627305974 L 10.759870994142304 18.822036993653104 L 10.562725517169993 18.63283771424646 L 10.336516060890663 18.406628257967128 L 10.18391076052829 18.216184550011274 L 10.074172848383867 18.02574084205542 L 9.9273394925988541 17.73756415543318 L 9.8567527794203667 17.545552376026539 L 9.8231990205774018 17.353540596619897 L 9.7720530801058381 17.030617837498077 L 9.7723397515613559 16.836867837498076 L 9.8237609991287602 16.512206857782896 L 9.8555214981332302 16.316718637189538 L 10.000969189736669 15.925742196002822 L 10.152596379386489 15.628157080675864 L 10.389429494129471 15.23404449658757 L 10.692712351860724 14.83993191249928 L 11.405276354169374 14.051706744322699 L 11.767882027687429 13.657594160234408 L 12.103586502075082 13.26348157614612 L 12.38905204180266 12.869368992057829 L 12.447150888869206 12.761305332084136 L 12.503140552741113 12.5682262035401 L 12.498981746371383 12.549769670267155 L 12.478378129017091 12.497052841976481 L 12.351289864831735 12.285979267026613 L 12.027091400173308 11.891866682938325 L 11.798929992776946 11.656935612219469 L 11.062647407822405 10.955649243740204 L 10.816527094755653 10.709528930673452 L 10.428163045079595 10.315416346585163 L 10.094617866107104 9.9213037624968727 L 9.8442356646213582 9.5271911784085841 L 9.691010530349935 9.2264699201800529 L 9.6066620518451398 9.0309816995866932 L 9.5537333577557249 8.8354934789933353 L 9.5014861889008024 8.5056178374980789 L 9.4837955996705077 8.3118678374980792 L 9.5046108215513936 8.1181178374980796 L 9.5563073762146384 7.7917186371895415 L 9.6188961154587602 7.5997068577828992 L 9.7681263881761762 7.3068259568082983 L 9.8755079929164715 7.1163822488524433 L 10.032024448811642 6.9259385408965874 L 10.261967190738615 6.6959957989696157 L 10.469917082587344 6.5067965195629753 L 10.734087852286741 6.3175972401563349 L 11.058022513184712 6.1283979607496937 L 11.343063056905383 5.9831625495862824 L 11.728736550899031 5.7947622424904424 L 12.181259962787047 5.6063619353946033 L 12.704176305917326 5.4179616282987633 L 13.301028593637771 5.2295613212029233 L 13.610045588012717 5.1806178374980769 L 13.919062582387664 5.2295613212029233 L 14.19783084030519 5.3716008431231295 L 14.419062582387664 5.5928325852056036 L 14.561102104307871 5.8716008431231295 L 14.610045588012717 6.1806178374980769 L 14.561102104307871 6.4896348318730244 L 14.419062582387664 6.7684030897905503 L 14.19783084030519 6.9896348318730244 L 13.919062582387664 7.1316743537932306 L 13.325686735853939 7.3307740466973916 L 12.806246833910377 7.5298737396015509 L 12.39904997095133 7.7104178155142975 L 12.26004335412282 7.7828377142464609 L 11.94272127731314 7.9811384348398207 L 11.696800227482436 8.170479423070482 L 11.617584755156207 8.276370314035729 L 11.631483706155942 8.3183134673987471 L 11.85827491384449 8.6399319124992822 L 12.10425935711212 8.9062940882911921 L 12.370469594173157 9.1555864312559478 L 13.229705929053218 9.9123835488825129 L 13.628175975415839 10.290782107695794 L 13.881762859777876 10.54436899205783 L 14.224164206809739 10.925256407969538 L 14.479663890629224 11.306143823881248 L 14.645672581873466 11.631954225322357 Z",
+      "M 13.508864031797865 13.513638840173586 L 13.436220137551214 13.65246037226404 L 13.292886596398681 13.962828438732476 L 13.162972995115963 14.346851997545757 L 13.094688006394868 14.64446776129877 L 13.078474078795944 14.764164826556755 L 13.059478538673407 15.539164826556757 L 13.117581115855046 16.314164826556755 L 13.284851257004211 17.86416482655676 L 13.303904138408413 18.639164826556758 L 13.277572445007189 19.026664826556758 L 13.21982577199014 19.414164826556757 L 13.170882288285293 19.723181820931703 L 13.028842766365086 20.00195007884923 L 12.807611024282613 20.223181820931703 L 12.528842766365086 20.36522134285191 L 12.21982577199014 20.414164826556757 L 11.910808777615191 20.36522134285191 L 11.632040519697666 20.223181820931703 L 11.410808777615191 20.00195007884923 L 11.268769255694986 19.723181820931703 L 11.21982577199014 19.414164826556757 L 11.255072445007189 19.026664826556758 L 11.258904138408411 18.639164826556758 L 11.197304169392613 17.893843539822051 L 10.990929513093329 16.650993350425448 L 10.937581115855046 16.314164826556755 L 10.834478538673405 15.539164826556757 L 10.808474078795944 14.764164826556755 L 10.838464061996801 14.376664826556755 L 10.894565530193482 14.022454096754473 L 10.961277159892683 13.631477655567755 L 11.069791989558759 13.240501214381037 L 11.225742186851921 12.84952477319432 L 11.393348822717764 12.520578228851639 L 11.617786807446427 12.13969081293993 L 11.874641046041617 11.75880339702822 L 12.402993159148544 10.997028565204801 L 12.580442276371434 10.703416435468331 L 12.655175942536214 10.545383420314629 L 12.721582818326194 10.315148402335383 L 12.728739479650807 10.175252887116912 L 12.702857867046056 10.093308228361112 L 12.618306323506781 9.9666255833789723 L 12.516247005669108 9.8482410197679773 L 12.471275210541062 9.806189026865292 L 12.215681706682572 9.6078883062719349 L 11.913982652561216 9.409587585678576 L 11.626838524844651 9.2470785668424362 L 11.45011893944176 9.1598195002768712 L 10.993046702015439 8.9607198073727119 L 10.479543273615874 8.7616201144685508 L 9.9070272440654623 8.5625204215643915 L 9.2729172031866138 8.3634207286602322 L 8.5746317408017276 8.1643210357560712 L 7.8095894467332156 7.965221342851911 L 7.5308211888156897 7.8231818209317048 L 7.3095894467332156 7.6019500788492307 L 7.1675499248130095 7.3231818209317048 L 7.1186064411081631 7.0141648265567573 L 7.1675499248130095 6.7051478321818099 L 7.3095894467332156 6.426379574264284 L 7.5308211888156897 6.2051478321818099 L 7.8095894467332156 6.0631083102616037 L 8.1186064411081631 6.0141648265567573 L 8.4276234354831097 6.0631083102616037 L 9.1961421707383408 6.2515086173574437 L 9.8979040743099436 6.4399089244532837 L 10.535490556375512 6.6283092315491228 L 11.111483027112641 6.8167095386449628 L 11.628462896698926 7.0051098457408019 L 12.089011575311963 7.193510152836641 L 12.495710473129348 7.3819104599324801 L 12.785455231202375 7.5295427880282944 L 13.142453829852485 7.7187420674349356 L 13.450765468062132 7.907941346841576 L 13.712971556008913 8.0971406262482173 L 13.93165350387042 8.2863399056548595 L 14.166573959994247 8.5212603617786868 L 14.345557606497293 8.7117040697345427 L 14.486179933270256 8.9021477776903968 L 14.59102235049073 9.0925914856462509 L 14.744247484762152 9.3933127438747821 L 14.816690374918538 9.5853245232814235 L 14.858516175877627 9.7773363026880631 L 14.91186457311591 10.114164826556756 L 14.914541162344261 10.501664826556755 L 14.860642150914298 10.841969791612167 L 14.771276691292929 11.232946232798888 L 14.611071078434279 11.623922673985605 L 14.451454165676447 11.937188503820424 L 14.239461736379674 12.331301087908713 L 13.747515388019622 13.119526256085297 Z"
+    ],
+    "structurally_feasible": false
+  },
+  "final_graphs": [
+    {
+      "nodes": [
+        [
+          14.28741143788657,
+          5.429663224207794,
+          1.0
+        ],
+        [
+          10.8131940912232,
+          11.629663224207794,
+          1.18
+        ],
+        [
+          15.288178412282985,
+          17.829663224207792,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            -2.499108218938602,
+            0.0
+          ],
+          [
+            -0.9078807052886866,
+            0.0
+          ]
+        ],
+        [
+          [
+            -1.7418531839523634,
+            -1.7763568394002505e-15
+          ],
+          [
+            -4.167053176265954,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "nodes": [
+        [
+          12.21834347463661,
+          4.690920218780403,
+          1.0
+        ],
+        [
+          11.407946223249947,
+          10.890920218780403,
+          1.18
+        ],
+        [
+          8.483430279652211,
+          17.090920218780404,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            2.137911946913446,
+            0.0
+          ],
+          [
+            -1.2038607158749866,
+            0.0
+          ]
+        ],
+        [
+          [
+            1.9085669466120123,
+            -1.7763568394002505e-15
+          ],
+          [
+            8.362767271887442,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "nodes": [
+        [
+          13.610045588012717,
+          6.180617837498077,
+          1.0
+        ],
+        [
+          13.665277751090713,
+          12.380617837498077,
+          1.18
+        ],
+        [
+          12.242972477718725,
+          18.580617837498075,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            -6.773216522321615,
+            0.0
+          ],
+          [
+            -0.3233575565474993,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.8158700353641599,
+            -1.7763568394002505e-15
+          ],
+          [
+            -4.4947613384982965,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "nodes": [
+        [
+          8.118606441108163,
+          7.014164826556757,
+          1.0
+        ],
+        [
+          12.347988876080201,
+          13.214164826556758,
+          1.18
+        ],
+        [
+          12.21982577199014,
+          19.414164826556757,
+          1.0
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "handles": [
+        [
+          [
+            7.134412794346769,
+            0.0
+          ],
+          [
+            2.4350989777111742,
+            0.0
+          ]
+        ],
+        [
+          [
+            -0.982583798023807,
+            -1.7763568394002505e-15
+          ],
+          [
+            0.29904724287681006,
+            0.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "mesh_parity": [
+    {
+      "difference": 0.00273276456150606,
+      "topology": [
+        1,
+        0
+      ],
+      "hausdorff": 0.020908552247987575
+    },
+    {
+      "difference": 0.0027651782373971675,
+      "topology": [
+        1,
+        0
+      ],
+      "hausdorff": 0.019981391424134846
+    },
+    {
+      "difference": 0.002871407165393052,
+      "topology": [
+        1,
+        0
+      ],
+      "hausdorff": 0.016086650936045242
+    },
+    {
+      "difference": 0.0025466706784106415,
+      "topology": [
+        1,
+        0
+      ],
+      "hausdorff": 0.01690062228909564
+    }
+  ],
+  "accepted_transactions": 0,
+  "limitations": [
+    "four anonymous connected-body controls only; no new alphabet",
+    "frozen point-transport finite differences are local approximate derivatives",
+    "topology additions/bridges only in this test; deletion and unrestricted signed boundary integration remain",
+    "bounded affine witnesses are not exhaustive absence certificates; near matches uncalibrated",
+    "fine visible grid retained; independent older engine and formal gates still required",
+    "engineering geometry bounds; no human recognition or reading qualification"
+  ]
+}
