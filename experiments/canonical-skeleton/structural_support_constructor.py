@@ -201,6 +201,9 @@ def guard_limits(g,kind,pair,cohesion):
 def transaction(state,kind):
     pair,g,cohesion,frac=full(state)
     p,h,witnesses=snapshot(state,kind)
+    local_p,_,_=snapshot(state,kind,witnesses)
+    if not np.allclose(local_p,p,atol=1e-10):
+        raise ValueError("frozen primary witness mismatch")
     ceilings=guard_limits(g,kind,pair,cohesion)
     base=state.ravel()
     J=np.zeros((len(p),len(base)));L=np.zeros((len(h),len(base)))
@@ -273,11 +276,14 @@ def export(gs,out,label):
         desc.append(d)
     data={"label":label,"graphs":[g.serial() for g in gs],"paths":paths,"errors":errors}
     # All available actual exports are presented even if extraction fails.
-    if errors:return data,desc,None,None
+    if errors:
+        data["structurally_feasible"]=False
+        return data,desc,None,None
     rows=a.compare(desc)
     witnesses=sr.affine_audit([d["region"] for d in desc],a.LABELS)
     data.update(a.summary(desc,rows,witnesses))
     data["geometry_failures"]=a.geometry_failures(desc,LIMITS)
+    data["structurally_feasible"]=bool(data["structurally_feasible"] and not data["geometry_failures"])
     data["mesh_parity"]=[{"difference":affine.distance(d["region"],a.region(g,v.FINE_TOL,allow_disconnected=True)),
                           "topology":list(v.curves.topology(a.region(g,v.FINE_TOL,allow_disconnected=True)))}
                          for g,d in zip(gs,desc)]
