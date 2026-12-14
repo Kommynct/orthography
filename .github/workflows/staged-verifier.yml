@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          fetch-depth: 4
+          fetch-depth: 3
           persist-credentials: true
       - name: Verify fresh explicit archive-only request
         run: |
@@ -39,9 +39,9 @@ jobs:
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/staged-verifier')/req['id']).exists()
-          base='90dbbbbcd40af9c1bd7b32e6e51d6f28ea07d957'
+          base='3c3532340f2a4bb62495c45796ee783ec67e0196'
           changed=set(git('diff','--name-only',base,'HEAD').splitlines())
-          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','experiments/canonical-skeleton/staged-verifier-registry.json','.github/workflows/staged-verifier.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md'}
+          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','.github/workflows/staged-verifier.yml','PROJECT_STATE.md'}
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -73,7 +73,7 @@ jobs:
           "$py" - "$out/report.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
-          assert r['execution']=='complete' and r['source_count']==18 and r['human_source_count']==13 and r['human_archive_count']==15 and r['nonhuman_control_count']==3
+          assert r['execution']=='complete' and r['source_count']==18 and r['human_source_count']==13 and r['human_adapter_count']==15 and r['human_archive_count']==14 and r['nonhuman_control_count']==3
           assert all(not r[k] for k in ('independent_qualified','synthesis_authorized','new_outcomes_read','protected_outcomes_read','fit_performed'))
           assert [len(s['results']) for s in r['stages']]==[0,4,9,3,2,0]
           PY

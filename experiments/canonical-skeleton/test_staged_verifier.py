@@ -73,6 +73,8 @@ class VerifierTests(unittest.TestCase):
         report = v.replay(self.reg, reader=reader)
         self.assertEqual(set(paths), set(v.LEDGERS) | {r["path"] for r in self.reg["sources"]})
         self.assertEqual(len(paths), 20)
+        human_paths = {r["path"] for r in self.reg["sources"] if r["stage"] != 1 or r["id"] == "vcs"}
+        self.assertEqual(report["human_archive_count"],len(human_paths))
         self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,9,3,2,0])
         self.assertEqual(report["stages"][5]["status"],"blocked_no_independent_witness")
         for flag in ("independent_qualified","synthesis_authorized","new_outcomes_read",
@@ -107,7 +109,19 @@ class VerifierTests(unittest.TestCase):
 
     def test_report_wrong_table(self):
         with self.assertRaises(ValueError):
-            v.report_rows("| a | 1 |\\n| a | 2 |",("a",),2)
+            v.report_rows("| a | 1 |\n| a | 2 |",("a",),2)
+
+    def test_loomis_tail_notation(self):
+        row = next(r for r in self.reg["sources"] if r["id"] == "loomis-registration")
+        report = v.checked_read(v.ROOT,row["path"],row["blob"]).decode("utf-8")
+        status, m = v.adapt_report(row["id"],report)
+        self.assertEqual(status,"historical_failure")
+        self.assertEqual([(p["family"],p["pair"],p["errors"],p["offers"]) for p in m["pairs"]],
+                         [("Braille","U→V",54,246),("Latin","M→U",61,246),("Latin","Q→O",65,246)])
+        self.assertEqual(m["pairs"][1]["marginal"],2.55586)
+        self.assertEqual(m["pairs"][2]["known"],19.05382)
+        with self.assertRaises(ValueError):
+            v.adapt_report(row["id"],report.replace("M→U61/246","M→U61/245"))
 
     def test_karami_interval_scope(self):
         row = next(r for r in self.reg["sources"] if r["id"] == "karami")

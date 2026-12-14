@@ -389,16 +389,26 @@ def adapt_report(name, text):
         scores = {k:{direction:dict(zip(keys,map(float,v.split("/")),strict=True))
                 for direction,v in zip(("latin_fit_braille","braille_fit_latin"),row,strict=True)}
                 for k,row in rows.items()}
+        # Phase186 prose uses explicit state labels only for the first pair;
+        # the second pair supplies its denominator, the third inherits the
+        # verified 246-per-row design. Verify the exact three records.
+        tail = re.search(r"Braille U→V54/246, expected intact.*?\. Pixel U→V/Q→O",text)
+        require(tail is not None,"Loomis tail paragraph")
+        num = r"(\d+(?:\.\d+)?)"
+        patterns = (
+            ("Braille","U→V",54, r"Braille U→V54/246, expected intact"+num+r"/mismatch"+num+r"/marginal"+num+r"/known"+num),
+            ("Latin","M→U",61, r"Latin M→U61/246, expected"+num+r"/"+num+r"/"+num+r"/"+num),
+            ("Latin","Q→O",65, r"Q→O65 expected"+num+r"/"+num+r"/"+num+r"/"+num),
+        )
         pairs = []
-        for m in re.finditer(r"(Braille|Latin) ([A-Z]→[A-Z])(\d+)/246, expected intact([\d.]+)/mismatch([\d.]+)/marginal([\d.]+)/known(\d+(?:\.\d+)?)|([A-Z]→[A-Z])(\d+) expected([\d.]+)/([\d.]+)/([\d.]+)/(\d+(?:\.\d+)?)",text):
-            a=m.groups()
-            if a[0]:
-                pairs.append({"family":a[0],"pair":a[1],"errors":int(a[2]),"offers":246,
-                    **dict(zip(("intact","mismatch","marginal","known"),map(float,a[3:7]),strict=True))})
-            else:
-                pairs.append({"family":"Latin","pair":a[7],"errors":int(a[8]),"offers":246,
-                    **dict(zip(("intact","mismatch","marginal","known"),map(float,a[9:13]),strict=True))})
-        require(len(pairs)==3,"Loomis tail coverage")
+        for family,pair,errors,pattern in patterns:
+            matches = re.findall(pattern,tail[0])
+            require(len(matches)==1,"Loomis tail coverage: "+pair)
+            values = tuple(map(float,matches[0]))
+            require(len(values)==4 and all(math.isfinite(v) and 0<=v<=246 for v in values),"Loomis expected counts")
+            pairs.append({"family":family,"pair":pair,"errors":errors,"offers":246,
+                "denominator_provenance":"Phase181 246 per valid row; Phase186 same 46 rows",
+                **dict(zip(("intact","mismatch","marginal","known"),values,strict=True))})
         return "historical_failure", {"trials":11316,"errors":4313,"shared_readers":6,"scores":scores,
                 "pairs":pairs,"precision":"rounded aggregate report; shared readers; no new fits"}
     if name == "sloan-phase156":
@@ -502,7 +512,7 @@ def replay(reg, root=ROOT, reader=checked_read):
     stages[5]["status"] = "blocked_no_independent_witness"
     return {"schema":1, "mode":"pinned_aggregate_archive_replay", "source_commit":SOURCE_COMMIT,
             "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":13,
-            "human_archive_count":15, "nonhuman_control_count":3, "ledgers":LEDGERS,
+            "human_adapter_count":15, "human_archive_count":14, "nonhuman_control_count":3, "ledgers":LEDGERS,
             "diagnostics":diagnose(stages),
             "independent_qualified":False, "synthesis_authorized":False, "new_outcomes_read":False,
             "protected_outcomes_read":False, "fit_performed":False, "stages":stages,
