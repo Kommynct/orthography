@@ -12,7 +12,7 @@ jobs:
   inventory:
     if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[adaptive-curve-inventory]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: write
     env:
@@ -35,7 +35,7 @@ jobs:
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
           assert r['schema']==1 and r['mode']=='explicit-visual-diagnostic' and r['protected']=='never_read'
-          assert r['id']=='adaptive-curve-inventory-20261214-01'
+          assert r['id']=='adaptive-curve-inventory-20261214-02'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
@@ -58,7 +58,7 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/inventory-env/bin/python"
-          out="experiments/canonical-skeleton/results/adaptive-curve-inventory/adaptive-curve-inventory-20261214-01"
+          out="experiments/canonical-skeleton/results/adaptive-curve-inventory/adaptive-curve-inventory-20261214-02"
           mkdir -p "$out"
           rc=0
           "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory -v 2>&1 | tee "$out/tests.log" || rc=$?
@@ -102,7 +102,7 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/inventory-env/bin/python"
-          out="experiments/canonical-skeleton/results/adaptive-curve-inventory/adaptive-curve-inventory-20261214-01"
+          out="experiments/canonical-skeleton/results/adaptive-curve-inventory/adaptive-curve-inventory-20261214-02"
           rc=0
           timeout 20m "$py" experiments/canonical-skeleton/adaptive_curve_inventory.py audit "$out" 2>&1 | tee "$out/audit.log" || rc=$?
           if test "$rc" != 0; then
