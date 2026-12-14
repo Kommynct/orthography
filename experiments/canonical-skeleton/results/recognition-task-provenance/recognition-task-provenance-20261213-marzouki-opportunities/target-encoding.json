@@ -1,0 +1,248 @@
+{
+  "status": "DESIGN_TARGET_ENCODING_HYPOTHESIS_ONLY",
+  "source": {
+    "commit": "c7ed91dcc60bf34f46e69cbb039eaac9e46db593",
+    "blob": "e1b861ebf6850a542aa439134158c7a60474bb5d",
+    "sha256": "b9d78442c8ec47355f7030e553963d0016a5b392b81e2b8236b44eb15df9f36c",
+    "path": "experiments/canonical-skeleton/results/recognition-task-provenance/recognition-task-provenance-20261213-marzouki-opportunities/source.json"
+  },
+  "codec": {
+    "repository": "python/cpython",
+    "ref": "v3.13.5",
+    "path": "Lib/encodings/cp1252.py",
+    "blob": "c0e8088ea829ffed5adf6aff2442f4b310efb77b"
+  },
+  "method": "Map retained target codepoints through exact CP1252 inverse table; decode strict two-byte UTF-8; roundtrip back to original codepoints. No normalization or missing-code guesses.",
+  "rows": [
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00A8"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "A8"
+      ],
+      "candidate_codepoint": "U+0628",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00A9"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "A9"
+      ],
+      "candidate_codepoint": "U+0629",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00AA"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "AA"
+      ],
+      "candidate_codepoint": "U+062A",
+      "opportunities": 288,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00AC"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "AC"
+      ],
+      "candidate_codepoint": "U+062C",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00AD"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "AD"
+      ],
+      "candidate_codepoint": "U+062D",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00AE"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "AE"
+      ],
+      "candidate_codepoint": "U+062E",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00AF"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "AF"
+      ],
+      "candidate_codepoint": "U+062F",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00B0"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "B0"
+      ],
+      "candidate_codepoint": "U+0630",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00B1"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "B1"
+      ],
+      "candidate_codepoint": "U+0631",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00B2"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "B2"
+      ],
+      "candidate_codepoint": "U+0632",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00B3"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "B3"
+      ],
+      "candidate_codepoint": "U+0633",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D8",
+        "U+00B9"
+      ],
+      "cp1252_bytes": [
+        "D8",
+        "B9"
+      ],
+      "candidate_codepoint": "U+0639",
+      "opportunities": 288,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D9",
+        "U+201A"
+      ],
+      "cp1252_bytes": [
+        "D9",
+        "82"
+      ],
+      "candidate_codepoint": "U+0642",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D9",
+        "U+201E"
+      ],
+      "cp1252_bytes": [
+        "D9",
+        "84"
+      ],
+      "candidate_codepoint": "U+0644",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D9",
+        "U+2020"
+      ],
+      "cp1252_bytes": [
+        "D9",
+        "86"
+      ],
+      "candidate_codepoint": "U+0646",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D9",
+        "U+2021"
+      ],
+      "cp1252_bytes": [
+        "D9",
+        "87"
+      ],
+      "candidate_codepoint": "U+0647",
+      "opportunities": 96,
+      "exact_roundtrip": true
+    },
+    {
+      "source_codepoints": [
+        "U+00D9",
+        "U+2026"
+      ],
+      "cp1252_bytes": [
+        "D9",
+        "85"
+      ],
+      "candidate_codepoint": "U+0645",
+      "opportunities": 192,
+      "exact_roundtrip": true
+    }
+  ],
+  "distinct_candidate_targets": 17,
+  "opportunities_with_roundtrip": 2784,
+  "unresolved_arabic_target_records": 96,
+  "selected_response_encoding_certified": false,
+  "keyboard_mapping_certified": false,
+  "source_geometry_certified": false,
+  "human_outcomes_interpreted": false,
+  "protected_outcomes_read": false,
+  "independent_qualified": false
+}
