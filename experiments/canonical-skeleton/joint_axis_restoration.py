@@ -152,8 +152,8 @@ def axis_quality(g):
             "minimum_relative_speed":min(speed),"max_sample_turn":max(turn),
             "ideal_area":ideal,"radius_range":[float(g.nodes[:,2].min()),float(g.nodes[:,2].max())]}
 
-def describe(g,*,allow_disconnected=False):
-    z=region(g,allow_disconnected=allow_disconnected)
+def describe(g,*,allow_disconnected=False,region_override=None):
+    z=region(g,allow_disconnected=allow_disconnected) if region_override is None else region_override
     if z.is_empty or not z.is_valid:
         raise ValueError("invalid vector sweep")
     ink=v.raster(v.path(z),c.CFG["analysis_px"])
