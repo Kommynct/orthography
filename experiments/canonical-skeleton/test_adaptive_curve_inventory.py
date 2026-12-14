@@ -4,6 +4,7 @@ import numpy as np
 import adaptive_curve_inventory as q
 import cohesive_curve_constructor as cc
 import constructive_information as c
+import joint_axis_restoration as a
 
 class Tests(unittest.TestCase):
     def test_joint_field_birth(self):
@@ -37,6 +38,24 @@ class Tests(unittest.TestCase):
         np.testing.assert_allclose(z.nodes[0],z.paths[0].controls[0][0])
         np.testing.assert_allclose(z.nodes[1],z.paths[0].controls[-1][-1])
         self.assertGreater(np.max(abs(z.paths[0].controls[0]-ch.paths[0].controls[0])),1e-4)
+
+    def test_decomposed_projection_and_verified_witness(self):
+        xy=np.array([[7.,12.],[17.,12.],[8.,8.],[11.,8.]])
+        ch=cc.Chart(xy,tuple(cc.path((i,j),[c.line(xy[i],xy[j])],"fixture")
+                              for i,j in ((0,1),(2,3))))
+        bits,rec=q.projection_block(ch,np.array([.85,.15]),seconds=5.)
+        self.assertIsNotNone(bits)
+        self.assertEqual(rec["witness"]["status"],0)
+        self.assertEqual(rec["flag"],0)
+        np.testing.assert_array_equal(bits,[1,0])
+        self.assertTrue(rec["flag_minimum_proven"])
+        self.assertAlmostEqual(rec["distance"],.15,places=8)
+        small=cc.Chart(xy[2:],(cc.path((0,1),[c.line(xy[2],xy[3])],"fixture"),))
+        bits,rec=q.joint_projection([ch,small],[np.array([.85,.15]),np.array([.8])])
+        self.assertEqual(rec["restoration_flags"],[0,1])
+        self.assertEqual(rec["restoration_flag_count"],1)
+        self.assertTrue(all(a.connected(cc.graph(g,z)) for g,z in zip([ch,small],bits)))
+        self.assertAlmostEqual(rec["worst_target_distance"],.2,places=8)
 
     def test_guard_flag_does_not_change_unflagged_threshold(self):
         for flag,expected in [(0,2),(1,0)]:
