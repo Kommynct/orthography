@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/cohesive_curve_constructor.py", line 552, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/cohesive_curve_constructor.py", line 474, in main
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+TypeError: Path.__init__() missing 4 required positional arguments: 'controls', 'points', 'arc', and 'kind'
