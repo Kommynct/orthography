@@ -290,32 +290,109 @@ def incumbent(m,objective,seconds):
     if not np.isfinite(y).all() or err>1e-5:return None,{**info,"reason":"invalid_incumbent"}
     return y,info
 
-def joint_projection(charts,gates):
-    # One all-identity optimization. Hard connectivity and nonempty
-    # extent remain structural. A binary restoration flag explicitly
-    # records inability to meet the frozen sampled physical guards.
+def hard_connected_witness(ch,g,L):
+    """Deterministic feasible support witness, not a candidate glyph bank.
+
+    A whole connected component meets the hard arc constraint whenever
+    any connected subset of it can meet that constraint. All other sampled
+    restrictions remain explicit flagged restoration constraints.
+    """
+    groups=cc.components(len(ch.nodes),ch.paths)
+    best=None
+    w=L/L.sum()
+    for nodes in groups:
+        members=set(nodes)
+        bits=np.array([int(p.ends[0] in members and p.ends[1] in members)
+                       for p in ch.paths])
+        if bits@L<1.5-1e-10:continue
+        distance=float(w@abs(bits-g))
+        key=(distance,tuple(bits))
+        if best is None or key<best[0]:best=(key,bits)
+    return None if best is None else best[1]
+
+def projection_block(ch,g,seconds=6.):
     m=Model()
-    x=[np.array([m.var(integer=True) for _ in ch.paths]) for ch in charts]
-    flags=np.array([m.var(integer=True) for _ in charts])
-    L=[geometry(m,q,ch,f) for q,ch,f in zip(x,charts,flags)]
-    t=m.var()
-    for q,g,length in zip(x,gates,L):
-        w=length/length.sum()
-        m.row(list(zip(q,w*(1-2*g)))+[(t,-1)],hi=-float(w@g))
-    obj=np.zeros(len(m.lo));obj[flags]=1.
-    y,first=incumbent(m,obj,30.)
-    if y is None:return None,{"restoration":first,"reason":"no_joint_incumbent"}
-    count=int(np.rint(y[flags]).sum())
-    m.row([(q,1) for q in flags],hi=count)
-    obj[:]=0.;obj[t]=1.
-    z,second=incumbent(m,obj,45.)
-    if z is not None:y=z
-    bits=[np.rint(y[q]).astype(int) for q in x]
-    return bits,{"restoration":first,"structure_projection":second,
-                 "restoration_flag_count":int(np.rint(y[flags]).sum()),
-                 "restoration_flags":np.rint(y[flags]).astype(int).tolist(),
-                 "worst_target_distance":float(y[t]),"bits":[q.tolist() for q in bits],
-                 "used_first_incumbent":z is None}
+    x=np.array([m.var(integer=True) for _ in ch.paths])
+    flag=m.var(integer=True)
+    L=geometry(m,x,ch,flag)
+    w=L/L.sum()
+    constant=float(w@g)
+    cost=w*(1-2*g)
+    # The normalized L1 gate error is in [0,1]. A coefficient of 2
+    # makes the binary flag lexicographically dominant. No new weights
+    # between physical or perceptual families.
+    obj=np.zeros(len(m.lo));obj[flag]=2.;obj[x]=cost
+    baseline=hard_connected_witness(ch,g,L)
+    if baseline is None:
+        return None,{"reason":"hard_connected_support_infeasible"}
+    # A certified hard-feasible restoration witness exists before the
+    # numerical solve. Fix its support, flag and flow root; the remaining
+    # auxiliary variables are continuous. This is verification, not a
+    # second search or independently admitted glyph.
+    witness=Model()
+    xx=np.array([witness.var(integer=True) for _ in ch.paths])
+    ff=witness.var(integer=True)
+    geometry(witness,xx,ch,ff)
+    root_vars=[j for j,k in enumerate(witness.integer) if k and j not in set(xx) and j!=ff]
+    used=sorted({i for k,p in enumerate(ch.paths) if baseline[k] for i in p.ends})
+    for j,k in zip(xx,baseline):
+        witness.lo[j]=witness.hi[j]=float(k)
+    witness.lo[ff]=witness.hi[ff]=1.
+    if len(root_vars)!=len(ch.nodes):
+        raise ValueError("unexpected connectivity variable chart")
+    for i,j in enumerate(root_vars):
+        witness.lo[j]=witness.hi[j]=float(i==used[0])
+    witness.integer=[0]*len(witness.lo)
+    witness_obj=np.zeros(len(witness.lo))
+    y0,check=incumbent(witness,witness_obj,3.)
+    if y0 is None:
+        return None,{"reason":"hard_witness_unverified","witness":check}
+    y,info=incumbent(m,obj,seconds)
+    base_distance=float(w@abs(baseline-g))
+    bits=baseline;fl=1;distance=base_distance;use_witness=True
+    if y is not None:
+        proposed=np.rint(y[x]).astype(int)
+        f=int(round(y[flag]));d=float(w@abs(proposed-g))
+        if (f,d)<=(fl,distance):
+            bits=proposed;fl=f;distance=d;use_witness=False
+    # A zero flag is automatically optimal in the first stage.
+    # For a one flag, only a certified bound proving no zero-flag
+    # solution is enough to establish first-stage optimality.
+    bound=info.get("mip_dual_bound")
+    flag_proven=fl==0 or (bound is not None and bound+constant>1.+1e-7)
+    return bits,{"solver":info,"witness":check,"used_witness":use_witness,
+                 "flag":fl,"distance":distance,"flag_minimum_proven":bool(flag_proven),
+                 "local_objective":2*fl+distance,
+                 "local_lower_bound":None if bound is None else bound+constant}
+
+def joint_projection(charts,gates):
+    """Exact decomposition of the previous joint physical projection.
+
+    Once the joint continuous target is fixed, physical constraints and
+    flag count are separable. At exact block optima, minimize the sum of
+    binary flags by minimizing each flag, then minimize the maximum
+    local distance by minimizing each local distance at that flag.
+    Time-limited incumbents are explicitly NOT an optimality claim.
+    No block is admitted as a glyph; materialize the assembled group once.
+    """
+    if len(charts)!=len(gates) or not len(charts):raise ValueError("projection shape")
+    bits=[];records=[]
+    for i,(ch,g) in enumerate(zip(charts,gates)):
+        q,info=projection_block(ch,g)
+        records.append(info)
+        if q is None:
+            return None,{"mode":"separable_lexicographic","blocks":records,
+                         "reason":"unverified_hard_block","failed_identity":i}
+        bits.append(q)
+        print("projection block",i,info["flag"],round(info["distance"],4),info["used_witness"],flush=True)
+    flags=[q["flag"] for q in records]
+    return bits,{"mode":"separable_lexicographic","blocks":records,
+                 "restoration_flag_count":sum(flags),"restoration_flags":flags,
+                 "flag_count_lower_bound":sum(q["flag"] for q in records if q["flag_minimum_proven"]),
+                 "all_flag_minima_proven":all(q["flag_minimum_proven"] for q in records),
+                 "worst_target_distance":max(q["distance"] for q in records),
+                 "bits":[q.tolist() for q in bits],
+                 "used_hard_witness_count":sum(q["used_witness"] for q in records)}
 
 def svg(content,width,height):
     return render.svg('<rect width="100%" height="100%" fill="white"/>'+content,width,height)
@@ -427,6 +504,7 @@ def birth(out):
     charts(gs,paths,ds,out)
     result["limitations"]=["Explicit user-requested full visual diagnostic, not scale qualification.",
         "Continuous moment-normalized arc response is an engineering birth objective, not the actual extracted skeleton gate.",
+        "Physical projection decomposes the separable lexicographic subproblem; bounded block incumbents need not be globally optimal.",
         "Physical projection may carry explicitly flagged restoration violations; no guard threshold changed.",
         "Free cubic control-point deformation before projection; finite latent curve intervals and fixed birth radius remain.",
         "Independent signed boundary optimization and full adaptive layer creation remain outstanding.",
