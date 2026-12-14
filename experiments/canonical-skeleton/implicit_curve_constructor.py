@@ -216,19 +216,23 @@ def curvature(g):
             "broad_curved_arc_fraction":curved/max(length,1e-12)}
 
 def exposure(chains):
-    # A coherent curve, not each numerical cubic subdivision, needs exposed
-    # physical structure. Do not reward duplicated nearby zero contours.
+    # Exclude adjacent arc samples, not all samples on the same curve:
+    # folded-back/self-overlapping sections must also earn their exposure.
     records=[]
     for i,p in enumerate(chains):
         if len(p)<2:continue
         q=(p[:-1]+p[1:])/2
         w=np.linalg.norm(np.diff(p,axis=0),axis=1)
+        arc=np.cumsum(w)-w/2
+        sep=abs(arc[:,None]-arc[None,:])
+        if np.linalg.norm(p[0]-p[-1])<1e-7:
+            sep=np.minimum(sep,w.sum()-sep)
+        distances=np.linalg.norm(q[:,None,:]-q[None,:,:],axis=2)
+        distances[sep<physical.CLEAR*1.5]=np.inf
+        dist=distances.min(1)
         other=[z for j,z in enumerate(chains) if j!=i]
-        if other:
-            dist=cKDTree(np.concatenate(other)).query(q)[0]
-            fraction=float(np.average(dist>=physical.CLEAR,weights=w))
-        else:fraction=1.
-        records.append(fraction)
+        if other:dist=np.minimum(dist,cKDTree(np.concatenate(other)).query(q)[0])
+        records.append(float(np.average(dist>=physical.CLEAR,weights=w)))
     return records
 
 def export(b,x,label,out):
@@ -355,16 +359,25 @@ def smooth(b,x,gs,desc,rows,radius):
     result=x.copy();result[:,:D]+=d
     return result,{**record,"reason":"proposal"}
 
-def signed_proposal(b,x,desc,w):
-    # Exact full-region affine witnesses from every pair guide a collective
-    # signed topology transaction. Positive/negative operations act in the
-    # continuous field, not through a fixed shape catalog.
+def skeleton_witness(desc,row):
+    target,source=row["target"],row["source"]
+    name=row["channel"]
+    M=a.MATRICES[row["transform"]]
+    P=desc[target]["points"][name];Q=desc[source]["points"][name]
+    pp,sp=desc[target]["physical"][name];qq,sq=desc[source]["physical"][name]
+    rp=np.linalg.norm(P-P.mean(0),axis=1).max()
+    rq=np.linalg.norm((Q-Q.mean(0))@M.T,axis=1).max()
+    M=np.diag(1/sp)@M@np.diag(sq)*(rp/rq)
+    return M,pp.mean(0)-M@qq.mean(0)
+
+def signed_proposal(b,x,desc,rows,w):
+    # Actual skeleton witnesses guide new curve support; independent region
+    # witnesses guide signed cuts/fills. Do not reward mere ink-mass change.
     points=b.xy.reshape(-1,2)
     B=b.B.reshape(-1,D)
     result=x.copy();details=[]
     for i,d in enumerate(desc):
         ink=d["ink"]
-        n=len(ink)
         def sample(ink,p):
             z=p[:,::-1]*len(ink)/24-.5
             return ndi.map_coordinates(ink,z.T,order=1,mode="constant",cval=0.,prefilter=False)
@@ -378,16 +391,42 @@ def signed_proposal(b,x,desc,w):
             M=np.asarray(witness["matrix"]);t=np.asarray(witness["offset"])
             rivals.append(sample(desc[other]["ink"],(points-t)@np.linalg.inv(M).T).reshape(48,48))
         rival=np.mean(rivals,axis=0)
+        # Separate the generated and six actual skeleton channels. Every
+        # incident pair contributes; no worst-rival-only construction.
+        by_channel={name:[] for name in a.CHANNELS}
+        for row in rows:
+            if i not in row["pair"]:continue
+            target,source=row["target"],row["source"]
+            M,t=skeleton_witness(desc,row)
+            name=row["channel"]
+            if i==target:
+                p=desc[source]["physical"][name][0]@M.T+t
+            else:
+                p=(desc[target]["physical"][name][0]-t)@np.linalg.inv(M).T
+            dist=cKDTree(p).query(points)[0]
+            by_channel[name].append(np.exp(-.5*(dist/.85)**2))
+        # A proposed distinguishing region needs room under each abstraction,
+        # not a benefit that disappears after simplification.
+        density=np.stack([np.mean(z,axis=0) for z in by_channel.values()])
+        rival_axis=density.max(0).reshape(48,48)
+        own_axis=cKDTree(d["physical"]["axis"][0]).query(points)[0].reshape(48,48)
+        f,g,_=b.fields(x[i],points)
+        design,grad=b.design(points,True)
+        df=np.einsum("pdk,d->pk",grad,x[i,:D])
+        level_distance=(abs(f)/np.maximum(np.linalg.norm(df,axis=1),.08)).reshape(48,48)
+        latent=np.exp(-.5*(level_distance/.85)**2)
         dist=ndi.distance_transform_edt(own<.35)*.5
         radial=np.linalg.norm(sr.radial_coordinates(points,a.ADV),axis=1).reshape(48,48)
-        # Binary mismatch topological derivative: add in rival-empty space,
-        # remove in rival-occupied space. Limit to a broad physically local
-        # neighborhood; actual cohesion and skeleton checks remain decisive.
         neighborhood=np.exp(-np.maximum(dist-1.8,0.)**2/3.)
         centered=np.clip((1.05-radial)/.35,0.,1.)
-        direction=(1-2*rival)*neighborhood*centered
-        # When a body is fragmented, propose a meaningful connecting region
-        # rather than deleting all but the largest part.
+        gate_direction=(1-2*rival_axis)*latent*neighborhood*centered
+        # Positive signed support should allocate a new latent path rather
+        # than simply increase thickness of the existing axis. Negative
+        # support cuts shared ink; it must survive the exact coverage guards.
+        add=(1-own)*np.maximum(1-2*rival,0.)*(1-rival_axis)*latent
+        add*=np.clip((own_axis-1.25)/1.25,0.,1.)
+        cut=own*np.maximum(2*rival-1,0.)*rival_axis
+        direction=(add-cut)*neighborhood*centered
         if d["quality"]["vector_topology"][0]>1:
             parts=list(S.get_parts(d["region"]))
             best=None
@@ -402,15 +441,16 @@ def signed_proposal(b,x,desc,w):
                 t=np.clip((points-u)@v0/max(float(v0@v0),1e-9),0.,1.)
                 bridge=np.exp(-np.sum((points-u-t[:,None]*v0)**2,axis=1)/2.).reshape(48,48)
                 direction=np.maximum(direction,bridge)
-        target=ndi.gaussian_filter(direction,1.2).ravel()
-        coeff=np.linalg.solve(B.T@B+.25*np.eye(D),B.T@target)
-        # Continuous gate and signed region have independent degrees.
-        result[i,D:2*D]+=.8*coeff
-        result[i,2*D:3*D]+=2.4*coeff
-        details.append({"identity":i,"rival_witnesses":len(rivals),
-                        "gate_change":float(np.linalg.norm(.8*coeff)),
-                        "signed_change":float(np.linalg.norm(2.4*coeff))})
-    return result,{"reason":"joint_signed_topology_proposal","blocks":details}
+        A=B.T@B+.25*np.eye(D)
+        gate=np.linalg.solve(A,B.T@ndi.gaussian_filter(gate_direction,1.2).ravel())
+        signed=np.linalg.solve(A,B.T@ndi.gaussian_filter(direction,1.2).ravel())
+        result[i,D:2*D]+=1.6*gate
+        result[i,2*D:3*D]+=2.4*signed
+        details.append({"identity":i,"region_witnesses":len(rivals),
+                        "structural_witnesses":sum(map(len,by_channel.values())),
+                        "gate_change":float(np.linalg.norm(1.6*gate)),
+                        "signed_change":float(np.linalg.norm(2.4*signed))})
+    return result,{"reason":"joint_structural_topology_proposal","blocks":details}
 
 def accept(base,new,rows,nr,w,nw):
     if nr is None:return False,"missing_extraction"
@@ -450,7 +490,7 @@ def main(out):
             attempted.add(key)
             try:
                 if kind=="continuous_field":trial,proposal=smooth(b,x,gs,desc,rows,.35)
-                else:trial,proposal=signed_proposal(b,x,desc,w)
+                else:trial,proposal=signed_proposal(b,x,desc,rows,w)
             except (ValueError,RuntimeError,np.linalg.LinAlgError) as exc:
                 trial=None;proposal={"reason":"proposal_error","detail":str(exc)}
             rec={"kind":kind,"proposal":proposal}
