@@ -1,0 +1,127 @@
+{
+  "status": "RTNET_COVARIANCE_CONTROL_PARITY_FAILED",
+  "sources": {
+    "behavior": {
+      "bytes": 4070306,
+      "sha256": "f19fa98c0db433a5762cf8014d524ffd44b7ee36b80584cdcaa4f5244932f451"
+    },
+    "images": {
+      "bytes": 56891868,
+      "sha256": "ffed41a9d869c1a316c8114c04bca87e01c40e3d16c790493e6ac2db8584dbcd"
+    },
+    "codebook": {
+      "bytes": 14160,
+      "sha256": "02874d5c244d696d0e062a89c93d6a1710b1597c5e1701614c8031d1c4d4423b"
+    },
+    "train_images": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+      "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+      "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "bytes": 9912422
+    },
+    "train_labels": {
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+      "md5": "d53e105ee54ea40749a09fcbcd1e9432",
+      "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "bytes": 28881
+    }
+  },
+  "prior_density_sha256": "1257d1e33fb8d57fdfc2bee4eea5a0161ac43364c0a11313591857bbf3dcd78b",
+  "protected_outcomes_read": false,
+  "new_human_sources": false,
+  "independent_qualified": false,
+  "alphabet_synthesis_paused": true,
+  "clean_test_images_read": false,
+  "exact_physical_transform_verified": false,
+  "lead": "cov_class_bias/factorial",
+  "controls": [
+    "deformation_exemplar/factorial",
+    "deformation_bias/factorial",
+    "density_14_bias/factorial",
+    "density_7_bias/factorial",
+    "multiscale_centroid/factorial",
+    "multiscale_ridge/factorial",
+    "cov_shared_bias/factorial",
+    "cov_class_trace_bias/factorial",
+    "cov_isotropic_bias/factorial",
+    "cov_mismatched_bias/factorial"
+  ],
+  "sensory_diagnostics": {},
+  "cohorts": {},
+  "control_replay": {
+    "published_zero_exclusions": {
+      "passed": false,
+      "tolerance": 1e-07,
+      "max_delta": 2.5218868219406554e-07,
+      "mismatches": [
+        {
+          "model": "density_14_bias/factorial",
+          "condition": "0",
+          "metric": "wrong_nll",
+          "replayed": 1.9451587418082767,
+          "archived": 1.9451589212499203,
+          "abs_delta": 1.794416435441093e-07
+        },
+        {
+          "model": "density_14_bias/factorial",
+          "condition": "0",
+          "metric": "predicted_risk",
+          "target": 2,
+          "rival": 7,
+          "replayed": 0.05652487093364157,
+          "archived": 0.05652468164921508,
+          "abs_delta": 1.8928442649390753e-07
+        },
+        {
+          "model": "density_14_bias/factorial",
+          "condition": "0",
+          "metric": "predicted_risk",
+          "target": 2,
+          "rival": 8,
+          "replayed": 0.050053314707676426,
+          "archived": 0.05005356689635862,
+          "abs_delta": 2.5218868219406554e-07
+        }
+      ]
+    },
+    "literal_preregistered_thresholds": {
+      "passed": false,
+      "tolerance": 1e-07,
+      "max_delta": 2.599971795913536e-07,
+      "mismatches": [
+        {
+          "model": "density_14_bias/factorial",
+          "condition": "0",
+          "metric": "wrong_nll",
+          "replayed": 1.941068276469773,
+          "archived": 1.941068480365108,
+          "abs_delta": 2.038953348382222e-07
+        },
+        {
+          "model": "density_14_bias/factorial",
+          "condition": "0",
+          "metric": "predicted_risk",
+          "target": 2,
+          "rival": 7,
+          "replayed": 0.05432675682102662,
+          "archived": 0.054326564805251665,
+          "abs_delta": 1.9201577495381317e-07
+        },
+        {
+          "model": "density_14_bias/factorial",
+          "condition": "0",
+          "metric": "predicted_risk",
+          "target": 2,
+          "rival": 8,
+          "replayed": 0.04926454011686958,
+          "archived": 0.04926480011404917,
+          "abs_delta": 2.599971795913536e-07
+        }
+      ]
+    }
+  },
+  "control_readouts": "archived_parameters_no_refit",
+  "new_model_fit_performed": false,
+  "parity_passed": false,
+  "development_success": false
+}
