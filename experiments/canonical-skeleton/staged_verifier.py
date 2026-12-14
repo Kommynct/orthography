@@ -118,7 +118,12 @@ def adapt(name, j):
         models = {k:compact_model(m, ("full_response_nll","wrong_choice_conditional_nll",
                     "absolute_wrong_mae_reader_target","absolute_wrong_mae_target_pooled",
                     "actual_wrong_fraction","mean_expected_wrong_fraction","response_brier",
-                    "nll_delta_vs_identity_95pct_reader_bootstrap","tail")) for k,m in j["models"].items()}
+                    "tail")) for k,m in j["models"].items()}
+        for k,m in j["models"].items():
+            require(("nll_delta_vs_identity_95pct_reader_bootstrap" in m) == (k != "identity_bias"),
+                    "Collins comparator interval scope")
+            models[k]["nll_delta_vs_identity_95pct_reader_bootstrap"] = m.get("nll_delta_vs_identity_95pct_reader_bootstrap")
+            models[k]["interval_status"] = "reference_no_self_interval" if k == "identity_bias" else "archived"
         close(models["anchored_optical"]["full_response_nll"],1.7207113473325493,1e-12)
         return "historical_descriptive", {"counts":{k:c[k] for k in ("presentations","recorded_responses",
                "correct","wrong_selections","omissions")},"reader_count":11,"models":models}
@@ -385,7 +390,7 @@ def adapt_report(name, text):
                 for direction,v in zip(("latin_fit_braille","braille_fit_latin"),row,strict=True)}
                 for k,row in rows.items()}
         pairs = []
-        for m in re.finditer(r"(Braille|Latin) ([A-Z]→[A-Z])(\d+)/246, expected intact([\d.]+)/mismatch([\d.]+)/marginal([\d.]+)/known([\d.]+)|([A-Z]→[A-Z])(\d+) expected([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)",text):
+        for m in re.finditer(r"(Braille|Latin) ([A-Z]→[A-Z])(\d+)/246, expected intact([\d.]+)/mismatch([\d.]+)/marginal([\d.]+)/known(\d+(?:\.\d+)?)|([A-Z]→[A-Z])(\d+) expected([\d.]+)/([\d.]+)/([\d.]+)/(\d+(?:\.\d+)?)",text):
             a=m.groups()
             if a[0]:
                 pairs.append({"family":a[0],"pair":a[1],"errors":int(a[2]),"offers":246,
@@ -401,7 +406,6 @@ def adapt_report(name, text):
         rows = report_rows(text,names,7)
         keys = ("frozen_micro_rank","frozen_macro_rank","frozen_worst_target",
                 "frozen_wrong_nll","uniform_wrong_nll","nested_combined_wrong_nll")
-        require("49" in text or "Sloan" in text,"Sloan source report")
         require("observed 194, conditional predicted count 18.59" in text
                 and ".9798/.9800 Sloan5/10 correct versus observed .7077/.6852" in text,"Sloan risk evidence")
         return "historical_failure", {"conditions":{k:dict(zip(keys,map(float,v),strict=True))

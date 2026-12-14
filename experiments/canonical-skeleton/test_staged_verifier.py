@@ -80,6 +80,16 @@ class VerifierTests(unittest.TestCase):
             self.assertIs(report[flag],False)
         self.assertEqual(report, v.replay(self.reg))
 
+    def test_collins_interval_scope(self):
+        row = next(r for r in self.reg["sources"] if r["id"] == "collins-base")
+        j = v.strict_json(v.checked_read(v.ROOT,row["path"],row["blob"]))
+        _, m = v.adapt(row["id"],j)
+        self.assertIsNone(m["models"]["identity_bias"]["nll_delta_vs_identity_95pct_reader_bootstrap"])
+        self.assertEqual(m["models"]["identity_bias"]["interval_status"],"reference_no_self_interval")
+        j["models"]["anchored_optical"].pop("nll_delta_vs_identity_95pct_reader_bootstrap")
+        with self.assertRaises(ValueError):
+            v.adapt(row["id"],j)
+
     def test_loss_decomposition(self):
         self.assertAlmostEqual(v.loss_components(1.2,2.,.25)["event_loss_remainder"],.7)
         for args in ((.1,2.,.5),(1.,2.,1.1),(float("nan"),1.,.1)):
