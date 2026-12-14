@@ -1,0 +1,86 @@
+name: Staged verifier pinned archive replay
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/staged-verifier-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-staged-verifier
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[staged-verifier]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      PYTHONNOUSERSITE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 3
+          persist-credentials: true
+      - name: Verify fresh explicit archive-only request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,re,subprocess
+          rel='experiments/canonical-skeleton/staged-verifier-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='archive-only' and req['protected']=='never_read'
+          assert re.fullmatch(r'staged-verifier-[a-z0-9_-]{4,40}',req['id'])
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/staged-verifier')/req['id']).exists()
+          base='33fe7a504a42bd46e9e518b0112a85ad92090659'
+          changed=set(git('diff','--name-only',base,'HEAD').splitlines())
+          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','experiments/canonical-skeleton/staged-verifier-registry.json','.github/workflows/staged-verifier.yml'}
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing pinned numerical dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/staged-env"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          lock=Path('experiments/canonical-skeleton/cloud.lock').read_text().splitlines()
+          lines=[line for line in lock if line.startswith(('numpy==','scipy=='))]
+          assert len(lines)==2
+          Path(os.environ['RUNNER_TEMP'],'staged.lock').write_text('\n'.join(lines)+'\n')
+          PY
+          "$RUNNER_TEMP/staged-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/staged.lock"
+          "$RUNNER_TEMP/staged-env/bin/python" -m pip check
+      - name: Test, replay and archive
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/staged-env/bin/python"
+          export PYTHONPATH="$PWD:$PWD/experiments/canonical-skeleton"
+          "$py" -m unittest test_staged_verifier -v
+          id=$("$py" -c 'import json;print(json.load(open("experiments/canonical-skeleton/staged-verifier-request.json"))["id"])')
+          out="experiments/canonical-skeleton/results/staged-verifier/$id"
+          "$py" experiments/canonical-skeleton/staged_verifier.py "$out/report.json"
+          "$py" - "$out/report.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['execution']=='complete' and r['source_count']==7
+          assert all(not r[k] for k in ('independent_qualified','synthesis_authorized','new_outcomes_read','protected_outcomes_read','fit_performed'))
+          assert [len(s['results']) for s in r['stages']]==[0,1,2,2,2,0]
+          PY
+          sha256sum "$out/report.json"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/report.json"
+          git commit -m 'Archive staged verifier replay without qualification'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

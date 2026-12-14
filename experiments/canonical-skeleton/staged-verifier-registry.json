@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "source_commit": "33fe7a504a42bd46e9e518b0112a85ad92090659",
+  "ledgers": {
+    "history/DATA.md": "581126b09add06ee7af3efd753852e9abf094734",
+    "history/DATA-ARCHIVE-20261213-PRESCORE.md": "5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc"
+  },
+  "sources": [
+    {
+      "id": "vcs",
+      "stage": 1,
+      "partition": "VCS circle-feature family; sorting/discrimination/memory",
+      "exposure": "development_exposed",
+      "task": "sorting_binary_continuous",
+      "geometry": "nominal circle geometry; exact display not certified",
+      "response": "binary side choice and continuous report; not fixed identity",
+      "path": "experiments/canonical-skeleton/results/vcs-metric/vcs-metric-20261212-01/metrics.json",
+      "blob": "4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf",
+      "protocol": "experiments/canonical-skeleton/VCS_METRIC_PROTOCOL.md",
+      "ledger": "A146",
+      "lineage": "family shared; cross-task reader overlap uncertified",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "sensory metric fails all three original task admissions"
+    },
+    {
+      "id": "rtnet",
+      "stage": 2,
+      "partition": "RTNet primary 60-reader reconstruction and 57-reader sensitivity",
+      "exposure": "development_exposed",
+      "task": "fixed_digit_choice",
+      "geometry": "stored noisy digits; physical display and cohort not certified",
+      "response": "actual digit choice; familiar digits",
+      "path": "experiments/canonical-skeleton/results/rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json",
+      "blob": "c378ad3b3ece78a3c0a1de41d6cafb9281c89332",
+      "protocol": "experiments/canonical-skeleton/RTNET_DEVELOPMENT_PROTOCOL.md",
+      "ledger": "A82-84",
+      "lineage": "same digit family; all archive outcomes exposed",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "fixed multiscale lead fails both cohorts; risk and directed tails"
+    },
+    {
+      "id": "garrett",
+      "stage": 2,
+      "partition": "Garrett splits 2/3/4 aggregate only",
+      "exposure": "retired_negative",
+      "task": "conditional_matching",
+      "geometry": "registered alternatives; exact deployed noise/contrast not certified",
+      "response": "valid matching choices conditional on nonomission; not absolute direct identity",
+      "path": "experiments/canonical-skeleton/results/garrett-held/garrett-held-20261213-01/source.json",
+      "blob": "590683e0d33a5eea720018edaf3ac4f51b44daef",
+      "protocol": "experiments/canonical-skeleton/GARRETT_COMPETITION_PROTOCOL.md",
+      "ledger": "L44-45; A259-279",
+      "lineage": "all evaluated splits retired; cross-cohort aliases uncertified",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "2/14 original checks pass; absolute risk and severe rivals fail"
+    },
+    {
+      "id": "wse",
+      "stage": 3,
+      "partition": "WSE 25 admitted groups, recorded trials",
+      "exposure": "development_exposed",
+      "task": "context_letter_report",
+      "geometry": "deployed display not certified",
+      "response": "recorded letter choices only; no certified attempted denominator",
+      "path": "experiments/canonical-skeleton/results/wse-context/wse-context-20261212-01/context.json",
+      "blob": "1afc0bcb685e4d0384d81cb9c9de8890417b5d5a",
+      "protocol": "experiments/canonical-skeleton/WSE_CONTEXT_PROTOCOL.md",
+      "ledger": "A116",
+      "lineage": "familiar Latin; reader-group/index folds exposed",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "adjacent lexical lead improves likelihood but fails severe-tail gates"
+    },
+    {
+      "id": "yeaton",
+      "stage": 3,
+      "partition": "Yeaton evaluated cue/string conditions",
+      "exposure": "development_exposed",
+      "task": "cued_letter_report",
+      "geometry": "original deployed font not certified",
+      "response": "report categories incl outside inventory, omission and invalid; not full sequence",
+      "path": "experiments/canonical-skeleton/results/yeaton-binding/yeaton-binding-20261211-01/summary.json",
+      "blob": "f927116d767671d5b851e59aaf11187757c17ac0",
+      "protocol": "experiments/canonical-skeleton/YEATON_BINDING_PROTOCOL.md",
+      "ledger": "A90",
+      "lineage": "familiar Latin; experiment-local reader keys; published membership uncertified",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "context improves likelihood; joint worse directed maximum than simple; descriptive only"
+    },
+    {
+      "id": "hobj",
+      "stage": 4,
+      "partition": "HOBJ one-shot evaluated folds",
+      "exposure": "retired_negative",
+      "task": "binary_category_learning",
+      "geometry": "original image bytes verified; exact physical display not certified",
+      "response": "joint correctness/timeout, not selected multiclass identity",
+      "path": "experiments/canonical-skeleton/results/hobj-learning/hobj-learning-20261212-01/results.json",
+      "blob": "7f99e2b67b91009f11068373d0bfc253931995cc",
+      "protocol": "experiments/canonical-skeleton/HOBJ_LEARNING_PROTOCOL.md",
+      "ledger": "A192-194",
+      "lineage": "one-shot retired; highvar unopened, overlapping workers",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "all-prior lead fails joint admission; ideal feedback not human memory"
+    },
+    {
+      "id": "karami",
+      "stage": 4,
+      "partition": "Karami experiments 1/2 evaluated 69156 rows only",
+      "exposure": "retired_negative",
+      "task": "four_way_conjunction_learning",
+      "geometry": "individually calibrated features; schedule sensitivity, not learned glyph display",
+      "response": "four conjunction choices; not fully learned identity",
+      "path": "experiments/canonical-skeleton/results/karami-held/karami-held-20261213-01/source.json",
+      "blob": "ebddae0881887c0e5354df341e90f0630efdf4f6",
+      "protocol": "experiments/canonical-skeleton/KARAMI_CONJUNCTION_PROTOCOL.md",
+      "ledger": "L89-91; A259-267",
+      "lineage": "all interpreted cells retired; other experiments unauthorized",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "5/9 gates in all scenarios; near transfer and directed errors fail"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "german",
+      "stage": 4,
+      "exposure": "sealed",
+      "operation": "none",
+      "blocker": "German seal; Devanagari overlap and display/exemplar readout unresolved"
+    },
+    {
+      "id": "morgenstern",
+      "stage": 4,
+      "exposure": "protected",
+      "operation": "none",
+      "blocker": "untouched binary category reserve; not direct multiclass"
+    },
+    {
+      "id": "russian-reserve",
+      "stage": 2,
+      "exposure": "protected",
+      "operation": "none",
+      "blocker": "12 readers/3809 trials; same Cyrillic family"
+    },
+    {
+      "id": "sable-former-hold",
+      "stage": 2,
+      "exposure": "previously_exposed_restricted",
+      "operation": "none",
+      "blocker": "former HOLD exposed; no reread/refit"
+    },
+    {
+      "id": "hobj-highvar",
+      "stage": 4,
+      "exposure": "unauthorized",
+      "operation": "none",
+      "blocker": "unopened; same source and worker overlap"
+    },
+    {
+      "id": "garrett-dots-practice",
+      "stage": 2,
+      "exposure": "unauthorized",
+      "operation": "none",
+      "blocker": "excluded design rows; dot numeral raster mismatch"
+    },
+    {
+      "id": "karami-other-cells",
+      "stage": 4,
+      "exposure": "unauthorized",
+      "operation": "none",
+      "blocker": "other source cells not authorized"
+    },
+    {
+      "id": "marzouki",
+      "stage": 3,
+      "exposure": "deferred_design_only",
+      "operation": "none",
+      "blocker": "deployed geometry, complete key mapping and rights uncertified"
+    },
+    {
+      "id": "unseen-family-direct",
+      "stage": 5,
+      "exposure": "no_admitted_source",
+      "operation": "none",
+      "blocker": "no prospectively eligible direct actual-choice witness with exact geometry, disjoint readers/families/lineage and frozen predictions"
+    }
+  ],
+  "not_run": [
+    {
+      "stage": 1,
+      "sources": "Phase109–119, Phase153/161/163/164, Brezina, Tiedemann, Omniglot geometry",
+      "blocker": "not yet registered for exact archived replay"
+    },
+    {
+      "stage": 2,
+      "sources": "Collins, Loomis, Sloan, Russian exposed cells",
+      "blocker": "not yet registered for exact archived replay"
+    },
+    {
+      "stage": 3,
+      "sources": "Sloan, VBT, Shechter, Wyllie, Loaiza, Ngiam",
+      "blocker": "not yet registered for exact archived replay; full joint sequence gate unresolved"
+    },
+    {
+      "stage": 4,
+      "sources": "Rastle, SFU, Hooper, contour",
+      "blocker": "not yet registered for exact archived replay; fully learned identity transfer unresolved"
+    }
+  ]
+}

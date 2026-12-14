@@ -1,0 +1,98 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+import staged_verifier as v
+
+
+class VerifierTests(unittest.TestCase):
+    def setUp(self):
+        self.reg = v.strict_json((v.HERE/"staged-verifier-registry.json").read_bytes())
+
+    def rejected_before_read(self, edit):
+        r = copy.deepcopy(self.reg)
+        edit(r)
+        def forbidden(*_):
+            self.fail("read before manifest validation")
+        with self.assertRaises(ValueError):
+            v.replay(r, reader=forbidden)
+
+    def test_registry(self):
+        v.validate(self.reg)
+
+    def test_route_swap(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(path=r["sources"][1]["path"]))
+
+    def test_hash_swap(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(blob=r["sources"][1]["blob"]))
+
+    def test_exposure_escalation(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(exposure="independent"))
+
+    def test_qualification_escalation(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(qualification=True))
+
+    def test_task_mismatch(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(task="fixed_digit_choice"))
+
+    def test_stage_mismatch(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(stage=5))
+
+    def test_forbidden_operation(self):
+        self.rejected_before_read(lambda r:r["sources"][0].update(operation="fit"))
+
+    def test_protected_payload(self):
+        self.rejected_before_read(lambda r:r["blocked"][0].update(path="protected.json"))
+
+    def test_missing_reserve(self):
+        self.rejected_before_read(lambda r:r["blocked"].pop())
+
+    def test_missing_source(self):
+        self.rejected_before_read(lambda r:r["sources"].pop())
+
+    def test_duplicate(self):
+        self.rejected_before_read(lambda r:r["sources"].append(r["sources"][0]))
+
+    def test_ledger_change(self):
+        self.rejected_before_read(lambda r:r["ledgers"].update({"history/DATA.md":"0"*40}))
+
+    def test_json(self):
+        for s in ('{"x":1,"x":2}', '{"x":NaN}'):
+            with self.assertRaises(ValueError):
+                v.strict_json(s)
+
+    def test_hash(self):
+        with self.assertRaises(ValueError):
+            v.checked_read(v.ROOT,"history/DATA.md","0"*40)
+
+    def test_replay(self):
+        paths = []
+        def reader(root,path,sha):
+            paths.append(path)
+            return v.checked_read(root,path,sha)
+        report = v.replay(self.reg, reader=reader)
+        self.assertEqual(set(paths), set(v.LEDGERS) | {r["path"] for r in self.reg["sources"]})
+        self.assertEqual(len(paths), 9)
+        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,1,2,2,2,0])
+        self.assertEqual(report["stages"][5]["status"],"blocked_no_independent_witness")
+        for flag in ("independent_qualified","synthesis_authorized","new_outcomes_read",
+                     "protected_outcomes_read","fit_performed"):
+            self.assertIs(report[flag],False)
+        self.assertEqual(report, v.replay(self.reg))
+
+    def test_historical_failure_not_override(self):
+        self.assertEqual(v.checks({"a":True,"b":False},1,2),{"a":True,"b":False})
+        with self.assertRaises(ValueError):
+            v.checks({"a":True,"b":True},1,2)
+
+    def test_original_phase156_guards(self):
+        from phase156.test_metrics import test as metrics
+        from phase156.test_trials import test as trials
+        from phase156.partition import test as partition
+        metrics()
+        trials()
+        partition()
+
+
+if __name__ == "__main__":
+    unittest.main()
