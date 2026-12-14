@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          fetch-depth: 3
+          fetch-depth: 7
           persist-credentials: true
       - name: Verify fresh explicit request
         run: |
@@ -61,9 +61,11 @@ jobs:
               assert '[mask-task]' in git('log','-1','--format=%B')
               changed=set(git('diff','--name-only','106ee57c8777fc4001c399044846be63f7350175','HEAD').splitlines())
               assert changed=={rel,'experiments/canonical-skeleton/developmental_mask_task.py','experiments/canonical-skeleton/test_developmental_mask_task.py','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md','.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md'}
-              assert req['id']=='recognition-task-provenance-20261214-repaired-mask-task'
+              assert req['id']=='recognition-task-provenance-20261214-depth-mask-task'
               repaired=set(git('diff','--name-only','63d4a4317ec413defb2cb1d392dec1ce8464197d','HEAD').splitlines())
               assert repaired==changed
+              depth_repair=set(git('diff','--name-only','f3e0ef46cda6274ba988ae68d792214f54580dfc','HEAD').splitlines())
+              assert depth_repair=={rel,'.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md'}
           assert not req['id'].endswith('-marzouki-design'), 'retired ambiguous selector'
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
