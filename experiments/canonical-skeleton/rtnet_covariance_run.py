@@ -111,12 +111,12 @@ def summarize(pred,fits,sub,y,bases,d,s,n_boot=1000):
     return out
 
 
-def parity(now,old):
+def parity(now,old,names=REPLAY):
     if now["folds"]!=old["folds"] or now["inclusion"]!=old["inclusion"]:
         raise ValueError("cohort/fold replay mismatch")
     max_delta=0.
     mismatches=[]
-    for name in REPLAY:
+    for name in names:
         a,b=now["models"][name],old["models"][name]
         if a["n"]!=b["n"] or a["errors"]!=b["errors"]: raise ValueError("trial count parity")
         cells=[("all",a,b),*((k,a["conditions"][k],b["conditions"][k]) for k in ("0","1","2","3"))]
