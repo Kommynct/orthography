@@ -1,0 +1,9 @@
+# Phase219 — full diagnostic projection failure
+
+[Run 49404825566](https://github.com/Kommynct/orthography/actions/runs/49404825566) · [birth](birth.json) · [tests](tests.log) · [constructor](constructor.log).
+
+41/41 tests passed. All 36 identities jointly activated from empty continuous multilayer fields. Initial relaxed worst/mean similarity .995358/.965505; one accepted simultaneous deformation to .987318/.933378; second rejected on worst-pair regression. No actual structural qualification. The physical projection (22,347 variables, 58,474 constraints) timed out after its 30-second first stage without an incumbent. No glyphs were materialized, no alphabet exists, and the actual audits were skipped. This is neither proven infeasibility nor evidence that the relaxed distinctions survive rendering.
+
+The first-stage flag objective is additive and every physical constraint is local to its identity after the collective target is fixed. The second-stage objective is the maximum of local gate errors, also separable at the minimum flag count. Solve the same lexicographic projection by blocks instead of a monolithic MILP: local binary flag priority then normalized gate distance. This is a decomposition of the projection of an already jointly allocated field, not independently generated glyph selection. Exact equivalence requires optimal block solutions; time-limited bounds must be reported. A verified hard-connected whole-component support witness with the explicit restoration flag set supplies a feasible diagnostic even if a block solve has no incumbent. Keep all guards for unflagged blocks and actual exact evaluation unchanged.
+
+User's subsequent continue request permits a fresh corrected execution, with no historical glyph seed and no automatic retry. The full diagnostic exception remains unqualified. Return to genuine small-group structural invention after presenting the actual geometry.
