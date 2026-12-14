@@ -26,3 +26,9 @@ Fixed lead `cov_class_bias/factorial`. Require strict full AND conditional wrong
 ## Execution
 
 Fresh explicit request, pinned parent and exact allowed file delta, public CPU GitHub Actions; original lock and original source adapters. Regression tests verify analytic Gaussian score, mixture normalization, PSD and noise behavior, covariance orientation and permutation invariants; reuse original tests. Archive full aggregate results, report, source hashes. No raw reader IDs, choices, pixel payloads, clean-test or candidate artifacts committed. No automatic retry. Any source/test/parity failure closes the run without scientific inference.
+
+## Execution-only replay repair
+
+First run [49207537696](https://github.com/Kommynct/orthography/actions/runs/49207537696), 40/40 tests, terminated before archiving because independently refit fine-density biased control differed on conditional wrong NLL. Exact discrepancy not emitted; do not attribute to a particular numerical cause without evidence. No scientific result from that run.
+
+Freeze the historical control readout coefficients, scales, and 25 reader/base fold identities from the pinned original aggregate archive, rather than numerically refitting them. Reconstruct their probabilities with original predictors, original source and geometry, same folds and denominators, check training counts and readout schemas, unchanged 1e-7 parity tolerance on both cohorts and all conditions. Only after both control replays pass may the unchanged new-model fits run. If numerical drift remains, archive exact failing metrics and pair risks, no new-model fit or human-score comparison, mark execution failure. Original models, data, criteria, and scientific protocol unchanged. This is a fresh explicit repair request, not an automatic retry.

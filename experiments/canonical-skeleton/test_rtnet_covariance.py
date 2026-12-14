@@ -50,3 +50,34 @@ class CovarianceTests(unittest.TestCase):
             np.testing.assert_array_equal(s.argmax(axis=1),np.arange(8))
         r=score_fields(a,y,q[::-1],mean,span,sd,side=7)
         for k in KINDS: np.testing.assert_allclose(z[k][::-1],r[k],atol=1e-10)
+
+
+class FrozenControlTests(unittest.TestCase):
+    def test_frozen_readout_validation(self):
+        from rtnet_covariance_run import archived_fit_map,replay_fit
+        rows=[{"reader_fold":r,"base_fold":b,"readout":"factorial","train_count":80,
+               "design_rank":3,"parameters":[0.,0.,0.,-3.],"scale":1.}
+              for r in range(5) for b in range(5)]
+        fits=archived_fit_map({"fold_fits":rows})
+        self.assertEqual(len(fits),25)
+        self.assertIs(replay_fit(fits[1,2],80,False),fits[1,2])
+        with self.assertRaises(ValueError): replay_fit(fits[1,2],81,False)
+        with self.assertRaises(ValueError): replay_fit(fits[1,2],80,True)
+        with self.assertRaises(ValueError): archived_fit_map({"fold_fits":rows[:-1]+rows[:1]})
+
+    def test_parity_keeps_original_tolerance(self):
+        import copy
+        from rtnet_covariance_run import parity,REPLAY,METRICS
+        cells={k:.5 for k in METRICS}
+        cells.update(n=1000,errors=500,pairs=[{"target":i,"rival":j,"offers":125,
+                     "observed_count":3,"predicted_risk":.04} for i in range(8) for j in range(8) if i!=j])
+        model={**copy.deepcopy(cells),"conditions":{str(k):copy.deepcopy(cells) for k in range(4)}}
+        old={"folds":25,"inclusion":{},"models":{k:copy.deepcopy(model) for k in REPLAY}}
+        now=copy.deepcopy(old)
+        self.assertTrue(parity(now,old)["passed"])
+        now["models"][REPLAY[1]]["conditions"]["2"]["wrong_nll"]+=2e-7
+        d=parity(now,old)
+        self.assertFalse(d["passed"])
+        self.assertEqual(d["mismatches"][0]["condition"],"2")
+        self.assertEqual(d["mismatches"][0]["metric"],"wrong_nll")
+        self.assertEqual(d["tolerance"],1e-7)

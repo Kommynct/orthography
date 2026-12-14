@@ -41,8 +41,9 @@ jobs:
           def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
-          changed=set(git('diff','--name-only','a53e485364de850a45a565e3b1ac4b311f6c016d','HEAD').splitlines())
-          assert changed=={rel,'experiments/canonical-skeleton/RTNET_COVARIANCE_PROTOCOL.md','experiments/canonical-skeleton/rtnet_covariance.py','experiments/canonical-skeleton/rtnet_covariance_run.py','experiments/canonical-skeleton/test_rtnet_covariance.py','.github/workflows/rtnet-covariance.yml','PROJECT_STATE.md'}
+          changed=set(git('diff','--name-only','96353dc102b4eb23e98d40da8fae3ec3852ac7f5','HEAD').splitlines())
+          assert changed=={rel,'experiments/canonical-skeleton/RTNET_COVARIANCE_PROTOCOL.md','experiments/canonical-skeleton/rtnet_covariance_run.py','experiments/canonical-skeleton/test_rtnet_covariance.py','.github/workflows/rtnet-covariance.yml','PROJECT_STATE.md'}
+          assert git('hash-object','experiments/canonical-skeleton/rtnet_covariance.py')==git('rev-parse','96353dc102b4eb23e98d40da8fae3ec3852ac7f5:experiments/canonical-skeleton/rtnet_covariance.py')
           for path,blob in [('history/DATA.md','581126b09add06ee7af3efd753852e9abf094734'),('history/DATA-ARCHIVE-20261213-PRESCORE.md','5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc'),('experiments/canonical-skeleton/results/rtnet-density/rtnet-density-20261211-01/results.json','a2298b1469c35ddfcd61fd91bad9579ce54a96a2'),('experiments/canonical-skeleton/cloud.lock','322ae0610d30a0db33e00404adda7c3af459edd0')]:
               assert git('hash-object',path)==blob
           assert not (pathlib.Path('experiments/canonical-skeleton/results/rtnet-covariance')/req['id']).exists()
@@ -72,3 +73,4 @@ jobs:
           git add -f -- "$out/results.json" "$out/REPORT.md"
           git commit -m 'Archive RTNet covariance development-only comparison'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          "$RUNNER_TEMP/rtnet-env/bin/python" -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["parity_passed"] else 1)' "$out/results.json"
