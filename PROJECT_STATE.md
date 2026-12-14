@@ -5,15 +5,15 @@
 | Milestone | Status |
 |---|---|
 | Existing evidence / staged verifier | Operational |
-| Matched intervention audit | Repair committed; execution unverified |
-| Robust diagnostic design objectives | Next |
+| Matched intervention audit | Complete, 7/7 tests |
+| Robust diagnostic design objectives | Active |
 | Exploratory geometry | Permitted after frozen diagnostic protocol |
 | Independent qualification / production | Blocked |
 | Fully learned reading validation | Pending |
 
 Goal is fully learned reading, not a universal confusion predictor. Reuse evidence across separate recognition, crowding, sequence, learning/automaticity and comfort endpoints. Validate relative effects and model disagreement; preserve absolute prediction and all formal gates for qualification.
 
-First experiment: [intervention audit](experiments/canonical-skeleton/INTERVENTION_AUDIT_PROTOCOL.md) using pinned VBT connected/dotted geometry and word-report aggregates, WSE spacing/context, Sloan coupled eccentricity/size/spacing, RTNet noise/policy. Existing predictions only; no new outcomes or fit. [First run 49277288986](https://github.com/Kommynct/orthography/actions/runs/49277288986): 6/6 tests, WSE condition metadata collision; repaired without changing criteria. Quantify effect error and limitations, not a pooled score.
+First [intervention audit](experiments/canonical-skeleton/results/intervention-audit/intervention-audit-20261214-02/REPORT.md): 49277466813, 7/7 tests, exact archive cb85fa8ba50c20c856f683087d695ace62ccd64c, 15 pins. VBT mixed geometry and word-report effects; unknown responses decrease, exact advantage reverses across splits. Sloan all 23 condition-effect predictions wrong direction. RTNet deformation predicts noise-change directions 85–93%, fails easy-noise speed-policy effect. WSE contextual effect useful, spacing prediction unavailable. No new outcomes, fit or qualification. Next: frozen native perturbation/structural negative-control objective comparison, complementary models and disagreement before new joint diagnostic geometry. First run 49277288986 failed metadata collision, repaired without criteria changes.
 
 Prior [staged verifier](experiments/canonical-skeleton/STAGED_VERIFIER.md) 31/31 tests, 25 adapters, 21 human archives, 18 groups; [identity mediation](experiments/canonical-skeleton/results/identity-cascade/identity-cascade-20261214-01/REPORT.md) 9/9 tests, rejected. All negative results, reserves and acceptance-v1 unchanged. No new acquisition, generation or qualification yet.
 
