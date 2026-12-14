@@ -124,6 +124,57 @@
       "operation": "archive_metrics_only",
       "qualification": false,
       "blocker": "5/9 gates in all scenarios; near transfer and directed errors fail"
+    },
+    {
+      "id": "phase163-structure",
+      "stage": 1,
+      "partition": "ten deterministic structural masks",
+      "exposure": "synthetic_control",
+      "task": "synthetic_correspondence",
+      "geometry": "exact archived 10x10 matrices; no new rasterization",
+      "response": "no human responses",
+      "path": "phase163/fixtures.json",
+      "blob": "b63a64073f0ba3b91368226d60771931de76c3f1",
+      "protocol": "phase163/PROTOCOL.md",
+      "ledger": "nonhuman synthetic; Phase163 report; A21 restrictions unchanged",
+      "lineage": "Phase161 synthetic masks and added fixed perturbations",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "structural correction is mechanistic, not human tail validation"
+    },
+    {
+      "id": "phase152-negative",
+      "stage": 1,
+      "partition": "exact rejected Phase152 36-base inventory re-evaluated in Phase163",
+      "exposure": "qualitative_negative_control",
+      "task": "qualitative_specificity",
+      "geometry": "original selected geometry; area-integrated Phase163 raster, not original display parity",
+      "response": "historical qualitative similarity families, not human confusion probabilities",
+      "path": "phase163/negative-results.json",
+      "blob": "90f9291b5b6b4dc00bad48969de9e8695e5ff237",
+      "protocol": "phase163/PROTOCOL.md",
+      "ledger": "nonhuman/qualitative negative; Phase163 report and Phase152 visual review",
+      "lineage": "same rejected geometry and review families; no design reuse",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "all variants retain nearest 5/7 pair; better qualitative family ranking does not establish specificity"
+    },
+    {
+      "id": "phase164-parity",
+      "stage": 1,
+      "partition": "Phase164 fixed metric-extraction parity and noise controls",
+      "exposure": "synthetic_control",
+      "task": "numerical_noise_controls",
+      "geometry": "exact archived synthetic matrix extraction and QMC controls",
+      "response": "no human responses",
+      "path": "phase164/fixture-parity.json",
+      "blob": "d4ffcc544644d2015cf946df5c08d984b624f8d6",
+      "protocol": "phase164/PROTOCOL.md",
+      "ledger": "nonhuman synthetic; Phase164 report; former Sable HOLD never accessed",
+      "lineage": "same Phase163 synthetic fixtures; fixed Gaussian/noise tests",
+      "operation": "archive_metrics_only",
+      "qualification": false,
+      "blocker": "non-Euclidean distances are distorted by covariance projection; parity is not calibration"
     }
   ],
   "blocked": [
@@ -194,8 +245,8 @@
   "not_run": [
     {
       "stage": 1,
-      "sources": "Phase109–119, Phase153/161/163/164, Brezina, Tiedemann, Omniglot geometry",
-      "blocker": "not yet registered for exact archived replay"
+      "sources": "Phase109–119, Phase153/161 remaining controls, Brezina, Tiedemann, Omniglot geometry",
+      "blocker": "remaining exact historical structural routes not yet registered; no independent sensory qualification"
     },
     {
       "stage": 2,

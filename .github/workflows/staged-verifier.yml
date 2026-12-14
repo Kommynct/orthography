@@ -39,9 +39,9 @@ jobs:
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/staged-verifier')/req['id']).exists()
-          base='33fe7a504a42bd46e9e518b0112a85ad92090659'
+          base='02e478d969f0febba55161ce106f37887bf9ab27'
           changed=set(git('diff','--name-only',base,'HEAD').splitlines())
-          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','experiments/canonical-skeleton/staged-verifier-registry.json','.github/workflows/staged-verifier.yml'}
+          assert changed=={rel,'experiments/canonical-skeleton/staged_verifier.py','experiments/canonical-skeleton/test_staged_verifier.py','experiments/canonical-skeleton/staged-verifier-registry.json','.github/workflows/staged-verifier.yml','PROJECT_STATE.md'}
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -73,9 +73,9 @@ jobs:
           "$py" - "$out/report.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
-          assert r['execution']=='complete' and r['source_count']==7
+          assert r['execution']=='complete' and r['source_count']==10 and r['human_source_count']==7 and r['nonhuman_control_count']==3
           assert all(not r[k] for k in ('independent_qualified','synthesis_authorized','new_outcomes_read','protected_outcomes_read','fit_performed'))
-          assert [len(s['results']) for s in r['stages']]==[0,1,2,2,2,0]
+          assert [len(s['results']) for s in r['stages']]==[0,4,2,2,2,0]
           PY
           sha256sum "$out/report.json"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"

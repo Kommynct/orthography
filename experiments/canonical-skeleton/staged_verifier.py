@@ -13,7 +13,7 @@ STAGES = ("provenance", "sensory_structure", "direct_recognition", "context_sequ
           "learning_transfer", "independent_integration")
 BASE = "experiments/canonical-skeleton/results/"
 # Trusted source-specific routing. No runtime path, operation or exposure escalation.
-ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"]}
+ROUTES = {"vcs":[1,"development_exposed","sorting_binary_continuous","vcs-metric/vcs-metric-20261212-01/metrics.json","4d200e8ebb61ca5a0d81f8c5e2c9f6a4720024bf"],"rtnet":[2,"development_exposed","fixed_digit_choice","rtnet-evaluation/rtnet-evaluation-20261211-02/summary.json","c378ad3b3ece78a3c0a1de41d6cafb9281c89332"],"garrett":[2,"retired_negative","conditional_matching","garrett-held/garrett-held-20261213-01/source.json","590683e0d33a5eea720018edaf3ac4f51b44daef"],"wse":[3,"development_exposed","context_letter_report","wse-context/wse-context-20261212-01/context.json","1afc0bcb685e4d0384d81cb9c9de8890417b5d5a"],"yeaton":[3,"development_exposed","cued_letter_report","yeaton-binding/yeaton-binding-20261211-01/summary.json","f927116d767671d5b851e59aaf11187757c17ac0"],"hobj":[4,"retired_negative","binary_category_learning","hobj-learning/hobj-learning-20261212-01/results.json","7f99e2b67b91009f11068373d0bfc253931995cc"],"karami":[4,"retired_negative","four_way_conjunction_learning","karami-held/karami-held-20261213-01/source.json","ebddae0881887c0e5354df341e90f0630efdf4f6"],"phase163-structure":[1,"synthetic_control","synthetic_correspondence","phase163/fixtures.json","b63a64073f0ba3b91368226d60771931de76c3f1"],"phase152-negative":[1,"qualitative_negative_control","qualitative_specificity","phase163/negative-results.json","90f9291b5b6b4dc00bad48969de9e8695e5ff237"],"phase164-parity":[1,"synthetic_control","numerical_noise_controls","phase164/fixture-parity.json","d4ffcc544644d2015cf946df5c08d984b624f8d6"]}
 LEDGERS = {"history/DATA.md":"581126b09add06ee7af3efd753852e9abf094734","history/DATA-ARCHIVE-20261213-PRESCORE.md":"5fdbb2b9a4aca4433056507c3d22ab65e5b2b5bc"}
 REQUIRED_BLOCKED = ["german","morgenstern","russian-reserve","sable-former-hold","hobj-highvar","garrett-dots-practice","karami-other-cells","marzouki","unseen-family-direct"]
 SOURCE_COMMIT = "33fe7a504a42bd46e9e518b0112a85ad92090659"
@@ -63,7 +63,7 @@ def validate(reg):
         seen.add(name)
         stage, exposure, task, path, sha = ROUTES[name]
         require((row["stage"], row["exposure"], row["task"], row["path"], row["blob"])
-                == (stage, exposure, task, BASE + path, sha), "source routing mismatch")
+                == (stage, exposure, task, path if path.startswith("phase") else BASE + path, sha), "source routing mismatch")
         require(row["operation"] == "archive_metrics_only" and row["qualification"] is False,
                 "forbidden operation or eligibility")
         require(all(isinstance(row[k], str) and row[k].strip()
@@ -106,6 +106,91 @@ def adapt(name, j):
     for flag in ("independent_qualified", "protected_outcomes_read"):
         if flag in j:
             rejected(j, flag)
+    if name == "phase163-structure":
+        names = ["elbow", "rotated_elbow", "disconnected", "relocated_component", "counter",
+                 "junction_faint", "translated_disconnected", "offset_counter", "faded_component",
+                 "exchanged_components"]
+        require(j["names"] == names, "structural label/order mismatch")
+        old, gated = j["baseStructural"], j["structural"]
+        require(len(old) == len(gated) == 10, "structural matrix dimension")
+        for i in range(10):
+            require(len(old[i]) == len(gated[i]) == 10, "structural row dimension")
+            for k in range(10):
+                require(len(gated[i][k]) == 3 and all(math.isfinite(x) for x in [old[i][k], *gated[i][k]]),
+                        "invalid structural values")
+            close(old[i][i], 0, 1e-12)
+            for x in gated[i][i]:
+                close(x, 0, 1e-12)
+        pairs = {}
+        for label, i, k in (("relocated",2,3),("exchanged",2,9),("whole_translation",2,6),
+                             ("offset_counter",4,7),("faded",2,8)):
+            pairs[label] = {"original":old[i][k], "spatial":gated[i][k][0],
+                            "context":gated[i][k][1], "joint":gated[i][k][2]}
+        for label in ("relocated","exchanged"):
+            close(pairs[label]["original"],0,1e-12)
+            require(all(pairs[label][k] > 0 for k in ("spatial","context","joint")),
+                    "structural collision not recovered")
+        for x in pairs["whole_translation"].values():
+            close(x,0,1e-12)
+        close(pairs["exchanged"]["joint"],5.750523)
+        return "historical_control_verified_not_human_pass", {"fixture_count":10,"pairs":pairs,
+                "note":"Structural-only loss; native term kept separate in original artifact."}
+    if name == "phase152-negative":
+        require(len(j["mapping"]) == len(j["area"]) == 36
+                and len(set(j["mapping"])) == 36, "negative fixture identity coverage")
+        close(j["max_area_error"],0,1e-10)
+        require(j["provenance"]["selected_blob"] == "866636109cbd80dab1290cccb1760726aa4d6ff9"
+                and j["provenance"]["archive_blob"] == "759bf2ade2171ecf410e5f445dd2117f5d5d4299",
+                "negative fixture provenance")
+        out = {}
+        reference = None
+        require(set(j["results"]) == {"cost","credit","no_rarity","no_relative","spatial_credit",
+                                      "context_credit","joint_credit"}, "negative fixture model coverage")
+        for model, r in j["results"].items():
+            pairs = r["all_pairs"]
+            require(len(pairs) == 630 and len({p["pair"] for p in pairs}) == 630
+                    and all(type(p["family"]) is bool and math.isfinite(p["margin"]) for p in pairs),
+                    "negative fixture pair coverage")
+            labels = {p["pair"]:p["family"] for p in pairs}
+            if reference is None:
+                reference = labels
+            require(reference == labels, "qualitative family mapping mismatch")
+            inside = [p["margin"] for p in pairs if p["family"]]
+            outside = [p["margin"] for p in pairs if not p["family"]]
+            require(len(inside) == r["inside"] == 60 and len(outside) == r["outside"] == 570,
+                    "negative fixture family counts")
+            auc = sum(1 if a < b else .5 if a == b else 0 for a in inside for b in outside)/(60*570)
+            close(auc,r["family_rank_auc"],1e-12)
+            close(min(p["margin"] for p in pairs),r["minimum"],1e-12)
+            require(pairs[:20] == r["closest"] and pairs[0]["pair"] == "57"
+                    and all(a["margin"] <= b["margin"] for a,b in zip(pairs,pairs[1:])),
+                    "negative fixture pair ordering")
+            out[model] = {"family_rank_auc":auc,"minimum":r["minimum"],"closest":r["closest"],
+                          "pair_count":630}
+        return "historical_negative_preserved", {"models":out,"provenance":j["provenance"],
+                "note":"Qualitative family AUC is not an actual human choice probability or acceptance gate."}
+    if name == "phase164-parity":
+        require(j["source"] == "a642ae66dc3835e514da25eede1995ef9f46a701"
+                and j["noise"] == "a44fd38223648af375273d4a6b32ab893899e772", "noise source provenance")
+        samples = j["parity"]["samples"]
+        require(len(samples) == 21, "parity coverage")
+        maximum = [0.,0.]
+        for s in samples:
+            for a,b in zip(s["extracted"],s["original"],strict=True):
+                for i,(x,y) in enumerate(zip(a,b,strict=True)):
+                    maximum[i] = max(maximum[i], abs(x-y))
+        for x,y in zip(maximum,j["parity"]["max"],strict=True):
+            close(x,y,1e-12)
+            require(x < 1e-12, "extraction parity")
+        noise = j["noise_tests"]
+        for model in ("euclidean","exact_match"):
+            for p in noise[model]["probs"]:
+                require(len(p) == 6 and all(math.isfinite(x) and 0 <= x <= 1 for x in p),
+                        "noise probability bounds")
+                close(sum(p),1,1e-12)
+        require(noise["non_euclidean"]["distortion"] > 0, "non-Euclidean negative lost")
+        return "historical_control_verified_not_human_pass", {"max_parity_error":maximum,
+                "noise_tests":noise,"note":"Projection distortion and synthetic normalization do not validate human noise."}
     if name == "vcs":
         require(j["status"] == "DEVELOPMENT_EXPOSED" and j["folds"] == 12, "VCS status")
         out = {}
@@ -185,10 +270,21 @@ def adapt(name, j):
         for scenario, s in j["scenarios"].items():
             rejected(s, "all_checks_pass")
             gates = checks(s["admission_checks"], 5, 9)
-            out[scenario] = {"checks": gates, "groups": {
-                k: compact_model(v, ("opportunities", "valid_choices", "omissions", "readers",
-                                     "models", "paired_reader_bootstrap"))
-                for k,v in s["groups"].items()}}
+            groups = {}
+            expected = {"held_transfer_pooled":5184, "held_near":2592, "held_far":2592,
+                        "held_test":5184, "held_training":37188, "dev_test":10800,
+                        "dev_near":5616, "dev_far":5184}
+            require(set(s["groups"]) == set(expected), "Karami group coverage")
+            for k, v in s["groups"].items():
+                require(v["opportunities"] == v["valid_choices"] == expected[k]
+                        and v["omissions"] == 0, "Karami group denominator")
+                held = k.startswith("held_")
+                require(("paired_reader_bootstrap" in v) == held, "Karami interval provenance")
+                groups[k] = compact_model(v, ("opportunities", "valid_choices", "omissions",
+                                                "readers", "valid_readers", "risk_conditioning", "models"))
+                groups[k]["paired_reader_bootstrap"] = v["paired_reader_bootstrap"] if held else None
+                groups[k]["interval_status"] = "archived" if held else "not_reported_development"
+            out[scenario] = {"checks": gates, "groups": groups}
         return "historical_failure", {"scenarios":out}
     raise ValueError("unknown adapter")
 
@@ -213,12 +309,12 @@ def replay(reg, root=ROOT, reader=checked_read):
         stage["status"] = "historical_failures_and_incomplete_coverage"
     stages[5]["status"] = "blocked_no_independent_witness"
     return {"schema":1, "mode":"pinned_aggregate_archive_replay", "source_commit":SOURCE_COMMIT,
-            "execution":"complete", "source_count":len(reg["sources"]), "ledgers":LEDGERS,
+            "execution":"complete", "source_count":len(reg["sources"]), "human_source_count":7, "nonhuman_control_count":3, "ledgers":LEDGERS,
             "independent_qualified":False, "synthesis_authorized":False, "new_outcomes_read":False,
             "protected_outcomes_read":False, "fit_performed":False, "stages":stages,
             "first_actionable_blocker":{"stage":1,"kind":"scientific_and_coverage",
-              "decision":"Complete structural correspondence/perturbation negative replay before choosing a new sensory mechanism.",
-              "reason":"VCS task gates fail; remaining structural fixtures not yet replayed."},
+              "decision":"Compare existing structural diagnostics with exposed direct-risk and directed-tail failures before selecting a falsifiable development mechanism.",
+              "reason":"Phase163 numerical controls pass but do not establish human discrimination; VCS gates fail and qualitative rejected fixture persists."},
             "highest_impact_qualification_blocker":{"stage":5,"kind":"data_and_science",
               "reason":"No admitted independent unseen-family complete actual-choice witness; direct risk and severe-rival failures remain."},
             "unresolved_downstream":["exact physical geometry and independent lineage/reader certification",

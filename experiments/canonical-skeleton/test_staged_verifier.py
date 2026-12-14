@@ -72,13 +72,39 @@ class VerifierTests(unittest.TestCase):
             return v.checked_read(root,path,sha)
         report = v.replay(self.reg, reader=reader)
         self.assertEqual(set(paths), set(v.LEDGERS) | {r["path"] for r in self.reg["sources"]})
-        self.assertEqual(len(paths), 9)
-        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,1,2,2,2,0])
+        self.assertEqual(len(paths), 12)
+        self.assertEqual([len(s["results"]) for s in report["stages"]], [0,4,2,2,2,0])
         self.assertEqual(report["stages"][5]["status"],"blocked_no_independent_witness")
         for flag in ("independent_qualified","synthesis_authorized","new_outcomes_read",
                      "protected_outcomes_read","fit_performed"):
             self.assertIs(report[flag],False)
         self.assertEqual(report, v.replay(self.reg))
+
+    def test_karami_interval_scope(self):
+        row = next(r for r in self.reg["sources"] if r["id"] == "karami")
+        j = v.strict_json(v.checked_read(v.ROOT, row["path"], row["blob"]))
+        _, m = v.adapt("karami", j)
+        for s in m["scenarios"].values():
+            self.assertIsNone(s["groups"]["dev_test"]["paired_reader_bootstrap"])
+            self.assertEqual(s["groups"]["dev_test"]["interval_status"], "not_reported_development")
+            self.assertIsInstance(s["groups"]["held_near"]["paired_reader_bootstrap"], dict)
+        j["scenarios"]["conservative"]["groups"]["held_near"].pop("paired_reader_bootstrap")
+        with self.assertRaises(ValueError):
+            v.adapt("karami", j)
+
+    def test_structural_label_mismatch(self):
+        row = next(r for r in self.reg["sources"] if r["id"] == "phase163-structure")
+        j = v.strict_json(v.checked_read(v.ROOT,row["path"],row["blob"]))
+        j["names"][0],j["names"][1] = j["names"][1],j["names"][0]
+        with self.assertRaises(ValueError):
+            v.adapt(row["id"],j)
+
+    def test_qualitative_pair_mapping(self):
+        row = next(r for r in self.reg["sources"] if r["id"] == "phase152-negative")
+        j = v.strict_json(v.checked_read(v.ROOT,row["path"],row["blob"]))
+        j["results"]["credit"]["all_pairs"][0]["family"] = True
+        with self.assertRaises(ValueError):
+            v.adapt(row["id"],j)
 
     def test_historical_failure_not_override(self):
         self.assertEqual(v.checks({"a":True,"b":False},1,2),{"a":True,"b":False})
