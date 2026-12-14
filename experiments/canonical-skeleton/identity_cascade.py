@@ -192,7 +192,7 @@ def predict(d, model, params):
         return check_probability([[1-e[i] if i == j else e[i]*q[i][j] for j in range(n)] for i in range(n)])
     b = params["beta"]
     k = kernel(d,b)
-    rho = params.get("rho", 0.)
+    rho = 0. if model == "direct" else params.get("rho", 0.)
     if model == "direct":
         m = k
     elif model == "equal_gain":

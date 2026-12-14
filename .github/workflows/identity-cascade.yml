@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: true
       - name: Verify exact explicit request
         run: |
