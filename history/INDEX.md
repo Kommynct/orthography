@@ -1,12 +1,12 @@
 # Research router — selective reads
 
-Startup: AGENTS.md + PROJECT_STATE.md only. Open one route below. Historical instructions never supersede current state.
+Startup: [AGENTS.md](../AGENTS.md) + [PROJECT_STATE.md](../PROJECT_STATE.md). Follow the active plan; open only the relevant route below. Historical instructions and stale request markers never supersede current state.
 
 | Need | Source |
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
-| **Active staged verifier** | [STAGED_VERIFIER.md](../experiments/canonical-skeleton/STAGED_VERIFIER.md); Phase156 protocol/metrics/trials/partition; [detailed sufficiency audit](../experiments/canonical-skeleton/EXISTING_EVIDENCE_SUFFICIENCY.md) |
+| **Active Phase197 development** | [Development-first plan](../experiments/canonical-skeleton/STAGED_VERIFIER.md#phase197--development-first-cross-source-transfer); [stages and failure routes](../experiments/canonical-skeleton/STAGED_VERIFIER.md); [sufficiency audit](../experiments/canonical-skeleton/EXISTING_EVIDENCE_SUFFICIENCY.md). Existing permitted evidence first; independent gate separate. |
 | Prior task-fusion failures | [v1](../experiments/canonical-skeleton/TASK_FUSION_V1.md), [v2](../experiments/canonical-skeleton/TASK_FUSION_V2.md), [v3](../experiments/canonical-skeleton/TASK_FUSION_V3.md), [matched result](../experiments/canonical-skeleton/results/task-fusion-v3/fusion-v3-matched-20261211/REPORT.md); archive ledger L61–64; not active fit requests |
 | Canonical-skeleton auxiliary observer experiments | [Experiment router](../experiments/canonical-skeleton/README.md) and [current handoff](../experiments/canonical-skeleton/HANDOFF.md); exact protocol/result routes, no qualification |
 | Current experiment / decisive recent findings | PROJECT_STATE.md; [Phase188 state](https://github.com/Kommynct/orthography/blob/1e7532aa26ac4daeec5107200dbfe7e0cfc104f3/PROJECT_STATE.md); phase186/REPORT.md (registration and independent evidence blocker); [180–185 causal ledger](sections/180-185.md); [178–179 causal ledger](sections/178-179.md); [169–177](sections/169-177.md) (exact replay routes inside) |
@@ -37,7 +37,11 @@ Original cumulative summary: PROJECT_STATE.md at ref `03da60c0f9a880f46c8d2754fc
 | 169–177 | Directional failure, actual DINO inference, continuous reports, independent-family failure and reproducible rival signal | [169–177](sections/169-177.md) | — |
 | 178–179 | Local ownership/competition and actual review exposure rejected; direct identity evidence blocker | [178–179](sections/178-179.md) | — |
 | 180–185 | Direct pooled glyph transfer, rejected spatial diagnostic, local-loss and exact elastic replay | [180–185](sections/180-185.md) | — |
-| 186 | Coherent registration insufficient; close pooled nuisance branch, independent evidence needed | phase186/REPORT.md | — |
+| 186 | Coherent registration insufficient; close pooled nuisance branch | phase186/REPORT.md | — |
+| 187–188 | Existing-evidence sufficiency and independent-source audit | [Sufficiency](../experiments/canonical-skeleton/EXISTING_EVIDENCE_SUFFICIENCY.md); [Phase188 state](https://github.com/Kommynct/orthography/blob/1e7532aa26ac4daeec5107200dbfe7e0cfc104f3/PROJECT_STATE.md) | — |
+| 189–194 | Staged verifier, risk/rival bound, retired covariance and cross-task failures | [Registry](../experiments/canonical-skeleton/staged-verifier-registry.json); [report](../experiments/canonical-skeleton/results/staged-verifier/staged-verifier-20261213-07/report.json); [negative routes](../experiments/canonical-skeleton/STAGED_VERIFIER.md#completed-evidence-and-negative-results) | — |
+| 195–196 | Watanabe binary closure, pseudoletter drift and geometry absence; source-first stop superseded | [Masking](../experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md); [pseudoletter](../experiments/canonical-skeleton/PSEUDOLETTER_SOURCE_PROTOCOL.md) | — |
+| 197 | Resume development on existing permitted evidence | [Active plan](../experiments/canonical-skeleton/STAGED_VERIFIER.md#phase197--development-first-cross-source-transfer); [preceding full plan](https://github.com/Kommynct/orthography/blob/da6a4b862ef2a5b02358b891aacc40033b7ec596/experiments/canonical-skeleton/STAGED_VERIFIER.md) | — |
 
 All original phase reports, protocols, code and evidence remain available. For a specific ancillary protocol not indexed, list only its phase directory. Protected root START_HERE/RUN/NEXT_CHAT_PROMPT and old handoffs are historical. Do not follow them. Nonrepetition: no fixed banks/families or old seeds; no proxy averages or zero modeled errors as human validation; no exposed holdout reuse, binary/phonetic task conflation, or published pretrained distances as fresh inference; no arbitrary thresholds or CER→WPM.
 

@@ -1,11 +1,18 @@
 # Compute — open only for execution/recovery
 
-## Backend and cost
-ChatGPT bounded development first; larger reviewed free Slim stdlib (1 CPU/5 GB, ≤14 min job) or locked Ubuntu x64; exhausted quota → exact-source connector/local fallback; both unavailable → preserve/defer. Owner worker only explicit request. Private, zero paid use, no payment/auto retry/schedules/public conversion. Historical configured $12/month free allowance equivalent, $9 repo cap, 300 MiB active artifacts; Slim .002/x64 .006/ARM64 .005 dollars/min rounded per job. Not account billing; other repos/deleted runs/storage unknown. Fail closed unknown budget, verify current rates/allowance before dispatch. No runtime/ARM/GPU switch without measured benefit/parity.
+## Active execution policy
+
+ChatGPT and GitHub integration only. Repository already public; use verified free public CPU Actions for execution and connector operations for bounded development and exact commits. No owner machine, paid runner, self-hosted runner, schedule or automatic retry. If free execution is unavailable, preserve/defer; do not switch backend or visibility. Verify actual runner, dependency versions, source/request pins and results. Keep restricted raw inputs out of public archives.
+
+Canonical-skeleton experiments use their reviewed push-triggered workflow and fresh exact request JSON; inspect workflow before committing a unique request. Historical requests and completed runs are not dispatch authorization. Test/preflight failure is archived, not automatically retried.
+
+## Historical generic CI interface (on demand)
+
+The following retained generic tooling applies only when compatible with active cloud-only policy and fresh reviewed request. Old private-runner budget, alternate compute and owner-worker routes are not current authorization. [Previous full compute guide](https://github.com/Kommynct/orthography/blob/da6a4b862ef2a5b02358b891aacc40033b7ec596/docs/COMPUTE.md).
 
 ## Prepare / execute
-- Check prior exact evidence/claim. Fresh reviewed `ci/experiment.json` schema in RESEARCH.md. Idle not runnable; old hosted marker last dispatch, not pending. `python ci/run.py --validate-only`; commit exact source/request. `python ci/run.py --plan` checks tracked archive. Request edits do not dispatch.
-- Direct Git: `python ci/local.py --backend chatgpt --publish --reuse`. Offline omit publish/reuse, coordinate claim, keep .ci-work/RUN/publication. Same source/request hash for recovery/reuse. Omit reuse only intentional replication.
+- Check prior exact evidence/claim. Fresh reviewed `ci/experiment.json` schema in RESEARCH.md. Idle not runnable; old hosted marker last dispatch, not pending. `python ci/run.py --validate-only`; commit exact source/request. `python ci/run.py --plan` checks tracked archive. Editing the generic experiment plan does not itself dispatch the generic hosted request.
+- Historical direct Git (authorized ChatGPT environment only): `python ci/local.py --backend chatgpt --publish --reuse`. Offline omit publish/reuse, coordinate claim, keep .ci-work/RUN/publication. Same source/request hash for recovery/reuse. Omit reuse only intentional replication.
 - Hosted explicit: `python ci/dispatch.py write hosted`, commit generated ci/hosted-request.json (push trigger); or manual Orthography research on main. Slim plan/publish; short compact batch ≤40 min if cheaper; ≤2 independent parallel shards; regressions first, all 36 coupled. Per shard ≤24 MiB/1000 files, transient scratch, one-day transport artifacts, Git durable. Verify actual result, no repeated identical work.
 
 ## Source and runtime
@@ -22,6 +29,7 @@ ChatGPT bounded development first; larger reviewed free Slim stdlib (1 CPU/5 GB,
 Exact checkout/source/request; release verified inactive claim. `python ci/local.py --backend chatgpt --recover-from OLD_RESULTS --publish` inherits completed manifests byte-identical, --resume-from only compatible unfinished first-task checkpoint. Offline omit publish. Hosted manual resume_run_key only same main/batch; matrix recover local. Never revert main. ci/checkpoint.py save/resume/yield exit75 (checkpointed, not pass); hard cancel before upload loses unfinished, bounded chunks. Optional ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT + ci/checkpoint_recovery.py. No owner hardware needed.
 
 ## Optional
-ci/resource_report.py exact measured resources, ci/parity.py independent output, ci/cache.py deterministic intermediates not acceptance, ci/audit_repo.py storage, ci/deps_review.py advisory IDs. Nix worker/backup only explicit owner consent, ci/dispatch.py write local creates owner marker. No paid rulesets, local guards not server enforcement. Profile real research, exact differential tests/incremental evaluation with all final gates.
+ci/resource_report.py exact measured resources, ci/parity.py independent output, ci/cache.py deterministic intermediates not acceptance, ci/audit_repo.py storage, ci/deps_review.py advisory IDs. Nix owner worker/backup routes retained for history, not authorized by current cloud-only policy. No paid rulesets, local guards not server enforcement. Profile real research, exact differential tests/incremental evaluation with all final gates.
 
 [Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/docs/COMPUTE.md).
+

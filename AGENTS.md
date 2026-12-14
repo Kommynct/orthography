@@ -1,8 +1,9 @@
 # Orthography — start here
 
-Read `PROJECT_STATE.md`; follow its active plan. Use [history router](history/INDEX.md) for selective evidence, not routine full-history reads.
+Read [PROJECT_STATE.md](PROJECT_STATE.md), then its active plan. Open [history/INDEX.md](history/INDEX.md) only for specific evidence.
 
-- Fully learned English speed/accuracy/comprehension/comfort first; narrower actual monospace advance second, no fluency loss. Preserve spelling; jointly empty 36 bases, arbitrary continuous geometry, uppercase overline, four styles, punctuation later. No seeds, Latin-derived shapes, finite banks, preset families, evolution or manual design.
-- Active priority: develop a transferable observer using permitted existing evidence and [staged verifier](experiments/canonical-skeleton/STAGED_VERIFIER.md#phase197--development-first-cross-source-transfer). Do not require a new independent family before development. Separate development transfer from independent qualification, task likelihoods and eligibility; no pooled proxy acceptance. Retired cells remain archive-only, protected cells closed. HOLD synthesis/generator work until frozen independent unseen-family actual wrong-identity/worst-pair prediction succeeds. Preserve acceptance-v1, machine gates, reserves and negatives; no held tuning.
-- Before acquisition/splits, search [live ledger](history/DATA.md) **and exact archived predecessor** by author, DOI, archive ID and stimulus lineage. No broad discovery; acquire only a concrete stage-blocking input. No recruitment or protected access.
-- ChatGPT/GitHub only, public CPU Actions authorized, no paid compute/owner hardware/stale dispatch/automatic retry. Commit exact evidence, replace state/handoff, no snapshot duplicates. [Standing contract](docs/CONTRACT.md).
+- Fully learned speed, accuracy, comprehension and comfort first; narrower actual monospace advance second. Preserve spelling. Jointly empty 36 bases, arbitrary continuous geometry, uppercase overline, four styles, punctuation deferred. No seeds, Latin-derived shapes, finite banks, preset families, evolution or manual design.
+- Develop transferable sensory and rival mechanisms on verified permitted existing inputs. No new independent family required before development. Separate task likelihoods and retrospective transfer from independent qualification. No pooled admission or held tuning.
+- Search [both exposure ledgers](history/DATA.md) before splits or acquisition. Retired cells archive-only; protected cells closed. No routine discovery, repeat downloads, recruitment or private acquisition.
+- HOLD synthesis/generator work. Preserve acceptance-v1, machine gates, original observer/inventory, reserves and negatives.
+- ChatGPT/GitHub only; free public CPU Actions, fresh explicit exact requests. No paid compute, owner hardware or automatic retry. Archive exact results/failures; replace current state, not historical evidence. [Standing contract](docs/CONTRACT.md).

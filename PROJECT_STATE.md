@@ -2,9 +2,18 @@
 
 **Observer/solver NOT qualified; synthesis HOLD.** [Active plan](experiments/canonical-skeleton/STAGED_VERIFIER.md#phase197--development-first-cross-source-transfer).
 
-- User correction Dec 14: no new family required to resume development. Existing evidence is substantial; failed generalization is an observer defect, not proof of missing development data. Stop routine acquisition. Improve transferable mechanisms using permitted existing inputs; task-specific likelihoods, cross-source/family development folds, no pooled admission. Independent qualification remains separately blocked.
-- [49211511422](https://github.com/Kommynct/orthography/actions/runs/49211511422), archive 31c3a36d340ecd3396c6e7e5c635ca510d7b996e: 31/31 tests, 25 adapters, 21 human archives, 18 groups, three controls. Registry 74b69155c2d0696242ca618b6e2889123e633100: all archive-only operations; 12 development-exposed, 10 retired-negative, three controls. No qualification. Reuse exact reports as constraints; separately freeze already-authorized non-retired FIT/development inputs before new fits. Both ledgers govern; no raw reopening of retired or restricted cells.
-- First target: transferable sensory evidence and conditional rival selection; scalar risk-only rescue insufficient (49206949408), covariance retired (49208280192), Collins attraction improves mean loss but worsens severe recall, Russian displacement retains directional errors. Test one genuinely new mechanism across multiple permitted development source groups against strong frozen comparators and ablations; freeze splits/criteria before scoring, separate task readouts and uncertainty. No repeat exposed-digit tuning, fusion, registration or arbitrary masking. Phase156 and Phase169 transfer failures remain negative evidence.
-- Recent source closures preserved: [Watanabe](experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md#closure--binary-discrimination), 49218217028 (10/10 tests, binary); [pseudoletter](experiments/canonical-skeleton/PSEUDOLETTER_SOURCE_PROTOCOL.md#closure--indexed-file-drift-no-exact-stimulus-archive), 49218849281 (5/5 tests, hash drift/missing exact assets). No further acquisition until a precise unmet requirement warrants it.
+| Milestone | State |
+|---|---|
+| Evidence consolidation / staged verifier | Operational |
+| Cross-source observer development | Active; next experiment not frozen |
+| Transferable mechanism validation | Pending |
+| Independent qualification | Blocked |
+| Joint synthesis / human reading validation | HOLD / pending |
 
-[Both ledgers](history/DATA.md) · [Registry](experiments/canonical-skeleton/staged-verifier-registry.json) · [Handoff](experiments/canonical-skeleton/HANDOFF.md) · [Router](history/INDEX.md) · [Contract](docs/CONTRACT.md). Preserve acceptance-v1, machine gates, original observer/inventory, negatives, German seal, former Sablé HOLD and reserves. ChatGPT/GitHub only, free public CPU Actions, fresh explicit requests, no automatic retries. No held tuning or synthesis.
+User correction, Dec 14: do not require a new independent family before development. Stop routine acquisition. Develop a genuinely new sensory/rival-selection mechanism across multiple authorized source groups; freeze inputs, splits, task likelihoods, comparators, controls and criteria before scoring. Retrospective transfer is not independent qualification.
+
+Verified [49211511422](https://github.com/Kommynct/orthography/actions/runs/49211511422), archive 31c3a36d340ecd3396c6e7e5c635ca510d7b996e: 31/31 tests; 25 adapters, 21 human archives, 18 human groups, three controls. [Registry](experiments/canonical-skeleton/staged-verifier-registry.json) archive-only; new fitting requires a separate exact authorization audit. No retired or protected reopening.
+
+Prior failures constrain the next mechanism: scalar-only risk rescue, Collins attraction, Russian displacement, covariance and shared-temperature fusion. [Failure routes](experiments/canonical-skeleton/STAGED_VERIFIER.md#completed-evidence-and-negative-results). Watanabe binary and qfdum hash drift/missing assets closed/deferred; no repeat search.
+
+[Both ledgers](history/DATA.md) · [Evidence router](history/INDEX.md) · [Contract](docs/CONTRACT.md) · [Handoff](experiments/canonical-skeleton/HANDOFF.md). Acceptance-v1, machine gates, all reserves and historical evidence unchanged.

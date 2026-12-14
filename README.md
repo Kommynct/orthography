@@ -1,7 +1,11 @@
 # Orthography
 
-Computer-only English orthography: fully learned fluency first, narrower monospace advance second. **Observer/solver unqualified; synthesis HOLD.**
+Computer-only English orthography research: fully learned reading fluency first, narrower monospace advance second. Preserve English spelling; jointly generate 36 base identities.
 
-Start with [AGENTS](AGENTS.md) and [current state](PROJECT_STATE.md). Active direction: [staged verifier](experiments/canonical-skeleton/STAGED_VERIFIER.md), reuse existing evidence before acquisition. [Handoff](experiments/canonical-skeleton/HANDOFF.md) · [evidence router](history/INDEX.md) · [exposure ledger](history/DATA.md) · [contract](docs/CONTRACT.md).
+**Observer and solver unqualified. Alphabet synthesis HOLD. No demonstrated superiority over Latin.**
 
-Prior phase directories, archives, root historical START_HERE/RUN/NEXT_CHAT_PROMPT files and frozen protocols are preserved evidence, not active plans.
+Start with [AGENTS.md](AGENTS.md) and [PROJECT_STATE.md](PROJECT_STATE.md). [Active development plan](experiments/canonical-skeleton/STAGED_VERIFIER.md#phase197--development-first-cross-source-transfer) · [Evidence router](history/INDEX.md) · [Standing contract](docs/CONTRACT.md).
+
+Phase197 prioritizes development using existing permitted evidence. Independent qualification remains a separate downstream gate.
+
+Prior phases, archived results, frozen protocols, request markers and legacy START_HERE/RUN/NEXT_CHAT_PROMPT files are preserved historical evidence, not active instructions or authorization to rerun.

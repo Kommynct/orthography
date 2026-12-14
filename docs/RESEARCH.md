@@ -1,6 +1,6 @@
 # Research interface — on demand
 
-Scientific admission: `ci/protocols/acceptance-v1.json` immutable; `ci/science.py`, `ci/research_state.json`, `ci/hypotheses.json`. New hypothesis stage/falsifier/required evidence; passing gate explicit independent review path. Job success ≠ admission, no relabeling stage/bypass. `PROJECT_STATE.md` current, `docs/CONTRACT.md` standing.
+Scientific admission: `ci/protocols/acceptance-v1.json` immutable; `ci/science.py`, `ci/research_state.json`, `ci/hypotheses.json`. New hypothesis stage/falsifier/required evidence; passing gate explicit independent review path. Job success ≠ admission, no relabeling stage/bypass. [PROJECT_STATE.md](../PROJECT_STATE.md) current, [CONTRACT.md](CONTRACT.md) standing. Phase197 permits existing authorized development while independent admission is blocked. Specialized canonical-skeleton workflows use their own exact fresh request protocols; the generic interface below is retained for applicable workflows.
 
 ## Request schema
 `ci/experiment.json`, idle placeholder nonrunnable. Example (replace script with existing reviewed entry point):
