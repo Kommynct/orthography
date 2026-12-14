@@ -1,0 +1,9 @@
+# Phase215 — physical support improvement, architectural regression
+
+[Run 49364747147](https://github.com/Kommynct/orthography/actions/runs/49364747147) · [summary](summary.json) · [filled](controls.png) · [generated axes](generated-axes.png) · [raw](raw-controls.png) · [minimized](minimized-controls.png).
+
+19/19 regression tests passed. All four initial physical geometry guards passed. Birth 27/42 .74 flags, worst .884572, total excess 1.721629. Witness exchange produced 23 flags and .870103 but introduced a new violation in a previously passing row, correctly rejected. Continuous all-block LP predicted .083810 gain; local derivative check passed, exact trial accepted: 25/42 flags, worst .841783, total excess 1.427576, zero physical geometry failures, minimum affine residual .301841 (initial .243896). Both MILPs time-limited, relative gaps 1.215 and 1.406; no optimality claim. No exact structural feasibility.
+
+Phase214 -> 215 improved broad path survival and distinction. The visual charts nevertheless show predominantly angular variants of hooks, not a varied structural inventory. User identified the architectural regression: seven fixed sites, straight-only birth, tiny subsequent handle changes. The scalar sampled ink difference is not positive configural information; it rewards broad mismatch and unequal arc mass. D4/witness sampled mismatch is only a surrogate and not the existing exact transform constraints.
+
+Do not keep extending the straight-edge numerical chart. Preserve physical nonredundancy/extent/center/cohesion, actual skeleton and affine checks and verified LP. Return to the Phase210 continuous signed-region and variable-radius curved-axis architecture. Free curve birth and reversible topology must be first-class, not minor deformation after topology selection. Preserve the entire Phase215 archive as negative/partial constructive evidence, not a seed. No recognition, mapping, width, thresholds or formal acceptance changes.
