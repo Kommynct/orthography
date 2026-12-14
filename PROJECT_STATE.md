@@ -1,20 +1,20 @@
-# Phase199 — frozen diagnostic control comparison
+# Phase200 — bounded robust joint exploration
 
-**Formal observer/solver unqualified; formal synthesis HOLD.** User approved separate bounded exploratory diagnostics. [Active plan](experiments/canonical-skeleton/DESIGN_EVIDENCE_PLAN.md).
+**Formal observer/solver unqualified; formal synthesis HOLD.** User authorized separate bounded exploratory generation after frozen diagnostics. [Reading-first plan](experiments/canonical-skeleton/DESIGN_EVIDENCE_PLAN.md).
 
 | Milestone | Status |
 |---|---|
 | Existing evidence / staged verifier | Operational |
-| Matched intervention audit | Complete, 7/7 tests |
-| Robust diagnostic design objectives | Frozen; scoped control execution pending |
-| Exploratory geometry | Permitted after frozen diagnostic protocol |
+| Matched intervention audit | Complete |
+| Robust diagnostic objectives | Completed, limited falsifiers only |
+| Bounded joint exploration | Frozen protocol; execution pending |
 | Independent qualification / production | Blocked |
 | Fully learned reading validation | Pending |
 
-Goal is fully learned reading, not a universal confusion predictor. Reuse evidence across separate recognition, crowding, sequence, learning/automaticity and comfort endpoints. Validate relative effects and model disagreement; preserve absolute prediction and all formal gates for qualification.
+Phase198 [intervention audit](experiments/canonical-skeleton/results/intervention-audit/intervention-audit-20261214-02/REPORT.md), 7/7 tests: RTNet noise effects useful, speed-policy fails; Sloan all 23 intervention directions fail; VBT connectedness mixed, WSE spacing prediction unavailable. Phase199 [control report](experiments/canonical-skeleton/results/native-diagnostic/native-diagnostic-20261214-02/REPORT.md), 20/20 tests, 3/3 fonts, exact area/optical parity. Five clean minima reward rejected Phase152 over all Latin controls; geometric sequence scores also fail specificity. Strong blur optical exposes a failure absent on Latin; pixel reverses, contrast invariance and erosion limitations explicit. Hosted elastic parity FAIL, exact connector replay 1134/1134; excluded from new inference.
 
-First [intervention audit](experiments/canonical-skeleton/results/intervention-audit/intervention-audit-20261214-02/REPORT.md): 49277466813, 7/7 tests, exact archive cb85fa8ba50c20c856f683087d695ace62ccd64c, 15 pins. VBT mixed geometry and word-report effects; unknown responses decrease, exact advantage reverses across splits. Sloan all 23 condition-effect predictions wrong direction. RTNet deformation predicts noise-change directions 85–93%, fails easy-noise speed-policy effect. WSE contextual effect useful, spacing prediction unavailable. No new outcomes, fit or qualification. Phase199 [frozen diagnostic protocol](experiments/canonical-skeleton/NATIVE_DIAGNOSTIC_PROTOCOL.md): exact Phase152 rejected geometry, three pinned Latin fonts, structural replay, native scale/perturbations, separate metrics and sequence stress. First run [49279783778](https://github.com/Kommynct/orthography/actions/runs/49279783778): 19/19 tests and 3/3 font hashes pass, hosted structural replay FAIL (2.6588e-4 > 1e-8); exact connector replay 1,134/1,134 values, zero discrepancy. Scoped -02 excludes hosted elastic inference; independent raster/optical/contour/sequence diagnostics unchanged. No candidate generation. First run 49277288986 failed metadata collision, repaired without criteria changes.
+Phase200 [frozen exploratory protocol](experiments/canonical-skeleton/ROBUST_JOINT_PROTOCOL.md): fresh empty joint continuous signed field, alternated distinct perturbation-margin objectives, component/core attenuation and canonical cross-other comparison, fixed nonoptimized 18/24 advance, postexport case/style/sequence and negative controls incl 147-component negative. No pooled admission, no prior geometry seed, no human outcomes or formal qualification. Await exact result and qualitative review; do not present as superior or reuse failures.
 
-Prior [staged verifier](experiments/canonical-skeleton/STAGED_VERIFIER.md) 31/31 tests, 25 adapters, 21 human archives, 18 groups; [identity mediation](experiments/canonical-skeleton/results/identity-cascade/identity-cascade-20261214-01/REPORT.md) 9/9 tests, rejected. All negative results, reserves and acceptance-v1 unchanged. No new acquisition, generation or qualification yet.
+Prior [staged verifier](experiments/canonical-skeleton/STAGED_VERIFIER.md) operational; [identity mediation](experiments/canonical-skeleton/results/identity-cascade/identity-cascade-20261214-01/REPORT.md) rejected. All gates, reserves, negative fixtures and original inventory unchanged.
 
 [Both ledgers](history/DATA.md) · [History router](history/INDEX.md) · [Contract](docs/CONTRACT.md) · [Handoff](experiments/canonical-skeleton/HANDOFF.md).
