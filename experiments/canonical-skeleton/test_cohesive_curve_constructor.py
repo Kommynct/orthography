@@ -1,4 +1,8 @@
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import numpy as np
 from scipy.optimize import milp, Bounds, LinearConstraint
 import cohesive_curve_constructor as q
@@ -82,6 +86,26 @@ class Tests(unittest.TestCase):
         self.assertTrue(fixed([1,0,0]).success)
         self.assertEqual(fixed([1,1,0]).status,2)
         self.assertEqual(fixed([1,0,1]).status,2)
+
+    def test_main_entrypoint_and_no_incumbent_archive(self):
+        # Exercise actual entrypoint, latent-chart generation and result
+        # serialization without spending the frozen experiment's solve budget.
+        with TemporaryDirectory() as root:
+            out=Path(root)/"nested"/"control"
+            with patch.object(q,"solve",return_value=(None,{"status":2,"reason":"analytic smoke"})) as solve:
+                q.main(str(out))
+            solve.assert_called_once()
+            charts,blank=solve.call_args.args
+            self.assertEqual(len(charts),4)
+            self.assertTrue(all(not np.any(x) for x in blank))
+            self.assertEqual(solve.call_args.kwargs["seconds"],120)
+            result=json.loads((out/"summary.json").read_text())
+            self.assertEqual(result["status"],"COHESIVE_CURVE_CONTROLS_ONLY")
+            self.assertEqual(result["birth"]["solver"]["status"],2)
+            self.assertIsNone(result["final"])
+            self.assertFalse(result["alphabet_generated"])
+            self.assertEqual(result["accepted_transactions"],0)
+            self.assertFalse((out/"controls.png").exists())
 
     def test_independent_signed_region_unchanged(self):
         g=a.Graph(np.array([[7.,12.,1.1],[17.,12.,1.1]]),((0,1),),np.zeros((1,2,2)))
