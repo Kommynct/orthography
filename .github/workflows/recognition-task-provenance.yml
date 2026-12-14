@@ -66,6 +66,14 @@ jobs:
               assert repaired==changed
               depth_repair=set(git('diff','--name-only','f3e0ef46cda6274ba988ae68d792214f54580dfc','HEAD').splitlines())
               assert depth_repair=={rel,'.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md'}
+          if req['id'].endswith('-pseudoletter-source'):
+              from fnmatch import fnmatchcase
+              patterns=re.findall(r'^\s+(\*-[a-z-]+)\)',pathlib.Path('.github/workflows/recognition-task-provenance.yml').read_text(),re.M)
+              assert [p for p in patterns if fnmatchcase(req['id'],p)]==['*-pseudoletter-source']
+              assert '[pseudoletter-source]' in git('log','-1','--format=%B')
+              assert req['id']=='recognition-task-provenance-20261214-pseudoletter-source'
+              changed=set(git('diff','--name-only','73dbcbd4444f5611389732e983fe9f0b90365f4a','HEAD').splitlines())
+              assert changed=={rel,'experiments/canonical-skeleton/pseudoletter_source.py','experiments/canonical-skeleton/test_pseudoletter_source.py','.github/workflows/recognition-task-provenance.yml'}
           assert not req['id'].endswith('-marzouki-design'), 'retired ambiguous selector'
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -102,6 +110,7 @@ jobs:
             *-marzouki) "$py" -m unittest test_retained_response_schema test_marzouki_source -v; "$py" marzouki_source.py "$out/source.json" ;;
             *-retained) "$py" -m unittest test_retained_response_schema -v; "$py" retained_response_schema.py "$out/source.json" ;;
             *-arabicmask) "$py" -m unittest test_arabic_masking_schema -v; "$py" arabic_masking_schema.py "$out/source.json" ;;
+            *-pseudoletter-source) "$py" -m unittest test_pseudoletter_source -v; "$py" pseudoletter_source.py "$out/source.json" ;;
             *-mask-task) "$py" -m unittest test_developmental_mask_source test_developmental_mask_task -v; "$py" developmental_mask_task.py "$out/source.json" ;;
             *-developmental-mask) "$py" -m unittest test_developmental_mask_source -v; "$py" developmental_mask_source.py "$out/source.json" ;;
             *-existing) "$py" -m unittest test_existing_indexed_provenance -v; "$py" existing_indexed_provenance.py "$out/source.json" ;;
@@ -150,6 +159,17 @@ jobs:
           assert j['status'] in {'DEVELOPMENTAL_MASK_TASK_DEFINITIONS_ONLY','DEVELOPMENTAL_MASK_TASK_DEFINITIONS_PARTIAL'}
           assert j['project']=='r4uyx' and j['prior_sha256']=='f51be5a8b8ef21ea79bcf0bf7e9e5e467c2b45ddaf7a7a9239335f13e7f67171'
           assert all(j[k] is False for k in ('inventory_complete','participant_payloads_downloaded','human_outcome_values_interpreted','protected_outcomes_read','independent_qualified','code_executed','choice_semantics_certified'))
+          PY
+          fi
+          if [[ "$id" == *-pseudoletter-source ]]; then
+            "$py" - "$out/source.json" <<'PY'
+          import json,sys
+          j=json.load(open(sys.argv[1]))
+          assert j['status'] in {'PSEUDOLETTER_SOURCE_METADATA_ONLY','PSEUDOLETTER_SOURCE_METADATA_PARTIAL'}
+          assert j['project']=='qfdum' and j['indexed_file']['id']=='kdh2p'
+          assert j['prior_sha256']=='7b4a2abfb169ba91b27bf8c5b064a7537826d0a439df0bcb3ab6803ac5d75bb9'
+          assert 0<=j['metadata_requests']<=18
+          assert all(j[k] is False for k in ('participant_payloads_downloaded','human_outcome_values_interpreted','protected_outcomes_read','independent_qualified','choice_semantics_certified','code_executed'))
           PY
           fi
           sha256sum "$out"/*.json
