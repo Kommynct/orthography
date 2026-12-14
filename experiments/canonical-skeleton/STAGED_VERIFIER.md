@@ -1,6 +1,6 @@
 # Staged human-evidence verifier — active research plan
 
-**Observer and solver unqualified; synthesis HOLD.** [Current state](../../PROJECT_STATE.md) · [Standing contract](../../docs/CONTRACT.md) · [Acceptance-v1](../../ci/protocols/acceptance-v1.json) · [Independent prescore](INDEPENDENT_PRESCORE_V1.json).
+**Historical Phase197 development plan; retained verifier and formal qualification routes. Observer and solver unqualified; formal synthesis HOLD.** Active Phase198 supersedes observer-first development and the blanket diagnostic pause; see [reading-first plan](DESIGN_EVIDENCE_PLAN.md). [Current state](../../PROJECT_STATE.md) · [Standing contract](../../docs/CONTRACT.md) · [Acceptance-v1](../../ci/protocols/acceptance-v1.json) · [Independent prescore](INDEPENDENT_PRESCORE_V1.json).
 
 ## Phase197 — development-first cross-source transfer
 
@@ -71,7 +71,7 @@ For aggregate target row observed wrong vector o and predicted p, e=sum(o), f=su
 
 Use [Phase156](../../phase156/PROTOCOL.md) metrics/trials/partition and exact comparators. Distinguish provenance, nonidentifiability, implementation faults, miscalibration, tail errors, contextual/learning failures and insufficient support. Freeze predictions before independent outcomes. No automatic admission, even if development succeeds.
 
-## Execution
+## Historical execution
 
 [Both ledgers](../../history/DATA.md) and [history router](../../history/INDEX.md) govern inputs. [Compute guide](../../docs/COMPUTE.md) governs execution. ChatGPT/GitHub only; free public CPU Actions, fresh exact requests, no automatic retries. Preserve original observer/inventory and negatives. Commit code, frozen protocol, tests, failures and results; replace current state. No generation until gates pass.
 

@@ -1,6 +1,6 @@
 # Canonical skeleton — observer research
 
-**Unqualified; synthesis HOLD.** [Root instructions](../../AGENTS.md) · [state](../../PROJECT_STATE.md) · [Phase197 active plan](STAGED_VERIFIER.md#phase197--development-first-cross-source-transfer) · [handoff](HANDOFF.md). Other protocols and request markers are historical unless explicitly selected.
+**Unqualified; formal synthesis HOLD; bounded exploratory diagnostics separately permitted.** [Root instructions](../../AGENTS.md) · [state](../../PROJECT_STATE.md) · [Phase198 active plan](DESIGN_EVIDENCE_PLAN.md) · [handoff](HANDOFF.md). Other protocols and request markers are historical unless explicitly selected.
 
 | Need | Selective route |
 |---|---|

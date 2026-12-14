@@ -1,0 +1,71 @@
+name: Retrospective design intervention audit
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/intervention-audit-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-intervention-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[intervention-audit]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 3
+          persist-credentials: true
+      - name: Verify exact fresh archive-only request
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/intervention-audit-request.json'
+          req=json.loads(pathlib.Path(rel).read_text())
+          assert set(req)=={'schema','mode','source_commit','protected','id'}
+          assert req['schema']==1 and req['mode']=='archive-only' and req['protected']=='never_read'
+          assert req['id']=='intervention-audit-20261214-01'
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==req['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          changed=set(git('diff','--name-only','60cc23ca373e9204446608305a2d3977fdd67402','HEAD').splitlines())
+          assert changed==set(["experiments/canonical-skeleton/DESIGN_EVIDENCE_PLAN.md","experiments/canonical-skeleton/INTERVENTION_AUDIT_PROTOCOL.md","experiments/canonical-skeleton/intervention_audit.py","experiments/canonical-skeleton/test_intervention_audit.py","AGENTS.md","README.md","PROJECT_STATE.md","experiments/canonical-skeleton/HANDOFF.md","docs/CONTRACT.md","experiments/canonical-skeleton/STAGED_VERIFIER.md","experiments/canonical-skeleton/README.md","history/INDEX.md","ci/research_state.json",".github/workflows/intervention-audit.yml","experiments/canonical-skeleton/intervention-audit-request.json"])
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/intervention-audit')/req['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Test, evaluate and archive
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton/"
+          python3 -m unittest test_intervention_audit -v
+          out="experiments/canonical-skeleton/results/intervention-audit/intervention-audit-20261214-01"
+          mkdir -p "$out"
+          python3 experiments/canonical-skeleton/intervention_audit.py "$out/report.json"
+          python3 - "$out/report.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='RETROSPECTIVE_INTERVENTION_DIAGNOSTIC_ONLY'
+          assert all(r[k] is False for k in ('new_outcomes_read','protected_outcomes_read','fit_performed','independent_qualified','formal_synthesis_authorized'))
+          assert len(r['pins'])==15
+          assert len(r['vbt']['script_effects'])==2 and len(r['vbt']['geometry'])==4
+          assert len(r['wse']['spacing_empirical_only'])==16 and len(r['sloan']['effects'])==23
+          assert all(len(v)==40 for v in r['rtnet'].values()) and len(r['rtnet'])==2
+          PY
+          sha256sum "$out/report.json"
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out/report.json"
+          git commit -m 'Archive retrospective intervention contrasts without admission'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
