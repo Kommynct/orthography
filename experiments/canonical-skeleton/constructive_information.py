@@ -271,7 +271,10 @@ def old_similarity(a,b):
     return float(max((old_visible.point_vectors(a,grid)@bv).max(),(old_visible.point_vectors(b,grid)@av).max()))
 
 def compare_masks(a,b):
-    aa,bb=engine.observer_skeleton_stages(a,CFG),engine.observer_skeleton_stages(b,CFG)
+    try:
+        aa,bb=engine.observer_skeleton_stages(a,CFG),engine.observer_skeleton_stages(b,CFG)
+    except (engine.InvalidGeometry, ValueError) as exc:
+        return {"unavailable":str(exc)}
     rows={}
     for n,one,two in zip(CFG["skeleton_observer_sizes_px"],aa,bb):
         rows[str(n)]={}
@@ -321,10 +324,30 @@ def main(out):
                 label=f"{k}/{advance}/{'directed' if directed else 'random'}"
                 s,r=intervention(initial,advance,directed,SEED+k)
                 r["final_shapes"]=[{"sweeps":g.sweeps,"edits":g.edits} for g in s]
-                r["final_visible_comparison"]=compare_masks(mask(s[0],112,97),mask(s[1],112,97))
+                exact=[mask(g,112,97) for g in s]
+                r["final_visible_comparison"]={f"{i}/{j}":compare_masks(exact[i],exact[j])
+                    for i in range(len(s)) for j in range(i+1,len(s))}
                 results["interventions"][label]=r
                 groups.append((label,s))
+                print("Completed matched intervention "+label,flush=True)
     chart(groups,out)
+    # Actual extracted skeleton images; missing stages remain explicitly blank.
+    tiles=Image.new("L",(220+3*3*70,34+len(groups)*78),255)
+    draw=ImageDraw.Draw(tiles)
+    draw.text((8,8),"Phase205 minimized skeletons: 14 / 18 / 24 px per shape",fill=0)
+    for row,(name,ss) in enumerate(groups):
+        y=34+row*78
+        draw.text((8,y+3),name,fill=0)
+        for i,shape in enumerate(ss):
+            try:
+                stages=engine.observer_skeleton_stages(mask(shape,112,97),CFG)
+            except (engine.InvalidGeometry,ValueError):
+                draw.text((220+i*210,y+8),"unavailable",fill=0)
+                continue
+            for j,(_,mini) in enumerate(stages):
+                tile=Image.fromarray(np.uint8(255-255*mini)).resize((64,64),Image.Resampling.NEAREST)
+                tiles.paste(tile,(220+i*210+j*70,y))
+    tiles.save(out/"minimized-controls.png")
     # Exact transformed controls use same continuous sample correspondence only to
     # construct known labels. Registration itself receives unordered point sets.
     curve=np.asarray(shapes["variable_radius"].sweeps[0][0])
@@ -357,7 +380,8 @@ def main(out):
         png=cairosvg.svg2png(bytestring=svg.encode(),output_width=112,output_height=112)
         return np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"),float)[:,:,3]/255
     results["rejected_controls"]={p:compare_masks(historical(p[0]),historical(p[1])) for p in ("tu","y5","q8")}
-    results["files"]={"controls.png":hashlib.sha256((out/"controls.png").read_bytes()).hexdigest()}
+    results["files"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in sorted(out.glob("*.png"))}
     (out/"summary.json").write_text(json.dumps(results,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":
