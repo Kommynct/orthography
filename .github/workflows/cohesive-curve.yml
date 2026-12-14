@@ -35,7 +35,7 @@ jobs:
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
           assert r['schema']==1 and r['mode']=='cohesive-curve-controls' and r['protected']=='never_read'
-          assert r['id']=='cohesive-curve-20261214-01'
+          assert r['id']=='cohesive-curve-20261214-02'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/cohesive-curve/cohesive-curve-20261214-01"
+          out="experiments/canonical-skeleton/results/cohesive-curve/cohesive-curve-20261214-02"
           mkdir -p "$out"
           rc=0
           "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor -v 2>&1 | tee "$out/tests.log" || rc=$?
