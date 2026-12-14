@@ -132,9 +132,10 @@ def edits(ch,bits,information,seen):
     return candidates[:PROPOSALS]
 
 def describe(g):
-    z=a.region(g,allow_disconnected=True)
-    path=v.path(z)
+    path=""
     try:
+        z=a.region(g,allow_disconnected=True)
+        path=v.path(z)
         d=a.describe(g,allow_disconnected=True,region_override=z)
     except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
         return None,{"path":path,"error":str(exc),"graph":g.serial()}
@@ -165,7 +166,7 @@ def gallery(records,out,round_index):
     im.save(out/f"local-edits-{round_index}.png")
 
 def local_options(charts,bits,gs,ds,rows,data,seen,out,round_index):
-    options=[];records=[]
+    options=[];records=[];skeletons=[]
     for i,(ch,bb,g,d) in enumerate(zip(charts,bits,gs,ds)):
         old={k for j,k in data["geometry_failures"] if i==j}
         options.append([{"bits":bb.copy(),"g":g,"d":d,"bad":old,"record":None}])
@@ -174,12 +175,16 @@ def local_options(charts,bits,gs,ds,rows,data,seen,out,round_index):
             # Cache rejected local edits for an unchanged current state only.
             # A new geometry state receives fresh pair evaluations.
             seen[i].add(tuple(int(z) for z in q))
-            trial=cc.graph(ch,q)
-            d0,rec=describe(trial)
+            try:
+                trial=cc.graph(ch,q)
+                d0,rec=describe(trial)
+            except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
+                d0=None;rec={"path":"","graph":None,"error":str(exc)}
             rec.update(identity=i,number=number,bits=q.tolist(),
                        flips=list(score[2]),proposal_novelty=float(-score[0]))
             rec["decision"]="extraction_failed" if d0 is None else "physical_reject"
             records.append(rec)
+            skeletons.append(None if d0 is None else d0["stages"])
             if d0 is None:continue
             bad=set(rec["geometry_failures"])
             if bad-old:continue
@@ -187,6 +192,17 @@ def local_options(charts,bits,gs,ds,rows,data,seen,out,round_index):
             options[i].append({"bits":q,"g":trial,"d":d0,"bad":bad,"record":rec})
             if len(options[i])>=OPTIONS:break
     gallery(records,out,round_index)
+    for j,size in enumerate(sr.SIZES):
+        for k,kind in enumerate(("raw","minimized")):
+            cols=8;nr=math.ceil(len(records)/cols)
+            im=Image.new("L",(cols*84,28+nr*88),255);draw=ImageDraw.Draw(im)
+            draw.text((8,6),f"Actual local {kind} {size}px",fill=0)
+            for z,(record,stage) in enumerate(zip(records,skeletons)):
+                x=z%cols*84;y=28+z//cols*88
+                if stage is not None:
+                    im.paste(Image.fromarray(np.uint8(255-255*stage[j][k])),(x+4,y))
+                draw.text((x+4,y+70),f'{record["identity"]}:{record["number"]}',fill=0)
+            im.save(out/f"local-{kind}-{size}-{round_index}.png")
     return options,records
 
 def pair_tables(options):
@@ -244,7 +260,7 @@ def select(options,table,rows,w,old_bad):
     cache={};rejected=0
     # Check each necessary continuous affine pair on the actual alternative
     # regions, in rank order. No chosen group skips a pair or direction.
-    for _,choice in feasible:
+    for priority,choice in feasible:
         ok=True
         for i,j in pairs:
             key=(i,j,choice[i],choice[j])
@@ -264,7 +280,7 @@ def select(options,table,rows,w,old_bad):
         if ok:
             return choice,{"tested_joint_transactions":tested,"structural_candidates":structural_candidates,
                            "affine_rejections":rejected,"affine_pair_evaluations":len(cache),
-                           "selected":list(choice),"selected_rank":list(_[1])},cache
+                           "selected":list(choice),"selected_rank":list(priority[1])},cache
         rejected+=1
     return None,{"tested_joint_transactions":tested,"structural_candidates":structural_candidates,
                  "affine_rejections":rejected,"affine_pair_evaluations":len(cache)},cache
