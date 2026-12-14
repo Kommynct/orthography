@@ -189,6 +189,7 @@ def witness_conflicts(ch,e):
             valid=np.ones(len(q.points),bool)
             if j==e:
                 along=abs(q.arc-s)
+                if q.ends[0]==q.ends[1]:along=np.minimum(along,q.length-along)
                 valid=along>=CLEAR*1.5
             else:
                 for k,u in enumerate(p.ends):
@@ -318,7 +319,7 @@ def solve(charts,blank,witnesses=(),seconds=120):
         i,j=w["target"],w["source"]
         M=np.asarray(w["matrix"]);offset=np.asarray(w["offset"])
         try:
-            P,Q=physical.witness_grid(np.vstack((charts[i].nodes,charts[j].nodes)),M,offset)
+            P,Q=physical.witness_grid(np.concatenate([p.points for k in (i,j) for p in charts[k].paths]),M,offset)
         except ValueError as exc:
             used.append({**w,"unavailable":str(exc)});continue
         r=1.65 if w["kind"]=="full_region" else .95
@@ -360,26 +361,46 @@ def graph(ch,bits):
     return a.Graph(np.asarray(nodes,float).reshape(-1,3),tuple(edges),
                    np.asarray(handles,float).reshape(-1,2,2))
 
-def branch_lengths(g):
-    # Degree-two numerical knots do not create new structural terminals.
+def structural_paths(g):
+    # Exact graph incidence, ordered cubic paths, and coherent physical
+    # length. Degree-two numerical knots do not create new terminals.
     adj=[[] for _ in g.nodes]
+    curves=list(a.curves(g))
     for e,(i,j) in enumerate(g.edges):
         adj[i].append((e,j));adj[j].append((e,i))
-    lengths=[arclength(c.bezier(65)@p)[-1] for p,r in a.curves(g)]
     seen=set();out=[]
-    def visit(e,j):
-        L=0.
+    def visit(i,e,j):
+        start=i;pieces=[]
         while e not in seen:
-            seen.add(e);L+=lengths[e]
+            seen.add(e)
+            p=curves[e][0]
+            if g.edges[e][0]!=i:p=p[::-1]
+            pieces.append(p)
             if len(adj[j])!=2:break
-            e,j=next((k,w) for k,w in adj[j] if k!=e)
-        return float(L)
+            i=j
+            e,j=next((k,w) for k,w in adj[i] if k!=e)
+        # For a closed cycle, traversal stops at its first already used edge.
+        last=pieces[-1][-1]
+        end=int(np.argmin(np.linalg.norm(g.nodes[:,:2]-last,axis=1)))
+        return path((start,end),pieces,"coherent")
     for i,row in enumerate(adj):
         if len(row)!=2:
             for e,j in row:
-                if e not in seen:out.append(visit(e,j))
+                if e not in seen:out.append(visit(i,e,j))
     for e,(i,j) in enumerate(g.edges):
-        if e not in seen:out.append(visit(e,j))
+        if e not in seen:out.append(visit(i,e,j))
+    return tuple(out)
+
+def branch_lengths(g):
+    return [p.length for p in structural_paths(g)]
+
+def exposure_rows(g):
+    ch=Chart(g.nodes[:,:2],structural_paths(g))
+    out=[]
+    for e,p in enumerate(ch.paths):
+        conflicts=witness_conflicts(ch,e)
+        out.append({"length":p.length,"exposed_samples":sum(not q for q in conflicts),
+                    "sample_count":len(conflicts)})
     return out
 
 def export(b,gs,edits,label):
@@ -407,6 +428,9 @@ def export(b,gs,edits,label):
         if k=="curve_regularity_or_overlap" and q["shortest_edge"]<1.5 and min(data["structural_branch_lengths"][i])>=1.5 and q["minimum_relative_speed"]>=.12 and q["max_sample_turn"]<=.60 and q["coverage"]>=.70:
             continue
         corrected.append([i,k])
+    data["coherent_path_exposure"]=[exposure_rows(g) for g in gs]
+    for i,records in enumerate(data["coherent_path_exposure"]):
+        if any(not r["exposed_samples"] for r in records):corrected.append([i,"coherent_path_exposure"])
     data["geometry_failures"]=corrected
     data["structurally_feasible"]=bool(data["structurally_feasible"] and not bad and not corrected)
     data["curvature"]=[ic.curvature(g) for g in gs]
@@ -490,11 +514,14 @@ def main(out):
         a.charts(states,out)
         (out/"partial.json").write_text(json.dumps(result,allow_nan=False)+"\n")
         try:
-            gs=tuple(a.fit_parameter_chart(g) for g in gs)
-            # Re-export exact subdivision before using its local chart.
-            dd,ss,nr,nw=export(b,gs,edits,"Bounded chart")
-            if nr is None:raise ValueError("bounded chart extraction")
-            trial,proposal=a.smooth_proposal(gs,ss,nr,LIMITS,.25)
+            bounded=tuple(a.fit_parameter_chart(g) for g in gs)
+            if any(q.serial()!=z.serial() for q,z in zip(gs,bounded)):
+                dd,ss,nr,nw=export(b,bounded,edits,"Exact subdivision")
+                states.append(("Exact subdivision",bounded,ss))
+                result["subdivision_audit"]=dd
+                if nr is None:raise ValueError("bounded chart extraction")
+            else:ss,nr=ds,rows
+            trial,proposal=a.smooth_proposal(bounded,ss,nr,LIMITS,.25)
         except (ValueError,RuntimeError) as exc:
             trial=None;proposal={"reason":"solver_error","detail":str(exc)}
         rec={"kind":"free_cubic_refinement","proposal":proposal}
