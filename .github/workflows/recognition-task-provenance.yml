@@ -61,6 +61,9 @@ jobs:
               assert '[mask-task]' in git('log','-1','--format=%B')
               changed=set(git('diff','--name-only','106ee57c8777fc4001c399044846be63f7350175','HEAD').splitlines())
               assert changed=={rel,'experiments/canonical-skeleton/developmental_mask_task.py','experiments/canonical-skeleton/test_developmental_mask_task.py','experiments/canonical-skeleton/DEVELOPMENTAL_MASK_SOURCE_PROTOCOL.md','.github/workflows/recognition-task-provenance.yml','PROJECT_STATE.md','experiments/canonical-skeleton/HANDOFF.md'}
+              assert req['id']=='recognition-task-provenance-20261214-repaired-mask-task'
+              repaired=set(git('diff','--name-only','63d4a4317ec413defb2cb1d392dec1ce8464197d','HEAD').splitlines())
+              assert repaired==changed
           assert not req['id'].endswith('-marzouki-design'), 'retired ambiguous selector'
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1

@@ -18,10 +18,17 @@ class MaskTaskTests(unittest.TestCase):
         p=copy.deepcopy(self.previous)
         p["protected_outcomes_read"]=True
         with self.assertRaises(ValueError): plan(self.prior,p,[])
-        with self.assertRaises(ValueError): plan(self.prior,self.previous,["Watanabe prior exposed"])
         p=copy.deepcopy(self.previous)
         p["inventory"]["files"]=[f for f in p["inventory"]["files"] if f["public_file_id"]!=TASKS[0]]
         with self.assertRaises(ValueError): plan(self.prior,p,[])
+
+    def test_exposure_casefold(self):
+        for term in ("Watanabe", "r4uyx", "fe6ch", "c7b62"):
+            for variant in (term.lower(), term.upper(), term.title()):
+                for ledgers in ([variant+" prior exposed", ""], ["", variant+" prior exposed"]):
+                    with self.subTest(term=term,variant=variant,ledgers=ledgers):
+                        with self.assertRaisesRegex(ValueError,"possible ledger match"):
+                            plan(self.prior,self.previous,ledgers)
 
     def test_static_only(self):
         xml=b"""<PsychoPy2experiment><Routines><Routine name="trial">

@@ -47,7 +47,7 @@ def plan(prior,previous,ledgers):
             and not previous["citation_ledger_matches"],"source citation")
     terms=[NODE,previous["registration_index"],previous["citation"]["title"],
            "10.17605/OSF.IO/RQEHK",*[x.split()[-1] for x in authors],*INDEXED,*TASKS]
-    require(not ledger_matches(terms,ledgers),"possible ledger match")
+    require(not ledger_matches(terms,[ledger.casefold() for ledger in ledgers]),"possible ledger match")
     found={}
     for f in inv["files"]:
         k=f["public_file_id"]
@@ -128,7 +128,7 @@ def main(output):
     ledgers=[(ROOT/p).read_bytes() for p in LEDGERS]
     for data,blob in zip(ledgers,LEDGER_BLOBS,strict=True):
         require(hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==blob,"ledger pin")
-    result=run(json.loads(prior),json.loads(previous),[v.decode().casefold() for v in ledgers])
+    result=run(json.loads(prior),json.loads(previous),[v.decode() for v in ledgers])
     result["ledger_sha256"]={p:sha(v) for p,v in zip(LEDGERS,ledgers,strict=True)}
     Path(output).write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
