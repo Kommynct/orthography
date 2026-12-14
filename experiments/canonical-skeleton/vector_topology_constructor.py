@@ -80,15 +80,20 @@ def exact_area(g,n):
 
 def export(g):
     """Adaptive line/cubic fit from explicit geometry, with exact polygon fallback."""
-    fitted,attempts=curves.safe_fit(g,.09,.004)
-    fine=curves.region(fitted,.001)
-    diff=float(g.symmetric_difference(fine).area)
     base=path(g)
-    candidate=curves.path_data(fitted)
-    # Preserve topology, area and native rendering; this is numerical parity,
-    # not a perceptual threshold. Polygon fallback is unrestricted vector geometry.
+    try:
+        fitted,attempts=curves.safe_fit(g,.09,.004)
+        fine=curves.region(fitted,.001)
+        diff=float(g.symmetric_difference(fine).area)
+        candidate=curves.path_data(fitted)
+    except (ValueError,S.errors.GEOSException) as exc:
+        fitted,attempts,fine,diff,candidate=[],[{"unavailable":str(exc)}],g,None,base
     rows={}
-    use=bool(fine.is_valid and curves.topology(g)==curves.topology(fine) and diff<=max(.05,.002*g.area))
+    reasons=[]
+    if diff is None or not fine.is_valid or curves.topology(g)!=curves.topology(fine):
+        reasons.append("fit_invalid_or_topology")
+    elif diff>max(.05,.002*g.area):
+        reasons.append("fit_geometry")
     for n in (12,18,24,48):
         a=raster(base,n)
         b=raster(candidate,n)
@@ -96,19 +101,24 @@ def export(g):
                       "fit_max_abs":float(np.max(abs(a-b))),
                       "polygon_vs_exact_area_mae":float(np.mean(abs(a-exact_area(g,n))))}
         if rows[str(n)]["fit_mean_abs"]>.002 or rows[str(n)]["fit_max_abs"]>.12:
-            use=False
+            reasons.append("fit_native_"+str(n))
+    # Conservative export parity: an accepted fit retains the exact same
+    # minimized masks that the constructor scored, not merely topology.
+    if not reasons:
+        oldst=engine.observer_skeleton_stages(raster(base,112),c.CFG)
+        try:
+            newst=engine.observer_skeleton_stages(raster(candidate,112),c.CFG)
+            if any(not np.array_equal(a[1],b[1]) for a,b in zip(oldst,newst)):
+                reasons.append("fit_minimized_changed")
+        except (engine.InvalidGeometry,ValueError):
+            reasons.append("fit_extraction")
+    use=not reasons
     data=candidate if use else base
     actual=fine if use else g
     for n in (12,18,24,48):
         rows[str(n)]["selected_vs_exact_area_mae"]=float(np.mean(abs(raster(data,n)-exact_area(actual,n))))
-    oldst=engine.observer_skeleton_stages(raster(base,112),c.CFG)
-    newst=engine.observer_skeleton_stages(raster(data,112),c.CFG)
-    # Keep exact polygon whenever any observer-size minimized topology changes.
-    if any(sk.topology(a[1])!=sk.topology(b[1]) for a,b in zip(oldst,newst)):
-        data=base
-        use=False
     return data,{"used_curve_fit":use,"fit_attempts":attempts,"fit_symmetric_difference":diff,
-                 "selected_topology":list(curves.topology(fine if use else g)),
+                 "fallback_reasons":reasons,"selected_topology":list(curves.topology(actual)),
                  "polygon_vertices":sum(len(r) for part in rings_of(g) for r in part),
                  "fitted_segments":sum(len(r) for part in fitted for r in part),
                  "native":rows}
