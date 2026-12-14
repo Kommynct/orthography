@@ -61,6 +61,7 @@ jobs:
             *-position) "$py" -m unittest test_familiar_position_audit -v; "$py" familiar_position_audit.py "$out/source.json" ;;
             *-directory) "$py" -m unittest test_wiens_directory_ranges -v; "$py" wiens_directory_ranges.py "$out/source.json" ;;
             *-members) "$py" -m unittest test_wiens_directory_ranges test_wiens_member_schema -v; "$py" wiens_member_schema.py "$out/source.json" ;;
+            *-arabicmask) "$py" -m unittest test_arabic_masking_schema -v; "$py" arabic_masking_schema.py "$out/source.json" ;;
             *-existing) "$py" -m unittest test_existing_indexed_provenance -v; "$py" existing_indexed_provenance.py "$out/source.json" ;;
             *-troveexpand) "$py" -m unittest test_trove_file_discovery test_trove_file_expansion -v; "$py" trove_file_expansion.py "$out/source.json" ;;
             *-trove) "$py" -m unittest test_trove_file_discovery -v; "$py" trove_file_discovery.py "$out/source.json" ;;
