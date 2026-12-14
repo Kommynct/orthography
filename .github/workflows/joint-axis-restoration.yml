@@ -1,0 +1,96 @@
+name: Phase213 joint axis restoration controls
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/joint-axis-restoration-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-joint-axis-restoration
+  cancel-in-progress: false
+jobs:
+  numerical-core:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[joint-axis-restoration]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify frozen structural regression request and pins
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/joint-axis-restoration-request.json'
+          r=json.loads(pathlib.Path(rel).read_text())
+          assert set(r)=={'schema','mode','source_commit','protected','id'}
+          assert r['schema']==1 and r['mode']=='joint-axis-restoration-controls' and r['protected']=='never_read'
+          assert r['id']=='joint-axis-restoration-20261214-01'
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==r['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-axis-restoration')/r['id']).exists()
+          pins=json.loads(pathlib.Path('experiments/canonical-skeleton/joint-axis-restoration-pins.json').read_text())
+          assert len(pins)==69
+          for path,sha in pins.items():
+              assert git('hash-object',path)==sha,path
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install pinned runtime
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/inverse-env"
+          "$RUNNER_TEMP/inverse-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
+          "$RUNNER_TEMP/inverse-env/bin/python" -m pip check
+          "$RUNNER_TEMP/inverse-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/inverse-fonts"
+      - name: Verify exact joint axis feasibility transactions
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton"
+          py="$RUNNER_TEMP/inverse-env/bin/python"
+          out="experiments/canonical-skeleton/results/joint-axis-restoration/joint-axis-restoration-20261214-01"
+          mkdir -p "$out"
+          rc=0
+          "$py" -m unittest test_structural_restoration test_joint_axis_restoration -v 2>&1 | tee "$out/tests.log" || rc=$?
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/joint_axis_restoration.py "$out" || rc=$?
+          fi
+          if test "$rc" = 0; then
+            "$py" - "$out/summary.json" <<'PY' || rc=$?
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='JOINT_AXIS_RESTORATION_CONTROLS_ONLY'
+          assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used'))
+          assert r['birth']['empty_identities']==4 and r['birth']['joint_birth_transactions']==1
+          assert len(r['initial_graphs'])==len(r['final_graphs'])==4
+          assert len(r['final']['channels'])==7 and r['final']['affine']['tested']==6
+          assert all(len(z['pairs'])==6 for z in r['final']['channels'].values())
+          assert len(r['trace'])==0 if r['initial_guard_violations'] else len(r['trace'])==9
+          assert r['accepted_transactions']==sum(t['result']['reason']=='accepted' for t in r['trace'])
+          PY
+          fi
+          if test "$rc" != 0; then
+            printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"source":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          find "$out" -type f -print0 | sort -z | xargs -0 sha256sum
+          test "$(du -sb "$out" | cut -f1)" -le 31457280
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Phase213 actual joint axis controls or failure'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$rc"

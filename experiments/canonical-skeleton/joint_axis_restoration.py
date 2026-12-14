@@ -298,7 +298,9 @@ def smooth_proposal(graphs,desc,rows,limits,radius):
     lo=[];hi=[]
     for g0 in graphs:
         for node in g0.nodes:
-            lo.extend((2.5,3.,.85));hi.extend((21.5,21.,1.50))
+            # Radius changes have no derivative under frozen axis transport.
+            # Freeze them here rather than allowing arbitrary LP null moves.
+            lo.extend((2.5,3.,float(node[2])));hi.extend((21.5,21.,float(node[2])))
         lo.extend([-7.]*g0.handles.size);hi.extend([7.]*g0.handles.size)
     lo,hi=np.asarray(lo),np.asarray(hi)
     bounds=list(zip(np.maximum(lo-base,-radius),np.minimum(hi-base,radius)))
