@@ -178,7 +178,7 @@ def wse(j):
     for a,b in (("nonword","word"),("single","word"),("single","nonword")):
         for m in WSE_MODELS:
             x,y=conditions[a][m],conditions[b][m]
-            effects.append(contrast(x["observed_wrong_probability"],y["observed_wrong_probability"],x["predicted_wrong_probability"],y["predicted_wrong_probability"],control=a,treatment=b,model=m,n_control=x["n"],n_treatment=y["n"]))
+            effects.append(contrast(x["observed_wrong_probability"],y["observed_wrong_probability"],x["predicted_wrong_probability"],y["predicted_wrong_probability"],condition_control=a,condition_treatment=b,model=m,n_control=x["n"],n_treatment=y["n"]))
     return {"spacing_empirical_only":spacing,"condition_effects":effects,"limitation":"No archived model predictions by spacing/side; context changes are not a pure geometry intervention."}
 
 

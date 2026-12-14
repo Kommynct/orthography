@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          fetch-depth: 3
+          fetch-depth: 5
           persist-credentials: true
       - name: Verify exact fresh archive-only request
         run: |
@@ -32,12 +32,14 @@ jobs:
           req=json.loads(pathlib.Path(rel).read_text())
           assert set(req)=={'schema','mode','source_commit','protected','id'}
           assert req['schema']==1 and req['mode']=='archive-only' and req['protected']=='never_read'
-          assert req['id']=='intervention-audit-20261214-01'
+          assert req['id']=='intervention-audit-20261214-02'
           def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==req['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           changed=set(git('diff','--name-only','60cc23ca373e9204446608305a2d3977fdd67402','HEAD').splitlines())
           assert changed==set(["experiments/canonical-skeleton/DESIGN_EVIDENCE_PLAN.md","experiments/canonical-skeleton/INTERVENTION_AUDIT_PROTOCOL.md","experiments/canonical-skeleton/intervention_audit.py","experiments/canonical-skeleton/test_intervention_audit.py","AGENTS.md","README.md","PROJECT_STATE.md","experiments/canonical-skeleton/HANDOFF.md","docs/CONTRACT.md","experiments/canonical-skeleton/STAGED_VERIFIER.md","experiments/canonical-skeleton/README.md","history/INDEX.md","ci/research_state.json",".github/workflows/intervention-audit.yml","experiments/canonical-skeleton/intervention-audit-request.json"])
+          repair=set(git('diff','--name-only','668cd1112db43c2b215a9adb510e4ef37eab4ee8','HEAD').splitlines())
+          assert repair=={rel,'experiments/canonical-skeleton/intervention_audit.py','experiments/canonical-skeleton/test_intervention_audit.py','experiments/canonical-skeleton/INTERVENTION_AUDIT_PROTOCOL.md','PROJECT_STATE.md','.github/workflows/intervention-audit.yml'}
           assert not (pathlib.Path('experiments/canonical-skeleton/results/intervention-audit')/req['id']).exists()
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -49,7 +51,7 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton/"
           python3 -m unittest test_intervention_audit -v
-          out="experiments/canonical-skeleton/results/intervention-audit/intervention-audit-20261214-01"
+          out="experiments/canonical-skeleton/results/intervention-audit/intervention-audit-20261214-02"
           mkdir -p "$out"
           python3 experiments/canonical-skeleton/intervention_audit.py "$out/report.json"
           python3 - "$out/report.json" <<'PY'

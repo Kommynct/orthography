@@ -1,6 +1,6 @@
 import unittest
 import math
-from intervention_audit import contrast,summarize,geometry,rate,pair_map
+from intervention_audit import contrast,summarize,geometry,rate,pair_map,wse,WSE_MODELS
 
 
 class InterventionTest(unittest.TestCase):
@@ -44,6 +44,25 @@ class InterventionTest(unittest.TestCase):
         bad[0][1][0]=3.
         with self.assertRaises(ValueError):
             geometry(obj)
+
+    def test_wse_condition_metadata(self):
+        rows=[]
+        for c in ("single","word","nonword"):
+            for spacing in ((None,) if c=="single" else (.2,.27,.33,.4)):
+                for side in ("left","right"):
+                    rows.append({"condition":c,"spacing":spacing,"side":side,"n":293,"wrong_letter":1 if c=="single" else 2,"reject":0})
+        rows[-1]["n"]+=4
+        model_rows={}
+        for c in ("single","word","nonword"):
+            subset=[r for r in rows if r["condition"]==c]
+            n=sum(r["n"] for r in subset)
+            wrong=sum(r["wrong_letter"] for r in subset)
+            model_rows[c]={m:{"n":n,"wrong_letter_count":wrong,"observed_wrong_probability":wrong/n,"predicted_wrong_probability":wrong/n} for m in WSE_MODELS}
+        out=wse({"status":"WSE_CONTEXTUAL_DEVELOPMENT_EXPOSED","protected_outcomes_read":False,"independent_qualified":False,"empirical":rows,"by_condition":model_rows})
+        self.assertEqual(len(out["condition_effects"]),15)
+        self.assertEqual(len(out["spacing_empirical_only"]),16)
+        self.assertEqual(out["condition_effects"][0]["condition_control"],"nonword")
+        self.assertEqual(out["condition_effects"][0]["condition_treatment"],"word")
 
     def test_pair_coverage(self):
         rows=[{"target":i,"rival":j,"offers":10,"observed_count":1,"expected_count":1.,"observed_risk":.1,"predicted_risk":.1} for i in range(8) for j in range(8) if i!=j]
