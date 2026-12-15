@@ -44,17 +44,33 @@ class Tests(unittest.TestCase):
             self.assertTrue(all(z["cache_hits"]>0 for z in fast.stats.values()))
             self.assertTrue(all(z["cache_bytes_conservative"]<=fast.budget for z in fast.stats.values()))
 
-    def test_actual_materialization_and_transport(self):
+    def test_actual_materialization_without_transport(self):
+        # Real births, including signed and translated geometry.
+        from shapely import affinity
+        import shapely as S
+        from shapely.geometry import box
         state=p.q.birth(p.q.joint_empty()[0],226001)
-        task=(state,0,1,"performance_birth")
-        old=n.w.materialize(*task)
-        with n.geometry_optimizations():
-            new=n.w.materialize(*task)
-        self.assertLessEqual(n.compare_materialized(old,new),1e-9)
-        packed=n.worker_materialize((n.pack_state(state),0,1,"performance_birth"))
-        packed["s"]=state
-        for d in n.descriptions(packed):d["region"]=p.unpack(d["region"])
-        self.assertLessEqual(n.compare_materialized(old,packed),1e-9)
+        translated=affinity.translate(S.set_precision(box(7,8,9,10),.001),
+                                      xoff=.00037,yoff=.00021)
+        signed=p.q.f.State(state.graph,translated,state.cut,state.precision)
+        tasks=[(s,0,j+1,"performance_birth") for j,s in enumerate((state,signed))]
+        original=[n.w.materialize(*task) for task in tasks]
+        for threads in (0,2):
+            new=n.optimized_materialize(tasks,threads=threads)
+            self.assertLessEqual(max(n.compare_materialized(x,y) for x,y in zip(original,new)),1e-9)
+            self.assertTrue(all(z["s"] is task[0] for z,task in zip(new,tasks)))
+
+    def test_numeric_worker_parity(self):
+        def sample(pts):
+            return {"phases":[{"points":{k:np.asarray(pts,float) for k in p.q.VISIBLE}}]}
+        a=sample([[2,2],[3,3],[4,4],[5,5]])
+        b=sample([[2,2],[2,3],[3,4],[4,4]])
+        with scale.inventory_size(2):
+            options=[[a],[b]]
+            old=p.r.phase_tables(options,((0.,0.),))
+            with n.ParallelChannelMeasurements(count=2,cache=False) as parallel:
+                new=parallel.measure(options,((0.,0.),))
+            self.assertTrue(p.compare_rows(old,new,options)["flags_identical"])
 
 if __name__=="__main__":
     unittest.main()
