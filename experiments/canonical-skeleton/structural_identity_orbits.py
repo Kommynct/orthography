@@ -43,12 +43,13 @@ def graph(points,edges):
     e=tuple(sorted(tuple(sorted(map(int,z))) for z in edges))
     if len(set(e))!=len(e) or any(len(z)!=2 or not 0<=z[0]<z[1]<len(p) for z in e):
         raise ValueError("invalid segment incidence")
+    coords=integers(p)
     for i,j in e:
-        if any(k not in (i,j) and inside_segment(v,p[i],p[j]) for k,v in enumerate(p)):
+        if any(k not in (i,j) and inside_segment(v,coords[i],coords[j]) for k,v in enumerate(coords)):
             raise ValueError("unnoded vertex or overlapping segment")
     for (i,j),(u,v) in combinations(e,2):
         if len({i,j,u,v})!=4:continue
-        a,b,c,d=p[i],p[j],p[u],p[v]
+        a,b,c,d=coords[i],coords[j],coords[u],coords[v]
         if turn(a,b,c)*turn(a,b,d)<0 and turn(c,d,a)*turn(c,d,b)<0:
             raise ValueError("unnoded crossing")
     return Graph(p,e)
