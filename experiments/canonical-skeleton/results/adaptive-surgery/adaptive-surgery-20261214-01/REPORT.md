@@ -1,0 +1,9 @@
+# Phase221 — adaptive surgery rejected; representation capability audit required
+
+[Run 49431986459](https://github.com/Kommynct/orthography/actions/runs/49431986459) · [summary](summary.json) · [filled](controls.png) · [axes](generated-axes.png) · [raw](raw-controls.png) · [minimized](minimized-controls.png) · [local edits](local-edits-1.png).
+
+52/52 regressions passed. Fresh joint birth yielded 15/42 skeleton violations, worst .991731, zero corrected physical failures, one legacy subdivision flag. Baseline contains a T-like branch, a compact folded stroke, and two simple curved strokes; latter are strongly transform-similar. Joint adaptive surgery evaluated 23 nontrivial combinations, no exact structural candidate. Free cubic trial reduced flags to 12/42 and worst .991346 but introduced a previously passing-row violation; rejected. Zero exact accepted transactions. Actual curves remain available; the constructor is not competent.
+
+User asks whether the constructor can create all Latin shapes and then automatically choose the best. Static code audit proves the current connected-flow birth, connected-only deletion, attached extension/bridge and connected-body guard exclude disconnected reference shapes (e.g. dotted i/j). Independent signed regions are zero throughout Phase221. These restrictions contradict the original preference, not absolute requirement, for cohesion. Multiple counters and genuinely free topology are not established by a few capability fixtures.
+
+Next: [Latin shape-access protocol](../../../LATIN_SHAPE_ACCESS_PROTOCOL.md). Separate geometric representability, reachability from empty state, autonomous search, and final selection. Latin controls are exclusively target-conditioned test fixtures, never seeds or proposed identities. Establish full geometric access before further optimizing distinction. No relaxed formal gate or new alphabet.
