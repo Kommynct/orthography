@@ -1,0 +1,3829 @@
+{
+  "positive": [
+    {
+      "shape": "point",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          0,
+          0
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "3/7",
+            "-5/3"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-3/7",
+            "5/3"
+          ]
+        }
+      },
+      "grid": null,
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ]
+        ],
+        "edges": []
+      }
+    },
+    {
+      "shape": "point",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          0,
+          0
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-7",
+            "9"
+          ]
+        }
+      },
+      "grid": null,
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ]
+        ],
+        "edges": []
+      }
+    },
+    {
+      "shape": "point",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          0,
+          0
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": null,
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "edges": []
+      }
+    },
+    {
+      "shape": "point",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          0,
+          0
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-17",
+            "13"
+          ]
+        }
+      },
+      "grid": null,
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ]
+        ],
+        "edges": []
+      }
+    },
+    {
+      "shape": "line",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "6/5",
+              "-8/5"
+            ],
+            [
+              "8/5",
+              "6/5"
+            ]
+          ],
+          "offset": [
+            "-153/35",
+            "-121/15"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "3/10",
+              "2/5"
+            ],
+            [
+              "-2/5",
+              "3/10"
+            ]
+          ],
+          "offset": [
+            "953/210",
+            "47/70"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.716860830783844,
+        "target_to_source": 0.9953747987747192,
+        "worst": 0.9953747987747192,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-153/35",
+            "-121/15"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "line",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-7",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 1.0,
+        "target_to_source": 1.0,
+        "worst": 1.0,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "11",
+            "-9"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "line",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 1.0,
+        "target_to_source": 1.0,
+        "worst": 1.0,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/250",
+            "0"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "line",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "3"
+            ],
+            [
+              "-3",
+              "2"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "2/13",
+              "-3/13"
+            ],
+            [
+              "3/13",
+              "2/13"
+            ]
+          ],
+          "offset": [
+            "-73/13",
+            "-25/13"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9053812026977539,
+        "target_to_source": 1.0,
+        "worst": 1.0,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "25",
+            "-25"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "collinear_gaps",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "6/5",
+              "-8/5"
+            ],
+            [
+              "8/5",
+              "6/5"
+            ]
+          ],
+          "offset": [
+            "-39/7",
+            "-29/3"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "3/10",
+              "2/5"
+            ],
+            [
+              "-2/5",
+              "3/10"
+            ]
+          ],
+          "offset": [
+            "1163/210",
+            "47/70"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.8535907864570618,
+        "target_to_source": 0.9975998997688293,
+        "worst": 0.9975998997688293,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-69/35",
+            "-73/15"
+          ],
+          [
+            "-111/35",
+            "-97/15"
+          ],
+          [
+            "-39/7",
+            "-29/3"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "collinear_gaps",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-7",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9999998807907104,
+        "target_to_source": 0.9999998807907104,
+        "worst": 0.9999998807907104,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "9",
+            "-9"
+          ],
+          [
+            "10",
+            "-9"
+          ],
+          [
+            "12",
+            "-9"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "collinear_gaps",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9999998807907104,
+        "target_to_source": 0.9999998807907104,
+        "worst": 0.9999998807907104,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/500",
+            "0"
+          ],
+          [
+            "3/1000",
+            "0"
+          ],
+          [
+            "1/200",
+            "0"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "collinear_gaps",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          1,
+          1
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "3"
+            ],
+            [
+              "-3",
+              "2"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "2/13",
+              "-3/13"
+            ],
+            [
+              "3/13",
+              "2/13"
+            ]
+          ],
+          "offset": [
+            "-73/13",
+            "-25/13"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9513212442398071,
+        "target_to_source": 0.9999998807907104,
+        "worst": 0.9999998807907104,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "21",
+            "-19"
+          ],
+          [
+            "23",
+            "-22"
+          ],
+          [
+            "27",
+            "-28"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "open_bend",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "9/10",
+              "13/10"
+            ],
+            [
+              "-1/20",
+              "43/20"
+            ]
+          ],
+          "offset": [
+            "-279/35",
+            "-118/15"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "43/40",
+              "-13/20"
+            ],
+            [
+              "1/40",
+              "9/20"
+            ]
+          ],
+          "offset": [
+            "2903/840",
+            "1047/280"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.8900070190429688,
+        "target_to_source": 0.600723147392273,
+        "worst": 0.8900070190429688,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-153/35",
+            "-121/15"
+          ],
+          [
+            "-279/35",
+            "-118/15"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "open_bend",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "-3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-34",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.7114177942276001,
+        "target_to_source": 0.3921290934085846,
+        "worst": 0.7114177942276001,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "11",
+            "-9"
+          ],
+          [
+            "21",
+            "-6"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "open_bend",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.5280039310455322,
+        "target_to_source": 0.48220983147621155,
+        "worst": 0.5280039310455322,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/250",
+            "0"
+          ],
+          [
+            "1/200",
+            "3000"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "open_bend",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "-3",
+              "1"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1/17",
+              "-5/17"
+            ],
+            [
+              "3/17",
+              "2/17"
+            ]
+          ],
+          "offset": [
+            "-82/17",
+            "-25/17"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.8252291679382324,
+        "target_to_source": 0.9310852289199829,
+        "worst": 0.9310852289199829,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "25",
+            "-25"
+          ],
+          [
+            "42",
+            "-25"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "four_landmark_path",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "-6/5",
+              "-4/5"
+            ],
+            [
+              "-8/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "3/7",
+            "-5/3"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "-3/10",
+              "-2/5"
+            ],
+            [
+              "-4/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "-113/210",
+            "47/35"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9268810749053955,
+        "target_to_source": 0.7277966737747192,
+        "worst": 0.9268810749053955,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-97/35",
+            "-64/15"
+          ],
+          [
+            "-223/35",
+            "-61/15"
+          ],
+          [
+            "-363/35",
+            "-166/15"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "four_landmark_path",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "-3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-34",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.510250985622406,
+        "target_to_source": 0.34549078345298767,
+        "worst": 0.510250985622406,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "12",
+            "-8"
+          ],
+          [
+            "22",
+            "-5"
+          ],
+          [
+            "23",
+            "-6"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "four_landmark_path",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.46735814213752747,
+        "target_to_source": 0.32882583141326904,
+        "worst": 0.46735814213752747,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/500",
+            "1000"
+          ],
+          [
+            "3/1000",
+            "4000"
+          ],
+          [
+            "7/1000",
+            "3000"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "four_landmark_path",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "-3",
+              "1"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1/17",
+              "-5/17"
+            ],
+            [
+              "3/17",
+              "2/17"
+            ]
+          ],
+          "offset": [
+            "-82/17",
+            "-25/17"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.7806366682052612,
+        "target_to_source": 0.9501940011978149,
+        "worst": 0.9501940011978149,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "26",
+            "-18"
+          ],
+          [
+            "43",
+            "-18"
+          ],
+          [
+            "46",
+            "-31"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "branch",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "-6/5",
+              "-4/5"
+            ],
+            [
+              "-8/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "3/7",
+            "-5/3"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "-3/10",
+              "-2/5"
+            ],
+            [
+              "-4/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "-113/210",
+            "47/35"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.8758323192596436,
+        "target_to_source": 0.7621317505836487,
+        "worst": 0.8758323192596436,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-111/35",
+            "-97/15"
+          ],
+          [
+            "-251/35",
+            "-127/15"
+          ],
+          [
+            "-293/35",
+            "-76/15"
+          ],
+          [
+            "-181/35",
+            "-37/15"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "branch",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "-3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-34",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.4318714737892151,
+        "target_to_source": 0.33596694469451904,
+        "worst": 0.4318714737892151,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "10",
+            "-9"
+          ],
+          [
+            "18",
+            "-7"
+          ],
+          [
+            "26",
+            "-4"
+          ],
+          [
+            "21",
+            "-5"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "branch",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.5372769832611084,
+        "target_to_source": 0.27517592906951904,
+        "worst": 0.5372769832611084,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "3/1000",
+            "0"
+          ],
+          [
+            "1/200",
+            "2000"
+          ],
+          [
+            "1/250",
+            "5000"
+          ],
+          [
+            "1/500",
+            "4000"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "branch",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "-3",
+              "1"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1/17",
+              "-5/17"
+            ],
+            [
+              "3/17",
+              "2/17"
+            ]
+          ],
+          "offset": [
+            "-82/17",
+            "-25/17"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.682289719581604,
+        "target_to_source": 0.9055168032646179,
+        "worst": 0.9055168032646179,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "23",
+            "-22"
+          ],
+          [
+            "37",
+            "-26"
+          ],
+          [
+            "50",
+            "-20"
+          ],
+          [
+            "41",
+            "-15"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "loop",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "-6/5",
+              "-4/5"
+            ],
+            [
+              "-8/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "3/7",
+            "-5/3"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "-3/10",
+              "-2/5"
+            ],
+            [
+              "-4/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "-113/210",
+            "47/35"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.8072903752326965,
+        "target_to_source": 0.5816360712051392,
+        "worst": 0.8072903752326965,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-153/35",
+            "-121/15"
+          ],
+          [
+            "-321/35",
+            "-142/15"
+          ],
+          [
+            "-307/35",
+            "-34/15"
+          ],
+          [
+            "-139/35",
+            "-13/15"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "loop",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "-3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-34",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.5133189558982849,
+        "target_to_source": 0.2777233123779297,
+        "worst": 0.5133189558982849,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "11",
+            "-9"
+          ],
+          [
+            "22",
+            "-6"
+          ],
+          [
+            "31",
+            "-2"
+          ],
+          [
+            "20",
+            "-5"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "loop",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.5375661849975586,
+        "target_to_source": 0.2831953763961792,
+        "worst": 0.5375661849975586,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/250",
+            "0"
+          ],
+          [
+            "3/500",
+            "3000"
+          ],
+          [
+            "3/1000",
+            "7000"
+          ],
+          [
+            "1/1000",
+            "4000"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "loop",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "-3",
+              "1"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1/17",
+              "-5/17"
+            ],
+            [
+              "3/17",
+              "2/17"
+            ]
+          ],
+          "offset": [
+            "-82/17",
+            "-25/17"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.7291008830070496,
+        "target_to_source": 0.8739599585533142,
+        "worst": 0.8739599585533142,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "25",
+            "-25"
+          ],
+          [
+            "44",
+            "-28"
+          ],
+          [
+            "58",
+            "-15"
+          ],
+          [
+            "39",
+            "-12"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "sampled_cubic",
+      "transform": "reflection_rotation_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "-6/5",
+              "-4/5"
+            ],
+            [
+              "-8/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "3/7",
+            "-5/3"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "-3/10",
+              "-2/5"
+            ],
+            [
+              "-4/5",
+              "3/5"
+            ]
+          ],
+          "offset": [
+            "-113/210",
+            "47/35"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9418390989303589,
+        "target_to_source": 0.954208254814148,
+        "worst": 0.954208254814148,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "3/7",
+            "-5/3"
+          ],
+          [
+            "-9837/14336",
+            "-22079/12288"
+          ],
+          [
+            "-2949/1792",
+            "-3223/1536"
+          ],
+          [
+            "-177243/71680",
+            "-156697/61440"
+          ],
+          [
+            "-3573/1120",
+            "-3007/960"
+          ],
+          [
+            "-54777/14336",
+            "-46979/12288"
+          ],
+          [
+            "-7863/1792",
+            "-7069/1536"
+          ],
+          [
+            "-70443/14336",
+            "-66953/12288"
+          ],
+          [
+            "-759/140",
+            "-761/120"
+          ],
+          [
+            "-425337/71680",
+            "-446083/61440"
+          ],
+          [
+            "-11601/1792",
+            "-12571/1536"
+          ],
+          [
+            "-101271/14336",
+            "-111725/12288"
+          ],
+          [
+            "-1731/224",
+            "-1913/192"
+          ],
+          [
+            "-608373/71680",
+            "-662167/61440"
+          ],
+          [
+            "-83919/8960",
+            "-88421/7680"
+          ],
+          [
+            "-148899/14336",
+            "-149297/12288"
+          ],
+          [
+            "-81/7",
+            "-38/3"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "sampled_cubic",
+      "transform": "shear",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "7",
+            "-9"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1",
+              "-3"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "offset": [
+            "-34",
+            "9"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.7457019090652466,
+        "target_to_source": 0.7402873039245605,
+        "worst": 0.7457019090652466,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "7",
+            "-9"
+          ],
+          [
+            "20127/2048",
+            "-33531/4096"
+          ],
+          [
+            "3071/256",
+            "-3891/512"
+          ],
+          [
+            "27845/2048",
+            "-29529/4096"
+          ],
+          [
+            "471/32",
+            "-447/64"
+          ],
+          [
+            "31651/2048",
+            "-28239/4096"
+          ],
+          [
+            "4069/256",
+            "-3537/512"
+          ],
+          [
+            "33033/2048",
+            "-28653/4096"
+          ],
+          [
+            "65/4",
+            "-57/8"
+          ],
+          [
+            "33479/2048",
+            "-29763/4096"
+          ],
+          [
+            "4227/256",
+            "-3783/512"
+          ],
+          [
+            "34477/2048",
+            "-30561/4096"
+          ],
+          [
+            "557/32",
+            "-477/64"
+          ],
+          [
+            "37515/2048",
+            "-30039/4096"
+          ],
+          [
+            "5033/256",
+            "-3621/512"
+          ],
+          [
+            "44081/2048",
+            "-27189/4096"
+          ],
+          [
+            "24",
+            "-6"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "sampled_cubic",
+      "transform": "extreme_scale",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "1/1000",
+              "0"
+            ],
+            [
+              "0",
+              "1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1000",
+              "0"
+            ],
+            [
+              "0",
+              "1/1000"
+            ]
+          ],
+          "offset": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.7021741271018982,
+        "target_to_source": 0.6608914136886597,
+        "worst": 0.7021741271018982,
+        "flag": false
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1583/4096000",
+            "416625/512"
+          ],
+          [
+            "407/512000",
+            "89625/64"
+          ],
+          [
+            "5013/4096000",
+            "916875/512"
+          ],
+          [
+            "107/64000",
+            "16125/8"
+          ],
+          [
+            "1751/819200",
+            "1078125/512"
+          ],
+          [
+            "1341/512000",
+            "133875/64"
+          ],
+          [
+            "12761/4096000",
+            "1026375/512"
+          ],
+          [
+            "29/8000",
+            "1875"
+          ],
+          [
+            "16983/4096000",
+            "887625/512"
+          ],
+          [
+            "479/102400",
+            "103125/64"
+          ],
+          [
+            "21373/4096000",
+            "787875/512"
+          ],
+          [
+            "369/64000",
+            "12375/8"
+          ],
+          [
+            "25883/4096000",
+            "853125/512"
+          ],
+          [
+            "3521/512000",
+            "123375/64"
+          ],
+          [
+            "6093/819200",
+            "1209375/512"
+          ],
+          [
+            "1/125",
+            "3000"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "sampled_cubic",
+      "transform": "combined",
+      "witness": {
+        "equivalent": true,
+        "rank": [
+          2,
+          2
+        ],
+        "source_to_target": {
+          "matrix": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "-3",
+              "1"
+            ]
+          ],
+          "offset": [
+            "17",
+            "-13"
+          ]
+        },
+        "target_to_source": {
+          "matrix": [
+            [
+              "1/17",
+              "-5/17"
+            ],
+            [
+              "3/17",
+              "2/17"
+            ]
+          ],
+          "offset": [
+            "-82/17",
+            "-25/17"
+          ]
+        }
+      },
+      "grid": {
+        "source_to_target": 0.9514893293380737,
+        "target_to_source": 0.9903679490089417,
+        "worst": 0.9903679490089417,
+        "flag": true
+      },
+      "target": {
+        "points": [
+          [
+            "17",
+            "-13"
+          ],
+          [
+            "89463/4096",
+            "-6833/512"
+          ],
+          [
+            "13103/512",
+            "-895/64"
+          ],
+          [
+            "116333/4096",
+            "-7619/512"
+          ],
+          [
+            "1947/64",
+            "-16"
+          ],
+          [
+            "130267/4096",
+            "-8861/512"
+          ],
+          [
+            "16741/512",
+            "-1201/64"
+          ],
+          [
+            "136209/4096",
+            "-10415/512"
+          ],
+          [
+            "269/8",
+            "-22"
+          ],
+          [
+            "139103/4096",
+            "-12137/512"
+          ],
+          [
+            "17619/512",
+            "-1627/64"
+          ],
+          [
+            "143893/4096",
+            "-13883/512"
+          ],
+          [
+            "2321/64",
+            "-115/4"
+          ],
+          [
+            "155523/4096",
+            "-15509/512"
+          ],
+          [
+            "20681/512",
+            "-2029/64"
+          ],
+          [
+            "178937/4096",
+            "-16871/512"
+          ],
+          [
+            "48",
+            "-34"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      }
+    }
+  ],
+  "negative": [
+    {
+      "shape": "collinear_gap_change",
+      "witness": {
+        "equivalent": false,
+        "rank": [
+          1,
+          1
+        ]
+      },
+      "grid": {
+        "source_to_target": 0.8289502263069153,
+        "target_to_source": 0.8289502263069153,
+        "worst": 0.8289502263069153,
+        "flag": true
+      },
+      "source": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "3",
+            "0"
+          ],
+          [
+            "5",
+            "0"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "6",
+            "0"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "nonaffine_same_topology",
+      "witness": {
+        "equivalent": false,
+        "rank": [
+          2,
+          2
+        ]
+      },
+      "grid": {
+        "source_to_target": 0.9554232358932495,
+        "target_to_source": 0.9563913941383362,
+        "worst": 0.9563913941383362,
+        "flag": true
+      },
+      "source": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "7",
+            "3"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "removed_edge",
+      "witness": {
+        "equivalent": false,
+        "rank": [
+          2,
+          2
+        ]
+      },
+      "grid": {
+        "source_to_target": 0.9999998807907104,
+        "target_to_source": 0.9999998807907104,
+        "worst": 0.9999998807907104,
+        "flag": true
+      },
+      "source": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "6",
+            "3"
+          ],
+          [
+            "3",
+            "7"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "6",
+            "3"
+          ],
+          [
+            "3",
+            "7"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "shape": "cubic_control_change_sampled",
+      "witness": {
+        "equivalent": false,
+        "rank": [
+          2,
+          2
+        ]
+      },
+      "grid": {
+        "source_to_target": 0.9746159315109253,
+        "target_to_source": 0.9784003496170044,
+        "worst": 0.9784003496170044,
+        "flag": true
+      },
+      "source": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1583/4096",
+            "3333/4096"
+          ],
+          [
+            "407/512",
+            "717/512"
+          ],
+          [
+            "5013/4096",
+            "7335/4096"
+          ],
+          [
+            "107/64",
+            "129/64"
+          ],
+          [
+            "8755/4096",
+            "8625/4096"
+          ],
+          [
+            "1341/512",
+            "1071/512"
+          ],
+          [
+            "12761/4096",
+            "8211/4096"
+          ],
+          [
+            "29/8",
+            "15/8"
+          ],
+          [
+            "16983/4096",
+            "7101/4096"
+          ],
+          [
+            "2395/512",
+            "825/512"
+          ],
+          [
+            "21373/4096",
+            "6303/4096"
+          ],
+          [
+            "369/64",
+            "99/64"
+          ],
+          [
+            "25883/4096",
+            "6825/4096"
+          ],
+          [
+            "3521/512",
+            "987/512"
+          ],
+          [
+            "30465/4096",
+            "9675/4096"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      },
+      "target": {
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1583/4096",
+            "501/512"
+          ],
+          [
+            "407/512",
+            "27/16"
+          ],
+          [
+            "5013/4096",
+            "1107/512"
+          ],
+          [
+            "107/64",
+            "39/16"
+          ],
+          [
+            "8755/4096",
+            "1305/512"
+          ],
+          [
+            "1341/512",
+            "81/32"
+          ],
+          [
+            "12761/4096",
+            "1239/512"
+          ],
+          [
+            "29/8",
+            "9/4"
+          ],
+          [
+            "16983/4096",
+            "1053/512"
+          ],
+          [
+            "2395/512",
+            "15/8"
+          ],
+          [
+            "21373/4096",
+            "891/512"
+          ],
+          [
+            "369/64",
+            "27/16"
+          ],
+          [
+            "25883/4096",
+            "897/512"
+          ],
+          [
+            "3521/512",
+            "63/32"
+          ],
+          [
+            "30465/4096",
+            "1215/512"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      }
+    }
+  ],
+  "original_graphs": {
+    "point": {
+      "points": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "edges": []
+    },
+    "line": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "0"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "collinear_gaps": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "0"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "5",
+          "0"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "open_bend": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "0"
+        ],
+        [
+          "5",
+          "3"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "four_landmark_path": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "1"
+        ],
+        [
+          "3",
+          "4"
+        ],
+        [
+          "7",
+          "3"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "branch": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "5",
+          "2"
+        ],
+        [
+          "4",
+          "5"
+        ],
+        [
+          "2",
+          "4"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "loop": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "0"
+        ],
+        [
+          "6",
+          "3"
+        ],
+        [
+          "3",
+          "7"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "sampled_cubic": {
+      "points": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1583/4096",
+          "3333/4096"
+        ],
+        [
+          "407/512",
+          "717/512"
+        ],
+        [
+          "5013/4096",
+          "7335/4096"
+        ],
+        [
+          "107/64",
+          "129/64"
+        ],
+        [
+          "8755/4096",
+          "8625/4096"
+        ],
+        [
+          "1341/512",
+          "1071/512"
+        ],
+        [
+          "12761/4096",
+          "8211/4096"
+        ],
+        [
+          "29/8",
+          "15/8"
+        ],
+        [
+          "16983/4096",
+          "7101/4096"
+        ],
+        [
+          "2395/512",
+          "825/512"
+        ],
+        [
+          "21373/4096",
+          "6303/4096"
+        ],
+        [
+          "369/64",
+          "99/64"
+        ],
+        [
+          "25883/4096",
+          "6825/4096"
+        ],
+        [
+          "3521/512",
+          "987/512"
+        ],
+        [
+          "30465/4096",
+          "9675/4096"
+        ],
+        [
+          "8",
+          "3"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ]
+    }
+  },
+  "grid_missed_exact_copies": 9,
+  "model": "exact noded rational PL support; sampled cubic equivalence only for the given sampling"
+}

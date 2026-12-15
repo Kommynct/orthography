@@ -1,0 +1,926 @@
+{
+  "name": "latin_targets",
+  "requested": 36,
+  "measured": 36,
+  "labels": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "local_eligible": [],
+  "failed": [],
+  "max_region_replay_error": 0.0,
+  "unique_PL_masks": 1873,
+  "pairs_measured": 630,
+  "exact_PL_pairs": 8,
+  "exact_PL_pairs_missed_by_nine_phase_visible": 0,
+  "nominal_conflict_nontransitive_example": [
+    "a",
+    "b",
+    "c"
+  ],
+  "unique_descriptions": {
+    "14/raw": {
+      "descriptions": 324,
+      "unique": 322
+    },
+    "14/minimized": {
+      "descriptions": 324,
+      "unique": 312
+    },
+    "18/raw": {
+      "descriptions": 324,
+      "unique": 320
+    },
+    "18/minimized": {
+      "descriptions": 324,
+      "unique": 318
+    },
+    "24/raw": {
+      "descriptions": 324,
+      "unique": 322
+    },
+    "24/minimized": {
+      "descriptions": 324,
+      "unique": 318
+    }
+  },
+  "capacities": {
+    "all-nominal_visible": {
+      "size": 4,
+      "indices": [
+        14,
+        20,
+        24,
+        28
+      ],
+      "exhaustive": true,
+      "upper_bound": 4,
+      "nodes": 9,
+      "eligible": 36,
+      "node_cap": 2000000,
+      "labels": [
+        "o",
+        "u",
+        "y",
+        "2"
+      ],
+      "verified_region_witness_size": 4,
+      "region_verified_labels": [
+        "o",
+        "u",
+        "y",
+        "2"
+      ],
+      "audit": {
+        "labels": [
+          "o",
+          "u",
+          "y",
+          "2"
+        ],
+        "affine": {
+          "pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "residual": 0.32958007554966895,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.3295800755496701,
+                  "whitened_residual": 0.3295800755496693,
+                  "coarse_residual": 0.3298564184651716,
+                  "matrix": [
+                    [
+                      -1.06088936126184,
+                      0.045990575436497205
+                    ],
+                    [
+                      0.016029959216660245,
+                      0.9893356720403352
+                    ]
+                  ],
+                  "offset": [
+                    24.32142521498873,
+                    0.5249976331193071
+                  ],
+                  "reflection": true,
+                  "singular_values": [
+                    1.0643679445771441,
+                    0.9867949533657691
+                  ],
+                  "axis_ratio": 1.0786110538433424,
+                  "boundary_hausdorff": 2.8906356537855498,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    1
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.32958007554966895,
+                  "whitened_residual": 0.32958007554966967,
+                  "coarse_residual": 0.3298564184651716,
+                  "matrix": [
+                    [
+                      -0.941943735669529,
+                      0.04378750493900925
+                    ],
+                    [
+                      0.015262087404651622,
+                      1.010069803466814
+                    ]
+                  ],
+                  "offset": [
+                    22.886425713039948,
+                    -0.9014798727511959
+                  ],
+                  "reflection": true,
+                  "singular_values": [
+                    1.0133817528497973,
+                    0.9395247250255627
+                  ],
+                  "axis_ratio": 1.0786110528621,
+                  "boundary_hausdorff": 2.7221719377118005,
+                  "topology_target": [
+                    1,
+                    1
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "residual": 0.6776712709258778,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.6776712709258779,
+                  "whitened_residual": 0.6776712709258778,
+                  "coarse_residual": 0.6777260504187909,
+                  "matrix": [
+                    [
+                      -0.5356085986399278,
+                      0.2823620254934883
+                    ],
+                    [
+                      -0.34649266434532205,
+                      -0.910788835572533
+                    ]
+                  ],
+                  "offset": [
+                    14.727115002739275,
+                    26.466130401312007
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    0.9789051770808578,
+                    0.5982833844515469
+                  ],
+                  "axis_ratio": 1.6361898099146295,
+                  "boundary_hausdorff": 2.9892430070102143,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    1
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.6776712709258778,
+                  "whitened_residual": 0.6776712709258782,
+                  "coarse_residual": 0.6777260504187914,
+                  "matrix": [
+                    [
+                      -1.5551422683010876,
+                      -0.48212399904793063
+                    ],
+                    [
+                      0.5916250190378525,
+                      -0.9145342243713867
+                    ]
+                  ],
+                  "offset": [
+                    35.66271524067152,
+                    15.491252912532335
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.6714487304558636,
+                    1.0215494003082848
+                  ],
+                  "axis_ratio": 1.636189821022313,
+                  "boundary_hausdorff": 4.558967925980863,
+                  "topology_target": [
+                    1,
+                    1
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                0,
+                3
+              ],
+              "residual": 0.5004226000855891,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.5004226000855894,
+                  "whitened_residual": 0.5004226000855895,
+                  "coarse_residual": 0.5006292069731566,
+                  "matrix": [
+                    [
+                      -0.3025159217583403,
+                      0.480277939635509
+                    ],
+                    [
+                      1.2875445043236413,
+                      0.387198481233995
+                    ]
+                  ],
+                  "offset": [
+                    10.15580391578816,
+                    -7.687882649283395
+                  ],
+                  "reflection": true,
+                  "singular_values": [
+                    1.3546501735890848,
+                    0.54295414529849
+                  ],
+                  "axis_ratio": 2.49496239290035,
+                  "boundary_hausdorff": 3.5581970118080526,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    1
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.5004226000855891,
+                  "whitened_residual": 0.5004226000855896,
+                  "coarse_residual": 0.5006292069731568,
+                  "matrix": [
+                    [
+                      -0.5264332779621989,
+                      0.6529836823890248
+                    ],
+                    [
+                      1.7505395986160333,
+                      0.4112992587645962
+                    ]
+                  ],
+                  "offset": [
+                    10.366415067877135,
+                    -14.616116475306733
+                  ],
+                  "reflection": true,
+                  "singular_values": [
+                    1.8417761585556176,
+                    0.738197963944333
+                  ],
+                  "axis_ratio": 2.4949623928988576,
+                  "boundary_hausdorff": 3.4682550798867036,
+                  "topology_target": [
+                    1,
+                    1
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                1,
+                2
+              ],
+              "residual": 0.572550822446445,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.5725508224464451,
+                  "whitened_residual": 0.5725508224464447,
+                  "coarse_residual": 0.5726195441339186,
+                  "matrix": [
+                    [
+                      0.545341937832775,
+                      -0.23036651589516388
+                    ],
+                    [
+                      0.1726149988504749,
+                      0.9495750734214853
+                    ]
+                  ],
+                  "offset": [
+                    7.9686386166024725,
+                    -2.680242762612492
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    0.9783088450483028,
+                    0.5699711592674732
+                  ],
+                  "axis_ratio": 1.716418154044189,
+                  "boundary_hausdorff": 3.0483563725181577,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.572550822446445,
+                  "whitened_residual": 0.572550822446445,
+                  "coarse_residual": 0.5726195441339185,
+                  "matrix": [
+                    [
+                      1.7029443133971534,
+                      0.4131335591411981
+                    ],
+                    [
+                      -0.30956340612125305,
+                      0.9780026687215234
+                    ]
+                  ],
+                  "offset": [
+                    -12.462849361773744,
+                    5.0880832318323534
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.7544747383484163,
+                    1.0221720927287368
+                  ],
+                  "axis_ratio": 1.7164181558359346,
+                  "boundary_hausdorff": 4.826221763301781,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                1,
+                3
+              ],
+              "residual": 0.3984698354259949,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.3984698354259949,
+                  "whitened_residual": 0.3984698354259948,
+                  "coarse_residual": 0.3985309855609061,
+                  "matrix": [
+                    [
+                      -0.12479159080946987,
+                      0.5438074691180039
+                    ],
+                    [
+                      1.283627948768036,
+                      0.017896572545269746
+                    ]
+                  ],
+                  "offset": [
+                    6.958339616233572,
+                    -3.404660209433489
+                  ],
+                  "reflection": true,
+                  "singular_values": [
+                    1.290250339512171,
+                    0.5427472378200726
+                  ],
+                  "axis_ratio": 2.3772582329380825,
+                  "boundary_hausdorff": 2.6016651985721615,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.39846983542599557,
+                  "whitened_residual": 0.3984698354259947,
+                  "coarse_residual": 0.39853098556090605,
+                  "matrix": [
+                    [
+                      -0.025556316679320498,
+                      0.7765574032122807
+                    ],
+                    [
+                      1.833021507044671,
+                      0.17820246907311585
+                    ]
+                  ],
+                  "offset": [
+                    2.821743621745993,
+                    -12.148067314079674
+                  ],
+                  "reflection": true,
+                  "singular_values": [
+                    1.8424782851346457,
+                    0.7750433922596727
+                  ],
+                  "axis_ratio": 2.3772582329394747,
+                  "boundary_hausdorff": 2.925721420487961,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                2,
+                3
+              ],
+              "residual": 0.5303728463035309,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.5303728463035309,
+                  "whitened_residual": 0.5303728463035304,
+                  "coarse_residual": 0.533172736111133,
+                  "matrix": [
+                    [
+                      0.4415708303992854,
+                      0.5736878271543099
+                    ],
+                    [
+                      -2.145593156761134,
+                      0.05653386307036184
+                    ]
+                  ],
+                  "offset": [
+                    0.603871461587767,
+                    36.84844368137798
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    2.1914502371036098,
+                    0.5730745602423343
+                  ],
+                  "axis_ratio": 3.82402289185009,
+                  "boundary_hausdorff": 3.832404362847437,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.5303728463035313,
+                  "whitened_residual": 0.5303728463035304,
+                  "coarse_residual": 0.5331727361111328,
+                  "matrix": [
+                    [
+                      0.04501589815416267,
+                      -0.4568071488211637
+                    ],
+                    [
+                      1.7084592806025056,
+                      0.35160709795183703
+                    ]
+                  ],
+                  "offset": [
+                    16.805448680399685,
+                    -13.987864149756366
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.7449736375973066,
+                    0.45631882625869447
+                  ],
+                  "axis_ratio": 3.8240228918542427,
+                  "boundary_hausdorff": 3.395403662150142,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            }
+          ],
+          "tested": 6,
+          "expected": 6,
+          "exact_flags": 0
+        },
+        "uncached_parity": {
+          "tensor_max_error": 2.384185791015625e-07,
+          "row_max_error": 1.7881393432617188e-07,
+          "flags_identical": true
+        }
+      }
+    },
+    "all-nine_phase_visible": {
+      "size": 3,
+      "indices": [
+        14,
+        21,
+        25
+      ],
+      "exhaustive": true,
+      "upper_bound": 3,
+      "nodes": 4,
+      "eligible": 36,
+      "node_cap": 2000000,
+      "labels": [
+        "o",
+        "v",
+        "z"
+      ],
+      "verified_region_witness_size": 3,
+      "region_verified_labels": [
+        "o",
+        "v",
+        "z"
+      ],
+      "audit": {
+        "labels": [
+          "o",
+          "v",
+          "z"
+        ],
+        "affine": {
+          "pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "residual": 0.5640587744854774,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.5640587744854776,
+                  "whitened_residual": 0.5640587744854775,
+                  "coarse_residual": 0.5640604724127197,
+                  "matrix": [
+                    [
+                      0.9128229252628707,
+                      0.0033473752513486425
+                    ],
+                    [
+                      -0.005216310029239211,
+                      0.9452102997735138
+                    ]
+                  ],
+                  "offset": [
+                    1.008616088056245,
+                    0.4770416416472578
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    0.9452471068590357,
+                    0.9128058531086539
+                  ],
+                  "axis_ratio": 1.0355401465053053,
+                  "boundary_hausdorff": 3.7747115053493845,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    1
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.5640587744854774,
+                  "whitened_residual": 0.5640587744854777,
+                  "coarse_residual": 0.5640604724127196,
+                  "matrix": [
+                    [
+                      1.0954805531570573,
+                      -0.003879542859617918
+                    ],
+                    [
+                      0.006045602045315178,
+                      1.0579442091788513
+                    ]
+                  ],
+                  "offset": [
+                    -1.1030686140439236,
+                    -0.5107811236701085
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.095523211849738,
+                    1.0579244228845845
+                  ],
+                  "axis_ratio": 1.03554014649046,
+                  "boundary_hausdorff": 4.1169044671982125,
+                  "topology_target": [
+                    1,
+                    1
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "residual": 0.5157051442706162,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.5157051442706163,
+                  "whitened_residual": 0.515705144270616,
+                  "coarse_residual": 0.5157295046247466,
+                  "matrix": [
+                    [
+                      -0.3574748859267951,
+                      -0.5897544655452461
+                    ],
+                    [
+                      1.359277409903511,
+                      -0.30052791664387146
+                    ]
+                  ],
+                  "offset": [
+                    23.413801985080347,
+                    -0.628691161050769
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.4143675479673519,
+                    0.6427403587079765
+                  ],
+                  "axis_ratio": 2.2005270538954242,
+                  "boundary_hausdorff": 3.4043941711914365,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    1
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.5157051442706162,
+                  "whitened_residual": 0.5157051442706165,
+                  "coarse_residual": 0.5157295046247469,
+                  "matrix": [
+                    [
+                      -0.3305879093466065,
+                      0.6487440447349972
+                    ],
+                    [
+                      -1.4952377238759484,
+                      -0.3932309404464428
+                    ]
+                  ],
+                  "offset": [
+                    8.148179499694992,
+                    34.76197916432165
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.5558381957344163,
+                    0.7070297967591476
+                  ],
+                  "axis_ratio": 2.200527053974245,
+                  "boundary_hausdorff": 3.81707045570376,
+                  "topology_target": [
+                    1,
+                    1
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            },
+            {
+              "pair": [
+                1,
+                2
+              ],
+              "residual": 0.6028171235838227,
+              "exact_control_tolerance_flag": false,
+              "witnesses": {
+                "a_to_b": {
+                  "residual": 0.6028171235838227,
+                  "whitened_residual": 0.6028171235838224,
+                  "coarse_residual": 0.6028210826696652,
+                  "matrix": [
+                    [
+                      -0.8469753463010812,
+                      0.04131800096667352
+                    ],
+                    [
+                      0.2588644432976629,
+                      -1.2565792945228564
+                    ]
+                  ],
+                  "offset": [
+                    21.723818461327006,
+                    23.74557981130783
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.3112987842290305,
+                    0.8034751000202514
+                  ],
+                  "axis_ratio": 1.6320341279972206,
+                  "boundary_hausdorff": 3.4863129837116635,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                },
+                "b_to_a": {
+                  "residual": 0.6028171235838228,
+                  "whitened_residual": 0.6028171235838227,
+                  "coarse_residual": 0.6028210826696653,
+                  "matrix": [
+                    [
+                      -1.1926577048589342,
+                      -0.039216172227086364
+                    ],
+                    [
+                      -0.24569613635243415,
+                      -0.8038901146967969
+                    ]
+                  ],
+                  "offset": [
+                    26.840290239911212,
+                    24.42629510291413
+                  ],
+                  "reflection": false,
+                  "singular_values": [
+                    1.244593641179129,
+                    0.7626027048114544
+                  ],
+                  "axis_ratio": 1.6320341290775278,
+                  "boundary_hausdorff": 4.338105320918067,
+                  "topology_target": [
+                    1,
+                    0
+                  ],
+                  "topology_source": [
+                    1,
+                    0
+                  ],
+                  "angular_samples_per_reflection": 72
+                }
+              }
+            }
+          ],
+          "tested": 3,
+          "expected": 3,
+          "exact_flags": 0
+        },
+        "uncached_parity": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true
+        }
+      }
+    },
+    "all-nine_phase_axis": {
+      "size": 0,
+      "indices": [],
+      "exhaustive": true,
+      "upper_bound": 0,
+      "nodes": 1,
+      "eligible": 0,
+      "node_cap": 2000000,
+      "labels": [],
+      "verified_region_witness_size": 0,
+      "audit": {
+        "labels": [],
+        "affine": null,
+        "uncached_parity": null
+      }
+    },
+    "all-nine_phase_axis_no_exact_PL": {
+      "size": 0,
+      "indices": [],
+      "exhaustive": true,
+      "upper_bound": 0,
+      "nodes": 1,
+      "eligible": 0,
+      "node_cap": 2000000,
+      "labels": [],
+      "verified_region_witness_size": 0,
+      "audit": {
+        "labels": [],
+        "affine": null,
+        "uncached_parity": null
+      }
+    }
+  },
+  "end_to_end_seconds": 117.27586046000005
+}
