@@ -6,6 +6,7 @@ Startup: [AGENTS.md](../AGENTS.md) + [PROJECT_STATE.md](../PROJECT_STATE.md). Fo
 |---|---|
 | Standing constraints, stop, acquisition, specimen | docs/CONTRACT.md; ci/protocols/acceptance-v1.json |
 | Architecture | phase119/DECISION.md; rejected alternatives phase119/ENDGOAL_REVIEW.md |
+| **Phase222 shape-access focus** | [Phase221 rejection and restriction audit](../experiments/canonical-skeleton/results/adaptive-surgery/adaptive-surgery-20261214-01/REPORT.md); [Latin shape-access protocol](../experiments/canonical-skeleton/LATIN_SHAPE_ACCESS_PROTOCOL.md). |
 | **Phase221 structural focus** | [Phase220 joint-neighborhood obstruction](../experiments/canonical-skeleton/results/measured-topology/measured-topology-20261214-01/REPORT.md); [adaptive surgery protocol](../experiments/canonical-skeleton/ADAPTIVE_SURGERY_PROTOCOL.md). |
 | **Phase220 structural focus** | [Phase219 actual rejection](../experiments/canonical-skeleton/results/adaptive-curve-inventory/adaptive-curve-inventory-20261214-02/REPORT.md); [measured topology transactions](../experiments/canonical-skeleton/MEASURED_TOPOLOGY_PROTOCOL.md). |
 | **Phase219 requested visual diagnostic** | [Phase218 outcome](../experiments/canonical-skeleton/results/normalized-curve/normalized-curve-20261214-01/REPORT.md); [one-time diagnostic protocol](../experiments/canonical-skeleton/ADAPTIVE_CURVE_INVENTORY_PROTOCOL.md). |
