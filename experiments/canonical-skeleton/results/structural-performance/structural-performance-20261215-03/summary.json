@@ -1,0 +1,1133 @@
+{
+  "status": "STRUCTURAL_PERFORMANCE_NEXT_CONTROLS_ONLY",
+  "source_commit": "2e0f96db7342561958bb8f3674b17673915aa0ce",
+  "alphabet_generated": false,
+  "formal_synthesis_authorized": false,
+  "protected_outcomes_read": false,
+  "historical_seed_used": false,
+  "reference_used_for_synthesis": false,
+  "inventory_size": 8,
+  "workers": 4,
+  "full_transforms": 1200,
+  "numpy_version": "2.3.5",
+  "shapely_version": "2.1.2",
+  "memory_limit_bytes": 16464277504,
+  "polls": 15,
+  "base_polls": 12,
+  "candidates": {
+    "cache_only": {
+      "status": "parity_pass",
+      "first_seconds": 44.675866961,
+      "expanded_seconds": 39.30934701199999,
+      "total_seconds_including_context": 83.98556549299997,
+      "first_stats": {
+        "axis": {
+          "unique_centered": 81,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 6561,
+          "full_transform_rows": 97200,
+          "scored_transform_rows": 73872,
+          "dot_products": 5983632,
+          "uncached_dot_products": 7873200,
+          "cache_hits": 0,
+          "cache_misses": 81,
+          "cache_bytes_conservative": 303170688,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 2.763684808999983,
+          "score_seconds": 0.08161507099998744,
+          "seconds": 1.412125852000031
+        },
+        "14/raw": {
+          "unique_centered": 462,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 213444,
+          "full_transform_rows": 554400,
+          "scored_transform_rows": 421350,
+          "dot_products": 194663700,
+          "uncached_dot_products": 256132800,
+          "cache_hits": 0,
+          "cache_misses": 462,
+          "cache_bytes_conservative": 748577808,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 12.281809650998525,
+          "score_seconds": 1.9652205239995055,
+          "seconds": 6.195566314999951
+        },
+        "14/minimized": {
+          "unique_centered": 457,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 208849,
+          "full_transform_rows": 548400,
+          "scored_transform_rows": 416784,
+          "dot_products": 190470288,
+          "uncached_dot_products": 250618800,
+          "cache_hits": 0,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 1193976720,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 12.662954515998877,
+          "score_seconds": 1.8961680299994441,
+          "seconds": 6.383823433999964
+        },
+        "18/raw": {
+          "unique_centered": 461,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 212521,
+          "full_transform_rows": 553200,
+          "scored_transform_rows": 420437,
+          "dot_products": 193821457,
+          "uncached_dot_products": 255025200,
+          "cache_hits": 0,
+          "cache_misses": 461,
+          "cache_bytes_conservative": 1639375632,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 14.040800482998861,
+          "score_seconds": 2.0274817939995273,
+          "seconds": 7.078820328000006
+        },
+        "18/minimized": {
+          "unique_centered": 457,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 208849,
+          "full_transform_rows": 548400,
+          "scored_transform_rows": 416784,
+          "dot_products": 190470288,
+          "uncached_dot_products": 250618800,
+          "cache_hits": 0,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 2084774544,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 13.680934077999268,
+          "score_seconds": 1.8969440709994387,
+          "seconds": 6.897385518000078
+        },
+        "24/raw": {
+          "unique_centered": 460,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 211600,
+          "full_transform_rows": 552000,
+          "scored_transform_rows": 419524,
+          "dot_products": 192981040,
+          "uncached_dot_products": 253920000,
+          "cache_hits": 0,
+          "cache_misses": 460,
+          "cache_bytes_conservative": 2530173456,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 13.67497023700048,
+          "score_seconds": 1.934508628999538,
+          "seconds": 6.8937399609999375
+        },
+        "24/minimized": {
+          "unique_centered": 458,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 209764,
+          "full_transform_rows": 549600,
+          "scored_transform_rows": 417714,
+          "dot_products": 191313012,
+          "uncached_dot_products": 251716800,
+          "cache_hits": 2,
+          "cache_misses": 456,
+          "cache_bytes_conservative": 2975646240,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 18.501326763998804,
+          "score_seconds": 2.193299866998018,
+          "seconds": 9.30798288599999
+        }
+      },
+      "expanded_stats": {
+        "axis": {
+          "unique_centered": 100,
+          "reused_descriptions": 81,
+          "cached_directional_scores": 6561,
+          "fresh_directional_scores": 3439,
+          "full_transform_rows": 120000,
+          "scored_transform_rows": 91202,
+          "dot_products": 3136568,
+          "uncached_dot_products": 12000000,
+          "cache_hits": 81,
+          "cache_misses": 19,
+          "cache_bytes_conservative": 3046768560,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 0.7762195170002997,
+          "score_seconds": 0.07654586600028779,
+          "seconds": 0.5110051620000604
+        },
+        "14/raw": {
+          "unique_centered": 576,
+          "reused_descriptions": 462,
+          "cached_directional_scores": 213444,
+          "fresh_directional_scores": 118332,
+          "full_transform_rows": 691200,
+          "scored_transform_rows": 525318,
+          "dot_products": 107919468,
+          "uncached_dot_products": 398131200,
+          "cache_hits": 119,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 3046768560,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 11.435725353999942,
+          "score_seconds": 1.1491854320004222,
+          "seconds": 5.891800515
+        },
+        "14/minimized": {
+          "unique_centered": 570,
+          "reused_descriptions": 457,
+          "cached_directional_scores": 208849,
+          "fresh_directional_scores": 116051,
+          "full_transform_rows": 684000,
+          "scored_transform_rows": 519840,
+          "dot_products": 105838512,
+          "uncached_dot_products": 389880000,
+          "cache_hits": 119,
+          "cache_misses": 451,
+          "cache_bytes_conservative": 3046768560,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 11.688020711000036,
+          "score_seconds": 1.104409969000585,
+          "seconds": 6.00555987000007
+        },
+        "18/raw": {
+          "unique_centered": 576,
+          "reused_descriptions": 461,
+          "cached_directional_scores": 212521,
+          "fresh_directional_scores": 119255,
+          "full_transform_rows": 691200,
+          "scored_transform_rows": 525317,
+          "dot_products": 108761135,
+          "uncached_dot_products": 398131200,
+          "cache_hits": 119,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 3046768560,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 11.940769896998177,
+          "score_seconds": 1.1461893219998274,
+          "seconds": 6.1327459189999445
+        },
+        "18/minimized": {
+          "unique_centered": 571,
+          "reused_descriptions": 457,
+          "cached_directional_scores": 208849,
+          "fresh_directional_scores": 117192,
+          "full_transform_rows": 685200,
+          "scored_transform_rows": 520752,
+          "dot_products": 106879104,
+          "uncached_dot_products": 391249200,
+          "cache_hits": 120,
+          "cache_misses": 451,
+          "cache_bytes_conservative": 3046768560,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 12.585757115999627,
+          "score_seconds": 1.1283461139993278,
+          "seconds": 6.453664380999953
+        },
+        "24/raw": {
+          "unique_centered": 575,
+          "reused_descriptions": 460,
+          "cached_directional_scores": 211600,
+          "fresh_directional_scores": 119025,
+          "full_transform_rows": 690000,
+          "scored_transform_rows": 524405,
+          "dot_products": 108551835,
+          "uncached_dot_products": 396750000,
+          "cache_hits": 119,
+          "cache_misses": 456,
+          "cache_bytes_conservative": 3046768560,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 13.020751074997975,
+          "score_seconds": 1.1828327019995868,
+          "seconds": 6.691809505999913
+        },
+        "24/minimized": {
+          "unique_centered": 573,
+          "reused_descriptions": 458,
+          "cached_directional_scores": 209764,
+          "fresh_directional_scores": 118565,
+          "full_transform_rows": 687600,
+          "scored_transform_rows": 522597,
+          "dot_products": 108135069,
+          "uncached_dot_products": 393994800,
+          "cache_hits": 119,
+          "cache_misses": 454,
+          "cache_bytes_conservative": 3046707000,
+          "cache_budget": 4116069376,
+          "projected": false,
+          "descriptor_worker_seconds": 13.78732486999752,
+          "score_seconds": 1.1430909979998205,
+          "seconds": 7.057425190000004
+        }
+      },
+      "parity_original": {
+        "first": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        "expanded": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      },
+      "parity_current": {
+        "first": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        "expanded": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      },
+      "speedup_vs_current": 1.1747006485682712,
+      "expanded_speedup_vs_current": 1.340454394317834
+    },
+    "parallel_channel_exact": {
+      "status": "parity_pass",
+      "first_seconds": 39.70171803200003,
+      "expanded_seconds": 40.929608322000036,
+      "total_seconds_including_context": 81.76765263100003,
+      "first_stats": {
+        "axis": {
+          "unique_centered": 81,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 6561,
+          "full_transform_rows": 97200,
+          "scored_transform_rows": 73872,
+          "dot_products": 5983632,
+          "uncached_dot_products": 7873200,
+          "seconds": 4.150926140000024
+        },
+        "14/raw": {
+          "unique_centered": 462,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 213444,
+          "full_transform_rows": 554400,
+          "scored_transform_rows": 421350,
+          "dot_products": 194663700,
+          "uncached_dot_products": 256132800,
+          "seconds": 20.681935766000038
+        },
+        "14/minimized": {
+          "unique_centered": 457,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 208849,
+          "full_transform_rows": 548400,
+          "scored_transform_rows": 416784,
+          "dot_products": 190470288,
+          "uncached_dot_products": 250618800,
+          "seconds": 21.45882407199997
+        },
+        "18/raw": {
+          "unique_centered": 461,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 212521,
+          "full_transform_rows": 553200,
+          "scored_transform_rows": 420437,
+          "dot_products": 193821457,
+          "uncached_dot_products": 255025200,
+          "seconds": 21.77244253699996
+        },
+        "18/minimized": {
+          "unique_centered": 457,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 208849,
+          "full_transform_rows": 548400,
+          "scored_transform_rows": 416784,
+          "dot_products": 190470288,
+          "uncached_dot_products": 250618800,
+          "seconds": 22.596002311999996
+        },
+        "24/raw": {
+          "unique_centered": 460,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 211600,
+          "full_transform_rows": 552000,
+          "scored_transform_rows": 419524,
+          "dot_products": 192981040,
+          "uncached_dot_products": 253920000,
+          "seconds": 13.716385951999996
+        },
+        "24/minimized": {
+          "unique_centered": 458,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 209764,
+          "full_transform_rows": 549600,
+          "scored_transform_rows": 417714,
+          "dot_products": 191313012,
+          "uncached_dot_products": 251716800,
+          "seconds": 15.740898737999942
+        }
+      },
+      "expanded_stats": {
+        "axis": {
+          "unique_centered": 100,
+          "reused_descriptions": 81,
+          "cached_directional_scores": 6561,
+          "fresh_directional_scores": 3439,
+          "full_transform_rows": 120000,
+          "scored_transform_rows": 91202,
+          "dot_products": 3136568,
+          "uncached_dot_products": 12000000,
+          "seconds": 4.915219197000056
+        },
+        "14/raw": {
+          "unique_centered": 576,
+          "reused_descriptions": 462,
+          "cached_directional_scores": 213444,
+          "fresh_directional_scores": 118332,
+          "full_transform_rows": 691200,
+          "scored_transform_rows": 525318,
+          "dot_products": 107919468,
+          "uncached_dot_products": 398131200,
+          "seconds": 22.614552506999985
+        },
+        "14/minimized": {
+          "unique_centered": 570,
+          "reused_descriptions": 457,
+          "cached_directional_scores": 208849,
+          "fresh_directional_scores": 116051,
+          "full_transform_rows": 684000,
+          "scored_transform_rows": 519840,
+          "dot_products": 105838512,
+          "uncached_dot_products": 389880000,
+          "seconds": 23.866208973000084
+        },
+        "18/raw": {
+          "unique_centered": 576,
+          "reused_descriptions": 461,
+          "cached_directional_scores": 212521,
+          "fresh_directional_scores": 119255,
+          "full_transform_rows": 691200,
+          "scored_transform_rows": 525317,
+          "dot_products": 108761135,
+          "uncached_dot_products": 398131200,
+          "seconds": 24.48385646199995
+        },
+        "18/minimized": {
+          "unique_centered": 571,
+          "reused_descriptions": 457,
+          "cached_directional_scores": 208849,
+          "fresh_directional_scores": 117192,
+          "full_transform_rows": 685200,
+          "scored_transform_rows": 520752,
+          "dot_products": 106879104,
+          "uncached_dot_products": 391249200,
+          "seconds": 25.16848393400005
+        },
+        "24/raw": {
+          "unique_centered": 575,
+          "reused_descriptions": 460,
+          "cached_directional_scores": 211600,
+          "fresh_directional_scores": 119025,
+          "full_transform_rows": 690000,
+          "scored_transform_rows": 524405,
+          "dot_products": 108551835,
+          "uncached_dot_products": 396750000,
+          "seconds": 18.12240330599991
+        },
+        "24/minimized": {
+          "unique_centered": 573,
+          "reused_descriptions": 458,
+          "cached_directional_scores": 209764,
+          "fresh_directional_scores": 118565,
+          "full_transform_rows": 687600,
+          "scored_transform_rows": 522597,
+          "dot_products": 108135069,
+          "uncached_dot_products": 393994800,
+          "seconds": 16.929603752000048
+        }
+      },
+      "parity_original": {
+        "first": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        "expanded": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      },
+      "parity_current": {
+        "first": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        "expanded": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      },
+      "speedup_vs_current": 1.2065639049248744,
+      "expanded_speedup_vs_current": 1.2873904515640666
+    },
+    "parallel_channel_cache": {
+      "status": "parity_pass",
+      "first_seconds": 40.350887027,
+      "expanded_seconds": 34.465601719000006,
+      "total_seconds_including_context": 76.14695236900013,
+      "first_stats": {
+        "axis": {
+          "unique_centered": 81,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 6561,
+          "full_transform_rows": 97200,
+          "scored_transform_rows": 73872,
+          "dot_products": 5983632,
+          "uncached_dot_products": 7873200,
+          "cache_hits": 0,
+          "cache_misses": 81,
+          "cache_bytes_conservative": 303170688,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 4.009675673000174,
+          "score_seconds": 0.16486088400006338,
+          "seconds": 4.1921646030000375
+        },
+        "14/raw": {
+          "unique_centered": 462,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 213444,
+          "full_transform_rows": 554400,
+          "scored_transform_rows": 421350,
+          "dot_products": 194663700,
+          "uncached_dot_products": 256132800,
+          "cache_hits": 0,
+          "cache_misses": 462,
+          "cache_bytes_conservative": 445407120,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 16.689390838000804,
+          "score_seconds": 3.890219133999949,
+          "seconds": 20.729137392999974
+        },
+        "14/minimized": {
+          "unique_centered": 457,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 208849,
+          "full_transform_rows": 548400,
+          "scored_transform_rows": 416784,
+          "dot_products": 190470288,
+          "uncached_dot_products": 250618800,
+          "cache_hits": 0,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 445398912,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 17.453132584999707,
+          "score_seconds": 3.7732718920003663,
+          "seconds": 21.36905569399994
+        },
+        "18/raw": {
+          "unique_centered": 461,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 212521,
+          "full_transform_rows": 553200,
+          "scored_transform_rows": 420437,
+          "dot_products": 193821457,
+          "uncached_dot_products": 255025200,
+          "cache_hits": 0,
+          "cache_misses": 461,
+          "cache_bytes_conservative": 445398912,
+          "cache_budget": 588009910,
+          "projected": false,
+          "descriptor_worker_seconds": 17.90146939499914,
+          "score_seconds": 3.844062477998932,
+          "seconds": 21.891700422999975
+        },
+        "18/minimized": {
+          "unique_centered": 457,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 208849,
+          "full_transform_rows": 548400,
+          "scored_transform_rows": 416784,
+          "dot_products": 190470288,
+          "uncached_dot_products": 250618800,
+          "cache_hits": 0,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 748569600,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 19.02036960800035,
+          "score_seconds": 3.7944786439992413,
+          "seconds": 22.948136095999985
+        },
+        "24/raw": {
+          "unique_centered": 460,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 211600,
+          "full_transform_rows": 552000,
+          "scored_transform_rows": 419524,
+          "dot_products": 192981040,
+          "uncached_dot_products": 253920000,
+          "cache_hits": 0,
+          "cache_misses": 460,
+          "cache_bytes_conservative": 890806032,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 11.314340216999426,
+          "score_seconds": 2.287753838000185,
+          "seconds": 13.730492153
+        },
+        "24/minimized": {
+          "unique_centered": 458,
+          "reused_descriptions": 0,
+          "cached_directional_scores": 0,
+          "fresh_directional_scores": 209764,
+          "full_transform_rows": 549600,
+          "scored_transform_rows": 417714,
+          "dot_products": 191313012,
+          "uncached_dot_products": 251716800,
+          "cache_hits": 0,
+          "cache_misses": 458,
+          "cache_bytes_conservative": 890871696,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 13.7781761709997,
+          "score_seconds": 2.5669398490000503,
+          "seconds": 16.469465590000027
+        }
+      },
+      "expanded_stats": {
+        "axis": {
+          "unique_centered": 100,
+          "reused_descriptions": 81,
+          "cached_directional_scores": 6561,
+          "fresh_directional_scores": 3439,
+          "full_transform_rows": 120000,
+          "scored_transform_rows": 91202,
+          "dot_products": 3136568,
+          "uncached_dot_products": 12000000,
+          "cache_hits": 81,
+          "cache_misses": 19,
+          "cache_bytes_conservative": 819691920,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 0.8926344309999195,
+          "score_seconds": 0.1312358229995425,
+          "seconds": 1.0292161749999877
+        },
+        "14/raw": {
+          "unique_centered": 576,
+          "reused_descriptions": 462,
+          "cached_directional_scores": 213444,
+          "fresh_directional_scores": 118332,
+          "full_transform_rows": 691200,
+          "scored_transform_rows": 525318,
+          "dot_products": 107919468,
+          "uncached_dot_products": 398131200,
+          "cache_hits": 119,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 890806032,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 16.601059514000553,
+          "score_seconds": 2.3781845809993456,
+          "seconds": 19.145988268999986
+        },
+        "14/minimized": {
+          "unique_centered": 570,
+          "reused_descriptions": 457,
+          "cached_directional_scores": 208849,
+          "fresh_directional_scores": 116051,
+          "full_transform_rows": 684000,
+          "scored_transform_rows": 519840,
+          "dot_products": 105838512,
+          "uncached_dot_products": 389880000,
+          "cache_hits": 119,
+          "cache_misses": 451,
+          "cache_bytes_conservative": 890871696,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 17.696452324999086,
+          "score_seconds": 2.3044884979995004,
+          "seconds": 20.155588211999998
+        },
+        "18/raw": {
+          "unique_centered": 576,
+          "reused_descriptions": 461,
+          "cached_directional_scores": 212521,
+          "fresh_directional_scores": 119255,
+          "full_transform_rows": 691200,
+          "scored_transform_rows": 525317,
+          "dot_products": 108761135,
+          "uncached_dot_products": 398131200,
+          "cache_hits": 119,
+          "cache_misses": 457,
+          "cache_bytes_conservative": 445398912,
+          "cache_budget": 588009910,
+          "projected": false,
+          "descriptor_worker_seconds": 17.91001387900235,
+          "score_seconds": 2.4950877209985265,
+          "seconds": 20.547063806999972
+        },
+        "18/minimized": {
+          "unique_centered": 571,
+          "reused_descriptions": 457,
+          "cached_directional_scores": 208849,
+          "fresh_directional_scores": 117192,
+          "full_transform_rows": 685200,
+          "scored_transform_rows": 520752,
+          "dot_products": 106879104,
+          "uncached_dot_products": 391249200,
+          "cache_hits": 119,
+          "cache_misses": 452,
+          "cache_bytes_conservative": 819691920,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 18.29916127100239,
+          "score_seconds": 2.3154005949987777,
+          "seconds": 20.791337632000022
+        },
+        "24/raw": {
+          "unique_centered": 575,
+          "reused_descriptions": 460,
+          "cached_directional_scores": 211600,
+          "fresh_directional_scores": 119025,
+          "full_transform_rows": 690000,
+          "scored_transform_rows": 524405,
+          "dot_products": 108551835,
+          "uncached_dot_products": 396750000,
+          "cache_hits": 119,
+          "cache_misses": 456,
+          "cache_bytes_conservative": 890806032,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 11.864220812002145,
+          "score_seconds": 1.7026625999997123,
+          "seconds": 13.689820305000126
+        },
+        "24/minimized": {
+          "unique_centered": 573,
+          "reused_descriptions": 458,
+          "cached_directional_scores": 209764,
+          "fresh_directional_scores": 118565,
+          "full_transform_rows": 687600,
+          "scored_transform_rows": 522597,
+          "dot_products": 108135069,
+          "uncached_dot_products": 393994800,
+          "cache_hits": 119,
+          "cache_misses": 454,
+          "cache_bytes_conservative": 890810136,
+          "cache_budget": 1176019820,
+          "projected": false,
+          "descriptor_worker_seconds": 12.383793588999197,
+          "score_seconds": 1.6747115939998594,
+          "seconds": 14.191320131000111
+        }
+      },
+      "parity_original": {
+        "first": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        "expanded": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      },
+      "parity_current": {
+        "first": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        "expanded": {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      },
+      "speedup_vs_current": 1.2956250406045704,
+      "expanded_speedup_vs_current": 1.5288398957779414
+    },
+    "cache_and_bounded_maxima": {
+      "status": "failed",
+      "error_type": "RuntimeError",
+      "error": "phase tensor or flags changed"
+    },
+    "independent_shortlist_parallel": {
+      "status": "parity_pass",
+      "groups": 4,
+      "serial_seconds": 25.497211502000027,
+      "parallel_seconds_including_startup": 13.91329756999994,
+      "speedup": 1.832578608609471,
+      "parity": [
+        {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        },
+        {
+          "tensor_max_error": 0.0,
+          "row_max_error": 0.0,
+          "flags_identical": true,
+          "changed_witness_rows": 0,
+          "changed_witness_max_error": 0.0
+        }
+      ]
+    },
+    "materialization_memoized": {
+      "status": "parity_pass",
+      "seconds": 55.150704421,
+      "speedup_vs_serial": 1.0548379981316869,
+      "compared": 120,
+      "scalar_max_error": 0.0,
+      "geometry_raster_points_and_flags_identical": true
+    },
+    "materialization_vectorized": {
+      "status": "parity_pass",
+      "seconds": 52.97246455300001,
+      "speedup_vs_serial": 1.0982131780709337,
+      "compared": 120,
+      "scalar_max_error": 0.0,
+      "geometry_raster_points_and_flags_identical": true
+    },
+    "materialization_threaded": {
+      "status": "parity_pass",
+      "seconds": 72.82559340900002,
+      "speedup_vs_serial": 0.7988271145321083,
+      "compared": 120,
+      "scalar_max_error": 0.0,
+      "geometry_raster_points_and_flags_identical": true
+    }
+  },
+  "birth_seconds": 2.0913293219999787,
+  "attempts": [],
+  "materialization_reference": {
+    "seconds": 58.175058647000014,
+    "proposals": 120,
+    "inclusive_profile": {
+      "vector_topology_constructor.sweep": {
+        "calls": 1848,
+        "inclusive_seconds": 9.664879418000055
+      },
+      "joint_axis_restoration.region": {
+        "calls": 800,
+        "inclusive_seconds": 9.849412551000398
+      },
+      "vector_topology_constructor.raster": {
+        "calls": 586,
+        "inclusive_seconds": 1.3086140520001663
+      },
+      "joint_axis_restoration.describe": {
+        "calls": 100,
+        "inclusive_seconds": 7.4461633790000405
+      },
+      "autonomous_free_geometry.physical": {
+        "calls": 117,
+        "inclusive_seconds": 2.2475671159999138
+      },
+      "coherent_free_geometry.actual_samples": {
+        "calls": 4182,
+        "inclusive_seconds": 3.402514903002043
+      },
+      "coherent_free_geometry.coherence": {
+        "calls": 117,
+        "inclusive_seconds": 2.6831020069996043
+      },
+      "autonomous_free_geometry.visible_description": {
+        "calls": 486,
+        "inclusive_seconds": 35.0910602850002
+      },
+      "whole_path_restoration.persistence": {
+        "calls": 116,
+        "inclusive_seconds": 3.598493209000196
+      }
+    }
+  },
+  "base_options": [
+    12,
+    11,
+    12,
+    12,
+    11,
+    12,
+    11,
+    12
+  ],
+  "expanded_options": [
+    15,
+    14,
+    15,
+    15,
+    14,
+    15,
+    14,
+    14
+  ],
+  "original": {
+    "first_seconds": 83.45099322499999,
+    "expanded_seconds": 108.00887764900006
+  },
+  "current_optimized": {
+    "first_seconds": 45.965225577999945,
+    "expanded_seconds": 52.692386940000006,
+    "total_seconds_including_context": 98.65789825500008,
+    "first_stats": {
+      "axis": {
+        "unique_centered": 81,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 6561,
+        "full_transform_rows": 97200,
+        "scored_transform_rows": 73872,
+        "dot_products": 5983632,
+        "uncached_dot_products": 7873200,
+        "seconds": 1.3149721670000645
+      },
+      "14/raw": {
+        "unique_centered": 462,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 213444,
+        "full_transform_rows": 554400,
+        "scored_transform_rows": 421350,
+        "dot_products": 194663700,
+        "uncached_dot_products": 256132800,
+        "seconds": 6.117738512999949
+      },
+      "14/minimized": {
+        "unique_centered": 457,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 208849,
+        "full_transform_rows": 548400,
+        "scored_transform_rows": 416784,
+        "dot_products": 190470288,
+        "uncached_dot_products": 250618800,
+        "seconds": 6.139443554000081
+      },
+      "18/raw": {
+        "unique_centered": 461,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 212521,
+        "full_transform_rows": 553200,
+        "scored_transform_rows": 420437,
+        "dot_products": 193821457,
+        "uncached_dot_products": 255025200,
+        "seconds": 7.007790950999947
+      },
+      "18/minimized": {
+        "unique_centered": 457,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 208849,
+        "full_transform_rows": 548400,
+        "scored_transform_rows": 416784,
+        "dot_products": 190470288,
+        "uncached_dot_products": 250618800,
+        "seconds": 7.51695574200005
+      },
+      "24/raw": {
+        "unique_centered": 460,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 211600,
+        "full_transform_rows": 552000,
+        "scored_transform_rows": 419524,
+        "dot_products": 192981040,
+        "uncached_dot_products": 253920000,
+        "seconds": 8.082685272999925
+      },
+      "24/minimized": {
+        "unique_centered": 458,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 209764,
+        "full_transform_rows": 549600,
+        "scored_transform_rows": 417714,
+        "dot_products": 191313012,
+        "uncached_dot_products": 251716800,
+        "seconds": 9.341914065999958
+      }
+    },
+    "expanded_stats": {
+      "axis": {
+        "unique_centered": 100,
+        "reused_descriptions": 81,
+        "cached_directional_scores": 6561,
+        "fresh_directional_scores": 3439,
+        "full_transform_rows": 120000,
+        "scored_transform_rows": 91202,
+        "dot_products": 3136568,
+        "uncached_dot_products": 12000000,
+        "seconds": 1.5492920970000341
+      },
+      "14/raw": {
+        "unique_centered": 576,
+        "reused_descriptions": 462,
+        "cached_directional_scores": 213444,
+        "fresh_directional_scores": 118332,
+        "full_transform_rows": 691200,
+        "scored_transform_rows": 525318,
+        "dot_products": 107919468,
+        "uncached_dot_products": 398131200,
+        "seconds": 6.790380785000025
+      },
+      "14/minimized": {
+        "unique_centered": 570,
+        "reused_descriptions": 457,
+        "cached_directional_scores": 208849,
+        "fresh_directional_scores": 116051,
+        "full_transform_rows": 684000,
+        "scored_transform_rows": 519840,
+        "dot_products": 105838512,
+        "uncached_dot_products": 389880000,
+        "seconds": 7.19231835100004
+      },
+      "18/raw": {
+        "unique_centered": 576,
+        "reused_descriptions": 461,
+        "cached_directional_scores": 212521,
+        "fresh_directional_scores": 119255,
+        "full_transform_rows": 691200,
+        "scored_transform_rows": 525317,
+        "dot_products": 108761135,
+        "uncached_dot_products": 398131200,
+        "seconds": 7.609125015000018
+      },
+      "18/minimized": {
+        "unique_centered": 571,
+        "reused_descriptions": 457,
+        "cached_directional_scores": 208849,
+        "fresh_directional_scores": 117192,
+        "full_transform_rows": 685200,
+        "scored_transform_rows": 520752,
+        "dot_products": 106879104,
+        "uncached_dot_products": 391249200,
+        "seconds": 9.215115257000093
+      },
+      "24/raw": {
+        "unique_centered": 575,
+        "reused_descriptions": 460,
+        "cached_directional_scores": 211600,
+        "fresh_directional_scores": 119025,
+        "full_transform_rows": 690000,
+        "scored_transform_rows": 524405,
+        "dot_products": 108551835,
+        "uncached_dot_products": 396750000,
+        "seconds": 7.862440265000032
+      },
+      "24/minimized": {
+        "unique_centered": 573,
+        "reused_descriptions": 458,
+        "cached_directional_scores": 209764,
+        "fresh_directional_scores": 118565,
+        "full_transform_rows": 687600,
+        "scored_transform_rows": 522597,
+        "dot_products": 108135069,
+        "uncached_dot_products": 393994800,
+        "seconds": 11.922038578999945
+      }
+    },
+    "parity": {
+      "first": {
+        "tensor_max_error": 0.0,
+        "row_max_error": 0.0,
+        "flags_identical": true,
+        "changed_witness_rows": 0,
+        "changed_witness_max_error": 0.0
+      },
+      "expanded": {
+        "tensor_max_error": 0.0,
+        "row_max_error": 0.0,
+        "flags_identical": true,
+        "changed_witness_rows": 0,
+        "changed_witness_max_error": 0.0
+      }
+    }
+  },
+  "limits": [
+    "Performance controls only; no geometry initialization for later synthesis.",
+    "Every full-grid transform and construction phase remains in the measured response.",
+    "Optional projected bounds never supply an admitted score; full dot products and dense near-threshold fallback remain mandatory.",
+    "Original uncached complete group scorer retained in independent shortlist control.",
+    "Numeric-only workers use pinned single-thread BLAS; no geometry crosses a process boundary.",
+    "Threaded geometry preserves state and precision; strict WKB, raster, point and flag parity required.",
+    "Stage timings include worker startup/shutdown; serial profiling times are inclusive and not additive.",
+    "Each candidate independently archived, including failure. No production adoption or automatic retry.",
+    "No new dependencies, coverage changes or end-to-end speed claim."
+  ]
+}

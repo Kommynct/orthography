@@ -1,0 +1,44 @@
+serial materialization 58.175058647000014
+original first 83.45099322499999
+original expanded 108.00887764900006
+first Measurements 45.965225577999945
+expanded Measurements 52.692386940000006
+first CachedMeasurements 44.675866961
+expanded CachedMeasurements 39.30934701199999
+cache_only parity_pass
+first ParallelChannelMeasurements 39.70171803200003
+expanded ParallelChannelMeasurements 40.929608322000036
+parallel_channel_exact parity_pass
+first ParallelChannelMeasurements 40.350887027
+expanded ParallelChannelMeasurements 34.465601719000006
+parallel_channel_cache parity_pass
+first CachedMeasurements 63.3374451950001
+expanded CachedMeasurements 61.387255417999995
+Traceback (most recent call last):
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/benchmark_phase_performance_next.py", line 56, in stage
+    result["candidates"][name]={"status":"parity_pass",**fn()}
+                                                         ~~^^
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/benchmark_phase_performance_next.py", line 111, in <lambda>
+    stage("cache_and_bounded_maxima",lambda:optical(n.CachedMeasurements(projected=True)))
+                                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/benchmark_phase_performance_next.py", line 103, in optical
+    stats["parity_original"]=parity(original,candidate,base,expanded)
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/benchmark_phase_performance_next.py", line 40, in parity
+    return {"first":p.compare_rows(reference[0],other[0],base),
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/phase_performance.py", line 220, in compare_rows
+    raise RuntimeError("phase tensor or flags changed")
+RuntimeError: phase tensor or flags changed
+cache_and_bounded_maxima failed
+independent_shortlist_parallel parity_pass
+materialization_memoized parity_pass
+materialization_vectorized parity_pass
+materialization_threaded parity_pass
+Traceback (most recent call last):
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/benchmark_phase_performance_next.py", line 151, in <module>
+    with scale.inventory_size(8):main(sys.argv[1])
+                                 ~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/orthography/orthography/experiments/canonical-skeleton/benchmark_phase_performance_next.py", line 148, in main
+    raise RuntimeError("one or more independently archived performance candidates failed parity")
+RuntimeError: one or more independently archived performance candidates failed parity
