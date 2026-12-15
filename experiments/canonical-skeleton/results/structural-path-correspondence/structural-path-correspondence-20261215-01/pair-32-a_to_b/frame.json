@@ -1,0 +1,658 @@
+{
+  "labels": [
+    "P243/7",
+    "P243/5"
+  ],
+  "direction": "a_to_b",
+  "kind": "between",
+  "cohort": "P243",
+  "region": {
+    "original_residual": 0.426295471338543,
+    "common_residual": 0.426295471334581
+  },
+  "directory": "pair-32-a_to_b",
+  "metrics": {
+    "14/raw": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 0,
+          "topology_mismatch": 81,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 74,
+              "status": "topology_mismatch",
+              "nearest": 1.0261909553985058,
+              "whole_path": null
+            }
+          },
+          "geodesic_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 34,
+              "status": "topology_mismatch",
+              "nearest": 2.504657084225541,
+              "whole_path": null
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 34,
+              "status": "topology_mismatch",
+              "nearest": 0.770529131288009,
+              "whole_path": null
+            }
+          },
+          "path_length_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "geodesic_upper_bound": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": false,
+        "between_all_topology_mismatch": true,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": false
+          },
+          "geodesic_max": {
+            "available": false
+          },
+          "geodesic_arc_mean": {
+            "available": false
+          },
+          "path_length_max": {
+            "available": false
+          },
+          "geodesic_upper_bound": {
+            "available": false
+          }
+        },
+        "persistent_incidence_difference": true
+      }
+    },
+    "14/minimized": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 0,
+          "topology_mismatch": 81,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 77,
+              "status": "topology_mismatch",
+              "nearest": 1.2026409649055592,
+              "whole_path": null
+            }
+          },
+          "geodesic_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 30,
+              "status": "topology_mismatch",
+              "nearest": 2.722165620577309,
+              "whole_path": null
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 28,
+              "status": "topology_mismatch",
+              "nearest": 0.8366824642499598,
+              "whole_path": null
+            }
+          },
+          "path_length_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "geodesic_upper_bound": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": false,
+        "between_all_topology_mismatch": true,
+        "within_all_matched": false,
+        "metrics": {
+          "continuous_position_max": {
+            "available": false
+          },
+          "geodesic_max": {
+            "available": false
+          },
+          "geodesic_arc_mean": {
+            "available": false
+          },
+          "path_length_max": {
+            "available": false
+          },
+          "geodesic_upper_bound": {
+            "available": false
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    },
+    "18/raw": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 0,
+          "topology_mismatch": 81,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 25,
+              "status": "topology_mismatch",
+              "nearest": 1.084998682176482,
+              "whole_path": null
+            }
+          },
+          "geodesic_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 38,
+              "status": "topology_mismatch",
+              "nearest": 2.7519570671346782,
+              "whole_path": null
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 78,
+              "status": "topology_mismatch",
+              "nearest": 0.819704186451531,
+              "whole_path": null
+            }
+          },
+          "path_length_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "geodesic_upper_bound": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": false,
+        "between_all_topology_mismatch": true,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": false
+          },
+          "geodesic_max": {
+            "available": false
+          },
+          "geodesic_arc_mean": {
+            "available": false
+          },
+          "path_length_max": {
+            "available": false
+          },
+          "geodesic_upper_bound": {
+            "available": false
+          }
+        },
+        "persistent_incidence_difference": true
+      }
+    },
+    "18/minimized": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 0,
+          "topology_mismatch": 81,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 18,
+              "status": "topology_mismatch",
+              "nearest": 1.30690856084807,
+              "whole_path": null
+            }
+          },
+          "geodesic_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 40,
+              "status": "topology_mismatch",
+              "nearest": 2.9616358037362933,
+              "whole_path": null
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 34,
+              "status": "topology_mismatch",
+              "nearest": 0.8825388088862778,
+              "whole_path": null
+            }
+          },
+          "path_length_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "geodesic_upper_bound": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": false,
+        "between_all_topology_mismatch": true,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": false
+          },
+          "geodesic_max": {
+            "available": false
+          },
+          "geodesic_arc_mean": {
+            "available": false
+          },
+          "path_length_max": {
+            "available": false
+          },
+          "geodesic_upper_bound": {
+            "available": false
+          }
+        },
+        "persistent_incidence_difference": true
+      }
+    },
+    "24/raw": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 0,
+          "topology_mismatch": 81,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 73,
+              "status": "topology_mismatch",
+              "nearest": 1.0477026887488474,
+              "whole_path": null
+            }
+          },
+          "geodesic_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 61,
+              "status": "topology_mismatch",
+              "nearest": 2.747045206726466,
+              "whole_path": null
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 61,
+              "status": "topology_mismatch",
+              "nearest": 0.8515272737248927,
+              "whole_path": null
+            }
+          },
+          "path_length_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "geodesic_upper_bound": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": false,
+        "between_all_topology_mismatch": true,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": false
+          },
+          "geodesic_max": {
+            "available": false
+          },
+          "geodesic_arc_mean": {
+            "available": false
+          },
+          "path_length_max": {
+            "available": false
+          },
+          "geodesic_upper_bound": {
+            "available": false
+          }
+        },
+        "persistent_incidence_difference": true
+      }
+    },
+    "24/minimized": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 0,
+          "topology_mismatch": 81,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 73,
+              "status": "topology_mismatch",
+              "nearest": 1.3146953350206256,
+              "whole_path": null
+            }
+          },
+          "geodesic_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 50,
+              "status": "topology_mismatch",
+              "nearest": 2.8987613633666114,
+              "whole_path": null
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null,
+            "nearest_on_matched_subset": {
+              "tested": 0,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 0,
+              "median_delta": null,
+              "maximum_nearest": null
+            },
+            "worst_nearest_case": {
+              "flat_index": 60,
+              "status": "topology_mismatch",
+              "nearest": 0.8841172883887297,
+              "whole_path": null
+            }
+          },
+          "path_length_max": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "geodesic_upper_bound": {
+            "complete": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": false,
+        "between_all_topology_mismatch": true,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": false
+          },
+          "geodesic_max": {
+            "available": false
+          },
+          "geodesic_arc_mean": {
+            "available": false
+          },
+          "path_length_max": {
+            "available": false
+          },
+          "geodesic_upper_bound": {
+            "available": false
+          }
+        },
+        "persistent_incidence_difference": true
+      }
+    }
+  }
+}

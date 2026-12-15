@@ -1,0 +1,748 @@
+{
+  "labels": [
+    "P233/2/shear",
+    "P233/2"
+  ],
+  "direction": "a_to_b",
+  "kind": "same_ink_affine",
+  "cohort": "P233",
+  "region": {
+    "original_residual": 7.14119479666106e-08,
+    "common_residual": 7.14119479028233e-08
+  },
+  "directory": "pair-38-a_to_b",
+  "metrics": {
+    "14/raw": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 81,
+          "topology_mismatch": 0,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 81,
+            "minimum": 0.219629309227111,
+            "median": 0.3470006421143612,
+            "maximum": 0.7278255137447719,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 47,
+              "equal_within_tolerance": 34,
+              "median_delta": 0.00451315446331485,
+              "maximum_nearest": 0.7278255137447719
+            },
+            "worst_nearest_case": {
+              "flat_index": 75,
+              "status": "matched",
+              "nearest": 0.7278255137447719,
+              "whole_path": 0.7278255137447719
+            }
+          },
+          "geodesic_max": {
+            "complete": 81,
+            "minimum": 0.15845886424122213,
+            "median": 0.6269064424544941,
+            "maximum": 1.1070377378994891,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 53,
+              "higher_than_nearest": 6,
+              "equal_within_tolerance": 22,
+              "median_delta": -0.04674449884435394,
+              "maximum_nearest": 1.1070377378994891
+            },
+            "worst_nearest_case": {
+              "flat_index": 80,
+              "status": "matched",
+              "nearest": 1.1070377378994891,
+              "whole_path": 1.1070377378994891
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 81,
+            "minimum": 0.04391177950602974,
+            "median": 0.18303260056384527,
+            "maximum": 0.3242352680615645,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 5,
+              "higher_than_nearest": 76,
+              "equal_within_tolerance": 0,
+              "median_delta": 0.05709579374109837,
+              "maximum_nearest": 0.18606249761298665
+            },
+            "worst_nearest_case": {
+              "flat_index": 34,
+              "status": "matched",
+              "nearest": 0.18606249761298665,
+              "whole_path": 0.2741044867450742
+            }
+          },
+          "path_length_max": {
+            "complete": 81,
+            "minimum": 0.11104691139559808,
+            "median": 0.5215107542304376,
+            "maximum": 0.9029373954133879
+          },
+          "geodesic_upper_bound": {
+            "complete": 81,
+            "minimum": 0.2695057756368202,
+            "median": 0.8918442927280863,
+            "maximum": 1.4967673269941475
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": true,
+        "between_all_topology_mismatch": false,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": true,
+            "minimum_between": 0.219629309227111,
+            "maximum_within": 0.5343646034020846,
+            "margin": -0.3147352941749736
+          },
+          "geodesic_max": {
+            "available": true,
+            "minimum_between": 0.15845886424122213,
+            "maximum_within": 1.0657970261842902,
+            "margin": -0.907338161943068
+          },
+          "geodesic_arc_mean": {
+            "available": true,
+            "minimum_between": 0.04391177950602974,
+            "maximum_within": 0.3104251726236571,
+            "margin": -0.26651339311762734
+          },
+          "path_length_max": {
+            "available": true,
+            "minimum_between": 0.11104691139559808,
+            "maximum_within": 0.6870339064107664,
+            "margin": -0.5759869950151684
+          },
+          "geodesic_upper_bound": {
+            "available": true,
+            "minimum_between": 0.2695057756368202,
+            "maximum_within": 1.2091656653455618,
+            "margin": -0.9396598897087416
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    },
+    "14/minimized": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 81,
+          "topology_mismatch": 0,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 81,
+            "minimum": 0.22936484491451783,
+            "median": 0.3361877515610468,
+            "maximum": 0.6646363661551342,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 35,
+              "equal_within_tolerance": 46,
+              "median_delta": 0.0,
+              "maximum_nearest": 0.6646363661551342
+            },
+            "worst_nearest_case": {
+              "flat_index": 75,
+              "status": "matched",
+              "nearest": 0.6646363661551342,
+              "whole_path": 0.6646363661551342
+            }
+          },
+          "geodesic_max": {
+            "complete": 81,
+            "minimum": 0.6121959379772544,
+            "median": 1.1306046490795567,
+            "maximum": 1.6613913247630099,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 30,
+              "higher_than_nearest": 27,
+              "equal_within_tolerance": 24,
+              "median_delta": 0.0,
+              "maximum_nearest": 1.665646197124452
+            },
+            "worst_nearest_case": {
+              "flat_index": 29,
+              "status": "matched",
+              "nearest": 1.665646197124452,
+              "whole_path": 1.4841524356436322
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 81,
+            "minimum": 0.20771614718426687,
+            "median": 0.36753094812107223,
+            "maximum": 0.5453263009083426,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 9,
+              "higher_than_nearest": 72,
+              "equal_within_tolerance": 0,
+              "median_delta": 0.057294399777848115,
+              "maximum_nearest": 0.47413227043039685
+            },
+            "worst_nearest_case": {
+              "flat_index": 58,
+              "status": "matched",
+              "nearest": 0.47413227043039685,
+              "whole_path": 0.5453263009083426
+            }
+          },
+          "path_length_max": {
+            "complete": 81,
+            "minimum": 0.576496534728532,
+            "median": 1.077024223678317,
+            "maximum": 1.6613913247630085
+          },
+          "geodesic_upper_bound": {
+            "complete": 81,
+            "minimum": 1.0437996103844176,
+            "median": 1.8203440718165236,
+            "maximum": 2.5283316969778262
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": true,
+        "between_all_topology_mismatch": false,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": true,
+            "minimum_between": 0.22936484491451783,
+            "maximum_within": 0.5725121767417519,
+            "margin": -0.3431473318272341
+          },
+          "geodesic_max": {
+            "available": true,
+            "minimum_between": 0.6121959379772544,
+            "maximum_within": 1.0876648760684446,
+            "margin": -0.4754689380911903
+          },
+          "geodesic_arc_mean": {
+            "available": true,
+            "minimum_between": 0.20771614718426687,
+            "maximum_within": 0.3473141573715364,
+            "margin": -0.13959801018726956
+          },
+          "path_length_max": {
+            "available": true,
+            "minimum_between": 0.576496534728532,
+            "maximum_within": 0.6749680932368793,
+            "margin": -0.09847155850834732
+          },
+          "geodesic_upper_bound": {
+            "available": true,
+            "minimum_between": 1.0437996103844176,
+            "maximum_within": 1.3001007554523467,
+            "margin": -0.2563011450679291
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    },
+    "18/raw": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 81,
+          "topology_mismatch": 0,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 81,
+            "minimum": 0.263252940866075,
+            "median": 0.32872827244542024,
+            "maximum": 0.5194731952369972,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 53,
+              "equal_within_tolerance": 28,
+              "median_delta": 0.009929023400975068,
+              "maximum_nearest": 0.5194731952369972
+            },
+            "worst_nearest_case": {
+              "flat_index": 37,
+              "status": "matched",
+              "nearest": 0.5194731952369972,
+              "whole_path": 0.5194731952369972
+            }
+          },
+          "geodesic_max": {
+            "complete": 81,
+            "minimum": 0.2973016922149041,
+            "median": 0.5644840009438643,
+            "maximum": 1.139756564507013,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 66,
+              "higher_than_nearest": 0,
+              "equal_within_tolerance": 15,
+              "median_delta": -0.115389585981577,
+              "maximum_nearest": 1.2584442843347894
+            },
+            "worst_nearest_case": {
+              "flat_index": 4,
+              "status": "matched",
+              "nearest": 1.2584442843347894,
+              "whole_path": 1.139756564507013
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 81,
+            "minimum": 0.0821495218318492,
+            "median": 0.17591799782549397,
+            "maximum": 0.3027743556190493,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 13,
+              "higher_than_nearest": 68,
+              "equal_within_tolerance": 0,
+              "median_delta": 0.02967609506294766,
+              "maximum_nearest": 0.20612555572260732
+            },
+            "worst_nearest_case": {
+              "flat_index": 40,
+              "status": "matched",
+              "nearest": 0.20612555572260732,
+              "whole_path": 0.29093537097086486
+            }
+          },
+          "path_length_max": {
+            "complete": 81,
+            "minimum": 0.22757591492622753,
+            "median": 0.4956843969713489,
+            "maximum": 0.6674732225463551
+          },
+          "geodesic_upper_bound": {
+            "complete": 81,
+            "minimum": 0.3815989247719398,
+            "median": 0.9322990372192277,
+            "maximum": 1.804263900572165
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": true,
+        "between_all_topology_mismatch": false,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": true,
+            "minimum_between": 0.263252940866075,
+            "maximum_within": 0.4671786452670316,
+            "margin": -0.20392570440095664
+          },
+          "geodesic_max": {
+            "available": true,
+            "minimum_between": 0.2973016922149041,
+            "maximum_within": 0.792779049647697,
+            "margin": -0.49547735743279286
+          },
+          "geodesic_arc_mean": {
+            "available": true,
+            "minimum_between": 0.0821495218318492,
+            "maximum_within": 0.1845315636256138,
+            "margin": -0.10238204179376459
+          },
+          "path_length_max": {
+            "available": true,
+            "minimum_between": 0.22757591492622753,
+            "maximum_within": 0.4839097433963959,
+            "margin": -0.2563338284701684
+          },
+          "geodesic_upper_bound": {
+            "available": true,
+            "minimum_between": 0.3815989247719398,
+            "maximum_within": 1.0292128884716036,
+            "margin": -0.6476139636996638
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    },
+    "18/minimized": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 81,
+          "topology_mismatch": 0,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 81,
+            "minimum": 0.22485140338083992,
+            "median": 0.34342671362294924,
+            "maximum": 0.4640029346770443,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 55,
+              "equal_within_tolerance": 26,
+              "median_delta": 0.010841325359659482,
+              "maximum_nearest": 0.4640029346770443
+            },
+            "worst_nearest_case": {
+              "flat_index": 37,
+              "status": "matched",
+              "nearest": 0.4640029346770443,
+              "whole_path": 0.4640029346770443
+            }
+          },
+          "geodesic_max": {
+            "complete": 81,
+            "minimum": 0.7517670630851034,
+            "median": 1.451083422916748,
+            "maximum": 1.98542881267563,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 57,
+              "higher_than_nearest": 18,
+              "equal_within_tolerance": 6,
+              "median_delta": -0.06306889902601442,
+              "maximum_nearest": 2.032819318362758
+            },
+            "worst_nearest_case": {
+              "flat_index": 3,
+              "status": "matched",
+              "nearest": 2.032819318362758,
+              "whole_path": 1.863593391198428
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 81,
+            "minimum": 0.2427982705070661,
+            "median": 0.46774725927776895,
+            "maximum": 0.6539215060847993,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 2,
+              "higher_than_nearest": 79,
+              "equal_within_tolerance": 0,
+              "median_delta": 0.0949841068607234,
+              "maximum_nearest": 0.5109358609377253
+            },
+            "worst_nearest_case": {
+              "flat_index": 66,
+              "status": "matched",
+              "nearest": 0.5109358609377253,
+              "whole_path": 0.6539215060847993
+            }
+          },
+          "path_length_max": {
+            "complete": 81,
+            "minimum": 0.751767063085103,
+            "median": 1.451083422916748,
+            "maximum": 1.9365033987658864
+          },
+          "geodesic_upper_bound": {
+            "complete": 81,
+            "minimum": 0.9100808678737407,
+            "median": 1.9810229439177527,
+            "maximum": 3.038143368286372
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": true,
+        "between_all_topology_mismatch": false,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": true,
+            "minimum_between": 0.22485140338083992,
+            "maximum_within": 0.4671786452670316,
+            "margin": -0.2423272418861917
+          },
+          "geodesic_max": {
+            "available": true,
+            "minimum_between": 0.7517670630851034,
+            "maximum_within": 1.1760256820655792,
+            "margin": -0.4242586189804758
+          },
+          "geodesic_arc_mean": {
+            "available": true,
+            "minimum_between": 0.2427982705070661,
+            "maximum_within": 0.35398811977883193,
+            "margin": -0.11118984927176584
+          },
+          "path_length_max": {
+            "available": true,
+            "minimum_between": 0.751767063085103,
+            "maximum_within": 0.8883520953998767,
+            "margin": -0.1365850323147737
+          },
+          "geodesic_upper_bound": {
+            "available": true,
+            "minimum_between": 0.9100808678737407,
+            "maximum_within": 1.4136644916261183,
+            "margin": -0.5035836237523776
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    },
+    "24/raw": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 81,
+          "topology_mismatch": 0,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 81,
+            "minimum": 0.20095183910244926,
+            "median": 0.3610141823119207,
+            "maximum": 0.6864955128192511,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 48,
+              "equal_within_tolerance": 33,
+              "median_delta": 0.012138357704232605,
+              "maximum_nearest": 0.6864955128192511
+            },
+            "worst_nearest_case": {
+              "flat_index": 15,
+              "status": "matched",
+              "nearest": 0.6864955128192511,
+              "whole_path": 0.6864955128192511
+            }
+          },
+          "geodesic_max": {
+            "complete": 81,
+            "minimum": 0.21345225837742987,
+            "median": 0.5694493387701467,
+            "maximum": 1.0278918754653978,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 75,
+              "higher_than_nearest": 1,
+              "equal_within_tolerance": 5,
+              "median_delta": -0.11932183940189045,
+              "maximum_nearest": 1.1472137148672878
+            },
+            "worst_nearest_case": {
+              "flat_index": 12,
+              "status": "matched",
+              "nearest": 1.1472137148672878,
+              "whole_path": 1.0278918754653978
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 81,
+            "minimum": 0.04937426951766584,
+            "median": 0.17495059621733758,
+            "maximum": 0.26331400233405927,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 16,
+              "higher_than_nearest": 65,
+              "equal_within_tolerance": 0,
+              "median_delta": 0.036064949448881806,
+              "maximum_nearest": 0.1699648839747341
+            },
+            "worst_nearest_case": {
+              "flat_index": 5,
+              "status": "matched",
+              "nearest": 0.1699648839747341,
+              "whole_path": 0.23101085911420205
+            }
+          },
+          "path_length_max": {
+            "complete": 81,
+            "minimum": 0.14731911373073503,
+            "median": 0.47961950696234923,
+            "maximum": 0.7397805969926141
+          },
+          "geodesic_upper_bound": {
+            "complete": 81,
+            "minimum": 0.2525583472451509,
+            "median": 0.9494232453249078,
+            "maximum": 1.4858646093083179
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": true,
+        "between_all_topology_mismatch": false,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": true,
+            "minimum_between": 0.20095183910244926,
+            "maximum_within": 0.456706702044301,
+            "margin": -0.2557548629418518
+          },
+          "geodesic_max": {
+            "available": true,
+            "minimum_between": 0.21345225837742987,
+            "maximum_within": 0.7927751781281143,
+            "margin": -0.5793229197506844
+          },
+          "geodesic_arc_mean": {
+            "available": true,
+            "minimum_between": 0.04937426951766584,
+            "maximum_within": 0.21760008047802737,
+            "margin": -0.16822581096036154
+          },
+          "path_length_max": {
+            "available": true,
+            "minimum_between": 0.14731911373073503,
+            "maximum_within": 0.5739559824158591,
+            "margin": -0.42663686868512407
+          },
+          "geodesic_upper_bound": {
+            "available": true,
+            "minimum_between": 0.2525583472451509,
+            "maximum_within": 1.002260559187242,
+            "margin": -0.7497022119420911
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    },
+    "24/minimized": {
+      "between": {
+        "tested": 81,
+        "status": {
+          "matched": 81,
+          "topology_mismatch": 0,
+          "search_capped": 0
+        },
+        "metrics": {
+          "continuous_position_max": {
+            "complete": 81,
+            "minimum": 0.19863616081790963,
+            "median": 0.3746076054203499,
+            "maximum": 0.6308971726383799,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 0,
+              "higher_than_nearest": 50,
+              "equal_within_tolerance": 31,
+              "median_delta": 0.005097552635737468,
+              "maximum_nearest": 0.6308971726383799
+            },
+            "worst_nearest_case": {
+              "flat_index": 15,
+              "status": "matched",
+              "nearest": 0.6308971726383799,
+              "whole_path": 0.6308971726383799
+            }
+          },
+          "geodesic_max": {
+            "complete": 81,
+            "minimum": 0.6052239631134704,
+            "median": 1.3704963974498492,
+            "maximum": 1.889286213900018,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 66,
+              "higher_than_nearest": 10,
+              "equal_within_tolerance": 5,
+              "median_delta": -0.14059993929231407,
+              "maximum_nearest": 2.004087573653247
+            },
+            "worst_nearest_case": {
+              "flat_index": 6,
+              "status": "matched",
+              "nearest": 2.004087573653247,
+              "whole_path": 1.7735786303420884
+            }
+          },
+          "geodesic_arc_mean": {
+            "complete": 81,
+            "minimum": 0.15879356409293516,
+            "median": 0.4344710335780734,
+            "maximum": 0.6172991312679403,
+            "nearest_on_matched_subset": {
+              "tested": 81,
+              "lower_than_nearest": 8,
+              "higher_than_nearest": 73,
+              "equal_within_tolerance": 0,
+              "median_delta": 0.058915258865392284,
+              "maximum_nearest": 0.5271890169279121
+            },
+            "worst_nearest_case": {
+              "flat_index": 58,
+              "status": "matched",
+              "nearest": 0.5271890169279121,
+              "whole_path": 0.6172991312679403
+            }
+          },
+          "path_length_max": {
+            "complete": 81,
+            "minimum": 0.4164056570661736,
+            "median": 1.37049639744985,
+            "maximum": 1.8892862139000175
+          },
+          "geodesic_upper_bound": {
+            "complete": 81,
+            "minimum": 0.8133536553906056,
+            "median": 1.847030375404187,
+            "maximum": 2.99339856848849
+          }
+        }
+      },
+      "separation": {
+        "between_all_matched": true,
+        "between_all_topology_mismatch": false,
+        "within_all_matched": true,
+        "metrics": {
+          "continuous_position_max": {
+            "available": true,
+            "minimum_between": 0.19863616081790963,
+            "maximum_within": 0.46956691578781684,
+            "margin": -0.2709307549699072
+          },
+          "geodesic_max": {
+            "available": true,
+            "minimum_between": 0.6052239631134704,
+            "maximum_within": 1.1982745567444057,
+            "margin": -0.5930505936309354
+          },
+          "geodesic_arc_mean": {
+            "available": true,
+            "minimum_between": 0.15879356409293516,
+            "maximum_within": 0.3425663628014346,
+            "margin": -0.18377279870849944
+          },
+          "path_length_max": {
+            "available": true,
+            "minimum_between": 0.4164056570661736,
+            "maximum_within": 0.8715356290027576,
+            "margin": -0.455129971936584
+          },
+          "geodesic_upper_bound": {
+            "available": true,
+            "minimum_between": 0.8133536553906056,
+            "maximum_within": 1.6519394020395892,
+            "margin": -0.8385857466489837
+          }
+        },
+        "persistent_incidence_difference": false
+      }
+    }
+  }
+}
