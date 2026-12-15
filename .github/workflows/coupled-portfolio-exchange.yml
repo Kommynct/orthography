@@ -1,0 +1,119 @@
+name: Phase232 coupled portfolio exchange
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/coupled-portfolio-exchange-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-coupled-portfolio-exchange
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[coupled-portfolio-exchange]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify exact frozen request and source
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/coupled-portfolio-exchange-request.json'
+          r=json.loads(pathlib.Path(rel).read_text())
+          assert set(r)=={'schema','mode','source_commit','protected','id'}
+          assert r['schema']==1 and r['mode']=='coupled-portfolio-exchange-controls' and r['protected']=='never_read'
+          assert r['id']=='coupled-portfolio-exchange-20261215-01'
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==r['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/coupled-portfolio-exchange')/r['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing hash-locked runtime
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/physical-env"
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip check
+          "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
+      - name: Verify free geometry and run bounded joint search
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton"
+          py="$RUNNER_TEMP/physical-env/bin/python"
+          out="experiments/canonical-skeleton/results/coupled-portfolio-exchange/coupled-portfolio-exchange-20261215-01"
+          mkdir -p "$out"
+          rc=0
+          "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory test_measured_topology_constructor test_adaptive_surgery_constructor test_free_geometry_state test_geometry_access_audit test_boundary_conforming test_autonomous_free_geometry test_affine_joint_selection test_coherent_free_geometry test_phase_robust_geometry test_constraint_portfolio test_whole_path_restoration test_conflict_path_restoration test_portfolio_exchange -v 2>&1 | tee "$out/tests.log" || rc=$?
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/coupled_portfolio_selection.py "$out" 2>&1 | tee "$out/constructor.log" || rc=$?
+          fi
+          if test "$rc" = 0; then
+            "$py" - "$out/summary.json" <<'PY' || rc=$?
+          import json,sys,pathlib
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='COUPLED_PORTFOLIO_EXCHANGE_CONTROLS_ONLY'
+          assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used','reference_used_for_synthesis'))
+          assert r['autonomous_search_tested'] is True and r['empty_identities']==4
+          assert r['historical_exchange_control']['phase_flags']==249 and r['historical_exchange_control']['audit_flags']==820
+          assert r['historical_exchange_control']['audit_by_pair']['0/1']==329
+          assert len(r['replaced_operations'])==4
+          assert r['portfolio_cap']==4
+          assert r['poll_offset']==226001
+          assert (pathlib.Path(sys.argv[1]).parent/'historical-exchange-audit.json').exists()
+          assert 1<=len(r['trace'])<=5
+          if r['final'] is not None:
+              assert len(r['final']['paths'])==4 and len(r['final']['coherence'])==4
+              assert all(r['final']['channels'][name]['tested']==6 for name in
+                  ('14/raw','14/minimized','18/raw','18/minimized','24/raw','24/minimized'))
+              assert r['final']['affine']['tested']==6 and r['final']['affine']['exact_flags']==0
+              assert r['final_remeasurement_max_error']<=1e-6
+              assert r['phase_remeasurement_max_error']<=1e-6
+              assert r['final']['independent_phase']['tested']==900
+              assert r['independent_phase_audit']['tested']==2916
+              assert len(r['final']['phase_persistence'])==4
+              assert len(r['independent_phase_audit']['self_persistence'])==4
+              assert 1<=len(r['final_portfolio'])<=4
+              assert (pathlib.Path(sys.argv[1]).parent/'final-group/controls.png').exists()
+              for view in ('filled','raw','minimized'):
+                  assert (pathlib.Path(sys.argv[1]).parent/f'final-phases-{view}.png').exists()
+              for file in ('controls.png','generated-axes.png','raw-controls.png','minimized-controls.png'):
+                  assert (pathlib.Path(sys.argv[1]).parent/file).exists()
+          for row in r['trace']:
+              assert (pathlib.Path(sys.argv[1]).parent/f"round-{row['round']}.json").exists()
+              assert len(row['affine_trials'])<=4 and len(row['retained'])<=4
+              assert all(z['count']==len(z['skipped'])<=3 for z in row['exchange_slots'])
+              assert max(row['option_counts']) <= (r['birth_polls'] if row['round']==0 else len(r['operations'])+1)
+              if 'joint_combinations' in row:
+                  assert (pathlib.Path(sys.argv[1]).parent/f"phase-pairs-{row['round']}.npz").exists()
+                  assert (pathlib.Path(sys.argv[1]).parent/row['pair_table_file']).exists()
+          PY
+          fi
+          if test "$rc" != 0; then
+            printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"source":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          find "$out" -type f -print0 | sort -z | xargs -0 sha256sum
+          test "$(du -sb "$out" | cut -f1)" -le 31457280
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Phase232 coupled portfolio exchange or failure'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$rc"
