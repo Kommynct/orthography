@@ -61,7 +61,7 @@ def state_row(state):
 def write_json(path,data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
 
-def main(out,fast=None,affine=None):
+def main(out,fast=None,affine=None,materializer=None):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     fixture=historic(out);write_json(out/"historical-four-qualification.json",fixture)
     empty=q.joint_empty()
@@ -78,6 +78,16 @@ def main(out,fast=None,affine=None):
     audit_affine=q.audit_affine if affine is None else affine.audit
     result["optimized_backend"]=fast is not None
     result["parallel_affine"]=affine is not None
+    result["deep_optimized"]=materializer is not None
+    def materialize_tasks(tasks):
+        if materializer is not None:
+            return materializer.materialize(tasks,capture_errors=True)
+        output=[]
+        for task in tasks:
+            try:output.append(c.materialize(*task))
+            except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
+                output.append({"materialization_error":str(exc)})
+        return output
     archive=[];cache={};history=[];serial=0
     for step in range(q.ROUNDS+1):
         if step and not archive:break
@@ -92,7 +102,7 @@ def main(out,fast=None,affine=None):
         rows=None if parent is None else parent["rows"]
         pr=None if parent is None else parent["phase_rows"]
         w=None if parent is None else parent["summary"]["affine"]
-        options=[];proposals=[];attempts=[];exchange_slots=[]
+        options=[];proposals=[];attempts=[];exchange_slots=[];plans=[];pending=[]
         for i in range(q.N):
             block=[] if group is None else [group[i]]
             trees=r.robust_conflicts(i,group,pr)
@@ -100,6 +110,7 @@ def main(out,fast=None,affine=None):
             exchanges,skipped=e.exchange_options(archive,parent,i,step,ops)
             exchange_slots.append({"identity":i,"count":len(exchanges),"skipped":sorted(skipped),
                                    "sources":[z["record"]["constructive_guide"]["retained_source_state"] for z in exchanges]})
+            local=[]
             for j,op in enumerate(ops):
                 if op in skipped or (group is not None and op in f.RESERVED):continue
                 k=POLL_OFFSET+step*100003+i*3001+j*151
@@ -114,15 +125,27 @@ def main(out,fast=None,affine=None):
                     else:s=q.edit(group[i]["s"],k,op,trees,1.4/(1.+.35*(step-1)))
                     if s is None:
                         attempts.append({"identity":i,"number":j+1,"operation":op,"unavailable":True,"guide":guide});continue
-                    z=c.materialize(s,i,j+1,op)
-                    if guide is not None:z["record"]["constructive_guide"]=guide
-                    proposals.append(z)
-                    if "phases" in z:block.append(z)
+                    local.append((len(pending),guide))
+                    pending.append((s,i,j+1,op))
                 except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
                     attempts.append({"identity":i,"number":j+1,"operation":op,"error":str(exc)})
+            plans.append((block,local,exchanges,len(ops)+(1 if group is not None else 0)))
+        measured=materialize_tasks(pending)
+        if len(measured)!=len(pending):raise RuntimeError("materialization task coverage")
+        for block,local,exchanges,cap in plans:
+            for k,guide in local:
+                z=measured[k]
+                _,i,num,op=pending[k]
+                if "materialization_error" in z:
+                    attempts.append({"identity":i,"number":num,"operation":op,"error":z["materialization_error"]})
+                    continue
+                if guide is not None:z["record"]["constructive_guide"]=guide
+                proposals.append(z)
+                if "phases" in z:block.append(z)
             proposals.extend(exchanges);block.extend(exchanges)
-            if len(block)>(len(ops)+(1 if group is not None else 0)):raise ValueError("local option budget exceeded")
+            if len(block)>cap:raise ValueError("local option budget exceeded")
             options.append(block)
+        attempts.sort(key=lambda z:(z["identity"],z["number"]))
         record={"round":step,"focus":focus,"parent":None if parent is None else parent["id"],
                 "option_counts":[len(z) for z in options],"attempts":attempts,"exchange_slots":exchange_slots,"affine_trials":[],"feedback":[]}
         fresh=[];mark("proposals")
@@ -150,6 +173,7 @@ def main(out,fast=None,affine=None):
                         history.append((f"r{step} provisional {source['focus']}",
                                        [z["s"].graph for z in provisional],
                                        [z["d"] for z in provisional]))
+                    pending=[];guides=[]
                     for i in range(q.N):
                         k=POLL_OFFSET+step*100003+i*3001+31007+slot*151
                         num=len(OPS)+len(e.FOCI)+slot+1
@@ -158,15 +182,21 @@ def main(out,fast=None,affine=None):
                             if s is None:
                                 rec["attempts"].append({"identity":i,"unavailable":True,"guide":guide})
                                 continue
-                            z=c.materialize(s,i,num,op)
-                            z["record"]["constructive_guide"]={"source_choice":choice,
-                                "source_focus":source["focus"],"source_local_option":choice[i],
-                                "source_geometry":provisional[i]["record"]["state"],"feedback":guide}
-                            proposals.append(z)
-                            rec["attempts"].append({"identity":i,"proposal_number":num,"measured":"phases" in z})
-                            if "phases" in z:options[i].append(z)
+                            pending.append((s,i,num,op));guides.append(guide)
                         except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
                             rec["attempts"].append({"identity":i,"error":str(exc)})
+                    for task,guide,z in zip(pending,guides,materialize_tasks(pending),strict=True):
+                        _,i,num,_=task
+                        if "materialization_error" in z:
+                            rec["attempts"].append({"identity":i,"error":z["materialization_error"]})
+                            continue
+                        z["record"]["constructive_guide"]={"source_choice":choice,
+                            "source_focus":source["focus"],"source_local_option":choice[i],
+                            "source_geometry":provisional[i]["record"]["state"],"feedback":guide}
+                        proposals.append(z)
+                        rec["attempts"].append({"identity":i,"proposal_number":num,"measured":"phases" in z})
+                        if "phases" in z:options[i].append(z)
+                    rec["attempts"].sort(key=lambda z:z["identity"])
                     record["feedback"].append(rec)
                 record["option_counts"]=[len(z) for z in options]
                 if max(record["option_counts"])>len(OPS)+1:raise ValueError("feedback option budget exceeded")
@@ -187,7 +217,13 @@ def main(out,fast=None,affine=None):
             choices,stats=scale.shortlist(options,table,robust,None if parent is None else parent["profile"])
             mark("joint_search")
             record.update(**stats,unique_phase_descriptions=counts,pair_table_file=tablefile)
-            for choice_row in choices:
+            originals=None
+            if materializer is not None:
+                trials=[[options[i][j] for i,j in enumerate(row["choice"])] for row in choices]
+                originals=materializer.original_groups(trials)
+                if len(originals)!=len(choices):raise RuntimeError("independent shortlist coverage")
+                mark("parallel_original_shortlist")
+            for trial_index,choice_row in enumerate(choices):
                 choice=choice_row["choice"];trial=[options[i][j] for i,j in enumerate(choice)]
                 dd=[z["d"] for z in trial];rr=q.group_rows(table,choice)
                 pp=q.group_rows(robust,choice);scores=r.group_scores(tensor,keys,choice)
@@ -197,7 +233,8 @@ def main(out,fast=None,affine=None):
                                   "feedback_sources":[{"identity":i,"operation":z["record"]["operation"],"source_choice":z["record"]["constructive_guide"]["source_choice"]} for i,(j,z) in enumerate(zip(choice,trial)) if group is not None and j!=0 and z["record"]["operation"] in f.OPS]}
                 if fast is not None:
                     import phase_performance as perf
-                    rr,pp,scores,verification=perf.verify_trial(trial,choice,table,robust,tensor,keys)
+                    rr,pp,scores,verification=perf.verify_trial(trial,choice,table,robust,tensor,keys,
+                        original=None if originals is None else originals[trial_index])
                     entry["independent_optical_verification"]=verification
                     choice_row={**choice_row,"profile":c.profile(rr,pp,[z["record"] for z in trial])}
                     if not t.protected(None if parent is None else parent["profile"],choice_row["profile"]):
@@ -257,6 +294,7 @@ def main(out,fast=None,affine=None):
         write_json(out/"summary.json",result)
         print("round",step,"focus",focus,"parent",record["parent"],"retained",sorted(retained),flush=True)
         if not archive:break
+    audit_started=perf_counter()
     if archive:
         best=e.pick_state(archive,"balanced")
         group=best["group"];rows=best["rows"]
@@ -316,6 +354,7 @@ def main(out,fast=None,affine=None):
                 "remeasurement_max_error":error,
                 "nine_phase_diagnostic_pass":bool(summary["structurally_feasible_at_measured_phases"] and
                     audit["flags"]==0 and not any(z["mismatches"] for z in audit["topology"]))})
+    result["final_audit_seconds"]=perf_counter()-audit_started
     result["limits"]=[
         "Eight fresh empty states; no Phase233 geometry seed. Four local rounds, one active portfolio trajectory per round, four measured affine trial groups per round.",
         "Exact finite-domain feasibility with explicit node/solution caps; bounded multi-focus restoration beams use optimistic componentwise minima of measured factors. Complete choices re-evaluated from all 28 pair responses. No claim that the Cartesian product or continuous shape space has been exhausted.",
@@ -345,5 +384,20 @@ if __name__=="__main__":
             # made parallel affine fitting slower than cached serial fitting.
             with perf.Measurements() as fast:
                 main(sys.argv[1],fast)
+        elif sys.argv[2:]==["--deep-optimized"]:
+            import phase_performance_deep as deep
+            import phase_performance_next as perf
+            budget=min(6144*perf.MIB,perf.memory_limit()*2//5)
+            start=perf_counter()
+            with deep.VisiblePool(fast_dp=True) as materializer,deep.PackedChannels(budget=budget) as fast:
+                main(sys.argv[1],fast,materializer=materializer)
+            target=Path(sys.argv[1])/"summary.json"
+            result=json.loads(target.read_text())
+            result["end_to_end_seconds"]=perf_counter()-start
+            result["packed_cache_budget_bytes"]=budget
+            try:
+                result["cgroup_peak_bytes"]=int(Path("/sys/fs/cgroup/memory.peak").read_text())
+            except (OSError,ValueError):result["cgroup_peak_bytes"]=None
+            write_json(target,result)
         elif len(sys.argv)==2:main(sys.argv[1])
-        else:raise SystemExit("usage: eight_identity_selection.py OUT [--optimized]")
+        else:raise SystemExit("usage: eight_identity_selection.py OUT [--optimized|--deep-optimized]")

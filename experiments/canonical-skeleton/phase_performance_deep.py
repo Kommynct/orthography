@@ -217,7 +217,12 @@ class VisiblePool:
                 if value is None:os.environ.pop(k,None)
                 else:os.environ[k]=value
 
-    def materialize(self,tasks):
+    def original_groups(self,trials):
+        # Same pool, same original uncached scorer; no geometry transport.
+        return list(self.pool.map(n.original_group_table,
+                                  map(n.numeric_options,trials),chunksize=1))
+
+    def materialize(self,tasks,*,capture_errors=False):
         original_visible=q.visible_description;original_axis=a.describe
         out=[];pending={}
         submitted=reused=0
@@ -263,7 +268,11 @@ class VisiblePool:
                                 if not z.is_empty and z.is_valid:submit(z)
                             except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException):
                                 continue
-                    for task in batch:out.append(w.materialize(*task))
+                    for task in batch:
+                        try:out.append(w.materialize(*task))
+                        except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
+                            if not capture_errors:raise
+                            out.append({"materialization_error":str(exc)})
                     # Consume speculative work even when nominal rejection
                     # makes its descriptions unnecessary to the result.
                     for future in pending.values():future.result()

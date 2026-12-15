@@ -247,9 +247,9 @@ def compare_rows(old,new,options):
     return {"tensor_max_error":diff,"row_max_error":row_error,"flags_identical":True,
             "changed_witness_rows":changed,"changed_witness_max_error":error}
 
-def verify_trial(trial,choice,nominal,robust,tensor,keys):
+def verify_trial(trial,choice,nominal,robust,tensor,keys,*,original=None):
     options=[[z] for z in trial]
-    original=r.phase_tables(options)
+    if original is None:original=r.phase_tables(options)
     lookup={key:j for j,key in enumerate(keys)}
     selected_keys=[(i,j,0,0) for i,j in q.PAIRS]
     source=[(i,j,choice[i],choice[j]) for i,j in q.PAIRS]
