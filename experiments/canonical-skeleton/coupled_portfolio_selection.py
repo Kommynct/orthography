@@ -125,7 +125,7 @@ def main(out):
                 pp=q.group_rows(robust,choice);scores=r.group_scores(tensor,keys,choice)
                 serial+=1;entry={"id":serial,"choice":choice,"focus":choice_row["focus"],"decision":"not_retained",
                                   "conflict_support":choice_row["conflict_support"],
-                                  "exchange_sources":[z["record"].get("constructive_guide") for z in trial if z["record"]["operation"]=="portfolio_exchange"]}
+                                  "exchange_sources":[z["record"].get("constructive_guide") for j,z in zip(choice,trial) if group is not None and j!=0 and z["record"]["operation"]=="portfolio_exchange"]}
                 try:
                     ww=q.audit_affine(dd,cache)
                     summary=r.summary(trial,rr,ww,pp,scores)

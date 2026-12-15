@@ -89,7 +89,7 @@ def shortlist(options,nominal,robust,parent):
         if not t.protected(parent,p):continue
         if parent is not None and dominates(parent,p):continue
         eligible+=1
-        has_exchange=any(z["operation"]=="portfolio_exchange" for z in records)
+        has_exchange=parent is not None and any(j!=0 and z["operation"]=="portfolio_exchange" for j,z in zip(choice,records))
         exchange_choices+=has_exchange
         complete_choices+=t.failures(p)==0
         sig=x.support_signature(rr,pp,p);num=w.signature(p)
