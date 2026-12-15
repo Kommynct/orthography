@@ -85,7 +85,7 @@ def archive_tables(out,table):
         json.dump({"nominal":[{"key":k,"rows":z} for k,z in nominal.items()],
                    "robust":[{"key":k,"rows":z} for k,z in robust.items()]},f,allow_nan=False)
 
-def run_arm(name,out,budget,constructor=None):
+def run_arm(name,out,budget,constructor=None,*,constructor_pool=False):
     out.mkdir(parents=True,exist_ok=True)
     started=perf_counter();times={};optical_calls=[];materializations=[]
     result={"name":name,"empty_identities":q.N,"slots_per_identity":q.BIRTH_POLLS,
@@ -106,7 +106,9 @@ def run_arm(name,out,budget,constructor=None):
                                      **pool.last})
             return out
         start=perf_counter()
-        if constructor is not None:options,proposals,attempts,trace=constructor(empty,OFFSET,measure,materialize)
+        if constructor is not None:
+            kwargs={"pool":pool} if constructor_pool else {}
+            options,proposals,attempts,trace=constructor(empty,OFFSET,measure,materialize,**kwargs)
         elif name=="blind_birth":options,proposals,attempts,trace=baseline(empty,OFFSET,materialize)
         else:options,proposals,attempts,trace=g.construct(empty,OFFSET,measure,materialize)
         if all(options) and last_table is None:measure(options)
@@ -128,6 +130,8 @@ def run_arm(name,out,budget,constructor=None):
             archive_tables(out,last_table)
             choices,stats=scale.shortlist(options,nominal,robust,None)
             result["joint_search"]=stats
+            from whole_path_growth import support_report
+            result["domain_support"]=support_report(options,nominal,robust)
             trials=[[options[i][j] for i,j in enumerate(row["choice"])] for row in choices]
             times["archive_and_joint_selection"]=perf_counter()-start
             if len(trials)>h.BUDGET:raise RuntimeError("affine trial budget changed")
