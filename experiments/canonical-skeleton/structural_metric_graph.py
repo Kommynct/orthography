@@ -125,11 +125,14 @@ def project(points,g):
     proj=g.starts[None,:,:]+t[:,:,None]*g.vectors[None,:,:]
     residual=points[:,None,:]-proj
     d2=np.einsum("nki,nki->nk",residual,residual)
-    row=np.arange(len(points));k=d2.argmin(axis=1)
+    row=np.arange(len(points))
+    nearest=np.sqrt(d2.min(axis=1))
+    near=d2<=(nearest[:,None]+TOL)**2
+    # Deterministic numerical ties, including after an orthogonal change.
+    k=near.argmax(axis=1)
     closest=proj[row,k];distance=np.sqrt(d2[row,k])
     # Multiple incident edges projecting to the same embedded node are
     # not ambiguous. Distinct equally-near locations are reported.
-    near=d2<=d2[row,k,None]+TOL**2
     different=np.sum((proj-closest[:,None,:])**2,axis=2)>TOL**2
     ambiguous=np.any(near&different,axis=1)
     return k,t[row,k],distance,ambiguous
