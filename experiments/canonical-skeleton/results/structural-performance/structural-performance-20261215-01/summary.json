@@ -1,0 +1,311 @@
+{
+  "status": "STRUCTURAL_PERFORMANCE_CONTROLS_ONLY",
+  "source_commit": "13d6d9064830f483f48e7c3dfbee3775f5e5a105",
+  "alphabet_generated": false,
+  "formal_synthesis_authorized": false,
+  "protected_outcomes_read": false,
+  "historical_seed_used": false,
+  "reference_used_for_synthesis": false,
+  "inventory_size": 8,
+  "workers": 4,
+  "full_transforms": 1200,
+  "numpy_version": "2.3.5",
+  "shapely_version": "2.1.2",
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "materialization_seconds": 49.69807576399998,
+  "base_options": [
+    8,
+    7,
+    8,
+    8,
+    7,
+    8,
+    7,
+    8
+  ],
+  "extended_options": [
+    10,
+    9,
+    10,
+    10,
+    9,
+    10,
+    9,
+    10
+  ],
+  "attempts": [],
+  "phase": {
+    "baseline_first_seconds": 61.60970239599999,
+    "baseline_expanded_seconds": 84.38379337000003,
+    "optimized_first_seconds": 31.38122779500003,
+    "optimized_expanded_seconds": 43.08942595100001,
+    "total_speedup": 1.9604164650406553,
+    "expanded_speedup": 1.9583410896668414,
+    "first_parity": {
+      "tensor_max_error": 0.0,
+      "row_max_error": 0.0,
+      "flags_identical": true,
+      "changed_witness_rows": 0,
+      "changed_witness_max_error": 0.0
+    },
+    "expanded_parity": {
+      "tensor_max_error": 0.0,
+      "row_max_error": 0.0,
+      "flags_identical": true,
+      "changed_witness_rows": 0,
+      "changed_witness_max_error": 0.0
+    },
+    "first_stats": {
+      "axis": {
+        "unique_centered": 52,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 2704,
+        "full_transform_rows": 62400,
+        "scored_transform_rows": 47424,
+        "dot_products": 2466048,
+        "uncached_dot_products": 3244800,
+        "seconds": 1.0291899700000045
+      },
+      "14/raw": {
+        "unique_centered": 303,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 91809,
+        "full_transform_rows": 363600,
+        "scored_transform_rows": 276339,
+        "dot_products": 83730717,
+        "uncached_dot_products": 110170800,
+        "seconds": 4.655408850999947
+      },
+      "14/minimized": {
+        "unique_centered": 300,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 90000,
+        "full_transform_rows": 360000,
+        "scored_transform_rows": 273600,
+        "dot_products": 82080000,
+        "uncached_dot_products": 108000000,
+        "seconds": 4.695835837999994
+      },
+      "18/raw": {
+        "unique_centered": 302,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 91204,
+        "full_transform_rows": 362400,
+        "scored_transform_rows": 275429,
+        "dot_products": 83179558,
+        "uncached_dot_products": 109444800,
+        "seconds": 4.763179707000006
+      },
+      "18/minimized": {
+        "unique_centered": 298,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 88804,
+        "full_transform_rows": 357600,
+        "scored_transform_rows": 271776,
+        "dot_products": 80989248,
+        "uncached_dot_products": 106564800,
+        "seconds": 5.131100327000013
+      },
+      "24/raw": {
+        "unique_centered": 303,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 91809,
+        "full_transform_rows": 363600,
+        "scored_transform_rows": 276340,
+        "dot_products": 83731020,
+        "uncached_dot_products": 110170800,
+        "seconds": 5.160563556999989
+      },
+      "24/minimized": {
+        "unique_centered": 301,
+        "reused_descriptions": 0,
+        "cached_directional_scores": 0,
+        "fresh_directional_scores": 90601,
+        "full_transform_rows": 361200,
+        "scored_transform_rows": 274530,
+        "dot_products": 82633530,
+        "uncached_dot_products": 108721200,
+        "seconds": 5.75685415099997
+      }
+    },
+    "expanded_stats": {
+      "axis": {
+        "unique_centered": 66,
+        "reused_descriptions": 52,
+        "cached_directional_scores": 2704,
+        "fresh_directional_scores": 1652,
+        "full_transform_rows": 79200,
+        "scored_transform_rows": 60192,
+        "dot_products": 1506624,
+        "uncached_dot_products": 5227200,
+        "seconds": 1.2881005630000004
+      },
+      "14/raw": {
+        "unique_centered": 383,
+        "reused_descriptions": 303,
+        "cached_directional_scores": 91809,
+        "fresh_directional_scores": 54880,
+        "full_transform_rows": 459600,
+        "scored_transform_rows": 349302,
+        "dot_products": 50051949,
+        "uncached_dot_products": 176026800,
+        "seconds": 6.235976346999962
+      },
+      "14/minimized": {
+        "unique_centered": 379,
+        "reused_descriptions": 300,
+        "cached_directional_scores": 90000,
+        "fresh_directional_scores": 53641,
+        "full_transform_rows": 454800,
+        "scored_transform_rows": 345648,
+        "dot_products": 48920592,
+        "uncached_dot_products": 172369200,
+        "seconds": 6.001587926000013
+      },
+      "18/raw": {
+        "unique_centered": 382,
+        "reused_descriptions": 302,
+        "cached_directional_scores": 91204,
+        "fresh_directional_scores": 54720,
+        "full_transform_rows": 458400,
+        "scored_transform_rows": 348389,
+        "dot_products": 49905040,
+        "uncached_dot_products": 175108800,
+        "seconds": 6.506458575000011
+      },
+      "18/minimized": {
+        "unique_centered": 378,
+        "reused_descriptions": 298,
+        "cached_directional_scores": 88804,
+        "fresh_directional_scores": 54080,
+        "full_transform_rows": 453600,
+        "scored_transform_rows": 344736,
+        "dot_products": 49320960,
+        "uncached_dot_products": 171460800,
+        "seconds": 7.202874441999995
+      },
+      "24/raw": {
+        "unique_centered": 381,
+        "reused_descriptions": 303,
+        "cached_directional_scores": 91809,
+        "fresh_directional_scores": 53352,
+        "full_transform_rows": 457200,
+        "scored_transform_rows": 347476,
+        "dot_products": 48657336,
+        "uncached_dot_products": 174193200,
+        "seconds": 7.443460110999979
+      },
+      "24/minimized": {
+        "unique_centered": 379,
+        "reused_descriptions": 301,
+        "cached_directional_scores": 90601,
+        "fresh_directional_scores": 53040,
+        "full_transform_rows": 454800,
+        "scored_transform_rows": 345666,
+        "dot_products": 48373884,
+        "uncached_dot_products": 172369200,
+        "seconds": 8.110950787000036
+      }
+    },
+    "baseline_first_unique": {
+      "axis": {
+        "descriptions": 52,
+        "unique": 52
+      },
+      "14/raw": {
+        "descriptions": 305,
+        "unique": 303
+      },
+      "14/minimized": {
+        "descriptions": 305,
+        "unique": 301
+      },
+      "18/raw": {
+        "descriptions": 305,
+        "unique": 302
+      },
+      "18/minimized": {
+        "descriptions": 305,
+        "unique": 301
+      },
+      "24/raw": {
+        "descriptions": 305,
+        "unique": 304
+      },
+      "24/minimized": {
+        "descriptions": 305,
+        "unique": 302
+      }
+    },
+    "baseline_expanded_unique": {
+      "axis": {
+        "descriptions": 66,
+        "unique": 66
+      },
+      "14/raw": {
+        "descriptions": 385,
+        "unique": 383
+      },
+      "14/minimized": {
+        "descriptions": 385,
+        "unique": 380
+      },
+      "18/raw": {
+        "descriptions": 385,
+        "unique": 382
+      },
+      "18/minimized": {
+        "descriptions": 385,
+        "unique": 381
+      },
+      "24/raw": {
+        "descriptions": 385,
+        "unique": 382
+      },
+      "24/minimized": {
+        "descriptions": 385,
+        "unique": 380
+      }
+    }
+  },
+  "affine": {
+    "baseline_seconds": 2.0502920639999616,
+    "optimized_seconds_including_startup": 4.683826202999967,
+    "cached_seconds": 0.0036601850000010927,
+    "speedup": 0.43773871513139406,
+    "pairs": 28,
+    "parity_max_error": 0.0,
+    "cache_parity_max_error": 0.0,
+    "fresh_stats": {
+      "new_pairs": 28,
+      "cached_pairs": 0,
+      "workers": 4,
+      "seconds": 4.680088231000013
+    },
+    "cache_stats": {
+      "new_pairs": 0,
+      "cached_pairs": 28,
+      "workers": 4,
+      "seconds": 4.3215000005147886e-05
+    }
+  },
+  "combined_measured_speedup": 1.8703147051864408,
+  "limits": [
+    "Matched fresh local geometry; no structural admission or full construction run.",
+    "Every original transform is rasterized. Only bit-identical raster rows share a descriptor and score.",
+    "Only exactly equal centered float64 arrays and their previous directional scores are reused.",
+    "Full tensor and threshold flags checked against original uncached scoring; changed tied witnesses checked independently.",
+    "Original 72-sample bidirectional affine objective retained. All pair reports and geometric transport checked.",
+    "Timing excludes setup, materialization, selection and independent per-shortlist verification; not an end-to-end speedup."
+  ]
+}
