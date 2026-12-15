@@ -1,4 +1,4 @@
-name: Phase237 matched end-to-end performance replay
+name: Phase243 joint-native eight identity restoration
 on:
   push:
     branches: [experiment/canonical-skeleton-local-v1]
@@ -35,7 +35,7 @@ jobs:
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
           assert r['schema']==1 and r['mode']=='eight-identity-scaling-controls' and r['protected']=='never_read'
-          assert r['id']=='eight-identity-scaling-20261215-03'
+          assert r['id']=='eight-identity-scaling-20261215-04'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
@@ -57,15 +57,12 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/eight-identity-scaling/eight-identity-scaling-20261215-03"
+          out="experiments/canonical-skeleton/results/eight-identity-scaling/eight-identity-scaling-20261215-04"
           mkdir -p "$out"
           rc=0
-          "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory test_measured_topology_constructor test_adaptive_surgery_constructor test_free_geometry_state test_geometry_access_audit test_boundary_conforming test_autonomous_free_geometry test_affine_joint_selection test_coherent_free_geometry test_phase_robust_geometry test_constraint_portfolio test_whole_path_restoration test_conflict_path_restoration test_portfolio_exchange test_feedback_restoration test_scalable_joint_search test_phase_performance test_phase_performance_next test_phase_performance_deep -v 2>&1 | tee "$out/tests.log" || rc=$?
+          "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory test_measured_topology_constructor test_adaptive_surgery_constructor test_free_geometry_state test_geometry_access_audit test_boundary_conforming test_autonomous_free_geometry test_affine_joint_selection test_coherent_free_geometry test_phase_robust_geometry test_constraint_portfolio test_whole_path_restoration test_conflict_path_restoration test_portfolio_exchange test_feedback_restoration test_scalable_joint_search test_phase_performance test_phase_performance_next test_phase_performance_deep test_phase_performance_sparse test_measured_constructive_growth test_whole_path_growth test_native_preflight_growth test_joint_native_growth -v 2>&1 | tee "$out/tests.log" || rc=$?
           if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/eight_identity_selection.py "$out" --deep-optimized 2>&1 | tee "$out/constructor.log" || rc=$?
-          fi
-          if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/compare_performance_replay.py "$out" 2>&1 | tee "$out/parity.log" || rc=$?
+            "$py" experiments/canonical-skeleton/eight_identity_selection.py "$out" --joint-native 2>&1 | tee "$out/constructor.log" || rc=$?
           fi
           if test "$rc" = 0; then
             "$py" - "$out/summary.json" <<'PY' || rc=$?
@@ -74,9 +71,20 @@ jobs:
           assert r['status']=='EIGHT_IDENTITY_SCALING_CONTROLS_ONLY'
           assert r['optimized_backend'] is True and r['parallel_affine'] is False and r['deep_optimized'] is True
           assert r['end_to_end_seconds']>0 and r['final_audit_seconds']>0
-          p=json.load(open(pathlib.Path(sys.argv[1]).parent/'performance-parity.json'))
-          assert p['parity_pass'] is True and p['historical_geometry_used_for_generation'] is False
-          assert len(p['rounds'])==len(r['trace'])==5
+          assert r['initializer']=='joint_native_growth' and r['parallel_original_final_audits'] is True
+          assert 0<r['partial_cache_reserve_bytes']<=512*1024**2
+          import gzip
+          root=pathlib.Path(sys.argv[1]).parent
+          with gzip.open(root/r['initial_construction_file'],'rt') as f:initial=json.load(f)
+          assert [z['slots_per_identity'] for z in initial['trace']]==[3,3,2]
+          assert len(initial['proposals'])+len(initial['attempts'])==64
+          batches=[b for row in initial['trace'] for b in row['joint_preflight_batches']]
+          assert len(batches)==8
+          for row in initial['proposals']:
+              detail=row['constructive_guide']['joint_preflight']
+              assert len(detail['directions'])==6 and detail['native_finalists']<=3
+          assert r['initial_local_quality']['slots']==64
+          assert len(r['initial_growth_stages'])==3
           assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used','reference_used_for_synthesis'))
           assert r['autonomous_search_tested'] is True and r['empty_identities']==8 and r['inventory_size']==8 and r['pair_count']==28
           assert r['historical_four_control']['phase_flags']==0 and r['historical_four_control']['audit_flags']==0
@@ -113,6 +121,7 @@ jobs:
               assert row['stage_seconds']['proposals']>=0
               if 'joint_combinations' in row:
                   assert 'first_measurement_stats' in row
+                  assert len(row['domain_support']['pairs'])==28
                   rr=json.load(open(pathlib.Path(sys.argv[1]).parent/f"round-{row['round']}.json"))
                   for trial in rr['affine_trials']:
                       p=trial['independent_optical_verification']
@@ -139,6 +148,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive Phase237 matched end-to-end performance replay or failure'
+          git commit -m 'Archive Phase243 joint-native eight identity restoration or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"

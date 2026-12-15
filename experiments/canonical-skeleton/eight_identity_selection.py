@@ -61,7 +61,9 @@ def state_row(state):
 def write_json(path,data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
 
-def main(out,fast=None,affine=None,materializer=None):
+def main(out,fast=None,affine=None,materializer=None,*,joint_native_budget=0):
+    if joint_native_budget and (fast is None or materializer is None):
+        raise ValueError("joint native initializer requires validated full backends")
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     fixture=historic(out);write_json(out/"historical-four-qualification.json",fixture)
     empty=q.joint_empty()
@@ -79,6 +81,10 @@ def main(out,fast=None,affine=None,materializer=None):
     result["optimized_backend"]=fast is not None
     result["parallel_affine"]=affine is not None
     result["deep_optimized"]=materializer is not None
+    if joint_native_budget:
+        result["initializer"]="joint_native_growth"
+        result["partial_cache_reserve_bytes"]=joint_native_budget
+        result["parallel_original_final_audits"]=True
     def materialize_tasks(tasks):
         if materializer is not None:
             return materializer.materialize(tasks,capture_errors=True)
@@ -103,56 +109,100 @@ def main(out,fast=None,affine=None,materializer=None):
         pr=None if parent is None else parent["phase_rows"]
         w=None if parent is None else parent["summary"]["affine"]
         options=[];proposals=[];attempts=[];exchange_slots=[];plans=[];pending=[]
-        for i in range(q.N):
-            block=[] if group is None else [group[i]]
-            trees=r.robust_conflicts(i,group,pr)
-            ops=["birth"]*q.BIRTH_POLLS if group is None else OPS
-            exchanges,skipped=e.exchange_options(archive,parent,i,step,ops)
-            exchange_slots.append({"identity":i,"count":len(exchanges),"skipped":sorted(skipped),
-                                   "sources":[z["record"]["constructive_guide"]["retained_source_state"] for z in exchanges]})
-            local=[]
-            for j,op in enumerate(ops):
-                if op in skipped or (group is not None and op in f.RESERVED):continue
-                k=POLL_OFFSET+step*100003+i*3001+j*151
-                guide=None
-                try:
-                    if group is None:s=q.birth(empty[i],k)
-                    elif op.startswith("affine_"):s,guide=h.guided_edit(group,w,i,k,op=="affine_fill")
-                    elif op in m.OPS:s,guide=m.edit(group,i,k,op,trees,1.4/(1.+.35*(step-1)))
-                    elif op in t.OPS:s,guide=t.edit(group,i,k,op,trees)
-                    elif op in c.OPS:s,guide=c.edit(group,i,k,op,trees,1.4/(1.+.35*(step-1)))
-                    elif op in x.OPS:s,guide=x.edit(group,pr,i,k,op)
-                    else:s=q.edit(group[i]["s"],k,op,trees,1.4/(1.+.35*(step-1)))
-                    if s is None:
-                        attempts.append({"identity":i,"number":j+1,"operation":op,"unavailable":True,"guide":guide});continue
-                    local.append((len(pending),guide))
-                    pending.append((s,i,j+1,op))
-                except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
-                    attempts.append({"identity":i,"number":j+1,"operation":op,"error":str(exc)})
-            plans.append((block,local,exchanges,len(ops)+(1 if group is not None else 0)))
-        measured=materialize_tasks(pending)
-        if len(measured)!=len(pending):raise RuntimeError("materialization task coverage")
-        for block,local,exchanges,cap in plans:
-            for k,guide in local:
-                z=measured[k]
-                _,i,num,op=pending[k]
-                if "materialization_error" in z:
-                    attempts.append({"identity":i,"number":num,"operation":op,"error":z["materialization_error"]})
-                    continue
-                if guide is not None:z["record"]["constructive_guide"]=guide
-                proposals.append(z)
-                if "phases" in z:block.append(z)
-            proposals.extend(exchanges);block.extend(exchanges)
-            if len(block)>cap:raise ValueError("local option budget exceeded")
-            options.append(block)
+        initial_table=None;initial_stats=None;initial_measure_seconds=0.
+        if step==0 and joint_native_budget:
+            import joint_native_growth as growth
+            import benchmark_measured_constructive_growth as control
+            def measure_initial(domain):
+                nonlocal initial_table,initial_stats,initial_measure_seconds
+                start=perf_counter()
+                initial_table=measure(domain);initial_stats=fast.stats.copy()
+                initial_measure_seconds+=perf_counter()-start
+                return initial_table
+            options,proposals,attempts,initial_trace=growth.construct(
+                empty,POLL_OFFSET,measure_initial,materialize_tasks,
+                pool=materializer,proposal_budget=joint_native_budget)
+            if len(proposals)+len(attempts)!=q.N*q.BIRTH_POLLS:
+                raise RuntimeError("initial full-slot coverage")
+            if max(map(len,options))>q.BIRTH_POLLS:
+                raise RuntimeError("initial full option budget exceeded")
+            result["initial_local_quality"]=control.local_quality(proposals,q.N*q.BIRTH_POLLS)
+            result["initial_growth_stages"]=[
+                {k:v for k,v in row.items() if k!="joint_preflight_batches"}
+                for row in initial_trace]
+            # Keep the complete direction ledger and partial response tensors
+            # once, losslessly. Subsequent exchanges use references rather
+            # than copying megabytes of old partial evidence into each round.
+            name="initial-construction.json.gz"
+            with gzip.open(out/name,"wt",encoding="utf-8") as stream:
+                json.dump({"trace":initial_trace,"proposals":[z["record"] for z in proposals],
+                           "attempts":attempts},stream,allow_nan=False)
+            result["initial_construction_file"]=name
+            for row in [*[z["record"] for z in proposals],*attempts]:
+                key="constructive_guide" if "constructive_guide" in row else "guide"
+                if key in row:
+                    row[key]={"archive":name,"identity":row["identity"],"number":row["number"]}
+            for i in range(q.N):
+                exchange_slots.append({"identity":i,"count":0,"skipped":[],"sources":[]})
+        else:
+            for i in range(q.N):
+                block=[] if group is None else [group[i]]
+                trees=r.robust_conflicts(i,group,pr)
+                ops=["birth"]*q.BIRTH_POLLS if group is None else OPS
+                exchanges,skipped=e.exchange_options(archive,parent,i,step,ops)
+                exchange_slots.append({"identity":i,"count":len(exchanges),"skipped":sorted(skipped),
+                                       "sources":[z["record"]["constructive_guide"]["retained_source_state"] for z in exchanges]})
+                local=[]
+                for j,op in enumerate(ops):
+                    if op in skipped or (group is not None and op in f.RESERVED):continue
+                    k=POLL_OFFSET+step*100003+i*3001+j*151
+                    guide=None
+                    try:
+                        if group is None:s=q.birth(empty[i],k)
+                        elif op.startswith("affine_"):s,guide=h.guided_edit(group,w,i,k,op=="affine_fill")
+                        elif op in m.OPS:s,guide=m.edit(group,i,k,op,trees,1.4/(1.+.35*(step-1)))
+                        elif op in t.OPS:s,guide=t.edit(group,i,k,op,trees)
+                        elif op in c.OPS:s,guide=c.edit(group,i,k,op,trees,1.4/(1.+.35*(step-1)))
+                        elif op in x.OPS:s,guide=x.edit(group,pr,i,k,op)
+                        else:s=q.edit(group[i]["s"],k,op,trees,1.4/(1.+.35*(step-1)))
+                        if s is None:
+                            attempts.append({"identity":i,"number":j+1,"operation":op,"unavailable":True,"guide":guide});continue
+                        local.append((len(pending),guide))
+                        pending.append((s,i,j+1,op))
+                    except (ValueError,v.engine.InvalidGeometry,S.errors.GEOSException) as exc:
+                        attempts.append({"identity":i,"number":j+1,"operation":op,"error":str(exc)})
+                plans.append((block,local,exchanges,len(ops)+(1 if group is not None else 0)))
+            measured=materialize_tasks(pending)
+            if len(measured)!=len(pending):raise RuntimeError("materialization task coverage")
+            for block,local,exchanges,cap in plans:
+                for k,guide in local:
+                    z=measured[k]
+                    _,i,num,op=pending[k]
+                    if "materialization_error" in z:
+                        attempts.append({"identity":i,"number":num,"operation":op,"error":z["materialization_error"]})
+                        continue
+                    if guide is not None:z["record"]["constructive_guide"]=guide
+                    proposals.append(z)
+                    if "phases" in z:block.append(z)
+                proposals.extend(exchanges);block.extend(exchanges)
+                if len(block)>cap:raise ValueError("local option budget exceeded")
+                options.append(block)
         attempts.sort(key=lambda z:(z["identity"],z["number"]))
         record={"round":step,"focus":focus,"parent":None if parent is None else parent["id"],
                 "option_counts":[len(z) for z in options],"attempts":attempts,"exchange_slots":exchange_slots,"affine_trials":[],"feedback":[]}
         fresh=[];mark("proposals")
+        if initial_table is not None:
+            timings["initial_full_measurement"]=initial_measure_seconds
+            timings["proposals"]=max(0.,timings["proposals"]-initial_measure_seconds)
         if all(options):
-            table,robust,tensor,keys,counts=measure(options)
-            mark("first_measurement")
-            if fast is not None:record["first_measurement_stats"]=fast.stats.copy()
+            if initial_table is not None:
+                table,robust,tensor,keys,counts=initial_table
+                record["first_measurement_stats"]=initial_stats
+                timings["first_measurement"]=0.
+            else:
+                table,robust,tensor,keys,counts=measure(options)
+                mark("first_measurement")
+                if fast is not None:record["first_measurement_stats"]=fast.stats.copy()
             if group is not None:
                 first_table,first_tensor,first_keys=table,tensor,keys
                 record["first_stage_option_counts"]=[len(z) for z in options]
@@ -217,6 +267,9 @@ def main(out,fast=None,affine=None,materializer=None):
             choices,stats=scale.shortlist(options,table,robust,None if parent is None else parent["profile"])
             mark("joint_search")
             record.update(**stats,unique_phase_descriptions=counts,pair_table_file=tablefile)
+            if joint_native_budget:
+                from whole_path_growth import support_report
+                record["domain_support"]=support_report(options,table,robust)
             originals=None
             if materializer is not None:
                 trials=[[options[i][j] for i,j in enumerate(row["choice"])] for row in choices]
@@ -311,8 +364,18 @@ def main(out,fast=None,affine=None,materializer=None):
         if err>1e-6:raise ValueError("joint pair table parity")
         result["final_remeasurement_max_error"]=err
         result["phase_audit"]=q.phase_audit(group)
-        checked=[{**z,"phases":r.phase_descriptions(z,r.AUDIT_PHASES)} for z in group]
-        _,rp,rt,rk,_=r.phase_tables([[z] for z in checked],r.AUDIT_PHASES)
+        audit_inputs={};audit_tables={}
+        if joint_native_budget:
+            for state in archive:
+                audit_inputs[state["id"]]=[{**z,"phases":r.phase_descriptions(z,r.AUDIT_PHASES)}
+                                           for z in state["group"]]
+            tables=materializer.original_groups(list(audit_inputs.values()),r.AUDIT_PHASES)
+            audit_tables=dict(zip(audit_inputs,tables,strict=True))
+            checked=audit_inputs[best["id"]]
+            _,rp,rt,rk,_=audit_tables[best["id"]]
+        else:
+            checked=[{**z,"phases":r.phase_descriptions(z,r.AUDIT_PHASES)} for z in group]
+            _,rp,rt,rk,_=r.phase_tables([[z] for z in checked],r.AUDIT_PHASES)
         audit_scores=r.group_scores(rt,rk,(0,)*q.N)
         audit_rows=q.group_rows(rp,(0,)*q.N)
         result["independent_phase_audit"]=r.phase_summary(audit_rows,audit_scores,r.AUDIT_PHASES)
@@ -336,8 +399,12 @@ def main(out,fast=None,affine=None,materializer=None):
                 directory=f"retained-{state['id']}"
                 target=out/directory;target.mkdir(exist_ok=True)
                 a.charts([("retained",[z["s"].graph for z in candidate],[z["d"] for z in candidate])],target)
-                probes=[{**z,"phases":r.phase_descriptions(z,r.AUDIT_PHASES)} for z in candidate]
-                _,rp,rt,rk,_=r.phase_tables([[z] for z in probes],r.AUDIT_PHASES)
+                if joint_native_budget:
+                    probes=audit_inputs[state["id"]]
+                    _,rp,rt,rk,_=audit_tables[state["id"]]
+                else:
+                    probes=[{**z,"phases":r.phase_descriptions(z,r.AUDIT_PHASES)} for z in candidate]
+                    _,rp,rt,rk,_=r.phase_tables([[z] for z in probes],r.AUDIT_PHASES)
                 scores=r.group_scores(rt,rk,(0,)*q.N)
                 rr=q.group_rows(rp,(0,)*q.N)
                 audit=r.phase_summary(rr,scores,r.AUDIT_PHASES)
@@ -384,13 +451,14 @@ if __name__=="__main__":
             # made parallel affine fitting slower than cached serial fitting.
             with perf.Measurements() as fast:
                 main(sys.argv[1],fast)
-        elif sys.argv[2:]==["--deep-optimized"]:
+        elif sys.argv[2:] in (["--deep-optimized"],["--joint-native"]):
             import phase_performance_deep as deep
             import phase_performance_next as perf
             budget=min(6144*perf.MIB,perf.memory_limit()*2//5)
+            reserve=min(512*perf.MIB,budget//8) if sys.argv[2:]==["--joint-native"] else 0
             start=perf_counter()
-            with deep.VisiblePool(fast_dp=True) as materializer,deep.PackedChannels(budget=budget) as fast:
-                main(sys.argv[1],fast,materializer=materializer)
+            with deep.VisiblePool(fast_dp=True) as materializer,deep.PackedChannels(budget=budget-reserve) as fast:
+                main(sys.argv[1],fast,materializer=materializer,joint_native_budget=reserve)
             target=Path(sys.argv[1])/"summary.json"
             result=json.loads(target.read_text())
             result["end_to_end_seconds"]=perf_counter()-start
@@ -400,4 +468,4 @@ if __name__=="__main__":
             except (OSError,ValueError):result["cgroup_peak_bytes"]=None
             write_json(target,result)
         elif len(sys.argv)==2:main(sys.argv[1])
-        else:raise SystemExit("usage: eight_identity_selection.py OUT [--optimized|--deep-optimized]")
+        else:raise SystemExit("usage: eight_identity_selection.py OUT [--optimized|--deep-optimized|--joint-native]")
