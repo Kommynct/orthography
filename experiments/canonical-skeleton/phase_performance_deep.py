@@ -234,10 +234,10 @@ class VisiblePool:
                 if value is None:os.environ.pop(k,None)
                 else:os.environ[k]=value
 
-    def original_groups(self,trials):
-        # Same pool, same original uncached scorer; no geometry transport.
+    def original_groups(self,trials,phases=r.PHASES):
+        # Original uncached scorer, numeric-only transport, all requested phases.
         return list(self.pool.map(n.original_group_table,
-                                  map(n.numeric_options,trials),chunksize=1))
+                                  map(n.numeric_options,trials),[phases]*len(trials),chunksize=1))
 
     def materialize(self,tasks,*,capture_errors=False):
         original_visible=q.visible_description;original_axis=a.describe
