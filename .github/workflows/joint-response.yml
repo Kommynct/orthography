@@ -1,0 +1,123 @@
+name: Phase246 measured joint response
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/joint-response-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-joint-response
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[joint-response]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify frozen request
+        run: |
+          set -euo pipefail
+          test "${{ runner.environment }}" = github-hosted
+          test "$RUNNER_ARCH" = X64
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/joint-response-request.json'
+          r=json.loads(pathlib.Path(rel).read_text())
+          assert set(r)=={'schema','mode','source_commit','protected','id'}
+          assert r['schema']==1 and r['mode']=='joint-response-controls' and r['protected']=='never_read'
+          assert r['id']=='joint-response-20261215-01'
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==r['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install hash-locked runtime
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:3]==(3,13,5)'
+          python3 -m venv "$RUNNER_TEMP/physical-env"
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip check
+          "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
+      - name: Run verified diagnosis
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton"
+          py="$RUNNER_TEMP/physical-env/bin/python"
+          out="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-01"
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD HEAD^ 'HEAD^{tree}'
+            printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
+            "$py" -VV
+            "$py" -m pip list --format=freeze --disable-pip-version-check
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/joint-response.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,JOINT_RESPONSE_PROTOCOL.md,joint-response-request.json}
+          } > "$out/provenance.txt"
+          rc=0
+          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response -v > "$out/tests.log" 2>&1 || rc=$?
+          if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/joint_response_controls.py "$out" || rc=$?
+          fi
+          if test "$rc" = 0; then
+            "$py" - "$out/summary.json" <<'PY' || rc=$?
+          import json,sys,pathlib
+          path=pathlib.Path(sys.argv[1]);r=json.load(open(path))
+          import os
+          import numpy as np
+          assert r['status']=='JOINT_RESPONSE_DIAGNOSTIC_ONLY' and r['threshold']==.74
+          assert r['request_commit']==os.environ['GITHUB_SHA']
+          assert r['source_commit']==(path.parent/'provenance.txt').read_text().splitlines()[1]
+          assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used','gate_changed','affine_equivalence_certified'))
+          assert r['decision'] in ('HOLD','TEST_EXCHANGE') and len(set(r['groups']))==12
+          assert set(r['decisions'])=={'joint','pair','independent'}
+          assert set(r['results'])=={'baseline',*r['decisions']}
+          for name,z in r['results'].items():
+              assert z['construction']['rows']==906 and z['additional']['rows']==2016
+              assert z['restart_exact'] and z['overlap_error']<=1e-6
+              assert len(z['guards']['local'])==4 and z['guards']['affine']['tested']==6
+              assert all(t['topology']['tested']==54 for t in z['guards']['local'])
+              for count,width in [('five',151),('nine',487)]:
+                  with np.load(path.parent/f'{name}-{count}.npz') as f:
+                      assert all(f[k].shape==(6,width) for k in ('values','reverse','transform'))
+              for kind in ('filled','raw','minimized'):
+                  assert (path.parent/f'{name}-audit-{kind}.png').exists()
+          for name in r['groups']:
+              for suffix in ('.json','-pixels.npz','-filled.png','-raw.png','-minimized.png'):
+                  assert (path.parent/(name+suffix)).exists()
+          for f in ('index.json','proposals.json','response.npz','stencil.npz','GALLERY.md','controls.png','generated-axes.png','minimized-controls.png','raw-controls.png'):
+              assert (path.parent/f).exists()
+          with np.load(path.parent/'response.npz') as f:
+              assert f['jacobian'].shape==(906,16) and np.isfinite(f['jacobian']).all()
+          PY
+          fi
+          if test "$rc" != 0; then
+            printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"source":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          (cd "$out" && sha256sum -- *) > "$RUNNER_TEMP/archive.sha256"
+          cp "$RUNNER_TEMP/archive.sha256" "$out/SHA256SUMS"
+          test "$(ls -1 "$out" | wc -l)" -le 1000
+          test "$(du -sb "$out" | cut -f1)" -le 25165824
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Phase246 measured joint response or failure'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$rc"
