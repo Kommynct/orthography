@@ -315,7 +315,7 @@ class Strategy:
             group=[options[j][jopt] for j,jopt in enumerate(choice)]
             rr=q.group_rows(nominal,choice);pp=q.group_rows(robust,choice)
             profile=w.profile(rr,pp,[z["record"] for z in group])
-            rank=e.order(profile,row["focus"])
+            rank=e.order(profile,"balanced")
             if best is None or (rank,choice)<best[0]:
                 best=((rank,choice),group,pp,profile,row["focus"])
         (_,choice),group,rows,profile,focus=best
