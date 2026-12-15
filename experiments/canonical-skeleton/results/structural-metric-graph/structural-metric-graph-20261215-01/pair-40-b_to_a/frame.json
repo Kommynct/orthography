@@ -1,0 +1,567 @@
+{
+  "labels": [
+    "P233/3",
+    "P233/3/shear"
+  ],
+  "direction": "b_to_a",
+  "kind": "same_ink_affine",
+  "cohort": "P233",
+  "region": {
+    "original_residual": 3.6254744030383727e-10,
+    "common_residual": 4.35267047501585e-10
+  },
+  "residual_orthogonal_map": [
+    [
+      0.9481539321027765,
+      -0.3178114551712312
+    ],
+    [
+      0.31781145517122533,
+      0.9481539321027738
+    ]
+  ],
+  "metrics": {
+    "14/raw": {
+      "between": {
+        "position_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.25556853991785305,
+          "median": 0.38870979378776827,
+          "maximum": 0.7439756218778469
+        },
+        "geodesic_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 2.144952211044159,
+          "median": 2.6245001295386956,
+          "maximum": 3.2173053235678215
+        },
+        "geodesic_arc_mean": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.6761622227847233,
+          "median": 0.8713276051747082,
+          "maximum": 1.1217461852115331
+        },
+        "connectivity_mismatch_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "separation": {
+        "position_max": {
+          "available": true,
+          "minimum_between": 0.25556853991785305,
+          "maximum_within": 0.767882856865912,
+          "sampled_margin": -0.5123143169480588,
+          "nominal": 0.47641421939926026
+        },
+        "geodesic_max": {
+          "available": true,
+          "minimum_between": 2.144952211044159,
+          "maximum_within": 1.493525135532909,
+          "sampled_margin": 0.6514270755112499,
+          "nominal": 2.625341428064578
+        },
+        "geodesic_arc_mean": {
+          "available": true,
+          "minimum_between": 0.6761622227847233,
+          "maximum_within": 0.5126587339538792,
+          "sampled_margin": 0.1635034888308441,
+          "nominal": 0.8296769351761656
+        },
+        "connectivity_mismatch_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        }
+      }
+    },
+    "14/minimized": {
+      "between": {
+        "position_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.20167414184102075,
+          "median": 0.3967226175211902,
+          "maximum": 0.6349494679311636
+        },
+        "geodesic_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 6.0565234341757375,
+          "median": 9.94971238379424,
+          "maximum": 14.870717352095147
+        },
+        "geodesic_arc_mean": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 1.7125488393214656,
+          "median": 3.200315117146429,
+          "maximum": 4.868387306274125
+        },
+        "connectivity_mismatch_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.009259259259259259
+        }
+      },
+      "separation": {
+        "position_max": {
+          "available": true,
+          "minimum_between": 0.20167414184102075,
+          "maximum_within": 0.746370893962104,
+          "sampled_margin": -0.5446967521210833,
+          "nominal": 0.6349494679311636
+        },
+        "geodesic_max": {
+          "available": true,
+          "minimum_between": 6.0565234341757375,
+          "maximum_within": 9.62520679708222,
+          "sampled_margin": -3.568683362906482,
+          "nominal": 11.637542982683417
+        },
+        "geodesic_arc_mean": {
+          "available": true,
+          "minimum_between": 1.7125488393214656,
+          "maximum_within": 3.268340320019796,
+          "sampled_margin": -1.5557914806983302,
+          "nominal": 3.907735526481002
+        },
+        "connectivity_mismatch_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        }
+      }
+    },
+    "18/raw": {
+      "between": {
+        "position_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.23076153987892653,
+          "median": 0.32194826017768025,
+          "maximum": 0.46868134536721245
+        },
+        "geodesic_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 2.1333160544105,
+          "median": 2.8070557937646914,
+          "maximum": 3.3771077042717303
+        },
+        "geodesic_arc_mean": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.6951873440138684,
+          "median": 0.9864450363789606,
+          "maximum": 1.168238290281601
+        },
+        "connectivity_mismatch_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "separation": {
+        "position_max": {
+          "available": true,
+          "minimum_between": 0.23076153987892653,
+          "maximum_within": 0.45386691725274314,
+          "sampled_margin": -0.2231053773738166,
+          "nominal": 0.431414459430206
+        },
+        "geodesic_max": {
+          "available": true,
+          "minimum_between": 2.1333160544105,
+          "maximum_within": 1.3521132348487193,
+          "sampled_margin": 0.7812028195617806,
+          "nominal": 2.897519552496075
+        },
+        "geodesic_arc_mean": {
+          "available": true,
+          "minimum_between": 0.6951873440138684,
+          "maximum_within": 0.3721266206328567,
+          "sampled_margin": 0.3230607233810117,
+          "nominal": 1.0305024497644248
+        },
+        "connectivity_mismatch_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        }
+      }
+    },
+    "18/minimized": {
+      "between": {
+        "position_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.20849990865858206,
+          "median": 0.3307918925685897,
+          "maximum": 0.6243766802569986
+        },
+        "geodesic_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 7.01261430982367,
+          "median": 9.805808131825245,
+          "maximum": 14.672391200643652
+        },
+        "geodesic_arc_mean": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 1.7843843135600181,
+          "median": 3.1634530938544323,
+          "maximum": 4.629169420749573
+        },
+        "connectivity_mismatch_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.008403361344537815
+        }
+      },
+      "separation": {
+        "position_max": {
+          "available": true,
+          "minimum_between": 0.20849990865858206,
+          "maximum_within": 0.6737204807851254,
+          "sampled_margin": -0.46522057212654333,
+          "nominal": 0.6017402973185975
+        },
+        "geodesic_max": {
+          "available": true,
+          "minimum_between": 7.01261430982367,
+          "maximum_within": 8.30058968152058,
+          "sampled_margin": -1.287975371696911,
+          "nominal": 11.424530732069039
+        },
+        "geodesic_arc_mean": {
+          "available": true,
+          "minimum_between": 1.7843843135600181,
+          "maximum_within": 2.186132711521966,
+          "sampled_margin": -0.40174839796194783,
+          "nominal": 3.500134046458177
+        },
+        "connectivity_mismatch_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.005208333333333333,
+          "sampled_margin": -0.005208333333333333,
+          "nominal": 0.0
+        }
+      }
+    },
+    "24/raw": {
+      "between": {
+        "position_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.21362803307861508,
+          "median": 0.3482874003592385,
+          "maximum": 0.4489160827555442
+        },
+        "geodesic_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 1.875409147050442,
+          "median": 2.78327362374476,
+          "maximum": 3.3872692605696724
+        },
+        "geodesic_arc_mean": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.5603690313119749,
+          "median": 0.9344577875649044,
+          "maximum": 1.2157604837637728
+        },
+        "connectivity_mismatch_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "separation": {
+        "position_max": {
+          "available": true,
+          "minimum_between": 0.21362803307861508,
+          "maximum_within": 0.6590007973395923,
+          "sampled_margin": -0.44537276426097716,
+          "nominal": 0.29910304151097217
+        },
+        "geodesic_max": {
+          "available": true,
+          "minimum_between": 1.875409147050442,
+          "maximum_within": 1.6201126046384822,
+          "sampled_margin": 0.25529654241195976,
+          "nominal": 2.8830381100216234
+        },
+        "geodesic_arc_mean": {
+          "available": true,
+          "minimum_between": 0.5603690313119749,
+          "maximum_within": 0.5955315391742226,
+          "sampled_margin": -0.03516250786224773,
+          "nominal": 1.031162126974433
+        },
+        "connectivity_mismatch_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        }
+      }
+    },
+    "24/minimized": {
+      "between": {
+        "position_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.20175753214792858,
+          "median": 0.348662716335762,
+          "maximum": 0.5274850462453449
+        },
+        "geodesic_max": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 5.760366745908492,
+          "median": 9.900989866346526,
+          "maximum": 13.24786816232221
+        },
+        "geodesic_arc_mean": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 1.739091442002722,
+          "median": 3.002163318115825,
+          "maximum": 4.184479464665377
+        },
+        "connectivity_mismatch_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "tested": 81,
+          "complete": 81,
+          "minimum": 0.0,
+          "median": 0.0,
+          "maximum": 0.007751937984496124
+        }
+      },
+      "separation": {
+        "position_max": {
+          "available": true,
+          "minimum_between": 0.20175753214792858,
+          "maximum_within": 0.659004312893692,
+          "sampled_margin": -0.4572467807457634,
+          "nominal": 0.4591477450507721
+        },
+        "geodesic_max": {
+          "available": true,
+          "minimum_between": 5.760366745908492,
+          "maximum_within": 8.249436801805933,
+          "sampled_margin": -2.4890700558974412,
+          "nominal": 10.97839218845642
+        },
+        "geodesic_arc_mean": {
+          "available": true,
+          "minimum_between": 1.739091442002722,
+          "maximum_within": 2.4342958979050673,
+          "sampled_margin": -0.6952044559023454,
+          "nominal": 3.157854135431821
+        },
+        "connectivity_mismatch_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "connectivity_arc_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        },
+        "ambiguous_projection_fraction": {
+          "available": true,
+          "minimum_between": 0.0,
+          "maximum_within": 0.0,
+          "sampled_margin": 0.0,
+          "nominal": 0.0
+        }
+      }
+    }
+  },
+  "max_sampled_support_difference": 0.014025364698967452,
+  "support_interval_parity": true
+}
