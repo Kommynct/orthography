@@ -1,4 +1,6 @@
-# Continue orthography — Phase213 joint structural axis restoration
+# Historical Phase213 handoff
+
+For current work use the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) and [checkpoint](../../PROJECT_STATE.md). The original Phase213 instructions follow.
 
 Repository Kommynct/orthography, branch experiment/canonical-skeleton-local-v1, current HEAD. Read [AGENTS](../../AGENTS.md), [PROJECT_STATE](../../PROJECT_STATE.md), [binding Phase212 restoration](STRUCTURAL_RESTORATION_PROTOCOL.md), [joint inverse architecture](JOINT_INVERSE_DESIGN.md), [Phase211 rejection](results/adaptive-reader-diagnostic/adaptive-reader-diagnostic-20261214-01/REPORT.md).
 

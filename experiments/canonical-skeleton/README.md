@@ -1,6 +1,6 @@
-# Canonical skeleton — observer research
+# Canonical skeleton and joint design
 
-**Unqualified; formal synthesis HOLD; bounded exploratory diagnostics separately permitted.** [Root instructions](../../AGENTS.md) · [state](../../PROJECT_STATE.md) · [Phase198 active plan](DESIGN_EVIDENCE_PLAN.md) · [handoff](HANDOFF.md). Other protocols and request markers are historical unless explicitly selected.
+**Unqualified; formal synthesis HOLD; bounded exploratory diagnostics separately permitted.** [Root instructions](../../AGENTS.md) · [state](../../PROJECT_STATE.md) · [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [architecture review](ARCHITECTURE_REVIEW.md) · [current protocol](JOINT_RESPONSE_PROTOCOL.md) · [reading plan](DESIGN_EVIDENCE_PLAN.md). Other protocols and request markers are historical unless explicitly selected.
 
 | Need | Selective route |
 |---|---|

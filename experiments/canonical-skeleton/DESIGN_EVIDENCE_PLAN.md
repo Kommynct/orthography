@@ -1,6 +1,6 @@
 # Phase198 — reading-first, intervention-guided design
 
-**User approved 2026-12-14; reading work deferred under the [Phase245 structural identity-space roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md).** Supersedes the absolute observer-first research strategy in Phase119/197. Formal observer, solver, candidate and human gates remain unpassed. Acceptance-v1 is immutable. This is a development-track revision, not a gate waiver.
+**User approved 2026-12-14; reading work deferred under the [current structural roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md).** Supersedes the absolute observer-first research strategy in Phase119/197. Formal observer, solver, candidate and human gates remain unpassed. Acceptance-v1 is immutable. This is a development-track revision, not a gate waiver.
 
 ## Phase212 binding structural restoration
 
