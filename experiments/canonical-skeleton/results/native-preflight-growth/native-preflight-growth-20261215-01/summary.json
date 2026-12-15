@@ -1,0 +1,2654 @@
+{
+  "status": "NATIVE_PREFLIGHT_GROWTH_CONTROLS_ONLY",
+  "source_commit": "ff864774aacd4230ead121762fff8e7d4c76ad63",
+  "alphabet_generated": false,
+  "formal_synthesis_authorized": false,
+  "protected_outcomes_read": false,
+  "historical_seed_used": false,
+  "reference_used_for_synthesis": false,
+  "inventory_size": 8,
+  "slots_per_identity": 8,
+  "stages": {
+    "measured_growth": [
+      3,
+      3,
+      2
+    ],
+    "native_preflight_growth": [
+      3,
+      3,
+      2
+    ]
+  },
+  "full_transforms": 1200,
+  "workers": 4,
+  "cache_budget_bytes": 6442450944,
+  "poll_offset": 226001,
+  "arms": {
+    "measured_growth": {
+      "local": {
+        "slots": 64,
+        "materialized": 64,
+        "nominal_extracted": 62,
+        "full_phase_measured": 60,
+        "unmaterialized": 0,
+        "physical_failures": 16,
+        "legacy_failures": 8,
+        "missing_axes": 4,
+        "disconnected_bodies": 1,
+        "phase_topology_failures": 5,
+        "locally_admissible": 45,
+        "junctions_24raw": 19,
+        "junction_loss_24raw_to_14min": 11,
+        "junctions_14min": 8,
+        "physical_failure_reasons": {
+          "extent_or_area": 6,
+          "visible_topology_instability": 6,
+          "redundant_overlap": 5,
+          "legacy_parameter_regularity": 2,
+          "short_coherent_path": 3
+        },
+        "legacy_failure_reasons": {
+          "extent_or_area": 2,
+          "connected_body": 2,
+          "curve_regularity_or_overlap": 4,
+          "erosion_survival": 1
+        },
+        "self_rms": {
+          "median": 0.3188010763682624,
+          "max": 1.3089042776023505
+        },
+        "self_distance": {
+          "median": 1.0830692768977848,
+          "max": 3.8735173361405884
+        },
+        "unsupported_axis_fraction": {
+          "median": 0.0,
+          "max": 0.32786635449298074
+        },
+        "sweep_discrepancy": {
+          "median": 0.0,
+          "max": 0.2707149507870171
+        },
+        "erosion_opening_loss": {
+          "median": 0.0001384554816725801,
+          "max": 0.07916258134168394
+        },
+        "closing_fill": {
+          "median": 0.0012635066485144977,
+          "max": 0.06254837918168397
+        },
+        "actual_topologies": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "local_by_stage": [
+        {
+          "slots": 24,
+          "materialized": 24,
+          "nominal_extracted": 24,
+          "full_phase_measured": 22,
+          "unmaterialized": 0,
+          "physical_failures": 5,
+          "legacy_failures": 1,
+          "missing_axes": 4,
+          "disconnected_bodies": 0,
+          "phase_topology_failures": 1,
+          "locally_admissible": 19,
+          "junctions_24raw": 0,
+          "junction_loss_24raw_to_14min": 0,
+          "junctions_14min": 0,
+          "physical_failure_reasons": {
+            "extent_or_area": 5,
+            "visible_topology_instability": 2
+          },
+          "legacy_failure_reasons": {
+            "extent_or_area": 1
+          },
+          "self_rms": {
+            "median": 0.4519205009604208,
+            "max": 0.8113685057361971
+          },
+          "self_distance": {
+            "median": 1.108763962412235,
+            "max": 2.2093750000000014
+          },
+          "unsupported_axis_fraction": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sweep_discrepancy": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "erosion_opening_loss": {
+            "median": 0.0001446437354151363,
+            "max": 0.07916258134168394
+          },
+          "closing_fill": {
+            "median": 9.98359601533748e-06,
+            "max": 0.0007747793484405254
+          },
+          "actual_topologies": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "slots": 24,
+          "materialized": 24,
+          "nominal_extracted": 22,
+          "full_phase_measured": 22,
+          "unmaterialized": 0,
+          "physical_failures": 5,
+          "legacy_failures": 3,
+          "missing_axes": 0,
+          "disconnected_bodies": 0,
+          "phase_topology_failures": 2,
+          "locally_admissible": 17,
+          "junctions_24raw": 8,
+          "junction_loss_24raw_to_14min": 4,
+          "junctions_14min": 4,
+          "physical_failure_reasons": {
+            "redundant_overlap": 2,
+            "visible_topology_instability": 2,
+            "legacy_parameter_regularity": 1,
+            "extent_or_area": 1
+          },
+          "legacy_failure_reasons": {
+            "connected_body": 1,
+            "curve_regularity_or_overlap": 1,
+            "extent_or_area": 1
+          },
+          "self_rms": {
+            "median": 0.3188010763682624,
+            "max": 1.1568747121427396
+          },
+          "self_distance": {
+            "median": 1.0889700434054328,
+            "max": 3.3265734820557076
+          },
+          "unsupported_axis_fraction": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sweep_discrepancy": {
+            "median": 0.0,
+            "max": 0.2707149507870171
+          },
+          "erosion_opening_loss": {
+            "median": 0.00013711675843336565,
+            "max": 0.0031227542789658827
+          },
+          "closing_fill": {
+            "median": 0.003459180070849862,
+            "max": 0.042359251836086353
+          },
+          "actual_topologies": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "slots": 16,
+          "materialized": 16,
+          "nominal_extracted": 16,
+          "full_phase_measured": 16,
+          "unmaterialized": 0,
+          "physical_failures": 6,
+          "legacy_failures": 4,
+          "missing_axes": 0,
+          "disconnected_bodies": 1,
+          "phase_topology_failures": 2,
+          "locally_admissible": 9,
+          "junctions_24raw": 11,
+          "junction_loss_24raw_to_14min": 7,
+          "junctions_14min": 4,
+          "physical_failure_reasons": {
+            "redundant_overlap": 3,
+            "short_coherent_path": 3,
+            "visible_topology_instability": 2,
+            "legacy_parameter_regularity": 1
+          },
+          "legacy_failure_reasons": {
+            "curve_regularity_or_overlap": 3,
+            "connected_body": 1,
+            "erosion_survival": 1
+          },
+          "self_rms": {
+            "median": 0.3076266913441681,
+            "max": 1.3089042776023505
+          },
+          "self_distance": {
+            "median": 1.0173910849620529,
+            "max": 3.8735173361405884
+          },
+          "unsupported_axis_fraction": {
+            "median": 0.0,
+            "max": 0.32786635449298074
+          },
+          "sweep_discrepancy": {
+            "median": 0.0,
+            "max": 0.184444430797506
+          },
+          "erosion_opening_loss": {
+            "median": 0.00013660866850834496,
+            "max": 0.010189400029177233
+          },
+          "closing_fill": {
+            "median": 0.005818080275805778,
+            "max": 0.06254837918168397
+          },
+          "actual_topologies": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "option_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        6
+      ],
+      "selected": 0,
+      "joint_search": {
+        "joint_combinations": 9437184,
+        "cartesian_enumerated": false,
+        "complete_candidates_measured": 108,
+        "exact_feasibility": {
+          "nodes": 2,
+          "solutions_found": 0,
+          "exhaustive": true,
+          "stop": null,
+          "unary_domains": [
+            6,
+            6,
+            5,
+            6,
+            7,
+            5,
+            6,
+            4
+          ],
+          "node_cap": 200000,
+          "solution_cap": 32
+        },
+        "beam": [
+          {
+            "focus": "balanced",
+            "expanded": 19126,
+            "kept": [
+              6,
+              48,
+              384,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          },
+          {
+            "focus": "count",
+            "expanded": 19126,
+            "kept": [
+              6,
+              48,
+              384,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          },
+          {
+            "focus": "phase",
+            "expanded": 19126,
+            "kept": [
+              6,
+              48,
+              384,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          },
+          {
+            "focus": "repair",
+            "expanded": 19126,
+            "kept": [
+              6,
+              48,
+              384,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          }
+        ],
+        "eligible_combinations": 108,
+        "eligible_exchange_combinations": 0,
+        "simultaneously_feasible_before_affine": 0,
+        "distinct_hard_profiles": 73,
+        "distinct_conflict_supports": 61
+      },
+      "stage_seconds": {
+        "construction_and_measurement": 70.131522238,
+        "archive_and_joint_selection": 0.9050751370000398,
+        "independent_shortlist_and_affine": 29.704218707999985,
+        "independent_final_audits": 114.602046013
+      },
+      "end_to_end_seconds": 218.42861815199996,
+      "domain_support": {
+        "domains": [
+          6,
+          6,
+          5,
+          6,
+          7,
+          5,
+          6,
+          4
+        ],
+        "pairs": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "locally_admissible_pairs": 36,
+            "compatible_pairs": 2
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              0,
+              3
+            ],
+            "locally_admissible_pairs": 36,
+            "compatible_pairs": 5
+          },
+          {
+            "pair": [
+              0,
+              4
+            ],
+            "locally_admissible_pairs": 42,
+            "compatible_pairs": 11
+          },
+          {
+            "pair": [
+              0,
+              5
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              0,
+              6
+            ],
+            "locally_admissible_pairs": 36,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              0,
+              7
+            ],
+            "locally_admissible_pairs": 24,
+            "compatible_pairs": 6
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 2
+          },
+          {
+            "pair": [
+              1,
+              3
+            ],
+            "locally_admissible_pairs": 36,
+            "compatible_pairs": 6
+          },
+          {
+            "pair": [
+              1,
+              4
+            ],
+            "locally_admissible_pairs": 42,
+            "compatible_pairs": 11
+          },
+          {
+            "pair": [
+              1,
+              5
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              6
+            ],
+            "locally_admissible_pairs": 36,
+            "compatible_pairs": 2
+          },
+          {
+            "pair": [
+              1,
+              7
+            ],
+            "locally_admissible_pairs": 24,
+            "compatible_pairs": 6
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 7
+          },
+          {
+            "pair": [
+              2,
+              4
+            ],
+            "locally_admissible_pairs": 35,
+            "compatible_pairs": 14
+          },
+          {
+            "pair": [
+              2,
+              5
+            ],
+            "locally_admissible_pairs": 25,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              2,
+              6
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 1
+          },
+          {
+            "pair": [
+              2,
+              7
+            ],
+            "locally_admissible_pairs": 20,
+            "compatible_pairs": 7
+          },
+          {
+            "pair": [
+              3,
+              4
+            ],
+            "locally_admissible_pairs": 42,
+            "compatible_pairs": 17
+          },
+          {
+            "pair": [
+              3,
+              5
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 6
+          },
+          {
+            "pair": [
+              3,
+              6
+            ],
+            "locally_admissible_pairs": 36,
+            "compatible_pairs": 6
+          },
+          {
+            "pair": [
+              3,
+              7
+            ],
+            "locally_admissible_pairs": 24,
+            "compatible_pairs": 8
+          },
+          {
+            "pair": [
+              4,
+              5
+            ],
+            "locally_admissible_pairs": 35,
+            "compatible_pairs": 12
+          },
+          {
+            "pair": [
+              4,
+              6
+            ],
+            "locally_admissible_pairs": 42,
+            "compatible_pairs": 9
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "locally_admissible_pairs": 28,
+            "compatible_pairs": 15
+          },
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "locally_admissible_pairs": 30,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              5,
+              7
+            ],
+            "locally_admissible_pairs": 20,
+            "compatible_pairs": 6
+          },
+          {
+            "pair": [
+              6,
+              7
+            ],
+            "locally_admissible_pairs": 24,
+            "compatible_pairs": 6
+          }
+        ],
+        "zero_compatible_pairs": 6,
+        "compatible_pairs": 165,
+        "locally_admissible_pairs": 883
+      },
+      "groups": [
+        {
+          "id": 0,
+          "focus": "balanced",
+          "choice": [
+            6,
+            3,
+            5,
+            7,
+            6,
+            2,
+            2,
+            4
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.22759259700775147,
+              1502
+            ],
+            "axis": [
+              0,
+              0.18320394515991212,
+              13
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.4455234626597536e-12,
+              1.4484165511490048,
+              0.8798396680445227,
+              0.00017400459034799912,
+              0.012219397822037854
+            ],
+            "center": [
+              0.24404068456009054
+            ],
+            "nominal": [
+              0.22458649635314942,
+              58
+            ],
+            "phase_worst": 0.9675925970077515,
+            "phase_excess": 145.01902611970903,
+            "persistence": [
+              1.0744088620632652,
+              3.3265734820557076
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 4838,
+          "audit_worst": 0.9835008382797241,
+          "nine_phase_diagnostic_pass": false
+        },
+        {
+          "id": 1,
+          "focus": "count",
+          "choice": [
+            2,
+            3,
+            4,
+            5,
+            5,
+            3,
+            0,
+            4
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.25785012006759644,
+              974
+            ],
+            "axis": [
+              0,
+              0.2208495831489563,
+              8
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.1338873503547171e-13,
+              1.4292048971752083,
+              0.8117332491289948,
+              0.0002049064245070943,
+              0.037181784583776016
+            ],
+            "center": [
+              0.24404068456009054
+            ],
+            "nominal": [
+              0.25520885944366456,
+              40
+            ],
+            "phase_worst": 0.9978501200675964,
+            "phase_excess": 148.63173781871797,
+            "persistence": [
+              0.801034715552814,
+              1.6705578471189944
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 3146,
+          "audit_worst": 0.9981209635734558,
+          "nine_phase_diagnostic_pass": false
+        },
+        {
+          "id": 2,
+          "focus": "phase",
+          "choice": [
+            6,
+            3,
+            5,
+            7,
+            6,
+            2,
+            2,
+            5
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.22759259700775147,
+              1668
+            ],
+            "axis": [
+              0,
+              0.18320394515991212,
+              15
+            ],
+            "legacy": [
+              0,
+              2
+            ],
+            "cohesion": [
+              2,
+              0.2680538555691554
+            ],
+            "coherence": [
+              0.32786635449298074,
+              0.184444430797506,
+              1.9341200581394045,
+              0.8798396680445227,
+              0.010189400029177233,
+              0.012219397822037854
+            ],
+            "center": [
+              0.24404068456009054
+            ],
+            "nominal": [
+              0.22458649635314942,
+              73
+            ],
+            "phase_worst": 0.9675925970077515,
+            "phase_excess": 134.06246458768845,
+            "persistence": [
+              1.0744088620632652,
+              3.3265734820557076
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 5333,
+          "audit_worst": 0.9835008382797241,
+          "nine_phase_diagnostic_pass": false
+        },
+        {
+          "id": 3,
+          "focus": "repair",
+          "choice": [
+            7,
+            0,
+            5,
+            7,
+            5,
+            3,
+            5,
+            4
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.25311429262161256,
+              1563
+            ],
+            "axis": [
+              0,
+              0.08157856225967408,
+              15
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.4455234626597536e-12,
+              1.585057157265403,
+              0.9265152792466307,
+              0.00017400459034799912,
+              0.037181784583776016
+            ],
+            "center": [
+              0.21756765381557683
+            ],
+            "nominal": [
+              0.24785370588302613,
+              64
+            ],
+            "phase_worst": 0.9931142926216125,
+            "phase_excess": 140.8603290963173,
+            "persistence": [
+              1.3089042776023505,
+              3.8735173361405884
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 5118,
+          "audit_worst": 0.9948828816413879,
+          "nine_phase_diagnostic_pass": false
+        }
+      ]
+    },
+    "native_preflight_growth": {
+      "local": {
+        "slots": 64,
+        "materialized": 64,
+        "nominal_extracted": 64,
+        "full_phase_measured": 62,
+        "unmaterialized": 0,
+        "physical_failures": 4,
+        "legacy_failures": 0,
+        "missing_axes": 4,
+        "disconnected_bodies": 0,
+        "phase_topology_failures": 1,
+        "locally_admissible": 60,
+        "junctions_24raw": 21,
+        "junction_loss_24raw_to_14min": 13,
+        "junctions_14min": 8,
+        "physical_failure_reasons": {
+          "extent_or_area": 4,
+          "visible_topology_instability": 2
+        },
+        "legacy_failure_reasons": {},
+        "self_rms": {
+          "median": 0.4662730355662754,
+          "max": 1.2758137627693138
+        },
+        "self_distance": {
+          "median": 1.3401920719425737,
+          "max": 3.7108888189777613
+        },
+        "unsupported_axis_fraction": {
+          "median": 0.0,
+          "max": 0.0
+        },
+        "sweep_discrepancy": {
+          "median": 0.0,
+          "max": 0.22444459291692428
+        },
+        "erosion_opening_loss": {
+          "median": 0.0001666679119796335,
+          "max": 0.07916258134168394
+        },
+        "closing_fill": {
+          "median": 0.0026968844327194715,
+          "max": 0.0595001136559376
+        },
+        "actual_topologies": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "local_by_stage": [
+        {
+          "slots": 24,
+          "materialized": 24,
+          "nominal_extracted": 24,
+          "full_phase_measured": 22,
+          "unmaterialized": 0,
+          "physical_failures": 4,
+          "legacy_failures": 0,
+          "missing_axes": 4,
+          "disconnected_bodies": 0,
+          "phase_topology_failures": 1,
+          "locally_admissible": 20,
+          "junctions_24raw": 3,
+          "junction_loss_24raw_to_14min": 3,
+          "junctions_14min": 0,
+          "physical_failure_reasons": {
+            "extent_or_area": 4,
+            "visible_topology_instability": 2
+          },
+          "legacy_failure_reasons": {},
+          "self_rms": {
+            "median": 0.45400955900166257,
+            "max": 1.239024065564581
+          },
+          "self_distance": {
+            "median": 1.0597707624343502,
+            "max": 3.3138370819172414
+          },
+          "unsupported_axis_fraction": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sweep_discrepancy": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "erosion_opening_loss": {
+            "median": 0.0001843448090173177,
+            "max": 0.07916258134168394
+          },
+          "closing_fill": {
+            "median": 0.0026968844327194715,
+            "max": 0.006713702222079441
+          },
+          "actual_topologies": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "slots": 24,
+          "materialized": 24,
+          "nominal_extracted": 24,
+          "full_phase_measured": 24,
+          "unmaterialized": 0,
+          "physical_failures": 0,
+          "legacy_failures": 0,
+          "missing_axes": 0,
+          "disconnected_bodies": 0,
+          "phase_topology_failures": 0,
+          "locally_admissible": 24,
+          "junctions_24raw": 7,
+          "junction_loss_24raw_to_14min": 3,
+          "junctions_14min": 4,
+          "physical_failure_reasons": {},
+          "legacy_failure_reasons": {},
+          "self_rms": {
+            "median": 0.48095616232993277,
+            "max": 1.2758137627693138
+          },
+          "self_distance": {
+            "median": 1.297147625585482,
+            "max": 3.6680972388955606
+          },
+          "unsupported_axis_fraction": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sweep_discrepancy": {
+            "median": 0.0,
+            "max": 0.22444459291692428
+          },
+          "erosion_opening_loss": {
+            "median": 0.00015498395502130794,
+            "max": 0.005986113399751526
+          },
+          "closing_fill": {
+            "median": 0.002132131531863569,
+            "max": 0.012034413223528346
+          },
+          "actual_topologies": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "slots": 16,
+          "materialized": 16,
+          "nominal_extracted": 16,
+          "full_phase_measured": 16,
+          "unmaterialized": 0,
+          "physical_failures": 0,
+          "legacy_failures": 0,
+          "missing_axes": 0,
+          "disconnected_bodies": 0,
+          "phase_topology_failures": 0,
+          "locally_admissible": 16,
+          "junctions_24raw": 11,
+          "junction_loss_24raw_to_14min": 7,
+          "junctions_14min": 4,
+          "physical_failure_reasons": {},
+          "legacy_failure_reasons": {},
+          "self_rms": {
+            "median": 0.481498114086539,
+            "max": 1.2385545357588075
+          },
+          "self_distance": {
+            "median": 1.6588577961672497,
+            "max": 3.7108888189777613
+          },
+          "unsupported_axis_fraction": {
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sweep_discrepancy": {
+            "median": 0.0,
+            "max": 0.08056087720018422
+          },
+          "erosion_opening_loss": {
+            "median": 0.00015698811584415973,
+            "max": 0.00048266466511401513
+          },
+          "closing_fill": {
+            "median": 0.004473447293522892,
+            "max": 0.0595001136559376
+          },
+          "actual_topologies": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "option_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7
+      ],
+      "selected": 0,
+      "joint_search": {
+        "joint_combinations": 12845056,
+        "cartesian_enumerated": false,
+        "complete_candidates_measured": 96,
+        "exact_feasibility": {
+          "nodes": 1,
+          "solutions_found": 0,
+          "exhaustive": true,
+          "stop": null,
+          "unary_domains": [
+            7,
+            8,
+            8,
+            8,
+            8,
+            7,
+            7,
+            7
+          ],
+          "node_cap": 200000,
+          "solution_cap": 32
+        },
+        "beam": [
+          {
+            "focus": "balanced",
+            "expanded": 19968,
+            "kept": [
+              7,
+              49,
+              392,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          },
+          {
+            "focus": "count",
+            "expanded": 19968,
+            "kept": [
+              7,
+              49,
+              392,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          },
+          {
+            "focus": "phase",
+            "expanded": 19968,
+            "kept": [
+              7,
+              49,
+              392,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          },
+          {
+            "focus": "repair",
+            "expanded": 19968,
+            "kept": [
+              7,
+              49,
+              392,
+              512,
+              512,
+              512,
+              512,
+              512
+            ],
+            "leaves": 32
+          }
+        ],
+        "eligible_combinations": 96,
+        "eligible_exchange_combinations": 0,
+        "simultaneously_feasible_before_affine": 0,
+        "distinct_hard_profiles": 96,
+        "distinct_conflict_supports": 96
+      },
+      "stage_seconds": {
+        "construction_and_measurement": 173.16200164600008,
+        "archive_and_joint_selection": 0.9632312019999745,
+        "independent_shortlist_and_affine": 28.510380732000044,
+        "independent_final_audits": 106.72749291999992
+      },
+      "end_to_end_seconds": 312.63750733899997,
+      "domain_support": {
+        "domains": [
+          7,
+          8,
+          8,
+          8,
+          8,
+          7,
+          7,
+          7
+        ],
+        "pairs": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 2
+          },
+          {
+            "pair": [
+              0,
+              3
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 1
+          },
+          {
+            "pair": [
+              0,
+              4
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 1
+          },
+          {
+            "pair": [
+              0,
+              5
+            ],
+            "locally_admissible_pairs": 49,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              0,
+              6
+            ],
+            "locally_admissible_pairs": 49,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              0,
+              7
+            ],
+            "locally_admissible_pairs": 49,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "locally_admissible_pairs": 64,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              3
+            ],
+            "locally_admissible_pairs": 64,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              4
+            ],
+            "locally_admissible_pairs": 64,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              5
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              6
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              1,
+              7
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              2,
+              3
+            ],
+            "locally_admissible_pairs": 64,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              2,
+              4
+            ],
+            "locally_admissible_pairs": 64,
+            "compatible_pairs": 1
+          },
+          {
+            "pair": [
+              2,
+              5
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              2,
+              6
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              2,
+              7
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              3,
+              4
+            ],
+            "locally_admissible_pairs": 64,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              3,
+              5
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              3,
+              6
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 1
+          },
+          {
+            "pair": [
+              3,
+              7
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              4,
+              5
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              4,
+              6
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "locally_admissible_pairs": 56,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "locally_admissible_pairs": 49,
+            "compatible_pairs": 0
+          },
+          {
+            "pair": [
+              5,
+              7
+            ],
+            "locally_admissible_pairs": 49,
+            "compatible_pairs": 1
+          },
+          {
+            "pair": [
+              6,
+              7
+            ],
+            "locally_admissible_pairs": 49,
+            "compatible_pairs": 0
+          }
+        ],
+        "zero_compatible_pairs": 22,
+        "compatible_pairs": 7,
+        "locally_admissible_pairs": 1574
+      },
+      "groups": [
+        {
+          "id": 0,
+          "focus": "balanced",
+          "choice": [
+            7,
+            5,
+            6,
+            7,
+            2,
+            4,
+            4,
+            2
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.24124510049819947,
+              2198
+            ],
+            "axis": [
+              0,
+              0.14321113586425782,
+              15
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.9311230432357876e-12,
+              3.170184133062121,
+              1.5620088585966914,
+              0.00018675224026160292,
+              0.0595001136559376
+            ],
+            "center": [
+              0.20922543761205079
+            ],
+            "nominal": [
+              0.22656686067581178,
+              84
+            ],
+            "phase_worst": 0.9812451004981995,
+            "phase_excess": 235.41712580204012,
+            "persistence": [
+              1.2758137627693138,
+              3.5756826762691887
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 7209,
+          "audit_worst": 0.9818592071533203,
+          "nine_phase_diagnostic_pass": false
+        },
+        {
+          "id": 1,
+          "focus": "count",
+          "choice": [
+            7,
+            5,
+            4,
+            5,
+            2,
+            4,
+            0,
+            6
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.25842506647109986,
+              1171
+            ],
+            "axis": [
+              0,
+              0.20179677963256837,
+              14
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.9311230432357876e-12,
+              1.218603481921883,
+              0.4821080212241982,
+              0.00026955795576886316,
+              0.011952002126060108
+            ],
+            "center": [
+              0.200961900401336
+            ],
+            "nominal": [
+              0.25502867460250855,
+              45
+            ],
+            "phase_worst": 0.9984250664710999,
+            "phase_excess": 227.58617039680482,
+            "persistence": [
+              1.2758137627693138,
+              3.5756826762691887
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 3828,
+          "audit_worst": 0.9987635612487793,
+          "nine_phase_diagnostic_pass": false
+        },
+        {
+          "id": 2,
+          "focus": "phase",
+          "choice": [
+            7,
+            5,
+            6,
+            7,
+            5,
+            4,
+            4,
+            2
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.24124510049819947,
+              2199
+            ],
+            "axis": [
+              0,
+              0.14321113586425782,
+              16
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.9311230432357876e-12,
+              3.170184133062121,
+              1.5620088585966914,
+              0.00020572779786489333,
+              0.0595001136559376
+            ],
+            "center": [
+              0.20922543761205079
+            ],
+            "nominal": [
+              0.23445255517959596,
+              84
+            ],
+            "phase_worst": 0.9812451004981995,
+            "phase_excess": 242.6345951461792,
+            "persistence": [
+              1.2758137627693138,
+              3.5756826762691887
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 7154,
+          "audit_worst": 0.9940491318702698,
+          "nine_phase_diagnostic_pass": false
+        },
+        {
+          "id": 3,
+          "focus": "repair",
+          "choice": [
+            5,
+            6,
+            6,
+            7,
+            7,
+            4,
+            4,
+            1
+          ],
+          "profile": {
+            "physical": [
+              0,
+              0
+            ],
+            "topology": [
+              0,
+              0
+            ],
+            "phase": [
+              0.2568925714492798,
+              2564
+            ],
+            "axis": [
+              0,
+              0.08357674837112428,
+              15
+            ],
+            "legacy": [
+              0,
+              0
+            ],
+            "cohesion": [
+              1,
+              0.0
+            ],
+            "coherence": [
+              0.0,
+              1.9311230432357876e-12,
+              3.170184133062121,
+              1.5620088585966914,
+              0.00024549434647178726,
+              0.0595001136559376
+            ],
+            "center": [
+              0.27407064153923
+            ],
+            "nominal": [
+              0.2562630271911621,
+              100
+            ],
+            "phase_worst": 0.9968925714492798,
+            "phase_excess": 242.3965338611603,
+            "persistence": [
+              1.2758137627693138,
+              3.382573514768144
+            ]
+          },
+          "exact_gate_pass": true,
+          "audit_flags": 8295,
+          "audit_worst": 0.9984255433082581,
+          "nine_phase_diagnostic_pass": false
+        }
+      ],
+      "preflight": {
+        "slots_logged": 64,
+        "direction_slots": 768,
+        "actual_geometry_probes": 693,
+        "native_probes": 184,
+        "native_extracted": 184,
+        "geometry_seconds": 69.31605997499958,
+        "native_seconds": 8.791484134000257,
+        "score_seconds": 28.06862131599968
+      }
+    }
+  },
+  "limits": [
+    "Same eight full slots and 3+3+2 schedule, both arms freshly regenerate geometry.",
+    "Each of 12 direction slots is logged, valid geometry actually swept; at most three native finalists.",
+    "Preflight uses actual nominal 14/24 raw/minimized extraction, full-grid bidirectional minimized responses; explicitly partial evidence.",
+    "Preflight adds measured work; timings separately report it. No increase in fully measured option slots or direction polls.",
+    "Full five-phase, six-channel, independent shortlist, continuous affine and nine-phase audits remain mandatory.",
+    "One matched cohort; no qualification claim absent complete measured constraints and audits.",
+    "No historical seed, hidden pruning, automatic retry, recognition optimization or larger synthesis."
+  ]
+}
