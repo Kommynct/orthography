@@ -1,0 +1,97 @@
+name: Structural performance parity benchmark
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/structural-performance-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-structural-performance
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[structural-performance]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify exact frozen request and source
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/structural-performance-request.json'
+          r=json.loads(pathlib.Path(rel).read_text())
+          assert set(r)=={'schema','mode','source_commit','protected','id'}
+          assert r['schema']==1 and r['mode']=='structural-performance-controls' and r['protected']=='never_read'
+          assert r['id']=='structural-performance-20261215-01'
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==r['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/structural-performance')/r['id']).exists()
+          PY
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install existing hash-locked runtime
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/physical-env"
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r ci/hosted.lock
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip check
+          "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
+      - name: Verify regressions and matched performance controls
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton"
+          py="$RUNNER_TEMP/physical-env/bin/python"
+          out="experiments/canonical-skeleton/results/structural-performance/structural-performance-20261215-01"
+          mkdir -p "$out"
+          rc=0
+          "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory test_measured_topology_constructor test_adaptive_surgery_constructor test_free_geometry_state test_geometry_access_audit test_boundary_conforming test_autonomous_free_geometry test_affine_joint_selection test_coherent_free_geometry test_phase_robust_geometry test_constraint_portfolio test_whole_path_restoration test_conflict_path_restoration test_portfolio_exchange test_feedback_restoration test_scalable_joint_search test_phase_performance -v 2>&1 | tee "$out/tests.log" || rc=$?
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/benchmark_phase_performance.py "$out" 2>&1 | tee "$out/constructor.log" || rc=$?
+          fi
+          if test "$rc" = 0; then
+            "$py" - "$out/summary.json" <<'PY' || rc=$?
+          import json,sys,pathlib
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='STRUCTURAL_PERFORMANCE_CONTROLS_ONLY'
+          assert r['inventory_size']==8 and r['full_transforms']==1200 and 1<=r['workers']<=4
+          assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used','reference_used_for_synthesis'))
+          assert len(r['base_options'])==len(r['extended_options'])==8 and sum(r['extended_options'])>sum(r['base_options'])
+          for key in ('first_parity','expanded_parity'):
+              p=r['phase'][key]
+              assert p['flags_identical'] and p['tensor_max_error']<=1e-6 and p['row_max_error']<=1e-6 and p['changed_witness_max_error']<=1e-6
+          assert r['affine']['pairs']==28 and r['affine']['parity_max_error']<=1e-9 and r['affine']['cache_parity_max_error']<=1e-9
+          assert r['affine']['cache_stats']['new_pairs']==0
+          assert all(r['phase'][k]>0 for k in ('baseline_first_seconds','baseline_expanded_seconds','optimized_first_seconds','optimized_expanded_seconds'))
+          assert r['combined_measured_speedup']>0
+          for file in ('proposals.json','proposals-0.png','proposal-axes-0.png'):
+              assert (pathlib.Path(sys.argv[1]).parent/file).exists()
+          PY
+          fi
+          if test "$rc" != 0; then
+            printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"source":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          find "$out" -type f -print0 | sort -z | xargs -0 sha256sum
+          test "$(du -sb "$out" | cut -f1)" -le 33554432
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive Structural performance parity benchmark or failure'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$rc"

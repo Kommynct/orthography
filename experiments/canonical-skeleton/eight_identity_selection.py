@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from time import perf_counter
 
 import numpy as np
 import shapely as S
@@ -60,7 +61,7 @@ def state_row(state):
 def write_json(path,data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
 
-def main(out):
+def main(out,fast=None,affine=None):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     fixture=historic(out);write_json(out/"historical-four-qualification.json",fixture)
     empty=q.joint_empty()
@@ -73,9 +74,17 @@ def main(out):
             "affine_trials":BUDGET,"portfolio_cap":len(e.FOCI),"operations":OPS,
             "construction_phases":r.PHASES,"audit_phases":r.AUDIT_PHASES,
             "trace":[],"accepted_transactions":0,"initial":None,"final":None}
+    measure=r.phase_tables if fast is None else fast.measure
+    audit_affine=q.audit_affine if affine is None else affine.audit
+    result["optimized_backend"]=fast is not None
     archive=[];cache={};history=[];serial=0
     for step in range(q.ROUNDS+1):
         if step and not archive:break
+        stage_start=perf_counter();timings={}
+        def mark(name):
+            nonlocal stage_start
+            now=perf_counter();timings[name]=now-stage_start;stage_start=now
+            print("round",step,"stage",name,round(timings[name],3),"seconds",flush=True)
         focus="balanced" if step==0 else e.ROUND_FOCUS[(step-1)%len(e.ROUND_FOCUS)]
         parent=None if not archive else e.pick_state(archive,focus)
         group=None if parent is None else parent["group"]
@@ -115,9 +124,11 @@ def main(out):
             options.append(block)
         record={"round":step,"focus":focus,"parent":None if parent is None else parent["id"],
                 "option_counts":[len(z) for z in options],"attempts":attempts,"exchange_slots":exchange_slots,"affine_trials":[],"feedback":[]}
-        fresh=[]
+        fresh=[];mark("proposals")
         if all(options):
-            table,robust,tensor,keys,counts=r.phase_tables(options)
+            table,robust,tensor,keys,counts=measure(options)
+            mark("first_measurement")
+            if fast is not None:record["first_measurement_stats"]=fast.stats.copy()
             if group is not None:
                 first_table,first_tensor,first_keys=table,tensor,keys
                 record["first_stage_option_counts"]=[len(z) for z in options]
@@ -126,6 +137,7 @@ def main(out):
                 # every source below uses the frozen first-stage responses.
                 source_choices,source_stats=scale.sources(options,table,robust,parent["profile"])
                 record["first_stage_search"]=source_stats
+                mark("feedback_source_search")
                 for slot,(op,source) in enumerate(source_choices):
                     choice=tuple(source["choice"])
                     provisional=[options[i][j] for i,j in enumerate(choice)]
@@ -157,7 +169,10 @@ def main(out):
                     record["feedback"].append(rec)
                 record["option_counts"]=[len(z) for z in options]
                 if max(record["option_counts"])>len(OPS)+1:raise ValueError("feedback option budget exceeded")
-                table,robust,tensor,keys,counts=r.phase_tables(options)
+                mark("feedback_proposals")
+                table,robust,tensor,keys,counts=measure(options)
+                mark("expanded_measurement")
+                if fast is not None:record["expanded_measurement_stats"]=fast.stats.copy()
                 record["first_stage_remeasurement_max_error"]=f.parity(
                     first_table,first_tensor,first_keys,table,tensor,keys)
             np.savez_compressed(out/f"phase-pairs-{step}.npz",keys=np.asarray(keys),
@@ -167,7 +182,9 @@ def main(out):
             with gzip.open(out/tablefile,"wt",encoding="utf-8") as stream:
                 json.dump({"nominal":[{"key":key,"rows":rr} for key,rr in table.items()],
                            "robust":[{"key":key,"rows":rr} for key,rr in robust.items()]},stream,allow_nan=False)
+            mark("response_archive")
             choices,stats=scale.shortlist(options,table,robust,None if parent is None else parent["profile"])
+            mark("joint_search")
             record.update(**stats,unique_phase_descriptions=counts,pair_table_file=tablefile)
             for choice_row in choices:
                 choice=choice_row["choice"];trial=[options[i][j] for i,j in enumerate(choice)]
@@ -177,8 +194,17 @@ def main(out):
                                   "conflict_support":choice_row["conflict_support"],
                                   "exchange_sources":[z["record"].get("constructive_guide") for j,z in zip(choice,trial) if group is not None and j!=0 and z["record"]["operation"]=="portfolio_exchange"],
                                   "feedback_sources":[{"identity":i,"operation":z["record"]["operation"],"source_choice":z["record"]["constructive_guide"]["source_choice"]} for i,(j,z) in enumerate(zip(choice,trial)) if group is not None and j!=0 and z["record"]["operation"] in f.OPS]}
+                if fast is not None:
+                    import phase_performance as perf
+                    rr,pp,scores,verification=perf.verify_trial(trial,choice,table,robust,tensor,keys)
+                    entry["independent_optical_verification"]=verification
+                    choice_row={**choice_row,"profile":c.profile(rr,pp,[z["record"] for z in trial])}
+                    if not t.protected(None if parent is None else parent["profile"],choice_row["profile"]):
+                        raise RuntimeError("independent shortlist verification regressed a passing constraint")
+                mark(f"trial_{serial}_optical")
                 try:
-                    ww=q.audit_affine(dd,cache)
+                    ww=audit_affine(dd,cache)
+                    if affine is not None:entry["affine_performance"]=affine.last.copy()
                     summary=r.summary(trial,rr,ww,pp,scores)
                     summary["constraint_families"]=choice_row["profile"]
                     summary["phase_persistence"]=[z["record"]["phase_persistence"] for z in trial]
@@ -192,6 +218,7 @@ def main(out):
                 except (ValueError,S.errors.GEOSException) as exc:
                     entry.update(decision="affine_audit_error",error=str(exc))
                 record["affine_trials"].append(entry)
+                mark(f"trial_{serial}_affine")
         archive,front=e.representatives(archive+fresh)
         retained={x["id"] for x in archive}
         record["frontier"]=[state_row(x) for x in front]
@@ -205,7 +232,10 @@ def main(out):
                     if group is None or j!=0:trial[i]["record"]["decision"]="selected"
             history.append((f"r{step} {entry['id']} {entry['decision']}",[z["s"].graph for z in trial],[z["d"] for z in trial]))
         record["proposals"]=[z["record"] for z in proposals]
+        mark("portfolio")
         q.galleries(proposals,out,step)
+        mark("proposal_galleries")
+        record["stage_seconds"]=timings
         (out/f"round-{step}.json").write_text(json.dumps(record,allow_nan=False)+"\n")
         if archive:
             best=e.pick_state(archive,"balanced")
@@ -222,6 +252,7 @@ def main(out):
                                 for z in record["affine_trials"]]
         result["trace"].append(trace)
         if history:a.charts(history,out)
+        mark("history_galleries")
         write_json(out/"summary.json",result)
         print("round",step,"focus",focus,"parent",record["parent"],"retained",sorted(retained),flush=True)
         if not archive:break
@@ -305,4 +336,10 @@ def main(out):
     write_json(out/"summary.json",result)
 
 if __name__=="__main__":
-    with scale.inventory_size(8):main(sys.argv[1])
+    with scale.inventory_size(8):
+        if sys.argv[2:]==["--optimized"]:
+            import phase_performance as perf
+            with perf.Measurements() as fast,perf.AffinePool() as affine:
+                main(sys.argv[1],fast,affine)
+        elif len(sys.argv)==2:main(sys.argv[1])
+        else:raise SystemExit("usage: eight_identity_selection.py OUT [--optimized]")

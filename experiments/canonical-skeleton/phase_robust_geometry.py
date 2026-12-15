@@ -62,7 +62,7 @@ def directional_scores(points):
 def keys_for(options):
     return [(i,j,u,w) for i,j in q.PAIRS for u in range(len(options[i])) for w in range(len(options[j]))]
 
-def phase_tables(options,phases=PHASES):
+def phase_tables(options,phases=PHASES,*,score_fn=None):
     """Each local pair, every independent phase combination, both directions.
 
     The tensor retains each exact measured pair response. Worst witnesses
@@ -84,7 +84,7 @@ def phase_tables(options,phases=PHASES):
                         raise ValueError("missing visible channel")
                     entries.append((i,j,k));points.append(d["points"][name])
         if not points:continue
-        score,winner,lookup,nu=directional_scores(points)
+        score,winner,lookup,nu=(directional_scores(points) if score_fn is None else score_fn(name,points))
         ids={entry:int(k) for entry,k in zip(entries,lookup)}
         unique_counts[name]={"descriptions":len(entries),"unique":nu}
         for ix,key in enumerate(keys):
