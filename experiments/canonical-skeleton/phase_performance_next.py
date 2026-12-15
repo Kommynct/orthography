@@ -346,18 +346,18 @@ def numeric_options(trial):
     return [[{"phases":[{"points":d["points"]} for d in option["phases"]]}]
             for option in trial]
 
-def original_group_table(options):
+def original_group_table(options,phases=r.PHASES):
     import scalable_joint_search as scale
     with scale.inventory_size(len(options)):
-        return r.phase_tables(options)
+        return r.phase_tables(options,phases)
 
-def parallel_original_groups(groups):
+def parallel_original_groups(groups,phases=r.PHASES):
     """Independent, uncached full original scorer for complete groups."""
     env={k:os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")}
     for k in env:os.environ[k]="1"
     try:
         with ProcessPoolExecutor(max_workers=p.workers(),mp_context=mp.get_context("spawn")) as pool:
-            return list(pool.map(original_group_table,groups,chunksize=1))
+            return list(pool.map(original_group_table,groups,[phases]*len(groups),chunksize=1))
     finally:
         for k,value in env.items():
             if value is None:os.environ.pop(k,None)

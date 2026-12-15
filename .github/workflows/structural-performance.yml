@@ -35,7 +35,7 @@ jobs:
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
           assert r['schema']==1 and r['mode']=='structural-performance-controls' and r['protected']=='never_read'
-          assert r['id']=='structural-performance-20261215-04'
+          assert r['id']=='structural-performance-20261215-05'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
@@ -57,33 +57,34 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/structural-performance/structural-performance-20261215-04"
+          out="experiments/canonical-skeleton/results/structural-performance/structural-performance-20261215-05"
           mkdir -p "$out"
           rc=0
-          "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory test_measured_topology_constructor test_adaptive_surgery_constructor test_free_geometry_state test_geometry_access_audit test_boundary_conforming test_autonomous_free_geometry test_affine_joint_selection test_coherent_free_geometry test_phase_robust_geometry test_constraint_portfolio test_whole_path_restoration test_conflict_path_restoration test_portfolio_exchange test_feedback_restoration test_scalable_joint_search test_phase_performance test_phase_performance_next test_phase_performance_deep -v 2>&1 | tee "$out/tests.log" || rc=$?
+          "$py" -m unittest test_structural_restoration test_joint_axis_restoration test_structural_support_constructor test_physical_support_constructor test_implicit_curve_constructor test_cohesive_curve_constructor test_normalized_curve_constructor test_adaptive_curve_inventory test_measured_topology_constructor test_adaptive_surgery_constructor test_free_geometry_state test_geometry_access_audit test_boundary_conforming test_autonomous_free_geometry test_affine_joint_selection test_coherent_free_geometry test_phase_robust_geometry test_constraint_portfolio test_whole_path_restoration test_conflict_path_restoration test_portfolio_exchange test_feedback_restoration test_scalable_joint_search test_phase_performance test_phase_performance_next test_phase_performance_deep test_phase_performance_sparse -v 2>&1 | tee "$out/tests.log" || rc=$?
           if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/benchmark_phase_performance_deep.py "$out" 2>&1 | tee "$out/constructor.log" || rc=$?
+            "$py" experiments/canonical-skeleton/benchmark_phase_performance_sparse.py "$out" 2>&1 | tee "$out/constructor.log" || rc=$?
           fi
           if test "$rc" = 0; then
             "$py" - "$out/summary.json" <<'PY' || rc=$?
           import json,sys,pathlib
           r=json.load(open(sys.argv[1]))
-          assert r['status']=='STRUCTURAL_PERFORMANCE_DEEP_CONTROLS_ONLY'
+          assert r['status']=='STRUCTURAL_PERFORMANCE_SPARSE_CONTROLS_ONLY'
           assert r['inventory_size']==8 and r['full_transforms']==1200 and 1<=r['workers']<=4
           assert all(r[k] is False for k in ('alphabet_generated','formal_synthesis_authorized','protected_outcomes_read','historical_seed_used','reference_used_for_synthesis'))
           assert len(r['base_options'])==len(r['expanded_options'])==8 and sum(r['expanded_options'])>sum(r['base_options'])
-          assert r['reference_materialization_seconds']>0
+          assert r['materialization_seconds']>0 and r['polls']==24 and r['base_polls']==20
           candidates=r['candidates']
-          expected={'validated_parallel_cache','packed_equal_budget','packed_larger_budget',
-                    'validated_vectorized','parallel_exported_ink','parallel_exported_ink_pruned_dp'}
+          expected={'sparse_descriptor','phase237_packed','sparse_full_cache','sparse_splat_tier','sparse_vertical_tier','parallel_original_nine_phase'}
           assert set(candidates)==expected and all(v['status']=='parity_pass' for v in candidates.values())
-          for k in ('validated_parallel_cache','packed_equal_budget','packed_larger_budget'):
+          assert candidates['sparse_descriptor']['bit_exact'] is True
+          for k in ('phase237_packed','sparse_full_cache','sparse_splat_tier','sparse_vertical_tier'):
               data=candidates[k]
               for p in (data['first_parity'],data['expanded_parity']):
                   assert p['flags_identical'] and p['tensor_max_error']<=1e-6 and p['row_max_error']<=1e-6 and p['changed_witness_max_error']<=1e-6
               assert data['seconds_including_context']>0
-          for k in ('validated_vectorized','parallel_exported_ink','parallel_exported_ink_pruned_dp'):
-              assert candidates[k]['geometry_raster_points_and_flags_identical'] and candidates[k]['scalar_max_error']<=1e-9
+          audit=candidates['parallel_original_nine_phase']
+          assert audit['groups']==4 and audit['phases']==9
+          assert all(p['flags_identical'] and p['tensor_max_error']<=1e-6 and p['row_max_error']<=1e-6 and p['changed_witness_max_error']<=1e-6 for p in audit['parity'])
           for file in ('proposals.json','proposals-0.png','proposal-axes-0.png'):
               assert (pathlib.Path(sys.argv[1]).parent/file).exists()
           PY

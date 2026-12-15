@@ -45,6 +45,18 @@ def descriptor_bytes(item):
 
 class PackedMeasurements(n.CachedMeasurements):
     """Same exact full-grid dot products; compress only stored descriptors."""
+    def begin_channel(self,channel):
+        pass
+
+    def generate_descriptor(self,channel,key,points):
+        return (*p.descriptor(points,self.grid),None)
+
+    def preserve_auxiliary(self,channel,key,aux):
+        pass
+
+    def end_channel(self,channel,had_sources):
+        return {}
+
     def scores(self,channel,points):
         if tuple(a.old.FINE)!=self.grid:raise ValueError("transform grid changed")
         start=perf_counter();unique=[];index={};lookup=[]
@@ -66,6 +78,7 @@ class PackedMeasurements(n.CachedMeasurements):
         for i in new:refs[i]=p.descriptor(unique[i],(a.ID,))[0][0]
         old_set=set(old.tolist());all_ids=np.arange(count)
         sources=[j for j in range(count) if j not in old_set or len(new)]
+        self.begin_channel(channel)
         previous_bytes=sum(descriptor_bytes(item) for cache in self.transformed.values() for item in cache.values())
         next_cache={};next_bytes=0;full=False;hits=Counter()
         products=rows_kept=0
@@ -88,9 +101,9 @@ class PackedMeasurements(n.CachedMeasurements):
                 if item is not None:remember(key,item)
         for j in sources:
             began=perf_counter();key=keys[j]
-            item=find(key)
+            item=find(key);aux=None
             if item is None:
-                z,ix=p.descriptor(unique[j],self.grid);hits["cache_misses"]+=1
+                z,ix,aux=self.generate_descriptor(channel,key,unique[j]);hits["cache_misses"]+=1
             else:
                 z,ix=unpack_descriptor(item);hits["cache_hits"]+=1
             descriptor_seconds+=perf_counter()-began
@@ -98,6 +111,8 @@ class PackedMeasurements(n.CachedMeasurements):
                 began=perf_counter()
                 remember(key,pack_descriptor(z,ix) if item is None else item)
                 pack_seconds+=perf_counter()-began
+            if aux is not None and key not in next_cache:
+                self.preserve_auxiliary(channel,key,aux)
             rows=new if j in old_set else all_ids
             ref=refs if j not in old_set else refs[rows]
             began=perf_counter();val,win=n.dense_maxima(ref,z)
@@ -116,7 +131,9 @@ class PackedMeasurements(n.CachedMeasurements):
             "cache_entries":len(next_cache),"cache_bytes_conservative":cache_bytes,
             "peak_cache_bytes_conservative":previous_bytes+next_bytes,
             "cache_budget":self.budget,"descriptor_worker_seconds":descriptor_seconds,
-            "pack_seconds":pack_seconds,"score_seconds":score_seconds,"seconds":perf_counter()-start}
+            "pack_seconds":pack_seconds,"score_seconds":score_seconds}
+        self.stats[channel].update(self.end_channel(channel,bool(sources)))
+        self.stats[channel]["seconds"]=perf_counter()-start
         return scores,winner,np.asarray(lookup),count
 
 def init_packed_worker(budget,channels):
