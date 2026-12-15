@@ -85,13 +85,14 @@ def archive_tables(out,table):
         json.dump({"nominal":[{"key":k,"rows":z} for k,z in nominal.items()],
                    "robust":[{"key":k,"rows":z} for k,z in robust.items()]},f,allow_nan=False)
 
-def run_arm(name,out,budget,constructor=None,*,constructor_pool=False):
+def run_arm(name,out,budget,constructor=None,*,constructor_pool=False,proposal_budget=0):
     out.mkdir(parents=True,exist_ok=True)
     started=perf_counter();times={};optical_calls=[];materializations=[]
     result={"name":name,"empty_identities":q.N,"slots_per_identity":q.BIRTH_POLLS,
             "selected":None,"groups":[],"stage_seconds":times}
     empty=q.joint_empty()
-    with d.VisiblePool(fast_dp=True) as pool,d.PackedChannels(budget=budget) as fast:
+    if not 0<=proposal_budget<budget:raise ValueError("invalid proposal cache reserve")
+    with d.VisiblePool(fast_dp=True) as pool,d.PackedChannels(budget=budget-proposal_budget) as fast:
         last_table=None
         def measure(options):
             nonlocal last_table
@@ -108,6 +109,7 @@ def run_arm(name,out,budget,constructor=None,*,constructor_pool=False):
         start=perf_counter()
         if constructor is not None:
             kwargs={"pool":pool} if constructor_pool else {}
+            if proposal_budget:kwargs["proposal_budget"]=proposal_budget
             options,proposals,attempts,trace=constructor(empty,OFFSET,measure,materialize,**kwargs)
         elif name=="blind_birth":options,proposals,attempts,trace=baseline(empty,OFFSET,materialize)
         else:options,proposals,attempts,trace=g.construct(empty,OFFSET,measure,materialize)

@@ -61,7 +61,7 @@ def geometry_preflight(state):
             "topology":topology,"coverage":coverage,"exposure":exposure,
             "coherent_lengths":lengths,"axis_quality":axis},z
 
-def native_preflight(task):
+def native_preflight(task,*,return_samples=False):
     """Exact original optical extraction, nominal phase, two actual sizes only.
 
     No GEOS geometry object crosses the worker boundary. This is deliberately
@@ -102,13 +102,15 @@ def native_preflight(task):
             bad.append("erosion_survival")
         if mismatch:bad.append("visible_topology_instability")
         persistence=m.bilateral(samples[14],samples[24])
-        return {"points":points,"report":{"native_sizes":list(SIZES),"phase":[0.,0.],
+        result={"points":points,"report":{"native_sizes":list(SIZES),"phase":[0.,0.],
                 "bad":bad,"topology_mismatches":mismatch,"body":body,"axes":axes,"masks":masks,
                 "cohesion":max(z["components"] for z in body["views"].values()),
                 "junction_loss":bool(axes["24/raw"]["junction_pixels"] and not axes["14/minimized"]["junction_pixels"]),
                 "cross_size_rms":m.worst_rms(persistence),
                 "cross_size_distance":max(z["max"] for z in persistence.values()),
                 "radial":max(z["radial_second_moment"] for z in centers)}}
+        if return_samples:result["samples"]=samples
+        return result
     except ERRORS as exc:return {"error":str(exc)}
 
 class Responses:
