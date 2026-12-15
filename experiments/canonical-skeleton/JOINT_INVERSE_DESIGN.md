@@ -1,6 +1,6 @@
 # Phase210 — reading-first joint perceptual inverse design
 
-**Active architecture decision. User approved 2026-12-14.** Supersedes Phase205–209 constructor iteration. Phase119 constrained bilevel architecture and Phase152 audit are relevant prior evidence; their old stop instructions are superseded by the standing contract and current development scope. This is not formal observer qualification, synthesis authorization, or acceptance-v1 modification.
+**Underlying architecture decision, user approved 2026-12-14; execution order superseded by [Phase245 foundational structural identity-space roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md), approved 2026-12-15.** Its numerical components and architectural requirements remain relevant; do not resume construction or reading optimization before the new formulation and capacity gates. Supersedes Phase205–209 constructor iteration. Phase119 constrained bilevel architecture and Phase152 audit are relevant prior evidence; their old stop instructions are superseded by the standing contract and current development scope. This is not formal observer qualification, synthesis authorization, or acceptance-v1 modification.
 
 ## Phase212 binding correction after Phase211
 
