@@ -1,0 +1,2322 @@
+{
+  "status": "STRUCTURAL_IDENTITY_ATTRIBUTION_ONLY",
+  "source_commit": "962bbb1d7028e034980e3c0e8f9d9fc8db6cbd10",
+  "archive_source": "b1bd6942d7d4185dcab2c19cda43a4a609d130f9",
+  "alphabet_generated": false,
+  "formal_synthesis_authorized": false,
+  "protected_outcomes_read": false,
+  "historical_seed_used": false,
+  "reference_used_for_synthesis": false,
+  "gate_changed": false,
+  "threshold": 0.74,
+  "capacity": {
+    "historical": {
+      "pair_count": 2278,
+      "channels": [
+        "14/raw",
+        "14/minimized",
+        "18/raw",
+        "18/minimized",
+        "24/raw",
+        "24/minimized"
+      ],
+      "counts": {
+        "any_nominal": 1515,
+        "any_matched": 1840,
+        "any_independent": 1926,
+        "added_by_matched_phases": 325,
+        "added_by_independent_phases": 86,
+        "per_channel": {
+          "14/raw": {
+            "nominal": 1319,
+            "matched": 1529,
+            "independent": 1601,
+            "sole_independent_channel": 6
+          },
+          "14/minimized": {
+            "nominal": 1256,
+            "matched": 1621,
+            "independent": 1740,
+            "sole_independent_channel": 49
+          },
+          "18/raw": {
+            "nominal": 1297,
+            "matched": 1497,
+            "independent": 1576,
+            "sole_independent_channel": 13
+          },
+          "18/minimized": {
+            "nominal": 1238,
+            "matched": 1604,
+            "independent": 1708,
+            "sole_independent_channel": 6
+          },
+          "24/raw": {
+            "nominal": 1302,
+            "matched": 1476,
+            "independent": 1547,
+            "sole_independent_channel": 32
+          },
+          "24/minimized": {
+            "nominal": 1292,
+            "matched": 1555,
+            "independent": 1652,
+            "sole_independent_channel": 23
+          }
+        },
+        "number_of_conflicting_channels": {
+          "0": 352,
+          "1": 129,
+          "2": 120,
+          "3": 108,
+          "4": 92,
+          "5": 99,
+          "6": 1378
+        }
+      },
+      "capacities": {
+        "all": {
+          "all_nominal": {
+            "size": 6,
+            "indices": [
+              0,
+              1,
+              41,
+              56,
+              61,
+              65
+            ],
+            "exhaustive": true,
+            "upper_bound": 6,
+            "nodes": 13,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/1:8",
+              "P243/5:8"
+            ],
+            "compatible_pairs": 763,
+            "tested_pairs": 2278
+          },
+          "all_matched_phase": {
+            "size": 5,
+            "indices": [
+              1,
+              2,
+              41,
+              46,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 8,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P233/2",
+              "P243/5:5",
+              "P243/2:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 438,
+            "tested_pairs": 2278
+          },
+          "all_independent": {
+            "size": 5,
+            "indices": [
+              1,
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 352,
+            "tested_pairs": 2278
+          },
+          "raw_only": {
+            "size": 5,
+            "indices": [
+              1,
+              39,
+              41,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/3:5",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 549,
+            "tested_pairs": 2278
+          },
+          "minimized_only": {
+            "size": 5,
+            "indices": [
+              1,
+              41,
+              48,
+              49,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 7,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/5:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 416,
+            "tested_pairs": 2278
+          },
+          "only_14/raw": {
+            "size": 5,
+            "indices": [
+              1,
+              40,
+              41,
+              63,
+              65
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 13,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/4:5",
+              "P243/5:5",
+              "P243/3:8",
+              "P243/5:8"
+            ],
+            "compatible_pairs": 677,
+            "tested_pairs": 2278
+          },
+          "omit_14/raw": {
+            "size": 5,
+            "indices": [
+              1,
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 11,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 358,
+            "tested_pairs": 2278
+          },
+          "only_14/minimized": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              48,
+              63,
+              65
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8",
+              "P243/5:8"
+            ],
+            "compatible_pairs": 538,
+            "tested_pairs": 2278
+          },
+          "omit_14/minimized": {
+            "size": 5,
+            "indices": [
+              1,
+              39,
+              41,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 12,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/3:5",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 401,
+            "tested_pairs": 2278
+          },
+          "only_18/raw": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              51,
+              63,
+              66
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 11,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/7:6",
+              "P243/3:8",
+              "P243/6:8"
+            ],
+            "compatible_pairs": 702,
+            "tested_pairs": 2278
+          },
+          "omit_18/raw": {
+            "size": 5,
+            "indices": [
+              1,
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 7,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 365,
+            "tested_pairs": 2278
+          },
+          "only_18/minimized": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              56,
+              63,
+              65
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 12,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/3:8",
+              "P243/5:8"
+            ],
+            "compatible_pairs": 570,
+            "tested_pairs": 2278
+          },
+          "omit_18/minimized": {
+            "size": 5,
+            "indices": [
+              1,
+              2,
+              39,
+              41,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 7,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P233/2",
+              "P243/3:5",
+              "P243/5:5",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 358,
+            "tested_pairs": 2278
+          },
+          "only_24/raw": {
+            "size": 5,
+            "indices": [
+              1,
+              39,
+              41,
+              63,
+              66
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/3:5",
+              "P243/5:5",
+              "P243/3:8",
+              "P243/6:8"
+            ],
+            "compatible_pairs": 731,
+            "tested_pairs": 2278
+          },
+          "omit_24/raw": {
+            "size": 5,
+            "indices": [
+              1,
+              41,
+              48,
+              49,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/5:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 384,
+            "tested_pairs": 2278
+          },
+          "only_24/minimized": {
+            "size": 5,
+            "indices": [
+              1,
+              41,
+              49,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 8,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/5:5",
+              "P243/5:6",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 626,
+            "tested_pairs": 2278
+          },
+          "omit_24/minimized": {
+            "size": 5,
+            "indices": [
+              1,
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 6,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 375,
+            "tested_pairs": 2278
+          },
+          "size_14_only": {
+            "size": 5,
+            "indices": [
+              1,
+              2,
+              41,
+              63,
+              65
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 9,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P233/2",
+              "P243/5:5",
+              "P243/3:8",
+              "P243/5:8"
+            ],
+            "compatible_pairs": 490,
+            "tested_pairs": 2278
+          },
+          "size_18_only": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              49,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 17,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/5:6",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 519,
+            "tested_pairs": 2278
+          },
+          "size_24_only": {
+            "size": 5,
+            "indices": [
+              1,
+              39,
+              41,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 7,
+            "eligible": 68,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/3:5",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 540,
+            "tested_pairs": 2278
+          },
+          "all_nominal_with_axis_local": {
+            "size": 4,
+            "indices": [
+              29,
+              48,
+              52,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 13,
+            "eligible": 60,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/4:6",
+              "P243/0:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 490,
+            "tested_pairs": 1770
+          },
+          "all_matched_phase_with_axis_local": {
+            "size": 4,
+            "indices": [
+              1,
+              48,
+              49,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 11,
+            "eligible": 60,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/4:6",
+              "P243/5:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 307,
+            "tested_pairs": 1770
+          },
+          "all_independent_with_axis_local": {
+            "size": 4,
+            "indices": [
+              1,
+              48,
+              49,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 9,
+            "eligible": 60,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/1",
+              "P243/4:6",
+              "P243/5:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 264,
+            "tested_pairs": 1770
+          }
+        },
+        "P233": {
+          "all_nominal": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "all_matched_phase": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "all_independent": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "raw_only": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "minimized_only": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "only_14/raw": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "omit_14/raw": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "only_14/minimized": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "omit_14/minimized": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "only_18/raw": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "omit_18/raw": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "only_18/minimized": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "omit_18/minimized": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "only_24/raw": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "omit_24/raw": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "only_24/minimized": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "omit_24/minimized": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "size_14_only": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "size_18_only": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "size_24_only": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "all_nominal_with_axis_local": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "all_matched_phase_with_axis_local": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          },
+          "all_independent_with_axis_local": {
+            "size": 4,
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 4,
+            "node_cap": 2000000,
+            "labels": [
+              "P233/0",
+              "P233/1",
+              "P233/2",
+              "P233/3"
+            ],
+            "compatible_pairs": 6,
+            "tested_pairs": 6
+          }
+        },
+        "P243": {
+          "all_nominal": {
+            "size": 5,
+            "indices": [
+              5,
+              29,
+              37,
+              41,
+              67
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 9,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:1",
+              "P243/1:4",
+              "P243/1:5",
+              "P243/5:5",
+              "P243/7:8"
+            ],
+            "compatible_pairs": 597,
+            "tested_pairs": 2016
+          },
+          "all_matched_phase": {
+            "size": 4,
+            "indices": [
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 8,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 291,
+            "tested_pairs": 2016
+          },
+          "all_independent": {
+            "size": 4,
+            "indices": [
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 8,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 210,
+            "tested_pairs": 2016
+          },
+          "raw_only": {
+            "size": 5,
+            "indices": [
+              9,
+              29,
+              41,
+              48,
+              57
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 15,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/5:1",
+              "P243/1:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/5:7"
+            ],
+            "compatible_pairs": 391,
+            "tested_pairs": 2016
+          },
+          "minimized_only": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              45,
+              48,
+              49
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/1:6",
+              "P243/4:6",
+              "P243/5:6"
+            ],
+            "compatible_pairs": 273,
+            "tested_pairs": 2016
+          },
+          "only_14/raw": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              49,
+              54,
+              66
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 9,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/5:6",
+              "P243/2:7",
+              "P243/6:8"
+            ],
+            "compatible_pairs": 512,
+            "tested_pairs": 2016
+          },
+          "omit_14/raw": {
+            "size": 4,
+            "indices": [
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 8,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 216,
+            "tested_pairs": 2016
+          },
+          "only_14/minimized": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              57,
+              63,
+              67
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 6,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/5:7",
+              "P243/3:8",
+              "P243/7:8"
+            ],
+            "compatible_pairs": 382,
+            "tested_pairs": 2016
+          },
+          "omit_14/minimized": {
+            "size": 4,
+            "indices": [
+              39,
+              41,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 9,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/3:5",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 256,
+            "tested_pairs": 2016
+          },
+          "only_18/raw": {
+            "size": 5,
+            "indices": [
+              5,
+              29,
+              41,
+              45,
+              67
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 8,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:1",
+              "P243/1:4",
+              "P243/5:5",
+              "P243/1:6",
+              "P243/7:8"
+            ],
+            "compatible_pairs": 536,
+            "tested_pairs": 2016
+          },
+          "omit_18/raw": {
+            "size": 4,
+            "indices": [
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 8,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 222,
+            "tested_pairs": 2016
+          },
+          "only_18/minimized": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              55,
+              56,
+              65
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 6,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/3:7",
+              "P243/4:7",
+              "P243/5:8"
+            ],
+            "compatible_pairs": 416,
+            "tested_pairs": 2016
+          },
+          "omit_18/minimized": {
+            "size": 4,
+            "indices": [
+              35,
+              41,
+              48,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 8,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/7:4",
+              "P243/5:5",
+              "P243/4:6",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 215,
+            "tested_pairs": 2016
+          },
+          "only_24/raw": {
+            "size": 5,
+            "indices": [
+              9,
+              29,
+              41,
+              57,
+              60
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 9,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/5:1",
+              "P243/1:4",
+              "P243/5:5",
+              "P243/5:7",
+              "P243/0:8"
+            ],
+            "compatible_pairs": 563,
+            "tested_pairs": 2016
+          },
+          "omit_24/raw": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              45,
+              48,
+              49
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/1:6",
+              "P243/4:6",
+              "P243/5:6"
+            ],
+            "compatible_pairs": 242,
+            "tested_pairs": 2016
+          },
+          "only_24/minimized": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              45,
+              49,
+              56
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 12,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/1:6",
+              "P243/5:6",
+              "P243/4:7"
+            ],
+            "compatible_pairs": 473,
+            "tested_pairs": 2016
+          },
+          "omit_24/minimized": {
+            "size": 4,
+            "indices": [
+              29,
+              41,
+              57,
+              67
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 7,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/5:7",
+              "P243/7:8"
+            ],
+            "compatible_pairs": 230,
+            "tested_pairs": 2016
+          },
+          "size_14_only": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              47,
+              48,
+              49
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/3:6",
+              "P243/4:6",
+              "P243/5:6"
+            ],
+            "compatible_pairs": 338,
+            "tested_pairs": 2016
+          },
+          "size_18_only": {
+            "size": 5,
+            "indices": [
+              29,
+              41,
+              49,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 10,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/5:5",
+              "P243/5:6",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 368,
+            "tested_pairs": 2016
+          },
+          "size_24_only": {
+            "size": 4,
+            "indices": [
+              39,
+              41,
+              56,
+              63
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 12,
+            "eligible": 64,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/3:5",
+              "P243/5:5",
+              "P243/4:7",
+              "P243/3:8"
+            ],
+            "compatible_pairs": 389,
+            "tested_pairs": 2016
+          },
+          "all_nominal_with_axis_local": {
+            "size": 4,
+            "indices": [
+              5,
+              29,
+              37,
+              67
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 7,
+            "eligible": 56,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:1",
+              "P243/1:4",
+              "P243/1:5",
+              "P243/7:8"
+            ],
+            "compatible_pairs": 354,
+            "tested_pairs": 1540
+          },
+          "all_matched_phase_with_axis_local": {
+            "size": 4,
+            "indices": [
+              18,
+              29,
+              48,
+              54
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 5,
+            "eligible": 56,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/6:2",
+              "P243/1:4",
+              "P243/4:6",
+              "P243/2:7"
+            ],
+            "compatible_pairs": 181,
+            "tested_pairs": 1540
+          },
+          "all_independent_with_axis_local": {
+            "size": 3,
+            "indices": [
+              29,
+              54,
+              67
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 7,
+            "eligible": 56,
+            "node_cap": 2000000,
+            "labels": [
+              "P243/1:4",
+              "P243/2:7",
+              "P243/7:8"
+            ],
+            "compatible_pairs": 142,
+            "tested_pairs": 1540
+          }
+        }
+      },
+      "scope": "archived graph ablations only; not feasibility or new gates"
+    },
+    "latin-targets": {
+      "pair_count": 630,
+      "channels": [
+        "14/raw",
+        "14/minimized",
+        "18/raw",
+        "18/minimized",
+        "24/raw",
+        "24/minimized"
+      ],
+      "counts": {
+        "any_nominal": 408,
+        "any_matched": 479,
+        "any_independent": 500,
+        "added_by_matched_phases": 71,
+        "added_by_independent_phases": 21,
+        "per_channel": {
+          "14/raw": {
+            "nominal": 260,
+            "matched": 339,
+            "independent": 361,
+            "sole_independent_channel": 3
+          },
+          "14/minimized": {
+            "nominal": 252,
+            "matched": 391,
+            "independent": 419,
+            "sole_independent_channel": 40
+          },
+          "18/raw": {
+            "nominal": 268,
+            "matched": 333,
+            "independent": 359,
+            "sole_independent_channel": 2
+          },
+          "18/minimized": {
+            "nominal": 261,
+            "matched": 373,
+            "independent": 408,
+            "sole_independent_channel": 9
+          },
+          "24/raw": {
+            "nominal": 275,
+            "matched": 339,
+            "independent": 354,
+            "sole_independent_channel": 2
+          },
+          "24/minimized": {
+            "nominal": 277,
+            "matched": 360,
+            "independent": 392,
+            "sole_independent_channel": 2
+          }
+        },
+        "number_of_conflicting_channels": {
+          "0": 130,
+          "1": 58,
+          "2": 42,
+          "3": 39,
+          "4": 38,
+          "5": 56,
+          "6": 267
+        }
+      },
+      "capacities": {
+        "all": {
+          "all_nominal": {
+            "size": 4,
+            "indices": [
+              14,
+              20,
+              24,
+              28
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 9,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "u",
+              "y",
+              "2"
+            ],
+            "compatible_pairs": 222,
+            "tested_pairs": 630
+          },
+          "all_matched_phase": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 151,
+            "tested_pairs": 630
+          },
+          "all_independent": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 130,
+            "tested_pairs": 630
+          },
+          "raw_only": {
+            "size": 5,
+            "indices": [
+              2,
+              14,
+              17,
+              23,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 13,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "c",
+              "o",
+              "r",
+              "x",
+              "z"
+            ],
+            "compatible_pairs": 232,
+            "tested_pairs": 630
+          },
+          "minimized_only": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 139,
+            "tested_pairs": 630
+          },
+          "only_14/raw": {
+            "size": 5,
+            "indices": [
+              2,
+              14,
+              23,
+              25,
+              33
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 11,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "c",
+              "o",
+              "x",
+              "z",
+              "7"
+            ],
+            "compatible_pairs": 269,
+            "tested_pairs": 630
+          },
+          "omit_14/raw": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 133,
+            "tested_pairs": 630
+          },
+          "only_14/minimized": {
+            "size": 4,
+            "indices": [
+              14,
+              18,
+              22,
+              24
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 6,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "s",
+              "w",
+              "y"
+            ],
+            "compatible_pairs": 211,
+            "tested_pairs": 630
+          },
+          "omit_14/minimized": {
+            "size": 3,
+            "indices": [
+              14,
+              25,
+              30
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 5,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "z",
+              "4"
+            ],
+            "compatible_pairs": 170,
+            "tested_pairs": 630
+          },
+          "only_18/raw": {
+            "size": 5,
+            "indices": [
+              2,
+              14,
+              23,
+              25,
+              33
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 12,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "c",
+              "o",
+              "x",
+              "z",
+              "7"
+            ],
+            "compatible_pairs": 271,
+            "tested_pairs": 630
+          },
+          "omit_18/raw": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 132,
+            "tested_pairs": 630
+          },
+          "only_18/minimized": {
+            "size": 4,
+            "indices": [
+              14,
+              24,
+              30,
+              31
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 9,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "y",
+              "4",
+              "5"
+            ],
+            "compatible_pairs": 222,
+            "tested_pairs": 630
+          },
+          "omit_18/minimized": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 139,
+            "tested_pairs": 630
+          },
+          "only_24/raw": {
+            "size": 5,
+            "indices": [
+              2,
+              17,
+              23,
+              25,
+              26
+            ],
+            "exhaustive": true,
+            "upper_bound": 5,
+            "nodes": 11,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "c",
+              "r",
+              "x",
+              "z",
+              "0"
+            ],
+            "compatible_pairs": 276,
+            "tested_pairs": 630
+          },
+          "omit_24/raw": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 132,
+            "tested_pairs": 630
+          },
+          "only_24/minimized": {
+            "size": 4,
+            "indices": [
+              14,
+              20,
+              24,
+              28
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 10,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "u",
+              "y",
+              "2"
+            ],
+            "compatible_pairs": 238,
+            "tested_pairs": 630
+          },
+          "omit_24/minimized": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 132,
+            "tested_pairs": 630
+          },
+          "size_14_only": {
+            "size": 3,
+            "indices": [
+              14,
+              21,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 4,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "v",
+              "z"
+            ],
+            "compatible_pairs": 161,
+            "tested_pairs": 630
+          },
+          "size_18_only": {
+            "size": 3,
+            "indices": [
+              14,
+              17,
+              25
+            ],
+            "exhaustive": true,
+            "upper_bound": 3,
+            "nodes": 6,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "r",
+              "z"
+            ],
+            "compatible_pairs": 193,
+            "tested_pairs": 630
+          },
+          "size_24_only": {
+            "size": 4,
+            "indices": [
+              14,
+              16,
+              24,
+              28
+            ],
+            "exhaustive": true,
+            "upper_bound": 4,
+            "nodes": 10,
+            "eligible": 36,
+            "node_cap": 2000000,
+            "labels": [
+              "o",
+              "q",
+              "y",
+              "2"
+            ],
+            "compatible_pairs": 226,
+            "tested_pairs": 630
+          }
+        }
+      },
+      "scope": "archived graph ablations only; not feasibility or new gates"
+    }
+  },
+  "mathematical": {
+    "positive": 32,
+    "negative": 4,
+    "max_positive_sampled": 4.446381805712102e-08,
+    "negatives_with_positive_lower_bound": 4
+  },
+  "native": {
+    "tested": 414,
+    "summaries": {
+      "P233/14/between_nominal": {
+        "tested": 6,
+        "available": 6,
+        "different_rank": 0,
+        "minimum_lower": 1.3330756781123456,
+        "maximum_upper": 2.1112473613955833,
+        "median_sampled": 1.6480729811852628,
+        "maximum_sampled": 2.0612917146404652
+      },
+      "P233/14/within_nominal_phase": {
+        "tested": 32,
+        "available": 32,
+        "different_rank": 0,
+        "minimum_lower": 3.591890922642089e-05,
+        "maximum_upper": 0.8423398503484136,
+        "median_sampled": 0.12422529510695926,
+        "maximum_sampled": 0.7923834265258335
+      },
+      "P233/18/between_nominal": {
+        "tested": 6,
+        "available": 6,
+        "different_rank": 0,
+        "minimum_lower": 1.3617401781690353,
+        "maximum_upper": 2.116548238400093,
+        "median_sampled": 1.6503422777774794,
+        "maximum_sampled": 2.066737406021825
+      },
+      "P233/18/within_nominal_phase": {
+        "tested": 32,
+        "available": 32,
+        "different_rank": 0,
+        "minimum_lower": 0.0,
+        "maximum_upper": 0.6828303098726581,
+        "median_sampled": 0.13655445755811585,
+        "maximum_sampled": 0.6334130409564368
+      },
+      "P233/24/between_nominal": {
+        "tested": 6,
+        "available": 6,
+        "different_rank": 0,
+        "minimum_lower": 1.2739498749762785,
+        "maximum_upper": 2.169935026106285,
+        "median_sampled": 1.742888808389039,
+        "maximum_sampled": 2.1200888090814503
+      },
+      "P233/24/within_nominal_phase": {
+        "tested": 32,
+        "available": 32,
+        "different_rank": 0,
+        "minimum_lower": 0.0,
+        "maximum_upper": 0.7997000229759833,
+        "median_sampled": 0.12887175097146347,
+        "maximum_sampled": 0.7500533512437271
+      },
+      "P243/14/between_nominal": {
+        "tested": 28,
+        "available": 28,
+        "different_rank": 0,
+        "minimum_lower": 0.04216095363386586,
+        "maximum_upper": 2.1667136936772335,
+        "median_sampled": 1.3788248882347895,
+        "maximum_sampled": 2.117191950243871
+      },
+      "P243/14/within_nominal_phase": {
+        "tested": 64,
+        "available": 64,
+        "different_rank": 0,
+        "minimum_lower": 0.0,
+        "maximum_upper": 0.6425931982501236,
+        "median_sampled": 0.1440412537729321,
+        "maximum_sampled": 0.5927980868104279
+      },
+      "P243/18/between_nominal": {
+        "tested": 28,
+        "available": 28,
+        "different_rank": 0,
+        "minimum_lower": 0.08364226334197375,
+        "maximum_upper": 2.188076802399338,
+        "median_sampled": 1.3882267538570068,
+        "maximum_sampled": 2.138114354742181
+      },
+      "P243/18/within_nominal_phase": {
+        "tested": 64,
+        "available": 64,
+        "different_rank": 0,
+        "minimum_lower": 0.0,
+        "maximum_upper": 0.6677482249122019,
+        "median_sampled": 0.14283667400468752,
+        "maximum_sampled": 0.6177567598837095
+      },
+      "P243/24/between_nominal": {
+        "tested": 28,
+        "available": 28,
+        "different_rank": 0,
+        "minimum_lower": 0.3726594898872021,
+        "maximum_upper": 2.1898903546384174,
+        "median_sampled": 1.4971484574605234,
+        "maximum_sampled": 2.140799077714548
+      },
+      "P243/24/within_nominal_phase": {
+        "tested": 64,
+        "available": 64,
+        "different_rank": 0,
+        "minimum_lower": 0.0,
+        "maximum_upper": 0.7176501073339229,
+        "median_sampled": 0.14746481546679363,
+        "maximum_sampled": 0.6678275992618283
+      },
+      "P233/14/same_ink_affine": {
+        "tested": 8,
+        "available": 8,
+        "different_rank": 0,
+        "minimum_lower": 0.03588061032778345,
+        "maximum_upper": 0.7095336183464787,
+        "median_sampled": 0.24204146892117517,
+        "maximum_sampled": 0.6596250356630038
+      },
+      "P233/18/same_ink_affine": {
+        "tested": 8,
+        "available": 8,
+        "different_rank": 0,
+        "minimum_lower": 0.041680889315795035,
+        "maximum_upper": 0.6865007046064677,
+        "median_sampled": 0.27323388400440723,
+        "maximum_sampled": 0.6365398837521227
+      },
+      "P233/24/same_ink_affine": {
+        "tested": 8,
+        "available": 8,
+        "different_rank": 0,
+        "minimum_lower": 0.08411152284885055,
+        "maximum_upper": 0.7005404612920837,
+        "median_sampled": 0.3696402402942021,
+        "maximum_sampled": 0.6508937895598275
+      }
+    },
+    "available": 414
+  },
+  "limits": [
+    "Capacity ablations use the unchanged stored .74 matrices, not new acceptance rules. Full affine verification is not repeated for ablated cliques.",
+    "Segment-support Hausdorff bounds apply within an affine-rank stratum after convex hull moment normalization, over the remaining orthogonal group. They do not bound unrestricted approximate affine matching.",
+    "Distance to full line segments includes missing edges, but does not separately establish path identity or robust junction correspondence. Exact PL equivalence remains a separate certificate.",
+    "Near-rank changes and raster perturbations may invalidate this diagnostic; cross-rank scores are explicitly unavailable, not successful separations.",
+    "Native controls compare the original minimized 14/18/24px views, nominal inter-identity pairs, nominal-to-other phase pairs, and archived known affine filled-region copies. No new geometry or human calibration.",
+    "Old grid and region restrictions remain intact; no construction authorization."
+  ],
+  "end_to_end_seconds": 153.32167418699999
+}
