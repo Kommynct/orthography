@@ -1,0 +1,158 @@
+{
+  "purpose": "historical refit control only; never a seed",
+  "phase_flags": 88,
+  "phase_worst": 0.832658588886261,
+  "nominal_flags": 2,
+  "legacy_flags": 2,
+  "audit_flags": 278,
+  "refit_controls": [
+    {
+      "identity": 0,
+      "old_cubics": 18,
+      "old_legacy": [
+        "curve_regularity_or_overlap"
+      ],
+      "old_shortest": 0.5926135269572841,
+      "guide": {
+        "old_cubics": 18,
+        "new_cubics": 8,
+        "fit_tolerance": 0.18,
+        "paths": [
+          {
+            "ends": [
+              0,
+              5
+            ],
+            "cubics": 1,
+            "within_existing_fit_tolerance": true,
+            "max_sample_position_error": 0.17311216197587564,
+            "max_sample_radius_error": 0.021892672640407174
+          },
+          {
+            "ends": [
+              5,
+              11
+            ],
+            "cubics": 2,
+            "within_existing_fit_tolerance": false,
+            "max_sample_position_error": 0.12986976848418758,
+            "max_sample_radius_error": 0.27981493939714963
+          },
+          {
+            "ends": [
+              5,
+              14
+            ],
+            "cubics": 1,
+            "within_existing_fit_tolerance": true,
+            "max_sample_position_error": 5.329070518200751e-15,
+            "max_sample_radius_error": 3.3306690738754696e-16
+          },
+          {
+            "ends": [
+              6,
+              11
+            ],
+            "cubics": 2,
+            "within_existing_fit_tolerance": true,
+            "max_sample_position_error": 0.1779256458809603,
+            "max_sample_radius_error": 0.13083847069929877
+          },
+          {
+            "ends": [
+              11,
+              18
+            ],
+            "cubics": 2,
+            "within_existing_fit_tolerance": false,
+            "max_sample_position_error": 0.16626809213734792,
+            "max_sample_radius_error": 0.23396701459878577
+          }
+        ],
+        "cleared_signed": false
+      },
+      "new_legacy": [],
+      "new_shortest": 1.722251981116155,
+      "new_cubics": 8,
+      "region_discrepancy": 0.03466976930035529,
+      "old_topology": [
+        1,
+        0
+      ],
+      "new_topology": [
+        1,
+        0
+      ]
+    },
+    {
+      "identity": 1,
+      "old_cubics": 3,
+      "old_legacy": [],
+      "old_shortest": 5.478823768257637
+    },
+    {
+      "identity": 2,
+      "old_cubics": 12,
+      "old_legacy": [
+        "curve_regularity_or_overlap"
+      ],
+      "old_shortest": 0.26785714285714235,
+      "guide": {
+        "old_cubics": 12,
+        "new_cubics": 4,
+        "fit_tolerance": 0.18,
+        "paths": [
+          {
+            "ends": [
+              0,
+              3
+            ],
+            "cubics": 1,
+            "within_existing_fit_tolerance": true,
+            "max_sample_position_error": 0.13467470546706803,
+            "max_sample_radius_error": 0.027844786577707947
+          },
+          {
+            "ends": [
+              3,
+              7
+            ],
+            "cubics": 2,
+            "within_existing_fit_tolerance": false,
+            "max_sample_position_error": 0.14569884021663623,
+            "max_sample_radius_error": 0.18708625305058546
+          },
+          {
+            "ends": [
+              3,
+              12
+            ],
+            "cubics": 1,
+            "within_existing_fit_tolerance": true,
+            "max_sample_position_error": 0.11682750102948022,
+            "max_sample_radius_error": 0.06963157482838478
+          }
+        ],
+        "cleared_signed": false
+      },
+      "new_legacy": [],
+      "new_shortest": 1.6621234097562476,
+      "new_cubics": 4,
+      "region_discrepancy": 0.022993583261573285,
+      "old_topology": [
+        1,
+        0
+      ],
+      "new_topology": [
+        1,
+        0
+      ]
+    },
+    {
+      "identity": 3,
+      "old_cubics": 1,
+      "old_legacy": [],
+      "old_shortest": 14.39570332496627
+    }
+  ]
+}
