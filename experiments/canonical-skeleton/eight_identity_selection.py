@@ -77,6 +77,7 @@ def main(out,fast=None,affine=None):
     measure=r.phase_tables if fast is None else fast.measure
     audit_affine=q.audit_affine if affine is None else affine.audit
     result["optimized_backend"]=fast is not None
+    result["parallel_affine"]=affine is not None
     archive=[];cache={};history=[];serial=0
     for step in range(q.ROUNDS+1):
         if step and not archive:break
@@ -328,7 +329,8 @@ def main(out,fast=None,affine=None):
         "Worst optical excess and violation count are independent componentwise Pareto coordinates. Distinct retained trajectories receive separate count, severity and repair objectives.",
         "Only currently retained trajectories generated in this fresh run can contribute exchanges; every exchange is remeasured jointly. Rotate displaced local polls; no increase in option or affine trial cap.",
         "Three reserved local slots are generated from actual measured provisional joint choices; all incident rival witnesses and actual weak terminal support guide the next edits. Provisional choices have no independent admission or historical seed.",
-        "First-stage pair responses are independently remeasured in the final joint table. Local geometry and affine budgets unchanged; extra measured response pass adds compute.",
+        ("Exact cached directional responses are reused across feedback and rounds; each shortlisted group receives uncached full-grid optical verification." if fast is not None else "First-stage pair responses are independently remeasured in the final joint table."),
+        "Serial cached affine fitting; same original continuous objective and exact gate. Local geometry and affine budgets unchanged.",
         "All final retained trajectories receive the nine-phase independent audit, with the balanced selection frozen before seeing diagonal phases.",
         "Fresh replacement is an explicit joint choice from empty geometry, not a restart or rejected seed.",
         "Five construction phases and nine diagnostic audit phases, not exhaustive native optical qualification. Formal gates unchanged."
@@ -339,7 +341,9 @@ if __name__=="__main__":
     with scale.inventory_size(8):
         if sys.argv[2:]==["--optimized"]:
             import phase_performance as perf
-            with perf.Measurements() as fast,perf.AffinePool() as affine:
-                main(sys.argv[1],fast,affine)
+            # Matched benchmark: optical backend passed; process startup
+            # made parallel affine fitting slower than cached serial fitting.
+            with perf.Measurements() as fast:
+                main(sys.argv[1],fast)
         elif len(sys.argv)==2:main(sys.argv[1])
         else:raise SystemExit("usage: eight_identity_selection.py OUT [--optimized]")
