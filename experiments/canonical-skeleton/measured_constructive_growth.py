@@ -203,11 +203,14 @@ def choose_source(options,selected,slot,i,robust):
         return parent,None,None,{"incomplete_joint_pool":True,"source_number":parent["record"]["number"]}
     return None,None,None,{"incomplete_joint_pool":True,"source_number":None}
 
-def construct(empty,offset,measure,materialize):
+def construct(empty,offset,measure,materialize,*,strategy=None):
     options=[[] for _ in empty];proposals=[];attempts=[];trace=[]
-    selected=[];robust=None;number=0
-    for stage,count in enumerate(STAGES):
+    selected=[];nominal=robust=None;number=0
+    stages=STAGES if strategy is None else strategy.stages
+    if sum(stages)!=q.BIRTH_POLLS:raise ValueError("birth slots changed")
+    for stage,count in enumerate(stages):
         pending=[];guides=[];begin=number
+        if strategy is not None:strategy.begin(options,nominal,robust,selected)
         # Freeze joint sources before any transaction in this stage.
         for i,state in enumerate(empty):
             for j in range(count):
@@ -215,15 +218,18 @@ def construct(empty,offset,measure,materialize):
                 origin={}
                 try:
                     if stage==0:
-                        z,detail=activate(state,k)
+                        z,detail=(activate(state,k) if strategy is None
+                                  else strategy.activate(state,k))
                         origin={"activation":detail}
                     else:
-                        source,group,rows,origin=choose_source(options,selected,j+stage-1,i,robust)
+                        source,group,rows,origin=(choose_source(options,selected,j+stage-1,i,robust)
+                            if strategy is None else strategy.source(options,selected,j,i,nominal,robust))
                         if source is None:
-                            z,detail=activate(state,k)
+                            z,detail=(activate(state,k) if strategy is None else strategy.activate(state,k))
                             origin["activation"]=detail
                         else:
-                            z,detail=edit(source,k,group,rows,i)
+                            z,detail=(edit(source,k,group,rows,i) if strategy is None
+                                      else strategy.edit(source,k,group,rows,i))
                             origin["transaction"]=detail
                     if z is None:
                         attempts.append({"stage":stage,"identity":i,"number":num,
@@ -252,6 +258,7 @@ def construct(empty,offset,measure,materialize):
             nominal,robust,tensor,keys,counts=measure(options)
             selected,stats=scale.shortlist(options,nominal,robust,None)
             row.update(selection=selected,search=stats,unique_descriptions=counts)
+            if strategy is not None:row["domain_support"]=strategy.support_report(options,nominal,robust)
         else:
             selected=[];robust=None
             row["incomplete_joint_pool"]=True

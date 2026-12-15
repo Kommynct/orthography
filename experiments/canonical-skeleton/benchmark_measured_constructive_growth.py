@@ -85,7 +85,7 @@ def archive_tables(out,table):
         json.dump({"nominal":[{"key":k,"rows":z} for k,z in nominal.items()],
                    "robust":[{"key":k,"rows":z} for k,z in robust.items()]},f,allow_nan=False)
 
-def run_arm(name,out,budget):
+def run_arm(name,out,budget,constructor=None):
     out.mkdir(parents=True,exist_ok=True)
     started=perf_counter();times={};optical_calls=[];materializations=[]
     result={"name":name,"empty_identities":q.N,"slots_per_identity":q.BIRTH_POLLS,
@@ -106,7 +106,8 @@ def run_arm(name,out,budget):
                                      **pool.last})
             return out
         start=perf_counter()
-        if name=="blind_birth":options,proposals,attempts,trace=baseline(empty,OFFSET,materialize)
+        if constructor is not None:options,proposals,attempts,trace=constructor(empty,OFFSET,measure,materialize)
+        elif name=="blind_birth":options,proposals,attempts,trace=baseline(empty,OFFSET,materialize)
         else:options,proposals,attempts,trace=g.construct(empty,OFFSET,measure,materialize)
         if all(options) and last_table is None:measure(options)
         times["construction_and_measurement"]=perf_counter()-start
@@ -114,10 +115,10 @@ def run_arm(name,out,budget):
                       option_counts=[len(z) for z in options],
                       attempts=attempts,growth_trace=trace,optical_calls=optical_calls,
                       materialization_calls=materializations)
-        if name=="measured_growth":
+        if trace:
             result["local_by_stage"]=[local_quality(
-                [z for z in proposals if z["record"]["growth_stage"]==k],q.N*count)
-                for k,count in enumerate(g.STAGES)]
+                [z for z in proposals if z["record"]["growth_stage"]==k],q.N*row["slots_per_identity"])
+                for k,row in enumerate(trace)]
             result["transactions"]=[{"identity":z["record"]["identity"],
                 "number":z["record"]["number"],"guide":z["record"]["constructive_guide"],
                 "measured":z["record"].get("measured_structure")} for z in proposals]
