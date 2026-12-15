@@ -116,3 +116,16 @@ class ResponseTests(unittest.TestCase):
                 self.assertEqual(data["transform"][0, 0], 4)
                 self.assertEqual(data["transform"][0, 1+2*5+3], 8*20+2)
                 np.testing.assert_array_equal(v, data["values"].ravel())
+
+    def test_exact_json_wire_round_trip_and_changed_value(self):
+        import json
+        from pathlib import Path
+        origin = Path(c.__file__).parent / "results/joint-response/joint-response-20261215-01"
+        records = json.loads((origin / "baseline.json").read_text())
+        for row in records:
+            saved = row["state"]
+            restored = c.q.serial(c.foundation.archived.restore(saved))
+            self.assertNotEqual(restored["graph"]["edges"], saved["graph"]["edges"])
+            self.assertTrue(c.same_state(restored, saved))
+            restored["graph"]["nodes"][0][0] += 1e-12
+            self.assertFalse(c.same_state(restored, saved))

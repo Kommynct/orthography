@@ -71,14 +71,21 @@ def export(states, name, out):
     return group
 
 
+def same_state(a, b):
+    def wire(x):
+        return json.dumps(x, allow_nan=False, sort_keys=True, separators=(",", ":"))
+    return wire(a) == wire(b)
+
+
 def restart(group, name, out):
     records = json.loads((out / f"{name}.json").read_text())
     copy = []
     for i, rec in enumerate(records):
         s = foundation.archived.restore(rec["state"])
         z = w.materialize(s, i, 0, name)
-        require(z["record"]["state"] == rec["state"] and z["record"]["path"] == rec["path"]
-                and "phases" in z, "export restart " + name)
+        require(same_state(z["record"]["state"], rec["state"]), f"state restart {name} {i}")
+        require(z["record"]["path"] == rec["path"], f"path restart {name} {i}")
+        require("phases" in z, f"phase restart {name} {i}")
         copy.append(z)
     pixels = raster_arrays(copy)
     with np.load(out / f"{name}-pixels.npz", allow_pickle=False) as old:
@@ -163,9 +170,9 @@ def guards(group):
                             and w.h.valid_audit(affine) and not copies))
 
 
-def audit(name, group, out, ids, extra, overlap):
+def audit(name, group, out, ids, extra, overlap, origin):
     train = vector(measure([group], r.PHASES, out / f"{name}-five.npz"))
-    copy = restart(group, name, out)
+    copy = restart(group, name, origin)
     for z in copy:
         z["phases"] = r.phase_descriptions(z, AUDIT)
     r.phase_charts(copy, out, name + "-audit", AUDIT)
@@ -195,7 +202,46 @@ def charts(groups, out):
                 md.extend([f"![{stem}]({stem}.png)", ""])
     (out / "GALLERY.md").write_text("\n".join(md))
 
-def run(out, groups):
+def recover(origin, groups):
+    frozen = json.loads((origin / "proposals.json").read_text())
+    with np.load(origin / "stencil.npz", allow_pickle=False) as st:
+        table = dict(zip(map(tuple, st["keys"]), st["values"], strict=True))
+    p, J, _ = jr.response(table, 151)
+    with np.load(origin / "response.npz", allow_pickle=False) as old:
+        require(np.array_equal(old["baseline"], p) and np.array_equal(old["jacobian"], J),
+                "archived response mismatch")
+    require(set(frozen["directions"]) == set(frozen["predictions"]) == set(jr.ARMS),
+            "arm mismatch")
+    for name in ("baseline", *jr.ARMS):
+        if name != "baseline":
+            d = jr.finite(frozen["directions"][name], (16,))
+            pred = jr.finite(frozen["predictions"][name], (906,))
+            require(abs(p + J @ d - pred).max() <= 1e-12, "frozen prediction mismatch")
+        records = json.loads((origin / f"{name}.json").read_text())
+        require(len(records) == 4 and all(z["identity"] == i and z["operation"] == name
+                                         for i, z in enumerate(records)), "group identity")
+        groups[name] = [w.materialize(foundation.archived.restore(rec["state"]), i, 0, name)
+                        for i, rec in enumerate(records)]
+        require(all("phases" in z for z in groups[name]), "invalid retained export")
+    return p, frozen
+
+
+def recovery_gallery(out, origin, groups):
+    md = ["# Phase246 completed audit", "",
+          f"[All twelve original controls and five-phase views](../{origin.name}/GALLERY.md)",
+          "", "The four blocks appear left to right. Extraction sizes are 14, 18 and 24 px.", ""]
+    for f in ("controls", "generated-axes", "raw-controls", "minimized-controls"):
+        md.extend([f"![{f}](../{origin.name}/{f}.png)", ""])
+    for name in groups:
+        md.extend(["## " + name, ""])
+        for view in ("filled", "raw", "minimized"):
+            stem = f"{name}-audit-{view}"
+            if (out / f"{stem}.png").exists():
+                md.extend([f"![{stem}]({stem}.png)", ""])
+    (out / "GALLERY.md").write_text("\n".join(md))
+
+
+def run(out, groups, origin):
     start = perf_counter()
     require(q.N == a.N == 4 and q.PAIRS == jr.PAIRS and len(jr.PAIRS) == 6
             and jr.LIMIT == .74 and len(a.old.FINE) == 1200
@@ -206,31 +252,36 @@ def run(out, groups):
     extra = [z for z, b in zip(all_ids, overlap) if not b]
     require([z for z, b in zip(all_ids, overlap) if b] == ids
             and len(ids) == 906 and len(extra) == 2016, "phase nesting")
-    save(out / "index.json", dict(construction=ids, additional=extra, phases=AUDIT,
-         columns=["i", "j", "channel", "phase_i", "phase_j"],
-         transform_grid=a.old.FINE, reversed_target="j", probe_names=PROBES))
-    for k, name in enumerate(PROBES):
-        delta = np.zeros((4, 4))
-        if k:
-            delta[:, (k-1)//2] = 1 if k % 2 else -1
-        groups[name] = export(chart(delta.ravel()), name, out)
-    probe_time = perf_counter()
-    table = measure(list(groups.values()), r.PHASES, out / "stencil.npz")
-    p, J, mixed = jr.response(table, 151)
-    np.savez_compressed(out / "response.npz", baseline=p, jacobian=J)
-    moves, history = jr.directions(p, J)
-    predictions = {k: p + J @ d for k, d in moves.items()}
-    freeze = dict(chart=contrast(), directions=moves, predictions=predictions, LP=history,
-                  rank=np.linalg.matrix_rank(J), zero_columns=np.flatnonzero(~J.any(axis=0)),
-                  nonlinear_interaction=mixed, stencil_maximum=float(abs(J).max()))
-    save(out / "proposals.json", freeze)
-    frozen = json.loads((out / "proposals.json").read_text())
-    freeze_time = perf_counter()
-    for k in jr.ARMS:
-        groups[k] = export(chart(frozen["directions"][k]), k, out)
+    if origin == out:
+        save(out / "index.json", dict(construction=ids, additional=extra, phases=AUDIT,
+             columns=["i", "j", "channel", "phase_i", "phase_j"],
+             transform_grid=a.old.FINE, reversed_target="j", probe_names=PROBES))
+        for k, name in enumerate(PROBES):
+            delta = np.zeros((4, 4))
+            if k:
+                delta[:, (k-1)//2] = 1 if k % 2 else -1
+            groups[name] = export(chart(delta.ravel()), name, out)
+        probe_time = perf_counter()
+        table = measure(list(groups.values()), r.PHASES, out / "stencil.npz")
+        p, J, mixed = jr.response(table, 151)
+        np.savez_compressed(out / "response.npz", baseline=p, jacobian=J)
+        moves, history = jr.directions(p, J)
+        predictions = {k: p + J @ d for k, d in moves.items()}
+        freeze = dict(chart=contrast(), directions=moves, predictions=predictions, LP=history,
+                      rank=np.linalg.matrix_rank(J), zero_columns=np.flatnonzero(~J.any(axis=0)),
+                      nonlinear_interaction=mixed, stencil_maximum=float(abs(J).max()))
+        save(out / "proposals.json", freeze)
+        frozen = json.loads((out / "proposals.json").read_text())
+        freeze_time = perf_counter()
+        for k in jr.ARMS:
+            groups[k] = export(chart(frozen["directions"][k]), k, out)
+    else:
+        p, frozen = recover(origin, groups)
+        predictions = {k: np.asarray(x) for k, x in frozen["predictions"].items()}
+        probe_time = freeze_time = start
     results, observed = {}, {}
     for k in ("baseline", *jr.ARMS):
-        observed[k], results[k] = audit(k, groups[k], out, ids, extra, overlap)
+        observed[k], results[k] = audit(k, groups[k], out, ids, extra, overlap, origin)
     base = results["baseline"]
     err = jr.parity(p, observed["baseline"][0])
     decisions = {}
@@ -255,17 +306,21 @@ def run(out, groups):
                 gate_changed=False, alphabet_generated=False, historical_seed_used=False,
                 protected_outcomes_read=False, baseline_stencil_error=err,
                 rank=frozen["rank"], zero_columns=frozen["zero_columns"],
-                groups=list(groups), seconds=dict(probes=probe_time-start,
+                groups=[*PROBES, *jr.ARMS], input_directory=origin.name, seconds=dict(probes=probe_time-start,
                     model=freeze_time-probe_time, trials_and_audit=finish-freeze_time))
 
 
 def main(out):
     groups = {}
+    origin = out.parent / "joint-response-20261215-01"
     try:
-        result = run(out, groups)
+        result = run(out, groups, origin)
     finally:
         if groups:
-            charts(groups, out)
+            if origin == out:
+                charts(groups, out)
+            else:
+                recovery_gallery(out, origin, groups)
     save(out / "summary.json", result)
 
 

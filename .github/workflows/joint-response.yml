@@ -36,13 +36,18 @@ jobs:
           rel='experiments/canonical-skeleton/joint-response-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='joint-response-controls' and r['protected']=='never_read'
-          assert r['id']=='joint-response-20261215-01'
+          assert r['schema']==1 and r['mode']=='joint-response-replay' and r['protected']=='never_read'
+          assert r['id']=='joint-response-20261215-02'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent 5681b231f21f8d23703ca9d44e8bb726cde29243'
           PY
+          old="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-01"
+          test "$(git hash-object "$old/SHA256SUMS")" = "c94954232b83c299207fad1b529fff8931ecdf05"
+          (cd "$old" && sha256sum -c --quiet SHA256SUMS)
+          printf '%s\n' 'b4e34f4d5f4c0ab8dc1bddae8e89febb3be1e5d2f648c2a99b992782d3627f3b  experiments/canonical-skeleton/joint_response.py' 'a4611df70af3a4b747828fedc688261c87db8f8b8a815d0b0dbddcd0afd830d8  experiments/canonical-skeleton/JOINT_RESPONSE_PROTOCOL.md' '80845f82d9826a25f4524ca58946ac3208fead7c58ead392410b9f5165089b8c  ci/hosted.lock' | sha256sum -c --quiet
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.13.5'
@@ -60,7 +65,7 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-01"
+          out="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-02"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
@@ -98,12 +103,15 @@ jobs:
                       assert all(f[k].shape==(6,width) for k in ('values','reverse','transform'))
               for kind in ('filled','raw','minimized'):
                   assert (path.parent/f'{name}-audit-{kind}.png').exists()
+          assert r['input_directory']=='joint-response-20261215-01'
+          original=path.parent.parent/r['input_directory']
+          assert (path.parent/'GALLERY.md').exists()
           for name in r['groups']:
               for suffix in ('.json','-pixels.npz','-filled.png','-raw.png','-minimized.png'):
-                  assert (path.parent/(name+suffix)).exists()
+                  assert (original/(name+suffix)).exists()
           for f in ('index.json','proposals.json','response.npz','stencil.npz','GALLERY.md','controls.png','generated-axes.png','minimized-controls.png','raw-controls.png'):
-              assert (path.parent/f).exists()
-          with np.load(path.parent/'response.npz') as f:
+              assert (original/f).exists()
+          with np.load(original/'response.npz') as f:
               assert f['jacobian'].shape==(906,16) and np.isfinite(f['jacobian']).all()
           PY
           fi
@@ -118,6 +126,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive Phase246 measured joint response or failure'
+          git commit -m 'Archive Phase246 original proposal replay or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
