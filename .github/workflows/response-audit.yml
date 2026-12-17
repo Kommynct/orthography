@@ -36,14 +36,17 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='fixed-witness' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261217-02'
+          assert r['schema']==1 and r['mode']=='fixed-witness-recovery' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261217-03'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent b86c44c15fc78c3f5cf482b5ebf4df407bbb04a1'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent e9f937b8711847fdca5ab0380d646b55faf536f8'
           PY
+          failed="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-02"
+          test "$(git hash-object "$failed/SHA256SUMS")" = "6fb8675607d1d2a3c0da8488a495236cfa8a65ad"
+          (cd "$failed" && sha256sum -c --quiet SHA256SUMS)
           audit="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-01"
           test "$(git hash-object "$audit/SHA256SUMS")" = "dbb382c3fd9c1964d2cb63812b84bb350bc0ad33"
           (cd "$audit" && sha256sum -c --quiet SHA256SUMS)
@@ -73,7 +76,7 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-02"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-03"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
@@ -116,6 +119,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261217-02 measurements or failure'
+          git commit -m 'Archive response-audit-20261217-03 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"

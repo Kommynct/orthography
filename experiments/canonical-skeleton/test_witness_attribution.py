@@ -42,3 +42,9 @@ class WitnessTests(unittest.TestCase):
         self.assertEqual(y[-1,81],0)
         self.assertAlmostEqual(y[0,10],.1875)
         np.testing.assert_allclose(w.linear(x+1,step),1+y)
+
+    def test_error_metrics_and_fixed_maximum_coexist(self):
+        record = dict(**w.breakdown(np.zeros((3,900))),axis=.83,actual=.91,fixed=.89)
+        self.assertEqual(record["fixed"],.89)
+        self.assertEqual(record["fixed_error"]["maximum"],0)
+        self.assertEqual(record["full"]["n"],900)

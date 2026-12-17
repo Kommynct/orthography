@@ -130,7 +130,7 @@ def linear(x,steps):
 def breakdown(resid):
     x = resid.reshape(3,-1)
     err = x.sum(0)
-    return dict(n=err.size, full=a.errors(err), fixed=a.errors(x[0]+x[1]),
+    return dict(n=err.size, full=a.errors(err), fixed_error=a.errors(x[0]+x[1]),
                 parts=[a.errors(z) for z in x], cross=x@x.T/err.size)
 
 
