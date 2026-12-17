@@ -36,14 +36,18 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='closed-table' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261217-01'
+          assert r['schema']==1 and r['mode']=='fixed-witness' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261217-02'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent ba64f38ca84909136c9d36cfe7debd1310114ef8'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent b86c44c15fc78c3f5cf482b5ebf4df407bbb04a1'
           PY
+          audit="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-01"
+          test "$(git hash-object "$audit/SHA256SUMS")" = "dbb382c3fd9c1964d2cb63812b84bb350bc0ad33"
+          (cd "$audit" && sha256sum -c --quiet SHA256SUMS)
+          test "$(git hash-object experiments/canonical-skeleton/response_audit.py)" = "c23fb92abb970befbd3f99a718f82f332178eb39"
           old="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-01"
           test "$(git hash-object "$old/SHA256SUMS")" = "c94954232b83c299207fad1b529fff8931ecdf05"
           (cd "$old" && sha256sum -c --quiet SHA256SUMS)
@@ -60,29 +64,29 @@ jobs:
           set -euo pipefail
           python3 -c 'import sys; assert sys.version_info[:3]==(3,13,5)'
           python3 -m venv "$RUNNER_TEMP/physical-env"
-          python3 -c 'from pathlib import Path; x,=[v for v in Path("ci/hosted.lock").read_text().splitlines() if v.startswith("numpy==2.3.5 ")]; print(x)' > "$RUNNER_TEMP/audit.lock"
+          python3 -c 'from pathlib import Path; x=[v for v in Path("ci/hosted.lock").read_text().splitlines() if v.startswith(("numpy==2.3.5 ","scipy==1.17.0 ","pillow==12.3.0 "))]; assert len(x)==3; print(*x,sep="\n")' > "$RUNNER_TEMP/audit.lock"
           "$RUNNER_TEMP/physical-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/audit.lock"
           "$RUNNER_TEMP/physical-env/bin/python" -m pip check
-          "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy as np; assert np.__version__=="2.3.5"'
+          "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,PIL; assert (numpy.__version__,scipy.__version__,PIL.__version__)==("2.3.5","1.17.0","12.3.0")'
       - name: Run verified diagnosis
         run: |
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-01"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-02"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
             printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
             "$py" -VV
             "$py" -m pip list --format=freeze --disable-pip-version-check
-            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,RESPONSE_AUDIT.md,response-audit-request.json}
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,WITNESS_ATTRIBUTION.md,response-audit-request.json}
           } > "$out/provenance.txt"
           rc=0
-          "$py" -m unittest test_response_audit -v > "$out/tests.log" 2>&1 || rc=$?
+          "$py" -m unittest test_response_audit test_witness_attribution -v > "$out/tests.log" 2>&1 || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/response_audit.py "$out" 2> "$out/error.log" || rc=$?
+            "$py" experiments/canonical-skeleton/witness_attribution.py "$out" 2> "$out/error.log" || rc=$?
             if test "$rc" != 0; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
           fi
           if test "$rc" = 0; then
@@ -91,15 +95,14 @@ jobs:
           path=pathlib.Path(sys.argv[1]);r=json.load(open(path))
           import os
           import numpy as np
-          assert r['request']==os.environ['GITHUB_SHA'] and r['decision']=='HOLD'
+          assert r['request']==os.environ['GITHUB_SHA'] and r['status']=='DIAGNOSTIC_ONLY'
           assert r['source']==(path.parent/'provenance.txt').read_text().splitlines()[1]
-          assert r['table']==[6,9,9,151] and r['finite']['all']['n']==6561
-          assert len(json.loads((path.parent/'ranges.json').read_text()))==906
-          assert len(json.loads((path.parent/'compatibility.json').read_text()))==6
-          with np.load(path.parent/'population.npz',allow_pickle=False) as z:
-              assert z['choices'].shape==(6561,4) and np.isfinite(z['peak']).all()
-              assert z['peak'].min()==r['finite']['all']['minimum']
-              assert z['numerator'].min()==r['finite']['all']['total_min_numerator']
+          assert r['rows']==75600 and r['replay']['dense']['comparisons']==5040000
+          assert r['results']['single']['n']==14400 and r['results']['corner']['n']==57600
+          assert r['population']['actual']==74 and (path.parent/'witnesses.png').is_file()
+          with np.load(path.parent/'attribution.npz',allow_pickle=False) as z:
+              assert z['fixed'].shape==(900,84) and np.isfinite(z['fixed']).all()
+              assert np.max(abs(z['residuals'].sum(0)+z['forecast']-z['actual']))<1e-10
           PY
           fi
           if test "$rc" != 0; then
@@ -113,6 +116,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261217-01 measurements or failure'
+          git commit -m 'Archive response-audit-20261217-02 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
