@@ -60,7 +60,7 @@ class Basis:
         B=(y[..., :,None]*x[...,None,:]).reshape(*p.shape[:-1],D)
         return B/np.maximum(B.sum(-1,keepdims=True),1e-12)
 
-def fields(b,empty):
+def fields(b,empty,*,mix_type=2):
     if empty.shape!=(N,LAYERS,D) or np.any(empty):
         raise ValueError("collectively empty state required")
     B=b.B.reshape(-1,D)
@@ -75,7 +75,7 @@ def fields(b,empty):
         z=math.sqrt((j+1)*(j+2))
         simplex[:j+1,j]=1/z
         simplex[j+1,j]=-(j+1)/z
-    mix=dct(np.eye(LAYERS*MODES),axis=0,norm="ortho")
+    mix=dct(np.eye(LAYERS*MODES),type=mix_type,axis=0,norm="ortho")
     directions=(simplex@mix[1:N]).reshape(N,LAYERS,MODES)
     result=directions@modes.T
     for i in range(N):
@@ -384,7 +384,6 @@ def joint_projection(charts,gates):
             return None,{"mode":"separable_lexicographic","blocks":records,
                          "reason":"unverified_hard_block","failed_identity":i}
         bits.append(q)
-        print("projection block",i,info["flag"],round(info["distance"],4),info["used_witness"],flush=True)
     flags=[q["flag"] for q in records]
     return bits,{"mode":"separable_lexicographic","blocks":records,
                  "restoration_flag_count":sum(flags),"restoration_flags":flags,
@@ -398,7 +397,7 @@ def svg(content,width,height):
     return render.svg('<rect width="100%" height="100%" fill="white"/>'+content,width,height)
 
 def charts(gs,paths,ds,out):
-    parts=['<text x="18" y="22" font-size="15" font-family="sans-serif">Phase219 - fresh diagnostic, UNQUALIFIED</text>']
+    parts=['<text x="18" y="22" font-size="15" font-family="sans-serif">36 bases - fresh diagnostic, UNQUALIFIED</text>']
     axes=['<text x="18" y="22" font-size="15" font-family="sans-serif">Actual generating cubic axes</text>']
     for i,(k,path,g) in enumerate(zip(LABELS,paths,gs)):
         x=20+i%9*104;y=36+i//9*105
@@ -473,21 +472,19 @@ def describe_all(gs):
     return ds,paths,{"errors":errors,"legacy_geometry_failures":legacy,
                     "geometry_failures":coherent,"geometry":geometries}
 
-def birth(out):
+def birth(out,*,mix_type=2):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     b=Basis()
-    f,s=fields(b,np.zeros((N,LAYERS,D)))
+    f,s=fields(b,np.zeros((N,LAYERS,D)),mix_type=mix_type)
     latent=[cc.chart(b,q,n=121) for q in f]
     if any(not ch.paths for ch in latent):raise ValueError("empty latent chart")
-    print("latent paths", [len(q.paths) for q in latent],flush=True)
     charts0,gates,trace=allocate(latent)
-    print("collective relaxed transactions",trace,flush=True)
     bits,projection=joint_projection(charts0,gates)
     result={"status":"UNQUALIFIED_VISUAL_DIAGNOSTIC","source_commit":os.environ.get("GITHUB_SHA"),
             "user_requested_full_diagnostic":True,"alphabet_generated":False,
             "formal_synthesis_authorized":False,"protected_outcomes_read":False,
             "historical_seed_used":False,"labels":LABELS,"advance":a.ADV,
-            "birth":{"empty_identities":N,"joint_birth_transactions":1,"layers":LAYERS,
+            "birth":{"mix_type":mix_type,"empty_identities":N,"joint_birth_transactions":1,"layers":LAYERS,
             "response_modes":s,"field_coefficients":f.tolist(),"latent_paths":[len(q.paths) for q in latent],
             "relaxed_trace":trace},"projection":projection,"limits":LIMITS}
     if bits is None:
@@ -510,7 +507,6 @@ def birth(out):
         "Independent signed boundary optimization and full adaptive layer creation remain outstanding.",
         "Labels are display order only; no identity assignment, recognition, width or human-performance claim."]
     (out/"birth.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
-    print("birth exported",result["connected_bodies"],len(geometry0["geometry_failures"]),flush=True)
 
 def load_graph(q):
     return a.Graph(np.asarray(q["nodes"],float),tuple(map(tuple,q["edges"])),np.asarray(q["handles"],float))
@@ -539,7 +535,6 @@ def audit(out):
             "affine":{"tested":0,"expected":630,"status":"pending"},
             "structurally_feasible":False}
     (out/"audit.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
-    print("skeleton audit",[(k,z["tested"],z["flags"],z["max"]) for k,z in stages.items()],flush=True)
     # All pairs, both continuous directions, no raster top-k shortcut.
     regions=[a.region(g,allow_disconnected=True) for g in gs]
     ap=[]
@@ -550,7 +545,6 @@ def audit(out):
             row={"pair":[LABELS[i],LABELS[j]],"residual":residual,
                  "exact_control_tolerance_flag":residual<=sr.EXACT_CONTROL_TOL,"witnesses":w}
             ap.append(row);fp.write(json.dumps(row,allow_nan=False)+"\n");fp.flush()
-            if len(ap)%50==0:print("affine pairs",len(ap),flush=True)
     result["affine"]={"tested":len(ap),"expected":630,"status":"complete",
                       "exact_flags":sum(q["exact_control_tolerance_flag"] for q in ap),
                       "minimum_residual":min(q["residual"] for q in ap)}

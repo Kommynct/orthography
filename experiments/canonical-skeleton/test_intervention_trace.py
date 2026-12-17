@@ -75,3 +75,15 @@ class InterventionTests(unittest.TestCase):
         self.assertEqual(result["first_miss"],{"filtered":27})
         self.assertEqual(result["counts"]["minimized"],27)
         self.assertFalse(result["retained"])
+
+
+    def test_division_rejection(self):
+        ring = b.programs()[0][2]
+        cut = b.f.restore(b.q.serial(b.divided_counter(ring)))
+        self.assertEqual(b.probe(cut.region(b.v.FINE_TOL),"topology"),(1,2))
+        views = b.division_views(cut)
+        self.assertEqual(len(views),9)
+        self.assertTrue(any(np.count_nonzero(p["stages"][0][0]) < 2 for p in views[1:5]))
+        self.assertEqual(b.j.w.materialize(cut,2,0,"C")["record"]["phase_error"],"degenerate 14/raw")
+        self.assertTrue(all(np.count_nonzero(m)>=2 for p in b.division_views(ring)
+                            for pair in p["stages"] for m in pair))

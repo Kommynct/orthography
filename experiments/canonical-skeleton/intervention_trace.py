@@ -29,7 +29,6 @@ TESTS = {
     "reconnect": (1,0,9,(13.5,9.5),False,True),
     "open": (2,0,6,"topology",(1,1),(1,0)),
     "close": (2,6,7,"topology",(1,0),(1,1)),
-    "divide": (2,0,8,"topology",(1,1),(1,2)),
     "delete_arc": (2,0,9,"topology",(1,1),(1,0)),
     "spacing": (3,8,6,(13.,12.),False,True),
     "nonaffine": (3,8,7,(18.4,12.),False,True),
@@ -64,6 +63,10 @@ def transpose(s):
     return q.f.State(graph,patch(s.added),patch(s.cut),s.precision)
 
 
+def divided_counter(ring):
+    return ring.surgery(add=box(11.25,8,12.75,16))
+
+
 def programs():
     line,fork,ring,pair = q.joint_empty()
     line = stroke(line,[7,13.5],[17,13.5])
@@ -91,7 +94,7 @@ def programs():
             [transpose(s) for s in base],micro,decoration,
             [alter(line,handle=(0,1,-5)),stroke(fork,[11,12],[7,12],(1,None)),opened,narrow],
             [alter(line,node=(1,2,1.30)),fork.delete([2]),closed,alter(pair,handle=(1,0,3.2))],
-            [attached,moved,ring.surgery(add=box(11.25,8,12.75,16)),pair],
+            [attached,moved,ring,pair],
             [overlap,alter(fork,edges=((0,1),(1,2),(0,3))),ring.delete([1]),
              pair.surgery(cut=box(14,10,18,14))]]
 
@@ -373,11 +376,49 @@ def matched_chart(full,out):
     save(out/"matched-winners.json",rows)
 
 
+def division_views(state):
+    views = []
+    for offset in j.AUDIT:
+        s = q.translated(state,np.asarray(offset)) if any(offset) else state
+        ink = v.raster(v.path(s.region(v.FINE_TOL)),q.c.CFG["analysis_px"])
+        views.append(dict(ink=ink,stages=v.engine.observer_skeleton_stages(ink,q.c.CFG)))
+    return views
+
+
+def division(out):
+    src = programs()[0][2]
+    cut = f.restore(q.serial(divided_counter(src)))
+    old = read(out.parent/"response-audit-20261217-11"/"C.json")[2]
+    check(old["phase_error"]=="degenerate 14/raw" and
+          j.same_state(old["state"],q.serial(cut)) and old["path"]==v.path(cut.region(v.FINE_TOL)),
+          "division replay")
+    blocks = [dict(s=s,d=dict(region=s.region(v.FINE_TOL)),record=dict(path=v.path(s.region(v.FINE_TOL))),
+                   phases=division_views(s)) for s in (src,cut)]
+    geometry = support(*blocks,"topology",(1,1),(1,2))
+    before,after = [trace(z,"topology",expected(2,u)) for z,u in zip(blocks,(0,8))]
+    masks = np.asarray([[p["stages"] for p in z["phases"]] for z in blocks])
+    counts = masks.sum(axis=(-2,-1))
+    np.savez_compressed(out/"division.npz",masks=masks,ink=[[p["ink"] for p in z["phases"]] for z in blocks])
+    save(out/"division.json",dict(geometry=geometry,before=before,after=after,pixels=counts,
+        retention=retention(before,after,"topology",(1,1),(1,2),geometry),scorable=False))
+    sheet = Image.new("L",(9*96,14*96),255)
+    draw = ImageDraw.Draw(sheet)
+    for i,z in enumerate(blocks):
+        for h,p in enumerate(z["phases"]):
+            for k,m in enumerate([p["ink"],*masks[i,h].reshape(6,*masks.shape[-2:])]):
+                x,y = 96*h,96*(7*i+k)
+                draw.text((x,y),f"{'div' if i else 'base'} {h} {['ink','14r','14m','18r','18m','24r','24m'][k]}",fill=0)
+                sheet.paste(Image.fromarray(np.uint8(255-255*m)).resize((80,80),Image.Resampling.NEAREST),(x,y+15))
+    sheet.save(out/"division.png")
+    check(np.any(counts[1,1:5,0,0]<2),"missing archived collapse")
+
+
 def run(out,groups):
     start = perf_counter()
     check(len(d.IDS)==2922 and len(d.GRID)==1200 and j.jr.LIMIT==.74 and
           [row for row,flag in zip(d.IDS,d.FIRST) if flag]==j.index(5) and
-          len(MATCHES)==48 and len(TESTS)==16,"configuration")
+          len(MATCHES)==48 and len(TESTS)==15,"configuration")
+    division(out)
     prepare(out,groups)
     save(out/"design.json",dict(arms=NAMES,tests=TESTS,matched=MATCHES,offsets=j.AUDIT))
     full,guards,table,error,verification,peaks,first,restarted,scored = d.measure_panel(
@@ -401,7 +442,7 @@ if __name__=="__main__":
             run(out,groups)
         finally:
             if groups:
-                intro = ["# Structural intervention controls","",
+                intro = ["# Structural intervention controls","","C column 2 repeats the source. Division is unscorable. Columns below are offsets 0–8, raw and minimized at each size.","![Division](division.png)","",
                     "Columns are the stroke, junction, counter and component controls. Every arm is shown, "
                     "including rejections. Triplets show 14, 18 and 24 px. [Protocol](../../../INTERVENTION_TRACE.md) "
                     "· [Design](design.json) · [Matched comparisons](matched.json).",""]
