@@ -1,0 +1,118 @@
+name: Structural response audit
+on:
+  push:
+    branches: [experiment/canonical-skeleton-local-v1]
+    paths: ['experiments/canonical-skeleton/response-audit-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: orthography-response-audit
+  cancel-in-progress: false
+jobs:
+  controls:
+    if: github.run_attempt == 1 && github.event.repository.private == false && contains(github.event.head_commit.message, '[response-audit]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Verify frozen request
+        run: |
+          set -euo pipefail
+          test "${{ runner.environment }}" = github-hosted
+          test "$RUNNER_ARCH" = X64
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          rel='experiments/canonical-skeleton/response-audit-request.json'
+          r=json.loads(pathlib.Path(rel).read_text())
+          assert set(r)=={'schema','mode','source_commit','protected','id'}
+          assert r['schema']==1 and r['mode']=='closed-table' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261217-01'
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD^')==r['source_commit']
+          assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
+          assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent ba64f38ca84909136c9d36cfe7debd1310114ef8'
+          PY
+          old="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-01"
+          test "$(git hash-object "$old/SHA256SUMS")" = "c94954232b83c299207fad1b529fff8931ecdf05"
+          (cd "$old" && sha256sum -c --quiet SHA256SUMS)
+          donepath="experiments/canonical-skeleton/results/joint-response/joint-response-20261215-02"
+          test "$(git hash-object "$donepath/SHA256SUMS")" = "2820745fff95d37bb4c343447deacbc293d15d86"
+          (cd "$donepath" && sha256sum -c --quiet SHA256SUMS)
+          printf '%s\n' 'b4e34f4d5f4c0ab8dc1bddae8e89febb3be1e5d2f648c2a99b992782d3627f3b  experiments/canonical-skeleton/joint_response.py' 'a4611df70af3a4b747828fedc688261c87db8f8b8a815d0b0dbddcd0afd830d8  experiments/canonical-skeleton/JOINT_RESPONSE_PROTOCOL.md' '80845f82d9826a25f4524ca58946ac3208fead7c58ead392410b9f5165089b8c  ci/hosted.lock' | sha256sum -c --quiet
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.5'
+          check-latest: false
+      - name: Install hash-locked runtime
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:3]==(3,13,5)'
+          python3 -m venv "$RUNNER_TEMP/physical-env"
+          python3 -c 'from pathlib import Path; x,=[v for v in Path("ci/hosted.lock").read_text().splitlines() if v.startswith("numpy==2.3.5 ")]; print(x)' > "$RUNNER_TEMP/audit.lock"
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/audit.lock"
+          "$RUNNER_TEMP/physical-env/bin/python" -m pip check
+          "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy as np; assert np.__version__=="2.3.5"'
+      - name: Run verified diagnosis
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/experiments/canonical-skeleton"
+          py="$RUNNER_TEMP/physical-env/bin/python"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-01"
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD HEAD^ 'HEAD^{tree}'
+            printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
+            "$py" -VV
+            "$py" -m pip list --format=freeze --disable-pip-version-check
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,RESPONSE_AUDIT.md,response-audit-request.json}
+          } > "$out/provenance.txt"
+          rc=0
+          "$py" -m unittest test_response_audit -v > "$out/tests.log" 2>&1 || rc=$?
+          if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/response_audit.py "$out" 2> "$out/error.log" || rc=$?
+            if test "$rc" != 0; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
+          fi
+          if test "$rc" = 0; then
+            "$py" - "$out/summary.json" <<'PY' || rc=$?
+          import json,sys,pathlib
+          path=pathlib.Path(sys.argv[1]);r=json.load(open(path))
+          import os
+          import numpy as np
+          assert r['request']==os.environ['GITHUB_SHA'] and r['decision']=='HOLD'
+          assert r['source']==(path.parent/'provenance.txt').read_text().splitlines()[1]
+          assert r['table']==[6,9,9,151] and r['finite']['all']['n']==6561
+          assert len(json.loads((path.parent/'ranges.json').read_text()))==906
+          assert len(json.loads((path.parent/'compatibility.json').read_text()))==6
+          with np.load(path.parent/'population.npz',allow_pickle=False) as z:
+              assert z['choices'].shape==(6561,4) and np.isfinite(z['peak']).all()
+              assert z['peak'].min()==r['finite']['all']['minimum']
+              assert z['numerator'].min()==r['finite']['all']['total_min_numerator']
+          PY
+          fi
+          if test "$rc" != 0; then
+            printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"source":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          (cd "$out" && sha256sum -- *) > "$RUNNER_TEMP/archive.sha256"
+          cp "$RUNNER_TEMP/archive.sha256" "$out/SHA256SUMS"
+          test "$(ls -1 "$out" | wc -l)" -le 1000
+          test "$(du -sb "$out" | cut -f1)" -le 25165824
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$out"
+          git commit -m 'Archive response-audit-20261217-01 measurements or failure'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          exit "$rc"
