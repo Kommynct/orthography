@@ -224,12 +224,13 @@ def fields(p,grid):
     return point_fields(p[:,0],p[:,1],grid)
 
 
-def verify(groups,out):
+def verify(groups,out,*,expected_groups=8):
+    check(len(groups)==expected_groups,"group coverage")
     start = perf_counter()
     with np.load(out/"nine.npz",allow_pickle=False) as archive:
         keys,y,w,r = (archive[k] for k in ("keys","values","transform","reverse"))
     expected = [(i,k,u,b) for i,k in PAIRS for u in range(len(groups)) for b in range(len(groups))]
-    check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(384,487) and
+    check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(len(expected),487) and
           w.min()>=0 and w.max()<1200, "winner coverage")
     costs = dict(transforms=0,requests=0,hits=0)
     dense = np.empty_like(y)
