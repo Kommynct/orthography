@@ -80,7 +80,7 @@ Each numbered experiment needs a frozen protocol, tests, exact source, explicit 
 | 9. Width and typography | Minimize actual common advance after reading evidence. Recheck spacing, line height, styles, overlines, shaping, terminal and every affected structural and reading endpoint | Preserved performance and deployment behavior at proposed density | Revert to supported width |
 | 10. Release | Review exact verified artifacts, history, reproducibility and authorization | Independent approval and explicit user release authorization | No release |
 
-Dependencies permit independent controls in parallel. Stage 1 starts with [fixed-witness attribution](WITNESS_ATTRIBUTION.md). Stage 2 can reuse exposed archives for diagnosis. A control already seen by the proposer cannot serve as an independent challenge. A method without a local gradient may advance on verified performance. No mixed eligibility case can be replaced by an all-failing case.
+Dependencies permit independent controls in parallel. [Fixed-witness attribution](results/joint-response/response-audit-20261217-03/REPORT.md) showed a joint regression even with winners fixed and the need for full verification. The [mixed-control audit](results/joint-response/response-audit-20261217-04/REPORT.md) quantified protected paths. The [placement test](results/joint-response/response-audit-20261217-05/REPORT.md) isolates one useful stroke edit. Stages 1 and 2 remain open. Next test intervention coverage beyond that family, counting unavailable and invalid moves. A control already seen by the proposer cannot serve as an independent challenge. A method without a local gradient may advance on verified performance. No mixed eligibility case can be replaced by an all-failing case.
 
 ### Scaling ledger
 
