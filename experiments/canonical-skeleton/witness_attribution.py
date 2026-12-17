@@ -21,6 +21,10 @@ LABELS = [row for row in a.rows(5) if row[2]!="axis"]
 
 def vectors(mask, grid):
     y,x = np.nonzero(mask)
+    return point_fields(x,y,grid)
+
+
+def point_fields(x,y,grid):
     check(len(x)>=2, "degenerate mask")
     sx,sy,mirror,angle = np.asarray(grid,float).T
     angle = np.radians(angle)
