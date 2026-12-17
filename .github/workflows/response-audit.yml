@@ -36,21 +36,22 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='terminal-coverage' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261217-06'
+          assert r['schema']==1 and r['mode']=='joint-bound' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261217-07'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent 4d53008f75cbe4d7a9de743103adf9a75ce9062d'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent 6a872291e7f33311196173433fa8be98f9419675'
           pins=json.loads(pathlib.Path('experiments/canonical-skeleton/terminal-coverage-pins.json').read_text())
           assert len(pins)==39
           for key,value in pins.items():
               assert git("hash-object",key)==value,key
           PY
-          matched="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-05"
-          test "$(git hash-object "$matched/SHA256SUMS")" = "1abc14eb05a3eaa7f7a114cbb9848d8fbeb958d4"
+          matched="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-06"
+          test "$(git hash-object "$matched/SHA256SUMS")" = "7fc32cf3202eb578fd0928f9b6d6f9d5d8c20f86"
           (cd "$matched" && sha256sum -c --quiet SHA256SUMS)
+          test "$(git hash-object experiments/canonical-skeleton/terminal_coverage.py)" = "86a5596c04088edf4aea0432017e66b7b9078cc7"
           test "$(git hash-object experiments/canonical-skeleton/mixed_control.py)" = "f4c7f1b54cfa4ffbab68cbc20e6a6e9d1df545e8"
           test "$(git hash-object experiments/canonical-skeleton/response_audit.py)" = "c23fb92abb970befbd3f99a718f82f332178eb39"
           printf '%s\n' '80845f82d9826a25f4524ca58946ac3208fead7c58ead392410b9f5165089b8c  ci/hosted.lock' | sha256sum -c --quiet
@@ -72,20 +73,20 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-06"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-07"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
             printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
             "$py" -VV
             "$py" -m pip list --format=freeze --disable-pip-version-check
-            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,TERMINAL_COVERAGE.md,terminal-coverage-pins.json,response-audit-request.json}
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,JOINT_BOUND.md,terminal-coverage-pins.json,response-audit-request.json}
           } > "$out/provenance.txt"
           rc=0
-          "$py" -m unittest test_response_audit test_mixed_control test_terminal_coverage -v > "$out/tests.log" 2>&1 || rc=$?
+          "$py" -m unittest test_response_audit test_mixed_control test_terminal_coverage test_joint_bound -v > "$out/tests.log" 2>&1 || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/terminal_coverage.py "$out" 2> "$out/error.log" || rc=$?
+            "$py" experiments/canonical-skeleton/joint_bound.py "$out" 2> "$out/error.log" || rc=$?
             if test "$rc" != 0; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
           fi
           if test "$rc" = 0; then
@@ -96,12 +97,17 @@ jobs:
           import numpy as np
           assert r['request']==os.environ['GITHUB_SHA'] and r['status']=='DIAGNOSTIC_ONLY'
           assert r['source']==(path.parent/'provenance.txt').read_text().splitlines()[1]
-          for k,n in (("233",16),("234",32),("243",32)):
-              source=json.loads((path.parent/("attempts-"+k+".json")).read_text())
-              assert len(source["rounds"])==4 and len(source["attempts"])==n
-              assert sum(r["cohorts"][k]["all"]["status"].values())==n
-              assert len({(z["round"],z["identity"]) for z in source["attempts"]})==n
+          import gzip
+          assert len(r["cases"])==9 and r["cases"]["233-3"]["width"]==1
           assert r["renders"]==r["transform_scores"]==r["extractions"]==0
+          for key,case in r["cases"].items():
+              if case["status"]=="UNRESOLVED":
+                  continue
+              assert case["status"]=="VERIFIED"
+              with gzip.open(path.parent/(key+".json.gz"),"rt") as f:
+                  data=json.load(f)
+              assert len(data["proof"]["cuts"])==case["cuts"]
+              assert case["possible"][3]==(case.get("new")==0)
           PY
           fi
           if test "$rc" != 0; then
@@ -115,6 +121,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261217-06 measurements or failure'
+          git commit -m 'Archive response-audit-20261217-07 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
