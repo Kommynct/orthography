@@ -298,7 +298,7 @@ def isolated(original,local,shape,delta,rows):
                 not any(rows[k][p] for k in ("initial","extra") for p in ("changed","new","repaired")))
 
 
-def witness_chart(groups,out):
+def witness_chart(groups,out,names=NAMES):
     canvas = Image.new("RGB",(820,52+len(groups)*110),"white")
     draw = ImageDraw.Draw(canvas)
     draw.text((12,12),"Worst visible comparison per arm      Source       Target       Overlap",fill="#183451",font_size=19)
@@ -306,7 +306,7 @@ def witness_chart(groups,out):
         lookup = {tuple(row):k for k,row in enumerate(data["keys"])}
         values,win,rev = (data[k] for k in ("values","transform","reverse"))
     rows = []
-    for u,(name,group) in enumerate(zip(NAMES,groups,strict=True)):
+    for u,(name,group) in enumerate(zip(names,groups,strict=True)):
         indices = [lookup[i,k,u,u] for i,k in PAIRS]
         which,col = np.unravel_index(values[indices,1:].argmax(),(6,486))
         idx = indices[which]
@@ -331,9 +331,9 @@ def witness_chart(groups,out):
     return rows
 
 
-def gallery(groups,out):
+def gallery(groups,out,intro=None):
     a.charts([(name,[z["s"].graph for z in g],[z["d"] for z in g]) for name,g in groups.items()],out)
-    md = ["# Subdivision and physical controls", "",
+    md = intro or ["# Subdivision and physical controls", "",
           "Columns show the straight segment, variable-radius arch, shared branch and signed closed sweep. "
           "Rows include every rejected arm. The first seven rows have identical ideal supports by design. "
           "Each skeleton triplet shows 14, 18 and 24 px. The axes omit signed patches. "
@@ -348,18 +348,12 @@ def gallery(groups,out):
             md.extend([f"![{name} {suffix}]({stem}-{suffix}.png)",""])
     (out/"GALLERY.md").write_text("\n".join(md))
 
-def run(out,groups):
-    start = perf_counter()
-    check(a.N==q.N==4 and len(GRID)==1200 and j.jr.LIMIT==.74 and
-          list(a.CHANNELS)==VIEWS and list(j.jr.PAIRS)==PAIRS and len(IDS)==2922 and
-          [k for k,b in zip(IDS,FIRST) if b]==j.index(5), "configuration")
-    base = instruments()
-    for name in NAMES:
-        groups[name] = j.export(arm(base,name),name,out)
+def measure_panel(groups,out):
+    check(len(groups)==8 and all(len(g)==4 for g in groups.values()),"panel coverage")
     first = list(groups.values())
     train = j.measure(first,j.r.PHASES,out/"five.npz")
     measured = perf_counter()
-    full,guards,shapes = [],[],{}
+    full,guards = [],[]
     for name,group in groups.items():
         copy = j.restart(group,name,out)
         for z in copy:
@@ -374,10 +368,24 @@ def run(out,groups):
     restarted = perf_counter()
     table = j.measure(full,j.AUDIT,out/"nine.npz")
     overlap = max(j.jr.parity(train[k],row[FIRST[:487]]) for k,row in table.items())
-    save(out/"index.json",dict(arms=NAMES,phases=j.AUDIT,rows=IDS,transforms=a.old.FINE))
+    save(out/"index.json",dict(arms=tuple(groups),phases=j.AUDIT,rows=IDS,transforms=a.old.FINE))
     scored = perf_counter()
     validation = verify(full,out)
-    peaks = witness_chart(full,out)
+    peaks = witness_chart(full,out,tuple(groups))
+    return full,guards,table,overlap,validation,peaks,measured,restarted,scored
+
+
+def run(out,groups):
+    start = perf_counter()
+    check(a.N==q.N==4 and len(GRID)==1200 and j.jr.LIMIT==.74 and
+          list(a.CHANNELS)==VIEWS and list(j.jr.PAIRS)==PAIRS and len(IDS)==2922 and
+          [k for k,b in zip(IDS,FIRST) if b]==j.index(5), "configuration")
+    base = instruments()
+    for name in NAMES:
+        groups[name] = j.export(arm(base,name),name,out)
+    first = list(groups.values())
+    shapes = {}
+    full,guards,table,overlap,validation,peaks,measured,restarted,scored = measure_panel(groups,out)
     verified = perf_counter()
     ref = j.vector(table)
     for u,name in enumerate(NAMES):
