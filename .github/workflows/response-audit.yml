@@ -37,18 +37,18 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='partition-attribution' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261217-10'
+          assert r['schema']==1 and r['mode']=='intervention-trace' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261217-11'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent adab319c17034b654d1bd395d81f28c9cb1705cb'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent bfa16b31cbd8e3d58393e401875b4fee73dbb21a'
           PY
           test "$(git hash-object experiments/canonical-skeleton/autonomous_free_geometry.py)" = "585e6fb1a77d24854e60741fe43a5bdcc7b308a4"
           test "$(git hash-object experiments/canonical-skeleton/coherent_free_geometry.py)" = "eb91e6a152ad72461eea62f479c5ce70acebfd69"
-          test "$(git hash-object experiments/canonical-skeleton/joint_response_controls.py)" = "ed691377673e1def4ae8d41f24e0238d26e030f9"
-          test "$(git hash-object experiments/canonical-skeleton/phase_robust_geometry.py)" = "27b1bd8b5830b39c77c0caec0da4f85fc8d79131"
+          test "$(git hash-object experiments/canonical-skeleton/joint_response_controls.py)" = "0d54a17658d62ccdb3bae2ef93c2789bf774bd2a"
+          test "$(git hash-object experiments/canonical-skeleton/phase_robust_geometry.py)" = "e1f4ff45f32dfa9e45bb62aacf6a67684b0f34a9"
           test "$(git hash-object experiments/canonical-skeleton/structural_identity_foundation.py)" = "abed357923bd71a33b196f6d8dfbb658e4d8165f"
           test "$(git hash-object experiments/canonical-skeleton/whole_path_restoration.py)" = "90b00a0ad462d5c364c1c9739087142ea6372e19"
           test "$(git hash-object experiments/canonical-skeleton/response_audit.py)" = "c23fb92abb970befbd3f99a718f82f332178eb39"
@@ -74,13 +74,23 @@ jobs:
           test "$(git hash-object experiments/canonical-skeleton/refinement_controls.py)" = "03a7f3a9e2c5d3533e8ae840d6ce8c2a354f013a"
           test "$(git hash-object experiments/canonical-skeleton/test_refinement_controls.py)" = "b486c58bbbd569fb97efaf8ecf4d191b6e0f1fa9"
           test "$(git hash-object experiments/canonical-skeleton/REFINEMENT_CONTROLS.md)" = "836cc2b988410e662824be1ba47af2fa09c0943f"
-          test "$(git hash-object experiments/canonical-skeleton/subdivision_audit.py)" = "639fd834657cf14edcd9a4bb999146891cfd6be9"
+          test "$(git hash-object experiments/canonical-skeleton/subdivision_audit.py)" = "fc59c0b405230aa492521e9353dc6061e6fe1049"
           test "$(git hash-object experiments/canonical-skeleton/partition_attribution.py)" = "200e5e4bfe19d244323cfb57287b1a7852f08780"
           test "$(git hash-object experiments/canonical-skeleton/test_partition_attribution.py)" = "8ed1b056db898ad379678061e2d8fbfd66ddf74b"
           test "$(git hash-object experiments/canonical-skeleton/PARTITION_ATTRIBUTION.md)" = "b60e5840e15bc65f4d63227e39bb92acb2c8570a"
           test "$(git hash-object phase112/signed_region.py)" = "fcf73565a230cc1afafe48a1ae39a4a360170251"
           test "$(git hash-object experiments/canonical-skeleton/joint_response.py)" = "ee073417596527cde3d8942d849e50f8f5a2aed4"
           test "$(git hash-object experiments/canonical-skeleton/constructive_information.py)" = "e9564aea03e831028577619a65ca56ad52b6eb48"
+          test "$(git hash-object experiments/canonical-skeleton/INTERVENTION_TRACE.md)" = "cb174eb7168b834f7c121e289df1acde2b572ee0"
+          test "$(git hash-object experiments/canonical-skeleton/affine_joint_selection.py)" = "84e8e1adfadd99f4eee6f9e003abddfb9437c4c2"
+          test "$(git hash-object experiments/canonical-skeleton/constraint_portfolio.py)" = "6b701b61c482ece60d84ff12b0d5f63f4654b61a"
+          test "$(git hash-object experiments/canonical-skeleton/intervention_trace.py)" = "969e6fa51a5705df48325625feb47de3d13c6e60"
+          test "$(git hash-object experiments/canonical-skeleton/structural_identity_math.py)" = "3be17df0514f366f4561426652be74ca97f1cabb"
+          test "$(git hash-object experiments/canonical-skeleton/test_intervention_trace.py)" = "3919394394157a046a2b3e94fbae73f77cb598b3"
+          test "$(git hash-object experiments/canonical-skeleton/visible_chain_constructor.py)" = "9034cb3ff9ac32073e7e698e396c1566107c7318"
+          prior="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-10"
+          test "$(git hash-object "$prior/SHA256SUMS")" = "4a51e62741379fb402c1df087996ec3300290fe3"
+          (cd "$prior" && sha256sum -c --quiet SHA256SUMS)
           latest="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-09"
           test "$(git hash-object "$latest/SHA256SUMS")" = "7e8af5a6d0117ec607cf2985ef852cc52a5c1c99"
           (cd "$latest" && sha256sum -c --quiet SHA256SUMS)
@@ -110,20 +120,20 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-10"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-11"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
             printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
             "$py" -VV
             "$py" -m pip list --format=freeze --disable-pip-version-check
-            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,response-audit-request.json}
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,response-audit-request.json}
           } > "$out/provenance.txt"
           rc=0
-          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution -v > "$out/tests.log" 2>&1 || rc=$?
+          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution test_intervention_trace -v > "$out/tests.log" 2>&1 || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/partition_attribution.py "$out" 2> "$out/error.log" || rc=$?
+            "$py" experiments/canonical-skeleton/intervention_trace.py "$out" 2> "$out/error.log" || rc=$?
             if test "$rc" != 0; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
           fi
           if test "$rc" = 0; then
@@ -134,26 +144,27 @@ jobs:
           import numpy as np
           assert r['request']==os.environ['GITHUB_SHA'] and r['status']=='DIAGNOSTIC_ONLY'
           assert r['source']==(path.parent/'provenance.txt').read_text().splitlines()[1]
-          assert set(r["axes"])=={"P","Q"}
-          for panel,item in r["axes"].items():
-              assert set(item["methods"])=={"direct","once","joined","grid"}
-              assert item["work"]["requests"]==52
-              with np.load(path.parent/(panel+"-axes.npz"),allow_pickle=False) as data:
-                  s=data["score"]
-                  x=np.maximum(s,s.T)
-                  assert s.shape[0]==52-item["work"]["hits"] and np.isfinite(s).all()
-                  assert data["lookup"].shape==(52,) and np.isfinite(data["dense"]).all()
-                  for y in (np.maximum(data["dense"],data["dense"].T),np.where(s>=s.T,data["winner"],data["winner"].T)):
-                      assert abs(x-y).max()<=1e-6 and np.array_equal(x>.74,y>.74)
-          arch=r["arch"]
-          assert len(arch["arms"])==len(arch["winners"])==5
-          assert all(item["summary"]["rows"]==2922 for item in arch["arms"].values())
-          assert r["observation_renders"]==72 and r["raw_masks"]==r["minimized_masks"]==216
-          assert all((path.parent/k).exists() for k in ("GALLERY.md","witnesses.png","turnover.png","exports.json"))
-          assert len(json.loads((path.parent/"turnover.json").read_text()))==13
+          assert len(r["arms"])==len(r["winners"])==10 and len(r["tests"])==16
+          assert len(r["nuisance"])==5 and all(len(x)==4 for x in r["nuisance"].values())
+          assert all(x["summary"]["rows"]==2922 for x in r["arms"].values())
+          assert r["observation_renders"]==560 and r["raw_masks"]==r["minimized_masks"]==1680
+          assert r["overlap_error"]<=1e-6
+          assert max(r["verification"][key] for key in ("dense_error","winner_error"))<=1e-6
+          def load(name):return json.loads((path.parent/name).read_text())
+          assert len(load("matched.json"))==48 and len(load("matched-winners.json"))==16
+          assert len(load("design.json")["matched"])==48
+          for name,item in r["tests"].items():
+              rec=load(name+"-trace.json")
+              assert len(rec["before"])==len(rec["after"])==sum(item["retention"]["first_miss"].values())==27
+              assert len(rec["observations"])==9 and len(item["guards"])==2
+          for name in ("GALLERY.md","matched.png","controls.png","generated-axes.png","raw-controls.png","minimized-controls.png","witnesses.png"):
+              assert (path.parent/name).is_file()
+          for arm in r["arms"]:
+              for view in ("filled","raw","minimized"):
+                  assert (path.parent/(arm+"-audit-"+view+".png")).is_file()
           with np.load(path.parent/"nine.npz",allow_pickle=False) as z, np.load(path.parent/"verified.npz",allow_pickle=False) as v:
               x=z["values"]
-              assert x.shape==(150,487) and np.isfinite(x).all() and np.array_equal(z["keys"],v["keys"])
+              assert x.shape==(648,487) and np.isfinite(x).all() and np.array_equal(z["keys"],v["keys"])
               for key in ("dense","winner"):
                   y=v[key]
                   assert abs(x-y).max()<=1e-6 and np.array_equal(x>.74,y>.74)
@@ -170,7 +181,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261217-10 measurements or failure'
+          git commit -m 'Archive response-audit-20261217-11 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
       - name: Record setup failure
@@ -180,12 +191,12 @@ jobs:
           test "${{ runner.environment }}" = github-hosted
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-10"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-11"
           mkdir "$out"
           printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
           (cd "$out" && sha256sum failure.json > SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261217-10 setup failure'
+          git commit -m 'Archive response-audit-20261217-11 setup failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

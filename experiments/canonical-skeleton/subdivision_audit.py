@@ -224,12 +224,12 @@ def fields(p,grid):
     return point_fields(p[:,0],p[:,1],grid)
 
 
-def verify(groups,out,*,expected_groups=8):
+def verify(groups,out,*,expected_groups=8,matched=()):
     check(len(groups)==expected_groups,"group coverage")
     start = perf_counter()
     with np.load(out/"nine.npz",allow_pickle=False) as archive:
         keys,y,w,r = (archive[k] for k in ("keys","values","transform","reverse"))
-    expected = [(i,k,u,b) for i,k in PAIRS for u in range(len(groups)) for b in range(len(groups))]
+    expected = [(i,k,u,b) for i,k in PAIRS for u in range(len(groups)) for b in range(len(groups))] + list(matched)
     check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(len(expected),487) and
           w.min()>=0 and w.max()<1200, "winner coverage")
     costs = dict(transforms=0,requests=0,hits=0)
@@ -349,10 +349,10 @@ def gallery(groups,out,intro=None):
             md.extend([f"![{name} {suffix}]({stem}-{suffix}.png)",""])
     (out/"GALLERY.md").write_text("\n".join(md))
 
-def measure_panel(groups,out):
-    check(len(groups)==8 and all(len(g)==4 for g in groups.values()),"panel coverage")
+def measure_panel(groups,out,*,expected_groups=8,matched=()):
+    check(len(groups)==expected_groups and all(len(g)==4 for g in groups.values()),"panel coverage")
     first = list(groups.values())
-    train = j.measure(first,j.r.PHASES,out/"five.npz")
+    train = j.measure(first,j.r.PHASES,out/"five.npz",matched=matched)
     measured = perf_counter()
     full,guards = [],[]
     for name,group in groups.items():
@@ -367,11 +367,11 @@ def measure_panel(groups,out):
         save(out/(name+"-guards.json"),guard)
         guards.append(guard)
     restarted = perf_counter()
-    table = j.measure(full,j.AUDIT,out/"nine.npz")
+    table = j.measure(full,j.AUDIT,out/"nine.npz",matched=matched)
     overlap = max(j.jr.parity(train[k],row[FIRST[:487]]) for k,row in table.items())
     save(out/"index.json",dict(arms=tuple(groups),phases=j.AUDIT,rows=IDS,transforms=a.old.FINE))
     scored = perf_counter()
-    validation = verify(full,out)
+    validation = verify(full,out,expected_groups=expected_groups,matched=matched)
     peaks = witness_chart(full,out,tuple(groups))
     return full,guards,table,overlap,validation,peaks,measured,restarted,scored
 

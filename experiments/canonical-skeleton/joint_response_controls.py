@@ -98,7 +98,7 @@ def restart(group, name, out):
     return copy
 
 
-def measure(groups, phases, file):
+def measure(groups, phases, file, *, matched=()):
     size, n = len(groups), len(phases)
     captured = {}
 
@@ -110,8 +110,10 @@ def measure(groups, phases, file):
         return score, winner, lookup, count
 
     options = [list(block) for block in zip(*groups, strict=True)]
-    nominal, _, tensor, keys, _ = r.phase_tables(options, phases, score_fn=scores)
-    require(set(captured) == set(a.CHANNELS) and len(keys) == 6 * size**2, "channel coverage")
+    require(len(set(matched)) == len(matched) and all(i == b and 0 <= i < 4 and
+            0 <= u < size and 0 <= k < size for i,b,u,k in matched), "matched keys")
+    nominal, _, tensor, keys, _ = r.phase_tables(options, phases, score_fn=scores, matched=matched)
+    require(set(captured) == set(a.CHANNELS) and len(keys) == 6 * size**2 + len(matched), "channel coverage")
     values = np.column_stack(([nominal[k][0]["similarity"] for k in keys],
                               tensor.reshape(len(keys), -1))).astype(float)
     require(all(nominal[k][0]["channel"] == "axis" for k in keys), "missing axis")
