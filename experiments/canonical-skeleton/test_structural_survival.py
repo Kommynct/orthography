@@ -42,12 +42,23 @@ class SurvivalTests(unittest.TestCase):
 
     def test_pruning_and_incidence(self):
         raw = np.zeros((31, 31), bool)
-        raw[15, 4:27] = True
+        raw[15, 8:23] = True
         raw[13:21, 8] = raw[13:21, 22] = True
         np.testing.assert_array_equal(s.prune(raw, 1.99), raw)
         cut = s.prune(raw, 2.)
         self.assertEqual(s.incidence(raw), (1, 0, 0, 4, 2))
         self.assertEqual(s.incidence(cut), (1, 0, 0, 2, 0))
+        np.testing.assert_array_equal(np.argwhere(raw ^ cut), [[13, 8], [13, 22], [14, 8], [14, 22]])
+
+    def test_crossbar_overhangs_survive(self):
+        raw = np.zeros((31, 31), bool)
+        raw[15, 4:27] = True
+        raw[13:21, 8] = raw[13:21, 22] = True
+        self.assertEqual(s.incidence(raw), (1, 0, 0, 6, 2))
+        np.testing.assert_array_equal(s.prune(raw, 1.99), raw)
+        cut = s.prune(raw, 2.)
+        self.assertEqual(s.incidence(cut), (1, 0, 0, 4, 2))
+        np.testing.assert_array_equal(cut[15], raw[15])
         self.assertEqual(raw.sum()-cut.sum(), 4)
 
     def test_on_full_set(self):
