@@ -37,13 +37,13 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='rival-support' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261218-03'
+          assert r['schema']==1 and r['mode']=='junction-response' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261218-04'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent bd287f63937b9f7fc73423e327463f7755863bb5'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent 1bd89501b5a2c3a0be4e6bd6f2374f5780fdfbd5'
           PY
           test "$(git hash-object experiments/canonical-skeleton/autonomous_free_geometry.py)" = "585e6fb1a77d24854e60741fe43a5bdcc7b308a4"
           test "$(git hash-object experiments/canonical-skeleton/coherent_free_geometry.py)" = "eb91e6a152ad72461eea62f479c5ce70acebfd69"
@@ -127,6 +127,11 @@ jobs:
           test "$(git hash-object experiments/canonical-skeleton/test_rival_support.py)" = "9e7a76ac36fee3cb4a93e79f64720b569b2494dd"
           test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261218-02/SHA256SUMS)" = "3d2dc7624002cb2347934faea168b93ff82862df"
           (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261218-02 && sha256sum -c --quiet SHA256SUMS)
+          test "$(git hash-object experiments/canonical-skeleton/JUNCTION_RESPONSE.md)" = "d8c9c05adafa3402b5592c77103c631e0f555f92"
+          test "$(git hash-object experiments/canonical-skeleton/junction_response.py)" = "f00dad6463f5ebee8fb09fbd879adf1cba121d2b"
+          test "$(git hash-object experiments/canonical-skeleton/test_junction_response.py)" = "48c27fd3c23b6f9c6780df35bb03a2b73b4b9117"
+          test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261218-03/SHA256SUMS)" = "5b8425c5be7017bec6fd267455e407ea4e2135f5"
+          (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261218-03 && sha256sum -c --quiet SHA256SUMS)
           prior="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-10"
           test "$(git hash-object "$prior/SHA256SUMS")" = "4a51e62741379fb402c1df087996ec3300290fe3"
           (cd "$prior" && sha256sum -c --quiet SHA256SUMS)
@@ -159,20 +164,20 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261218-03"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261218-04"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
             printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
             "$py" -VV
             "$py" -m pip list --format=freeze --disable-pip-version-check
-            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,RECOVERY_AND_ALPHABET.md,PROJECTION_ACCESS.md,PROJECTION_ATTRIBUTION.md,CONTROLLED_OPPORTUNITIES.md,STRUCTURAL_SURVIVAL.md,RIVAL_SUPPORT.md,response-audit-request.json}
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,RECOVERY_AND_ALPHABET.md,PROJECTION_ACCESS.md,PROJECTION_ATTRIBUTION.md,CONTROLLED_OPPORTUNITIES.md,STRUCTURAL_SURVIVAL.md,RIVAL_SUPPORT.md,JUNCTION_RESPONSE.md,response-audit-request.json}
           } > "$out/provenance.txt"
           rc=0
-          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution test_intervention_trace test_adaptive_curve_inventory test_alphabet_offsets test_projection_access test_projection_attribution test_controlled_opportunities test_structural_survival test_rival_support -v > "$out/tests.log" 2>&1 || rc=$?
+          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution test_intervention_trace test_adaptive_curve_inventory test_alphabet_offsets test_projection_access test_projection_attribution test_controlled_opportunities test_structural_survival test_rival_support test_junction_response -v > "$out/tests.log" 2>&1 || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
-            timeout --kill-after=10s 980s "$py" experiments/canonical-skeleton/rival_support.py "$out" 2> "$out/error.log" || rc=$?
+            timeout --kill-after=10s 980s "$py" experiments/canonical-skeleton/junction_response.py "$out" 2> "$out/error.log" || rc=$?
             if test "$rc" != 0; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
           fi
           if test "$rc" = 0; then
@@ -184,30 +189,59 @@ jobs:
           assert r["request"]==os.environ["GITHUB_SHA"] and r["status"]=="DIAGNOSTIC_ONLY"
           assert r["source"]==(out/"provenance.txt").read_text().splitlines()[1]
           import numpy as np
-          assert len(r["arms"])==len(r["winners"])==14 and len(r["panels"])==2
-          assert r["observation_renders"]==784 and r["raw_masks"]==r["minimized_masks"]==2352
-          assert r["extra_observer_calls"]==180 and r["overlap_error"]<=1e-6
-          assert r["arms"]["line0"]["scores"]["flags"]==437 and r["arms"]["bend0"]["scores"]["flags"]==36
-          assert r["replicated_repair"]==all(p["protected_joint"] and p["clean_joint"] for p in r["panels"].values())
-          assert all(len(z["rows"])==27 for z in load("other-probes.json").values())
+          assert len(r["arms"])==len(r["winners"])==22 and len(r["panels"])==2
+          assert r["observation_renders"]==1232 and r["raw_masks"]==r["minimized_masks"]==3696
+          assert r["overlap_error"]<=1e-6 and r["arms"]["line0"]["scores"]["flags"]==437
+          assert r["arms"]["both0"]["scores"]["flags"]==25 and r["arms"]["both1"]["scores"]["flags"]==21
+          assert r["replicated_repair"]==all(p["direct"] and p["clean"] for p in r["panels"].values())
+          assert len(r["cube"])==8 and sum("c2_error" in v for v in r["arms"].values())==8
+          junctions=load("junctions.json")
+          assert set(junctions)=={"tee","fan","turn","slide","centered"}
+          for mode,entry in junctions.items():
+              assert len(entry["rows"])==27 and all(len(z["connections"])==2 for z in entry["rows"])
+              assert np.allclose(entry["lengths"],[5.4,4.8,5.4],atol=1e-10,rtol=0)
+              assert entry["retained"]==(entry["links"]==[27,27])
+              assert np.array_equal(np.sum([[v["linked"] and e["incidence"] for v,e in zip(z["connections"],z["extraction"],strict=True)] for z in entry["rows"]],axis=0),entry["links"])
+          rec=load("contrasts.json")
+          assert len(rec)==130
+          for entry in rec.values():
+              assert [entry[k]["rows"] for k in ("all","visible","initial","additional")]==[2922,2916,906,2016]
+          for u,panel in r["panels"].items():
+              assert len(panel["steps"])==6 and set(panel["paths"])=={"1","2","3"}
+              assert panel["direct"]==all(rec["line"+u+"-fanBoth"+u][t]["protected_excess"] for t in ("all","visible"))
+              arm=r["arms"]["fanBoth"+u]
+              assert panel["clean"]==(arm["retained"] and arm["guards"] and arm["scores"]["flags"]==0)
+              for w,paths in panel["paths"].items():
+                  for dest,path in paths.items():
+                      assert path[0]=="line" and path[-1]==dest
+                      for x,y in zip(path,path[1:]):
+                          assert (r["cube"].index(x)^r["cube"].index(y)).bit_count()<=int(w)
+                          assert all(rec[x+u+"-"+y+u][t]["protected_excess"] for t in ("all","visible"))
+          scales=load("scales.json")
+          names=load("index.json")["arms"]
+          assert len(scales["rows"])==487 and scales["directed_scores"]==16363200
+          assert list(r["arms"])==names==list(scales["arms"])
+          with np.load(out/"scales.npz",allow_pickle=False) as f:
+              assert f["masks"].sum(axis=1).tolist()==[240,1104,1200]
+              scores=f["scores"]
+              assert scores.shape==(22,3,487) and np.isfinite(scores).all() and (np.diff(scores,axis=1)>=0).all()
+              for name,m in zip(names,scores,strict=True):
+                  entry=scales["arms"][name]
+                  flags=m>.74
+                  assert flags.sum(axis=1).tolist()==entry["counts"]==r["scales"][name]
+                  assert np.flatnonzero(flags[2]&~flags[0]).tolist()==entry["need_unequal"]
+                  assert np.flatnonzero(flags[2]&~flags[1]).tolist()==entry["need_extreme"]
           for name,arm in r["arms"].items():
               assert arm["scores"]["rows"]==2922 and arm["verification_error"]<=1e-6
               assert load(name+"-guards.json")["affine"]["tested"]==6
-              t=load(name+"-relation.json")
-              assert len(t["rows"])==27 and t["links"]==arm["links"]
-              assert sorted((v["size"],v["offset"]) for v in t["rows"])==[(u,h) for u in (14,18,24) for h in range(9)]
-              assert np.array_equal(np.sum([v["links"] for v in t["rows"]],axis=0),arm["links"])
+              assert arm["junction"]==junctions[arm["mode"]]["links"]
               for view in ("filled","raw","minimized"):
                   assert (out/(name+"-audit-"+view+".png")).stat().st_size
-          rec=load("contrasts.json")
-          assert len(rec)==22 and set(rec)==set(r["contrasts"])
-          for entry in rec.values():
-              assert [entry[k]["rows"] for k in ("all","visible","initial","additional")]==[2922,2916,906,2016]
           for name in ("GALLERY.md","controls.png","generated-axes.png","raw-controls.png","minimized-controls.png","witnesses.png"):
               assert (out/name).stat().st_size
           with np.load(out/"five.npz",allow_pickle=False) as f, np.load(out/"nine.npz",allow_pickle=False) as n, np.load(out/"verified.npz",allow_pickle=False) as v:
               x=n["values"]
-              assert x.shape==(1176,487) and f["values"].shape==(1176,151)
+              assert x.shape==(2904,487) and f["values"].shape==(2904,151)
               assert np.array_equal(f["keys"],n["keys"]) and np.array_equal(n["keys"],v["keys"])
               for key in ("dense","winner"):
                   y=v[key]
@@ -225,7 +259,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261218-03 measurements or failure'
+          git commit -m 'Archive response-audit-20261218-04 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
       - name: Record setup failure
@@ -235,12 +269,12 @@ jobs:
           test "${{ runner.environment }}" = github-hosted
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261218-03"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261218-04"
           mkdir "$out"
           printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
           (cd "$out" && sha256sum failure.json > SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261218-03 setup failure'
+          git commit -m 'Archive response-audit-20261218-04 setup failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
