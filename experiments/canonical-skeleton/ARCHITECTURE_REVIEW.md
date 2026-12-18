@@ -2,6 +2,50 @@
 
 Decision record for the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md). Reviewed through [0f304c0](https://github.com/Kommynct/orthography/tree/0f304c04ea855bb9f0fa0b426a0ec0765f1fcd81). Findings describe these archives and implementations. Proposed replacements need prospective tests. No gate promotions.
 
+## Four shapes and 36 slots, 18 December 2026
+
+The [full-size diagnostic](results/joint-response/response-audit-20261217-12/REPORT.md) used an older full-size mechanism. It did not scale the four-identity constructor. That choice let us observe a particular failure quickly. It cannot estimate the effect of increasing N on the method that succeeded. There are three distinct sources of appealing four-way geometry.
+
+| Evidence | Who supplied the structure | What survived |
+|---|---|---|
+| [A2, squiggle, line, Y and ring](results/joint-response/response-audit-20261217-09/GALLERY.md) | [panel()](refinement_controls.py) explicitly inserts the bend handles, vertical endpoints, three shared arms, two circular arcs and signed patches. Empty containers give no evidence of autonomous discovery. | Visually clear in ink. The P source passed its non-score checks but failed 647 of 2,922 comparisons. [The bend nearly becomes a line](results/joint-response/response-audit-20261217-09/minimized-controls.png) at 14 px. The transformed peak is .991482. |
+| [Phase233, selected ID17 and earlier ID13](results/measured-joint-feedback/measured-joint-feedback-20261215-01/REPORT.md) | Empty start, per-identity proposals, feedback and exchange within the same run, simultaneous comparison on actual exported alternatives. | A genuine bounded success. Both groups clear their nine-offset checks. The best group's visible peak is .719976, axis .725191. Different from A2. Two related states from one run give no independent replication. |
+| [C1, bend, tee, ring and bridge](results/joint-response/response-audit-20261217-15/REPORT.md) | Explicit mathematical interventions with fixed rivals, equal-length and placement controls. | Five offsets look successful. All four matched contrasts fail at nine. The unedited bridge becomes an arch in the minimized views at diagonal offsets. |
+
+![A2, authored panel, all controls](results/joint-response/response-audit-20261217-09/controls.png)
+
+![Phase233, selected ID17](results/measured-joint-feedback/measured-joint-feedback-20261215-01/final-group/controls.png)
+
+![Phase219 mechanism, requested 36-slot diagnostic](results/joint-response/response-audit-20261217-12/alphabet/chart.png)
+
+[Full alphabet gallery, all axes, raw and minimized sizes, styles and native specimens](results/joint-response/response-audit-20261217-12/alphabet/GALLERY.md)
+
+### What worked at four
+
+The authored panel spends substantial space on different relationships. The bend reverses direction, the Y has a shared junction and the ring encloses space. After removing orientation and scale there are still differences to test. A raw open path can also carry useful large-scale curvature. Requiring one of each topology would neither generate that geometry nor make the distinctions survive.
+
+In Phase233 the mechanism could change which *physical shapes* were available after seeing a measured conflict. In [round three](results/joint-response/response-audit-20261217-04/REPORT.md), before feedback none of 10,560 locally eligible combinations cleared the comparison. Every one of 33 five-offset passes in the expanded domain used the same terminal edit. Only 103 of 613 peak improvements preserved all previously passing rows. A [crossed comparison](results/joint-response/response-audit-20261217-05/REPORT.md) found the edited terminal clears 33 and 35 failures at two placements with fixed rivals. The structural relation between that terminal and its rivals mattered. The experiment did not isolate an autonomous discovery rule. It used separate proposals and finite combinations. [At eight](results/joint-response/response-audit-20261217-07/REPORT.md) even exhaustive selection over the measured options could not restore protected peak descent. Keep actual feedback and joint remeasurement. Do not resurrect that option generator.
+
+### Where the 36 broke
+
+1. [Allocation](adaptive_curve_inventory.py) changes a normalized distribution of fractional arc mass. It took two steps. Its worst proxy improved .992215 → .978244. The proxy omits the final ink, skeletons and their worst rivals. All 36 preselection graphs have branches and cycles available as incidence. This proves neither a usable hole nor a qualifying junction.
+2. At binary projection the solver minimizes physical restoration flags, then a length-weighted distance from fractional gates. At fixed gates, choosing an interval of length L changes the distance numerator by L(1−2g). [985 of 1,004](results/joint-response/response-audit-20261217-13/REPORT.md) changes cost extra. Every selection costs extra in 26 slots. The fractional length equality does not survive this step. Only 413.783 of 720 target units remain. A new branch that saves a rival comparison gets zero credit for doing so.
+3. The mathematical objective admits block decomposition. Putting the same terms into one larger solve supplies no missing rival information. The [controlled comparison](results/joint-response/response-audit-20261217-14/REPORT.md) reverses 13 branch preferences when the common length cost is removed, including five that also reverse the cycle preference. Dropping a sampled exposure check admits witnesses in 28/29 infeasible feature queries. These are overlapping, model-specific results. They do not identify all causes, qualify any physical witness, or authorize deleting the exposure rule or rewarding length.
+4. [Audit](alphabet_offsets.py) runs after the choice has been finalized. Every graph is already one unbranched open path. Of 630 pairs, 572 fail on generating axes alone. Independent offsets add only eight failing pairs to the nominal 601. Neither a better minimizer nor more precise scoring at the end can restore erased geometry.
+
+The damage is measurable without changing N. Each pair belongs to 561 four-member subsets. The 21 passing pairs can touch at most 11,781 of 58,905 subsets. **At least 47,124 subsets (80%) fail all six pairs.** Mean failures per subset are 5.8 including 5.45 on axes alone. No independence assumption. This is conditional on one frozen output. It says nothing about a new empty start at four.
+
+### Architecture decision
+
+The shared fault is allowing one stage to discard the evidence the next stage needs. The remedies differ.
+
+- Keep the physical program as the editable state. Proposals can use approximate fields. Require a lossless checkpoint of the jointly exported state before any proposal can replace it. A relaxation or projection is a proposal. Its objective cannot approve a state. Report physical flag changes separately. Where a relaxation has no discrete counterpart, absence of evidence remains explicit.
+- Inspect broad relationships at both endpoints, including unchanged rivals, through actual support, filtering, raw and minimized masks. Trace every new failure to its first changed representation. An unchanged component and hole count does not certify persistence of a junction or bend. A generated junction alone does not certify visible support. Preserve the distinction between an unsupported interpretation and a measured veto.
+- Use the full constraint table for each transaction. A cheap screen can reject early. A move that passes the screen must survive all nine offsets and every old pass after full remaximization, physical checks, serialization and restart. Return the offending pair, views, directions and transformations to geometry creation. On rejection retain the last state byte-for-byte. A failed initial joint state may be studied for restoration, with every failure named. No seed transfer between runs.
+- Require a supplied positive, a genuine bounded repair, a known adverse case and a blind recovery test as separate evidence. Test the same constructor at four before eight, including independent empty starts and label permutation. Preserve flexible curvature and free signed geometry. No topology template, stroke-count target, length reward, observer waiver or one-off fix for an H. A failure to protect a passing rival invalidates the move even when failure count falls.
+
+[Cross-stage test](STRUCTURAL_SURVIVAL.md) measures where these examples lose separation on a common domain. The result can justify work on the observer, construction or both. No case authorizes a production identity or establishes human confusion.
+
 ## What the failures identify
 
 | Evidence | Observation | Consequence for design |
