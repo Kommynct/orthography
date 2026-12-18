@@ -2,7 +2,7 @@
 
 [Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Architecture](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md) · [Contract](docs/CONTRACT.md) · [Required checks](experiments/canonical-skeleton/STRUCTURAL_RESTORATION_PROTOCOL.md)
 
-**HOLD.** [Projection audit](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-13/REPORT.md). Every input graph had branches and cycles. Every selected graph was an open path. 41 conditional cost barriers, 29 solver infeasibilities and two unresolved comparisons. Five apparent hole losses came from adjacency counting. [Next audit](experiments/canonical-skeleton/PROJECTION_ATTRIBUTION.md) separates length costs from sampled guards. No gate change.
+**HOLD.** [Projection attribution](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-14/REPORT.md). Removing the mean length cost reverses 13 branch comparisons and five overlapping cycle comparisons. Omitted exposure admits 28/29 previously infeasible cases. Keep all gates. Historical diagnosis closed. [C1](experiments/canonical-skeleton/CONTROLLED_OPPORTUNITIES.md) tests fresh four-way interventions with length and placement controls.
 
 [Rejected alphabet and B2](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-12/REPORT.md) · [Gallery](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-12/alphabet/GALLERY.md). 609/630 pairs fail. Three exact minimized graph matches. The isolated bow leaves 15 of 472 failures and creates none. Both divided holes vanish at 14 px.
 
