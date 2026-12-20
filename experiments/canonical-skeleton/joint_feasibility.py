@@ -49,22 +49,23 @@ def edit(states,*slots):
     return tuple(intervention(s,i) if i in slots else s for i,s in enumerate(states))
 
 
-def factorial():
-    start = fixture()
+def factorial(*,start=None,change=edit):
+    if start is None:
+        start = fixture()
     def wire(states):
         return t.f.wire([q.serial(s) for s in states])
     source = wire(start)
-    left,right = edit(start,0),edit(start,1)
-    both = edit(start,0,1)
+    left,right = change(start,0),change(start,1)
+    both = change(start,0,1)
     for middle,next_slot in ((left,1),(right,0)):
         restored = tuple(t.f.restore(q.serial(s)) for s in middle)
-        check(wire(both)==wire(edit(restored,next_slot)),"route endpoint mismatch")
+        check(wire(both)==wire(change(restored,next_slot)),"route endpoint mismatch")
     check(source==wire(start),"source mutation")
     return dict(zip(NAMES,(start,left,right,both),strict=True))
 
 
-def gallery(groups,out):
-    intro = ["# D4. Two changes in one four-slot state","",
+def gallery(groups,out,intro=None):
+    intro = list(intro) if intro else ["# D4. Two changes in one four-slot state","",
         "[Protocol](../../../JOINT_FEASIBILITY.md) · [Positions, comparisons and transforms](index.json)","",
         "Rows include every rejection. 00 is unchanged. 10 deepens slot 0. 01 shallows slot 1. "
         "11 changes both. Compare 00 to 11 directly, or through either middle row.","",
@@ -76,7 +77,7 @@ def gallery(groups,out):
         "visible score. Each pair panel below fixes one pair of slots across all four groups.",""]
     d.gallery(groups,out,intro)
     with (out/"GALLERY.md").open("a") as stream:
-        for n in ("10","01"):
+        for n in ("10","01","11"):
             stem = "lost-"+n+".png"
             if (out/stem).exists():
                 stream.write(f"\n## Passing comparison lost at {n}\n\n"
@@ -87,7 +88,7 @@ def gallery(groups,out):
                 stream.write(f"\n## Slots {i} and {k}\n\n![Highest visible score by group]({stem})\n")
 
 
-def pair_charts(groups,out):
+def pair_charts(groups,out,*,include_direct=False):
     rows = {}
     for i,k in PAIRS:
         name = f"pair-{i}-{k}"
@@ -96,8 +97,13 @@ def pair_charts(groups,out):
         check(all({z["source"],z["target"]}=={i,k} for z in rows[name]),"pair witness")
     with np.load(out/"full.npz",allow_pickle=False) as data:
         x = data["values"].reshape(6,4,6535).transpose(1,0,2).reshape(4,-1)
-    for h in (1,2):
-        lost = np.flatnonzero((x[0]<=.74)&(x[h]>.74)&(x[3]<=.74))
+    for h in range(1,4 if include_direct else 3):
+        mask = (x[0]<=.74)&(x[h]>.74)
+        if h!=3:
+            mask &= x[3]<=.74
+            if include_direct:
+                mask[6535:] = False
+        lost = np.flatnonzero(mask)
         if lost.size:
             name = "lost-"+NAMES[h]
             selected = int(lost[x[h,lost].argmax()])
@@ -106,7 +112,7 @@ def pair_charts(groups,out):
     return rows
 
 
-def measure(out):
+def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=False):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(t.PHASES)==33 and len(set(t.PHASES))==33 and
           t.PHASES[:9]==j.AUDIT and j.jr.LIMIT==.74 and j.jr.EPS==1e-6 and
@@ -115,7 +121,7 @@ def measure(out):
                                transforms=d.GRID,layer=t.LAYER))
     groups = {}
     try:
-        for name,states in factorial().items():
+        for name,states in produce().items():
             group = j.export(states,name,out)
             groups[name] = group
             extend(group)
@@ -123,18 +129,19 @@ def measure(out):
             j.r.phase_charts(group,out,name+"-audit",range(33))
         rendered = perf_counter()
         for name,group in groups.items():
-            save(out/(name+"-guards.json"),guards(group))
+            save(out/(name+"-guards.json"),inspect(group))
         audited = perf_counter()
         full = list(groups.values())
         j.measure(full,t.PHASES,out/"full.npz",within=True)
         scored = perf_counter()
         peaks = d.witness_chart(full,out,NAMES,phase_count=33,filename="full.npz")
-        save(out/"measurement.json",dict(work=d.work(full),winners=peaks,pairs=pair_charts(groups,out),
+        save(out/"measurement.json",dict(work=d.work(full),winners=peaks,
+             pairs=pair_charts(groups,out,include_direct=include_direct),
              render_extract_seconds=rendered-begin,guard_seconds=audited-rendered,
              primary_seconds=scored-audited))
     finally:
         if groups:
-            gallery(groups,out)
+            gallery(groups,out,intro)
     save(out/"primary-cost.json",dict(seconds=perf_counter()-begin,
          peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
@@ -188,13 +195,13 @@ def classify(moves,arms,interaction,cover,directions):
                 joint_only_under_rule=exclusive,all_guards_and_support=clean,outcome=outcome)
 
 
-def decide(out):
+def decide(out,*,change=edit,require_direction=False):
     begin = perf_counter()
     proof = read(out/"restart.json")
     direct = t.wire(read(out/"11.json"))
     for name,next_slot in (("10",1),("01",0)):
         states = tuple(t.f.restore(r["state"]) for r in read(out/(name+".json")))
-        final = edit(states,next_slot)
+        final = change(states,next_slot)
         check(t.wire(dict(state=q.serial(s),path=q.v.path(s.region(q.v.FINE_TOL))) for s in final)
               ==direct,"sequential export differs")
     check(proof["verified"] and proof["rows"]==156840,"independent restart")
@@ -216,7 +223,8 @@ def decide(out):
         if not retained:
             i,p,s,k = guard["misses"][0]
             trace = guard["traces"][i][3*p+s]
-            reasons.append(["support",i,p,trace["size"],k,trace["first_loss"] or "incidence or landmark"])
+            loss = trace["extraction"][k].get("loss") or trace["first_loss"] or "incidence or landmark"
+            reasons.append(["support",i,p,trace["size"],k,loss])
         if fail.size:
             reasons.append(["comparison",worst,t.IDS[worst],float(x[h,worst])])
         arms[name] = dict(valid=valid,retained=retained,misses=guard["misses"],
@@ -229,8 +237,12 @@ def decide(out):
         i,h = NAMES.index(u),NAMES.index(v)
         changed = {p for p in (0,1) if u[p]!=v[p]}
         fixed = np.array([not changed.intersection((l,r)) for l,r,*_ in t.IDS])
-        row = j.jr.restoration(x[i],x[h],y[i],y[h],PARTS,base_ok=arms[u]["valid"],
+        verified = not require_direction or all(proof["edits"][NAMES[s+1]]["direction_confirmed"]
+                                                for s in changed)
+        row = j.jr.restoration(x[i],x[h],y[i],y[h],PARTS,base_ok=arms[u]["valid"] and verified,
                                trial_ok=arms[v]["valid"],retained=arms[v]["retained"])
+        if require_direction:
+            row["edits_verified"] = verified
         row["fixed_error"] = max(j.jr.parity(z[i,fixed],z[h,fixed]) for z in (x,y))
         check(row["fixed_error"]<=1e-12,"unchanged score drift")
         row["at_risk"] = int(np.count_nonzero((x[i]<=.74)&~fixed))

@@ -122,7 +122,7 @@ def observation(z,i):
     return rows,kept
 
 
-def guards(group):
+def guards(group,*,describe_axis=axis_facts,observe=observation):
     nine = j.guards([dict(z,phases=z["phases"][:9]) for z in group])
     top = [j.r.topology_profile(z["phases"]) for z in group]
     views,count = j.foundation.orbit_views(group)
@@ -136,9 +136,9 @@ def guards(group):
         fine = z["s"].region(.0025)
         export.append(dict(fine_delta=fine.symmetric_difference(path).area,
                            fine_topology=q.v.curves.topology(fine),topology=q.v.curves.topology(path)))
-        axes.append(axis_facts(z["s"],i))
+        axes.append(describe_axis(z["s"],i))
         regions.append(region_invariant(path))
-        rows,mask = observation(z,i)
+        rows,mask = observe(z,i)
         traces.append(rows)
         kept.append(mask)
     unresolved = [[i,k] for i,k in PAIRS if regions[i]==regions[k] or axes[i]["key"]==axes[k]["key"]]

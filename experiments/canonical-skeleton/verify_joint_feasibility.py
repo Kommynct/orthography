@@ -36,7 +36,7 @@ def saved(records):
     return json.dumps(data,allow_nan=False,sort_keys=True,separators=(",",":")).encode()
 
 
-def inspect_guard(g):
+def inspect_guard(g,*,view_check=None):
     yes = True
     assert len(g["nine"]["local"])==len(g["topology"])==len(g["axes"])==len(g["regions"])==4
     for i,(z,top,export) in enumerate(zip(g["nine"]["local"],g["topology"],g["export"],strict=True)):
@@ -68,6 +68,9 @@ def inspect_guard(g):
             p,k = divmod(h,3)
             assert row["size"]==(14,18,24)[k] and tuple(row["offset"])==t.PHASES[p]
             top = [1,int(i==3)]
+            if view_check is not None:
+                assert tuple(mask[i,p,k])==view_check(g,i,row)
+                continue
             ok = row["values"]==[top]*6 and (i>=2 or row["apex"]==[True]*6)
             assert len(row["extraction"])==2
             for u,e in enumerate(row["extraction"]):
@@ -81,7 +84,7 @@ def inspect_guard(g):
     return yes,bool(mask.all())
 
 
-def restart(out):
+def restart(out,*,measure_guards=guards,inspect=inspect_guard,confirm=None):
     start = perf_counter()
     rows = index(out)
     full,unique,edits = [],{},{}
@@ -104,9 +107,9 @@ def restart(out):
         for k in (14,18,24):
             assert arrays[f"masks_{k}"].shape==(4,33,2,64,64)
         archive = read(out/(name+"-guards.json"))
-        new = guards(group)
+        new = measure_guards(group)
         assert json.loads(json.dumps(new,allow_nan=False,default=lambda v:v.tolist()))==archive
-        inspect_guard(archive)
+        inspect(archive)
         for i,z in enumerate(group):
             physical = json.dumps(z["record"]["physical"],default=lambda v:v.tolist())
             assert json.loads(physical)==records[i]["physical"]
@@ -117,15 +120,18 @@ def restart(out):
     assert len(unique)==6
     for i,name in enumerate(("10","01")):
         a,b = [read(out/(arm+"-guards.json")) for arm in ("00",name)]
-        assert a["axes"][i]["parallel"]==bool(i) and b["axes"][i]["parallel"]!=bool(i)
         assert unique[i,"0"][0]!=unique[i,"1"][0]
         assert all(x!=y for x,y in zip(unique[i,"0"][1],unique[i,"1"][1],strict=True))
         u,v = full[0][i],full[i+1][i]
-        g,h = u["s"].graph,v["s"].graph
-        assert g.edges==h.edges and np.array_equal(g.nodes[:,2],h.nodes[:,2])
         delta = u["d"]["region"].symmetric_difference(v["d"]["region"]).area
         assert delta>0 and all(not np.array_equal(x["ink"],y["ink"])
                                for x,y in zip(u["phases"],v["phases"],strict=True))
+        if confirm is not None:
+            edits[name] = dict(area_delta=delta,**confirm(i,u,v,a,b))
+            continue
+        assert a["axes"][i]["parallel"]==bool(i) and b["axes"][i]["parallel"]!=bool(i)
+        g,h = u["s"].graph,v["s"].graph
+        assert g.edges==h.edges and np.array_equal(g.nodes[:,2],h.nodes[:,2])
         shifts,missing = [],[]
         for p,(x,y) in enumerate(zip(a["traces"][i],b["traces"][i],strict=True)):
             for k,(left,right) in enumerate(zip(x["extraction"],y["extraction"],strict=True)):
@@ -164,7 +170,7 @@ def tables(out):
     return x,y
 
 
-def verify(out):
+def verify(out,*,inspect=inspect_guard,require_direction=False):
     start = perf_counter()
     rows = index(out)
     x,y = tables(out)
@@ -178,7 +184,7 @@ def verify(out):
     family = np.array([0 if c=="axis" else 1 if max(p,q)<9 else 2 for _,_,c,p,q in rows])
     allowed,retained,feasible,payload = {},{},{},{}
     for h,name in enumerate(ARMS):
-        allowed[name],retained[name] = inspect_guard(read(out/(name+"-guards.json")))
+        allowed[name],retained[name] = inspect(read(out/(name+"-guards.json")))
         payload[name] = saved(read(out/(name+".json")))
         arm = control["arms"][name]
         assert arm["valid"]==allowed[name] and arm["retained"]==retained[name]
@@ -211,6 +217,11 @@ def verify(out):
             assert np.array_equal(z[i,fixed]>.74,z[k,fixed]>.74)
             stable &= all(excess(z[i,family==f])>=excess(z[k,family==f]) for f in range(3))
             improves &= excess(z[i])-excess(z[k])>1e-6
+        if require_direction:
+            verified = all(proof["edits"][key]["direction_confirmed"]
+                           for slot,key in enumerate(("10","01")) if a[slot]!=b[slot])
+            assert m["edits_verified"]==verified
+            improves &= verified
         progress[a,b] = bool(allowed[a] and allowed[b] and retained[b] and stable and improves)
         replace[a,b] = progress[a,b] and feasible[b]
         assert m["preserved"]==stable and m["progress"]==progress[a,b]

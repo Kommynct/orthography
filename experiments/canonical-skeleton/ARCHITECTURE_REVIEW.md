@@ -2,6 +2,14 @@
 
 Decision record for the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md). Reviewed through [0f304c0](https://github.com/Kommynct/orthography/tree/0f304c04ea855bb9f0fa0b426a0ec0765f1fcd81). Findings describe these archives and implementations. Proposed replacements need prospective tests. No gate promotions.
 
+## After the first physical factorial, 20 December 2026
+
+[D4](results/joint-response/response-audit-20261220-05/REPORT.md) found exactly the kind of interaction that a score-only test could overstate. Both single changes broke the same 1,037 passes, all restored by the direct change. But 498 rows failed in *every* state. A necessary condition on the edited pair tells us nothing about attaining a complete endpoint. The change to slot 1 also broke 182 comparisons against the fixed junction. All 79 new raw failures involved supported views.
+
+The earliest support loss lies inside minimization. Pruning has no eligible twigs in these two-terminal raw curves. The fitted and redrawn paths can keep component and hole counts yet move the apex or introduce junction pixels. The previous guard combines all six stages before assigning either support cell. That conjunction correctly vetoes the group. Its flags can overstate how many independent observations failed. Require the same conjunction and report stage-specific causes. A hypothetical change confined to minimization cannot fix the raw obstruction. Do not change extraction or .74 to rescue this fixture.
+
+[D5](BRANCH_FEASIBILITY.md) separates two physical mechanisms. Adding one new arm with the original arms held fixed changes incidence. Bending a single cubic changes the tangent relation without changing incidence. Test each, their interaction and all rival effects. A fresh four-state comparison is the smallest complete design for this question. It also tests two additional standalone one-edit opportunities from the intermediate states at no extra scoring cost. Do not count these as sequences unless the first step independently qualifies. A positive only demonstrates a supplied physical opportunity in this finite domain. D4 offers no claim about relative success rates of these operations.
+
 ## How to test coupling, 20 December 2026
 
 [D3b](results/joint-response/response-audit-20261220-04/REPORT.md) established that a missing editable endpoint can rule out full repair. [D4](JOINT_FEASIBILITY.md) keeps the proposed four combinations. Fewer would leave an individual effect or one order unobserved. Freeze both physical edits before seeing the start's failures. A fixed failing pair rules out a positive. Keep measuring the other edits so the obstruction and any incidental gains remain distinguishable.
