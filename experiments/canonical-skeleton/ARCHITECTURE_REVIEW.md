@@ -2,6 +2,18 @@
 
 Decision record for the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md). Reviewed through [0f304c0](https://github.com/Kommynct/orthography/tree/0f304c04ea855bb9f0fa0b426a0ec0765f1fcd81). Findings describe these archives and implementations. Proposed replacements need prospective tests. No gate promotions.
 
+## How to test coupling, 20 December 2026
+
+[D3b](results/joint-response/response-audit-20261220-04/REPORT.md) established that a missing editable endpoint can rule out full repair. [D4](JOINT_FEASIBILITY.md) keeps the proposed four combinations. Fewer would leave an individual effect or one order unobserved. Freeze both physical edits before seeing the start's failures. A fixed failing pair rules out a positive. Keep measuring the other edits so the obstruction and any incidental gains remain distinguishable.
+
+There are three separate questions. Does the finite set contain a feasible physical endpoint? Can a sequence attain it while protecting every passing comparison and improving the worst excess at each step? Can a method find the edits without seeing them? The factorial answers only the first two. It supplies no proposal evidence. Even a success exposes the solution and retires the control from future challenges.
+
+Consider two unrelated rows at .90. Each change independently clears one, leaving the other unchanged. Neither first step lowers the maximum. Both together clear the table. A test based only on the maximum would incorrectly attribute this to geometric interaction. Requiring each intermediate to be fully feasible would make the same mistake even with unequal peaks. [Regression controls](test_joint_feasibility.py) include both examples, both orders and actual row turnover.
+
+Only the pair between edited slots can depend on both factors. Check invariance on every untouched pair. To demonstrate a physical conflict under pass protection, require that each single change breaks an initially clear row of the edited pair that remains clear jointly, with both edits and all four groups physically supported. This is stronger than a nonzero mixed difference or a failed sequential path. It is specific to this observer and finite intervention set. A different path in continuous geometry could still work.
+
+Keep [physical observations](feasibility_observations.py), [finite decisions](joint_feasibility.py) and [verification](verify_joint_feasibility.py) separate. Replay every position from the serialized state in a clean interpreter, verify both maxima and selected witnesses, and reconstruct decisions from persisted rows. Restrict analytic axis distinctions to the tested simple supports. No general curved certificate, optimizer, autonomous construction or reading claim.
+
 ## What D3b establishes, 20 December 2026
 
 [Verified recovery](results/joint-response/response-audit-20261220-04/REPORT.md) reached the exact lower bound for a change to slot 0. All 12,473 failures involving that slot cleared without a new failure. Both remaining failed pairs are unchanged. A local proposal can therefore succeed at its assigned task while the joint transaction still fails. Keep edit reach, protected progress, complete feasibility and eventual autonomous construction as separate conclusions.

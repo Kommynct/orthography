@@ -304,31 +304,41 @@ def isolated(original,local,shape,delta,rows):
 
 
 def witness_chart(groups,out,names=NAMES,*,phase_count=9,filename="nine.npz",
-                  visible=None,chart="witnesses.png"):
+                  visible=None,chart="witnesses.png",pair=None,fixed_row=None):
     ids = j.index(phase_count)
     width = 6*phase_count**2
     columns = np.arange(width) if visible is None else np.flatnonzero(visible)
     check(len(columns)>0 and (visible is None or len(visible)==width), "witness domain")
     canvas = Image.new("RGB",(820,52+len(groups)*110),"white")
     draw = ImageDraw.Draw(canvas)
-    draw.text((12,12),"Worst visible comparison per arm      Source       Target       Overlap",fill="#183451",font_size=19)
+    title = "Worst visible comparison per arm" if fixed_row is None else f"Same comparison, row {fixed_row}"
+    draw.text((12,12),title,fill="#183451",font_size=19)
+    draw.text((359,12),"Source         Target        Overlap",fill="#183451",font_size=19)
     with np.load(out/filename,allow_pickle=False) as data:
         lookup = {tuple(row):k for k,row in enumerate(data["keys"])}
         values,win,rev = (data[k] for k in ("values","transform","reverse"))
     rows = []
     for u,(name,group) in enumerate(zip(names,groups,strict=True)):
         indices = [lookup[i,k,u,u] for i,k in PAIRS]
-        subset = values[indices,1:][:,columns]
-        which,pos = np.unravel_index(subset.argmax(),subset.shape)
-        col = columns[pos]
+        if fixed_row is None:
+            subset = values[indices,1:][:,columns]
+            if pair is None:
+                which,pos = np.unravel_index(subset.argmax(),subset.shape)
+            else:
+                which = PAIRS.index(pair)
+                pos = subset[which].argmax()
+            col = 1+columns[pos]
+        else:
+            check(pair is None and visible is None and 0<=fixed_row<len(ids),"fixed witness row")
+            which,col = divmod(fixed_row,1+width)
         idx = indices[which]
-        i,k,ch,h,l = ids[(1+width)*which+col+1]
-        t = int(win[idx,col+1])
-        if not rev[idx,col+1]:
+        i,k,ch,h,l = ids[(1+width)*which+col]
+        t = int(win[idx,col])
+        if not rev[idx,col]:
             i,k,h,l = k,i,l,h
         source = fields(points(group[i],ch,h),GRID[[t]])[0]
         target = fields(points(group[k],ch,l),IDENTITY)[0]
-        score = values[idx,col+1]
+        score = values[idx,col]
         check(abs(source@target-score)<1e-6,"overlay witness")
         rows.append(dict(arm=name,source=i,target=k,phases=[h,l],channel=ch,transform=t,score=score))
         top = 50+110*u

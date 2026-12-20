@@ -1,10 +1,10 @@
 # Structural variety and distinction remain unresolved
 
-[Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Architecture](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md#what-d3b-establishes-20-december-2026) · [Contract](docs/CONTRACT.md) · [Required checks](experiments/canonical-skeleton/STRUCTURAL_RESTORATION_PROTOCOL.md)
+[Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Architecture](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md#how-to-test-coupling-20-december-2026) · [Contract](docs/CONTRACT.md) · [Required checks](experiments/canonical-skeleton/STRUCTURAL_RESTORATION_PROTOCOL.md)
 
 **HOLD.** [D3b](experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04/REPORT.md) passed 187 tests and verified 470,520 archived rows and 235,260 new rows. Closing one arch cleared all 12,473 failures involving it and created none. Signed ink matched the visible result. Only the link cleared the extra axis conflict. The other three glyphs retained 6,550 failures. All trials rolled back. [Gallery](experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04/GALLERY.md).
 
-Next, freeze a disjoint four-slot physical control. Audit two edits alone and together. Check conflict coverage, both sequential paths and independent endpoint feasibility before assessing discovery. Preserve every pass. No exposed geometry as seeds, tuning, new optimizer or scaling. No active request.
+[D4](experiments/canonical-skeleton/JOINT_FEASIBILITY.md) frozen for one public CPU request, response-audit-20261220-05. One disjoint control with four states, two physical changes, both sequential orders and direct repair. Verify eligibility, cover, full restart, turnover and rollback. Require actual lost passes on the edited pair for coupling. A tied maximum is insufficient. Review archive and gallery before deciding. No proposer or automatic retry.
 
 [Survival audit](experiments/canonical-skeleton/results/joint-response/response-audit-20261218-02/REPORT.md). [C1](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-15/REPORT.md) lost two H junctions during pruning. The [old alphabet](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-12/alphabet/GALLERY.md) fails 603 of 630 pairs raw, 609 overall. All passes share P. [Projection](experiments/canonical-skeleton/results/joint-response/response-audit-20261217-14/REPORT.md) discarded rival information and returned 36 open paths. Retired.
 

@@ -37,13 +37,14 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='joint-repair-recovery' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261220-04'
+          assert r['schema']==1 and r['mode']=='joint-feasibility' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261220-05'
+          assert pathlib.Path(rel).read_text()==json.dumps(r,indent=2)+'\n'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent a3d316e7b0a4b36a83fe545a57ace9cdfe43768c'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent ed94cd0c69fa71e877f711dc7787ee3d66f78d27'
           PY
           test "$(git hash-object experiments/canonical-skeleton/autonomous_free_geometry.py)" = "585e6fb1a77d24854e60741fe43a5bdcc7b308a4"
           test "$(git hash-object experiments/canonical-skeleton/coherent_free_geometry.py)" = "eb91e6a152ad72461eea62f479c5ce70acebfd69"
@@ -74,7 +75,7 @@ jobs:
           test "$(git hash-object experiments/canonical-skeleton/refinement_controls.py)" = "03a7f3a9e2c5d3533e8ae840d6ce8c2a354f013a"
           test "$(git hash-object experiments/canonical-skeleton/test_refinement_controls.py)" = "b486c58bbbd569fb97efaf8ecf4d191b6e0f1fa9"
           test "$(git hash-object experiments/canonical-skeleton/REFINEMENT_CONTROLS.md)" = "836cc2b988410e662824be1ba47af2fa09c0943f"
-          test "$(git hash-object experiments/canonical-skeleton/subdivision_audit.py)" = "63fdbca6cfa7130565c7267d6685b2e606a363af"
+          test "$(git hash-object experiments/canonical-skeleton/subdivision_audit.py)" = "b0c8cc81b0c46ffa7a766c4220abfc528e47db14"
           test "$(git hash-object experiments/canonical-skeleton/partition_attribution.py)" = "200e5e4bfe19d244323cfb57287b1a7852f08780"
           test "$(git hash-object experiments/canonical-skeleton/test_partition_attribution.py)" = "8ed1b056db898ad379678061e2d8fbfd66ddf74b"
           test "$(git hash-object experiments/canonical-skeleton/PARTITION_ATTRIBUTION.md)" = "b60e5840e15bc65f4d63227e39bb92acb2c8570a"
@@ -152,6 +153,17 @@ jobs:
           test "$(git hash-object experiments/canonical-skeleton/JOINT_REPAIR_RECOVERY.md)" = "77fedfba1820ca81fe95ea7d3d682d878ebf39a7"
           test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261220-03/SHA256SUMS)" = "9fb7e75358e9010c20c4c2624f962a3ca509daf7"
           (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261220-03 && sha256sum -c --quiet SHA256SUMS)
+          test "$(git hash-object experiments/canonical-skeleton/joint_feasibility.py)" = "8915fa090752b0fc463130721664ca98851d8cb7"
+          test "$(git hash-object experiments/canonical-skeleton/feasibility_observations.py)" = "383db77ffe8c325c895b2aa280974ad459fd871b"
+          test "$(git hash-object experiments/canonical-skeleton/verify_joint_feasibility.py)" = "e86c82ee5195333a8a6ca471a77482cbbf322483"
+          test "$(git hash-object experiments/canonical-skeleton/test_joint_feasibility.py)" = "575ad323a3f856966bc7f949366ba8a9603d0f9a"
+          test "$(git hash-object experiments/canonical-skeleton/JOINT_FEASIBILITY.md)" = "9429079eeb0242c25813c79d76588e2b41e13d1f"
+          test "$(git hash-object experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md)" = "5e9535fcab8d9ea11bccdac8bcb77d9562d810a3"
+          test "$(git hash-object experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)" = "b16d89471af50bfe566e54b087bd6c77d435f103"
+          test "$(git hash-object PROJECT_STATE.md)" = "7d259bd84726e96258317f61d9ebb79aed41b88e"
+          test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04/SHA256SUMS)" = "f0c86038bde6bf89ed6ea104c7b403470efb4852"
+          (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04 && sha256sum -c --quiet SHA256SUMS)
+          test "$(wc -c < PROJECT_STATE.md)" -le 3072
           prior="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-10"
           test "$(git hash-object "$prior/SHA256SUMS")" = "4a51e62741379fb402c1df087996ec3300290fe3"
           (cd "$prior" && sha256sum -c --quiet SHA256SUMS)
@@ -184,26 +196,28 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-05"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
             printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
             "$py" -VV
             "$py" -m pip list --format=freeze --disable-pip-version-check
-            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,RECOVERY_AND_ALPHABET.md,PROJECTION_ACCESS.md,PROJECTION_ATTRIBUTION.md,CONTROLLED_OPPORTUNITIES.md,STRUCTURAL_SURVIVAL.md,RIVAL_SUPPORT.md,JUNCTION_RESPONSE.md,PLACEMENT_TRANSFER.md,SCORE_DISAGREEMENT.md,JOINT_REPAIR_CHECK.md,JOINT_REPAIR_RECOVERY.md,response-audit-request.json}
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,RECOVERY_AND_ALPHABET.md,PROJECTION_ACCESS.md,PROJECTION_ATTRIBUTION.md,CONTROLLED_OPPORTUNITIES.md,STRUCTURAL_SURVIVAL.md,RIVAL_SUPPORT.md,JUNCTION_RESPONSE.md,PLACEMENT_TRANSFER.md,SCORE_DISAGREEMENT.md,JOINT_REPAIR_CHECK.md,JOINT_REPAIR_RECOVERY.md,JOINT_FEASIBILITY.md,response-audit-request.json}
           } > "$out/provenance.txt"
           rc=0
-          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution test_intervention_trace test_adaptive_curve_inventory test_alphabet_offsets test_projection_access test_projection_attribution test_controlled_opportunities test_structural_survival test_rival_support test_junction_response test_placement_transfer test_score_disagreement test_joint_repair -v > "$out/tests.log" 2>&1 || rc=$?
+          "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution test_intervention_trace test_adaptive_curve_inventory test_alphabet_offsets test_projection_access test_projection_attribution test_controlled_opportunities test_structural_survival test_rival_support test_junction_response test_placement_transfer test_score_disagreement test_joint_repair test_joint_feasibility -v > "$out/tests.log" 2>&1 || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/verify_joint_repair.py "$out" archive 2> "$out/error.log" || rc=$?
-          fi
-          if test "$rc" = 0; then
-            timeout --kill-after=10s 980s "$py" experiments/canonical-skeleton/joint_repair_check.py "$out" --resume 2> "$out/error.log" || rc=$?
-          fi
-          if test "$rc" = 0; then
-            "$py" experiments/canonical-skeleton/verify_joint_repair.py "$out" comparison 2> "$out/error.log" || rc=$?
+            started=$SECONDS
+            timeout --kill-after=10s 980s bash -euo pipefail -c '
+              base=experiments/canonical-skeleton
+              "$1" "$base/joint_feasibility.py" "$2" measure
+              "$1" "$base/verify_joint_feasibility.py" "$2" restart
+              "$1" "$base/joint_feasibility.py" "$2" decide
+              "$1" "$base/verify_joint_feasibility.py" "$2" verify
+            ' d4 "$py" "$out" 2> "$out/error.log" || rc=$?
+            printf '%s\n' "$((SECONDS-started))" > "$out/elapsed-seconds.txt"
           fi
           if test -s "$out/error.log"; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
           if test "$rc" != 0; then
@@ -220,13 +234,14 @@ jobs:
             sha256sum -- "${entries[@]}"
           ) > "$RUNNER_TEMP/archive.sha256"
           cp "$RUNNER_TEMP/archive.sha256" "$out/SHA256SUMS"
+          (cd "$out" && sha256sum -c --quiet SHA256SUMS)
           test "$(wc -l < "$out/SHA256SUMS")" -le 1000
           test "$(du -sb "$out" | cut -f1)" -le 67108864
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261220-04 measurements or failure'
+          git commit -m 'Archive response-audit-20261220-05 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
       - name: Record setup failure
@@ -236,12 +251,12 @@ jobs:
           test "${{ runner.environment }}" = github-hosted
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-05"
           mkdir "$out"
           printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
           (cd "$out" && sha256sum failure.json > SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261220-04 setup failure'
+          git commit -m 'Archive response-audit-20261220-05 setup failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
