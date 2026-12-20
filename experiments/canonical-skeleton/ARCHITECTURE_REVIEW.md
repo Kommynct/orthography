@@ -2,6 +2,14 @@
 
 Decision record for the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md). Reviewed through [0f304c0](https://github.com/Kommynct/orthography/tree/0f304c04ea855bb9f0fa0b426a0ec0765f1fcd81). Findings describe these archives and implementations. Proposed replacements need prospective tests. No gate promotions.
 
+## What D3b establishes, 20 December 2026
+
+[Verified recovery](results/joint-response/response-audit-20261220-04/REPORT.md) reached the exact lower bound for a change to slot 0. All 12,473 failures involving that slot cleared without a new failure. Both remaining failed pairs are unchanged. A local proposal can therefore succeed at its assigned task while the joint transaction still fails. Keep edit reach, protected progress, complete feasibility and eventual autonomous construction as separate conclusions.
+
+The [signed and linked groups](results/joint-response/response-audit-20261220-04/GALLERY.md) have identical filled and extracted observations at all 33 positions. Only the link repairs the generating-axis comparison of the two arches. The exact split also retained all observations and changed an axis peak. Preserve the independent axis veto and the source of certified refinements. Attribute visible gains to the change in ink. An axis score alone cannot distinguish how two identical renderings look.
+
+For the next bounded test, separate the **existence of a feasible physical transition** from discovering it. Independently evaluate a disjoint four-slot start, two specified interventions separately and together, including the pair between edited slots. Check the direct joint transition and both one-at-a-time paths. A coupled example needs evidence that each sequential route is blocked under the declared progress rule. The final checkpoint's full-feasibility requirement alone would trivially block every infeasible intermediate. Keep intermediate analysis read-only. A finite negative covers only its declared operations. No change to thresholds or observer.
+
 ## Verified repair interface, 20 December 2026
 
 [D2 results](results/joint-response/response-audit-20261220-02/REPORT.md) support two corrections and motivate a third test. [D3](JOINT_REPAIR_CHECK.md) freezes the implementation and its validation. Keep the original D1 decision unchanged.
