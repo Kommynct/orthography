@@ -103,3 +103,55 @@ class JointRepairTests(unittest.TestCase):
         x[[0,5],1] = .9
         self.assertEqual(r.propose((u,v,v,u),x,5)[1]["changed"],[0,3])
         self.assertEqual(r.propose((u,u,v,v),x,5)[1]["changed"],[])
+
+    def test_point_trace_across_all_saved_stages(self):
+        group = c.archived_group("start",c.D3)
+        start = group[0]
+        curve = c.a.dense(start["s"].graph)
+        point = curve[curve[:,1].argmin()]
+        result = c.support(group,0,False)
+        self.assertEqual(result["kept"].shape,(4,33,3,2))
+        rows = result["traces"][0]
+        self.assertEqual(len(rows),99)
+        for j,row in enumerate(rows):
+            p,h = divmod(j,3)
+            desc = start["phases"][p]
+            self.assertEqual(len(row["values"]),6)
+            frame = c.a.vc.inverse_frame(desc["ink"],row["size"])
+            for k,mask in enumerate(desc["stages"][h]):
+                xy = frame(np.argwhere(mask))
+                delta = xy-(point+c.t.PHASES[p])
+                self.assertEqual(row["values"][4+k],bool(np.any((delta**2).sum(axis=1)<=1.)))
+        z = dict(phases=start["phases"][:3])
+        def trace(feature):
+            return [r["values"] for r in c.t.b.trace(z,feature,(2,[]),phases=c.t.PHASES[:3])]
+        for kind in (tuple(point),point.tolist(),point):
+            self.assertEqual(trace(kind),[r["values"] for r in rows[:9]])
+        self.assertTrue(all(len(v)==6 for v in trace("topology")))
+        self.assertTrue(all(len(v)==4 for v in trace("area")))
+        self.assertFalse(any(any(v) for v in trace(np.array([-20.,-20.]))))
+        for bad in (np.ones((2,1)),[np.nan,0.],"unknown"):
+            with self.assertRaises(ValueError):
+                trace(bad)
+
+    def test_minimum_edits_are_only_a_lower_bound(self):
+        x = np.full((6,151),.74)
+        self.assertEqual(c.coverage(x,0)["minimum_covers"],[()])
+        x[[0,2,4,5],0] = .84
+        x[4,1:] = .9
+        row = c.coverage(x,0)
+        self.assertEqual(row["minimum_covers"],[(0,3),(1,3)])
+        self.assertEqual(row["fixed_flags"],152)
+        self.assertEqual(row["fixed_peak"],.9)
+        x[:,0] = .85
+        self.assertEqual(len(c.coverage(x,1)["minimum_covers"]),4)
+
+    def test_recovery_loads_frozen_controls(self):
+        groups = {}
+        slot,five = c.resume(groups)
+        self.assertEqual((slot,tuple(groups)),(0,c.NAMES))
+        row = c.coverage(c.t.vector(five,0),slot)
+        self.assertEqual(row["flags"].tolist(),[151,0,139,0,151,1])
+        for name in c.NAMES[1:]:
+            self.assertEqual(c.t.snapshot(groups[name][1:]),c.t.snapshot(groups["start"][1:]))
+            self.assertEqual(c.coverage(c.t.vector(five,c.NAMES.index(name)),slot)["fixed_flags"],152)

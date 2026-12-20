@@ -1,4 +1,5 @@
 """D3. Verified scoring and joint restoration before an independent edit control."""
+from itertools import combinations
 import os
 from pathlib import Path
 import resource
@@ -14,6 +15,7 @@ from response_audit import PAIRS, ROOT, VIEWS, check, read, save
 
 a,d,j,q = t.a,t.d,t.j,t.q
 D2 = ROOT/"response-audit-20261220-02"
+D3 = ROOT/"response-audit-20261220-03"
 PARTS = dict(axis=t.LAYER==0,original=(t.LAYER>0)&(t.LAYER<=2),additional=t.LAYER>2)
 NAMES = ("start","rigid","split","deform","signed","link")
 
@@ -92,25 +94,27 @@ def score(groups,out):
     return x,y,dict(work=work,primary_seconds=primary,independent=proof,winners=peaks)
 
 
-def archived_group(name):
-    records = read(audit.D1/(name+".json"))
+def archived_group(name,root=audit.D1,*,count=33):
+    check(count in (5,33),"archive phase count")
+    records = read(root/(name+".json"))
     check([rec["identity"] for rec in records]==list(range(4)),"archived group order")
     t.reload_bytes(t.wire(records))
     group = []
-    with np.load(audit.D1/(name+"-audit-pixels.npz"),allow_pickle=False) as z:
+    suffix = "-audit-pixels.npz" if count==33 else "-pixels.npz"
+    with np.load(root/(name+suffix),allow_pickle=False) as z:
         ink = z["ink"]
         masks = [z["masks_"+str(size)] for size in q.sr.SIZES]
-    check(ink.shape==(4,33,112,112) and all(m.shape[:3]==(4,33,2) for m in masks),"pixel coverage")
+    check(ink.shape==(4,count,112,112) and all(m.shape[:3]==(4,count,2) for m in masks),"pixel coverage")
     for i,rec in enumerate(records):
         s = t.f.restore(rec["state"])
         phases = []
-        for p in range(33):
+        for p in range(count):
             stages = [m[i,p] for m in masks]
             cloud = {ch:np.argwhere(stages[h//2][h%2])[:,::-1].astype(float)
                      for h,ch in enumerate(VIEWS[1:])}
             phases.append(dict(ink=ink[i,p],stages=stages,points=cloud))
         phases[0]["points"]["axis"] = a.axis_points(s.graph)
-        group.append(dict(s=s,record=rec,phases=phases))
+        group.append(dict(s=s,record=rec,phases=phases,d=phases[0]))
     return group
 
 
@@ -224,12 +228,18 @@ def support(group,slot,closed):
     return dict(kept=kept,misses=np.argwhere(~kept),traces=traces)
 
 
-def audit_group(group,name,slot,out):
-    full = j.restart(group,name,out)
+def audit_group(group,name,slot,out,origin):
+    full = j.restart(group,name,origin)
     for z in full:
         z["phases"].extend(j.r.phase_descriptions(z,t.PHASES[:1]+t.PHASES[5:])[1:])
     check(t.snapshot(group)==t.snapshot(full),"state restart")
-    np.savez_compressed(out/(name+"-audit-pixels.npz"),**j.raster_arrays(full))
+    path = name+"-audit-pixels.npz"
+    arrays = j.raster_arrays(full)
+    if origin==D3 and name=="start":
+        with np.load(origin/path,allow_pickle=False) as prior:
+            check(set(prior.files)==set(arrays) and all(np.array_equal(prior[k],v)
+                  for k,v in arrays.items()),"33-position start restart")
+    np.savez_compressed(out/path,**arrays)
     j.r.phase_charts(full,out,name+"-audit",range(33))
     nine = j.guards([dict(z,phases=z["phases"][:9]) for z in full])
     top = [j.r.topology_profile(z["phases"]) for z in full]
@@ -257,12 +267,51 @@ def fresh(out,groups):
     check(tuple(groups)==NAMES and t.snapshot(start)==original,"trial lineage")
     five = j.measure(list(groups.values()),j.r.PHASES,out/"five.npz",within=True)
     j.jr.parity(t.vector(initial,0),t.vector(five,0))
+    return slot,five
+
+
+def resume(groups):
+    proposal = read(D3/"proposal.json")
+    check(proposal["changed"]==[0],"frozen proposal")
+    for name in NAMES:
+        group = archived_group(name,D3,count=5)
+        if name!="start":
+            check(t.snapshot(group[1:])==t.snapshot(groups["start"][1:]),"changed rival")
+        groups[name] = group
+    initial = t.c3.diagonal(D3/"input.npz","values")
+    five = t.c3.diagonal(D3/"five.npz","values")
+    check(len(initial)==6 and len(five)==36,"initial pair coverage")
+    j.jr.parity(t.vector(initial,0),t.vector(five,0))
+    return proposal["changed"][0],five
+
+
+def coverage(scores,slot):
+    # Necessary edit sets for four identities. Touching an edge does not resolve it.
+    values = np.asarray(scores).reshape(len(PAIRS),-1)
+    counts = (values>j.jr.LIMIT).sum(axis=1)
+    edges = [p for p,n in zip(PAIRS,counts,strict=True) if n]
+    fixed = np.array([slot not in p for p in PAIRS])
+    for size in range(5):
+        covers = [c for c in combinations(range(4),size) if all(set(c).intersection(p) for p in edges)]
+        if covers:
+            return dict(flags=counts,minimum_covers=covers,fixed_flags=int(counts[fixed].sum()),
+                        fixed_peak=float(values[fixed].max()))
+
+
+def evaluate(out,groups,origin,slot,five):
+    start = groups["start"]
+    original = t.snapshot(start)
     full,arms = {},{}
     for name,group in groups.items():
-        full[name],arms[name] = audit_group(group,name,slot,out)
+        full[name],arms[name] = audit_group(group,name,slot,out,origin)
     x,y,info = score(full,out)
+    fixed = np.array([slot not in (i,k) for i,k,*_ in t.IDS])
+    info["initial_coverage"] = coverage(t.vector(five,0),slot)
     for i,name in enumerate(NAMES):
         row = arms[name]
+        row["coverage"] = coverage(x[i],slot)
+        row["fixed_error"] = max(j.jr.parity(z[0,fixed],z[i,fixed]) for z in (x,y))
+        check(row["fixed_error"]<=1e-12,"unchanged pair drift")
         row["overlap"] = j.jr.parity(x[i,t.LAYER<=1],t.vector(five,i))
         row["parts"] = {key:j.jr.statistics(x[i,m]) for key,m in t.CUTS.items()}
         row["worst"] = t.IDS[x[i].argmax()]
@@ -294,15 +343,18 @@ def fresh(out,groups):
     return construction
 
 
-def run(out):
+def run(out,*,recover=False):
     start = perf_counter()
-    save(out/"numerical.json",numerical())
-    save(out/"logic.json",logic())
-    replay(out/"archive")
+    origin = D3 if recover else out
+    if not recover:
+        save(out/"numerical.json",numerical())
+        save(out/"logic.json",logic())
+        replay(out/"archive")
     rechecked = perf_counter()
     groups = {}
     try:
-        construction = fresh(out,groups)
+        slot,five = resume(groups) if recover else fresh(out,groups)
+        construction = evaluate(out,groups,origin,slot,five)
     finally:
         if groups:
             d.gallery(groups,out,["# D3. Joint repair controls","",
@@ -311,19 +363,23 @@ def run(out):
                 "unchanged. Triplets show 14, 18 and 24 px. Blue is transformed onto orange.","",
                 "[Protocol](../../../JOINT_REPAIR_CHECK.md) · [Rows and offsets](index.json) · "
                 "[D1 controls](../response-audit-20261220-01/GALLERY.md) · "
-                "[D1 recomputed witnesses](archive/witnesses.png)",""])
-    renders = len(groups)*4*(5+33)
+                f"[D1 recomputed witnesses](../{origin.name}/archive/witnesses.png)","",
+                f"[Five-position controls](../{origin.name}/GALLERY.md) · "
+                "[Recovery protocol](../../../JOINT_REPAIR_RECOVERY.md)" if recover else "",""])
+    renders = len(groups)*4*(33 if recover else 38)
     save(out/"summary.json",dict(status="DIAGNOSTIC_ONLY",request=os.environ["GITHUB_SHA"],
          source=read(Path(__file__).with_name("response-audit-request.json"))["source_commit"],
          construction=construction,archive_rows=470520,fresh_rows=len(groups)*len(t.IDS),
          observation_renders=renders,raw_masks=3*renders,minimized_masks=3*renders,
-         numeric_and_archive_seconds=rechecked-start,seconds=perf_counter()-start,
+         reused_archive=origin.name if recover else None,
+         numeric_and_archive_seconds=None if recover else rechecked-start,seconds=perf_counter()-start,
          peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 
 if __name__=="__main__":
     try:
-        run(Path(sys.argv[1]))
+        check(sys.argv[2:] in ([],["--resume"]),"unexpected arguments")
+        run(Path(sys.argv[1]),recover=bool(sys.argv[2:]))
     except Exception as exc:
         tb = exc.__traceback__
         while tb.tb_next:

@@ -37,13 +37,13 @@ jobs:
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='joint-repair' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261220-03'
+          assert r['schema']==1 and r['mode']=='joint-repair-recovery' and r['protected']=='never_read'
+          assert r['id']=='response-audit-20261220-04'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent c64d54a163950767730d7750c0744ae95168f8a4'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent a3d316e7b0a4b36a83fe545a57ace9cdfe43768c'
           PY
           test "$(git hash-object experiments/canonical-skeleton/autonomous_free_geometry.py)" = "585e6fb1a77d24854e60741fe43a5bdcc7b308a4"
           test "$(git hash-object experiments/canonical-skeleton/coherent_free_geometry.py)" = "eb91e6a152ad72461eea62f479c5ce70acebfd69"
@@ -91,7 +91,7 @@ jobs:
           test "$(git hash-object experiments/canonical-skeleton/adaptive_reader_diagnostic.py)" = "6e0e217fdd453a66929e6d02d8e213f0aaeed29c"
           test "$(git hash-object experiments/canonical-skeleton/alphabet_offsets.py)" = "48a848b6078f0cc8de29aa6dbf33a0bcc6dc28a3"
           test "$(git hash-object experiments/canonical-skeleton/implicit_curve_constructor.py)" = "9414ff462fc30e3815d5e4f6b1084b9a4a19f920"
-          test "$(git hash-object experiments/canonical-skeleton/intervention_trace.py)" = "52f302473911b027b2b6b5c6b88e57f36dd4632f"
+          test "$(git hash-object experiments/canonical-skeleton/intervention_trace.py)" = "edd9868b9d62708d769bd9009c4bc38b79cfebd6"
           test "$(git hash-object experiments/canonical-skeleton/physical_support_constructor.py)" = "eb235f5052c77117eb57534847249fb1421dbe1f"
           test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261217-11/SHA256SUMS)" = "1f96f8b676a9a51826e0f73c7c469574d526ae7a"
           test "$(git hash-object experiments/canonical-skeleton/structural_support_constructor.py)" = "e6971afcb9d974975c9a49615fe91fb4ecba317b"
@@ -143,11 +143,15 @@ jobs:
           test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261220-01/SHA256SUMS)" = "1bd1b7d54886c9e0f81f37d6d437755ac0cd7ed4"
           (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261220-01 && sha256sum -c --quiet SHA256SUMS)
           test "$(git hash-object experiments/canonical-skeleton/joint_repair.py)" = "48800e972b380fcf69e7b44d42b21c8493e9c771"
-          test "$(git hash-object experiments/canonical-skeleton/joint_repair_check.py)" = "1fc19d13b0959f1fe40d4b86f5d8dd3ffcf09a83"
-          test "$(git hash-object experiments/canonical-skeleton/test_joint_repair.py)" = "ab1b36964de83d0e78b4636e03fec97b4a0af8d9"
+          test "$(git hash-object experiments/canonical-skeleton/joint_repair_check.py)" = "12569a4874f050077136748c74f9accf4ed7843b"
+          test "$(git hash-object experiments/canonical-skeleton/test_joint_repair.py)" = "7a791eac72ec8e2abf8035d6801241706642d743"
           test "$(git hash-object experiments/canonical-skeleton/JOINT_REPAIR_CHECK.md)" = "bee5bb3ac3e34994d539d054fa63fc0ff5f9d5a9"
           test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261220-02/SHA256SUMS)" = "9581d4baf883780092be176b7d0722a85b893235"
           (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261220-02 && sha256sum -c --quiet SHA256SUMS)
+          test "$(git hash-object experiments/canonical-skeleton/verify_joint_repair.py)" = "cca1225dc21baca1a0bb02dd78351d65c9cdccad"
+          test "$(git hash-object experiments/canonical-skeleton/JOINT_REPAIR_RECOVERY.md)" = "77fedfba1820ca81fe95ea7d3d682d878ebf39a7"
+          test "$(git hash-object experiments/canonical-skeleton/results/joint-response/response-audit-20261220-03/SHA256SUMS)" = "9fb7e75358e9010c20c4c2624f962a3ca509daf7"
+          (cd experiments/canonical-skeleton/results/joint-response/response-audit-20261220-03 && sha256sum -c --quiet SHA256SUMS)
           prior="experiments/canonical-skeleton/results/joint-response/response-audit-20261217-10"
           test "$(git hash-object "$prior/SHA256SUMS")" = "4a51e62741379fb402c1df087996ec3300290fe3"
           (cd "$prior" && sha256sum -c --quiet SHA256SUMS)
@@ -180,149 +184,28 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-03"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04"
           mkdir -p "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
             printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${{ runner.environment }}" "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-ubuntu-24.04}" "${ImageVersion:-unknown}"
             "$py" -VV
             "$py" -m pip list --format=freeze --disable-pip-version-check
-            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,RECOVERY_AND_ALPHABET.md,PROJECTION_ACCESS.md,PROJECTION_ATTRIBUTION.md,CONTROLLED_OPPORTUNITIES.md,STRUCTURAL_SURVIVAL.md,RIVAL_SUPPORT.md,JUNCTION_RESPONSE.md,PLACEMENT_TRANSFER.md,SCORE_DISAGREEMENT.md,JOINT_REPAIR_CHECK.md,response-audit-request.json}
+            sha256sum ci/hosted.lock ci/font_runtime.py .github/workflows/response-audit.yml phase117/trust_region.py experiments/canonical-skeleton/{*.py,config.json,SUBDIVISION_AUDIT.md,REFINEMENT_CONTROLS.md,PARTITION_ATTRIBUTION.md,INTERVENTION_TRACE.md,RECOVERY_AND_ALPHABET.md,PROJECTION_ACCESS.md,PROJECTION_ATTRIBUTION.md,CONTROLLED_OPPORTUNITIES.md,STRUCTURAL_SURVIVAL.md,RIVAL_SUPPORT.md,JUNCTION_RESPONSE.md,PLACEMENT_TRANSFER.md,SCORE_DISAGREEMENT.md,JOINT_REPAIR_CHECK.md,JOINT_REPAIR_RECOVERY.md,response-audit-request.json}
           } > "$out/provenance.txt"
           rc=0
           "$py" -m unittest test_free_geometry_state test_structural_restoration test_joint_axis_restoration test_phase_robust_geometry test_feedback_restoration test_phase_performance_deep test_persistent_structure_diagnosis test_structural_identity_orbits test_structural_identity_math test_structural_segment_support test_structural_identity_attribution test_structural_region_frames test_structural_metric_graph test_structural_path_correspondence test_joint_inverse_core test_affine_joint_selection test_whole_path_restoration test_joint_response test_response_audit test_mixed_control test_witness_attribution test_terminal_placement test_geometry_access_audit test_terminal_coverage test_joint_bound test_subdivision_audit test_refinement_controls test_partition_attribution test_intervention_trace test_adaptive_curve_inventory test_alphabet_offsets test_projection_access test_projection_attribution test_controlled_opportunities test_structural_survival test_rival_support test_junction_response test_placement_transfer test_score_disagreement test_joint_repair -v > "$out/tests.log" 2>&1 || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
-            timeout --kill-after=10s 980s "$py" experiments/canonical-skeleton/joint_repair_check.py "$out" 2> "$out/error.log" || rc=$?
-            if test "$rc" != 0; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
+            "$py" experiments/canonical-skeleton/verify_joint_repair.py "$out" archive 2> "$out/error.log" || rc=$?
           fi
           if test "$rc" = 0; then
-            "$py" - "$out" <<'PY' || rc=$?
-          import json,os,pathlib,sys
-          out=pathlib.Path(sys.argv[1])
-          def load(name):return json.loads((out/name).read_text())
-          r=load("summary.json")
-          assert r["request"]==os.environ["GITHUB_SHA"] and r["status"]=="DIAGNOSTIC_ONLY"
-          assert r["source"]==(out/"provenance.txt").read_text().splitlines()[1]
-          from itertools import combinations,product
-          from hashlib import sha256
-          from time import perf_counter
-          import numpy as np
-          begin=perf_counter()
-          def read(p):return json.loads(p.read_text())
-          assert r["archive_rows"]==470520 and r["fresh_rows"]==235260
-          assert r["observation_renders"]==912 and r["raw_masks"]==r["minimized_masks"]==2736
-          assert load("numerical.json")["max_errors"]["64_64"]<=1e-12
-          logic=load("logic.json")
-          assert {k for k,v in logic["scope"].items() if v["replace"]}=={"nine","axis","crossed","fresh"}
-          assert {k for k,v in logic["corners"].items() if v["replace"]}=={"11"}
-          d1=out.parent/"response-audit-20261220-01"
-          d2=out.parent/"response-audit-20261220-02"
-          meta=read(d1/"index.json")
-          pairs=list(combinations(range(4),2))
-          views=["axis"]+[f"{s}/{p}" for s in (14,18,24) for p in ("raw","minimized")]
-          rows=[[i,k,v,a,b] for i,k in pairs for v in views for a,b in product(range(1 if v=="axis" else 33),repeat=2)]
-          assert len(rows)==39210 and rows==meta["rows"]==load("index.json")["rows"]
-          assert load("index.json")["phases"]==meta["phases"] and load("index.json")["transforms"]==meta["transforms"]
-          family=np.array([0 if v=="axis" else 1 if max(a,b)<9 else 2 for _,_,v,a,b in rows])
-          original=np.array([max(a,b)<5 for _,_,_,a,b in rows])
-          prior=read(d2/"impact.json")
-          assert read(d2/"verification.json")["verified"]
-          for cached in (True,False):
-              folder=out/"archive" if cached else out
-              source=d1 if cached else out
-              names=read(source/"index.json")["arms"]
-              result=read(folder/("replay.json" if cached else "control.json"))
-              assert (folder/"witnesses.png").stat().st_size>0
-              assert names==list(result["arms"]) and len(result["winners"])==len(names)
-              n=len(names)
-              assert n==(12 if cached else 6)
-              keys=[[i,k,h,h] for i,k in pairs for h in range(n)]
-              def ordered(arr):
-                  return np.stack([np.concatenate(arr[h::n]) for h in range(n)])
-              with np.load(folder/"full.npz") as g,np.load(folder/"verified.npz") as v:
-                  assert np.array_equal(g["keys"],keys) and np.array_equal(v["keys"],keys)
-                  x,y,w=map(ordered,(g["values"],v["dense"],v["winner"]))
-                  assert x.dtype==y.dtype==w.dtype==np.float64 and x.shape==y.shape==w.shape==(n,39210)
-                  assert np.isfinite(x).all() and g["reverse"].dtype==bool and g["transform"].min()>=0 and g["transform"].max()<1200
-                  for a in (y,w):
-                      assert np.max(abs(x-a))<=1e-12 and np.array_equal(x>.74,a>.74)
-              with np.load(source/"five.npz") as initial:
-                  values=ordered(initial["values"])
-                  assert np.array_equal(initial["keys"],keys)
-                  assert np.max(abs(values-x[:,original]))<=1e-6 and np.array_equal(values>.74,x[:,original]>.74)
-              if cached:
-                  with np.load(d1/"full.npz") as old,np.load(d2/"disagreements.npz") as bad,np.load(d1/"verified.npz") as prev:
-                      previous=ordered(old["values"])
-                      assert np.max(abs(ordered(prev["dense"])-y))<=1e-12 and np.array_equal(previous>.74,x>.74)
-                      assert len(bad["dense"])==6 and set(map(tuple,np.argwhere(abs(previous-x)>1e-6)))==set(map(tuple,bad["dense"]))
-                  moves=meta["moves"]
-                  assert len(moves)==16
-              else:
-                  assert names==["start","rigid","split","deform","signed","link"]
-                  moves=[["start",name] for name in names[1:]]
-                  proposal=load("proposal.json")
-                  with np.load(out/"input.npz") as z:
-                      a=z["values"]
-                      assert a.shape==(6,151) and np.max(abs(a.ravel()-values[0]))<=1e-6
-                      assert (a>.74).sum(1).tolist()==proposal["failures"]
-                  assert len(proposal["changed"])==1
-                  slot=proposal["changed"][0]
-              assert len(moves)==len(result["moves"])
-              payload={}
-              for h,name in enumerate(names):
-                  arm=result["arms"][name]
-                  guard=read(source/(name+"-guards.json"))
-                  valid=guard["nine"]["passed"] and not guard["copies"] and not any(t["mismatches"] for t in guard["topology"])
-                  assert valid==guard["passed"]==arm["valid"] and guard["nine"]["affine"]["tested"]==6
-                  assert len(guard["topology"])==4 and all(z["tested"]==198 for z in guard["topology"])
-                  trace=read(source/(name+"-support.json")) if cached else guard
-                  mask=np.asarray(trace["kept"])
-                  assert mask.dtype==bool and mask.shape==(4,33,3,2)
-                  assert mask.all()==arm["retained"] and np.argwhere(~mask).tolist()==arm["misses"]
-                  assert arm["parts"]["full"]["flags"]==(x[h]>.74).sum()
-                  records=read(source/(name+".json"))
-                  assert [z["identity"] for z in records]==list(range(4))
-                  joint=[dict(state=z["state"],path=z["path"]) for z in records]
-                  payload[name]=json.dumps(joint,allow_nan=False,sort_keys=True,separators=(",",":")).encode()
-                  if not cached:
-                      assert arm["holes"]==records[slot]["quality"]["vector_topology"][1]
-                      for k in range(4):
-                          if k!=slot:
-                              assert joint[k]==json.loads(payload["start"])[k]
-                      for label in ("filled","raw","minimized"):
-                          assert (out/(name+"-audit-"+label+".png")).stat().st_size
-              for a,b in moves:
-                  i,k=names.index(a),names.index(b)
-                  label=a+"-"+b if cached else b
-                  m=result["moves"][label]
-                  lost=np.flatnonzero((x[i]<=.74)&(x[k]>.74)).tolist()
-                  repaired=np.flatnonzero((x[i]>.74)&(x[k]<=.74)).tolist()
-                  assert m["new"]==lost and m["repaired"]==repaired
-                  if cached:
-                      assert lost==prior["moves"][label]["dense"]["lost"] and repaired==prior["moves"][label]["dense"]["repaired"]
-                  def excess(v):return max(v.max()-.74,0.)
-                  preserve=not lost and all(excess(z[i,family==f])>=excess(z[k,family==f]) for z in (x,y) for f in range(3))
-                  permitted=result["arms"][b]["valid"] and result["arms"][b]["retained"]
-                  feasible=permitted and not (x[k]>.74).any()
-                  gain=preserve and permitted and result["arms"][a]["valid"] and all(excess(z[i])-excess(z[k])>1e-6 for z in (x,y))
-                  assert m["preserved"]==preserve and m["feasible"]==feasible and m["progress"]==gain
-                  if not cached:
-                      assert m["would_replace"]==(gain and feasible)
-                  accept=not cached and b=="link" and feasible and gain and result["arms"][b]["holes"]==1 and result["arms"][a]["holes"]==0
-                  assert m["replace"]==accept
-                  cp=m["checkpoint"]
-                  data=(folder/(label+"-state.json")).read_bytes()
-                  assert data==payload[b if accept else a]
-                  assert all(cp[k]==sha256(v).hexdigest() for k,v in (("original",payload[a]),("trial",payload[b]),("result",data)))
-              if not cached:
-                  assert r["construction"]==result["construction"]
-                  assert r["construction"]["accepted"]==result["moves"]["link"]["replace"]
-                  assert r["construction"]["contrast"]==(r["construction"]["accepted"] and not any(result["moves"][k]["would_replace"] for k in names[1:-1]))
-          assert all((out/name).stat().st_size for name in ("GALLERY.md","controls.png","generated-axes.png","raw-controls.png","minimized-controls.png"))
-          (out/"verification.json").write_text(json.dumps(dict(verified=True,seconds=perf_counter()-begin))+"\n")
-          PY
+            timeout --kill-after=10s 980s "$py" experiments/canonical-skeleton/joint_repair_check.py "$out" --resume 2> "$out/error.log" || rc=$?
           fi
+          if test "$rc" = 0; then
+            "$py" experiments/canonical-skeleton/verify_joint_repair.py "$out" comparison 2> "$out/error.log" || rc=$?
+          fi
+          if test -s "$out/error.log"; then head -n 1 "$out/error.log" >&2; else rm -f "$out/error.log"; fi
           if test "$rc" != 0; then
             printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"request":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
           fi
@@ -343,7 +226,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261220-03 measurements or failure'
+          git commit -m 'Archive response-audit-20261220-04 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
       - name: Record setup failure
@@ -353,12 +236,12 @@ jobs:
           test "${{ runner.environment }}" = github-hosted
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-03"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04"
           mkdir "$out"
           printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
           (cd "$out" && sha256sum failure.json > SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
-          git commit -m 'Archive response-audit-20261220-03 setup failure'
+          git commit -m 'Archive response-audit-20261220-04 setup failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

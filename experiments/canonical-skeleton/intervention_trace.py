@@ -138,10 +138,18 @@ def prepare(out,groups):
     save(out/"controls.json",proof)
 
 
+def feature_mode(feature):
+    if isinstance(feature,str):
+        check(feature in ("area","topology"),"unknown feature")
+        return feature
+    return "point"
+
+
 def probe(region,feature):
-    if feature == "topology":
+    mode = feature_mode(feature)
+    if mode == "topology":
         return v.curves.topology(region)
-    if feature == "area":
+    if mode == "area":
         return region.area
     return Point(*feature).distance(region) <= 1.
 
@@ -162,7 +170,7 @@ def support(before,after,feature,lo,hi):
             discrepancy_upper=path.difference(inner).area+outer.difference(path).area,
             finer_delta=fine.symmetric_difference(actual).area))
     x,y = rows
-    if feature == "area":
+    if feature_mode(feature) == "area":
         intended = y["probes"][0] > x["probes"][1]
         exported = all(y["probes"][k] > x["probes"][k] for k in (2,3))
     else:
@@ -175,9 +183,10 @@ def support(before,after,feature,lo,hi):
 
 
 def observe(image, frame, feature):
-    if feature == "topology":
+    mode = feature_mode(feature)
+    if mode == "topology":
         return q.sr.sk.topology(image > q.c.CFG["threshold"])
-    if feature == "area":
+    if mode == "area":
         if frame is None:
             pixel = (24/len(image))**2
         else:
@@ -221,14 +230,18 @@ def extracted(mask,frame,offset,expect):
 
 
 def trace(z,feature,expect,*,phases=j.AUDIT):
+    mode = feature_mode(feature)
+    if mode == "point":
+        feature = np.asarray(feature,dtype=float)
+        check(feature.shape==(2,) and np.isfinite(feature).all(),"invalid feature point")
     rows = []
     for offset,desc in zip(phases,z["phases"],strict=True):
         ink = desc["ink"]
-        target = feature if isinstance(feature,str) else tuple(np.asarray(feature)+offset)
+        target = feature+offset if mode == "point" else feature
         for size,stages in zip(q.sr.SIZES,d.optical(desc),strict=True):
             frame = a.vc.inverse_frame(ink,size)
             values = [observe(p,None if k < 2 else frame,target)
-                      for k,p in enumerate((ink,*stages)) if k < 4 or feature != "area"]
+                      for k,p in enumerate((ink,*stages)) if k < 4 or mode != "area"]
             raw,mini = stages[-2:]
             graph = [extracted(m,frame,offset,expect) for m in (raw,mini)]
             rows.append(dict(offset=offset,size=size,values=values,extraction=graph))
@@ -237,7 +250,8 @@ def trace(z,feature,expect,*,phases=j.AUDIT):
 
 def retention(x,y,feature,lo,hi,geometry):
     stages = ("raster","filtered","normalized","threshold","raw","minimized")
-    steps = stages[:4] if feature == "area" else stages
+    area = feature_mode(feature) == "area"
+    steps = stages[:4] if area else stages
     counts = {k:0 for k in steps}
     first = {}
     by_size = {s:{k:0 for k in steps} for s in q.sr.SIZES}
@@ -245,7 +259,7 @@ def retention(x,y,feature,lo,hi,geometry):
         lost = None
         for k,stage in enumerate(steps):
             p,r = u["values"][k],b["values"][k]
-            ok = r > p if feature == "area" else (p == lo and r == hi)
+            ok = r > p if area else (p == lo and r == hi)
             if not ok and lost is None:
                 lost = stage
             counts[stage] += int(ok)
