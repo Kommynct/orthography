@@ -62,13 +62,19 @@ def directional_scores(points):
 def keys_for(options):
     return [(i,j,u,w) for i,j in q.PAIRS for u in range(len(options[i])) for w in range(len(options[j]))]
 
-def phase_tables(options,phases=PHASES,*,score_fn=None,matched=()):
+def phase_tables(options,phases=PHASES,*,score_fn=None,matched=(),within=False):
     """Each local pair, every independent phase combination, both directions.
 
     The tensor retains each exact measured pair response. Worst witnesses
     retain source and target phase independently, not a common group shift.
     """
-    keys=keys_for(options)+list(matched);count=len(phases)
+    if within:
+        if matched or len({len(block) for block in options})!=1:
+            raise ValueError("within-group alignment")
+        keys=[(i,j,h,h) for i,j in q.PAIRS for h in range(len(options[i]))]
+    else:
+        keys=keys_for(options)+list(matched)
+    count=len(phases)
     nominal={k:[] for k in keys};robust={k:[] for k in keys}
     tensor=np.empty((len(keys),len(q.VISIBLE),count,count),np.float32)
     unique_counts={}

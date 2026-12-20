@@ -224,20 +224,24 @@ def fields(p,grid):
     return point_fields(p[:,0],p[:,1],grid)
 
 
-def verify(groups,out,*,expected_groups=8,matched=()):
+def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nine.npz",within=False):
     check(len(groups)==expected_groups,"group coverage")
     start = perf_counter()
-    with np.load(out/"nine.npz",allow_pickle=False) as archive:
+    with np.load(out/filename,allow_pickle=False) as archive:
         keys,y,w,r = (archive[k] for k in ("keys","values","transform","reverse"))
     expected = [(i,k,u,b) for i,k in PAIRS for u in range(len(groups)) for b in range(len(groups))] + list(matched)
-    check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(len(expected),487) and
-          w.min()>=0 and w.max()<1200, "winner coverage")
+    if within:
+        check(not matched,"unexpected extra comparison")
+        expected = [key for key in expected if key[2]==key[3]]
+    width = 1+6*phase_count**2
+    check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(len(expected),width) and
+          r.dtype==bool and w.min()>=0 and w.max()<1200, "winner coverage")
     costs = dict(transforms=0,requests=0,hits=0)
     dense = np.empty_like(y)
     recorded = np.empty_like(y)
     for c,channel in enumerate(VIEWS):
-        n = 1 if not c else 9
-        sl = slice(0,1) if not c else slice(1+(c-1)*81,1+c*81)
+        n = 1 if not c else phase_count
+        sl = slice(0,1) if not c else slice(1+(c-1)*n*n,1+c*n*n)
         unique = {}
         data = []
         lookup = np.empty((4,len(groups),n),int)
@@ -299,19 +303,26 @@ def isolated(original,local,shape,delta,rows):
                 not any(rows[k][p] for k in ("initial","extra") for p in ("changed","new","repaired")))
 
 
-def witness_chart(groups,out,names=NAMES):
+def witness_chart(groups,out,names=NAMES,*,phase_count=9,filename="nine.npz",
+                  visible=None,chart="witnesses.png"):
+    ids = j.index(phase_count)
+    width = 6*phase_count**2
+    columns = np.arange(width) if visible is None else np.flatnonzero(visible)
+    check(len(columns)>0 and (visible is None or len(visible)==width), "witness domain")
     canvas = Image.new("RGB",(820,52+len(groups)*110),"white")
     draw = ImageDraw.Draw(canvas)
     draw.text((12,12),"Worst visible comparison per arm      Source       Target       Overlap",fill="#183451",font_size=19)
-    with np.load(out/"nine.npz",allow_pickle=False) as data:
+    with np.load(out/filename,allow_pickle=False) as data:
         lookup = {tuple(row):k for k,row in enumerate(data["keys"])}
         values,win,rev = (data[k] for k in ("values","transform","reverse"))
     rows = []
     for u,(name,group) in enumerate(zip(names,groups,strict=True)):
         indices = [lookup[i,k,u,u] for i,k in PAIRS]
-        which,col = np.unravel_index(values[indices,1:].argmax(),(6,486))
+        subset = values[indices,1:][:,columns]
+        which,pos = np.unravel_index(subset.argmax(),subset.shape)
+        col = columns[pos]
         idx = indices[which]
-        i,k,ch,h,l = IDS[487*which+col+1]
+        i,k,ch,h,l = ids[(1+width)*which+col+1]
         t = int(win[idx,col+1])
         if not rev[idx,col+1]:
             i,k,h,l = k,i,l,h
@@ -328,7 +339,7 @@ def witness_chart(groups,out,names=NAMES):
         for offset,img in zip((359,478,597),(blue,orange,blue*orange)):
             tile = Image.fromarray(np.uint8(np.rint(255*img)))
             canvas.paste(tile.resize((100,100),Image.Resampling.NEAREST),(offset,top))
-    canvas.save(out/"witnesses.png")
+    canvas.save(out/chart)
     return rows
 
 

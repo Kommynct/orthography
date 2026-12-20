@@ -220,9 +220,9 @@ def extracted(mask,frame,offset,expect):
                 topology=q.sr.sk.topology(mask),incidence=bool(ok and ends == terminals and not isolated))
 
 
-def trace(z,feature,expect):
+def trace(z,feature,expect,*,phases=j.AUDIT):
     rows = []
-    for offset,desc in zip(j.AUDIT,z["phases"],strict=True):
+    for offset,desc in zip(phases,z["phases"],strict=True):
         ink = desc["ink"]
         target = feature if isinstance(feature,str) else tuple(np.asarray(feature)+offset)
         for size,stages in zip(q.sr.SIZES,d.optical(desc),strict=True):
