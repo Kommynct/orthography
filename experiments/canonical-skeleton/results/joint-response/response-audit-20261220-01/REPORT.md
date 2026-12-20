@@ -1,0 +1,15 @@
+# D1 stopped before any transaction decision
+
+[Run 50600363919](https://github.com/Kommynct/orthography/actions/runs/50600363919) · [Protocol](../../../PLACEMENT_TRANSFER.md) · [Source](https://github.com/Kommynct/orthography/commit/71ec5498a259e9909e362fc6f85a4791077f482f) · [Request](https://github.com/Kommynct/orthography/commit/63fc3eee617fd91e251de93fea8ae15527792b88) · [Archive](https://github.com/Kommynct/orthography/commit/b335d2728ebc6bc94a8fe1625f97eb8f2bad93ef) · [Manifest](SHA256SUMS)
+
+**Failed, exit 19.** [All 171 tests passed](tests.log) in 24.150 s. The [diagnostic](error.log) stopped in the shared parity assertion. It requires absolute discrepancy at most 1e−6 and identical strict >.74 flags. A tiny discrepancy can breach the second condition. The message names neither the comparison that failed nor the residual. [Failure record](failure.json) · [Runtime and pins](provenance.txt).
+
+The request changed one file on the listed source. The single archive commit follows the request directly. One GitHub-hosted x64 Ubuntu 24.04 job, attempt 1, CPython 3.13.5. Preflight and locked installation succeeded. The 145 manifest paths plus the manifest account for all 146 additions. The separate D2 preflight checks file hashes against the pinned manifest. This report is outside the recorded measurement set.
+
+**Evidence boundary.** All twelve four-slot groups have state, paths, initial and restarted pixel files, guards, relationship records and charts. The [index](index.json) identifies rows. Execution wrote [initial scores](five.npz), [full scores and witnesses](full.npz) and [verification arrays](verified.npz). [The verifier](../../../subdivision_audit.py) writes those arrays *before* the two global comparisons. Next [the caller](../../../placement_transfer.py) checks archive and restart agreement per group. The same error covers all these paths. No center record, transaction file, checkpoint, witness overlay or final summary was emitted. The generated gallery's three result links are therefore unavailable. No inference about placement transfer, rollback on real cases or the 16 decisions. The failure also prevented final timing and memory accounting.
+
+[All groups and 33-position charts](GALLERY.md) · [Fills](controls.png) · [Generating axes](generated-axes.png) · [Raw](raw-controls.png) · [Minimized](minimized-controls.png)
+
+In the nominal charts the H's bridge is visible in the fill and extractions while its generating axes show two parallel strokes. The positive signed patch supplies the bridge. The terminal group changes a short hooked arm into a longer near-horizontal arm. The three observation types carry different evidence. This visual review cannot resolve a numerical disagreement.
+
+**Decision.** Freeze the archive. [D2](../../../SCORE_DISAGREEMENT.md) indexes and separates every available parity comparison and tests a limitation of the transfer criterion on synthetic rows. No new geometry, threshold changes or retry of D1. [Architecture review](../../../ARCHITECTURE_REVIEW.md#architecture-check-20-december-2026).
