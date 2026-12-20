@@ -48,7 +48,7 @@ def transform_matrices(grid):
         rows.append(np.array([[cs,-sn],[sn,cs]])@np.diag([-x if flip else x,y]))
     return np.stack(rows)
 
-def point_vectors(points,grid):
+def point_vectors(points,grid,*,dtype=np.float32):
     # Translation and uniform scale normalized after each transform.
     points=np.asarray(points,dtype=float)
     if len(points)<2:raise engine.InvalidGeometry("degenerate visible skeleton")
@@ -58,7 +58,7 @@ def point_vectors(points,grid):
     if (radius<=1e-8).any():raise engine.InvalidGeometry("zero visible radius")
     xy=xy/radius[:,None,None]*11.75+15.75
     floor=np.floor(xy).astype(np.intp);f=xy-floor
-    base=np.zeros((len(grid),S,S),np.float32)
+    base=np.zeros((len(grid),S,S),dtype=dtype)
     ids=np.arange(len(grid))[:,None]
     for dx in (0,1):
         for dy in (0,1):

@@ -2,6 +2,14 @@
 
 Decision record for the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md). Reviewed through [0f304c0](https://github.com/Kommynct/orthography/tree/0f304c04ea855bb9f0fa0b426a0ec0765f1fcd81). Findings describe these archives and implementations. Proposed replacements need prospective tests. No gate promotions.
 
+## Verified repair interface, 20 December 2026
+
+[D2 results](results/joint-response/response-audit-20261220-02/REPORT.md) support two corrections and motivate a third test. [D3](JOINT_REPAIR_CHECK.md) freezes the implementation and its validation. Keep the original D1 decision unchanged.
+
+- [Comparison](phase_robust_geometry.py) keeps float64 from field construction to the stored winner. The old packed and float32 routes remain historical or proposal tools. Verify every maximum in both directions with separately computed fields. A discrepancy blocks decisions. Preserve the failure index and both scores.
+- [Restoration](joint_response.py) checks a disjoint cover of all rows. A passing family must stay clear. A failing family's peak may not rise. Credit a strict decrease of the overall positive excess only with two agreeing calculations, full guards, retained support and no lost pass. Record complete feasibility, progress and a clean replacement separately. Require an independent opportunity before claiming replication. The old phase-specific predicates remain regression controls.
+- [Geometry](joint_repair.py) takes the joint conflict table and the current physical states. It computes a new cubic from an open path's tangents and full bend depth. Its input contains no catalog or answer geometry. Nonadjacent conflicts can change together. Recompute the complete exported group before any replacement. This tests access to one operation. Its eligible paths are a strict subset of the signed representation and it has no authority to define initial topology. The pilot has authored mathematical inputs. No new solver, translated design target or blind recovery claim.
+
 ## Architecture check, 20 December 2026
 
 **Keep joint physical editing and independent rejection. Construction remains unproved.** The strongest evidence tells us which steps can destroy a distinction. It does not yet establish a method for creating one from an empty joint state. [D1](results/joint-response/response-audit-20261220-01/REPORT.md) is a measurement failure. Its outcome cannot select an optimizer.

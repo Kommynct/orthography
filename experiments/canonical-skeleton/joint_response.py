@@ -83,7 +83,11 @@ def parity(x, y):
     x = finite(x, (len(x),))
     y = finite(y, x.shape)
     err = float(abs(x-y).max())
-    require(err <= EPS and np.array_equal(x > LIMIT, y > LIMIT), "score or flag mismatch")
+    flips = np.flatnonzero((x > LIMIT)!=(y > LIMIT))
+    if err>EPS or flips.size:
+        k = int(flips[0]) if flips.size else int(abs(x-y).argmax())
+        raise ValueError(f"score or flag mismatch at {k}, {x[k]:.17g} vs {y[k]:.17g}, "
+                         f"max error {err:.9g}, {flips.size} flips")
     return err
 
 
@@ -97,7 +101,38 @@ def change(x, y):
                 protected_gain=bool(gain > EPS and not new.size))
 
 
+def restoration(x, y, rx, ry, parts, *, base_ok, trial_ok, retained):
+    """Check complete disjoint row families. A clean family can only be preserved."""
+    require(all(isinstance(z,(bool,np.bool_)) for z in (base_ok,trial_ok,retained)),
+            "missing guard result")
+    require(bool(parts) and len(x)>0,"missing obligations")
+    rows = np.zeros(len(x),int)
+    for m in parts.values():
+        require(m.shape==rows.shape and m.dtype==bool and m.any(),"family coverage")
+        rows += m
+    require(np.all(rows==1),"missing or repeated row")
+    x,y,rx,ry = (finite(v,rows.shape) for v in (x,y,rx,ry))
+    error = [parity(x,rx),parity(y,ry)]
+    a,b = change(x,y),change(rx,ry)
+    evidence = {}
+    for key,ix in parts.items():
+        p,q = change(x[ix],y[ix]),change(rx[ix],ry[ix])
+        evidence[key] = dict(start=int((x[ix]>LIMIT).sum()),end=int((y[ix]>LIMIT).sum()),
+            new=len(p["new_failures"]),gain=p["gain"],reference_gain=q["gain"],
+            opportunity=bool(np.any(x[ix]>LIMIT)),
+            improved=p["protected_gain"] and q["protected_gain"])
+    preserved = not a["new_failures"] and all(
+        v["gain"]>=0 and v["reference_gain"]>=0 for v in evidence.values())
+    eligible = bool(trial_ok and retained)
+    feasible = eligible and not np.any(y>LIMIT)
+    progress = bool(base_ok and eligible and preserved and a["protected_gain"] and b["protected_gain"])
+    return dict(error=error,parts=evidence,gain=a["gain"],reference_gain=b["gain"],
+                new=a["new_failures"],repaired=a["resolved"],preserved=preserved,
+                feasible=bool(feasible),progress=progress,replace=bool(progress and feasible))
+
+
 def transaction(base, trial, predicted, moved, base_ok, trial_ok):
+    """Frozen Phase246 replication test. Use restoration for new verified repairs."""
     train, extra = [change(x, y) for x, y in zip(base, trial, strict=True)]
     estimate = change(base[0], predicted)["gain"]
     passes = (base_ok and trial_ok and train["protected_gain"] and extra["protected_gain"])

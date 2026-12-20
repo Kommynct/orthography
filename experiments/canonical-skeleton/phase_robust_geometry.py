@@ -43,17 +43,18 @@ def materialize(s,i,j,op):
     return z
 
 def directional_scores(points):
+    """Retain float64 through filtering, reduction, winner selection and phase storage."""
     unique=[];index={};lookup=[]
     for p in points:
         key=np.ascontiguousarray(p,dtype=np.float64).tobytes()
         if key not in index:
             index[key]=len(unique);unique.append(p)
         lookup.append(index[key])
-    refs=np.stack([a.old.point_vectors(p,[a.ID])[0] for p in unique])
+    refs=np.stack([a.old.point_vectors(p,[a.ID],dtype=np.float64)[0] for p in unique])
     n=len(unique)
-    scores=np.empty((n,n),np.float32);winner=np.empty((n,n),np.int32)
+    scores=np.empty((n,n),np.float64);winner=np.empty((n,n),np.int32)
     for j,p in enumerate(unique):
-        z=a.old.point_vectors(p,a.old.FINE)
+        z=a.old.point_vectors(p,a.old.FINE,dtype=np.float64)
         sim=refs@z.T
         scores[:,j]=sim.max(1)
         winner[:,j]=sim.argmax(1)
@@ -76,7 +77,7 @@ def phase_tables(options,phases=PHASES,*,score_fn=None,matched=(),within=False):
         keys=keys_for(options)+list(matched)
     count=len(phases)
     nominal={k:[] for k in keys};robust={k:[] for k in keys}
-    tensor=np.empty((len(keys),len(q.VISIBLE),count,count),np.float32)
+    tensor=np.empty((len(keys),len(q.VISIBLE),count,count),np.float64)
     unique_counts={}
     for name in a.CHANNELS:
         entries=[];points=[]
