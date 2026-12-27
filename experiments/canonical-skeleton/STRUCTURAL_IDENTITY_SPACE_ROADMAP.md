@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v38 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v39 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. [E9a](results/joint-response/response-audit-20261227-35/REPORT.md) lowered the best measured joint peak on three starts. All retained the same collision and lost support during minimization. No four-member start qualifies. Test whether acting on individual conflicts earlier can create alternatives that coexist and retain their paths. Finish promising measured groups within the existing budget.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. [E10](results/joint-response/response-audit-20261227-36/REPORT.md) found seven groups clear on the development screen. On each start they relied on one common opened path. A passed the score audit and B kept its physical relationships. No submission did both. No four-member start qualifies. Test whether alternative distributions of curvature retain support after fitting and clear competing alignments.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Count independent alternatives.** [E10](results/joint-response/response-audit-20261227-36/REPORT.md) resolved every possible development pass within the finite choices. The earlier and revised purchase orders led to the same submissions. There was no passing pair among the third-wave paths. Stronger turns lost local probes and the rest collided. Later open curves made all seven passes possible. In A and C every development pass requires the exact path that failed support. In B the other group changes the rival and remains unaudited. Change the early motion. Preserve the later choices, compare on common measurements, trace the first losses and measure how many distinct alternatives address each shared risk. No retrospective substitution.
 
 **Change the early proposals.** [E9a](results/joint-response/response-audit-20261227-35/REPORT.md) opened new paths on six returns. Five survived local screening. None yielded a fully measured pass. On B the bounds exclude a joint pass in this finite table. A and C left supported nominal passes unfinished. Each had enough work to finish one earlier in the search. A failed its original axis sampling even though every visible comparison cleared. One fitted primitive accounted for each new junction in B. Preserve separate sampling and path tests. Compare access to joint changes of turn using identical observations. Account for the opportunity cost of any change in measurement order. Continue only on fresh starts.
 

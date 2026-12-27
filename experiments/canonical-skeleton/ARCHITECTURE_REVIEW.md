@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E9a](results/joint-response/response-audit-20261227-35/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E10](results/joint-response/response-audit-20261227-36/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Count shared failure points across the surviving combinations, 27 December 2026
+
+[E10](results/joint-response/response-audit-20261227-36/REPORT.md) used pair-specific loads, then reduced them to a scalar amount of turn per path. Five stronger changes missed a probe after minimization at the first placement. Even the best pair among the intact new choices reached .969564 at nominal. Reordering later purchases changed three immediate decisions on B and no submission. With later geometry held fixed, withholding every third-wave tag left all seven development passes. Withholding the newly opened arcs left none.
+
+Each start had multiple clear groups and exactly one open arc shared by all of them. A and C could only choose a group containing the same path that failed at full coverage. B retained its path even where the projected loop aligned too well. The other B group had a different rival for the same arc. Its full outcome is unknown. The worst development pair was also the worst on both grids in every start. In [earlier exposed cases](results/joint-response/response-audit-20261227-36/REPORT.md#what-was-predictable-before-a-submission) this ordering was informative, while the cutoff missed six of eighteen failing pairs. Nominal support margins overlapped heavily for future successes and failures. Prioritize measurements without using a margin or a single pair as a certificate.
+
+Keep the physical and numerical vetoes independent. The fitted mask itself can introduce a junction. Reallocate curvature using the geometry of individual spans and measured competition. Test compatibility with the simplification process without changing it, imposing a primitive count, privileging an orientation or copying earlier winners. Count the distinct surviving choices at each member, necessary common failures and genuinely unresolved alternatives.
 
 ## Preserve rival information during construction, 27 December 2026
 
