@@ -42,6 +42,28 @@ class Preflight(TestCase):
             self.assertRaises(AssertionError,verify.check_submission,"C",changed,scores)
         self.assertRaises(AssertionError,verify.check_submission,"H",data,scores)
 
+    def test_wire_array_and_reconstructed_product_tuple(self):
+        from itertools import product
+        import json
+        choices = [range(i,20,4) for i in range(4)]
+        for tags in product(*choices):
+            stored = json.loads(verify.encode(tags))
+            self.assertNotEqual(stored,tags)  # Reproduce the old defect.
+            verify.check_tags("A",stored,tags)
+            verify.check_tags("P",stored,stored)
+            other = ((tags[0]+4)%20,*tags[1:])
+            self.assertRaises(AssertionError,verify.check_tags,"C",stored,other)
+        verify.check_tags("H",None,None)
+
+    def test_tag_comparison_rejects_type_confusion_and_permutations(self):
+        tags = [0,1,2,3]
+        for bad in ([1,0,2,3],[0,True,2,3],[0.,1,2,3],[0,1,2,3,4],[0,1,2],
+                    [0,1,-2,3],[20,1,2,3],"0123",None):
+            self.assertRaises(AssertionError,verify.check_tags,"B",tags,bad)
+            self.assertRaises(AssertionError,verify.check_tags,"A",bad,bad)
+        self.assertRaises(AssertionError,verify.check_tags,"H",tags,tags)
+        self.assertRaises(AssertionError,verify.check_tags,"B",tuple(tags),tags)
+
     def test_drift_stops_before_transfer(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

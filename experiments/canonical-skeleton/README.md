@@ -17,6 +17,7 @@ Select the protocol from the checkpoint. This directory mixes reusable code with
 | Count compatible alternatives and dependencies | [Whole-table reconstruction](verify_routing.py), [incidence and losses](stability_evidence.py), [minimum program removals](dependence_cuts.py), [exposed panel controls](PLACEMENT_COVERAGE.md) |
 | Spend certified savings and preserve the original decision | [Protocol](LIVE_PURCHASES.md), [allocation](live_purchases.py), [independent check](verify_live_purchases.py), [full symbolic controls](test_live_purchases.py) |
 | Check whether a comparison can be omitted | [Scope and decision](SHARED_PURCHASES.md), [purchase rule](shared_purchases.py), [exposed receipts](purchase_study.py), [dense check](verify_shared_purchases.py) |
+| Recover complete measurements after a reporting failure | [Bound source](recovery-source.json), [verification only](sealed_recovery.py), [tamper tests](test_sealed_recovery.py) |
 | Check a hosted job | [Preflight and roster](../../ci/audit_guard.py), [execution and recovery](../../docs/COMPUTE.md), [frozen test IDs](../../ci/response-audit-tests.txt) |
 | Separate search from evaluation | [Filtered worker](collective_worker.py), [starts and replay](collective_starts.py), [preflight controls](test_submission_preflight.py), [transaction](collective_transaction.py), [decision verification](verify_collective_transaction.py) |
 | Check an emergent topology | [Axis separation](adaptive_axes.py), [physical support](adaptive_support.py), [sampling](sampling_check.py), [restart](verify_collective_audit.py) |

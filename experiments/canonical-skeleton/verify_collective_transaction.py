@@ -47,7 +47,7 @@ def sealed_requests(root):
     return spec["requests"]
 
 
-def initial(root):
+def initial(root,*,measured_at=None):
     requests = sealed_requests(root)
     index = read(root/"index.json")
     assert index["arms"]==ARMS
@@ -58,8 +58,13 @@ def initial(root):
     assert np.array_equal(index["phases"],t.PHASES) and np.array_equal(index["transforms"],d.GRID)
     assert len(set(t.PHASES))==33 and len(d.GRID)==1200
     request = read(Path(__file__).parent/"response-audit-request.json")
-    assert index["source"]==request["source_commit"] and index["request"]==os.environ["GITHUB_SHA"]
-    assert index["run"]==os.environ["GITHUB_RUN_ID"]
+    if measured_at is None:
+        assert request["mode"]=="collective-four"
+        measured_at = dict(source=request["source_commit"],request=os.environ["GITHUB_SHA"],
+                           run=os.environ["GITHUB_RUN_ID"])
+    else:
+        assert request["mode"]=="sealed-recovery"
+    assert measured_at=={k:index[k] for k in ("source","request","run")}
     panel(read(root/"transfer.json"))
     return requests,rows
 
@@ -720,6 +725,7 @@ def check_submission(arm,reply,scores):
     assert len(tags)==4 and tags==reply["result"]["final"]
     assert all(0<=k<20 and k%4==i and log["items"][k]["phases"]==2
                for i,k in enumerate(tags))
+    check_tags(arm,tags,tuple(reply["result"]["final"]))
     values = scores(tags,True)
     assert values.shape==(150,) and np.array_equal(values,reply["result"]["measured"])
     assert [log["items"][k]["export"]["state"] for k in tags]==reply["final"]
@@ -748,8 +754,21 @@ def preflight(root):
     print("Preflight commitment",sha256((root/"preflight.json").read_bytes()).hexdigest(),flush=True)
 
 
-def summarize(root):
-    requests,rows = initial(root)
+def check_tags(arm,stored,reconstructed):
+    """A JSON array and an in-memory product tuple preserve the same order."""
+    assert arm in ARMS
+    if arm=="H":
+        assert stored is None and reconstructed is None
+        return
+    assert type(stored) is list and type(reconstructed) in (list,tuple)
+    for tags in (stored,reconstructed):
+        assert len(tags)==4 and all(type(k) is int and 0<=k<20 and k%4==i
+                                    for i,k in enumerate(tags))
+    assert stored==list(reconstructed)
+
+
+def summarize(root,*,measured_at=None):
+    requests,rows = initial(root,measured_at=measured_at)
     decisions = read(root/"transactions.json")
     measurements,history,groups = {},{},{}
     changes,arrays = {},{}
@@ -794,7 +813,7 @@ def summarize(root):
         assert record["digest"]==read(root/arm/"search"/"receipt.json")["first"]["response_sha256"]
         assert record["pinned"]==len(search["pinned"])
         assert [record["projections"],record["units"]]==[search["renders"],search["units"]]
-        assert record["tags"]==(None if arm=="H" else search["trace"]["choice"]["tags"])
+        check_tags(arm,record["tags"],None if arm=="H" else search["trace"]["choice"]["tags"])
     equivariant = history["A"]==history["P"] and all(checks.values())
     for i,j in (("A","P"),("A","H"),("A","C"),("C","B"),("A","B")):
         fixed = [k for k in range(4) if history[i][-1][k]==history[j][-1][k]]

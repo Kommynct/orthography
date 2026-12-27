@@ -20,7 +20,7 @@ BOOTSTRAP = "75a7570c6a2f9cec9911a9e95701c61c7a708d83"
 COLLECTIVE = ("collective_starts","collective_transaction","verify_collective_transaction",
               "verify_turn_pixels","stability_evidence")
 PLANS = {"collective-four":COLLECTIVE,"placement-coverage":("placement_coverage",),
-         "shared-purchases":("purchase_study",)}
+         "shared-purchases":("purchase_study",),"sealed-recovery":("sealed_recovery",)}
 STAGES = tuple(dict.fromkeys(s for plan in PLANS.values() for s in plan))
 
 
