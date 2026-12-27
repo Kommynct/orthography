@@ -61,7 +61,8 @@ class Journal:
             tree,ax = support.facts(z,False)
             z["support"] = tree,ax
             z["local"] = dict(axis=g.serial(),bad=bad,unresolved=ax["uncertified"],
-                              key=ax["key"],missing=[],margins=[],losses=[])
+                              key=ax["key"],missing=[],margins=[],losses=[],
+                              cavities=ax["holes"],optical=[])
         result = z["local"]
         tree,ax = z["support"]
         for h in range(len(result["margins"]),len(z["phases"])):
@@ -71,6 +72,13 @@ class Journal:
             result["missing"].extend([[h,int(j),int(c)] for j,c in np.argwhere(~kept[0])])
             margin = 1.
             for j,row in enumerate(rows):
+                # Copy the existing observations only. They have no independent
+                # weight in the decision and cost no additional projection.
+                result["optical"].append(dict(phase=h,size=row["size"],topology=row["values"],
+                    spaces=[row["probes"][f"space{i}"]["values"] for i in range(len(ax["holes"]))],
+                    junctions=[z["junction_pixels"] for z in row["extraction"]],
+                    incidence=[z["incidence"] for z in row["extraction"]],
+                    linked=[z["link"]["linked"] for z in row["extraction"]]))
                 if row["losses"]:
                     result["losses"].append([h,j,row["losses"]])
                 frame = a.vc.inverse_frame(desc["ink"],q.sr.SIZES[j])

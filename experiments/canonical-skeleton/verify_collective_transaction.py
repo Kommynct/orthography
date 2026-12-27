@@ -12,6 +12,7 @@ import numpy as np
 from feasibility_observations import d,q,t
 from response_audit import read,save
 from verify_joint_feasibility import saved
+from verify_worker_inputs import sources
 from verify_transform_transfer import panel
 
 ARMS = ["A","B","C","P","H"]
@@ -446,6 +447,7 @@ def inspect_trace(arm,folder,request):
     assert reply["denied"]==["checkout","directory","process","socket"]
     assert all("results/" not in s and (s.endswith((".py",".pyc")) or
             s=="experiments/canonical-skeleton/config.json") for s in reply["imports"])
+    pinned = sources(reply["imports"])
     assert encode(reply["empty"])==t.f.wire([q.serial(s) for s in q.joint_empty()]).encode()
     a = reply["activation"]
     theta = np.array(a["coefficients"])
@@ -482,8 +484,11 @@ def inspect_trace(arm,folder,request):
         assert np.all(estimate[baseline<=.74]<=.74+1e-8)
         trace = dict(rank=r["rank"],flat=r["flat"],nonadditive=np.max(abs(np.array(r["diagonal_mixed"]))))
     else:
+        from verify_routing import verify_optical
+        for item in items:
+            verify_optical(item)
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True)
-    return reply,dict(renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
+    return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
 
 

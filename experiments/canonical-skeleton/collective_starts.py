@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 
 from collective_worker import run
+from verify_worker_inputs import sources
 from feasibility_observations import a, q, t
 from response_audit import check, read, save
 
@@ -90,7 +91,8 @@ def show(folder,archive,pixels):
         image.save(folder/"choices.png")
         text.extend(["","Choices 0–624 follow four base-five digits in slot order. "
                      "Digit zero retains activation. Digits 1–3 use earlier changes. "
-                     "Digit 4 reallocates an existing path on the two-position pivot "
+                     "Digit 4 shares a wall inside an opening or reallocates an open path "
+                     "on the two-position pivot "
                      f"(choice {outcomes.index(selected[3])}). "
                      "A plus marks a complete two-position choice. A star marks the submission. "
                      "Unmarked groups include incomplete comparisons, never implied passes. "
@@ -112,6 +114,7 @@ def collect(root,name):
     folder = root/name/"search"
     folder.mkdir(parents=True)
     reply,images,cost = run(task)
+    sources(reply["imports"])
     save(folder/"response.json",reply)
     np.savez_compressed(folder/"pixels.npz",**images)
     show(folder,reply,images)

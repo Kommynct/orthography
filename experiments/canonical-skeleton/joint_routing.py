@@ -9,7 +9,7 @@ from math import fsum
 import numpy as np
 
 from joint_competition import initialize, objective, preference, transition
-from path_allocation import allocate
+from shared_wall import redistribute as allocate
 
 
 def domain(n):

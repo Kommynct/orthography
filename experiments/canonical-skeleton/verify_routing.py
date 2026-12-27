@@ -13,9 +13,74 @@ def edges(tags):
     return {tuple(sorted(p)) for p in combinations(tags,2)}
 
 
+def verify_wall(before,after,r):
+    from verify_collective_transaction import graph_counts
+    a,b,c = graph_counts(before)
+    assert c==1 and a==b and a in (0,1) and graph_counts(after)==(0,2,2)
+    v = list(r["vertices"])
+    n = len(v)
+    old = {frozenset(edge) for edge in before["edges"]}
+    loop = {frozenset((v[h-1],v[h])) for h in range(n)}
+    assert len(set(v))==n>=4 and loop<=old
+    assert (old==loop)==(a==0)==(r["donor"]==0)
+    options = r["options"]
+    keys = [(w["i"],w["j"]) for w in options]
+    assert len(keys)==n*(n-3)
+    assert set(keys)=={(i,(i+h)%n) for i in range(n) for h in range(2,n-1)}
+    for option in options:
+        frame = np.array([option["along"],option["normal"]])
+        assert np.max(abs(frame@frame.T-np.eye(2)))<1.e-12
+        assert min(option["lengths"])>0 and min(option["clearance"])>=0
+    assert max(options,key=lambda w:(w["merit"],w["i"],w["j"])) is options[0]
+    assert abs(r["retained"]-sum(options[0]["lengths"]))<=1.e-12
+    assert 0<r["factor"]<=1.045 and .858<=r["width"]<=.91
+    assert r["height"]>min(r["room"])>1.+r["width"]
+    assert 0<r["predicted_mass"]<=72. and r["predicted_peripheral"]>=0.
+    m = len(after["nodes"])
+    i,j = r["contacts"]
+    assert i==0 and 3<=j<=m-3
+    assert list(map(tuple,after["edges"]))==[(k,(k+1)%m) for k in range(m)]+[(i,j)]
+    # Independently reconstruct cubic sweep cost and axis peripheral moment.
+    from joint_axis_restoration import Graph,axis_quality,arc_data
+    graph = Graph(np.array(after["nodes"]),tuple(map(tuple,after["edges"])),np.array(after["handles"]))
+    assert abs(axis_quality(graph)["ideal_area"]-r["predicted_mass"])<=1.e-10
+    p,w = arc_data(graph)
+    xy = p-np.average(p,axis=0,weights=w)
+    cost = np.maximum(np.hypot(xy[:,0]/9.,xy[:,1]/9.2)-.55,0.)**2
+    assert abs(np.dot(w,cost)/w.sum()-r["predicted_peripheral"])<=1.e-12
+
+
+def verify_optical(item):
+    from support_kernel import STAGES
+    local = item["local"]
+    holes = local["cavities"]
+    expected = list(product(range(item["phases"]),(14,18,24)))
+    assert [(z["phase"],z["size"]) for z in local["optical"]]==expected
+    lost = {(h,j,s,v) for h,j,reasons in local["losses"] for s,v in reasons}
+    for i,z in enumerate(local["optical"]):
+        assert len(z["spaces"])==len(holes) and len(z["topology"])==len(STAGES)
+        for k,values in enumerate(z["spaces"]):
+            for stage,filled in zip(STAGES,values,strict=True):
+                assert filled==((i//3,i%3,stage,f"space{k}") in lost)
+        for k,stage in enumerate(STAGES[-2:]):
+            assert z["linked"][k]!=((i//3,i%3,stage,"link") in lost)
+            if not z["incidence"][k]:
+                assert (i//3,i%3,stage,"incidence") in lost
+
+
+def partition(keys,tags):
+    withheld = [k for k in keys if not tags.intersection(k)]
+    applied = [k for k in keys if tags.intersection(k)]
+    assert len(withheld)+len(applied)==len(keys)
+    return withheld,applied
+
+
 def intervention(before,after,record):
     from verify_collective_transaction import graph_counts
     a,b,c = graph_counts(before)
+    if c:
+        assert record["action"]=="share wall"
+        return verify_wall(before,after,record)
     assert graph_counts(after)==(max(0,a-1),b+1+int(a==0),c+1)
     assert record["action"]=="path allocation" and .64<=record["factor"]<=1.10
     assert .858<=record["width"]<=.941 and record["gap"]>0
@@ -229,7 +294,17 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     fixed = [k for k,p in enumerate(PAIRS) if all(chosen[i]==pivot[i] for i in p)]
     for k in fixed:
         assert np.array_equal(prior.reshape(6,25)[k],after.reshape(6,25)[k])
-    return dict(waves=trace,work=dict(initial=initial,before=before,matched=450,
+    shared = {16+i for i,e in enumerate(last["edits"]) if e["action"]=="share wall"}
+    off,on = partition(matched,shared)
+    excluded,included = partition(groups,shared)
+    assert len(off)==2**(4-len(shared)) and pivot in off
+    assert len(excluded)==4**len(shared)*5**(4-len(shared))
+    # The treatment-free comparison preserves every other edit and uses
+    # identical immutable measurements. No imputation for missing edges.
+    wall = dict(tags=sorted(shared),withheld=describe(off),applied=describe(on),
+                without=describe(excluded),with_wall=describe(included),
+                matched_pairs=pair_access(off),pairs=pair_access(excluded))
+    return dict(wall=wall,waves=trace,work=dict(initial=initial,before=before,matched=450,
            extra=cost()-before-450,units=cost(),edges=len(seen),crossed=len(done)),
            pivot=detail(control[0]),choice=detail(bound[chosen]),matched_rows=matched_rows,
            matched=describe(matched),prior=describe(original),added=describe(new),
