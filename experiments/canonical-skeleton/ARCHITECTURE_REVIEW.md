@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D16](results/joint-response/response-audit-20261227-12/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D17](results/joint-response/response-audit-20261227-13/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Keep the evidence of repair separate from discovery, 27 December 2026
+
+[D17](results/joint-response/response-audit-20261227-13/REPORT.md) clears 13,079 failures and keeps every pass and landmark. Even the three rays had nine unexpected failures at the start. The final margin against the linked returns is .001914. A favorable single instance leaves the need for simultaneous changes unresolved.
+
+Use the existing generator with both commands on a disjoint problem. Check whether the whole-chord opening causes a conflict with the undivided path and division causes a conflict with the unopened chord. A pass lost at each intermediate but restored jointly distinguishes actual coupling from a blocked order due to equal maxima. Keep full evidence even if the final margin vanishes.
 
 ## Move the source of the remaining match, 27 December 2026
 

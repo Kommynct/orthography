@@ -1,16 +1,17 @@
 {
   "revision": 3,
-  "experiment": "D17",
+  "experiment": "D18",
   "operations": [
-    "open"
+    "open",
+    "divide"
   ],
-  "mode": "hull-opening",
-  "id": "response-audit-20261227-13",
-  "source_parent": "fe4e4489ba0651c29f85afaba920cebbf3978f2c",
+  "mode": "generated-coupling",
+  "id": "response-audit-20261227-14",
+  "source_parent": "87c848161ec5d5f8357a54ce74ce915422242b92",
   "inherit": "GENERATED_OPPORTUNITIES.md common design, decisions and budgets. Protocol changes here are prospective. One fresh draw only. No proposer or retry.",
-  "question": "Can opening a whole chord along a rounded convex hull clear both a projecting return and a linked pair without recreating the compressed-oval conflict?",
-  "hypothesis": "D16 preserved every relationship but an anisotropic image of the independent cycle followed both outer arcs at 14 px. Couple the closed path to the directions of the joint problem. Predict initial conflicts with the two axial connectors and protection of passes against the rays. The new outline may instead match the rays, lose a pole or still align with the linked pair.",
-  "delta": "Keep the D16 curvature constraint on all quarter spans. Replace the plain oval with the outer parallel boundary of the convex hull of the scaled ray tips. Sample no extra inputs. Offset radius equals breadth/√2. Scale the tip positions by (√(reach × breadth) − radius)/reach. Use quantized tangent cubic arcs between consecutive side normals, split at axial extrema. Retain the middle of horizontal faces. Taper the width by x. The extreme horizontal poles and radii determine the chord, and both poles remain fixed. Verify each restored turning arc against its incident radii and tangents to the one-grid rounding bound. Exact incidence and a straight subarc are affine invariants independent of this bound. Keep all nonterminal sites and both extreme-height sites including the face midpoint. No per-slot guard.",
-  "criteria": "D15 two-state protocol with the full chord opening, both ends supported. Require vacancy at the midpoint and occupancy at both new extrema at both envelope bounds, fine, export and every stage. Require area increase, actual switched topology, exact reversal and all other vetoes. Report the predictions separately from the qualifying requirement of failures and passes at risk. 78,420 rows and 156,840 directional maxima and chosen scores, 528 placements and 1,584 masks of each kind in two passes.",
-  "after": "Only a verified repair advances to disjoint coupling. On rejection locate the independent exclusions. No redraw, seed reuse, claim of causal attribution between draws or construction inference."
+  "question": "Do the two operations break passing comparisons individually but repair the whole group together?",
+  "hypothesis": "D17 establishes one complete repair. D4 and D5 lacked a feasible coupled endpoint. The tapered chord in 00 may match a projecting return, and should leave some passes against the broad off-center cycle. Predict that 10 matches that cycle against the rounded hull and 01 matches the chord against the linked returns. In 11 the hull and linked returns may still coincide at small sizes. Pole loss, a fixed collision, a single or sequential repair, or a blocked first step due only to the peak rule cannot demonstrate the proposed interaction.",
+  "delta": "Use the unchanged revision 3 equations from the D17 source. Inherit the D16 shoulder condition and D17 hull construction from results/joint-response/response-audit-20261227-12/draw.json and response-audit-20261227-13/draw.json respectively, without using their samples. One fresh four-member endpoint. Invert both commands to define 00. Keep 10, 01 and 11 in this order, including every rejection. Compare direct 11 against both reloaded orders.",
+  "criteria": "Apply JOINT_FEASIBILITY.md factorial rules with the common intervention and stricter edge protection. Require eligibility, full support, confirmed changes, incident failures and passes at risk at the source of each qualifying move and all destination checks. For coupling all four states must be eligible and supported, only 11 feasible, 00 to 11 a complete repair and neither order may achieve progress then complete repair. Each first edit must break at least one passing shared-pair row restored at 11. Report overlap, all 16 patterns, the off-pair 4e-12 interaction bound, gains, family excesses, turnover and all five isolated transactions with restart. 156,840 rows and 313,680 directional maxima and chosen scores. Two passes total 1,056 placements, 3,168 masks of each kind, 3,184 point requests per scorer. Common time and storage limits.",
+  "after": "Only verified coupling closes this question for the two declared edits. Then test mixed signed access and local flatness together. Otherwise isolate the first independent exclusion before changing the mechanism. No replacement draw, expansion, discovery claim or transfer of problem conventions to construction."
 }

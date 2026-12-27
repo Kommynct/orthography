@@ -118,6 +118,18 @@ class OpportunityTests(unittest.TestCase):
             self.assertEqual(chord.tolist(),
                              loop.nodes[[loop.nodes[:,0].argmin(),loop.nodes[:,0].argmax()]].tolist())
 
+    def test_supported_replacement_includes_rare_ray_failures(self):
+        out = ROOT/"response-audit-20261227-13"
+        for name in verify.audit.NAMES:
+            self.assertEqual(verify.inspect(read(out/(name+"-guards.json"))),(True,True))
+        for x,y in verify.audit.tables(out):
+            self.assertEqual((x.reshape(6,-1)>.74).sum(1).tolist(),[6535,6535,9,0,0,0])
+            self.assertFalse((y>.74).any())
+            self.assertLessEqual(abs(y.max()-y[639]),1e-12)
+        verify.directional(out,True)
+        self.assertTrue(read(out/"summary.json")["decision"]["replace"])
+        self.assertEqual((out/"state.json").read_bytes(),verify.prior.saved(read(out/"end.json")))
+
     def test_contacts_fail_closed(self):
         def line(x,y):
             return [tuple(map(Fraction,p)) for p in obs.q.c.line(x,y)]
