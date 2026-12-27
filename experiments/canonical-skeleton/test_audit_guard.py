@@ -48,6 +48,7 @@ class Guard(TestCase):
         request = dict(id="example",schema=1,source_commit="a"*40,protected="never_read",
                        mode="placement-coverage")
         self.assertEqual(guard.schedule(request,folder),("placement_coverage",))
+        self.assertEqual(guard.schedule(dict(request,mode="shared-purchases"),folder),("purchase_study",))
         self.assertEqual(guard.schedule(dict(request,mode="collective-four"),folder),guard.COLLECTIVE)
         for change in [dict(id="wrong"),dict(mode="other"),dict(protected="read"),dict(extra=True)]:
             self.assertRaises(ValueError,guard.schedule,dict(request,**change),folder)

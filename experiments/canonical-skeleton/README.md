@@ -14,6 +14,7 @@ Select the protocol from the checkpoint. This directory mixes reusable code with
 | Fit the signed area and verify the delivered graph | [Area control](filled_area.py), [independent radial integration](verify_filled_area.py), [pre-draw controls](test_filled_area.py) |
 | Compare full precision transform batches | [Primary](visible_skeleton.py), [independent fields](witness_attribution.py), [unbatched byte controls and timings](test_plane_batches.py) |
 | Count compatible alternatives and dependencies | [Whole-table reconstruction](verify_routing.py), [incidence and losses](stability_evidence.py), [minimum program removals](dependence_cuts.py), [exposed panel controls](PLACEMENT_COVERAGE.md) |
+| Check whether a comparison can be omitted | [Scope and decision](SHARED_PURCHASES.md), [purchase rule](shared_purchases.py), [exposed receipts](purchase_study.py), [dense check](verify_shared_purchases.py) |
 | Check a hosted job | [Preflight and roster](../../ci/audit_guard.py), [execution and recovery](../../docs/COMPUTE.md), [frozen test IDs](../../ci/response-audit-tests.txt) |
 | Separate search from evaluation | [Filtered worker](collective_worker.py), [starts and replay](collective_starts.py), [transaction](collective_transaction.py), [decision verification](verify_collective_transaction.py) |
 | Check an emergent topology | [Axis separation](adaptive_axes.py), [physical support](adaptive_support.py), [sampling](sampling_check.py), [restart](verify_collective_audit.py) |
