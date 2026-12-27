@@ -77,8 +77,12 @@ def chart(a,b):
         # to offsets. Numerical grid finer than the overlay precision.
         def store(x):
             return np.ldexp(3*np.rint(np.ldexp(x,32)/3),-32)
-        arc,left,right = map(store,(arc,left,right))
-        arc[[m,2*m]] = [a[:2],b[:2]]
+        # Quantize each free knot once. Both incident spans must refer to
+        # the exact input pole even when it lies off the numerical grid.
+        knots = store(arc[:-1])
+        knots[[0,m]] = [b[:2],a[:2]]
+        arc = np.vstack((knots,knots[0]))
+        left,right = store(left),store(right)
         for coord in range(2):
             if tangent[0,coord]==0:
                 left[[0,m],coord] = [b[coord],a[coord]]

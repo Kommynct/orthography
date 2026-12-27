@@ -1,6 +1,10 @@
 # Architecture review
 
-Decisions through [D19](results/joint-response/response-audit-20261227-15/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R1](results/joint-response/response-audit-20261227-16/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Preserve a single knot at closure, 27 December 2026
+
+[R1](results/joint-response/response-audit-20261227-16/REPORT.md) stopped before the draw. A rounded first control and an exact last control can disagree even when labeled as one pole. Preserve one shared position and derive both spans from it. Keep the exact round-trip guard.
 
 ## Move from supplied answers to withheld recovery, 27 December 2026
 

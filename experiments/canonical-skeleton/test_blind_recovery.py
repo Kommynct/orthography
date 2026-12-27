@@ -1,5 +1,6 @@
 import ast
 import json
+from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -86,7 +87,18 @@ propose = numerical
 """
         maps = [0,51,1163]
         result,_ = invoke(source+stub,a.MATRICES[maps].tolist())
-        trial = run.assemble(result["geometry"],q.joint_empty()[0])
+        geometry = result["geometry"]
+        # 11 is not an integer multiple of 3 / 2**32. Check the complete
+        # cyclic incidence before conversion and reject the former drift.
+        for (i,j),curve in zip(geometry["edges"],geometry["controls"],strict=True):
+            self.assertEqual(curve[0],geometry["nodes"][i][:2])
+            self.assertEqual(curve[-1],geometry["nodes"][j][:2])
+        self.assertEqual(geometry["controls"][0][0],[18.,11.])
+        broken = json.loads(json.dumps(geometry))
+        broken["controls"][0][0][1] = 3*round(11*2**32/3)/2**32
+        with self.assertRaisesRegex(ValueError,"changed handles"):
+            run.assemble(broken,q.joint_empty()[0])
+        trial = run.assemble(geometry,q.joint_empty()[0])
         self.assertEqual(run.obs.facts(trial)["uncertified"],[])
         fields = a.old.point_vectors(a.axis_points(trial.graph),[a.old.FINE[h] for h in maps],dtype=float)
         np.testing.assert_allclose(fields,result["fields"],rtol=0,atol=1e-12)

@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v22 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v23 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 3 remains open.** [D19](results/joint-response/response-audit-20261227-15/REPORT.md) establishes both local flatness and mixed repair. The bounded controls now support a first blind recovery test. Reopen the earlier gates on any new unsupported domain.
+Work on the first unmet exit condition. **Stage 3 remains open.** [R1](results/joint-response/response-audit-20261227-16/REPORT.md) stopped in coordinate and input tests before any challenge. Preserve exact cyclic closure.
 
 ## 1. Success and claim boundaries
 
@@ -69,7 +69,7 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
 
-[R1](BLIND_RECOVERY.md) tests recovery of a fresh eligible failure with a hidden answer. Use the [frozen specification](opportunity_spec.json). One disjoint problem and two equal-budget methods. Retire it after evaluation.
+[R1a](BLIND_RECOVERY.md) implements the [prospective correction](opportunity_spec.json) with no change to the scientific question. Independently verify the reference before testing both policies.
 
 **Coupling established for two declared edits.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) confirms all four corners eligible and supported, both interventions, only 11 feasible, direct repair qualified, neither order viable and specific shared rows broken by each single edit and restored jointly. Each second step would work. Future tests still require actual pass conflicts, both orders and [all five transactions](JOINT_FEASIBILITY.md). Allow set-relative changes to currently clear members.
 

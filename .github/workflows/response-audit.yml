@@ -38,15 +38,15 @@ jobs:
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
           assert r['schema']==1 and r['mode']=='blind-recovery' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261227-16'
+          assert r['id']=='response-audit-20261227-17'
           assert pathlib.Path(rel).read_text()==json.dumps(r,indent=2)+'\n'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
           assert git('diff-tree','--no-commit-id','--name-only','-r','HEAD')==rel
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
-          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent 3ec010add5914045afbec41d3a930bbccfc9f06f'
+          assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent 034322e8d54b4cb7573de7f5a4f3867e6c0ca0da'
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "2aa3fa530b5cd99a62bcdecbf9f16a2e7ac99b8e"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "b0045bd15112a3a88c65f897ccf8f98892f24701"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then
@@ -69,13 +69,13 @@ jobs:
           "$RUNNER_TEMP/physical-env/bin/python" -m pip check
           "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,shapely,PIL; assert (numpy.__version__,scipy.__version__,shapely.__version__,PIL.__version__)==("2.3.5","1.17.0","2.1.2","12.3.0")'
           "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
-      - name: Verify a concealed repair then compare two isolated proposals against all rivals
+      - name: Check exact shared poles before the isolated recovery comparison
         id: diagnosis
         run: |
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261227-16"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261227-17"
           mkdir "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
@@ -129,7 +129,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
           git diff --cached --quiet -- . ":(exclude)$out/**"
-          git commit -m 'Archive response-audit-20261227-16 measurements or failure'
+          git commit -m 'Archive response-audit-20261227-17 measurements or failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           exit "$rc"
       - name: Record setup failure
@@ -139,7 +139,7 @@ jobs:
           test "${{ runner.environment }}" = github-hosted
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261227-16"
+          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261227-17"
           mkdir "$out"
           printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
           (cd "$out" && sha256sum failure.json > SHA256SUMS)
@@ -147,5 +147,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
           git diff --cached --quiet -- . ":(exclude)$out/**"
-          git commit -m 'Archive response-audit-20261227-16 setup failure'
+          git commit -m 'Archive response-audit-20261227-17 setup failure'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
