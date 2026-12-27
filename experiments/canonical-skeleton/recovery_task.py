@@ -69,6 +69,7 @@ def read_block(out):
     assert request["id"]==spec["id"]==out.name and spec["revision"]==3
     assert spec["operations"]==["open","divide"] and spec["arms"]==["00","10","01","11"]
     assert request["mode"]==spec["mode"]=="blind-block" and request["protected"]=="never_read"
+    assert spec["experiment"]=="R4" and spec["radius_step"]==2.**-28
     return spec
 
 
@@ -81,7 +82,8 @@ def block_plan(out):
 def block_seal(out):
     return {p:sha256((out/p).read_bytes()).hexdigest() for p in (
         "draw.json","reference/00.json","reference/10.json","reference/01.json",
-        "reference/11.json","reference/verification.json")}
+        "reference/11.json","reference/verification.json",
+        "response/probes.json","response/pixels.npz","response/verification.json")}
 
 
 def block_ready(out):

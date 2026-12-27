@@ -13,10 +13,16 @@ from recovery_input import read_start
 from recovery_task import ROOT, block_plan, block_ready, block_seal
 from response_audit import read, save
 import verify_opportunity as v
+import verify_signed_block as layers
 
 
 def hidden_observer(group,*,plan):
-    return obs.guards(group,v.intended(group,plan))
+    plain = list(group)
+    if group[0]["record"]["operation"][0]=="0":
+        layers.original(plan,group[0])
+        s = group[0]["s"]
+        plain[0] = dict(group[0],s=q.f.State(s.graph,precision=s.precision))
+    return obs.guards(group,v.intended(plain,plan))
 
 
 def restart_reference(out):
@@ -51,7 +57,10 @@ def audit(folder):
 
 
 def verify_reference(out):
-    block_plan(out)
+    plan = block_plan(out)
+    assert plan["spec"]["radius_step"]==2.**-28
+    checked = layers.certify(out,plan)
+    assert checked["verified"]
     audit(out/"reference")
 
 
@@ -188,9 +197,12 @@ def sealed(out):
             assert item["payload_sha256"]==sha256(blob).hexdigest() and item["payload_bytes"]==len(blob)
             assert item["filter_checks"]==["checkout","directory","process","socket"]
             assert 0<item["seconds"]<=run["seconds"]<=45
+    # Source hashes from R3, frozen before this draw. No reference data enter the worker.
+    assert result["worker"]["generate"]["method_sha256"]=="85bea57cfc90581f1cb2506b8ccea1a02df3915f3c262578203d9ffca85249c3"
     receipt("generate",text,data)
     if not answer["abstain"]:
         assert answer["transforms"]==len(data["maps"])==1200
+        assert result["worker"]["rank"]["method_sha256"]=="43b271c0090339b67af398e48d72b999c41a1a594be54b9234a6e0de11359279"
         selection = observations(out/"screen",data,answer)
         receipt("rank",text+"\npropose = rank_block\n",selection)
         judge_selection(selection,answer)
@@ -272,7 +284,10 @@ def verify(out):
     block_plan(out)
     first = read(out/"reference/verification.json")
     assert first["verified"] and first["rows"]==156840
+    response = read(out/"response/verification.json")
+    assert response["verified"] and min(map(min,response["signed"]))>0
     result = dict(reference=first["decision"],eligible=first["opportunity"],submitted=ready(out),
+                  flat=response["flat"],
                   recovered=False,joint=False)
     count = 1
     if block_ready(out):

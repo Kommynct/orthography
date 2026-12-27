@@ -42,7 +42,7 @@ def materialize(s,i,j,op):
             z["record"].update(decision="phase_extraction_reject",phase_error=str(exc))
     return z
 
-def directional_scores(points, *, ties=None, public=None):
+def directional_scores(points, *, ties=None, public=None, transforms=None):
     """Retain float64 through filtering, reduction, winner selection and phase storage."""
     # When measuring hidden endpoints, construct the public block first.
     # Neither its order nor its reduction shape can depend on the other points.
@@ -65,7 +65,7 @@ def directional_scores(points, *, ties=None, public=None):
     n=len(unique)
     scores=np.empty((n,n),np.float64);winner=np.empty((n,n),np.int32)
     for j,p in enumerate(unique):
-        z=a.old.point_vectors(p,a.old.FINE,dtype=np.float64)
+        z=a.old.point_vectors(p,a.old.FINE if transforms is None else transforms,dtype=np.float64)
         sim=refs[0]@z.T
         if len(refs)>1:
             sim=np.vstack((sim,refs[1]@z.T))

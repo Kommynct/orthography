@@ -224,8 +224,11 @@ def fields(p,grid):
     return point_fields(p[:,0],p[:,1],grid)
 
 
-def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nine.npz",within=False):
+def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nine.npz",within=False,extra_grid=None):
     check(len(groups)==expected_groups,"group coverage")
+    grid = GRID if extra_grid is None else np.asarray(extra_grid,float)
+    check(len(GRID)==1200 and grid.ndim==2 and grid.shape[1]==4 and np.isfinite(grid).all(),"grid")
+    check(extra_grid is None or (len(grid)>0 and filename=="supplement.npz"),"distinct audit")
     start = perf_counter()
     with np.load(out/filename,allow_pickle=False) as archive:
         keys,y,w,r = (archive[k] for k in ("keys","values","transform","reverse"))
@@ -233,7 +236,7 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
         if audit_both:
             directed,choices = archive["directed"],archive["choices"]
             check(directed.shape==choices.shape==y.shape+(2,) and
-                  choices.dtype.kind in "iu" and choices.min()>=0 and choices.max()<len(GRID),
+                  choices.dtype.kind in "iu" and choices.min()>=0 and choices.max()<len(grid),
                   "directional choices")
             check(np.array_equal(directed.max(-1),y) and np.array_equal(directed.argmax(-1),r)
                   and np.array_equal(np.take_along_axis(choices,r.astype(int)[...,None],-1)[...,0],w),
@@ -245,7 +248,7 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
         expected = [key for key in expected if key[2]==key[3]]
     width = 1+6*phase_count**2
     check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(len(expected),width) and
-          r.dtype==bool and w.min()>=0 and w.max()<1200, "winner coverage")
+          r.dtype==bool and w.min()>=0 and w.max()<len(grid), "winner coverage")
     costs = dict(transforms=0,requests=0,hits=0)
     dense = np.empty_like(y)
     recorded = np.empty_like(y)
@@ -264,7 +267,7 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
                         data.append(p)
                     lookup[i,u,h] = idx
         count = len(data)
-        costs["transforms"] += count**2*len(GRID)
+        costs["transforms"] += count**2*len(grid)
         costs["requests"] += lookup.size
         costs["hits"] += lookup.size-count
         left,right,x,yid = keys.T
@@ -278,7 +281,7 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
         peak = np.empty((count,count))
         saved = recorded[:,sl]
         for k,p in enumerate(data):
-            matrix = refs@fields(p,GRID).T
+            matrix = refs@fields(p,grid).T
             peak[:,k] = matrix.max(axis=1)
             ix = source==k
             saved[ix] = matrix[target[ix],w[:,sl][ix]]
@@ -334,7 +337,7 @@ def draw_witness(canvas,top,source,target):
 
 
 def witness_chart(groups,out,names=NAMES,*,phase_count=9,filename="nine.npz",
-                  visible=None,chart="witnesses.png",pair=None,fixed_row=None):
+                  visible=None,chart="witnesses.png",pair=None,fixed_row=None,extra_grid=None):
     ids = j.index(phase_count)
     width = 6*phase_count**2
     columns = np.arange(width) if visible is None else np.flatnonzero(visible)
@@ -366,7 +369,8 @@ def witness_chart(groups,out,names=NAMES,*,phase_count=9,filename="nine.npz",
         t = int(win[idx,col])
         if not rev[idx,col]:
             i,k,h,l = k,i,l,h
-        source = fields(points(group[i],ch,h),GRID[[t]])[0]
+        grid = GRID if extra_grid is None else np.asarray(extra_grid,float)
+        source = fields(points(group[i],ch,h),grid[[t]])[0]
         target = fields(points(group[k],ch,l),IDENTITY)[0]
         score = values[idx,col]
         check(abs(source@target-score)<1e-6,"overlay witness")

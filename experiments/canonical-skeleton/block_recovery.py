@@ -15,6 +15,7 @@ import opportunity
 import opportunity_observations as obs
 import opportunity_program as program
 from recovery_input import read_start
+import signed_block
 from recovery_screen import assemble
 from recovery_task import ROOT, block_plan, block_ready, block_seal, design, read_block
 from response_audit import check, read, save
@@ -40,7 +41,7 @@ def reference(out):
             "[Design after unsealing](draw.json)\n")
     def inspect(group):
         return obs.guards(group,program.switches(plan,group[0]["record"]["operation"]))
-    cube.measure(begin(out,"reference"),produce=partial(opportunity.cases,plan),inspect=inspect,
+    cube.measure(begin(out,"reference"),produce=partial(opportunity.cases,plan,signed_block.change),inspect=inspect,
                  intro=captions("Withheld opportunity"),include_direct=True,directions=True,shared=True)
 
 
@@ -50,7 +51,9 @@ def assess(folder,change):
 
 
 def decide_reference(out):
-    assess(out/"reference",partial(program.change,block_plan(out)))
+    plan = block_plan(out)
+    assess(out/"reference",partial(signed_block.change,plan))
+    signed_block.probes(out,plan["spec"]["radius_step"])
 
 
 def isolate(out):

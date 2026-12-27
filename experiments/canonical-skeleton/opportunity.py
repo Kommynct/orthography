@@ -12,21 +12,21 @@ from opportunity_observations import guards
 from response_audit import check, read, save
 
 
-def cases(plan):
+def cases(plan,change=program.change):
     end = program.endpoint(plan)
     target = edge.payload(end)
     active = range(len(plan["spec"]["operations"]))
-    start = program.change(plan,edge.restore(target),*active,reverse=True)
+    start = change(plan,edge.restore(target),*active,reverse=True)
     before = edge.payload(start)
     names = edge.NAMES if len(active)==1 else cube.NAMES
     groups = {}
     for name in names:
         bits = {"start":"0","end":"1"}.get(name,name)
         edit = [i for i in active if bits[i]=="1"]
-        trial = program.change(plan,edge.restore(before),*edit) if edit else start
+        trial = change(plan,edge.restore(before),*edit) if edit else start
         data = edge.payload(trial)
         if edit:
-            inverse = program.change(plan,edge.restore(data),*edit,reverse=True)
+            inverse = change(plan,edge.restore(data),*edit,reverse=True)
             check(edge.payload(inverse)==before!=data,"inverse")
         groups[name] = trial
     check(edge.payload(trial)==target==edge.payload(end) and edge.payload(start)==before,
@@ -34,7 +34,7 @@ def cases(plan):
     if len(active)==2:
         for name,i in (("10",1),("01",0)):
             reloaded = edge.restore(edge.payload(groups[name]))
-            check(edge.payload(program.change(plan,reloaded,i))==target,"order")
+            check(edge.payload(change(plan,reloaded,i))==target,"order")
     return groups
 
 
