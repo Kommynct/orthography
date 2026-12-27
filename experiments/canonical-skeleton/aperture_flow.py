@@ -124,7 +124,10 @@ def energy(start,radii,edges,controls,site,blur):
         heat = kernel@length
         defect = np.maximum(heat-aim,0.)
         pull = factors*defect
+        # Only relative motion deforms the program. The centering projection
+        # is orthogonal and idempotent, so its gradient uses this same diff.
         diff = x-start
+        diff -= diff.mean(axis=0)
         value = .5*(pull@defect+.019*np.sum(diff*diff))
         g = .019*diff
         dw = pull@kernel
@@ -170,6 +173,7 @@ def relax(start,evaluate):
     visits = 1
     for _ in range(28):
         v = -(H@grad.ravel()).reshape(x.shape)
+        v -= v.mean(axis=0)
         if np.max(abs(v))<1.e-8:
             break
         v *= min(1.,.14/np.max(abs(v)))

@@ -39,6 +39,33 @@ class Apertures(unittest.TestCase):
             np.testing.assert_allclose(grad.sum(0),0.,atol=1.e-11,rtol=0.)
         self.assertLess(r["trace"]["final"]["energy"],r["trace"]["initial"]["energy"])
 
+    def test_rigid_shift_and_internal_motion(self):
+        base = open_path(stroke(),-.22,.57)
+        state,r = redistribute(base,self.signal,self.load,1)
+        start = r["initial_knots"]
+        edges,controls = maps(r["counts"],r["flare"])
+        def setup(origin):
+            return energy(origin,state.graph.nodes[:,2],edges,controls,r["options"][0],r["blur"])
+        shift = np.array([1.27,-.935])
+        f = setup(start)
+        g = setup(start-shift)
+        bent = start.copy()
+        bent[2] += [.11,-.08]
+        bent[-1] += [-.04,.14]
+        for x in (start,bent,r["knots"],start*.92):
+            ref,d,field = f(x)
+            for fun,k in ((f,x+shift),(g,x),(g,x-shift)):
+                val,v,z = fun(k)
+                self.assertAlmostEqual(ref,val,delta=1.e-11)
+                np.testing.assert_allclose(d,v,atol=1.e-11,rtol=0.)
+                np.testing.assert_allclose(field["estimated"],z["estimated"],atol=1.e-11,rtol=0.)
+                np.testing.assert_allclose(v.sum(0),0.,atol=1.e-11,rtol=0.)
+        self.assertGreater(np.linalg.norm(f(bent)[1]-f(start)[1]),1.e-6)
+        np.testing.assert_allclose((r["knots"]-start).sum(0),0.,atol=1.e-11,rtol=0.)
+        trial = deepcopy(r)
+        trial["knots"] += .01*shift
+        self.assertRaises(AssertionError,check_change,q.serial(base)["graph"],q.serial(state)["graph"],trial)
+
     def test_transport(self):
         for share in (.56,1.):
             base = open_path(stroke(),-.17,share)

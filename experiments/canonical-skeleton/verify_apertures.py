@@ -43,6 +43,7 @@ def check_change(before,after,r):
     first = np.asarray(r["initial_knots"])
     scale = r["factor"]
     assert knots.shape==first.shape==(sum(counts)+2,2)
+    assert np.max(abs((knots-first).sum(0)))<=1.e-11
     assert np.max(np.linalg.norm(knots-first,axis=1))<=.52+1.e-12
     assert 0.<scale<=1.045 and .853<=r["width"]<=.873
     assert .85<=min(new.nodes[:,2])<=max(new.nodes[:,2])<=.90
