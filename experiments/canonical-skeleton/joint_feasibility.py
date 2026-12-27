@@ -112,7 +112,28 @@ def pair_charts(groups,out,*,include_direct=False):
     return rows
 
 
-def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=False,directions=False):
+def extend_unique(group,cache):
+    """Re-use only identical exported slots within this rendering call."""
+    reused = 0
+    for i,item in enumerate(group):
+        check(i==item["record"]["identity"] and len(item["phases"])==5,"reuse slot")
+        key = (i,t.snapshot([item]))
+        if key not in cache:
+            extend([item])
+            cache[key] = item
+        else:
+            old = cache[key]
+            left,right = [j.raster_arrays([dict(z,phases=z["phases"][:5])]) for z in (item,old)]
+            check(left.keys()==right.keys() and all(left[k].dtype==right[k].dtype and
+                  np.array_equal(left[k],right[k]) for k in left),"reuse initial pixels")
+            check(len(old["phases"])==33,"reuse source")
+            item["phases"].extend(old["phases"][5:])
+            reused += 28
+    return reused
+
+
+def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=False,directions=False,
+            shared=False):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(t.PHASES)==33 and len(set(t.PHASES))==33 and
           t.PHASES[:9]==j.AUDIT and j.jr.LIMIT==.74 and j.jr.EPS==1e-6 and
@@ -120,22 +141,29 @@ def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=Fal
     save(out/"index.json",dict(arms=NAMES,moves=EDGES,rows=t.IDS,phases=t.PHASES,
                                transforms=d.GRID,layer=t.LAYER))
     groups = {}
+    cache = {}
+    reused = 0
     try:
         for name,states in produce().items():
             group = j.export(states,name,out)
             groups[name] = group
-            extend(group)
+            if shared:
+                reused += extend_unique(group,cache)
+            else:
+                extend(group)
             np.savez_compressed(out/(name+"-audit-pixels.npz"),**j.raster_arrays(group))
             j.r.phase_charts(group,out,name+"-audit",range(33))
+        if shared:
+            check(list(groups)==list(NAMES) and len(cache)==6 and reused==280,"factorial reuse")
         rendered = perf_counter()
         for name,group in groups.items():
             save(out/(name+"-guards.json"),inspect(group))
         audited = perf_counter()
         full = list(groups.values())
-        j.measure(full,t.PHASES,out/"full.npz",within=True,directions=directions)
+        j.measure(full,t.PHASES,out/"full.npz",within=True,directions=directions,separate_start=shared)
         scored = perf_counter()
         peaks = d.witness_chart(full,out,NAMES,phase_count=33,filename="full.npz")
-        save(out/"measurement.json",dict(work=d.work(full),winners=peaks,
+        save(out/"measurement.json",dict(work=d.work(full),winners=peaks,reused_placements=reused,
              pairs=pair_charts(groups,out,include_direct=include_direct),
              render_extract_seconds=rendered-begin,guard_seconds=audited-rendered,
              primary_seconds=scored-audited))
@@ -268,9 +296,10 @@ def decide(out,*,change=edit,require_direction=False,protect_source=False):
         table.append(f"| [{name}]({name}-guards.json) | {v['parts']['full']['flags']} | "
                      f"{v['valid']} | {len(v['misses'])} | {v['feasible']} |")
     path.write_text(intro+"\n".join(table)+"\n\n![controls]"+body)
+    count = 1056-read(out/"measurement.json").get("reused_placements",0)
     save(out/"summary.json",dict(status="DIAGNOSTIC_ONLY",request=os.environ["GITHUB_SHA"],
         source=read(Path(__file__).with_name("response-audit-request.json"))["source_commit"],
-        decision=decision,rows=x.size,observation_renders=1056,raw_masks=3168,minimized_masks=3168,
+        decision=decision,rows=x.size,observation_renders=count,raw_masks=3*count,minimized_masks=3*count,
         primary=read(out/"primary-cost.json"),restart=proof,decision_seconds=perf_counter()-begin,
         decision_peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 

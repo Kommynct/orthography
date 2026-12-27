@@ -44,12 +44,16 @@ def project(records,images,scores,order):
                 peripheral=float(q.LIMITS["generated_peripheral"][0]))
 
 
-def read_start(out,order):
-    records = read(out/"start.json")
-    with np.load(out/"start-audit-pixels.npz",allow_pickle=False) as saved:
+def read_start(out,order,*,name="start",width=2,areas=False):
+    records = read(out/(name+".json"))
+    with np.load(out/(name+"-audit-pixels.npz"),allow_pickle=False) as saved:
         images = {k:saved[k] for k in ("masks_14","masks_18","masks_24")}
     with np.load(out/"full.npz",allow_pickle=False) as data:
         wanted = [[i,k,0,0] for i,k in combinations(range(4),2)]
-        assert data["keys"][::2].tolist()==wanted
-        start = data["values"][::2].copy()
-    return project(records,images,start,order)
+        assert data["keys"][::width].tolist()==wanted
+        start = data["values"][::width].copy()
+    result = project(records,images,start,order)
+    if areas:
+        for m in result["members"]:
+            m["area"] = float(t.f.restore(m["state"]).region(q.v.FINE_TOL).area)
+    return result

@@ -43,7 +43,7 @@ def screens(pool,precision):
         clouds = [[first["points"]["axis"].tolist()]]
         clouds += [[d["points"][key].tolist() for d in views] for key in a.CHANNELS[1:]]
         veto = bool(physical["bad"] or physical["legacy"])
-        result.append(dict(clouds=clouds,veto=veto,physical=physical,paths=paths))
+        result.append(dict(clouds=clouds,veto=veto,physical=physical,paths=paths,area=float(first["region"].area)))
         arrays[f"ink_{h}"] = np.stack([d["ink"] for d in views])
         arrays[f"masks_{h}"] = np.stack([d["stages"] for d in views])
         figures.append((f"probe {item['probe']}",graphs,views))
@@ -72,7 +72,18 @@ def observe(source,data,folder,*,replay=False):
         return search,dict(generate=worker,seconds=perf_counter()-begin)
     assert len(search["pool"])==5 and search["screened"]==49
     site = search["slot"]
-    records,arrays,figures = screens(search["pool"],data["members"][site]["state"]["precision"])
+    records = project(search["pool"],data["members"][site]["state"]["precision"],folder,replay)
+    payload = selection_input(data,site,records)
+    answer,ranker = blind_worker.invoke(choose_source(source),payload,
+                                       timeout=max(.1,45-(perf_counter()-begin)))
+    candidate = search["pool"][answer["selected"]]
+    search.update(selection=answer,attempt=candidate["program"],curvatures=candidate["curvature"])
+    assert perf_counter()-begin<=45
+    return search,dict(generate=worker,rank=ranker,seconds=perf_counter()-begin)
+
+
+def project(pool,precision,folder,replay):
+    records,arrays,figures = screens(pool,precision)
     if not replay:
         folder.mkdir()
         np.savez_compressed(folder/"pixels.npz",**arrays)
@@ -93,10 +104,4 @@ def observe(source,data,folder,*,replay=False):
                 assert old.shape==value.shape and old.dtype==value.dtype and old.tobytes()==value.tobytes()
         assert json.loads((folder/"observations.json").read_text())==json.loads(json.dumps(
             dict(offsets=OFFSETS,records=records),default=lambda x:x.tolist(),allow_nan=False))
-    payload = selection_input(data,site,records)
-    answer,ranker = blind_worker.invoke(choose_source(source),payload,
-                                       timeout=max(.1,45-(perf_counter()-begin)))
-    candidate = search["pool"][answer["selected"]]
-    search.update(selection=answer,attempt=candidate["program"],curvatures=candidate["curvature"])
-    assert perf_counter()-begin<=45
-    return search,dict(generate=worker,rank=ranker,seconds=perf_counter()-begin)
+    return records

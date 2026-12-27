@@ -25,7 +25,7 @@ def index(out):
             for u,v in product(range(1 if ch=="axis" else 33),repeat=2)]
     assert idx["arms"]==ARMS and list(map(tuple,idx["moves"]))==MOVES
     assert rows==idx["rows"] and len(rows)==39210
-    prior = read(out.parent/"response-audit-20261220-04"/"index.json")
+    prior = read(Path(__file__).parent/"results/joint-response/response-audit-20261220-04/index.json")
     assert all(idx[k]==prior[k] for k in ("rows","phases","transforms","layer"))
     assert np.array_equal(idx["transforms"],d.GRID) and np.array_equal(idx["phases"],t.PHASES)
     return rows
@@ -86,31 +86,61 @@ def inspect_guard(g,*,view_check=None,holes=(0,0,0,1)):
     return yes,bool(mask.all())
 
 
-def restart(out,*,measure_guards=guards,inspect=inspect_guard,confirm=None):
+def rebuild(out,name,measure_guards):
+    """Independent uncached render, extraction, physical audit and bit checks."""
+    records = read(out/(name+".json"))
+    assert [r["identity"] for r in records]==list(range(4)) and all(r["operation"]==name for r in records)
+    t.reload_bytes(saved(records))
+    before = perf_counter()
+    group = [j.w.materialize(t.f.restore(z["state"]),i,0,name) for i,z in enumerate(records)]
+    assert saved([z["record"] for z in group])==saved(records)
+    extend(group)
+    arrays = j.raster_arrays(group)
+    rendering = perf_counter()-before
+    for suffix,n in (("",5),("-audit",33)):
+        with np.load(out/(name+suffix+"-pixels.npz"),allow_pickle=False) as old:
+            assert set(old.files)==set(arrays)=={"ink","masks_14","masks_18","masks_24"}
+            assert all(np.array_equal(v[:,:n],old[k]) for k,v in arrays.items())
+    assert arrays["ink"].shape==(4,33,112,112)
+    for k in (14,18,24):
+        assert arrays[f"masks_{k}"].shape==(4,33,2,64,64)
+    archive = read(out/(name+"-guards.json"))
+    new = measure_guards(group)
+    assert json.loads(json.dumps(new,allow_nan=False,default=lambda v:v.tolist()))==archive
+    return records,group,archive,rendering
+
+
+def replay_arms(out,measure_guards,parallel):
+    if not parallel:
+        return {name:rebuild(out,name,measure_guards) for name in ARMS}
+    # Same two CPU lanes as the dense reduction. No state or score cache
+    # shared with primary measurement or between independently rebuilt arms.
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+    env = {k:os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")}
+    try:
+        os.environ.update({k:"1" for k in env})
+        with ProcessPoolExecutor(max_workers=2,mp_context=mp.get_context("spawn")) as pool:
+            jobs = {name:pool.submit(rebuild,out,name,measure_guards) for name in ARMS}
+            return {k:v.result() for k,v in jobs.items()}
+    finally:
+        for k,v in env.items():
+            if v is None:
+                os.environ.pop(k,None)
+            else:
+                os.environ[k] = v
+
+
+def restart(out,*,measure_guards=guards,inspect=inspect_guard,confirm=None,parallel=False):
     start = perf_counter()
     rows = index(out)
     full,unique,edits = [],{},{}
     rendering = 0.
+    materialized = replay_arms(out,measure_guards,parallel)
     for name in ARMS:
-        records = read(out/(name+".json"))
-        assert [r["identity"] for r in records]==list(range(4)) and all(r["operation"]==name for r in records)
-        t.reload_bytes(saved(records))
-        before = perf_counter()
-        group = [j.w.materialize(t.f.restore(z["state"]),i,0,name) for i,z in enumerate(records)]
-        assert saved([z["record"] for z in group])==saved(records)
-        extend(group)
+        records,group,archive,seconds = materialized[name]
+        rendering += seconds
         arrays = j.raster_arrays(group)
-        rendering += perf_counter()-before
-        for suffix,n in (("",5),("-audit",33)):
-            with np.load(out/(name+suffix+"-pixels.npz"),allow_pickle=False) as old:
-                assert set(old.files)==set(arrays)=={"ink","masks_14","masks_18","masks_24"}
-                assert all(np.array_equal(v[:,:n],old[k]) for k,v in arrays.items())
-        assert arrays["ink"].shape==(4,33,112,112)
-        for k in (14,18,24):
-            assert arrays[f"masks_{k}"].shape==(4,33,2,64,64)
-        archive = read(out/(name+"-guards.json"))
-        new = measure_guards(group)
-        assert json.loads(json.dumps(new,allow_nan=False,default=lambda v:v.tolist()))==archive
         inspect(archive)
         for i,z in enumerate(group):
             physical = json.dumps(z["record"]["physical"],default=lambda v:v.tolist())
@@ -152,7 +182,11 @@ def restart(out,*,measure_guards=guards,inspect=inspect_guard,confirm=None):
     assert proof["hits"]==work["cache_hits"]
     assert max(proof["dense_error"],proof["winner_error"])<=1e-12
     save(out/"restart.json",dict(verified=True,rows=len(rows)*4,edits=edits,independent=proof,
-         render_extract_seconds=rendering,guard_and_integrity_seconds=audited-start-rendering,
+         replay_wall_seconds=audited-start,parallel=parallel,
+         **(dict(render_extract_seconds_sum=rendering,
+                 child_peak_KiB=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
+            if parallel else dict(render_extract_seconds=rendering,
+                                  guard_and_integrity_seconds=audited-start-rendering)),
          seconds=perf_counter()-start,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 
@@ -172,7 +206,7 @@ def tables(out):
     return x,y
 
 
-def verify(out,*,inspect=inspect_guard,require_direction=False,protect_source=False):
+def verify(out,*,inspect=inspect_guard,require_direction=False,protect_source=False,reuse=0):
     start = perf_counter()
     rows = index(out)
     x,y = tables(out)
@@ -182,7 +216,9 @@ def verify(out,*,inspect=inspect_guard,require_direction=False,protect_source=Fa
     assert proof["verified"] and result["restart"]==proof and result["status"]=="DIAGNOSTIC_ONLY"
     assert result["request"]==os.environ["GITHUB_SHA"] and result["rows"]==x.size==156840
     assert (out/"provenance.txt").read_text().splitlines()[:2]==[result["request"],result["source"]]
-    assert result["observation_renders"]==1056 and result["raw_masks"]==result["minimized_masks"]==3168
+    assert read(out/"measurement.json").get("reused_placements",0)==reuse
+    assert reuse in (0,10*28) and result["observation_renders"]==1056-reuse
+    assert result["raw_masks"]==result["minimized_masks"]==3*(1056-reuse)
     family = np.array([0 if c=="axis" else 1 if max(p,q)<9 else 2 for _,_,c,p,q in rows])
     allowed,retained,feasible,payload = {},{},{},{}
     for h,name in enumerate(ARMS):
