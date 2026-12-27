@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [R5](results/joint-response/response-audit-20261227-21/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R6](results/joint-response/response-audit-20261227-22/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Move from conditional recovery to collective activation, 27 December 2026
+
+[R6](results/joint-response/response-audit-20261227-22/REPORT.md) replicated [R3](results/joint-response/response-audit-20261227-19/REPORT.md) with fixed search code on a new signed opportunity. Both first steps again destroyed the shared passes. Simultaneous change and subsequent held measurement cleared all rows. The original hidden crossing was the only qualifying one. Stop refining that challenge. The result supports taking real extraction into joint selection. The generating-axis forecast missed 99 affected comparisons for one single edit. The final ordinary peak was .738308, compared with .667001 predicted. Keep selection and acceptance physically separate.
+
+Give all members access to the next decision. R3 and R6 exposed only two eligible sites and re-used the same neutral second operation. That narrow intervention set cannot define a constructor. Start with one collective perturbation in anonymous coordinates and compare full joint choices relative to the actual current group. Preserve all development probes. Record which proposals never reach the screen, which lose in ranking and which fail on full verification. A provisional empty-start search has no valid nonempty predecessor. It still needs a single sealed submission, every physical and optical check and byte-exact rollback on rejection. Preserve the transaction rule unchanged for any actual repair.
 
 ## Distinguish useful variation from a repeated observation, 27 December 2026
 
