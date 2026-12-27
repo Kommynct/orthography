@@ -122,7 +122,8 @@ def observation(z,i):
     return rows,kept
 
 
-def guards(group,*,describe_axis=axis_facts,observe=observation):
+def guards(group,*,describe_axis=axis_facts,observe=observation,holes=(0,0,0,1)):
+    check(len(holes)==len(group)==4, "topology declaration")
     nine = j.guards([dict(z,phases=z["phases"][:9]) for z in group])
     top = [j.r.topology_profile(z["phases"]) for z in group]
     views,count = j.foundation.orbit_views(group)
@@ -144,7 +145,7 @@ def guards(group,*,describe_axis=axis_facts,observe=observation):
     unresolved = [[i,k] for i,k in PAIRS if regions[i]==regions[k] or axes[i]["key"]==axes[k]["key"]]
     bad = []
     for i,(item,record) in enumerate(zip(nine["local"],export,strict=True)):
-        if record["topology"]!=(1,int(i==3)) or record["fine_topology"]!=record["topology"]:
+        if record["topology"]!=(1,holes[i]) or record["fine_topology"]!=record["topology"]:
             bad.append([i,"export topology"])
         for family in ("bad","legacy"):
             bad.extend([i,family,flag] for flag in item["physical"][family])

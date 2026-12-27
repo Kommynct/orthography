@@ -136,7 +136,11 @@ def confirm(groups,checks):
     return dict(physical=probes,missing=missing,confirmed=bool(confirmed and not missing))
 
 
-def restart(out):
+def inspect(g):
+    return prior.inspect_guard(g,view_check=view)
+
+
+def restart(out,*,program=prescribed,observe=guards,validate=inspect,edit_check=confirm):
     begin = perf_counter()
     rows = index(out)
     groups,checks = [],[]
@@ -148,7 +152,7 @@ def restart(out):
         start = perf_counter()
         group = [j.w.materialize(t.f.restore(r["state"]),i,0,name) for i,r in enumerate(records)]
         assert prior.saved([z["record"] for z in group])==prior.saved(records)
-        prescribed(group,h)
+        program(group,h)
         extend(group)
         arrays = j.raster_arrays(group)
         rendering += perf_counter()-start
@@ -161,13 +165,13 @@ def restart(out):
                     u,v = data[:,:n],archive[k]
                     assert u.shape==v.shape and u.dtype==v.dtype and u.tobytes()==v.tobytes()
         check = read(out/(name+"-guards.json"))
-        assert json.loads(json.dumps(guards(group),default=lambda x:x.tolist(),allow_nan=False))==check
-        prior.inspect_guard(check,view_check=view)
+        assert json.loads(json.dumps(observe(group),default=lambda x:x.tolist(),allow_nan=False))==check
+        validate(check)
         for i,z in enumerate(group):
             assert records[i]["physical"]==json.loads(json.dumps(z["record"]["physical"],default=lambda x:x.tolist()))
         groups.append(group)
         checks.append(check)
-    edit = confirm(groups,checks)
+    edit = edit_check(groups,checks)
     audited = perf_counter()
     proof = d.verify(groups,out,expected_groups=2,within=True,phase_count=33,filename="full.npz")
     cost = read(out/"measurement.json")["work"]
@@ -198,7 +202,7 @@ def tables(out):
         return tuple(np.stack([z[h::2].ravel() for h in range(2)]) for z in (x,y))
 
 
-def verify(out):
+def verify(out,*,validate=inspect):
     start = perf_counter()
     rows = index(out)
     x,y = tables(out)
@@ -211,7 +215,7 @@ def verify(out):
     eligible,feasible,data = [],[],[]
     for h,name in enumerate(NAMES):
         g = read(out/(name+"-guards.json"))
-        ok,kept = prior.inspect_guard(g,view_check=view)
+        ok,kept = validate(g)
         arm = control["arms"][name]
         assert arm["valid"]==ok and arm["retained"]==kept and arm["misses"]==g["misses"]
         eligible.append(ok and kept)

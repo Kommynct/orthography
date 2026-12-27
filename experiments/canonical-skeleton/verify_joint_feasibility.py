@@ -36,7 +36,8 @@ def saved(records):
     return json.dumps(data,allow_nan=False,sort_keys=True,separators=(",",":")).encode()
 
 
-def inspect_guard(g,*,view_check=None):
+def inspect_guard(g,*,view_check=None,holes=(0,0,0,1)):
+    assert len(holes)==4
     yes = True
     assert len(g["nine"]["local"])==len(g["topology"])==len(g["axes"])==len(g["regions"])==4
     for i,(z,top,export) in enumerate(zip(g["nine"]["local"],g["topology"],g["export"],strict=True)):
@@ -45,7 +46,7 @@ def inspect_guard(g,*,view_check=None):
         passes = (physical["generated_axis_present"] and physical["legacy"]==[]
                   and physical["bad"]==[] and z["topology"]["mismatches"]==0)
         assert z["passed"]==passes
-        yes &= passes and top["mismatches"]==0 and export["fine_topology"]==export["topology"]==[1,int(i==3)]
+        yes &= passes and top["mismatches"]==0 and export["fine_topology"]==export["topology"]==[1,holes[i]]
     affine = g["nine"]["affine"]
     assert affine["tested"]==affine["expected"]==len(affine["pairs"])==6
     assert sorted(tuple(z["pair"]) for z in affine["pairs"])==PAIRS
@@ -67,7 +68,7 @@ def inspect_guard(g,*,view_check=None):
         for h,row in enumerate(seq):
             p,k = divmod(h,3)
             assert row["size"]==(14,18,24)[k] and tuple(row["offset"])==t.PHASES[p]
-            top = [1,int(i==3)]
+            top = [1,holes[i]]
             if view_check is not None:
                 assert tuple(mask[i,p,k])==view_check(g,i,row)
                 continue

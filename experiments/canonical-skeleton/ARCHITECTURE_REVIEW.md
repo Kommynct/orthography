@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D6](results/joint-response/response-audit-20261226-01/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D7c](results/joint-response/response-audit-20261227-03/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Surviving branches still lose passes, 27 December 2026
+
+[D7c](results/joint-response/response-audit-20261227-03/REPORT.md) changes one terminal into a second junction in all 198 matched observations. It clears 6,005 comparisons. But the unchanged junction and segment fail 164 raw comparisons, and the new bridge loses 1,000 raw passes. Every final axis clears .74 and both states preserve the intended connections. Fixing minimization or counting branches cannot solve this edge.
+
+Use the [D8 enclosure](ENCLOSURE_REPAIR.md) to test a different relationship. A stem shifts mass away from a closed contour's center. Compare against a plain cycle and two open rivals, with no lone segment. Require the actual rooted cycle. Slot-specific topology is a declaration of the measured control, never a global slot restriction.
 
 ## Return to physical feasibility, 26 December 2026
 

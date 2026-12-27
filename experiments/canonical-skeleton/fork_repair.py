@@ -96,7 +96,7 @@ def panels(groups,out):
     return records
 
 
-def measure(out):
+def measure(out,*,produce=cases,inspect=guards,intro=INTRO):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(set(t.PHASES))==len(t.PHASES)==33 and
           t.PHASES[:9]==j.AUDIT and len(d.GRID)==1200 and q.c.CFG["analysis_px"]==112
@@ -106,7 +106,7 @@ def measure(out):
          ties=["exact","gap_at_most_1e-12"]))
     groups = {}
     try:
-        for name,states in cases().items():
+        for name,states in produce().items():
             group = j.export(states,name,out)
             groups[name] = group
             check(t.snapshot(group)==payload(states),"export changed")
@@ -115,7 +115,7 @@ def measure(out):
             j.r.phase_charts(group,out,name+"-audit",range(33))
         rendered = perf_counter()
         for name,group in groups.items():
-            save(out/(name+"-guards.json"),guards(group))
+            save(out/(name+"-guards.json"),inspect(group))
         audited = perf_counter()
         full = list(groups.values())
         j.measure(full,t.PHASES,out/"full.npz",within=True,directions=True)
@@ -125,7 +125,7 @@ def measure(out):
              primary_seconds=scored-audited))
     finally:
         if groups:
-            d.gallery(groups,out,list(INTRO))
+            d.gallery(groups,out,list(intro))
             with (out/"GALLERY.md").open("a") as stream:
                 for label in (*(f"pair-{i}-{k}" for i,k in PAIRS),"repaired","lost"):
                     if (out/(label+".png")).exists():
@@ -171,7 +171,7 @@ def transition(x,y,start,end,confirmed):
     return move
 
 
-def decide(out):
+def decide(out,*,forward=bifurcate,inverse=reverse,goal=endpoint):
     begin = perf_counter()
     proof = read(out/"restart.json")
     check(proof["verified"] and proof["rows"]==78420, "restart required")
@@ -188,8 +188,8 @@ def decide(out):
     arms = {n:describe(z,read(out/(n+"-guards.json"))) for n,z in zip(NAMES,x,strict=True)}
     move = transition(x,y,*arms.values(),proof["edit"]["confirmed"])
     data = [t.wire(read(out/(n+".json"))) for n in NAMES]
-    check(payload(bifurcate(restore(data[0])))==data[1]==payload(endpoint()) and
-          payload(reverse(restore(data[1])))==data[0], "checkpoint round trip")
+    check(payload(forward(restore(data[0])))==data[1]==payload(goal()) and
+          payload(inverse(restore(data[1])))==data[0], "checkpoint round trip")
     move["checkpoint"] = t.transaction(out/"state.json",*data,move["replace"])
     save(out/"control.json",dict(arms=arms,move=move,witness=witness))
     decision = dict(start_feasible=arms["start"]["feasible"],end_feasible=arms["end"]["feasible"],
