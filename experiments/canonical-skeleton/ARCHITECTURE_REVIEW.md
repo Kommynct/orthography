@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E7a](results/joint-response/response-audit-20261227-31/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E8a](results/joint-response/response-audit-20261227-33/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Audit each path even on a fully clear score table, 27 December 2026
+
+[E8a](results/joint-response/response-audit-20261227-33/REPORT.md) confirms a diagonal merger on all 60 archived E7a masks. Changing the interior count would still leave a junction problem. Fitting two openings separately kept the cavity probes clear through threshold but failed the raw paths at 14 px on every trial. Stop using those short connections as the main route to compatibility.
+
+The same local exclusion rule saved 275 units on each distinct start. That completed one displacement loss beyond the former allowance on B's purchase order. Both clear choices already fit in the shorter prefix and shared the same fragile bend. The submitted one cleared every score yet failed incidence after minimization. C preserved all relationships and collided with two rivals. Keep the original observer, every independent veto and every eligible previous choice. Change how an existing path can redistribute turn and terminal reach. Look for a jointly clear choice without privileging a winning shape or location. Use the actual fitted pixels to distinguish the cause of a new junction from a failed path before minimization.
 
 ## Separate physical clearance from a counted interior, 27 December 2026
 
