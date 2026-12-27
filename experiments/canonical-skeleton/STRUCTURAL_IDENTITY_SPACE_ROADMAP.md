@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v33 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v34 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded intervention research. No full submission from empty has passed. In [E4](results/joint-response/response-audit-20261227-26/REPORT.md) branching improved the nominal screen, then the conflict shifted onto members held fixed. Recompute which members to change and test coordinated displacement under the same limits. Require both independent starts, crossed basis and initialization, label permutation and a fresh matched historical comparator.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. All submissions from empty still fail. In [E5a](results/joint-response/response-audit-20261227-28/REPORT.md), moving members outside the initial pair never improved the best supported two-position peak. Change where the constructor can attach and distribute material and check support before commitment. Preserve the full matched replication and independent audit before scaling.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Test new geometric access.** All sixteen movement subsets received identical development coverage in [E5a](results/joint-response/response-audit-20261227-28/REPORT.md). The full step missed failures on every start. Extra members helped a nominal minimum on A but lost the benefit on displacement. B passed the first nine positions on both grids, then failed a different placement from its local bend loss. All starts acquired junction pixels in a minimized bend. Compare joint edits with and without new attachment access under the same limits. Preserve the full audit.
 
 **Reconsider the active pair.** In [E4](results/joint-response/response-audit-20261227-26/REPORT.md) all six new free branches survived both development positions. Every new join failed support. B cleared both positions with a mixed intervention. C cleared every local audit. All ordinary failures on B and C involved a different pair from the one chosen for intervention. Test a renewed decision over all members after measuring the first changes. Compare restricting that decision to the original pair on the same evidence.
 

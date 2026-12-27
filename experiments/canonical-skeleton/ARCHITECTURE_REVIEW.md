@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E4](results/joint-response/response-audit-20261227-26/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E5a](results/joint-response/response-audit-20261227-28/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Test new attachment sites before refining a displacement, 27 December 2026
+
+[E5a](results/joint-response/response-audit-20261227-28/REPORT.md) found a useful change on A and B but no reduction in the supported two-position peak from moving outside the original pair. The predicted simultaneous steps missed 2, 1 and 8 failures in 150 measured rows. Subset remeasurement mattered. Without physical screening, C's .736299 would conceal a lost branch. In A even the best unsupported movement left the fork pair above threshold. B had eight supported development choices and failed the full audit despite clearing nine offsets. Which of the other choices would survive remains unknown.
+
+Preserve dynamic access to all members, early exact pruning and the physical comparison of subsets. Move effort from a local forecast to changing support and where paths meet. Keep already measured alternatives in competition as displacement evidence arrives. Compare with those new interventions withheld on the same data. Count local and alignment failures separately. Preserving components and holes during minimization is insufficient to preserve incidence. Leave all guards in force.
 
 ## Recompute which members need to move, 27 December 2026
 
