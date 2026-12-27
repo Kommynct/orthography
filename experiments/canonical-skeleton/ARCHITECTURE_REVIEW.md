@@ -1,6 +1,10 @@
 # Architecture review
 
-Decisions through [R3](results/joint-response/response-audit-20261227-19/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R4](results/joint-response/response-audit-20261227-20/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Separate a failed reference from a failed search, 27 December 2026
+
+[R4](results/joint-response/response-audit-20261227-20/REPORT.md) passed the geometry and support checks in every corner. The hidden joint endpoint cleared the existing deficits and introduced 16 new failures on the changed pair, despite passing the first seventeen offsets. The opportunity check correctly withheld it. This says nothing about the reach of the R3 search. Preserve the joint solver. Use a single fresh source and cross independently varied hidden components on the full placement grid. Keep source measurements independent. This can show whether the obstruction varies with either hidden edit at fixed input. Require one independently verified full reference before access. Retain all screens, including adverse ones, without giving them repair credit or changing the solver budget.
 
 ## Preserve coupled proposals and test their transfer, 27 December 2026
 

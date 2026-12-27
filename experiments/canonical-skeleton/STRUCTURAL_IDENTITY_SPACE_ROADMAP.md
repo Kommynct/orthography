@@ -1,6 +1,6 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v26 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v27 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
 Work on the first unmet exit condition. **Stage 3 remains open.** [R3](results/joint-response/response-audit-20261227-19/REPORT.md) recovered a joint intervention including a previously clear member. Require disjoint replication with the same method, signed and flat transfer and a separate new-transform test. Then attempt collective construction from empty.
 
@@ -68,6 +68,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 ### From demonstrated access to discovery
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
+
+**Reference gate.** [R4](results/joint-response/response-audit-20261227-20/REPORT.md) had no feasible corner. The two edits together introduced 16 failures missed through seventeen offsets. The independent radius probes were physically active and optically flat. The solver did not run. Vary hidden changes in one fixed batch on a fresh start before the full reference check. Preserve the original thresholds and all transactions. Screened variants are neither independent starts nor solver attempts.
 
 **First joint recovery.** [R3](results/joint-response/response-audit-20261227-19/REPORT.md) opened a path and divided a cavity together. A protected pair lost all 6,535 passes under either individual change. Only the sealed joint change qualified. Only two sites admitted this operator. Repeat it on an independent draw under the same constraints. Preserve the complete matched factorial. Require signed effects, a verified local plateau and new transforms held beyond submission. Reassess the stage at that result. No need for another supplied example of this interaction.
 
