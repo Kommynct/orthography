@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D9](results/joint-response/response-audit-20261227-05/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D10](results/joint-response/response-audit-20261227-06/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Feasible endpoint, two ambiguous starting lines, 27 December 2026
+
+[D10](results/joint-response/response-audit-20261227-06/REPORT.md) establishes a fully supported endpoint at four in the supplied domain. The two predicted pairs both fail all 6,535 starting rows and clear completely. Nothing new fails. But the initial line acquires three junctions and three extra tips only at 14 px minimized placements 19 and 31. No rollback exception. This separates bounded existence from complete repair.
+
+These two views alone prevent a positive decision. Reopen the specific numerical question [in D11](EXACT_REDRAW.md) with the original observer binding. Compare exact final rounding against the same fitted samples, including prior curved counterexamples. No correction to scoring or new seed.
 
 ## Edit the shared endpoint, 27 December 2026
 

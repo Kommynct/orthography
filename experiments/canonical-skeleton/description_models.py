@@ -253,15 +253,52 @@ def describe_chain(chain: list[tuple[int,int]], terminal_start: bool,
     return chosen
 
 
+def exact_pixels(kind: str, coordinates: np.ndarray, parameters: np.ndarray) -> np.ndarray:
+    """Round the polynomial on the supplied binary64 inputs exactly, ties to even.
+
+    This optional redraw path does not participate in fit selection. Every
+    denominator of a finite binary float is a power of two, so their maximum
+    is a common multiple. Keep integer numerators until the final rounding.
+    """
+    degree = {"line":1, "quadratic":2}.get(kind)
+    p = np.asarray(coordinates,dtype=np.float64)
+    t = np.asarray(parameters,dtype=np.float64)
+    if (degree is None or p.shape!=(degree+1,2) or t.ndim!=1 or
+            not np.isfinite(p).all() or not np.all((t>=0)&(t<=1))):
+        raise ValueError("invalid primitive or redraw parameters")
+    ratios = [float(v).as_integer_ratio() for v in p.ravel()]
+    scale = max(d for _,d in ratios)
+    coeff = [n*(scale//d) for n,d in ratios]
+    result = np.empty((len(t),2),dtype=np.int64)
+    for i,x in enumerate(t):
+        u,d = float(x).as_integer_ratio()
+        v = d-u
+        denom = scale*d**degree
+        for j in (0,1):
+            if degree==1:
+                numerator = v*coeff[j]+u*coeff[2+j]
+            else:
+                numerator = v*v*coeff[j]+2*u*v*coeff[2+j]+u*u*coeff[4+j]
+            q,r = divmod(numerator,denom)
+            result[i,j] = q+int(2*r>denom or (2*r==denom and q%2==1))
+    return result
+
+
 def rasterize(chain: list[tuple[int,int]], chosen: list[Primitive],
-              shape: tuple[int,int]) -> np.ndarray:
+              shape: tuple[int,int], *, rounder=None) -> np.ndarray:
     result=np.zeros(shape,dtype=bool)
     for step in chosen:
         length=float(np.linalg.norm(np.diff(np.asarray(chain[step.start:step.end+1],
                                                   dtype=float),axis=0),axis=1).sum())
         count=max(2,int(math.ceil(length*2)))
-        sampled=_evaluate(step.kind,step.coordinates,np.linspace(0.,1.,count))
-        rounded=np.rint(sampled).astype(int)
+        t=np.linspace(0.,1.,count)
+        if rounder is None:
+            sampled=_evaluate(step.kind,step.coordinates,t)
+            rounded=np.rint(sampled).astype(int)
+        else:
+            rounded=rounder(step.kind,step.coordinates,t)
+            if rounded.shape!=(count,2) or not np.issubdtype(rounded.dtype,np.integer):
+                raise ValueError("invalid pixel indices")
         for (y0,x0),(y1,x1) in zip(rounded,rounded[1:]):
             rr,cc=line(int(y0),int(x0),int(y1),int(x1))
             if (rr.min()<0 or cc.min()<0 or rr.max()>=shape[0] or
