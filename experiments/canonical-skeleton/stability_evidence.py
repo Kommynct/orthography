@@ -198,6 +198,9 @@ def examine(folder,trace,accepted,live):
                     intact=all(not any(journal["items"][x]["local"]["score"]) for x in (old_tag,new,j))))
             changes_by_tag.append(dict(source=old_tag,trial=new,comparisons=common))
         domain["motion"] = changes_by_tag
+        if "distribution" in trace:
+            from turn_evidence import report as measure_turns
+            domain["distribution"] = measure_turns(folder,journal,trace,pairs)
     facts = {tuple(g["tags"]):g for g in trace["reliance"]["groups"]}
     assert set(facts)==passes
     if "expansion" in trace:

@@ -25,24 +25,12 @@ def encode(x):
     return json.dumps(x,allow_nan=False,sort_keys=True,separators=(",",":")).encode()
 
 
-def initial(root):
+def sealed_requests(root):
     spec = read(root/"starts.json")
     assert set(spec)=={"entropy","requests"}
     streams = [spec["entropy"][i:i+32] for i in range(0,128,32)]
     assert len(bytes.fromhex(spec["entropy"]))==64 and len(set(streams))==4
     assert list(spec["requests"])==ARMS
-    index = read(root/"index.json")
-    assert index["arms"]==ARMS
-    views = ["axis"]+[f"{s}/{kind}" for s in (14,18,24) for kind in ("raw","minimized")]
-    rows = [[i,j,c,x,y] for i,j in PAIRS for c in views for x,y in
-            product(range(33 if c!="axis" else 1),repeat=2)]
-    assert rows==index["rows"] and len(rows)==39210 and index["layers"]==t.LAYER.tolist()
-    assert np.array_equal(index["phases"],t.PHASES) and np.array_equal(index["transforms"],d.GRID)
-    assert len(set(t.PHASES))==33 and len(d.GRID)==1200
-    request = read(Path(__file__).parent/"response-audit-request.json")
-    assert index["source"]==request["source_commit"] and index["request"]==os.environ["GITHUB_SHA"]
-    assert index["run"]==os.environ["GITHUB_RUN_ID"]
-    panel(read(root/"transfer.json"))
     manifest = read(root/"sealed.json")
     assert len(manifest)==44
     for name,digest in manifest.items():
@@ -56,7 +44,24 @@ def initial(root):
         for part in ("receipt.json","response.json","pixels.npz","GALLERY.md","controls.png",
                      "generated-axes.png","raw-controls.png","minimized-controls.png"):
             assert arm+"/search/"+part in manifest
-    return spec["requests"],rows
+    return spec["requests"]
+
+
+def initial(root):
+    requests = sealed_requests(root)
+    index = read(root/"index.json")
+    assert index["arms"]==ARMS
+    views = ["axis"]+[f"{s}/{kind}" for s in (14,18,24) for kind in ("raw","minimized")]
+    rows = [[i,j,c,x,y] for i,j in PAIRS for c in views for x,y in
+            product(range(33 if c!="axis" else 1),repeat=2)]
+    assert rows==index["rows"] and len(rows)==39210 and index["layers"]==t.LAYER.tolist()
+    assert np.array_equal(index["phases"],t.PHASES) and np.array_equal(index["transforms"],d.GRID)
+    assert len(set(t.PHASES))==33 and len(d.GRID)==1200
+    request = read(Path(__file__).parent/"response-audit-request.json")
+    assert index["source"]==request["source_commit"] and index["request"]==os.environ["GITHUB_SHA"]
+    assert index["run"]==os.environ["GITHUB_RUN_ID"]
+    panel(read(root/"transfer.json"))
+    return requests,rows
 
 
 def table(journal):
@@ -442,7 +447,7 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=F
     return metrics,scores(current)
 
 
-def inspect_trace(arm,folder,request):
+def sealed_reply(folder,request):
     search = folder/"search"
     receipt = read(search/"receipt.json")
     reply = read(search/"response.json")
@@ -468,7 +473,14 @@ def inspect_trace(arm,folder,request):
     assert all(z["export"]["state"]["graph"]["edges"] for z in items)
     assert all(len(z["export"]["state"]["graph"]["edges"])==4 for z in items[:4])
     assert log["frames"][0]==["collective",IDENTITY,0]
-    scores = table(log)
+    return reply,receipt,pinned,table(log)
+
+
+def inspect_trace(arm,folder,request):
+    reply,receipt,pinned,scores = sealed_reply(folder,request)
+    log = reply["journal"]
+    items = log["items"]
+    search = folder/"search"
     baseline = scores(IDENTITY)
     trace = []
     if arm=="H":
@@ -513,12 +525,15 @@ def inspect_trace(arm,folder,request):
         assert "experiments/canonical-skeleton/contact_motion.py" in pinned
         assert "experiments/canonical-skeleton/accessible_branches.py" in pinned
         assert "experiments/canonical-skeleton/filled_area.py" in pinned
-        for name in ("live_purchases","shared_purchases"):
+        for name in ("live_purchases","shared_purchases","turn_distribution"):
             assert "experiments/canonical-skeleton/"+name+".py" in pinned
         assert not any("verify_live_purchases" in p or "verify_shared_purchases" in p or
                        "purchase_study" in p for p in reply["imports"])
         assert {"certificate","allowance"}<=log["events"][-1].keys()
-        assert not any("verify_filled_area" in p for p in reply["imports"])
+        assert not any("verify_filled_area" in p or "verify_turn_distribution" in p
+                       or "turn_evidence" in p for p in reply["imports"])
+        for edit in log["events"][-1]["edits"]:
+            assert ("distribution" in edit)==(edit["action"]=="contact motion")
         assert all("allocation" in e for e in log["events"][2]["edits"])
         assert not any(any(name in p for name in ("verify_contact_motion",
                        "verify_accessible_branches","placement_coverage","placement_panels",
@@ -695,6 +710,44 @@ def search_parity(root):
            pixels=set(p)==set(q0) and all(np.array_equal(p[k],q0[k]) for k in p))
 
 
+def check_submission(arm,reply,scores):
+    log = reply["journal"]
+    if arm=="H":
+        assert not log["events"] and log["cost"]==36 and log["table"]["units"]==1050
+        return None
+    assert log["cost"]==35 and len(log["items"])==20
+    tags = log["events"][-1]["selected"]
+    assert len(tags)==4 and tags==reply["result"]["final"]
+    assert all(0<=k<20 and k%4==i and log["items"][k]["phases"]==2
+               for i,k in enumerate(tags))
+    values = scores(tags,True)
+    assert values.shape==(150,) and np.array_equal(values,reply["result"]["measured"])
+    assert [log["items"][k]["export"]["state"] for k in tags]==reply["final"]
+    return tags
+
+
+def preflight(root):
+    """Check sealed commitments before spending the independent challenge.
+
+    Reuse exact table records only. A high score or a guard failure is a
+    scientific outcome and cannot suppress or change any submission.
+    """
+    requests = sealed_requests(root)
+    work = {}
+    for arm in ARMS:
+        reply,receipt,pins,scores = sealed_reply(root/arm,requests[arm])
+        tags = check_submission(arm,reply,scores)
+        log = reply["journal"]
+        work[arm] = dict(tags=tags,projections=log["cost"],units=log["table"]["units"],
+                         pinned=len(pins),digest=receipt["first"]["response_sha256"])
+    checks = search_parity(root)
+    result = dict(arms=work,parity=checks,starts=sha256((root/"starts.json").read_bytes()).hexdigest(),
+                  seal=sha256((root/"sealed.json").read_bytes()).hexdigest())
+    save(root/"preflight.json",result)
+    assert all(checks.values())
+    print("Preflight commitment",sha256((root/"preflight.json").read_bytes()).hexdigest(),flush=True)
+
+
 def summarize(root):
     requests,rows = initial(root)
     decisions = read(root/"transactions.json")
@@ -730,6 +783,18 @@ def summarize(root):
     assert history["H"][0]==history["A"][0]
     assert history["A"][0]!=history["B"][0]!=history["C"][0] and history["C"][0]!=history["A"][0]
     checks = search_parity(root)
+    early = read(root/"preflight.json")
+    assert early["parity"]==checks and all(checks.values())
+    for label in ("starts","seal"):
+        name = "sealed.json" if label=="seal" else "starts.json"
+        assert early[label]==sha256((root/name).read_bytes()).hexdigest()
+    for arm in ARMS:
+        search = measurements[arm]["search"]
+        record = early["arms"][arm]
+        assert record["digest"]==read(root/arm/"search"/"receipt.json")["first"]["response_sha256"]
+        assert record["pinned"]==len(search["pinned"])
+        assert [record["projections"],record["units"]]==[search["renders"],search["units"]]
+        assert record["tags"]==(None if arm=="H" else search["trace"]["choice"]["tags"])
     equivariant = history["A"]==history["P"] and all(checks.values())
     for i,j in (("A","P"),("A","H"),("A","C"),("C","B"),("A","B")):
         fixed = [k for k in range(4) if history[i][-1][k]==history[j][-1][k]]

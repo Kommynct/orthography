@@ -20,9 +20,9 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       PYTHONNOUSERSITE: '1'
-      AUDIT_ID: response-audit-20261227-47
+      AUDIT_ID: response-audit-20261227-48
       AUDIT_MODE: collective-four
-      SOURCE_PARENT: 87968856a7b84ad7848f0d9eca69614ad135f1cf
+      SOURCE_PARENT: a85da2f2650ded88747ad615b5c2acd29397c991
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -51,7 +51,7 @@ jobs:
           assert parents('HEAD')==['parent '+r['source_commit']]
           assert parents('HEAD^')==['parent '+os.environ['SOURCE_PARENT']]
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "befdc586297ebcbcfbe523986b0884a230d9d89e"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "d933ed54f4c77f796b742bd8971a34d70f98ea42"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then
@@ -75,7 +75,7 @@ jobs:
           "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,shapely,PIL; assert (numpy.__version__,scipy.__version__,shapely.__version__,PIL.__version__)==("2.3.5","1.17.0","2.1.2","12.3.0")'
           "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
           "$RUNNER_TEMP/physical-env/bin/python" -I ci/audit_guard.py inventory > "$RUNNER_TEMP/verified-inputs.sha256"
-      - name: Verify two spending limits and all five fresh transactions
+      - name: Check sealed submissions, curvature changes and all five fresh transactions
         id: diagnosis
         run: |
           set -euo pipefail

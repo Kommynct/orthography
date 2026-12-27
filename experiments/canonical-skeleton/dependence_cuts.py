@@ -68,7 +68,10 @@ def report(items,domain,facts,trace,pairs):
         result["purchases"] = dict(baseline=summarize(sorted(control)),added=summarize(sorted(new)),
                                    resolved=sorted(resolved),passes=sorted(new),
                                    novel=sorted(set(map(inventory,new))-set(map(inventory,control))))
-    for key,data in trace["expansion"].items():
+    families = dict(trace["expansion"])
+    if "distribution" in trace:
+        families["distribution"] = trace["distribution"]
+    for key,data in families.items():
         changed = set(data["tags"])
         base = [g for g in groups if changed.isdisjoint(g)]
         used = [g for g in groups if not changed.isdisjoint(g)]

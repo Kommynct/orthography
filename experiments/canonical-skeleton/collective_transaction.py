@@ -82,6 +82,8 @@ def audit(root):
     req = read(HERE/"response-audit-request.json")
     check(req["protected"]=="never_read" and req["mode"]=="collective-four" and
           root.name==req["id"] and os.environ["GITHUB_RUN_ATTEMPT"]=="1","request")
+    from verify_collective_transaction import preflight
+    preflight(root)
     draw = os.urandom(96)
     save(root/"transfer.json",dict(entropy=draw.hex(),matrices=grid(draw)))
     print("Held commitment",sha256((root/"transfer.json").read_bytes()).hexdigest(),flush=True)

@@ -149,6 +149,12 @@ def verify(folder,journal,pivot,priority,reserved):
             contributions.append(np.asarray(v["away"])*score**12)
         force = [fsum(row) for row in np.asarray(contributions).reshape(3,-1).T]
         same(r["force"],np.reshape(force,drift.shape),1.e-12)
-        check_graph(local["axis"],items[i+16]["local"]["axis"],r)
+        target = items[i+16]["local"]["axis"]
+        if "distribution" in r:
+            from verify_turn_distribution import verify as check_turn
+            proof = r["distribution"]
+            check_turn(proof,target,r["blur"])
+            target = proof["input"]
+        check_graph(local["axis"],target,r)
         moved.add(16+i)
     return moved

@@ -475,6 +475,11 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
                     matched_pairs=pair_access(baseline),pairs=pair_access(absent))
     if last.get("policy")=="contact motion":
         extra["motion"] = withhold(motion)
+        if "certificate" in last or any("distribution" in r for r in last["edits"]):
+            turns = {16+i for i,r in enumerate(last["edits"])
+                     if r.get("distribution",{}).get("applied")}
+            assert turns<=motion
+            extra["distribution"] = withhold(turns)
     if reserve:
         extra["reserve"] = dict(withhold(changed),readings=readings)
     if any("allocation" in e for e in journal["events"][2]["edits"]):

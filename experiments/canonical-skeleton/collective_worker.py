@@ -67,7 +67,8 @@ def build():
     import collective_activation as joint
     from development_journal import Journal
     from joint_routing import optimize
-    from filled_area import plan,reallocate
+    from filled_area import plan
+    from turn_distribution import reallocate
     from contact_motion import decide
     from live_purchases import allocate
     import physical_response  # binding LP smoke test, loaded before containment
