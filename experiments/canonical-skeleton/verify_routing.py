@@ -187,16 +187,33 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         assert last["loads"][i]==r["load"]==load
         src,dst = items[pivot[i]],items[i+16]
         assert r["missing"]==len(src["local"]["missing"])
-        live_intervention(src["local"]["axis"],dst["local"]["axis"],r)
+        from verify_apertures import check_change
+        check_change(src["local"]["axis"],dst["local"]["axis"],r)
     shifted.update(range(16,20))
     assert shifted=={k for k,z in enumerate(items) if z["phases"]==2}
     matched = [v for v in groups if all(v[i] in (pivot[i],16+i) for i in SLOTS)]
-    for v in matched:
+    blocked = set()
+    if not any(inspect(pivot)["local"]):
+        for k in range(16,20):
+            local = items[k]["local"]
+            if local["bad"] or local["unresolved"] or local["missing"]:
+                blocked.add(k)
+    assert last["blocked"]==sorted(blocked)
+    for v in groups:
+        if blocked.intersection(v):
+            assert inspect(v)["key"][0]>inspect(pivot)["key"][0]
+    retained = [v for v in matched if blocked.isdisjoint(v)]
+    for v in retained:
         done.update(edges(v))
     seen.update(done)
-    assert len(matched)==16 and cost()-before==450
-    assert list(ordered(matched)[0]["tags"])==last["matched"]
-    chosen,finalists = reconstruct(last,groups,1295,pivot)
+    paid = cost()-before
+    active = 4-len(blocked)
+    assert len(matched)==16 and len(retained)==2**active and pivot in retained
+    assert last["paid"]==paid==25*(3*active+active*(active-1)//2)
+    assert list(ordered(retained)[0]["tags"])==last["matched"]
+    remaining = [v for v in groups if blocked.isdisjoint(v)]
+    chosen,finalists = reconstruct(last,remaining,1295,pivot)
+    assert all(blocked.isdisjoint(pair) for pair in seen)
     assert seen==scores.edges and cost()==journal["table"]["units"]
     assert all(len(scores.edge(*p,True))==25 for p in done)
     assert reply["result"]["final"]==list(chosen)
@@ -258,7 +275,20 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
 
     # Finite comparison under exactly the same observations. The common
     # control occurs once in the plate even when reused in many contrasts.
-    matched_rows = [detail(bound[k]) for k in matched]
+    matched_rows = [dict(tags=k,complete=k in measured,blocked=sorted(blocked.intersection(k)),
+                         observation=detail(bound[k]) if k in measured else None) for k in matched]
+    assert all(d["complete"]==bool(not d["blocked"]) for d in matched_rows)
+    def stage(k):
+        if k not in moved:
+            return "missing displacement"
+        if not viable(displaced[k]):
+            return "lost support"
+        if k not in measured:
+            return "failed known edge" if not viable(bound[k]) else "missing crossing"
+        return "passed" if viable(bound[k]) else "lost crossing"
+    survival = [dict(tags=k,status=stage(k),nominal=fresh[k]["peak"],
+               missing_edges=sorted(edges(k)-done),lower=detail(bound[k]))
+               for k in groups if k in nominal and viable(fresh[k])]
     new = [v for v in groups if max(v)>=16]
     kept = [v for v in original if v in measured]
     assert rank(bound[min(kept,key=lambda k:rank(bound[k]))])<=rank(bound[pivot])
@@ -301,18 +331,19 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     fixed = [k for k,p in enumerate(PAIRS) if all(chosen[i]==pivot[i] for i in p)]
     for k in fixed:
         assert np.array_equal(prior.reshape(6,25)[k],after.reshape(6,25)[k])
-    shared = {16+i for i,e in enumerate(last["edits"]) if e["action"]=="share wall"}
+    shared = {16+i for i,e in enumerate(last["edits"]) if e["action"]=="aperture flow"}
     off,on = partition(matched,shared)
     excluded,included = partition(groups,shared)
     assert len(off)==2**(4-len(shared)) and pivot in off
     assert len(excluded)==4**len(shared)*5**(4-len(shared))
     # The treatment-free comparison preserves every other edit and uses
     # identical immutable measurements. No imputation for missing edges.
-    wall = dict(tags=sorted(shared),withheld=describe(off),applied=describe(on),
-                without=describe(excluded),with_wall=describe(included),
+    flow = dict(tags=sorted(shared),withheld=describe(off),applied=describe(on),
+                without=describe(excluded),with_flow=describe(included),
                 matched_pairs=pair_access(off),pairs=pair_access(excluded))
-    return dict(wall=wall,waves=trace,work=dict(initial=initial,before=before,matched=450,
-           extra=cost()-before-450,units=cost(),edges=len(seen),crossed=len(done)),
+    return dict(flow=flow,survival=survival,blocked=sorted(blocked),waves=trace,
+           work=dict(initial=initial,before=before,matched=paid,saved=450-paid,
+           extra=cost()-before-paid,units=cost(),edges=len(seen),crossed=len(done)),
            pivot=detail(control[0]),choice=detail(bound[chosen]),matched_rows=matched_rows,
            matched=describe(matched),prior=describe(original),added=describe(new),
            all=describe(groups),tags=by_tag,prior_pairs=pair_access(original),

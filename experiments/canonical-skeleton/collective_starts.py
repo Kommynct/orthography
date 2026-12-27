@@ -91,7 +91,7 @@ def show(folder,archive,pixels):
         image.save(folder/"choices.png")
         text.extend(["","Choices 0–624 follow four base-five digits in slot order. "
                      "Digit zero retains activation. Digits 1–3 use earlier changes. "
-                     "Digit 4 shares a wall inside an opening or reallocates an open path "
+                     "Digit 4 fits two separately bounded spaces or reallocates an open path "
                      "on the two-position pivot "
                      f"(choice {outcomes.index(selected[3])}). "
                      "A plus marks a complete two-position choice. A star marks the submission. "

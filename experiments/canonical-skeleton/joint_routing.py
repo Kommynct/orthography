@@ -9,7 +9,7 @@ from math import fsum
 import numpy as np
 
 from joint_competition import initialize, objective, preference, transition
-from shared_wall import redistribute as allocate
+from aperture_flow import redistribute as allocate
 
 
 def domain(n):
@@ -132,14 +132,20 @@ def optimize(coeff,start,log):
     for k in added:
         log.local(k)
     matched = list(product(*zip(pivot,added,strict=True)))
-    required = set.union(*(links(k) for k in matched))
-    assert len(required)==24 and required&book.full==links(pivot)
+    # With a clean pivot, any local defect loses on the first key, whatever
+    # subsequent measurements would show. Leave those crossings explicitly open.
+    clean = not any(book.lower(pivot)[0][:3])
+    blocked = {k for k in added if clean and any(log.local(k)["score"])}
+    retained = [k for k in matched if blocked.isdisjoint(k)]
+    required = set.union(*(links(k) for k in retained))
+    assert len(retained)==2**(4-len(blocked)) and required&book.full==links(pivot)
     for edge in sorted(required-book.full):
         book.complete(edge)
-    assert log.table.units==control["units"]+450
-    paired = min(matched,key=book.lower)
-    chosen,final = book.choose(domain(5),log.table.limit)
+    paid = log.table.units-control["units"]
+    assert paid==25*(len(required)-6)<=450
+    paired = min(retained,key=book.lower)
+    chosen,final = book.choose([k for k in domain(5) if blocked.isdisjoint(k)],log.table.limit)
     assert log.budget==35 and log.table.units<=1295
     log.trace.append(dict(start=pivot,trial=added,edits=details,loads=loads,
-                     matched=paired,selected=chosen,**final,**transition(log,pivot,chosen)))
+                     matched=paired,blocked=sorted(blocked),paid=paid,selected=chosen,**final,**transition(log,pivot,chosen)))
     return [log.items[k]["s"] for k in chosen],dict(final=chosen,measured=log.score(chosen))

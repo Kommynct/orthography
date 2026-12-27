@@ -487,7 +487,10 @@ def inspect_trace(arm,folder,request):
         from verify_routing import verify_optical
         for item in items:
             verify_optical(item)
+        assert not any("verify_connectivity" in p or "verify_apertures" in p for p in reply["imports"])
+        from verify_connectivity import recount
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True)
+        trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
 
