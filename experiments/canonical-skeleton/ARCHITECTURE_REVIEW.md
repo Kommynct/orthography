@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E1](results/joint-response/response-audit-20261227-23/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E2](results/joint-response/response-audit-20261227-24/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Change the limiting relationships, 27 December 2026
+
+[E2](results/joint-response/response-audit-20261227-24/REPORT.md) establishes a conditional benefit from retaining alternatives. On the crossed start the best supported nominal peak fell from .791667 to .720792. The second view eliminated every nominal solution. The independent starts never reached a viable nominal quartet. One submission retained every required feature at all 33 placements but failed 6,604 ordinary comparisons. Neither local persistence nor better selection alone resolves this.
+
+Preserve the earlier measurements. Use the joint scores and first physical loss to decide which paths to move and how. The final reversing wave produced no supported option on any distinct start. All four finalists on each start retained the limiting pair of the chosen group. Use the same work to propose alternatives that can actually change this comparison or recover an otherwise promising loss. Quantify conditional access, loss on displacement and the cost of checking incompatible choices separately. Keep topology access general and the held panel sealed.
 
 ## Keep supported changes in competition, 27 December 2026
 
