@@ -107,7 +107,47 @@ def coupling(options,curves):
     return dict(all=domain(peaks),screened=domain(peaks[local]))
 
 
-def inspect_competition(reply,folder,scores):
+def graph_counts(graph):
+    """Independently recompute incidence of one connected program."""
+    adjacency = [set() for _ in graph["nodes"]]
+    for i,j in graph["edges"]:
+        assert i!=j and j not in adjacency[i]
+        adjacency[i].add(j)
+        adjacency[j].add(i)
+    used = {0}
+    queue = [0]
+    while queue:
+        k = queue.pop()
+        for i in adjacency[k]-used:
+            used.add(i)
+            queue.append(i)
+    assert len(used)==len(adjacency)
+    return (sum(len(a)==1 for a in adjacency),sum(len(a)>2 for a in adjacency),
+            len(graph["edges"])+1-len(used))
+
+
+def growth_proof(before,after,edit,join):
+    tips,hubs,cycles = graph_counts(before)
+    opened = int(not tips)
+    n = edit["outlets"]
+    assert n in (1,2) and n==(2 if tips==2 and hubs==cycles==0 else 1)
+    assert edit["action"]==("join" if join else "branch") and len(edit["link"])>0
+    assert edit["inserted"]==bool(opened) and .68<=edit["contraction"]<=1.
+    assert graph_counts(after)==(tips+opened+(-n if join else n),
+                                hubs+opened+n,cycles+(n if join else 0))
+
+
+def contrast_groups(expanded):
+    # Two 3 x 3 tables using identical anchor, sites, score rows and screen.
+    # The remaining eight combinations mix operators across the two sites.
+    reach = {v for v in expanded if all(k<20 for k in v)}
+    growth = {v for v in expanded if all(k<16 or k>=20 for k in v)}
+    mixed = set(expanded)-reach-growth
+    assert len(reach)==len(growth)==9 and len(reach&growth)==1 and len(mixed)==8
+    return dict(reach=reach,growth=growth,mixed=mixed)
+
+
+def inspect_competition(reply,folder,scores,compare=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
@@ -215,16 +255,22 @@ def inspect_competition(reply,folder,scores):
         assert e["trial"]==[16+2*wave,17+2*wave] and len(e["edits"])==2
         for slot,k,edit in zip(sites,e["trial"],e["edits"],strict=True):
             assert items[k]["export"]["identity"]==slot
-            assert edit["pressure"]==loads[slot] and edit["paths"]
+            assert edit["pressure"]==loads[slot]
             loss = float(bool(items[anchor[slot]]["local"]["missing"]))
             assert edit["observed_loss"]==loss
-            if wave<3:
-                expect = wave-1
+            if compare and wave>=2:
+                growth_proof(items[anchor[slot]]["local"]["axis"],items[k]["local"]["axis"],
+                             edit,wave==3)
             else:
-                profile = [min((r for t,r in neighborhood.items() if t[slot]==label),key=rank)
-                           for label in domains[slot][1:]]
-                expect = -.5 if rank(profile[0])<rank(profile[2]) else .5
-            assert edit["step"]==expect
+                if compare:
+                    expect = 2*wave-1
+                elif wave<3:
+                    expect = wave-1
+                else:
+                    profile = [min((r for t,r in neighborhood.items() if t[slot]==label),key=rank)
+                               for label in domains[slot][1:]]
+                    expect = -.5 if rank(profile[0])<rank(profile[2]) else .5
+                assert edit["step"]==expect and edit["paths"]
             domains[slot].append(k)
         neighborhood = {k:row(k,anchor) for k in product(*domains)}
         assert e["choices"]==len(neighborhood)==(wave+2)**2
@@ -315,6 +361,31 @@ def inspect_competition(reply,folder,scores):
                    fixed=[i for i,p in enumerate(PAIRS) if all(current[j]==anchor[j] for j in p)])
     for i in metrics["fixed"]:
         assert np.array_equal(scores(anchor,True).reshape(6,25)[i],scores(current,True).reshape(6,25)[i])
+    if compare:
+        contrasts = {}
+        for operator,pool in contrast_groups(expanded).items():
+            keys = [k for k in expanded if k in pool]
+            completed = [candidates[k] for k in keys if links(k)<=edges]
+            displaced = [row(k,shifted) for k in keys if set(k)<=shifted]
+            pending = [k for k in keys if k in unfinished]
+            contrasts[operator] = dict(nominal=report([fresh[k] for k in keys]),
+                supported_after_shift=report(displaced) if displaced else None,
+                complete=report(completed) if completed else None,
+                pending=uncertainty(pending))
+        metrics["contrasts"] = contrasts
+        # A blocked option can be individually viable. Isolate its incident
+        # scores both next to the unchanged site and conditioned on any partner.
+        response = []
+        for k in range(16,24):
+            i = items[k]["export"]["identity"]
+            other, = [j for j in sites if j!=i]
+            matches = [t for t in expanded if t[i]==k]
+            single, = [t for t in matches if t[other]==anchor[other]]
+            assert len(matches)==5
+            response.append(dict(tag=k,site=i,operation=items[k]["export"].get("operation"),
+                single=detail(fresh[single]),with_partner=report([fresh[t] for t in matches]),
+                shifted=k in shifted,local=items[k]["local"]["score"]))
+        metrics["response"] = response
     return metrics,scores(current)
 
 
@@ -367,7 +438,7 @@ def inspect_trace(arm,folder,request):
         assert np.all(estimate[baseline<=.74]<=.74+1e-8)
         trace = dict(rank=r["rank"],flat=r["flat"],nonadditive=np.max(abs(np.array(r["diagonal_mixed"]))))
     else:
-        trace,estimate = inspect_competition(reply,folder,scores)
+        trace,estimate = inspect_competition(reply,folder,scores,compare=True)
     return reply,dict(renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
 

@@ -67,6 +67,7 @@ def build():
     import collective_activation as joint
     from development_journal import Journal
     from active_pair import optimize
+    import network_growth  # preload before locking the process
     from blind_worker import contain
     q = joint.q
     Image.init()
@@ -104,7 +105,7 @@ def build():
         states,meta = joint.activation(blank,delta,request["order"])
         start = log.project(states,"collective")
         if method=="poll":
-            chosen,detail = optimize(meta["coefficients"],start,log)
+            chosen,detail = optimize(meta["coefficients"],start,log,compare=True)
         else:
             chosen,detail = joint.historical(delta,start,log)
     output = dict(input=request,denied=denied,imports=sorted(accessed),empty=[q.serial(s) for s in blank],

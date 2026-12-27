@@ -76,7 +76,14 @@ def screen(log,anchor,groups,priority):
     return tested,trial,known
 
 
-def optimize(coeff,start,log):
+def compare_edits(state,wave,coeff,loss,pressure):
+    from network_growth import grow
+    if wave<2:
+        return restore(state,2*wave-1,coeff,loss,pressure)
+    return grow(state,wave==3,coeff,loss,pressure)
+
+
+def optimize(coeff,start,log,compare=False):
     anchor,priority,initial = initialize(coeff,start,log,3)
     assert log.table.units==672 and len(initial)==256
     log.extend(anchor,1,"anchor offset")
@@ -90,13 +97,17 @@ def optimize(coeff,start,log):
     for wave in range(4):
         states,edits = [],[]
         for i in sites:
-            x = wave-1 if wave<3 else refine(sorted(table,key=table.get),i)
-            evidence = log.local(anchor[i])
-            damage = float(bool(evidence["missing"]))
-            trial,details = restore(log.items[anchor[i]]["s"],x,normalized[i],damage,pressure[i])
+            source = log.items[anchor[i]]["s"]
+            damage = float(bool(log.local(anchor[i])["missing"]))
+            if compare:
+                trial,details = compare_edits(source,wave,normalized[i],damage,pressure[i])
+            else:
+                x = wave-1 if wave<3 else refine(sorted(table,key=table.get),i)
+                trial,details = restore(source,x,normalized[i],damage,pressure[i])
             states.append(trial)
             edits.append(details)
-        changed = log.project(states,"restore "+str(wave+1),sites)
+        label = ("reach minus","reach plus","branch","join")[wave] if compare else "restore "+str(wave+1)
+        changed = log.project(states,label,sites)
         for i,k in zip(sites,changed,strict=True):
             domains[i].append(k)
         for opt in product(*domains):
