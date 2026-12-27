@@ -64,6 +64,32 @@ class OpenSweep(unittest.TestCase):
             self.assertNotEqual(q.serial(other),current)
             self.assertNotEqual(r["width"],e["width"])
 
+    def test_projection_reads_physical_cap_after_slopes(self):
+        loop = open_path(stroke(),.17,.56)
+        trial,report = redistribute(loop,self.signal,self.load,0)
+        source = q.serial(loop)["graph"]
+        check_change(source,q.serial(trial)["graph"],report,self.signal)
+        # Move down exactly one bisection step, keeping the handles,
+        # scale and both reported costs consistent with the smaller path.
+        graph = trial.graph
+        s = report["factor"]
+        area = a.axis_quality(graph)["ideal_area"]
+        quantum = min(1.045,72.*s/area)/(2**18)
+        smaller = s-quantum
+        ratio = smaller/s
+        nodes = graph.nodes.copy()
+        nodes[:,:2] *= ratio
+        tiny = a.Graph(nodes,graph.edges,graph.handles*ratio)
+        p,w = a.arc_data(tiny)
+        p -= np.average(p,axis=0,weights=w)
+        cost = np.average(np.maximum(np.linalg.norm(p/[9.,9.2],axis=1)-.55,0.)**2,weights=w)
+        mass = a.axis_quality(tiny)["ideal_area"]
+        self.assertLessEqual(cost,.94*q.LIMITS["generated_peripheral"][0])
+        self.assertLess(mass,area)
+        forged = dict(report,factor=smaller,predicted_mass=mass,predicted_peripheral=cost)
+        with self.assertRaisesRegex(AssertionError,"next scale is also feasible"):
+            check_change(source,tiny.serial(),forged,self.signal)
+
     def test_ordered_controls_at_short_interval(self):
         p = np.array([[0.,0.],[3.,2.],[3.01,2.01],[8.,0.]])
         g = interpolate(p,np.eye(2),np.ones(len(p)))

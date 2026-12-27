@@ -17,7 +17,7 @@ def check_change(before,after,r,signal):
         from verify_routing import intervention
         return intervention(before,after,r)
     from joint_axis_restoration import Graph,arc_data,axis_quality,curves
-    import autonomous_free_geometry as q
+    import autonomous_free_geometry as geometry
     assert tips==hubs and tips in (0,1) and cycles==1
     assert r["action"]=="open sweep" and graph_counts(after)==(2,0,0)
     def graph(z):
@@ -44,7 +44,7 @@ def check_change(before,after,r,signal):
     x,y,z = signal
     pressure,peak = r["load"]["pressure"],r["load"]["peak"]
     force = np.tanh(3.*(pressure-.25)+peak-.74+.5*bool(r["missing"]))
-    blur = max(b*24./size for b,size in zip(q.c.CFG["simplification_blurs"],q.sr.SIZES,strict=True))
+    blur = max(b*24./size for b,size in zip(geometry.c.CFG["simplification_blurs"],geometry.sr.SIZES,strict=True))
     width = .95+.025*z-.02*force
     room = width+1.+blur
     reach,depth = 4*room+.36*blur*x,2*room-width+blur*(.22*force+.19*y)
@@ -110,10 +110,11 @@ def check_change(before,after,r,signal):
     slopes = [diff[0]]
     for a,b in zip(diff[:-1],diff[1:],strict=True):
         mid = []
-        for p,q in zip(a,b,strict=True):
+        for left,right in zip(a,b,strict=True):
             slope = 0.
-            if p*q>0.:
-                slope = np.sign(p)*min(abs(2./(1./p+1./q)),1.45*abs(p),1.45*abs(q))
+            if left*right>0.:
+                mean = abs(2./(1./left+1./right))
+                slope = np.sign(left)*min(mean,1.45*abs(left),1.45*abs(right))
             mid.append(slope)
         slopes.append(mid)
     slopes = factor*np.asarray([*slopes,diff[-1]])@frame
@@ -127,14 +128,14 @@ def check_change(before,after,r,signal):
     mass = axis_quality(new)["ideal_area"]
     # Verify the lower feasible endpoint of the eighteen bisections
     # independently from the materialized path, recovering its old scale.
-    cap = .94*q.LIMITS["generated_peripheral"][0]
+    cap = .94*geometry.LIMITS["generated_peripheral"][0]
     hi = min(1.045,72.*factor/mass)
     unit = hi/(2**18)
     tick = round(factor/unit)
     assert 0<tick<2**18 and abs(factor-tick*unit)<1.e-12
     if tick<2**18-1:
         upper = np.maximum(np.hypot(centered[:,0]/9.,centered[:,1]/9.2)*(tick+1)/tick-.55,0.)**2
-        assert np.average(upper,weights=w)>cap-1.e-13
+        assert np.average(upper,weights=w)>cap-1.e-13,"next scale is also feasible"
     same(mass,r["predicted_mass"])
     same(np.dot(w,cost)/w.sum(),r["predicted_peripheral"],1.e-12)
-    assert 0.<r["predicted_mass"]<=72. and 0.<=r["predicted_peripheral"]<=.94*q.LIMITS["generated_peripheral"][0]
+    assert 0.<r["predicted_mass"]<=72. and 0.<=r["predicted_peripheral"]<=cap
