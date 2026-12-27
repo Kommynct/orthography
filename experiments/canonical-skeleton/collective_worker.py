@@ -68,6 +68,7 @@ def build():
     from development_journal import Journal
     from joint_routing import optimize
     from shoulder_relaxation import plan
+    from completion_order import purchase
     import physical_response  # binding LP smoke test, loaded before containment
     from blind_worker import contain
     q = joint.q
@@ -121,7 +122,7 @@ def build():
         states,meta = joint.activation(blank,delta,request["order"])
         start = log.project(states,"collective")
         if method=="poll":
-            chosen,detail = optimize(meta["coefficients"],start,log,planner=plan)
+            chosen,detail = optimize(meta["coefficients"],start,log,planner=plan,completion=purchase)
         else:
             chosen,detail = joint.historical(delta,start,log)
     output = dict(input=request,denied=denied,imports=sorted(accessed),empty=[q.serial(s) for s in blank],

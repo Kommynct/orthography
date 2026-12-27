@@ -154,7 +154,7 @@ def contrast_groups(expanded):
     return dict(reach=reach,growth=growth,mixed=mixed)
 
 
-def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False,relaxing=False):
+def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False,relaxing=False,economic=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
@@ -281,7 +281,7 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=F
 
     if routing:
         from verify_routing import review
-        return review(reply,folder,scores,trace,current,required,row,step,rank,detail,report)
+        return review(reply,folder,scores,trace,current,required,row,step,rank,detail,report,economic=economic)
     anchor = current
     anchor_edges = links(anchor)
     base = row(anchor,anchor,anchor_edges)
@@ -501,8 +501,10 @@ def inspect_trace(arm,folder,request):
         assert "experiments/canonical-skeleton/conflict_bending.py" in pinned
         assert not any("verify_shoulder_relaxation" in p for p in reply["imports"])
         assert "experiments/canonical-skeleton/shoulder_relaxation.py" in pinned
+        assert "experiments/canonical-skeleton/completion_order.py" in pinned
+        assert not any("verify_completion_order" in p or "verify_bridges" in p for p in reply["imports"])
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
-                                            bending=True,relaxing=True)
+                                            bending=True,relaxing=True,economic=True)
         trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
@@ -623,7 +625,9 @@ def search_parity(root):
                   [(group(p["target"]),sorted(map(tag,p["edge"]))) for p in e.get("requests",[])],
                   [list(map(tag,p["shifted"])) for p in e.get("batches",[])],
                   [(group(p["default"]),sorted(map(tag,p["alternative"])),p["finish_cost"])
-                   for p in e.get("requests",[]) if "default" in p])
+                   for p in e.get("requests",[]) if "default" in p],
+                  [(group(p["leader"]),p["lower"],p["cost"],p["bill"],p["improve"],
+                    p["affordable"],p["reuse"]) for p in e.get("requests",[]) if "leader" in p])
                  for e in journal["events"]]
         edits = journal["events"][2]["edits"]
         steps.append([dict(edits[order.index(i)],**{

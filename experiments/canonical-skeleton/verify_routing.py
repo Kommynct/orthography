@@ -105,7 +105,7 @@ def live_intervention(before,after,record):
     return intervention(before,after,record)
 
 
-def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report):
+def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report,*,economic=False):
     from verify_collective_transaction import read
     journal = reply["journal"]
     items = journal["items"]
@@ -226,7 +226,14 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     assert list(ordered(retained)[0]["tags"])==last["matched"]
     remaining = [v for v in groups if blocked.isdisjoint(v)]
     paid_nominal,paid_full = seen.copy(),done.copy()
-    chosen,finalists = reconstruct(last,remaining,1295,pivot)
+    progress = None
+    if economic:
+        from verify_completion_order import reconstruct_purchases
+        progress,finalists = reconstruct_purchases(last,remaining,shifted,seen,done,priority,
+                                                 inspect,rank,cost,scores,journal["table"]["records"])
+        chosen = step(last,pivot,finalists[0])
+    else:
+        chosen,finalists = reconstruct(last,remaining,1295,pivot)
     assert all(blocked.isdisjoint(pair) for pair in seen)
     assert seen==scores.edges and cost()==journal["table"]["units"]
     assert all(len(scores.edge(*p,True))==25 for p in done)
@@ -366,36 +373,44 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
 
     # Replay the old purchase ordering to its first unobserved edge. The
     # private sets below start immediately after the common factorial.
-    def replay():
+    def replay(finish=False):
+        nominal,complete = set(paid_nominal),set(paid_full)
         ready = [k for k in remaining if set(k)<=shifted]
         purchases = []
         unknown = None
         def view(k):
-            return row(k,shifted,paid_full,paid_nominal)
+            return row(k,shifted,complete,nominal)
         def expense():
-            return 18*len(paid_full)+7*len(paid_nominal)
+            return 18*len(complete)+7*len(nominal)
         def price(p):
-            return 18 if p in paid_nominal else 25
+            return 18 if p in nominal else 25
         def eligible(k):
-            return [p for p in edges(k)-paid_full if expense()+price(p)<=1295]
+            return [p for p in edges(k)-complete if expense()+price(p)<=1295]
         def order_by_edge(p):
-            peak = max(scores.edge(*p,False)) if p in paid_nominal else 0.
-            return p not in paid_nominal,peak,sorted(priority[i%4] for i in p)
+            peak = max(scores.edge(*p,False)) if p in nominal else 0.
+            return p not in nominal,peak,sorted(priority[i%4] for i in p)
         while any(eligible(k) for k in ready):
-            group = min((view(k) for k in ready if eligible(k)),key=rank)["tags"]
+            candidates = sorted((view(k) for k in ready if eligible(k)),key=rank)
+            group = candidates[0]["tags"]
+            if finish:
+                short = [v for v in candidates if viable(v) and edges(v["tags"])<=nominal
+                         and expense()+18*len(edges(v["tags"])-complete)<=1295]
+                if short:
+                    group = min(short,key=lambda v:len(edges(v["tags"])-complete))["tags"]
             p = max(eligible(group),key=order_by_edge)
             record = dict(target=group,edge=p,cost=price(p))
             if p not in done:
                 unknown = record
                 break
             purchases.append(record)
-            paid_nominal.add(p)
-            paid_full.add(p)
-        full = [view(k) for k in ready if edges(k)<=paid_full]
+            nominal.add(p)
+            complete.add(p)
+        full = [view(k) for k in ready if edges(k)<=complete]
         assert full and len(full)<=len(finalists)
         return dict(requests=purchases,stopped=unknown,units=expense(),complete=report(full))
     previous = replay()
-    return dict(bend=bend,previous=previous,flow=flow,survival=survival,blocked=sorted(blocked),waves=trace,
+    extra = dict(progress=progress,earlier_order=replay(True)) if economic else {}
+    return dict(**extra,bend=bend,previous=previous,flow=flow,survival=survival,blocked=sorted(blocked),waves=trace,
            work=dict(initial=initial,before=before,matched=paid,saved=450-paid,
            extra=cost()-before-paid,units=cost(),edges=len(seen),crossed=len(done)),
            pivot=detail(control[0]),choice=detail(bound[chosen]),matched_rows=matched_rows,
