@@ -68,8 +68,7 @@ def build():
     from development_journal import Journal
     from joint_routing import optimize
     from shoulder_relaxation import plan
-    from development_stability import select
-    from terminal_reserve import reallocate
+    from contact_motion import decide,reallocate
     import physical_response  # binding LP smoke test, loaded before containment
     from blind_worker import contain
     q = joint.q
@@ -123,7 +122,7 @@ def build():
         states,meta = joint.activation(blank,delta,request["order"])
         start = log.project(states,"collective")
         if method=="poll":
-            chosen,detail = optimize(meta["coefficients"],start,log,planner=plan,completion=select,
+            chosen,detail = optimize(meta["coefficients"],start,log,planner=plan,completion=decide,
                                      reallocate=reallocate)
         else:
             chosen,detail = joint.historical(delta,start,log)

@@ -92,8 +92,8 @@ def show(folder,archive,pixels):
         text.extend(["","Choices 0–624 follow four base-five digits in slot order. "
                      "Digit zero retains activation. Digits 1–2 use the early edits. "
                      "Digit 3 reallocates turning in response to pair conflicts. "
-                     "Digit 4 opens a retained arc or reallocates an open path "
-                     "on the two-position pivot "
+                     "Digit 4 uses contact motion on supported pivot paths, terminal recovery "
+                     "on eligible donors or the earlier reallocation on other paths. Pivot "
                      f"(choice {outcomes.index(selected[3])}). "
                      "A plus marks a complete two-position choice. A star marks the submission. "
                      "Unmarked groups include incomplete comparisons, never implied passes. "
@@ -110,6 +110,16 @@ def show(folder,archive,pixels):
     (folder/"GALLERY.md").write_text("\n".join(text)+"\n")
 
 
+def two_lanes(names,first,second):
+    """Queue all first passes, then their dependent second passes on the same lanes."""
+    def follow(k,prior):
+        return second(k,prior.result())
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        initial = [pool.submit(first,k) for k in names]
+        final = [pool.submit(follow,k,f) for k,f in zip(names,initial,strict=True)]
+        return [f.result() for f in final]
+
+
 def collect(root,name):
     task = read(root/"starts.json")["requests"][name]
     folder = root/name/"search"
@@ -119,8 +129,15 @@ def collect(root,name):
     save(folder/"response.json",reply)
     np.savez_compressed(folder/"pixels.npz",**images)
     show(folder,reply,images)
+    return cost,set(images)
+
+
+def replay_search(root,name,first):
+    cost,keys = first
+    task = read(root/"starts.json")["requests"][name]
+    folder = root/name/"search"
     replay,others,work = run(task)
-    check(read(folder/"response.json")==replay and set(images)==set(others) and
+    check(read(folder/"response.json")==replay and keys==set(others) and
           cost["response_sha256"]==work["response_sha256"] and
           cost["input_sha256"]==work["input_sha256"],"response drift")
     with np.load(folder/"pixels.npz",allow_pickle=False) as stored:
@@ -136,8 +153,7 @@ def generate(root):
     raw = os.urandom(64)
     save(root/"starts.json",dict(entropy=raw.hex(),requests=starts(raw)))
     print("Start commitment",sha256((root/"starts.json").read_bytes()).hexdigest(),flush=True)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(lambda name:collect(root,name),NAMES))
+    two_lanes(NAMES,lambda k:collect(root,k),lambda k,cost:replay_search(root,k,cost))
     manifest = {str(p.relative_to(root)):sha256(p.read_bytes()).hexdigest()
                 for name in NAMES for p in sorted((root/name/"search").iterdir())}
     save(root/"sealed.json",manifest)

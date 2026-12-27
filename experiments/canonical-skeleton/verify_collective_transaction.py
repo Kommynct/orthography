@@ -509,6 +509,9 @@ def inspect_trace(arm,folder,request):
                        "stability_evidence" in p for p in reply["imports"])
         assert "experiments/canonical-skeleton/development_stability.py" in pinned
         assert "stability" in log["events"][-1]
+        assert log["events"][-1]["policy"]=="contact motion"
+        assert "experiments/canonical-skeleton/contact_motion.py" in pinned
+        assert not any("verify_contact_motion" in p for p in reply["imports"])
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
                                             bending=True,relaxing=True,economic=True,reserve=True)
         trace["recount"] = recount(search,log)
@@ -647,7 +650,8 @@ def search_parity(root):
                 e = dict(e,source=tag(e["source"]),
                          **{k:[e[k][order.index(j)] for j in IDENTITY] for k in ("rivals","weights")})
             changes.append(e)
-        steps.append(changes)
+        # Motion contacts are stored in coefficient order, without slot labels.
+        steps.append((changes,journal["events"][-1]["policy"]))
         selection = journal["events"][-1]["stability"]
         steps.append((group(selection["original"]),
                       [(group(r["tags"]),r["key"]) for r in selection["passes"]]))

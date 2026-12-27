@@ -1,5 +1,4 @@
 """Seal all starts before sampling the unseen panel and evaluating any submission."""
-from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -8,7 +7,7 @@ import sys
 
 import numpy as np
 
-from collective_starts import NAMES
+from collective_starts import NAMES,two_lanes
 from feasibility_observations import d,q,t
 from response_audit import check,read,save
 from transform_transfer import grid
@@ -23,14 +22,22 @@ def seal(root):
     check(records==files and len(files)==9*len(NAMES)-1,"submission seal")
 
 
-def evaluate(folder):
-    for module in ("collective_audit.py","verify_collective_audit.py"):
-        result = subprocess.run([sys.executable,str(HERE/module),str(folder)],
-                          capture_output=True,close_fds=True)
-        if result.returncode or result.stderr or result.stdout:
-            (folder/"problem.log").write_bytes(result.stdout+result.stderr)
-            return folder.name
+def evaluate(folder,module):
+    result = subprocess.run([sys.executable,str(HERE/module),str(folder)],
+                      capture_output=True,close_fds=True)
+    if result.returncode or result.stderr or result.stdout:
+        (folder/"problem.log").write_bytes(result.stdout+result.stderr)
+        return folder.name
     return None
+
+
+def measure_all(root):
+    def restart(k,problem):
+        if problem is not None:
+            return problem
+        return evaluate(root/k,"verify_collective_audit.py")
+    results = two_lanes(NAMES,lambda k:evaluate(root/k,"collective_audit.py"),restart)
+    return [r for r in results if r is not None]
 
 
 def stage(folder):
@@ -81,8 +88,7 @@ def audit(root):
     save(root/"index.json",dict(arms=NAMES,rows=t.IDS,phases=t.PHASES,transforms=d.GRID,
            layers=t.LAYER,request=os.environ["GITHUB_SHA"],source=req["source_commit"],
            run=os.environ["GITHUB_RUN_ID"]))
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        failed = [v for v in pool.map(lambda k:evaluate(root/k),NAMES) if v is not None]
+    failed = measure_all(root)
     check(not failed,"measurement error in "+str(failed))
     seal(root)
     decisions = {k:stage(root/k) for k in NAMES}

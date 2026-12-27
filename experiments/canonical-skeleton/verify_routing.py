@@ -196,12 +196,17 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     if reserve:
         from verify_terminal_reserve import verify
         changed,readings = verify(folder,items,pivot,last["edits"],weights)
+    motion = set()
+    if last.get("policy")=="contact motion":
+        from verify_contact_motion import verify as verify_motion
+        motion = verify_motion(folder,journal,pivot,priority,changed)
+        assert not changed.intersection(motion)
     for i,r in enumerate(last["edits"]):
         which = [k for k,p in enumerate(PAIRS) if i in p]
         fraction = math.fsum(weights[k] for k in which)/(2*total) if total else .25
         load = dict(pressure=fraction,peak=values[which].max())
         assert last["loads"][i]==r["load"]==load
-        if i+16 in changed:
+        if i+16 in changed or i+16 in motion:
             continue
         src,dst = items[pivot[i]],items[i+16]
         assert r["missing"]==len(src["local"]["missing"])
@@ -270,7 +275,7 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     incumbent = finalists[0]["tags"]
     assert min(measured,key=lambda k:rank(bound[k]))==incumbent
     assert not any(rank(bound[k])<rank(bound[incumbent]) for k in measured)
-    if "stability" not in last:
+    if "stability" not in last or "policy" in last:
         assert chosen==incumbent
     def viable(r):
         return r["peak"]<=.74 and not any(r["local"])
@@ -429,15 +434,19 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         from response_audit import save
         save(folder/"stability.json",evidence)
         extra["stability"] = last["stability"]
+    def withhold(tags):
+        # One convention for every intervention on the final four trials.
+        baseline,edits = partition(matched,tags)
+        absent,present = partition(groups,tags)
+        assert len(baseline)==2**(4-len(tags)) and pivot in baseline
+        assert len(absent)==4**len(tags)*5**(4-len(tags))
+        return dict(tags=sorted(tags),withheld=describe(baseline),applied=describe(edits),
+                    without=describe(absent),included=describe(present),
+                    matched_pairs=pair_access(baseline),pairs=pair_access(absent))
+    if last.get("policy")=="contact motion":
+        extra["motion"] = withhold(motion)
     if reserve:
-        baseline,edits = partition(matched,changed)
-        absent,present = partition(groups,changed)
-        assert len(baseline)==2**(4-len(changed)) and pivot in baseline
-        assert len(absent)==4**len(changed)*5**(4-len(changed))
-        extra["reserve"] = dict(tags=sorted(changed),readings=readings,
-            withheld=describe(baseline),applied=describe(edits),
-            without=describe(absent),included=describe(present),
-            matched_pairs=pair_access(baseline),pairs=pair_access(absent))
+        extra["reserve"] = dict(withhold(changed),readings=readings)
     return dict(**extra,bend=bend,previous=previous,flow=flow,survival=survival,blocked=sorted(blocked),waves=trace,
            work=dict(initial=initial,before=before,matched=paid,saved=450-paid,
            extra=cost()-before-paid,units=cost(),edges=len(seen),crossed=len(done)),

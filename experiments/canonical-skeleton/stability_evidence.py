@@ -104,6 +104,51 @@ def compatibility(journal,pairs):
                 inventories=len({tuple(sorted(incidence[i] for i in g)) for g in ready}))
 
 
+def slot_values(tags,pairs):
+    """Same 150 endpoints as the matched table, even when tag order reverses."""
+    values = []
+    for i,j in combinations(tags,2):
+        edge = pairs[tuple(sorted((i,j)))]
+        assert edge["stress"] is not None
+        values.append(edge["axis"])
+        for view in edge["channels"]:
+            a,b,c,d = view["scores"]
+            values.extend((a,b,c,d) if i<j else (a,c,b,d))
+    assert len(values)==150
+    return values
+
+
+def switches(trace,pairs):
+    """All strict subset comparisons, without changing the other slots."""
+    pivot = trace["pivot"]["tags"]
+    rows = trace["matched_rows"]
+    readings = {}
+    for n,r in enumerate(rows):
+        if r["complete"]:
+            v = r["observation"]
+            values = slot_values(r["tags"],pairs)
+            assert v["peak"]==max(values) and v["flags"]==sum(x>.74 for x in values)
+            readings[n] = values
+        else:
+            assert r["blocked"] and r["observation"] is None
+    def changed(r):
+        return {b for a,b in zip(pivot,r["tags"],strict=True) if a!=b}
+    comparisons = []
+    for i,j in product(readings,repeat=2):
+        off,on = changed(rows[i]),changed(rows[j])
+        if not off<on:
+            continue
+        before,after = readings[i],readings[j]
+        repaired = [k for k,(a,b) in enumerate(zip(before,after)) if b<=.74<a]
+        new = [k for k,(a,b) in enumerate(zip(before,after)) if a<=.74<b]
+        intact = all(not any(rows[n]["observation"]["local"]) for n in (i,j))
+        gain = max(before)-max(after)
+        comparisons.append(dict(before=i,after=j,added=sorted(on-off),intact=intact,
+                             gain=gain,repaired=repaired,new=new,
+                             improves=intact and not new and gain>1.e-6))
+    return comparisons
+
+
 def examine(folder,trace,accepted,live):
     journal = read(folder/"search"/"response.json")["journal"]
     event = journal["events"][-1]
@@ -124,7 +169,31 @@ def examine(folder,trace,accepted,live):
     proposed = min(rankings,key=lambda r:r["key"])["tags"] if order else old
     if live:
         assert event["stability"]==dict(original=old,passes=rankings)
-    assert event["selected"]==trace["choice"]["tags"]==(proposed if live else old)
+    motion = live and event.get("policy")=="contact motion"
+    assert event["selected"]==trace["choice"]["tags"]==(proposed if live and not motion else old)
+    if motion:
+        tags = set(trace["motion"]["tags"])
+        base = [g for g in domain["groups"] if tags.isdisjoint(g)]
+        assert len(base)==(trace["motion"]["without"]["complete"] or {}).get("supported",0)
+        domain["without_motion"] = dependence(base)
+        domain["switches"] = switches(trace,pairs)
+        # Identical opponents only. Reuse both exact ledger rows, including
+        # failures and unsupported options. Never fill an absent crossing.
+        changes_by_tag = []
+        for new in sorted(tags):
+            old_tag = event["start"][new%4]
+            common = []
+            for j in range(20):
+                if j%4==new%4:
+                    continue
+                left,right = [pairs.get(tuple(sorted((x,j)))) for x in (old_tag,new)]
+                if any(v is None or v["stress"] is None for v in (left,right)):
+                    continue
+                common.append(dict(rival=j,pivot=j in event["start"],
+                    peaks=[left["peak"],right["peak"]],nominal=[left["nominal"],right["nominal"]],
+                    intact=all(not any(journal["items"][x]["local"]["score"]) for x in (old_tag,new,j))))
+            changes_by_tag.append(dict(source=old_tag,trial=new,comparisons=common))
+        domain["motion"] = changes_by_tag
     facts = {tuple(g["tags"]):g for g in trace["reliance"]["groups"]}
     assert set(facts)==passes
     def status(g):
@@ -158,12 +227,12 @@ def read_pairs(pairs):
     return [dict(z,tags=list(z["tags"])) for z in pairs.values()]
 
 
-def run(root):
+def run(root,exposed=EXPOSED):
     start = perf_counter()
     records = {}
     # Reuse only these exposed development archives and their known decisions.
     # The pinned input manifests have already been checked by the job.
-    for folder in [root]+[root.parent/p for p in EXPOSED]:
+    for folder in [root]+[root.parent/p for p in exposed]:
         live = folder==root
         names = "ABCP" if live else "ABC"
         inputs = ["summary.json","verification.json"]+[arm+"/search/"+file
@@ -187,4 +256,4 @@ def run(root):
 
 if __name__=="__main__":
     assert __debug__ and len(sys.argv)==2
-    run(Path(sys.argv[1]))
+    run(Path(sys.argv[1]),exposed=())

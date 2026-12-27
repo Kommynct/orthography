@@ -87,7 +87,7 @@ def resize(state,parts,views,local,drive):
         scales=[end_scale,core_scale],predicted_mass=mass@factors)
 
 
-def reallocate(log,pivot,panel,signal,loads):
+def reallocate(log,pivot,panel,signal,loads,*,motion=None):
     """All four proposals depend only on the already recorded observations."""
     atlas_by_tag = [split(item["s"].graph) for item in log.items]
     weights = np.zeros((4,4))
@@ -99,6 +99,9 @@ def reallocate(log,pivot,panel,signal,loads):
         candidates = [t for t in range(i,len(atlas_by_tag),4)
                       if atlas_by_tag[t][0] and not atlas_by_tag[t][1].all()]
         if not candidates:
+            if motion is not None and not any(log.local(k)["score"]):
+                result.append(motion(i))
+                continue
             result.append(redistribute(log.items[k]["s"],signal[i],loads[i],
                                        len(log.local(k)["missing"])))
             continue

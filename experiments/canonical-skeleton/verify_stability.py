@@ -236,7 +236,11 @@ def decision(folder,journal,finalists):
     assert sorted(e for e,r in pairs.items() if r["stress"] is not None)==list(map(tuple,event["known"]))
     choice = min(range(len(ordered)),key=lambda i:ordered[i]["key"]) if ordered else 0
     winning = eligible[choice] if ordered else finalists[0]
+    if "policy" in event:
+        assert event["policy"]=="contact motion"
+        winning = finalists[0]
     assert list(winning["tags"])==event["selected"]
     return winning,dict(original=finalists[0]["tags"],passes=ordered,position=choice,
+                        submitted=winning["tags"],warning_choice=ordered[choice]["tags"] if ordered else None,
                         seconds=perf_counter()-start,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                         members=[features[k] for k in range(len(features))],pairs=list(pairs.values()))
