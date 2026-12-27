@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D8](results/joint-response/response-audit-20261227-04/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D9](results/joint-response/response-audit-20261227-05/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Edit the shared endpoint, 27 December 2026
+
+[D9](results/joint-response/response-audit-20261227-05/REPORT.md) shows why the failed-pair graph matters. All three closed shapes are mutually clear at the endpoint. Only the interval conflicts, with both projected and linked cycles, in 6,535 rows each. The twenty losses of the short starting stem in minimization cannot explain these persistent conflicts. The new counter itself and its attachment survive every final view.
+
+Test [a balanced hinge](BALANCED_HINGE.md) in an entirely new group. The intervention removes the common line while preserving both incident spans as moving arms. It may cover all failures yet leave an orientation that still matches one rival.
 
 ## One side of a cycle can match an open path, 27 December 2026
 

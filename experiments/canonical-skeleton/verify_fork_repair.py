@@ -136,8 +136,8 @@ def confirm(groups,checks):
     return dict(physical=probes,missing=missing,confirmed=bool(confirmed and not missing))
 
 
-def extension(groups,checks,site,earlier,removed,added):
-    """One additional counter, preserving every old node and span in order."""
+def untouched(groups):
+    """Check fixed rivals and the edited ink independently of the intervention."""
     left,right = [group[0] for group in groups]
     old,new = [j.raster_arrays(group) for group in groups]
     for key in old:
@@ -146,6 +146,12 @@ def extension(groups,checks,site,earlier,removed,added):
     assert all(not np.array_equal(x,y) for x,y in zip(old["ink"][0],new["ink"][0],strict=True))
     assert prior.saved([z["record"] for z in groups[0][1:]])==prior.saved(
            [z["record"] for z in groups[1][1:]])
+    return left,right
+
+
+def extension(groups,checks,site,earlier,removed,added):
+    """One additional counter, preserving every old node and span in order."""
+    left,right = untouched(groups)
     g,h = left["s"].graph,right["s"].graph
     assert np.array_equal(g.nodes,h.nodes[:len(g.nodes)]) and np.array_equal(g.handles,h.handles[:len(g.edges)])
     assert g.edges==h.edges[:len(g.edges)]

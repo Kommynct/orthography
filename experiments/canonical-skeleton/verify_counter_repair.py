@@ -18,8 +18,12 @@ def view(g,i,row):
                   middle=([15.46875 if i else 12.375,12],True))
     if i==0:
         probes["opposite"] = ([18.5625,12],double)
+    return check_view(row,sites,probes,[1,len(sites)],int(not double))
+
+
+def check_view(row,sites,probes,top,count):
+    assert len(row["extraction"])==2
     assert set(row["probes"])==set(probes) and len(row["values"])==6
-    top = [1,len(sites)]
     errors,ok = [],[]
     for h,name in enumerate(("ink","filtered","normalized","threshold","raw","minimized")):
         if row["values"][h]!=top:
@@ -33,17 +37,22 @@ def view(g,i,row):
             continue
         obs = row["extraction"][h-4]
         hubs = obs["junction_pixels"]
-        located = bool(hubs)
-        if hubs:
+        located = not sites and not hubs
+        if sites and hubs:
             d = np.linalg.norm(np.array(hubs)[:,None]-np.array(sites),axis=2)
             located = d.min(0).max()<=1. and d.min(1).max()<=1.
-        assert obs["incidence"]==(located and obs["terminal_pixels"]==1-double and not obs["isolated"])
+        assert obs["incidence"]==(located and obs["terminal_pixels"]==count and not obs["isolated"])
         if not obs["incidence"] or obs["topology"]!=top:
             errors.append([name,"incidence"])
-        if not obs["link"]["linked"]:
-            errors.append([name,"link"])
-        else:
-            assert len(hubs)==len(sites)
+        if sites:
+            if not obs["link"]["linked"]:
+                errors.append([name,"link"])
+            else:
+                assert len(hubs)==len(sites)
+                if count==3:
+                    assert sorted(obs["link"]["assignment"])==[0,1,2]
+        elif count==2 and not obs["straddle"]:
+            errors.append([name,"straddle"])
         active = [z for z in errors if z[0] not in ("raw","minimized") or z[0]==name]
         assert obs["loss"]==(active[0] if active else None)
         ok.append(not active)

@@ -64,7 +64,19 @@ def linkage(mask,frame,sites,poles):
     return any({c[0],c[-1]}==set(hubs+tips) for c in chains)
 
 
-def observe(z,i):
+def trace_probes(z,expect,probes):
+    rows = b.trace(z,"topology",expect,phases=t.PHASES)
+    check(len(rows)==99,"trace coverage")
+    for row in rows:
+        row["probes"] = {}
+    for label,(xy,want) in probes.items():
+        trace = b.trace(z,xy,expect,phases=t.PHASES)
+        for row,other in zip(rows,trace,strict=True):
+            row["probes"][label] = dict(point=xy,expected=want,values=other["values"])
+    return rows
+
+
+def observe(z,i,*,opposite=(18.5625,12)):
     if i>=2:
         return branch.observe(z,i)
     g = z["s"].graph
@@ -75,15 +87,8 @@ def observe(z,i):
     probes = dict(root=(sites[0],True),far=(poles[0],True),
                   middle=(g.nodes[[0,4],:2].mean(0),True))
     if i==0:
-        probes["opposite"] = ((18.5625,12),double)
-    rows = b.trace(z,"topology",expect,phases=t.PHASES)
-    check(len(rows)==99,"trace coverage")
-    for row in rows:
-        row["probes"] = {}
-    for label,(xy,want) in probes.items():
-        trace = b.trace(z,xy,expect,phases=t.PHASES)
-        for row,other in zip(rows,trace,strict=True):
-            row["probes"][label] = dict(point=xy,expected=want,values=other["values"])
+        probes["opposite"] = (opposite,double)
+    rows = trace_probes(z,expect,probes)
     kept = np.empty((33,3,2),bool)
     for h,row in enumerate(rows):
         p,k = divmod(h,3)
