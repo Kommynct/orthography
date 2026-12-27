@@ -303,6 +303,14 @@ def isolated(original,local,shape,delta,rows):
                 not any(rows[k][p] for k in ("initial","extra") for p in ("changed","new","repaired")))
 
 
+def draw_witness(canvas,top,source,target):
+    x,y = np.stack([source,target]).reshape(2,32,32,1)/max(source.max(),target.max())
+    blue,orange = 1-x*[.95,.54,.14],1-y*[.04,.61,.95]
+    for offset,img in zip((359,478,597),(blue,orange,blue*orange)):
+        tile = Image.fromarray(np.uint8(np.rint(255*img)))
+        canvas.paste(tile.resize((100,100),Image.Resampling.NEAREST),(offset,top))
+
+
 def witness_chart(groups,out,names=NAMES,*,phase_count=9,filename="nine.npz",
                   visible=None,chart="witnesses.png",pair=None,fixed_row=None):
     ids = j.index(phase_count)
@@ -344,11 +352,7 @@ def witness_chart(groups,out,names=NAMES,*,phase_count=9,filename="nine.npz",
         top = 50+110*u
         draw.multiline_text((12,top+12),f"{name}    {ch}    {score:.6f}\n{i} to {k}, phases {h} and {l}\nTransform {t}",
                             fill="#183451",font_size=16,spacing=6)
-        x,y = np.stack([source,target]).reshape(2,32,32,1)/max(source.max(),target.max())
-        blue,orange = 1-x*[.95,.54,.14],1-y*[.04,.61,.95]
-        for offset,img in zip((359,478,597),(blue,orange,blue*orange)):
-            tile = Image.fromarray(np.uint8(np.rint(255*img)))
-            canvas.paste(tile.resize((100,100),Image.Resampling.NEAREST),(offset,top))
+        draw_witness(canvas,top,source,target)
     canvas.save(out/chart)
     return rows
 

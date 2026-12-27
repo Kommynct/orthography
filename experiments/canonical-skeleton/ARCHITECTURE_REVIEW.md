@@ -2,6 +2,20 @@
 
 Decision record for the [active roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md). Reviewed through [0f304c0](https://github.com/Kommynct/orthography/tree/0f304c04ea855bb9f0fa0b426a0ec0765f1fcd81). Findings describe these archives and implementations. Proposed replacements need prospective tests. No gate promotions.
 
+## Return to physical feasibility, 26 December 2026
+
+The immediate gap is a positive physical witness. [D4](results/joint-response/response-audit-20261220-05/REPORT.md) found 1,037 previously clear rows on the edited pair that both single changes broke and the joint change restored. No endpoint qualified. [D5](results/joint-response/response-audit-20261220-06/REPORT.md) broke no passes but had no passes to lose on that pair. All six axes clear at 11, yet the fixed segment participates in 6,460 visible failures across every state. A minimizer change alone cannot resolve the 3,162 raw failures.
+
+[D6](COLLISION_ATTRIBUTION.md) answers a specific measurement question. Which operand substitutions and transform ranges account for the crossings, and can the extra junctions arise while drawing a simple fitted path? Retain the full original observer. A diagnostic clearance has no effect on eligibility. Finish this attribution once. Pursue an observer correction only if a reproducible defect can change a concrete decision, with a frozen matched test and the original observer retained. Further descriptions of the same rejection have low value.
+
+### Smallest positive test
+
+A single reversal of a declared physical change can test both endpoint existence and one complete repair. Specify a fresh four-member candidate jointly. Define one reversible geometric intervention that should bring a slot into conflict with a rival, keeping other comparisons at risk. Freeze both states and the proposed repair before measurement. Require genuinely distinct physical shapes at each end and retain all actual visible checks. A transform, refinement or disappearance of a required feature cannot earn credit. Both states must be evaluated even if the anticipated failure or clearance does not occur.
+
+The three fixed slots must pass each other. The starting group must contain a real violation incident to the editable slot and real passing incident rows. Test the proposed repair for eligibility, support, full comparison protection and complete endpoint feasibility separately. A clear start establishes no restoration opportunity. A feasible endpoint without a qualifying edge establishes only bounded existence. An infeasible endpoint calls for the earliest specific obstruction, its effect on the finite domain and a decision about the next physical mechanism. Never silently swap cases.
+
+Then seek a disjoint coupled example. Require both individually broken edited-pair passes restored jointly, both orders, an eligible direct solution and all retained features. No optimizer until the remaining controls in the [roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) are independently verified. Keep future reference solutions inaccessible to the tested proposer. A supplied physical witness is distinct from recovery and from joint construction starting empty.
+
 ## After the first physical factorial, 20 December 2026
 
 [D4](results/joint-response/response-audit-20261220-05/REPORT.md) found exactly the kind of interaction that a score-only test could overstate. Both single changes broke the same 1,037 passes, all restored by the direct change. But 498 rows failed in *every* state. A necessary condition on the edited pair tells us nothing about attaining a complete endpoint. The change to slot 1 also broke 182 comparisons against the fixed junction. All 79 new raw failures involved supported views.
