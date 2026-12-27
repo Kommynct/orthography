@@ -90,7 +90,8 @@ def show(folder,archive,pixels):
                 image.paste(thumbnails[key],(x+33+unit*i,y))
         image.save(folder/"choices.png")
         text.extend(["","Choices 0–624 follow four base-five digits in slot order. "
-                     "Digit zero retains activation. Digits 1–3 use earlier changes. "
+                     "Digit zero retains activation. Digits 1–2 use the early edits. "
+                     "Digit 3 reallocates turning in response to pair conflicts. "
                      "Digit 4 opens a retained arc or reallocates an open path "
                      "on the two-position pivot "
                      f"(choice {outcomes.index(selected[3])}). "

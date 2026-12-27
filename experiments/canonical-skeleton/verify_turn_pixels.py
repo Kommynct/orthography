@@ -149,12 +149,13 @@ def panel(root,history):
     for base,name,arm,rows in history:
         with np.load(BytesIO(base),allow_pickle=False) as f:
             masks = {s:f[f"masks_{s}"].astype(bool) for s in (14,18,24)}
-        # All archived cases and at most three live examples per slot plus a pass.
+        # Up to three branch events, one other loss and a pass per slot.
         for k in sorted(set(r["slot"] for r in rows)):
             cases = [r for r in rows if r["slot"]==k]
             bad = [r for r in cases if r["new"]]
             good = [r for r in cases if all(r["retained"])]
-            for z in (*bad[:3],*good[:1]):
+            other = [r for r in cases if not r["new"] and not all(r["retained"])]
+            for z in (*bad[:3],*other[:1],*good[:1]):
                 h,s = z["phase"],z["size"]
                 pair = masks[s][k,h]
                 for m,key in zip(pair,("raw","mini"),strict=True):
@@ -223,7 +224,7 @@ if __name__=="__main__":
     assert __debug__ and len(sys.argv)==2
     root = Path(sys.argv[1])
     assert json.loads((root/"verification.json").read_bytes())["verified"]
-    examples = prior(root)
+    examples = []
     for arm in "ABC":
         v = json.loads((root/arm/"turns.json").read_bytes())
         examples.append(((root/arm/(arm+"-audit-pixels.npz")).read_bytes(),"Current",arm,v["rows"]))

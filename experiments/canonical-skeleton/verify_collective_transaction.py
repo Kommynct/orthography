@@ -154,7 +154,7 @@ def contrast_groups(expanded):
     return dict(reach=reach,growth=growth,mixed=mixed)
 
 
-def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False):
+def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
@@ -261,6 +261,10 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=F
             assert min(v["key"][:2] for v in short)==first_two
         first,second = min(entries,key=rank),min(short,key=rank)
         current = step(event,current,first)
+        if bending and h==2:
+            from verify_conflict_bending import verify
+            assert routing and log["events"][2]["start"]==list(current)
+            verify(reply,required,scores)
         greedy = second["tags"]
         assert list(greedy)==event["greedy"] and second["key"]==event["greedy_key"]
         trace.append(dict(wave=h,domain=count,nominal_edges=len(required) if reopen else None,
@@ -490,7 +494,9 @@ def inspect_trace(arm,folder,request):
         assert not any("verify_connectivity" in p or "verify_apertures" in p or
                        "verify_open_sweep" in p or "verify_turn_pixels" in p for p in reply["imports"])
         from verify_connectivity import recount
-        trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True)
+        assert not any("verify_conflict_bending" in p for p in reply["imports"])
+        assert "experiments/canonical-skeleton/conflict_bending.py" in pinned
+        trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,bending=True)
         trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
@@ -609,8 +615,14 @@ def search_parity(root):
         steps = [(group(e["selected"]),e["key"],
                   [group(v) for v in e.get("tested",[])],
                   [(group(p["target"]),sorted(map(tag,p["edge"]))) for p in e.get("requests",[])],
-                  [list(map(tag,p["shifted"])) for p in e.get("batches",[])])
+                  [list(map(tag,p["shifted"])) for p in e.get("batches",[])],
+                  [(group(p["default"]),sorted(map(tag,p["alternative"])),p["finish_cost"])
+                   for p in e.get("requests",[]) if "default" in p])
                  for e in journal["events"]]
+        edits = journal["events"][2]["edits"]
+        steps.append([dict(edits[order.index(i)],**{
+            k:[edits[order.index(i)][k][order.index(j)] for j in IDENTITY]
+            for k in ("weights","samples")}) for i in IDENTITY])
         values = {}
         for r in journal["table"]["records"]:
             a,b = [(tag(k),c,h) for k,c,h in (r["left"],r["right"])]

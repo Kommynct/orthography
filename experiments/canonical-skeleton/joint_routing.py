@@ -69,8 +69,8 @@ class Ledger:
         self.known[edge] = self.log.table.rows(*edge,2)
         self.full.add(edge)
 
-    def choose(self,groups,stop):
-        """Fully measure the best lower bound, then reconsider after every edge."""
+    def choose(self,groups,stop,*,finish=False):
+        """Secure the first group. Then reconsider purchases after every edge."""
         log = self.log
         eligible = [k for k in groups if set(k)<=self.shifted]
         def risk(p):
@@ -88,12 +88,28 @@ class Ledger:
             open_groups = [k for k in eligible if missing(k)]
             if not open_groups:
                 break
-            target = first if first and links(first)-self.full else min(open_groups,key=self.lower)
+            estimates = {k:self.lower(k) for k in open_groups}
+            default = min(open_groups,key=estimates.get)
+            target = first if first and links(first)-self.full else default
+            due = []
+            if finish:
+                # A measured local veto or an already failing edge always
+                # disqualifies a rush to completion. Never impute an outcome.
+                for k,(key,tie) in estimates.items():
+                    pending = links(k)-self.full
+                    if (not any(key[:4]) and pending<=self.known.keys()
+                            and 18*len(pending)<=remain):
+                        due.append((len(pending),key,tie,k))
+                if due:
+                    target = min(due)[-1]
             edge = max(missing(target),key=risk)
             cost = 18 if edge in self.known else 25
             assert cost<=remain
             before = log.table.units
             requests.append(dict(target=target,edge=edge,lower=self.lower(target)[0],cost=cost))
+            if finish:
+                requests[-1].update(default=default,alternative=max(missing(default),key=risk),
+                                    finish_cost=18*min(due)[0] if due else None)
             self.complete(edge)
             assert log.table.units-before==cost
         tested = sorted((k for k in eligible if links(k)<=self.full),key=self.lower)
@@ -102,8 +118,8 @@ class Ledger:
                               key=self.lower(tested[0])[0],units=log.table.units)
 
 
-def optimize(coeff,start,log):
-    anchor,priority,_ = initialize(coeff,start,log,3,prune=True)
+def optimize(coeff,start,log,*,planner=None):
+    anchor,priority,_ = initialize(coeff,start,log,3,prune=True,planner=planner)
     n = log.table.units
     assert n<=672 and log.budget==16
     book = Ledger(log,priority)
@@ -144,7 +160,7 @@ def optimize(coeff,start,log):
     paid = log.table.units-control["units"]
     assert paid==25*(len(required)-6)<=450
     paired = min(retained,key=book.lower)
-    chosen,final = book.choose([k for k in domain(5) if blocked.isdisjoint(k)],log.table.limit)
+    chosen,final = book.choose([k for k in domain(5) if blocked.isdisjoint(k)],log.table.limit,finish=True)
     assert log.budget==35 and log.table.units<=1295
     log.trace.append(dict(start=pivot,trial=added,edits=details,loads=loads,
                      matched=paired,blocked=sorted(blocked),paid=paid,selected=chosen,**final,**transition(log,pivot,chosen)))

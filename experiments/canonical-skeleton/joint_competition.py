@@ -59,7 +59,7 @@ def transition(log,before,after):
                 repaired=np.flatnonzero((left>.74)&(right<=.74)))
 
 
-def initialize(coeff,start,log,waves,*,prune=False):
+def initialize(coeff,start,log,waves,*,prune=False,planner=None):
     n = len(start)
     assert n==4 and start==tuple(range(n))
     priority = [tuple(row) for row in coeff]
@@ -73,9 +73,13 @@ def initialize(coeff,start,log,waves,*,prune=False):
         live = exposure(log,current)
         load = fsum(z["pressure"] for z in live)
         states,edits = [],[]
+        planned = planner(normalized,start,current,log) if planner and wave==3 else None
         for i in range(n):
             force = live[i]["pressure"]/load-1./n if load else 0.
-            state,edit = displace(log.items[start[i]]["s"],wave,normalized[i],force)
+            if planned is None:
+                state,edit = displace(log.items[start[i]]["s"],wave,normalized[i],force)
+            else:
+                state,edit = planned[i]
             states.append(state)
             edits.append(dict(before=live[i],**edit))
         tags = log.project(states,"change "+str(wave))
