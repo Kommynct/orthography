@@ -60,7 +60,9 @@ def screen(log,anchor,groups,priority,purchases=None,completed=()):
         return partial(log,tags,known),preference(tags,priority)
     # Complete at least one challenger. Thereafter re-rank partial lower bounds
     # after every additional crossing, including edges shared by many proposals.
-    target = min((x for x in domain if links(x)-known),key=bound)
+    # Reserve completion of the first challenger even at a tight cap.
+    target = min((x for x in domain if links(x)-known and
+                  (purchases is None or len(links(x)-known)<=purchases)),key=bound)
     while (log.table.units+18<=log.table.limit and
            (purchases is None or len(trial)<purchases)):
         assert target is not None and links(target)-known

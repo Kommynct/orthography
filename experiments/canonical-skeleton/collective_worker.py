@@ -103,7 +103,15 @@ def build():
         move,proof = minimize([s.graph,s.graph],np.array([0,4,8]),
                               [(0,1,None,None,0,.8,np.ones(8)*.01)])
         assert proof["peak"]<.8 and move.shape==(8,)
-        chosen,meta,detail = [],{},{}
+        # The actual binding example must run after identical one-thread
+        # initialization, in this fresh filtered process with no prior suite LP.
+        x = np.zeros(12)
+        x[0] = 1.
+        samples = [(0,1,None,None,0,.82,-.12*x),(0,2,None,None,0,.71,.06*x),
+                   (1,2,None,None,0,.5,x*0.)]
+        axis,_ = blank[0].insert(q.c.line([6.,12.],[18.,12.]),[1.,1.])
+        step,report = minimize([axis.graph]*3,np.array([0,4,8,12]),samples)
+        chosen,meta,detail = [],{},dict(binding=step[0],peak=report["peak"])
     else:
         if method not in ("poll","linear") or set(request)!={"method","basis","initial","order"}:
             raise ValueError("unexpected constructor input")

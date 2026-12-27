@@ -32,6 +32,36 @@ class Tangent(unittest.TestCase):
             numerical = ((field(x+step*vector,grid)-field(x-step*vector,grid))@target)/(2*step)
             self.assertAlmostEqual(np.sum(gradient*vector),numerical,delta=2e-7)
 
+    def test_pivot_table_transport(self):
+        # Only numerical clouds. Exercise all point, channel and witness keys
+        # with asymmetric coordinates. The isolated binding LP is tested below.
+        from types import SimpleNamespace
+        from development_table import Table
+        table = Table()
+        table.near = {}
+        rng = np.random.default_rng(3702)
+        graph,_ = q.joint_empty()[0].insert(q.c.line([6.,12.],[18.,12.]),[1.,1.])
+        items = []
+        for k in range(2):
+            phases = []
+            for h in range(2):
+                points = {c:12.+rng.normal(size=(11+k,2)) for c in a.CHANNELS}
+                physical = {c:(z,np.ones(2)) for c,z in points.items()}
+                phases.append(dict(points=points,physical=physical))
+            table.register(k,phases)
+            items.append(dict(s=graph,phases=phases))
+        table.rows(0,1,2)
+        def step(graphs,blocks,samples):
+            self.assertEqual(len({(x[2],x[3]) for x in samples}),50)
+            self.assertTrue(all(np.isfinite(r[-1]).all() for r in samples))
+            return np.linspace(-.1,.1,blocks[-1]),dict()
+        with patch.object(motion,"minimize",side_effect=step):
+            states,record = motion.propose(SimpleNamespace(items=items,table=table),(0,1),[1,0])
+        self.assertEqual(table.units,25)
+        self.assertEqual(record["order"],[1,0])
+        self.assertEqual(len(states),2)
+        self.assertTrue(50<=len(record["faces"])<=300)
+
     def test_weighted_displacement_at_shared_nodes(self):
         state = q.joint_empty()[0]
         for k in range(4):
@@ -53,15 +83,11 @@ class Tangent(unittest.TestCase):
                     np.testing.assert_allclose(left[3]-left[2],right[1]-right[0],rtol=0.,atol=1.e-12)
 
     def test_minimax_with_a_pass_at_risk(self):
-        s,_ = q.joint_empty()[0].insert(q.c.line([6.,12.],[18.,12.]),[1.,1.])
-        # One displacement helps cross the ceiling, but a passed rival limits its size.
-        x = np.zeros(12)
-        x[0] = 1.
-        samples = [(0,1,None,None,0,.82,-.12*x),(0,2,None,None,0,.71,.06*x),
-                   (1,2,None,None,0,.5,x*0.)]
-        step,info = motion.minimize([s.graph]*3,np.array([0,4,8,12]),samples)
-        self.assertAlmostEqual(step[0],.5,delta=1.e-7)
-        self.assertAlmostEqual(info["peak"],.76,delta=1.e-7)
+        from collective_worker import run
+        data,_,_ = run({"method":"smoke"})
+        self.assertEqual(data["denied"],["checkout","directory","process","socket"])
+        self.assertAlmostEqual(data["result"]["binding"],.5,delta=1.e-7)
+        self.assertAlmostEqual(data["result"]["peak"],.76,delta=1.e-7)
 
 
 class Shift(Record):
@@ -100,8 +126,50 @@ def model(log,pivot,priority):
     return None,dict(order=order,fields=fields,faces=faces,peak=max(incident),incident=incident)
 
 
+class Dominated(Shift):
+    """Inject synthetic local losses without reference to a drawn start."""
+    def project(self,states,label,indices=None):
+        tags = super().project(states,label,indices)
+        for k in tags:
+            if k<16 and self.local(k)["key"][1] in (0,3):
+                self.local(k)["unresolved"].append(["fixture",k])
+                self.local(k)["score"][1] = 1
+        return tags
+
+
 class Joint(unittest.TestCase):
+    def test_dense_parity(self):
+        from joint_competition import initialize
+        for order in ([0,1,2,3],[2,0,3,1]):
+            coeff = np.array([[1.,1.,1.],[1.,-1.,-1.],[-1.,1.,-1.],[-1.,-1.,1.]])[order]
+            histories = []
+            costs = []
+            for prune in (False,True):
+                journal = Dominated(order)
+                start = journal.project(None,"collective")
+                with patch("joint_competition.displace",return_value=(None,{})):
+                    initialize(coeff,start,journal,3,prune=prune)
+                histories.append([(v["selected"],v["key"],v["greedy"],v["greedy_key"])
+                                  for v in journal.trace])
+                costs.append(journal.table.units)
+            self.assertEqual(*histories)
+            self.assertEqual(costs,[672,210])
+
+    def test_all_restrictions(self):
+        from itertools import combinations,product
+        groups = list(product(*[[i,i+4] for i in range(4)]))
+        for sites in combinations(range(4),2):
+            keep = [t for t in groups if all(k==i or i in sites for i,k in enumerate(t))]
+            edges = set.union(*(search.links(t) for t in keep))
+            self.assertEqual(len(edges),13)
+            costs = [len(search.links(t)-edges) for t in groups]
+            self.assertEqual(sorted(costs),[0]*4+[3]*8+[5]*4)
+
     def test_reopen_and_reconstruct(self):
+        for fixture in (Shift,Dominated):
+            self.check_reconstruction(fixture)
+
+    def check_reconstruction(self,fixture):
         histories = []
         for order in ([0,1,2,3],[2,0,3,1]):
             coeff = np.array([[1.,1.,1.],[1.,-1.,-1.],[-1.,1.,-1.],[-1.,-1.,1.]])[order]
@@ -110,7 +178,7 @@ class Joint(unittest.TestCase):
                               contraction=.8,observed_loss=loss)
             def reach(s,step,c,loss,pressure):
                 return s,dict(step=step,paths=[1],observed_loss=loss,pressure=pressure)
-            log = Shift(order)
+            log = fixture(order)
             start = log.project(None,"collective")
             with patch("joint_competition.displace",return_value=(None,{})), \
                  patch.object(search,"restore",side_effect=reach),patch.object(search,"grow",side_effect=grow), \
@@ -126,6 +194,15 @@ class Joint(unittest.TestCase):
                 self.assertEqual(summary["restricted"]["complete"]["supported"],0)
                 self.assertGreater(summary["second"]["complete"]["supported"],0)
                 self.assertEqual(summary["forecast"]["witnesses"],300)
+                work = summary["work"]
+                self.assertEqual(work["restricted"],7)
+                self.assertEqual(work["total"],1288 if fixture is Shift else 1078)
+                self.assertEqual(work["late"],3 if fixture is Shift else 11)
+                with np.load(Path(tmp)/"crossings.npz",allow_pickle=False) as f:
+                    self.assertEqual(bool((~f["observed"]).any()),fixture is Dominated)
+                    self.assertTrue(np.array_equal(f["observed"],np.isfinite(f["values"])))
+                    self.assertFalse(((f["new"]|f["repaired"])&~f["observed"]).any())
+                self.assertEqual(len(summary["finalists"])==16,fixture is Dominated)
                 labels = [log.local(decision["final"][order.index(i)])["key"] for i in range(4)]
                 histories.append(labels)
                 final = reply["journal"]["events"][-1]

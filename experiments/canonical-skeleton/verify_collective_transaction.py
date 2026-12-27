@@ -87,6 +87,12 @@ def table(journal):
         return np.asarray([values[(i,c,h),(j,c,g)] for c in range(7)
                            for h,g in product(range(2 if full and c else 1),repeat=2)])
     scores.edge = edge
+    # Retain the audit trail of unobserved nominal edges too. All seven
+    # channels of a requested edge must exist in both directions.
+    scores.edges = {tuple(sorted((u[0],v[0]))) for u,v in values if u[2]==v[2]==0}
+    if all(z["local"] is not None for z in journal["items"]):
+        for i,j in scores.edges:
+            assert edge(i,j,False).shape==(7,)
     return scores
 
 
@@ -181,7 +187,16 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
         margins = [min(x["margins"]) if k in known else x["margins"][0]
                    for k,x in zip(tags,data,strict=True)]
         m = min(margins)
-        parts = [scores.edge(a,b,tuple(sorted((a,b))) in measured) for a,b in combinations(tags,2)]
+        # Zero is a lower bound on these nonnegative scores. It is never
+        # stored as a measurement. Only the initial dominated rows may omit edges.
+        parts = []
+        for a,b in combinations(tags,2):
+            e = tuple(sorted((a,b)))
+            if e not in scores.edges:
+                assert reopen and max(tags)<16 and e not in measured
+                parts.append(np.zeros(7))
+            else:
+                parts.append(scores.edge(a,b,e in measured))
         v = np.concatenate(parts)
         peak = v.max()
         over = np.maximum(0.,v-.74)
@@ -216,18 +231,35 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
     ratings = {k:row(k) for k in groups}
     current = greedy = tuple(IDENTITY)
     trace = []
+    seen = set()
+    required = set(PAIRS)
     for h,event in enumerate(log["events"][:3],1):
         tags = list(range(4*h,4*h+4))
         assert event["trial"]==tags and event["greedy_from"]==list(greedy)
         entries = [v for k,v in ratings.items() if max(k)<4*(h+1)]
-        assert event["choices"]==len(entries)==(h+1)**4
+        assert len(entries)==(h+1)**4
+        count = len(entries)
+        if reopen:
+            # Reconstruct the least (worst, total) defect tuple without
+            # using the constructor's per-slot elimination.
+            first_two = min(v["key"][:2] for v in entries)
+            seen.update(v["tags"] for v in entries if v["key"][:2]==first_two)
+            required.update(tuple(sorted(e)) for k in seen for e in combinations(k,2))
+            assert required<=scores.edges
+            assert len(seen)==event["choices"]
+            entries = [v for v in entries if v["tags"] in seen]
+        else:
+            assert event["choices"]==count
         short = [v for v in entries if all(k in (greedy[i],tags[i]) for i,k in enumerate(v["tags"]))]
-        assert len(short)==16
+        assert 1<=len(short)<=16 and (reopen or len(short)==16)
+        if reopen:
+            assert min(v["key"][:2] for v in short)==first_two
         first,second = min(entries,key=rank),min(short,key=rank)
         current = step(event,current,first)
         greedy = second["tags"]
         assert list(greedy)==event["greedy"] and second["key"]==event["greedy_key"]
-        trace.append(dict(wave=h,all=report(entries),retained_one=report(short),
+        trace.append(dict(wave=h,domain=count,nominal_edges=len(required) if reopen else None,
+                     all=report(entries),retained_one=report(short),
                      new=len(event["new"]),repaired=len(event["repaired"])))
     def links(tags):
         return {tuple(sorted(pair)) for pair in combinations(tags,2)}
@@ -248,6 +280,7 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
                 sum(total[i] for i in p),sorted(priority[i] for i in p))
     sites = sorted(max(PAIRS,key=importance),key=priority.__getitem__)
     if reopen:
+        assert required=={e for e in scores.edges if max(e)<16}
         from verify_reopened import review
         return review(reply,folder,scores,trace,anchor,base,sites,loads,groups,
                       row,step,rank,detail,report)

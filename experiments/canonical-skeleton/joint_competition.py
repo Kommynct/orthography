@@ -59,7 +59,7 @@ def transition(log,before,after):
                 repaired=np.flatnonzero((left>.74)&(right<=.74)))
 
 
-def initialize(coeff,start,log,waves):
+def initialize(coeff,start,log,waves,*,prune=False):
     n = len(start)
     assert n==4 and start==tuple(range(n))
     priority = [tuple(row) for row in coeff]
@@ -81,12 +81,20 @@ def initialize(coeff,start,log,waves):
         tags = log.project(states,"change "+str(wave))
         for domain,k in zip(domains,tags,strict=True):
             domain.append(k)
-        for opt in product(*domains):
+        eligible = domains
+        if prune:
+            # Replacing a worse local count by the slot minimum cannot
+            # increase the first key and strictly decreases the second.
+            counts = {k:sum(log.local(k)["score"]) for d in domains for k in d}
+            minima = [min(map(counts.get,d)) for d in domains]
+            eligible = [[k for k in d if counts[k]==m] for d,m in zip(domains,minima,strict=True)]
+        for opt in product(*eligible):
             if opt not in table:
                 table[opt] = (rank(log,opt),order(opt))
         best = min(table,key=table.get)
         previous = greedy
-        greedy = min(product(*zip(greedy,tags,strict=True)),key=table.get)
+        choices = product(*zip(greedy,tags,strict=True))
+        greedy = min((u for u in choices if u in table),key=table.get)
         log.trace.append(dict(start=current,edits=edits,trial=tags,
                          selected=best,key=table[best][0],choices=len(table),
                          greedy_from=previous,greedy=greedy,greedy_key=table[greedy][0],

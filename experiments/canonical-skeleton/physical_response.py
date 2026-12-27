@@ -155,7 +155,7 @@ def minimize(graphs,blocks,samples):
         res = optimize.linprog(cost,A_ub=A,b_ub=y,bounds=limits,method="highs",
                                options={"threads":1})
     if not res.success or not np.isfinite(res.x).all() or (A@res.x-y).max()>1.e-7:
-        raise ValueError("joint response solve",res.status)
+        raise ValueError("joint response solve",res.status,res.message)
     step = res.x[:dim]
     assert np.max(abs(step))<=BOX+1e-8
     return step,dict(peak=res.x[dim],incident=res.x[dim+1:],variables=dim,

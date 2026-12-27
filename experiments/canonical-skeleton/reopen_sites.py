@@ -12,11 +12,19 @@ from terminal_reach import restore
 
 def optimize(coeff,start,log):
     log.table.near = {}
-    anchor,priority,initial = initialize(coeff,start,log,3)
-    assert len(initial)==256 and log.table.units==672
+    anchor,priority,initial = initialize(coeff,start,log,3,prune=True)
+    nominal = log.table.units
+    assert 1<=len(initial)<=256 and nominal<=672
+    # Reserve 108 to displace the anchor and 112 + 126 for both full
+    # nominal interventions. Each additional displaced edge costs 18.
+    total = min(29,(log.table.limit-nominal-346)//18)
+    assert 15<=total<=29
+    early = max(5,total-18)
+    late = total-early-7
+    assert 5<=early<=11 and 3<=late<=11
     log.extend(anchor,1,"anchor offset")
     sites,pressure = active(log,anchor,priority)
-    assert log.table.units==780
+    assert log.table.units==nominal+108
     normalized = coeff/np.max(abs(coeff),axis=0)
     def order(v):
         return rank(log,v),preference(v,priority)
@@ -35,15 +43,15 @@ def optimize(coeff,start,log):
                       trial=tags,edits=edits,selected=best,key=rank(log,best),
                       choices=len(options),**transition(log,current,best)))
         current = best
-    assert log.table.units==892
+    assert log.table.units==nominal+220
     extra = [k for k in extend_order(options,priority,8) if k>=16][:3]
     log.extend(extra,1,"first check")
-    tested,requests,seen = screen(log,anchor,options,priority,5)
+    tested,requests,seen = screen(log,anchor,options,priority,early)
     pivot = tested[0]
     log.trace.append(dict(start=current,anchor=anchor,selected=pivot,shifted=extra,
                      key=rank(log,pivot,2),requests=requests,tested=tested,
                      known=sorted(seen),**transition(log,current,pivot)))
-    assert log.table.units==982 and log.budget==27
+    assert log.table.units==nominal+220+18*early and log.budget==27
 
     # Freeze the numerical predictions before materializing any new observation.
     states,forecast = propose(log,pivot,priority)
@@ -57,21 +65,21 @@ def optimize(coeff,start,log):
     log.trace.append(dict(start=pivot,selected=best,key=rank(log,best),
                      trial=tags,sites=slots,choices=len(options),model=forecast,
                      **transition(log,pivot,best)))
-    assert log.table.units==1108 and len(options)==16
+    assert log.table.units==nominal+346+18*early and len(options)==16
 
     # Complete the *entire* restriction to the old active pair, including
     # both single changes. This leaves at most five edges to any challenger.
     log.extend(tags,1,"second check")
     restricted = [v for v in options if all(v[i]==pivot[i] for i in slots if i not in sites)]
     known = set().union(*(links(v) for v in restricted))
-    assert len(restricted)==4 and len(known)==11
+    assert len(restricted)==4 and len(known)==13
     for a,b in sorted(known-links(pivot)):
         log.table.rows(a,b,2)
-    tested,requests,covered = screen(log,pivot,options,priority,5,known)
+    tested,requests,covered = screen(log,pivot,options,priority,late,known)
     chosen = tested[0]
     log.trace.append(dict(start=best,anchor=pivot,selected=chosen,shifted=tags,
                      key=rank(log,chosen,2),requests=requests,tested=tested,
                      known=sorted(covered),restricted=restricted,
                      **transition(log,best,chosen)))
-    assert log.budget==35 and log.table.units==1288
+    assert log.budget==35 and log.table.units==nominal+346+18*total<=1295
     return [log.items[k]["s"] for k in chosen],dict(final=chosen,measured=log.score(chosen))

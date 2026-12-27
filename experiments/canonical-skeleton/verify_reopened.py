@@ -91,14 +91,19 @@ def review(reply,folder,scores,trace,anchor,base,sites,loads,groups,row,step,ran
     order = sorted(range(4),key=priority.__getitem__)
     def links(group):
         return set(combinations(sorted(group),2))
-    def complete(event,domain,supported,seed):
+    nominal_cost = trace[-1]["nominal_edges"]*7
+    fixed_cost = nominal_cost+6*18+(16+18)*7
+    budget = min(29,(1295-fixed_cost)//18)
+    allotment = max(5,budget-18)
+    def complete(event,domain,supported,seed,count):
         eligible = [v for v in domain if set(v)<=supported]
         known = set(seed)
         first = None
-        assert len(event["requests"])==5
+        assert len(event["requests"])==count
         for entry in event["requests"]:
             if first is None or links(first)<=known:
-                u = min((row(k,supported,known) for k in eligible if links(k)-known),key=rank)
+                u = min((row(k,supported,known) for k in eligible if links(k)-known
+                         and (first is not None or len(links(k)-known)<=count)),key=rank)
                 target = u["tags"]
                 if first is None:
                     first = target
@@ -139,9 +144,9 @@ def review(reply,folder,scores,trace,anchor,base,sites,loads,groups,row,step,ran
     extra = list(dict.fromkeys(v["tags"][i] for v in records for i in order if v["tags"][i]>=16))[:3]
     assert extra==check1["shifted"] and check1["anchor"]==list(anchor)
     early = set(extra)|set(anchor)
-    first_full,known1 = complete(check1,first,early,links(anchor))
+    first_full,known1 = complete(check1,first,early,links(anchor),allotment)
     pivot = step(check1,current,first_full[0])
-    assert len(known1)==11 and set(pivot)<=early
+    assert len(known1)==6+allotment and set(pivot)<=early
 
     model = move["model"]
     assert model["order"]==move["sites"]==order and move["trial"]==[20,21,22,23]
@@ -160,12 +165,14 @@ def review(reply,folder,scores,trace,anchor,base,sites,loads,groups,row,step,ran
     paired = [v["tags"] for v in partial if all(v["tags"][i]==pivot[i] for i in order if i not in sites)]
     assert len(paired)==4 and list(map(tuple,check2["restricted"]))==paired
     seed = set.union(*(links(k) for k in paired))
-    assert len(seed)==11 and check2["shifted"]==move["trial"] and check2["anchor"]==list(pivot)
+    assert len(seed)==13 and check2["shifted"]==move["trial"] and check2["anchor"]==list(pivot)
     shifted = early|set(move["trial"])
     assert shifted=={k for k,z in enumerate(items) if z["phases"]==2}
-    full,known2 = complete(check2,second,shifted,seed)
+    full,known2 = complete(check2,second,shifted,seed,budget-allotment-7)
     current = step(check2,nominal_win,full[0])
-    assert len(known2)==16 and len(known1|known2)==21 and log["table"]["units"]==1288
+    assert len(known2)==6+budget-allotment and known1&known2==links(pivot)
+    assert len(known1|known2)==6+budget and log["table"]["units"]==fixed_cost+18*budget<=1295
+    assert budget==29 or log["table"]["units"]+18>1295
     assert reply["result"]["final"]==list(current)
     assert np.array_equal(reply["result"]["measured"],scores(current,True))
     assert [items[k]["export"]["state"] for k in current]==reply["final"]
@@ -197,11 +204,24 @@ def review(reply,folder,scores,trace,anchor,base,sites,loads,groups,row,step,ran
                     pending=pending(domain))
     choices = [r["tags"] for r in full]
     projection = predictions(log,pivot,model,second,choices,folder)
-    nominal = np.stack([scores(k) for k in groups])
+    # Keep missing rows separate from measured failures and repairs.
+    # A dominated nominal choice is still shown in the full gallery.
+    assert set.union(*(links(k) for k in first+second))<=scores.edges
+    mask = np.repeat(np.array([[tuple(sorted(e)) in scores.edges for e in combinations(k,2)]
+                               for k in groups]),7,axis=1)
+    nominal = np.full(mask.shape,np.nan)
+    for i,k in enumerate(groups):
+        for h,(a,b) in enumerate(combinations(k,2)):
+            if mask[i,7*h]:
+                nominal[i,7*h:7*(h+1)] = scores.edge(a,b,False)
+        if not mask[i].all():
+            assert max(k)<16 and fresh[k]["key"][:2]>fresh[anchor]["key"][:2]
+    assert np.array_equal(np.isfinite(nominal),mask)
+    assert len(scores.edges)==trace[-1]["nominal_edges"]+34
     origin = scores([0,1,2,3])>.74
     np.savez_compressed(folder/"crossings.npz",tags=np.asarray(groups),values=nominal,
          defects=np.stack([v["local"] for v in fresh.values()]),
-         ranking=np.stack([v["key"] for v in fresh.values()]),
+         observed=mask,nominal_lower=np.stack([v["key"] for v in fresh.values()]),
          partial=np.stack([v["key"] for v in lower.values()]),
          tested_edges=np.array([len(links(k)&edges) for k in groups]),
          new=(nominal>.74)&~origin,repaired=(nominal<=.74)&origin,
@@ -213,7 +233,10 @@ def review(reply,folder,scores,trace,anchor,base,sites,loads,groups,row,step,ran
             assert np.array_equal(a.reshape(6,25)[k],b.reshape(6,25)[k])
         return dict(fixed=fixed,new=np.flatnonzero((b>.74)&(a<=.74)),
                     repaired=np.flatnonzero((a>.74)&(b<=.74)))
-    return dict(waves=trace,sites=sites,anchor=detail(base),loads=loads,scans=scans,
+    work = dict(initial=nominal_cost,nominal_skipped=int((~mask.all(1)).sum()),
+                early=allotment,restricted=7,late=budget-allotment-7,displaced=budget,
+                total=log["table"]["units"])
+    return dict(waves=trace,sites=sites,anchor=detail(base),loads=loads,scans=scans,work=work,
                 first=status(first),pivot=detail(first_full[0]),before=changes(anchor,pivot),
                 restricted=status(paired),second=status(second),forecast=projection,
                 finalists=[detail(r) for r in full],uncertainty=pending(groups),
