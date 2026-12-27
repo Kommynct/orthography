@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E22a](results/joint-response/response-audit-20261227-51/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E23](results/joint-response/response-audit-20261227-52/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Remove the preference for equal angles at its source, 27 December 2026
+
+[E23](results/joint-response/response-audit-20261227-52/REPORT.md#what-needs-to-change-before-eight) verified every submitted group and accepted none. Repeated late changes left the early search largely intact. At the second wave the [branch insertion](elastic_edit.py) on the activated open paths drives angles 78% toward equal spacing and the old arms 90% toward straight rays. Subsequent expansion reuses these donors. A, B and C each produced four locally intact branches and six measured mutual nominal vetoes. That makes each set of four usable at most once in a group. A single member of this wave still contributed to all seven supported development passes. Distinguish the value of one viable branch from the cost of making several mutually exclusive ones.
+
+Retire the equal-angle target from active proposals and keep historical implementations for their original controls. Make the earlier joint decision sensitive to space along the path and the actual rival evidence. Test whether any of the new geometry can coexist, whether it contributes to complete groups and how many distinct opportunities survive known failures. Keep independent verification of the earlier and final domains. Preserve explicit gaps and all prior alternatives within a search. Treat changing an early operation as a constructor change.
+
+The final rotation helped reach six B passes on identical observations. Four share the failed fork pair. The other two share three members and were never audited. A gained vector length and lost measured pruning room. C's single development pass used no rotation. Retain the ability to change several members and avoid attributing either the gain or the loss to angle alone. No threshold change, post hoc selection or use of audit placements as proposal inputs.
 
 ## Change relative geometry and retain coordinated alternatives, 27 December 2026
 
