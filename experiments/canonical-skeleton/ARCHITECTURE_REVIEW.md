@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E3](results/joint-response/response-audit-20261227-25/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E4](results/joint-response/response-audit-20261227-26/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Recompute which members need to move, 27 December 2026
+
+[E4](results/joint-response/response-audit-20261227-26/REPORT.md) shows that a one-time choice of sites can become obsolete within a single joint intervention. B's 0–3 peak fell from .768687 to .732763 as the clear 1–3 relation rose from .595754 to .732525. In C, moving 1 cleared the original 1–2 conflict and left 0–1 limiting, even with the second change at 2. No unfinished table entry could beat the chosen two-position objective. This excludes an incomplete comparison as the explanation within that table, while leaving physical ranking under unseen placements open.
+
+Use fresh measurements to revise the intervention inside a search. Preserve earlier choices, include competitors within the margin even when all observed rows clear and permit a previously fixed site to change. Compare the same evidence with those movements withheld. Keep the useful free branches and terminal changes. Reallocate the failed joins and positive reach probes to broad continuous displacement informed by actual rival alignments. A needed better geometry even on the original conflict. B separately needed stronger support on its bend. Scores and local defects require independent checks. No rule about which topology a member must use follows.
 
 ## Seek clearance across the whole network, 27 December 2026
 

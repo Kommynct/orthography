@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v32 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v33 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** The [R6 replication](results/joint-response/response-audit-20261227-22/REPORT.md) completes bounded intervention evidence. [E1](results/joint-response/response-audit-20261227-23/REPORT.md) constructed from empty and failed every start. Keep the four-member scale. [E3](results/joint-response/response-audit-20261227-25/REPORT.md) passed the two-position development screen on A, then failed every full submission. Test changes in connectivity and material distribution for stable clearance. Test collective activation, joint decisions, both independent starts, label permutation, tangent basis, initialization and a fresh matched historical comparator. No replication by recycling an exposed set.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded intervention research. No full submission from empty has passed. In [E4](results/joint-response/response-audit-20261227-26/REPORT.md) branching improved the nominal screen, then the conflict shifted onto members held fixed. Recompute which members to change and test coordinated displacement under the same limits. Require both independent starts, crossed basis and initialization, label permutation and a fresh matched historical comparator.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Reconsider the active pair.** In [E4](results/joint-response/response-audit-20261227-26/REPORT.md) all six new free branches survived both development positions. Every new join failed support. B cleared both positions with a mixed intervention. C cleared every local audit. All ordinary failures on B and C involved a different pair from the one chosen for intervention. Test a renewed decision over all members after measuring the first changes. Compare restricting that decision to the original pair on the same evidence.
 
 **Joint intervention from empty.** [E3](results/joint-response/response-audit-20261227-25/REPORT.md) reduced 28 development failures to zero on one start. Neither site alone could clear the group. Another start benefited most from a single edit. Bounds rule out a better two-position option inside each evaluated table. The wider audit found transformed overlap and lost features in each submission, including 112 failures on A's active pair alone. Seek robust physical support and larger separation on the same constraints. Keep four open.
 
