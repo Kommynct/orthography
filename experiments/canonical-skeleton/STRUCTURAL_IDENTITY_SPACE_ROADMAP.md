@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v29 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v30 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** The [R6 replication](results/joint-response/response-audit-20261227-22/REPORT.md) completes bounded intervention evidence. Construct four anonymous identities from one exactly empty state. Test collective activation, joint decisions, both independent starts, label permutation, tangent basis, initialization and a fresh matched historical comparator. No replication by recycling an exposed set.
+Work on the first unmet exit condition. **Stage 4 is open.** The [R6 replication](results/joint-response/response-audit-20261227-22/REPORT.md) completes bounded intervention evidence. [E1](results/joint-response/response-audit-20261227-23/REPORT.md) constructed from empty and failed every start. Keep the four-member scale. Test compatible changes across rounds and measure physical persistence during selection. Test collective activation, joint decisions, both independent starts, label permutation, tangent basis, initialization and a fresh matched historical comparator. No replication by recycling an exposed set.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**First construction from empty.** [E1](results/joint-response/response-audit-20261227-23/REPORT.md) showed label equivariance, sensitivity to basis and initialization, and a large difference from a fresh historical arm on one start. Every endpoint failed. The second round could clear each pair in isolation on all three distinct starts. No common quartet passed. The only score-clear option in A later lost physical support. Test the best attainable joint score over earlier as well as current interventions, with and without local vetoes. Preserve every independent audit and the initialization rule.
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
 

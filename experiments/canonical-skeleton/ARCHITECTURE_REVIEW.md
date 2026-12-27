@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [R6](results/joint-response/response-audit-20261227-22/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E1](results/joint-response/response-audit-20261227-23/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Keep supported changes in competition, 27 December 2026
+
+[E1](results/joint-response/response-audit-20261227-23/REPORT.md) separated the benefit of changing incidence from the harder question of constructing four mutually compatible identities. A beat the historical arm on every measured similarity but lost support and failed 4,756 ordinary comparisons. Full rank of the linear response did not prevent nearly identical simplified strokes. All three distinct starts had pairwise opportunities with incompatible choices. No screened solution was bypassed in the measured polls. Unmeasured crossings remain unknown.
+
+Keep collective activation and the physical pair table. Evaluate alternative joint changes across rounds before discarding any. Use actual path and feature survival at development positions, including broad signed excursions. Compare reachable quartets under a single retained predecessor on the same table. Separate operator reach, missing joint compatibility, physical screening and failure away from sampled positions. Neither the local support test nor a complete bound on a finite table guarantees an acceptable endpoint.
 
 ## Move from conditional recovery to collective activation, 27 December 2026
 

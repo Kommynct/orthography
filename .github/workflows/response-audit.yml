@@ -46,7 +46,7 @@ jobs:
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
           assert git('cat-file','-p','HEAD^').splitlines()[1]=='parent b9f5f334a924b9943ef86bc0b3301dd1a5253a48'
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "402047beb043a09791ce5d0004a54c18521e0d89"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "3f830ccf642add496eed7ac36a42a479553ca2c7"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then

@@ -9,6 +9,9 @@ Select the protocol from the checkpoint. This directory mixes reusable code with
 | Task | Start with |
 |---|---|
 | Edit one joint geometric state | [Free geometry](free_geometry_state.py), [joint core](joint_inverse_core.py), [physical checks](autonomous_free_geometry.py), [legacy](joint_axis_restoration.py) |
+| Construct four from empty | [Protocol](COLLECTIVE_FOUR.md), [joint activation](collective_activation.py), [measurements](development_journal.py), [set selection](joint_poll.py), [deformations](elastic_edit.py) |
+| Separate search from evaluation | [Filtered worker](collective_worker.py), [starts and replay](collective_starts.py), [transaction](collective_transaction.py), [decision verification](verify_collective_transaction.py) |
+| Check an emergent topology | [Axis separation](adaptive_axes.py), [physical support](adaptive_support.py), [sampling](sampling_check.py), [restart](verify_collective_audit.py) |
 | Export, extract and inspect | [Export and arrays](joint_response_controls.py), [engine](engine.py), [minimizer](skeleton_geometry.py), [intervention trace](intervention_trace.py), [support](branch_observations.py) |
 | Check transforms and identity | [Region refinement](affine_region_exchange.py), [rational PL orbits](structural_identity_orbits.py), [path correspondence](structural_path_correspondence.py) |
 | Score all rivals | [33 offsets and checkpoint bytes](placement_transfer.py), [directional scores](phase_robust_geometry.py), [row index and measurement](joint_response_controls.py), [independent fields](subdivision_audit.py) |
