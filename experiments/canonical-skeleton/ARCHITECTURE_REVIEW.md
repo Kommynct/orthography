@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E19](results/joint-response/response-audit-20261227-46/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E20](results/joint-response/response-audit-20261227-47/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Separate the physical turn from the comparison it participates in, 27 December 2026
+
+[E20](results/joint-response/response-audit-20261227-47/REPORT.md) verified the two-limit purchasing rule prospectively. Retain it. B bought an additional shared crossing. No new group completed. Development now offers twelve A alternatives without a compulsory program even after the known failure. They all rely on a similar comparison of related branches. No alternative has a full result.
+
+The submitted A cleared every similarity row but an accepted quadratic grew false junctions at two placements. The submitted B retained every path but registered too closely to two rivals. C shows both mechanisms. Preserve full separate checks and the unedited parent. Investigate the distribution of curvature along a path and the displacement of its support against every rival. Changing the observer would hide the defect. More purchasing refinements need evidence of reachable decisions.
 
 ## Each crossing serves groups beyond the immediate choice, 27 December 2026
 
