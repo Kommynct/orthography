@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E12](results/joint-response/response-audit-20261227-38/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E13a](results/joint-response/response-audit-20261227-40/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Keep local recovery and separate the two risks, 27 December 2026
+
+[E13a](results/joint-response/response-audit-20261227-40/REPORT.md) recovered an excluded end that survived every audit view. Reallocating length enabled all measured development passes on A and C. It added three passes on B without changing the winner. Its scalar rival signal was near saturation on all three starts. Two extensions followed directly from the optical rule. Keep the operation available. The evidence does not isolate the rival signal.
+
+[All three submissions failed](results/joint-response/response-audit-20261227-40/REPORT.md#full-audit-of-the-sealed-groups). One pair defeats both A passes with all paths intact. On B a cavity probe fails in filtering or normalization and the open curve gains false junctions in fitting. On C the recovered end survives while a different junction exceeds the location tolerance before fitting. All five rejections returned to empty. Known vetoes transfer to ten of thirteen complete development passes. Three remain unresolved. No missed full success has been established.
+
+[Local margins](development_journal.py) use the extracted masks, sites and path depths. [Earlier optical probes](support_kernel.py) report thresholded decisions. [Group ranking](joint_competition.py) takes the minimum of a support margin and relative separation. This loses information about which physical stage is near failure and which pair changes with independent placement. Recover those separate observations in the search, preserving exact acceptance and verifier independence. Measure the utility of the information on the same groups and purchases. For persistent unavoidable conflicts, use the aligned portions to change path geometry and attachments across members. Keep the earlier motions, signed geometry and clear members eligible. No fixed assignment of geometric roles or optimization on revealed audit cases.
 
 ## Resolve the remaining choices before changing the geometry, 27 December 2026
 
