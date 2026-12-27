@@ -51,11 +51,23 @@ def summarize(raw,mini,row):
                 first=row["first_loss"],retained=[e["loss"] is None for e in row["extraction"]])
 
 
+class Observations(dict):
+    def __init__(self):
+        super().__init__()
+        self.pruning = {}
+
+
 @contextmanager
 def capture():
     """Observe existing calls in the uncached verifier, preserving the return."""
-    seen = {}
+    seen = Observations()
     emitted = []
+    pruned = []
+    original = sk._prune_subvisual_terminal_branches
+    def prune(mask,limit):
+        out = original(mask,limit)
+        pruned.append((limit,mask,out))
+        return out
     draw,observe = dm.rasterize,sk.equivariant_thinning
     def raster(chain,chosen,shape,**kw):
         mask = draw(chain,chosen,shape,**kw)
@@ -66,6 +78,8 @@ def capture():
         assert not emitted and kwargs.get("model_trace") is None
         kwargs["model_trace"] = info = {}
         pair = observe(*args,**kwargs)
+        assert len(pruned)==1
+        seen.pruning[id(pair[0])] = pruned.pop()
         steps = [s for c in info["chains"] for s in c["steps"]]
         assert len(steps)==len(emitted) and id(pair[0]) not in seen
         entries = []
@@ -75,7 +89,8 @@ def capture():
         seen[id(pair[0])] = (pair,info["fallback"],entries)
         emitted.clear()
         return pair
-    with patch.object(dm,"rasterize",raster),patch.object(sk,"equivariant_thinning",trace):
+    with (patch.object(dm,"rasterize",raster),patch.object(sk,"equivariant_thinning",trace),
+          patch.object(sk,"_prune_subvisual_terminal_branches",prune)):
         yield seen
     assert not emitted
 
@@ -113,7 +128,9 @@ def describe(pair,summary,entries,fallback):
 
 
 def record(group,archive,seen,folder):
+    from verify_terminal_reserve import walk
     rows = []
+    pruning = []
     used = set()
     for i,item in enumerate(group):
         axis = archive["axes"][i]["incidence"]
@@ -126,11 +143,21 @@ def record(group,archive,seen,folder):
                 used.add(key)
                 row = archive["traces"][i][h*3+j]
                 z = summarize(*pair,row)
+                limit,before,after = seen.pruning[key]
+                assert congruent(before,pair[0]) and np.all(~after | before)
+                if axis["junctions"] and axis["terminals"]:
+                    lengths = walk(before)
+                    slack = (min(lengths)/limit-1.)*36./row["size"] if lengths else None
+                    pruning.append(dict(slot=i,phase=h,size=row["size"],limit=limit,lengths=lengths,
+                        room=slack,removed=int((before & ~after).sum()),expected=axis["terminals"],
+                        tips=[len(z["raw"]["tips"]),len(inspect(after)["tips"]),len(z["mini"]["tips"])],
+                        fallback=fallback,first=row["first_loss"],retained=z["retained"]))
                 if simple:
                     fit = describe(pair,z,entries,fallback)
                     rows.append(dict(slot=i,phase=h,size=row["size"],**z,**fit))
     assert len(used)==396 and used==set(seen)
-    payload = dict(checked=len(used),rows=rows)
+    assert used==set(seen.pruning)
+    payload = dict(checked=len(used),rows=rows,pruning=pruning)
     (folder/"turns.json").write_text(json.dumps(payload,allow_nan=False,default=lambda z:z.tolist(),separators=(",",":"))+"\n")
 
 

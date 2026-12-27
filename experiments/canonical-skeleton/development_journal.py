@@ -68,13 +68,14 @@ class Journal:
         for h in range(len(result["margins"]),len(z["phases"])):
             desc = z["phases"][h]
             delta = PHASES[h]
-            rows,kept = support.observe({"phases":[desc]},tree,ax,[delta])
+            spans = []
+            rows,kept = support.observe({"phases":[desc]},tree,ax,[delta],spans=spans)
             result["missing"].extend([[h,int(j),int(c)] for j,c in np.argwhere(~kept[0])])
             margin = 1.
             for j,row in enumerate(rows):
                 # Copy the existing observations only. They have no independent
                 # weight in the decision and cost no additional projection.
-                result["optical"].append(dict(phase=h,size=row["size"],topology=row["values"],
+                result["optical"].append(dict(phase=h,size=row["size"],span=spans[j],topology=row["values"],
                     spaces=[row["probes"][f"space{i}"]["values"] for i in range(len(ax["holes"]))],
                     junctions=[z["junction_pixels"] for z in row["extraction"]],
                     incidence=[z["incidence"] for z in row["extraction"]],

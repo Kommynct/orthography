@@ -118,7 +118,7 @@ class Ledger:
                               key=self.lower(tested[0])[0],units=log.table.units)
 
 
-def optimize(coeff,start,log,*,planner=None,completion=None):
+def optimize(coeff,start,log,*,planner=None,completion=None,reallocate=None):
     anchor,priority,_ = initialize(coeff,start,log,3,prune=True,planner=planner)
     n = log.table.units
     assert n<=672 and log.budget==16
@@ -138,8 +138,11 @@ def optimize(coeff,start,log,*,planner=None,completion=None):
     loads = demands(panel)
     normalized = coeff/np.max(abs(coeff),axis=0)
     # All interventions are computed before seeing any new outcome.
-    edits = [allocate(log.items[k]["s"],normalized[i],loads[i],
-                      len(log.local(k)["missing"])) for i,k in enumerate(pivot)]
+    if reallocate is None:
+        edits = [allocate(log.items[k]["s"],normalized[i],loads[i],
+                          len(log.local(k)["missing"])) for i,k in enumerate(pivot)]
+    else:
+        edits = reallocate(log,pivot,panel,normalized,loads)
     states,details = zip(*edits,strict=True)
     added = log.project(states,"redistribute")
     assert added==(16,17,18,19)

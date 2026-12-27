@@ -154,7 +154,7 @@ def contrast_groups(expanded):
     return dict(reach=reach,growth=growth,mixed=mixed)
 
 
-def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False,relaxing=False,economic=False):
+def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False,relaxing=False,economic=False,reserve=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
@@ -281,7 +281,8 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=F
 
     if routing:
         from verify_routing import review
-        return review(reply,folder,scores,trace,current,required,row,step,rank,detail,report,economic=economic)
+        return review(reply,folder,scores,trace,current,required,row,step,rank,detail,report,
+                      economic=economic,reserve=reserve)
     anchor = current
     anchor_edges = links(anchor)
     base = row(anchor,anchor,anchor_edges)
@@ -503,8 +504,10 @@ def inspect_trace(arm,folder,request):
         assert "experiments/canonical-skeleton/shoulder_relaxation.py" in pinned
         assert "experiments/canonical-skeleton/completion_order.py" in pinned
         assert not any("verify_completion_order" in p or "verify_bridges" in p for p in reply["imports"])
+        assert "experiments/canonical-skeleton/terminal_reserve.py" in pinned
+        assert not any("verify_terminal_reserve" in p for p in reply["imports"])
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
-                                            bending=True,relaxing=True,economic=True)
+                                            bending=True,relaxing=True,economic=True,reserve=True)
         trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
@@ -633,6 +636,15 @@ def search_parity(root):
         steps.append([dict(edits[order.index(i)],**{
             k:[edits[order.index(i)][k][order.index(j)] for j in IDENTITY]
             for k in ("weights","samples")}) for i in IDENTITY])
+        last = journal["events"][-1]["edits"]
+        changes = []
+        for i in IDENTITY:
+            e = last[order.index(i)]
+            if e["action"]=="terminal reserve":
+                e = dict(e,source=tag(e["source"]),
+                         **{k:[e[k][order.index(j)] for j in IDENTITY] for k in ("rivals","weights")})
+            changes.append(e)
+        steps.append(changes)
         values = {}
         for r in journal["table"]["records"]:
             a,b = [(tag(k),c,h) for k,c,h in (r["left"],r["right"])]
