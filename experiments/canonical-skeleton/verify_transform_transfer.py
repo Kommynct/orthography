@@ -183,17 +183,22 @@ def decisions(source,x,y):
 def verify(out):
     base = read(out/"verification.json")
     assert base["verified"]
-    if not base["decision"]["submitted"]:
-        assert not (out/"transfer.json").exists()
-        return
+    submitted = base["decision"]["submitted"]
+    assert submitted==(out/"trials").exists()
     from transform_transfer import transact
     grid = panel(read(out/"transfer.json"))
     status = {}
-    for label in ("reference","trials"):
+    for label in (("reference","trials") if submitted else ("reference",)):
         source = out/label
         x,y = independently(source,grid)
         transact(source)
         status[label] = decisions(source,x,y)
+    if not submitted:
+        save(out/"transfer-summary.json",dict(verified=True,grid=len(grid),rows=156840,
+             additional_directional_maxima=313680,additional_verified_choices=313680,
+             reference=status["reference"]["coupled"],trials=None,selected=None,selected_pass=False,
+             flat=base["decision"]["flat"],transfer=False,flat_transfer=False))
+        return
     with (np.load(out/"reference/transfer/supplement.npz",allow_pickle=False) as f,
           np.load(out/"trials/transfer/supplement.npz",allow_pickle=False) as g):
         for key in ("values","directed","choices","tie_counts","transform","reverse"):

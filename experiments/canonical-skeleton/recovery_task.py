@@ -69,8 +69,30 @@ def read_block(out):
     assert request["id"]==spec["id"]==out.name and spec["revision"]==3
     assert spec["operations"]==["open","divide"] and spec["arms"]==["00","10","01","11"]
     assert request["mode"]==spec["mode"]=="blind-block" and request["protected"]=="never_read"
-    assert spec["experiment"]=="R4" and spec["radius_step"]==2.**-28
+    assert spec["experiment"]=="R5" and spec["cross"]==[2,2] and spec["radius_step"]==2.**-28
     return spec
+
+
+def hidden_batch(spec,entropy):
+    """One source, independent unseen edits. Vary only variables absent at start."""
+    check(len(entropy)==136,"batch entropy")
+    result = {}
+    for a in range(2):
+        for b in range(2):
+            part = bytearray(entropy[:100])
+            if a:
+                part[60:92] = entropy[100:132]
+            if b:
+                part[22:26] = entropy[132:136]
+            result[a,b] = design(spec,bytes(part))
+    base = result[0,0]
+    for (a,b),plan in result.items():
+        check(plan["order"]==base["order"] and plan["slots"][2:]==base["slots"][2:] and
+              all(z["before"]==v["before"] for z,v in zip(base["slots"],plan["slots"],strict=True)),
+              "hidden effect at source")
+        check(plan["slots"][0]==result[a,0]["slots"][0] and plan["slots"][1]==result[0,b]["slots"][1],
+              "interaction in inputs")
+    return result
 
 
 def block_plan(out):
@@ -81,6 +103,8 @@ def block_plan(out):
 
 def block_seal(out):
     return {p:sha256((out/p).read_bytes()).hexdigest() for p in (
+        "batch/entropy.json","batch/batch.json","batch/measurement.json","batch/verification.json",
+        "batch/batch-audit-pixels.npz","batch/full.npz","batch/verified.npz",
         "draw.json","reference/00.json","reference/10.json","reference/01.json",
         "reference/11.json","reference/verification.json",
         "response/probes.json","response/pixels.npz","response/verification.json")}

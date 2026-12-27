@@ -133,7 +133,7 @@ def extend_unique(group,cache):
 
 
 def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=False,directions=False,
-            shared=False):
+            shared=False,placements=None):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(t.PHASES)==33 and len(set(t.PHASES))==33 and
           t.PHASES[:9]==j.AUDIT and j.jr.LIMIT==.74 and j.jr.EPS==1e-6 and
@@ -145,15 +145,24 @@ def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=Fal
     reused = 0
     try:
         for name,states in produce().items():
-            group = j.export(states,name,out)
+            if placements is not None:
+                check(shared and directions,"complete public block required")
+                group,hits = placements.export(states,name,out)
+                reused += hits
+            else:
+                group = j.export(states,name,out)
             groups[name] = group
-            if shared:
+            if placements is not None:
+                check(all(len(z["phases"])==33 for z in group),"full offsets")
+            elif shared:
                 reused += extend_unique(group,cache)
             else:
                 extend(group)
             np.savez_compressed(out/(name+"-audit-pixels.npz"),**j.raster_arrays(group))
             j.r.phase_charts(group,out,name+"-audit",range(33))
-        if shared:
+        if placements is not None:
+            check(list(groups)==list(NAMES) and reused in (396,462),"complete factorial reuse")
+        elif shared:
             check(list(groups)==list(NAMES) and len(cache)==6 and reused==280,"factorial reuse")
         rendered = perf_counter()
         for name,group in groups.items():

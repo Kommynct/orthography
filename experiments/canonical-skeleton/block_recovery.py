@@ -1,7 +1,6 @@
 """Two-coordinate recovery. The design, answer, order and tables stay outside the worker."""
 from functools import partial
 from hashlib import sha256
-import os
 from pathlib import Path
 import sys
 
@@ -17,7 +16,7 @@ import opportunity_program as program
 from recovery_input import read_start
 import signed_block
 from recovery_screen import assemble
-from recovery_task import ROOT, block_plan, block_ready, block_seal, design, read_block
+from recovery_task import ROOT, block_plan, block_ready, block_seal, read_block
 from response_audit import check, read, save
 
 
@@ -31,18 +30,16 @@ def captions(label):
             "14, 18 and 24 px. Offset rows 0 to 32. Overlays map blue to orange.",""]
 
 
-def reference(out):
+def reference(out,placements):
     spec = read_block(out)
-    plan = design(spec,os.urandom(100))
-    save(out/"draw.json",plan)
-    check(plan==block_plan(out),"draw encoding")
+    plan = block_plan(out)
     (out/"GALLERY.md").write_text("# "+spec["experiment"]+". Protected interactions\n\n"+
             spec["question"]+"\n\n[Hidden reference](reference/GALLERY.md) · "
-            "[Design after unsealing](draw.json)\n")
+            "[Withheld batch](batch/GALLERY.md) · [Bound design](draw.json)\n")
     def inspect(group):
         return obs.guards(group,program.switches(plan,group[0]["record"]["operation"]))
     cube.measure(begin(out,"reference"),produce=partial(opportunity.cases,plan,signed_block.change),inspect=inspect,
-                 intro=captions("Withheld opportunity"),include_direct=True,directions=True,shared=True)
+                 intro=captions("Withheld opportunity"),include_direct=True,directions=True,shared=True,placements=placements)
 
 
 def assess(folder,change):
@@ -136,7 +133,7 @@ def declarations(groups):
     return result
 
 
-def measure(out):
+def measure(out,placements):
     if not submitted(out):
         return
     from recovery_prediction import forecast_block
@@ -152,7 +149,7 @@ def measure(out):
         return obs.guards(group,probes[group[0]["record"]["operation"]])
     cube.measure(begin(out,"trials"),produce=lambda:groups,inspect=inspect,
                  intro=captions("Submitted components, singly and together"),
-                 include_direct=True,directions=True,shared=True)
+                 include_direct=True,directions=True,shared=True,placements=placements)
 
 
 def decide(out):
@@ -162,6 +159,6 @@ def decide(out):
 
 
 if __name__=="__main__":
-    commands = {f.__name__:f for f in (reference,decide_reference,isolate,measure,decide)}
+    commands = {f.__name__:f for f in (decide_reference,isolate,decide)}
     check(__debug__ and len(sys.argv)==3 and sys.argv[2] in commands,"block mode")
     commands[sys.argv[2]](Path(sys.argv[1]))

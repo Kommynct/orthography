@@ -52,12 +52,11 @@ def public_images(folder,names):
 def measure(out):
     first = read(out/"verification.json")
     check(first["verified"],"missing initial audit")
-    if not first["decision"]["submitted"]:
-        return
+    labels = ("reference","trials") if first["decision"]["submitted"] else ("reference",)
     entropy = os.urandom(96)
     maps = grid(entropy)
     save(out/"transfer.json",dict(entropy=entropy.hex(),matrices=maps))
-    for label in ("reference","trials"):
+    for label in labels:
         source = out/label
         names = read(source/"index.json")["arms"]
         folder = source/"transfer"

@@ -217,7 +217,7 @@ def verify(out,*,inspect=inspect_guard,require_direction=False,protect_source=Fa
     assert result["request"]==os.environ["GITHUB_SHA"] and result["rows"]==x.size==156840
     assert (out/"provenance.txt").read_text().splitlines()[:2]==[result["request"],result["source"]]
     assert read(out/"measurement.json").get("reused_placements",0)==reuse
-    assert reuse in (0,10*28) and result["observation_renders"]==1056-reuse
+    assert reuse in (0,10*28,12*33,14*33) and result["observation_renders"]==1056-reuse
     assert result["raw_masks"]==result["minimized_masks"]==3*(1056-reuse)
     family = np.array([0 if c=="axis" else 1 if max(p,q)<9 else 2 for _,_,c,p,q in rows])
     allowed,retained,feasible,payload = {},{},{},{}

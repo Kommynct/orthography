@@ -32,7 +32,9 @@ def restart_reference(out):
 
 def audit(folder):
     v.directional(folder,False)
-    v.prior.verify(folder,inspect=v.inspect,require_direction=True,protect_source=True,reuse=280)
+    assert folder.name in ("reference","trials")
+    v.prior.verify(folder,inspect=v.inspect,require_direction=True,protect_source=True,
+                   reuse=396 if folder.name=="reference" else 462)
     proof = read(folder/"restart.json")
     assert proof["parallel"] and proof["independent"]["requests"]==3184
     control = read(folder/"control.json")
@@ -61,6 +63,8 @@ def verify_reference(out):
     assert plan["spec"]["radius_step"]==2.**-28
     checked = layers.certify(out,plan)
     assert checked["verified"]
+    from verify_hidden_batch import confirm
+    confirm(out,plan)
     audit(out/"reference")
 
 
@@ -314,7 +318,7 @@ def verify(out):
     rows = count*156840
     save(out/"summary.json",dict(status="DIAGNOSTIC_ONLY",request=os.environ["GITHUB_SHA"],
          source=read(ROOT/"response-audit-request.json")["source_commit"],rows=rows,
-         reused_placements=count*280,decision=result))
+         reused_placements=396+(count-1)*462,decision=result))
     save(out/"verification.json",dict(verified=True,rows=rows,directional_maxima=rows*2,
          confirmed_winners=rows*2,decision=result))
 
