@@ -43,6 +43,16 @@ class Guard(TestCase):
             self.assertRaises(ValueError,check,items-{p})
         self.assertRaises(ValueError,check,items,["test_former.Case.test_other"])
 
+    def test_plan_scope_and_no_draw_in_archive_mode(self):
+        folder = guard.BASE/"results/joint-response/example"
+        request = dict(id="example",schema=1,source_commit="a"*40,protected="never_read",
+                       mode="placement-coverage")
+        self.assertEqual(guard.schedule(request,folder),("placement_coverage",))
+        self.assertEqual(guard.schedule(dict(request,mode="collective-four"),folder),guard.COLLECTIVE)
+        for change in [dict(id="wrong"),dict(mode="other"),dict(protected="read"),dict(extra=True)]:
+            self.assertRaises(ValueError,guard.schedule,dict(request,**change),folder)
+        self.assertRaises(ValueError,guard.schedule,request,Path("example"))
+
     def test_stop_on_missing_evidence_failure_or_repeat(self):
         with TemporaryDirectory() as tmp,patch.object(guard.subprocess,"run") as proc:
             out = Path(tmp)

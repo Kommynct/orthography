@@ -15,6 +15,12 @@ The [audit guard](../ci/audit_guard.py) runs only inside the reviewed public job
 
 Preserve stdout commitments, stderr on failure, full tests.log, provenance.txt and progress.jsonl. The latter records ordered phase starts, returns, child CPU usage and the running child memory high-water mark for each supervising process. Use the difference of monotonic nanoseconds for elapsed time. An unmatched start identifies the interrupted phase. Verify coverage before the first draw, the submission seal before the independent draw and each audit before its restart. These operational checks do not certify a scientific result. Keep phase timings outside proposal responses and permutation histories. Compare only like work when attributing a change in cost.
 
+## Archive-only questions
+
+Use a distinct reviewed mode when an exposed comparison needs no construction or audit. Bind AUDIT_ID, AUDIT_MODE and SOURCE_PARENT once in the workflow. The guard routes only exact request modes to an explicit tuple of pinned modules. For placement-coverage it runs only [archived table analysis](../experiments/canonical-skeleton/placement_coverage.py) after the full regression suite. Its [frozen sources](../experiments/canonical-skeleton/placement-sources.json) identify the five inputs to E16. Keep this analysis out of constructor imports. For a new study review its own frozen domain, expected coverage, cost and independent control. For fresh construction require collective-four, restore its 600 s experiment ceiling and verify the full draw, audit, restart and rollback path.
+
+Checkout leaves no persistent credential. After diagnosis the job checks for tracked drift and irregular output, seals all regular files under the new directory and checks the staged file count and scope. Only the publishing step receives the push credential. It rechecks the live head and the single archive parent. Failure evidence follows the same path when available. Check the actual outcome, manifest and any failure.json even if publication succeeds.
+
 ## Follow one request
 
 Find the push run by request SHA, branch and workflow. Link its exact URL immediately. Keep the branch unchanged until the job's archive push finishes. A missing run listing is no reason to issue a second request.

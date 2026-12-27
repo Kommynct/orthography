@@ -20,11 +20,14 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       PYTHONNOUSERSITE: '1'
+      AUDIT_ID: response-audit-20261227-43
+      AUDIT_MODE: placement-coverage
+      SOURCE_PARENT: e767b9406036753ca203c10d5bb5b60dc7e61bd4
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           fetch-depth: 3
-          persist-credentials: true
+          persist-credentials: false
       - name: Verify frozen request
         id: preflight
         run: |
@@ -33,12 +36,12 @@ jobs:
           test "$RUNNER_ARCH" = X64
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           python3 - <<'PY'
-          import json,pathlib,subprocess
+          import json,os,pathlib,re,subprocess
           rel='experiments/canonical-skeleton/response-audit-request.json'
           r=json.loads(pathlib.Path(rel).read_text())
           assert set(r)=={'schema','mode','source_commit','protected','id'}
-          assert r['schema']==1 and r['mode']=='collective-four' and r['protected']=='never_read'
-          assert r['id']=='response-audit-20261227-42'
+          assert r['schema']==1 and r['mode']==os.environ['AUDIT_MODE'] and r['protected']=='never_read'
+          assert r['id']==os.environ['AUDIT_ID'] and re.fullmatch(r'response-audit-[0-9]{8}-[0-9]+',r['id'])
           assert pathlib.Path(rel).read_text()==json.dumps(r,indent=2)+'\n'
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD^')==r['source_commit']
@@ -46,9 +49,9 @@ jobs:
           assert not (pathlib.Path('experiments/canonical-skeleton/results/joint-response')/r['id']).exists()
           def parents(obj):return [l for l in git('cat-file','-p',obj).split('\n\n',1)[0].splitlines() if l.startswith('parent ')]
           assert parents('HEAD')==['parent '+r['source_commit']]
-          assert parents('HEAD^')==['parent 75a7570c6a2f9cec9911a9e95701c61c7a708d83']
+          assert parents('HEAD^')==['parent '+os.environ['SOURCE_PARENT']]
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "e921f500df148b7e0b09da92aca1e806688bc53b"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "34525302d7d7eddda857bab05cd94dff28db17ac"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then
@@ -72,13 +75,13 @@ jobs:
           "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,shapely,PIL; assert (numpy.__version__,scipy.__version__,shapely.__version__,PIL.__version__)==("2.3.5","1.17.0","2.1.2","12.3.0")'
           "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
           "$RUNNER_TEMP/physical-env/bin/python" -I ci/audit_guard.py inventory > "$RUNNER_TEMP/verified-inputs.sha256"
-      - name: Verify bounded joint response and contact motion controls
+      - name: Verify finite placement coverage on archived tables
         id: diagnosis
         run: |
           set -euo pipefail
           export PYTHONPATH="$PWD/experiments/canonical-skeleton"
           py="$RUNNER_TEMP/physical-env/bin/python"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261227-42"
+          out="experiments/canonical-skeleton/results/joint-response/$AUDIT_ID"
           mkdir "$out"
           {
             git rev-parse HEAD HEAD^ 'HEAD^{tree}'
@@ -87,13 +90,14 @@ jobs:
             "$py" -m pip list --format=freeze --disable-pip-version-check
             cat "$RUNNER_TEMP/verified-inputs.sha256"
           } > "$out/provenance.txt"
+          git diff --exit-code --quiet HEAD
           rc=0
           ulimit -v 6291456
           timeout --kill-after=10s 180s "$py" -I ci/audit_guard.py regress "$out" 2> "$out/error.log" || rc=$?
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
             started=$SECONDS
-            timeout --kill-after=10s 600s bash -euo pipefail -c '
+            timeout --kill-after=10s 120s bash -euo pipefail -c '
               sha256sum /lib/x86_64-linux-gnu/libseccomp.so.2 > "$2/filter-library.txt"
               "$1" -I ci/audit_guard.py experiment "$2"
             ' experiment "$py" "$out" 2> "$out/error.log" || rc=$?
@@ -103,6 +107,31 @@ jobs:
           if test "$rc" != 0; then
             printf '{"status":"FAILED_NO_ADMISSION","exit":%s,"request":"%s"}\n' "$rc" "$GITHUB_SHA" > "$out/failure.json"
           fi
+          exit "$rc"
+      - name: Record setup failure
+        if: failure() && steps.diagnosis.outcome == 'skipped'
+        run: |
+          set -euo pipefail
+          test "${{ runner.environment }}" = github-hosted
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          out="experiments/canonical-skeleton/results/joint-response/$AUDIT_ID"
+          mkdir "$out"
+          printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
+      - name: Check archive scope and commit locally
+        id: seal
+        if: "!cancelled()"
+        run: |
+          set -euo pipefail
+          test "${{ runner.environment }}" = github-hosted
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          out="experiments/canonical-skeleton/results/joint-response/$AUDIT_ID"
+          test -d "$out"
+          test ! -L "$out"
+          if test "${{ steps.diagnosis.outcome }}" != success && test ! -s "$out/failure.json"; then
+            printf '{"status":"FAILED_NO_ADMISSION","request":"%s","stage":"incomplete"}\n' "$GITHUB_SHA" > "$out/failure.json"
+          fi
+          test ! -e "$out/SHA256SUMS"
+          test -z "$(find "$out" ! -type d ! -type f -print -quit)"
           (
             cd "$out"
             shopt -s globstar nullglob dotglob
@@ -118,27 +147,23 @@ jobs:
           test "$(wc -l < "$out/SHA256SUMS")" -lt 1000
           test "$(du -sb "$out" | cut -f1)" -le 67108864
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          git diff --exit-code --quiet HEAD
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$out"
           git diff --cached --quiet -- . ":(exclude)$out/**"
-          git commit -m 'Archive response-audit-20261227-42 measurements or failure'
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
-          exit "$rc"
-      - name: Record setup failure
-        if: failure() && steps.diagnosis.outcome == 'skipped'
+          entries=$(wc -l < "$out/SHA256SUMS")
+          test "$(git diff --cached --name-only | wc -l)" -eq "$((entries+1))"
+          git commit -m "Archive $AUDIT_ID measurements or failure"
+      - name: Publish checked archive only
+        if: "!cancelled() && steps.seal.outcome == 'success'"
+        env:
+          ARCHIVE_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "${{ runner.environment }}" = github-hosted
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
-          out="experiments/canonical-skeleton/results/joint-response/response-audit-20261227-42"
-          mkdir "$out"
-          printf '{"status":"FAILED_NO_ADMISSION","request":"%s","run":"%s","preflight":"%s","runtime":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "${{ steps.preflight.outcome }}" "${{ steps.runtime.outcome }}" > "$out/failure.json"
-          (cd "$out" && sha256sum failure.json > SHA256SUMS)
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- "$out"
-          git diff --cached --quiet -- . ":(exclude)$out/**"
-          git commit -m 'Archive response-audit-20261227-42 setup failure'
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          auth=$(printf 'x-access-token:%s' "$ARCHIVE_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          unset ARCHIVE_TOKEN
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

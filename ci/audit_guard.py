@@ -17,8 +17,10 @@ TESTS = Path("ci/response-audit-tests.txt")
 WORKFLOW = Path(".github/workflows/response-audit.yml")
 REQUEST = BASE/"response-audit-request.json"
 BOOTSTRAP = "75a7570c6a2f9cec9911a9e95701c61c7a708d83"
-STAGES = ("collective_starts","collective_transaction","verify_collective_transaction",
-          "verify_turn_pixels","stability_evidence")
+COLLECTIVE = ("collective_starts","collective_transaction","verify_collective_transaction",
+              "verify_turn_pixels","stability_evidence")
+PLANS = {"collective-four":COLLECTIVE,"placement-coverage":("placement_coverage",)}
+STAGES = tuple(dict.fromkeys(s for plan in PLANS.values() for s in plan))
 
 
 def require(test,why):
@@ -122,14 +124,23 @@ def regress(root):
            roster=sha256(TESTS.read_bytes()).hexdigest())
 
 
-def experiment(root):
+def schedule(request,root):
+    require(set(request)=={"id","mode","schema","source_commit","protected"}
+            and request["id"]==root.name and root.parent==BASE/"results/joint-response"
+            and request["mode"] in PLANS and request["schema"]==1
+            and request["protected"]=="never_read","unrecognized plan")
+    return PLANS[request["mode"]]
+
+
+def experiment(root,plan=COLLECTIVE):
     events = [json.loads(line) for line in (root/"progress.jsonl").read_text().splitlines()]
     require([(r["stage"],r["event"]) for r in events]==[
             ("regressions","start"),("regressions","end"),("coverage","verified")]
             and events[1]["code"]==0 and events[-1]["roster"]==sha256(TESTS.read_bytes()).hexdigest(),
             "missing successful pre-draw record or already started")
     validate_log((root/"tests.log").read_text(),roster(TESTS.read_text()))
-    for stage in STAGES:
+    require(plan in PLANS.values(),"unreviewed stages")
+    for stage in plan:
         timed(root,stage,[str(BASE/(stage+".py")),str(root)])
 
 
@@ -139,4 +150,10 @@ if __name__=="__main__":
         inventory()
     else:
         mode,directory = sys.argv[1:]
-        {"regress":regress,"experiment":experiment}[mode](Path(directory))
+        target = Path(directory)
+        plan = schedule(json.loads(REQUEST.read_text()),target)
+        if mode=="regress":
+            regress(target)
+        else:
+            require(mode=="experiment","command")
+            experiment(target,plan)
