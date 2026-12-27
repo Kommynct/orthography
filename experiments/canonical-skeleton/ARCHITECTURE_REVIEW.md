@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E17](results/joint-response/response-audit-20261227-44/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E18](results/joint-response/response-audit-20261227-45/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Broader structural access still leaves common failures, 27 December 2026
+
+[E18](results/joint-response/response-audit-20261227-45/REPORT.md) retained the filled-area estimate. All six edited exports cleared the unchanged local checks. New structural inventories on B and C still had a minimum program removal count of one. Keep both [primary](visible_skeleton.py) and [independent](witness_attribution.py) transform batches with exact per-path controls. Do not infer a general wall time from across-job changes.
+
+A's 16 matched groups shared a slot pair that could never clear within those choices. B could clear every pair separately but never jointly in that block. C needed two simultaneous changes to escape two conflicts. All three paid the same 450 units. Test early exclusion with an exact best complete group and all potentially passing combinations protected. An unused measurement in one block can affect choices outside it. Bound this difference on the prior complete evidence before changing live purchases. Keep the 625-group record for independent control. No selector can repair the failed bend shared by all three complete B passes.
 
 ## Separate filled area from generating paths, 27 December 2026
 
