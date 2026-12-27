@@ -136,6 +136,34 @@ def confirm(groups,checks):
     return dict(physical=probes,missing=missing,confirmed=bool(confirmed and not missing))
 
 
+def extension(groups,checks,site,earlier,removed,added):
+    """One additional counter, preserving every old node and span in order."""
+    left,right = [group[0] for group in groups]
+    old,new = [j.raster_arrays(group) for group in groups]
+    for key in old:
+        assert old[key][1:].tobytes()==new[key][1:].tobytes()
+        assert old[key][0].tobytes()!=new[key][0].tobytes()
+    assert all(not np.array_equal(x,y) for x,y in zip(old["ink"][0],new["ink"][0],strict=True))
+    assert prior.saved([z["record"] for z in groups[0][1:]])==prior.saved(
+           [z["record"] for z in groups[1][1:]])
+    g,h = left["s"].graph,right["s"].graph
+    assert np.array_equal(g.nodes,h.nodes[:len(g.nodes)]) and np.array_equal(g.handles,h.handles[:len(g.edges)])
+    assert g.edges==h.edges[:len(g.edges)]
+    old_top,new_top = (1,earlier),(1,earlier+1)
+    probes = [b.support(left,right,"topology",old_top,new_top),
+              b.support(left,right,site,False,True),b.support(left,right,"area",None,None)]
+    confirmed = all(z["envelopes_agree"] and z["export_agrees"] and z["area_delta"]>0 for z in probes)
+    confirmed &= checks[0]["regions"][0]!=checks[1]["regions"][0]
+    missing = []
+    for k,(x,y) in enumerate(zip(checks[0]["traces"][0],checks[1]["traces"][0],strict=True)):
+        for m,(u,v) in enumerate(zip(x["extraction"],y["extraction"],strict=True)):
+            if (u["loss"] or v["loss"] or u["terminal_pixels"]-v["terminal_pixels"]!=removed or
+                tuple(u["topology"])!=old_top or tuple(v["topology"])!=new_top or
+                len(v["junction_pixels"])-len(u["junction_pixels"])!=added):
+                missing.append([k//3,k%3,m])
+    return dict(physical=probes,missing=missing,confirmed=bool(confirmed and not missing))
+
+
 def inspect(g):
     return prior.inspect_guard(g,view_check=view)
 

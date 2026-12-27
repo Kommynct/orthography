@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D7c](results/joint-response/response-audit-20261227-03/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D8](results/joint-response/response-audit-20261227-04/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## One side of a cycle can match an open path, 27 December 2026
+
+[D8](results/joint-response/response-audit-20261227-04/REPORT.md) confirms a rooted cycle in every extraction. Fixed comparisons clear. All 6,535 conflicts with the junction disappear but 687 passes against the open arc fail, including the axis, 676 raw and 10 minimized rows. All new visible failures have support. The three unsupported minimized views of the arc cannot explain the decision. Retain the original observer.
+
+[D9](OPPOSED_COUNTERS.md) moves the question to a physical bridge between two closed paths. Compare with both a single projecting loop and a plain loop, and with a tapered interval that might match the bridge. Check the assignment of each far side to its own root. A nominal count of two cavities is insufficient.
 
 ## Surviving branches still lose passes, 27 December 2026
 

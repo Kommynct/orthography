@@ -6,7 +6,7 @@ import numpy as np
 
 import verify_fork_repair as audit
 from enclosure_observations import guards
-from feasibility_observations import a, b, j
+from feasibility_observations import a
 
 
 def view(g,i,row):
@@ -86,27 +86,7 @@ def prescribed(group,h):
 
 
 def confirm(groups,checks):
-    left,right = [group[0] for group in groups]
-    old,new = [j.raster_arrays(group) for group in groups]
-    for key in old:
-        assert old[key][1:].tobytes()==new[key][1:].tobytes()
-        assert old[key][0].tobytes()!=new[key][0].tobytes()
-    assert all(not np.array_equal(x,y) for x,y in zip(old["ink"][0],new["ink"][0],strict=True))
-    assert audit.prior.saved([z["record"] for z in groups[0][1:]])==audit.prior.saved(
-           [z["record"] for z in groups[1][1:]])
-    g,h = left["s"].graph,right["s"].graph
-    assert np.array_equal(g.nodes,h.nodes[:4]) and np.array_equal(g.handles,h.handles[:3])
-    probes = [b.support(left,right,"topology",(1,0),(1,1)),
-              b.support(left,right,(6.5625,12),False,True),b.support(left,right,"area",None,None)]
-    confirmed = all(z["envelopes_agree"] and z["export_agrees"] and z["area_delta"]>0 for z in probes)
-    confirmed &= checks[0]["regions"][0]!=checks[1]["regions"][0]
-    missing = []
-    for k,(x,y) in enumerate(zip(checks[0]["traces"][0],checks[1]["traces"][0],strict=True)):
-        for m,(u,v) in enumerate(zip(x["extraction"],y["extraction"],strict=True)):
-            if (u["loss"] or v["loss"] or u["terminal_pixels"]-v["terminal_pixels"]!=2 or
-                u["topology"]!=[1,0] or v["topology"]!=[1,1]):
-                missing.append([k//3,k%3,m])
-    return dict(physical=probes,missing=missing,confirmed=bool(confirmed and not missing))
+    return audit.extension(groups,checks,(6.5625,12),earlier=0,removed=2,added=0)
 
 
 if __name__=="__main__":
