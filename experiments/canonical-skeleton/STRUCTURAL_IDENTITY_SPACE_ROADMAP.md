@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v15 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v16 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D12](results/joint-response/response-audit-20261227-08/REPORT.md) verifies the terminal but finds an earlier filtering loss in a fixed rival. Test physical division of one opening with all original vetoes. No optimizer or scale increase.
+Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D13](results/joint-response/response-audit-20261227-09/REPORT.md) keeps both holes but fails optical vacancy and four unchanged comparisons. Test a single opening on a through interval. No optimizer or scale increase.
 
 ## 1. Success and claim boundaries
 
@@ -69,7 +69,7 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 
 **Single edit first.** Freeze one fresh four-member endpoint jointly, then derive a starting group by one reversible physical change to one identity. Predeclare the forward repair. Require distinct shapes, eligible and supported states, three mutually clear fixed rivals, actual incident failures and incident passes at risk. Measure both states fully even on rejection. Verify the forward result equals the declared endpoint. A clear start offers no repair. A feasible endpoint without a qualifying edge establishes bounded existence only. Preserve the first obstruction. Never screen or replace a case after seeing its outcomes. [Why this test](ARCHITECTURE_REVIEW.md#smallest-positive-test).
 
-[D13](DIVIDE_OPENING.md) puts the vulnerable two-hole relationship in the intervention. Confirm that both openings persist against the original observer. Endpoint feasibility alone cannot qualify a repair.
+[D14](OPEN_CHORD.md) opens one chord while preserving the extension. Both fork and paired openings become rivals of the edited member. Keep every support and placement requirement.
 
 **Then isolate coupling.** On a disjoint four-state control measure 00, 10, 01 and 11. Check both single edits, direct simultaneous repair and both orders from saved intermediates. A successful route needs protected progress first and complete repair second. For a coupled pass conflict require all four states eligible and supported, both changes confirmed, only 11 feasible, direct repair qualified and neither order viable. Each single edit must break an initially passing row on the edited pair that passes jointly. Report overlap. Tied peaks or nonzero mixed differences alone cannot establish coupling. Necessity is limited to these edits. [Counterexample](ARCHITECTURE_REVIEW.md#how-to-test-coupling-20-december-2026).
 

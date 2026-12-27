@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D12](results/joint-response/response-audit-20261227-08/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D13](results/joint-response/response-audit-20261227-09/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## A surviving cavity cannot establish an empty neighborhood, 27 December 2026
+
+[D13](results/joint-response/response-audit-20261227-09/REPORT.md) confirms both holes and their attachments in all extractions. All edited conflicts disappear. Yet 31 of 33 small views fail the declared vacancy test, 27 first at filtering and four at normalization. Separately the unchanged projecting cycle matches the fork above .74 in four minimized rows. The first nine offsets miss all four. No rollback exception.
+
+[Open one chord](OPEN_CHORD.md) into two arcs while preserving a through stroke's extension and two outer sites. Test the central vacancy, fork and twin openings as incident obligations. This changes the physical intervention and which conflicts it can reach.
 
 ## A fixed rival loses an opening during filtering, 27 December 2026
 
