@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D18](results/joint-response/response-audit-20261227-14/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D19](results/joint-response/response-audit-20261227-15/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Move from supplied answers to withheld recovery, 27 December 2026
+
+[D19](results/joint-response/response-audit-20261227-15/REPORT.md) resolves the last two access questions for the bounded pilot. The graph alone clears more easily yet fails on area, cavity and midpoint. Small radius steps change support with exactly flat scores. A larger change reaches the renderer. Neither observation permits dropping signed edits, geometry checks or pass protection. The [error ledger](results/joint-response/response-audit-20261227-15/REPORT.md#what-is-now-supported) distinguishes routing, affine copies, retention and full transactions. It leaves general curved equivalence and unsupported topology unresolved.
+
+Freeze a numerical method first. Draw one fresh problem, verify its withheld answer independently and release only anonymized starting evidence through an isolated process. Compare all rivals with pressure on the initially worst pair at equal search cost. Reconstruct proposals in the unrestricted state. Derive new obligations from the submitted geometry. A distinct solution can qualify. This first operator is a local chart, and its comparison does not establish collective construction, transfer, or a complete optimizer.
 
 ## Permit edits outside the original conflict, 27 December 2026
 

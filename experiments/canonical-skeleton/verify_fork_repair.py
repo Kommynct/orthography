@@ -31,7 +31,7 @@ def index(out,names=NAMES):
     assert spec["directions"]==["right_to_left","left_to_right"]
     assert spec["ties"]==["exact","gap_at_most_1e-12"]
     assert len(rows)==39210 and spec["rows"]==rows
-    old = read(out.parent/"response-audit-20261220-04"/"index.json")
+    old = read(Path(__file__).parent/"results/joint-response/response-audit-20261220-04/index.json")
     assert all(spec[k]==old[k] for k in ("rows","phases","transforms","layer"))
     assert np.array_equal(spec["transforms"],d.GRID) and np.array_equal(spec["phases"],t.PHASES)
     return rows

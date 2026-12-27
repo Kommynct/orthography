@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v21 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v22 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) establishes coupling with both first steps blocked by lost passes. Test mixed and locally flat opportunities in one matched comparison.
+Work on the first unmet exit condition. **Stage 3 remains open.** [D19](results/joint-response/response-audit-20261227-15/REPORT.md) establishes both local flatness and mixed repair. The bounded controls now support a first blind recovery test. Reopen the earlier gates on any new unsupported domain.
 
 ## 1. Success and claim boundaries
 
@@ -65,15 +65,15 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 9. Width and typography | Narrower actual advance preserves all affected reading, structural, style, case, spacing, line height and terminal outcomes | Restore last supported width |
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
-### Next decision after the four-way comparison
+### From demonstrated access to discovery
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
 
-[D19](GENERATED_OPPORTUNITIES.md) tests [signed and axis access](opportunity_spec.json) against both scales of a thickness change and exact refinement. Keep the two opportunity decisions separate.
+[R1](BLIND_RECOVERY.md) tests recovery of a fresh eligible failure with a hidden answer. Use the [frozen specification](opportunity_spec.json). One disjoint problem and two equal-budget methods. Retire it after evaluation.
 
 **Coupling established for two declared edits.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) confirms all four corners eligible and supported, both interventions, only 11 feasible, direct repair qualified, neither order viable and specific shared rows broken by each single edit and restored jointly. Each second step would work. Future tests still require actual pass conflicts, both orders and [all five transactions](JOINT_FEASIBILITY.md). Allow set-relative changes to currently clear members.
 
-**Before comparing proposers**, independently establish single-edit, joint-only, finite-negative, locally flat and mixed opportunities. Include real passes at risk, nuisance traps, broad curvature and signed topology. Define the finite domain and local perturbations before inspection. Use fresh controls with verified answer isolation for blind tests. Exposed diagnostics cannot be seeds, targets or hidden challenges. No larger pool or repeat of unchanged attempts.
+**Bounded prerequisites met.** [D14](results/joint-response/response-audit-20261227-10/REPORT.md) bounds the fixed-rival negative. [D19](results/joint-response/response-audit-20261227-15/REPORT.md) verifies local flatness and mixed repair and reconciles false decisions, nuisance traps and ambiguity by task. Require tested isolation and fresh problems. Exposed diagnostics and generator conventions remain excluded from construction. Keep unresolved geometry ineligible.
 
 **Work toward construction.** Use one explicit physical question per development request. Generate the problem from the frozen intervention and verify the resulting geometry independently. Stop writing position-specific expected answers into acceptance. Reuse already bounded negatives and discrepancies. Retire exposed geometries, generator conventions and answer files from construction. Once opportunities exist, challenge recovery on disjoint problems with tested isolation, then construct from the joint empty state. No control marks completion of those later steps.
 

@@ -100,27 +100,45 @@ def measure(out,plan):
 
 
 def decide(out,plan):
-    start = perf_counter()
     check(read(out/"draw.json")==plan,"experiment drift")
+    assess(out,NAMES,cases(plan),mixed_result)
+
+
+def mixed_result(out,proof,moves,arms,repairs):
+    def unchanged(name):
+        edit = proof["edit"][name]
+        return (edit["confirmed"] and edit["all_masks_unchanged"] and moves[name]["identical"]
+                and arms[name]["valid"] and arms[name]["retained"])
+    flat = all(unchanged(n) for n in ("minus","plus"))
+    joint = moves["joint"]["replace"]
+    mixed = joint and repairs==["joint"] and not arms["graph"]["valid"] and (
+            arms["boundary"]["valid"] and arms["boundary"]["retained"] and
+            arms["boundary"]["parts"]["axis"]["flags"]>0 and proof["edit"]["joint"]["signed_effect"])
+    decision = dict(repairs=repairs,mixed=bool(mixed),flat_opportunity=bool(joint and flat))
+    return decision
+
+
+def assess(out,names,replay,conclude):
+    """Multiple staged transactions from one state. Remeasure every output."""
+    start = perf_counter()
+    check(len(names)>=3 and names[0]=="base","multi-arm layout")
     proof = read(out/"restart.json")
-    n = len(NAMES)
+    n = len(names)
     check(proof["verified"] and proof["rows"]==n*39210,"restart")
-    save(out/"turnover.json",turnover(out,NAMES,[(NAMES[0],name) for name in NAMES[1:]]))
+    save(out/"turnover.json",turnover(out,names,[(names[0],name) for name in names[1:]]))
     with np.load(out/"full.npz",allow_pickle=False) as f,np.load(out/"verified.npz",allow_pickle=False) as v:
         def stack(z):
             return z.reshape(6,n,6535).transpose(1,0,2).reshape(n,-1)
         x,y = stack(f["values"]),stack(v["dense"])
         same = {name:all(np.array_equal(z[::n],z[h::n]) for z in
                       (f["directed"],v["maxima"],f["choices"],f["tie_counts"]))
-                for h,name in enumerate(NAMES) if h}
+                for h,name in enumerate(names) if h}
     arms = {name:edge.describe(v,read(out/(name+"-guards.json")))
-            for name,v in zip(NAMES,x,strict=True)}
+            for name,v in zip(names,x,strict=True)}
     moves = {}
     original = t.wire(read(out/"base.json"))
-    replay = cases(plan)
     check(edge.payload(replay["base"])==original,"starting bytes")
-    flat = []
-    for i,name in enumerate(NAMES[1:],1):
+    for i,name in enumerate(names[1:],1):
         edit = proof["edit"][name]
         m = edge.transition(x[[0,i]],y[[0,i]],arms["base"],arms[name],edit["confirmed"])
         data = t.wire(read(out/(name+".json")))
@@ -128,16 +146,9 @@ def decide(out,plan):
         m["checkpoint"] = t.transaction(out/("state-"+name+".json"),original,data,m["replace"])
         m.update(identical=same[name],maximum_change=np.max(abs(x[i]-x[0])),
                  changed_rows=int(np.count_nonzero(x[i]!=x[0])))
-        if name in ("minus","plus"):
-            flat.append(edit["confirmed"] and edit["all_masks_unchanged"] and same[name]
-                        and arms[name]["valid"] and arms[name]["retained"])
         moves[name] = m
     repairs = [k for k,v in moves.items() if v["replace"]]
-    joint = moves["joint"]["replace"]
-    mixed = joint and repairs==["joint"] and not arms["graph"]["valid"] and (
-            arms["boundary"]["valid"] and arms["boundary"]["retained"] and
-            arms["boundary"]["parts"]["axis"]["flags"]>0 and proof["edit"]["joint"]["signed_effect"])
-    decision = dict(repairs=repairs,mixed=bool(mixed),flat_opportunity=bool(joint and all(flat)))
+    decision = conclude(out,proof,moves,arms,repairs)
     save(out/"control.json",dict(arms=arms,moves=moves,decision=decision))
     reused = read(out/"measurement.json")["reused_placements"]
     renders = 264*n-reused
