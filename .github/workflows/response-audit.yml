@@ -48,7 +48,7 @@ jobs:
           assert parents('HEAD')==['parent '+r['source_commit']]
           assert parents('HEAD^')==['parent 75a7570c6a2f9cec9911a9e95701c61c7a708d83']
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "38807185d270d2c6ac92d6e262e0945143e94db9"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "e921f500df148b7e0b09da92aca1e806688bc53b"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then

@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E14](results/joint-response/response-audit-20261227-41/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E15](results/joint-response/response-audit-20261227-42/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Change how the search obtains alternatives, 27 December 2026
+
+[E15](results/joint-response/response-audit-20261227-42/REPORT.md) used the actual points at the strongest visible alignments. Keep this motion available alongside terminal recovery. A single change repaired all three pivot flags on A without a new one. C escaped a compulsory bend program. Its best result used two changes which each worsened the pivot alone. Preserve joint editing, apparent passes as potential sites and independent measurements of every incident edge. Requiring an immediate improvement at each site would lose that route.
+
+All 26 complete passes on the distinct starts had one unordered inventory of incidence counts. Sixteen are excluded by shared known failures. The remaining ten have unknown outcomes. Changing the proposal sequence now takes precedence over further refinement of the last step or the selector. Keep the exact finite control and separately count reachable relationships, shared vetoes and genuinely disjoint choices. Do not prescribe the demonstrated inventory.
+
+Every A/B/C comparison failure passed with either member displaced alone against nominal. Fitting also created spurs without the squares seen previously. Keep the observer unchanged. Quantify how often sparse screens would have exposed vetoes on already verified submissions, including failures only found by independent transforms. Account for the missing crossings and opportunities lost by displacing early views. Use downstream observations only. Preserve phase receipts, exact regression identities and the independent restarts.
 
 ## Use local evidence to change motion, 27 December 2026
 
