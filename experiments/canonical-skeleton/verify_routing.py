@@ -78,9 +78,6 @@ def partition(keys,tags):
 def intervention(before,after,record):
     from verify_collective_transaction import graph_counts
     a,b,c = graph_counts(before)
-    if c:
-        assert record["action"]=="share wall"
-        return verify_wall(before,after,record)
     assert graph_counts(after)==(max(0,a-1),b+1+int(a==0),c+1)
     assert record["action"]=="path allocation" and .64<=record["factor"]<=1.10
     assert .858<=record["width"]<=.941 and record["gap"]>0
@@ -96,6 +93,16 @@ def intervention(before,after,record):
         assert set(x["edges"])<=set(range(len(before["edges"])))
         assert 0<=x["root"]<len(before["nodes"]) and 0<=x["end"]<len(before["nodes"])
     assert len(set(x["end"] for x in options))==len(options)
+
+
+def live_intervention(before,after,record):
+    """The live policy chooses from incidence, never from the worker's label."""
+    from verify_collective_transaction import graph_counts
+    _,_,cycles = graph_counts(before)
+    if cycles:
+        assert record["action"]=="share wall" and "vertices" in record
+        return verify_wall(before,after,record)
+    return intervention(before,after,record)
 
 
 def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report):
@@ -180,7 +187,7 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         assert last["loads"][i]==r["load"]==load
         src,dst = items[pivot[i]],items[i+16]
         assert r["missing"]==len(src["local"]["missing"])
-        intervention(src["local"]["axis"],dst["local"]["axis"],r)
+        live_intervention(src["local"]["axis"],dst["local"]["axis"],r)
     shifted.update(range(16,20))
     assert shifted=={k for k,z in enumerate(items) if z["phases"]==2}
     matched = [v for v in groups if all(v[i] in (pivot[i],16+i) for i in SLOTS)]

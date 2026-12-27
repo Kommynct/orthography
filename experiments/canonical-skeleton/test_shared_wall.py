@@ -15,7 +15,7 @@ from elastic_edit import a,atlas,open_path,q
 from feasibility_observations import t
 from joint_routing import domain
 from shared_wall import redistribute
-from verify_routing import intervention,partition,verify_optical
+from verify_routing import intervention,live_intervention,partition,verify_optical
 from verify_worker_inputs import sources
 
 
@@ -44,7 +44,7 @@ class Wall(unittest.TestCase):
             self.assertAlmostEqual(state.added.area,fresh.added.area)
             self.assertAlmostEqual(state.cut.area,fresh.cut.area)
             new = q.serial(fresh)
-            intervention(old["graph"],new["graph"],e)
+            live_intervention(old["graph"],new["graph"],e)
             restored = t.f.restore(new)
             self.assertEqual(q.serial(restored),new)
             self.assertTrue(restored.region(q.v.FINE_TOL).equals(fresh.region(q.v.FINE_TOL)))
@@ -57,10 +57,10 @@ class Wall(unittest.TestCase):
                 np.testing.assert_array_equal(r[[0,-1]],fresh.graph.nodes[[i,j],2])
             bad = deepcopy(e)
             bad["options"].pop()
-            self.assertRaises(AssertionError,intervention,old["graph"],new["graph"],bad)
+            self.assertRaises(AssertionError,live_intervention,old["graph"],new["graph"],bad)
             bad = deepcopy(e)
             bad["predicted_mass"] -= .01
-            self.assertRaises(AssertionError,intervention,old["graph"],new["graph"],bad)
+            self.assertRaises(AssertionError,live_intervention,old["graph"],new["graph"],bad)
 
     def test_open_and_closed(self):
         s = stroke()
@@ -85,6 +85,26 @@ class Wall(unittest.TestCase):
         z = info["optical"][-1]["spaces"][1]
         z[1] = not z[1]
         self.assertRaises(AssertionError,verify_optical,item)
+
+    def test_historical_and_live_obligations(self):
+        from path_allocation import allocate
+        line = stroke()
+        for fraction in (.56,1.):
+            base = open_path(line,.17,fraction)
+            before = q.serial(base)["graph"]
+            bridge,old = allocate(base,self.signal,self.load,0)
+            wall,new = redistribute(base,self.signal,self.load,0)
+            left = q.serial(bridge)["graph"]
+            right = q.serial(wall)["graph"]
+            intervention(before,left,old)
+            live_intervention(before,right,new)
+            self.assertRaises(AssertionError,intervention,before,right,new)
+            self.assertRaises(AssertionError,live_intervention,before,left,old)
+            forged = dict(old,action="share wall")
+            self.assertRaises(AssertionError,live_intervention,before,left,forged)
+            self.assertRaises(AssertionError,live_intervention,before,left,new)
+        trial,e = allocate(line,self.signal,self.load,0)
+        live_intervention(q.serial(line)["graph"],q.serial(trial)["graph"],e)
 
     def test_coverage(self):
         keys = domain(5)
