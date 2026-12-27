@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v31 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v32 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** The [R6 replication](results/joint-response/response-audit-20261227-22/REPORT.md) completes bounded intervention evidence. [E1](results/joint-response/response-audit-20261227-23/REPORT.md) constructed from empty and failed every start. Keep the four-member scale. [E2](results/joint-response/response-audit-20261227-24/REPORT.md) found a nominal advantage from keeping alternatives. Both qualifying nominal choices lost support on displacement. Direct new changes to active rival conflicts and lost physical features. Test collective activation, joint decisions, both independent starts, label permutation, tangent basis, initialization and a fresh matched historical comparator. No replication by recycling an exposed set.
+Work on the first unmet exit condition. **Stage 4 is open.** The [R6 replication](results/joint-response/response-audit-20261227-22/REPORT.md) completes bounded intervention evidence. [E1](results/joint-response/response-audit-20261227-23/REPORT.md) constructed from empty and failed every start. Keep the four-member scale. [E3](results/joint-response/response-audit-20261227-25/REPORT.md) passed the two-position development screen on A, then failed every full submission. Test changes in connectivity and material distribution for stable clearance. Test collective activation, joint decisions, both independent starts, label permutation, tangent basis, initialization and a fresh matched historical comparator. No replication by recycling an exposed set.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Joint intervention from empty.** [E3](results/joint-response/response-audit-20261227-25/REPORT.md) reduced 28 development failures to zero on one start. Neither site alone could clear the group. Another start benefited most from a single edit. Bounds rule out a better two-position option inside each evaluated table. The wider audit found transformed overlap and lost features in each submission, including 112 failures on A's active pair alone. Seek robust physical support and larger separation on the same constraints. Keep four open.
 
 **Retaining joint alternatives.** [E2](results/joint-response/response-audit-20261227-24/REPORT.md) cleared each pair separately but could not clear the group together on either independent start after local screening. The crossed start produced two nominal opportunities inaccessible to a single retained choice, both dependent on the same fragile path. All submissions failed. Preserve the full table where affordable. Test whether changing the failing relationships or restoring missing support opens stable joint options. Compare the added access on the same measurements before seeking transfer. No stage change.
 

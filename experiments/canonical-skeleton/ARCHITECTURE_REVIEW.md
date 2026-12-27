@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E2](results/joint-response/response-audit-20261227-24/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E3](results/joint-response/response-audit-20261227-25/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Seek clearance across the whole network, 27 December 2026
+
+[E3](results/joint-response/response-audit-20261227-25/REPORT.md) justifies retaining conflict-directed simultaneous displacement and its single-site alternatives. It also shows where they stop working. The two-position optimum in A had only .000492 score clearance and the original pair failed at 24 px minimized. In B, changing both nearly identical closed paths added similar projections to both. Changing just one was better, yet the new feature vanished at 14 px. In C, a previously clear relation became the worst one after displacement. The lower bounds exclude a better two-position choice inside the measured tables. They cannot exclude a ranking error under unseen views.
+
+Give the same starting graph alternatives that change incidence and redistribute length and ink jointly. Measure them against reach changes without forcing both members to change. Preserve every earlier rival, including clear ones. Examine whether new paths can survive extraction, whether the choices create clearance together, and whether the displacement screen predicts that clearance. No topology quotas, stored designs or feedback from the held grid. Retain conditional bounds and all vetoes.
 
 ## Change the limiting relationships, 27 December 2026
 
