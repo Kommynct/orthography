@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v39 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v40 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. [E10](results/joint-response/response-audit-20261227-36/REPORT.md) found seven groups clear on the development screen. On each start they relied on one common opened path. A passed the score audit and B kept its physical relationships. No submission did both. No four-member start qualifies. Test whether alternative distributions of curvature retain support after fitting and clear competing alignments.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. [E11](results/joint-response/response-audit-20261227-37/REPORT.md) established one feasible construction of four from empty. [C](results/joint-response/response-audit-20261227-37/C/GALLERY.md) passed full checks and visual review. A and B failed separately on raw collisions and fitted path support. Reproducibility is unresolved. Keep C as archived evidence only and test measurement order on fresh empty starts before changing the shared geometry.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Separate feasibility from replication.** [E11](results/joint-response/response-audit-20261227-37/REPORT.md) verified four from empty on the crossed start. Preserve its [accepted initialization](results/joint-response/response-audit-20261227-37/C/transaction/result.json) without reusing it. A, B and C could draw on 4, 4 and 7 fully crossed development passes. Every pass on each start shared one projecting loop. A and B lost incidence inside individual fitted curves at different placements from the raw collisions. Three of four A passes and two of four B passes necessarily inherit both vetoes. The rest are unresolved. No better complete screen choice was skipped, but the finite table still contained affordable challengers earlier in the search. Reorder purchases around possible improvement, compare on shared observations and preserve all checks. Require every prespecified start to clear before eight.
 
 **Count independent alternatives.** [E10](results/joint-response/response-audit-20261227-36/REPORT.md) resolved every possible development pass within the finite choices. The earlier and revised purchase orders led to the same submissions. There was no passing pair among the third-wave paths. Stronger turns lost local probes and the rest collided. Later open curves made all seven passes possible. In A and C every development pass requires the exact path that failed support. In B the other group changes the rival and remains unaudited. Change the early motion. Preserve the later choices, compare on common measurements, trace the first losses and measure how many distinct alternatives address each shared risk. No retrospective substitution.
 

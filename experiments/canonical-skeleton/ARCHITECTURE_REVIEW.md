@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E10](results/joint-response/response-audit-20261227-36/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E11](results/joint-response/response-audit-20261227-37/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Keep joint alternatives and test the cost of finding them, 27 December 2026
+
+[E11](results/joint-response/response-audit-20261227-37/REPORT.md) produced the first feasible four from empty on [C](results/joint-response/response-audit-20261227-37/C/GALLERY.md). The early redistribution changed a pivot. Later opening a contour and restoring an earlier alternative together improved the measured peak from .732393 to .714910. The sealed group contains none of the third-wave paths. Credit the whole construction. Keep the [accepted bytes](results/joint-response/response-audit-20261227-37/C/transaction/result.json) isolated and retired as inputs. The success does not satisfy replication.
+
+Every start now has a clear pivot. Two starts can supply the open curve from different members in different fully crossed passing groups. All fifteen such groups still rely on a single projecting loop per start. In A and B that loop aligns too well with a raw bend. In separate placements the fitted bend develops a two-by-two square [inside one accepted quadratic](results/joint-response/response-audit-20261227-37/turns.png). A change to the joining rule would miss it. Preserve the veto.
+
+Finishing every known nominal pass before considering new edges can consume the remaining budget on groups already behind. At the end of A a challenger needed one unknown edge costing 25. Its measured peak was .713078 against .725851. At the end of the matched table it would have cost 61. There is no evidence that its unseen edge or its audit would clear. Test a purchase order that prioritizes affordable possible improvements, rechecks the bound after each observation and spends seven units before committing eighteen more. Compare with the full earlier order only where the same scores exist. Do not pick a replacement after the seal. Preserve the matched factorial and every guard.
 
 ## Count shared failure points across the surviving combinations, 27 December 2026
 
