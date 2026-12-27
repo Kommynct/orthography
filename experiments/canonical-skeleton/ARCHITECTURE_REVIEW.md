@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E13a](results/joint-response/response-audit-20261227-40/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E14](results/joint-response/response-audit-20261227-41/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Use local evidence to change motion, 27 December 2026
+
+[E14](results/joint-response/response-audit-20261227-41/REPORT.md) rejects the proposed ranking for continued use. It kept all fresh decisions and would have redirected a known success on exposed E12 C to an unaudited choice. One physical alert and four pair alerts located actual failures. Three other physical losses and one collision had no warning. A warning need not identify the correct channel. Preserve the measurements, the two-position objective that preceded this trial, and the strict independent audit.
+
+The search generated three plain cycles and a projecting cycle, then four forks and four open paths on each distinct start. Every known intact pair within each of the last two waves conflicted. A and C lacked any measured way around the same failing program within each start. Only B had disjoint passes. All four incidence failures on submitted A/B/C bends arose within one fitted quadratic per affected view. Raw support and two visible checks could both survive. The full comparison also found failures on physically intact views. Repairing support alone leaves this source of failure.
+
+Use actual alignment and local fitting displacement to decide which parts of a path to reallocate. Include clear members in the joint move, allow previous alternatives and recovery of vetoed donors, and guard every other rival. Compare directly with withholding access, including effects on disjoint passes. Exact agreement of conflict-directed and dense enumeration here supports further bounded tests, without resolving missing observations or demonstrating larger-scale capacity.
 
 ## Keep local recovery and separate the two risks, 27 December 2026
 
