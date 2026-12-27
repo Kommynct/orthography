@@ -88,6 +88,36 @@ class OpportunityTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 verify.prescribed(original,old["slots"][0]["after"],curvature=True)
 
+    def test_hull_from_rays_and_retained_conflict(self):
+        out = ROOT/"response-audit-20261227-12"
+        for name in verify.audit.NAMES:
+            self.assertEqual(verify.inspect(read(out/(name+"-guards.json"))),(True,True))
+        for x,y in verify.audit.tables(out):
+            self.assertEqual((y>.74).sum(),402)
+            self.assertGreater(y[13567],.74)
+            self.assertTrue((y.reshape(6,-1)[:,0]<=.74).all())
+        self.assertEqual((out/"state.json").read_bytes(),verify.prior.saved(read(out/"start.json")))
+        for word in ("0","f","b","2"):
+            plan = program.design(word*40,dict(revision=3,operations=["open","divide"]))
+            states = program.endpoint(plan)
+            start = program.change(plan,states,0,1,reverse=True)
+            for slot,state in enumerate(states):
+                verify.prescribed(state,plan["slots"][slot]["after"],curvature=True)
+                self.assertFalse(obs.facts(state)["uncertified"])
+                self.assertGreaterEqual(obs.a.axis_quality(state.graph)["shortest_edge"],1.5)
+            loop = states[0].graph
+            self.assertEqual(obs.facts(states[0])["key"],[0,1,"contains segment"])
+            self.assertNotEqual(obs.facts(states[0])["key"],obs.facts(start[1])["key"])
+            chord = start[0].graph.nodes
+            y = loop.nodes[:,1]
+            for h,v in enumerate((min(y),max(y))):
+                self.assertEqual(program.switches(plan,"11")[0][h],
+                                 [loop.nodes[y==v,:2].mean(0).tolist(),True])
+            self.assertEqual(program.switches(plan,"11")[0][2],
+                             [chord[:,:2].mean(0).tolist(),False])
+            self.assertEqual(chord.tolist(),
+                             loop.nodes[[loop.nodes[:,0].argmin(),loop.nodes[:,0].argmax()]].tolist())
+
     def test_contacts_fail_closed(self):
         def line(x,y):
             return [tuple(map(Fraction,p)) for p in obs.q.c.line(x,y)]

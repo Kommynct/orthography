@@ -116,10 +116,18 @@ def facts(state):
             probes["middle"] = [xy[tips].mean(0).tolist(),True]
     elif n==0 and not hubs:
         check(k==1,"closed path")
-        result = symmetry(curves)
-        if result is None:
-            unknown.append(["central symmetry"])
-        key.append(result)
+        # A polynomial cubic contains a nontrivial straight interval iff
+        # all its controls are collinear. Any invertible affine map preserves this.
+        def linear(p):
+            x,y = diff(p[-1],p[0])
+            return all(dot((-y,x),diff(v,p[0]))==0 for v in p[1:3])
+        if any(linear(p) for p in curves):
+            key.append("contains segment")
+        else:
+            result = symmetry(curves)
+            if result is None:
+                unknown.append(["central symmetry"])
+            key.append(result)
     else:
         check(len(hubs)==k and n+k==2,"attachment domain")
         order = np.argsort(xy[:,0])

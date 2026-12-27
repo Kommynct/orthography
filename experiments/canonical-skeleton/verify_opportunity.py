@@ -29,7 +29,18 @@ def prescribed(state,commands,curvature=False):
             assert np.array_equal(3*p[1:3],[2*x+y,x+2*y])
         else:
             assert np.array_equal(p[1:3],np.array(cmd["handles"])+12.)
-            if curvature:
+            if "turn_radius" in cmd:
+                # Check each corner from its physical tangents and radii.
+                # The allowed absolute errors follow from rounding one point
+                # and one handle to the nearest grid coordinates.
+                radius = cmd["turn_radius"]
+                vector = p[[0,3]]-(12.+np.array(cmd["radius_center"]))
+                tangent = np.diff(p,axis=0)[[0,2]]
+                grid = 3/2**19
+                assert max(abs(np.linalg.norm(vector,axis=1)-radius))<=grid
+                assert max(abs((vector*tangent).sum(1)))<=grid*(radius+np.linalg.norm(tangent,axis=1).max())
+                assert np.all(vector[:,0]*tangent[:,1]>vector[:,1]*tangent[:,0])
+            elif curvature:
                 # Decode the actual horizontal extremum tangent in either order.
                 u,v,w,z = p if p[1,1]==p[0,1] else p[::-1]
                 assert u[1]==v[1] and w[0]==z[0]
@@ -81,7 +92,7 @@ def confirm(i,left,right,start,end):
     assert np.array_equal(roots,anchors(after))
     loop = before if old[1] else after
     y = loop.nodes[:,1]
-    features = [p.tolist() for p in loop.nodes[[y.argmin(),y.argmax()],:2]]
+    features = [loop.nodes[y==z,:2].mean(0).tolist() for z in (min(y),max(y))]
     features.append(roots[:,:2].mean(0).tolist())
     wants = [not old[1],not old[1],bool(old[1])]
     assert start["switches"][i]==[[p,not flag] for p,flag in zip(features,wants,strict=True)]
