@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E8a](results/joint-response/response-audit-20261227-33/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E9a](results/joint-response/response-audit-20261227-35/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Preserve rival information during construction, 27 December 2026
+
+[E9a](results/joint-response/response-audit-20261227-35/REPORT.md) A, B and C converged on the same four kinds of relationship. Their limiting pairs all align a projected return with an open curve. A passes the entire visible comparison yet fails on generating axes. Disagreement with the two extra samplings persists with the same forward winning transform. All three fail physically after a single quadratic fit, through missed probes in A and C and raster junctions in B. The same fit type passes in many views. Keep all independent checks.
+
+The [earlier measurements](results/joint-response/response-audit-20261227-35/REPORT.md#why-the-early-search-runs-out-of-compatible-choices) expose the limitation before the last edit. All 54 locally supported nominal fork pairs and all 23 plain closed pairs collided within their respective groups. Only three of 32 bend pairs cleared. Each of the three promising combinations lost a bend under displacement. Edits from a common activation driven by scalar pressure often produce many substitutes that cannot coexist. Direct measured pair conflicts should influence how alternative paths redistribute length and turn together. No role table or privileged orientation.
+
+The final selector skipped no fully measured better option. Its optimistic order of measurement still left supported nominal passes unresolved while spending more than their completion costs. Test earlier completion with immutable pair records and explicit costs and bounds. Keep final ranking fixed. Exhaustive enumeration is useful here to audit the search. Larger sets will need to discard combinations on proven bounds without waiving any full endpoint comparison.
 
 ## Audit each path even on a fully clear score table, 27 December 2026
 

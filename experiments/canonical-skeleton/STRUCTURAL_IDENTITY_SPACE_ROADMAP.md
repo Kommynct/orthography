@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v37 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v38 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. [E8a](results/joint-response/response-audit-20261227-33/REPORT.md) B cleared every separation comparison but lost a bend in two minimized views. C retained every path but failed separation. No four-member start qualifies. Test whether a different distribution of turn and length can keep a path through minimization while clearing all rivals jointly.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. [E9a](results/joint-response/response-audit-20261227-35/REPORT.md) lowered the best measured joint peak on three starts. All retained the same collision and lost support during minimization. No four-member start qualifies. Test whether acting on individual conflicts earlier can create alternatives that coexist and retain their paths. Finish promising measured groups within the existing budget.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Change the early proposals.** [E9a](results/joint-response/response-audit-20261227-35/REPORT.md) opened new paths on six returns. Five survived local screening. None yielded a fully measured pass. On B the bounds exclude a joint pass in this finite table. A and C left supported nominal passes unfinished. Each had enough work to finish one earlier in the search. A failed its original axis sampling even though every visible comparison cleared. One fitted primitive accounted for each new junction in B. Preserve separate sampling and path tests. Compare access to joint changes of turn using identical observations. Account for the opportunity cost of any change in measurement order. Continue only on fresh starts.
 
 **Separate a clear score from a surviving relationship.** [E8a](results/joint-response/response-audit-20261227-33/REPORT.md) B cleared both full grids and additional axis samplings. Both choices that passed the development screen shared the bend with the lost incidence. No bypassed better measured choice. A and C had many clear pairs without a clear set. Independent mask labeling resolves the E7a interior discrepancy. The six new pairs of openings retained optical clearance but lost the connection on raw extraction. Keep every veto and the verified savings on locally excluded combinations. Redirect the unsuccessful changes toward alternative paths that can replace fragile ones. Trace lost incidence in actual pixels. No inheritance of roles, shapes, placements or solutions.
 
