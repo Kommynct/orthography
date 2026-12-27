@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E6](results/joint-response/response-audit-20261227-29/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E7a](results/joint-response/response-audit-20261227-31/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Separate physical clearance from a counted interior, 27 December 2026
+
+[E7a](results/joint-response/response-audit-20261227-31/REPORT.md) kept both spaces empty in every probe of five new shared boundaries. All 30 raw skeletons retained three paths between the junctions while the legacy test counted one interior. The definition admits a diagonal merger during labeling. Check that mechanism against the actual masks without changing acceptance. The separate junction test failed in 24 raw views. More than an accounting change would be needed.
+
+No shared path helped a supported choice. B repeated the conflict between a branching return and its simpler rivals with all physical checks intact. C left a supported nominal pass incomplete while paying for crossings on an ineligible path. A's two development passes yielded one sealed audit failure and one unknown. Keep all prior choices eligible. Allocate clearance between two separate boundaries independently of their perimeter. Compare every supported combination on the same evidence, reusing the work that a physical veto makes redundant. Keep caps, ordering, full transfer and failure evidence.
 
 ## Avoid using a rival as part of the new path, 27 December 2026
 

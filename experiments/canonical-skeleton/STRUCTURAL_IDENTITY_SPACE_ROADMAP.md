@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v35 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v36 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. All submissions from empty still fail. [E6](results/joint-response/response-audit-20261227-29/REPORT.md) separated physical support from joint failure. B and C retained all endpoint relationships but the newly joined paths overlapped their simpler rivals. All five new double returns lost cavity clearance at filtering. Test a shared boundary with a common allocation of physical space. Preserve the matched starts and full audit before scaling.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. All submissions from empty still fail. [E7a](results/joint-response/response-audit-20261227-31/REPORT.md) kept both cavities clear through filtering but lost the second counter in both skeletons. Keep every veto. Test independent allocation of cavity and junction clearance, verify the mask discrepancy downstream and use the comparisons saved on locally excluded groups to resolve more joint choices.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Separate the two boundaries.** [E7a](results/joint-response/response-audit-20261227-31/REPORT.md) measured five shared walls. Every raw view matched the intended paths but all counted one interior. Only six of 30 met the separate junction position check. Withholding wall access changed no supported decision. On C three earlier nominal passes lost physical support. A fourth passed support but retained three unmeasured crossings. Preserve all rivals while redirecting effort from proven local failures. Bound all omissions. Test physical room on both sides of a movable connection. Preserve the full audit, including independent shifts, minimizing effects and sampling sensitivity.
 
 **Share physical space.** [E6](results/joint-response/response-audit-20261227-29/REPORT.md) cleared all 150 development comparisons on one start after a single path change. Full placement exposed overlap in minimized views. The two other starts lost their best nominal choices on displacement. Each pair could then clear separately in the wider search, with no supported pass together among completed choices. Test whether a path across an existing opening can provide two durable clearances while avoiding that conflict. Compare with the intervention withheld, bound unfinished purchases and keep earlier choices eligible.
 
