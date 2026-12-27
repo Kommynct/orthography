@@ -66,12 +66,39 @@ class Reserve(unittest.TestCase):
             self.assertAlmostEqual(limit,independent["limit"])
             np.testing.assert_allclose(independent["lengths"],estimate["lengths"])
 
+    def junctions(self):
+        base,(_,middle) = q.joint_empty()[0].insert(q.c.line([4.,10.],[7.,10.]),[1.,1.])
+        def extend(node,end):
+            nonlocal base
+            line = q.c.line(base.graph.nodes[node,:2],end)
+            base,(src,dst) = base.insert(line,[1.,1.],(node,None))
+            self.assertEqual(src,node)
+            return dst
+        left = extend(middle,[10.,10.])
+        tip = extend(left,[10.,6.])
+        right = extend(left,[14.,10.])
+        np.testing.assert_array_equal(base.graph.nodes[[left,tip,right]],
+                                      [[10.,10.,1.],[10.,6.,1.],[14.,10.,1.]])
+        return base,left,tip,right
+
+    def test_previous_tip_cannot_be_used_for_second_junction(self):
+        base,left,tip,right = self.junctions()
+        before = q.serial(base)
+        self.assertNotEqual(tip,right)
+        for end in ([17.,10.],[14.,15.]):
+            edge = q.c.line([14.,10.],end)
+            with self.assertRaisesRegex(ValueError,"attachment must match position and radius"):
+                base.insert(edge,[1.,1.],(tip,None))
+            self.assertEqual(q.serial(base),before)
+
     def test_both_directions_and_signed_multiedge_attachments(self):
-        base = q.joint_empty()[0]
-        for p,r,ids in (([4.,10.],[7.,10.],(None,None)),([7.,10.],[10.,10.],(1,None)),
-                        ([10.,10.],[10.,6.],(2,None)),([10.,10.],[14.,10.],(2,None)),
-                        ([14.,10.],[17.,10.],(3,None)),([14.,10.],[14.,15.],(3,None))):
-            base,_ = base.insert(q.c.line(p,r),[1.,1.],ids)
+        base,left,tip,right = self.junctions()
+        for end in ([17.,10.],[14.,15.]):
+            base,(node,_) = base.insert(q.c.line([14.,10.],end),[1.,1.],(right,None))
+            self.assertEqual(node,right)
+        degree = np.bincount(np.ravel(base.graph.edges))
+        self.assertEqual(degree[[left,tip,right]].tolist(),[3,1,3])
+        self.assertEqual(sorted(degree.tolist()),[1,1,1,1,2,3,3])
         state = base.surgery(add=box(9.,9.,10.,10.),cut=box(9.2,9.2,9.4,9.4))
         before = q.serial(state)
         parts = split(state.graph)
