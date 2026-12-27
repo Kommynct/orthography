@@ -1,6 +1,16 @@
 # Architecture review
 
-Decisions through [E11](results/joint-response/response-audit-20261227-37/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E12](results/joint-response/response-audit-20261227-38/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Resolve the remaining choices before changing the geometry, 27 December 2026
+
+[E12](results/joint-response/response-audit-20261227-38/REPORT.md) established a second four from empty on [C](results/joint-response/response-audit-20261227-38/C/GALLERY.md). Its three complete development passes all share one projecting loop. Preserve the new [accepted bytes](results/joint-response/response-audit-20261227-38/C/transaction/result.json) in isolation. The new purchase order found a strict improvement after matching and saved seven displacement purchases. The old orders found the same C choice before reaching unknown edges. Keep the verified savings. No attribution of full success to ordering.
+
+There is now a finite explanation for both failed independent starts. Of 625 groups on each, local checks or copies exclude 517 on A and 481 on B. A known nominal edge excludes 107 and 142 more. Displacement excludes the remaining one and two. Every slot pair separately has a measured pass. The two complete minima are attained lower bounds. A better selector confined to these choices cannot clear either start.
+
+A kept a projecting loop that collided with all eligible earlier bends. B lost a cavity at filtering before competition. Both later relied on an extended fork that registers over a simple fork. Reopen free and retained lengths even on earlier locally rejected programs. Use observed space, the actual pruning threshold and all-rival conflicts. Measure a change and its absence with every earlier choice available. Preserve earlier openings of unbranched contours. Do not force a second fitted piece on the evidence of successful large-size views alone.
+
+The [E8a edge deletion check](results/joint-response/response-audit-20261227-38/prior-bridges.png) settles an ambiguity. All 24 small raw views retained two junctions but connected them by three routes. None contained a separating connector. Change physical separation near the attachment before trying to adjust correspondence.
 
 ## Keep joint alternatives and test the cost of finding them, 27 December 2026
 
