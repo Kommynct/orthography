@@ -1,6 +1,7 @@
 """Fresh starts, paired replay and evidence sealing. No feedback from an audit."""
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from itertools import product
 import os
 from pathlib import Path
 import sys
@@ -66,31 +67,38 @@ def show(folder,archive,pixels):
         "Triplets are 14, 18 and 24 px. See the [final submission](../GALLERY.md).","",
         "| Row | Offset | Slot / tag, left to right |","|---|---:|---|",*labels,""]
     if journal["events"]:
-        # Include every joint choice as well as the full-sized probe plates.
-        cells = [(h,k,option["tags"],event["chosen"]==k) for h,event in
-                 enumerate(journal["events"],1) for k,option in enumerate(event["options"])]
-        image = Image.new("L",(3*312,((len(cells)+2)//3)*60),255)
+        # Display all distinct crossings. The earlier waves are nested subsets.
+        outcomes = list(product(*(range(k,20,4) for k in range(4))))
+        selected = [tuple(event["selected"]) for event in journal["events"]]
+        shifted = set(map(tuple,journal["events"][-1]["tested"]))
+        unit = 38
+        width = 4*unit+37
+        image = Image.new("L",(width*13,40*((len(outcomes)+12)//13)),255)
         draw = ImageDraw.Draw(image)
-        for idx,(step,k,tags,chosen) in enumerate(cells):
-            y,x = divmod(idx,3)
-            x,y = x*312,y*60
-            draw.text((x+2,y+18),f"{step}.{k}"+(" *" if chosen else ""),fill=0)
+        thumbnails = {}
+        for key in range(20):
+            ink = pixels["ink"][keys.index((key,0))]
+            tile = Image.fromarray(np.uint8(np.rint(255*(1.-ink))))
+            thumbnails[key] = tile.resize((unit,unit),Image.Resampling.LANCZOS)
+        for k,tags in enumerate(outcomes):
+            y,x = divmod(k,13)
+            x,y = x*width,y*40
+            mark = "*" if tags==selected[-1] else "+" if tags in shifted else ""
+            draw.text((x+2,y+12),f"{k}{mark}",fill=0)
             for i,key in enumerate(tags):
-                source = pixels["ink"][keys.index((key,0))]
-                tile = Image.fromarray(np.uint8(np.rint(255*(1.-source))))
-                image.paste(tile.resize((56,56),Image.Resampling.LANCZOS),(x+60+56*i,y))
+                image.paste(thumbnails[key],(x+33+unit*i,y))
         image.save(folder/"choices.png")
-        text.extend(["", "Every joint option at nominal placement. Row labels give the round "
-                     "and zero-based choice. Stars mark the selected provisional state. "
-                     "Tiles reduced for display. The full component views follow.","",
-                     "![All choices](choices.png)"])
-        text.extend(["## Set decisions","",
-           "The leftmost bit refers to the first site in the row. One uses the proposed change. "
-           "Zero keeps that member. Columns in the final set always use slot order.",""])
+        text.extend(["","Each index from 0 through 624 has four base-five digits in slot order. "
+                     "Digit 0 retains the initial path. Digits 1–4 apply the corresponding joint "
+                     "change at that member. A plus marks a finalist and a star indicates the submission. "
+                     "These are reduced nominal views. See the complete probe plates below.","",
+                     "![All 625 choices](choices.png)","","## Joint decisions",""])
         for h,row in enumerate(journal["events"],1):
-            selected = row["options"][row["chosen"]]
-            bits = "".join(map(str,selected["bits"]))
-            text.append(f'* {h}. Sites {row["sites"]}, choice {bits}, resulting tags {list(selected["tags"])}')
+            tags = tuple(row["selected"])
+            detail = "closest alternatives also screened at displacement"
+            if "greedy" in row:
+                detail = "single predecessor " + str(outcomes.index(tuple(row["greedy"])))
+            text.append(f"* {h}. Choice {outcomes.index(tags)}, tags {tags}, {detail}")
     for key in ("controls","generated-axes","raw-controls","minimized-controls"):
         text.extend(["",f"![{key}]({key}.png)"])
     (folder/"GALLERY.md").write_text("\n".join(text)+"\n")

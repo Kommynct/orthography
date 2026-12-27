@@ -3,10 +3,8 @@ import numpy as np
 import shapely as S
 
 from adaptive_axes import certificate, chains
-from branch_observations import diagnose
-import feasibility_observations as base
-from feasibility_observations import a, b, q, t
-from response_audit import check
+import support_kernel as b
+from support_kernel import a, check, diagnose, q
 import structural_path_correspondence as paths
 
 
@@ -117,7 +115,7 @@ def observe(z,structure,ax,phases):
     rows = []
     for p,(delta,desc) in enumerate(zip(phases,z["phases"],strict=True)):
         ink = desc["ink"]
-        for k,(size,stages) in enumerate(zip(q.sr.SIZES,b.d.optical(desc),strict=True)):
+        for k,(size,stages) in enumerate(zip(q.sr.SIZES,b.optical(desc),strict=True)):
             frame = a.vc.inverse_frame(ink,size)
             def values(feature):
                 return [b.observe(img,None if h<2 else frame,feature) for h,img in enumerate((ink,*stages))]
@@ -140,6 +138,8 @@ def observe(z,structure,ax,phases):
 
 
 def guards(group,dual=False):
+    import feasibility_observations as base
+    from feasibility_observations import t
     structures,axes = zip(*(facts(z,dual) for z in group))
     result = base.guards(group,describe_axis=lambda s,i:axes[i],
            observe=lambda z,i:observe(z,structures[i],axes[i],t.PHASES),

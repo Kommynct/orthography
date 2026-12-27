@@ -103,6 +103,131 @@ def coupling(options,curves):
     return dict(all=domain(peaks),screened=domain(peaks[local]))
 
 
+def inspect_competition(reply,folder,scores):
+    log = reply["journal"]
+    items = log["items"]
+    priority = reply["activation"]["coefficients"]
+    assert len(items)==20 and log["cost"]==35 and len(log["events"])==5
+    assert all(not any(name in path for name in ("opportunity_observations",
+               "feasibility_observations","branch_observations","collective_audit",
+               "placement_transfer")) for path in reply["imports"])
+    for k,z in enumerate(items):
+        record,r = z["export"],z["local"]
+        assert record["number"]==k and record["identity"]==k%4
+        assert record["physical"]["bad"]+record["physical"]["legacy"]==r["bad"]
+        assert record["state"]["graph"]==r["axis"]
+        assert z["phases"] in (1,2) and z["phases"]==len(r["margins"])
+        assert r["score"]==[len(r[key]) for key in ("bad","unresolved","missing")]
+        assert r["key"] is not None or r["unresolved"]
+        losses = set()
+        for h,j,reasons in r["losses"]:
+            assert 0<=h<z["phases"] and 0<=j<3 and reasons
+            for stage,_ in reasons:
+                for c,name in enumerate(("raw","minimized")):
+                    if stage==name or stage in ("ink","filtered","normalized","threshold"):
+                        losses.add((h,j,c))
+        assert losses==set(map(tuple,r["missing"]))
+
+    def row(tags,support=False,full=False):
+        data = [items[k]["local"] for k in tags]
+        defects = [len(x["bad"])+len(x["unresolved"])+
+                   sum(bool(support or h==0) for h,j,c in x["missing"]) for x in data]
+        same = sum(x["key"]==y["key"] for x,y in combinations(data,2))
+        margins = [min(x["margins"]) if support else x["margins"][0] for x in data]
+        m = min(margins)
+        v = scores(tags,full)
+        peak = v.max()
+        over = np.maximum(0.,v-.74)
+        radial = max(items[k]["export"]["physical"]["radial"] for k in tags)
+        key = [max(defects),sum(defects),same,max(over),math.fsum(over),
+               max((peak-.74)/.74,-m),peak,-m,radial,math.fsum(v)]
+        tie = sorted((priority[i],k//4) for i,k in enumerate(tags))
+        return dict(tags=tags,key=key,peak=peak,flags=int((v>.74).sum()),margin=m,
+                    local=defects+[same],tie=tie,edges=v.reshape(6,-1).max(1))
+
+    def rank(v):
+        return v["key"],v["tie"]
+
+    def detail(v):
+        return {k:x for k,x in v.items() if k!="tie"}
+
+    def report(records):
+        possible = [v for v in records if v["peak"]<=.74]
+        clean = [v for v in possible if not any(v["local"])]
+        return dict(best=detail(min(records,key=rank)),clear=len(possible),supported=len(clean),
+                    bounds=coupling(records,[v["edges"] for v in records]))
+
+    def step(event,old,best):
+        assert event["start"]==list(old) and event["selected"]==list(best["tags"])
+        assert event["key"]==best["key"]
+        before,after = scores(old)>.74,scores(best["tags"])>.74
+        assert event["new"]==np.flatnonzero(after&~before).tolist()
+        assert event["repaired"]==np.flatnonzero(before&~after).tolist()
+        return best["tags"]
+
+    groups = list(product(*(range(i,20,4) for i in IDENTITY)))
+    ratings = {k:row(k) for k in groups}
+    current = greedy = tuple(IDENTITY)
+    trace = []
+    for h,event in enumerate(log["events"][:4],1):
+        tags = list(range(4*h,4*h+4))
+        assert event["trial"]==tags and event["greedy_from"]==list(greedy)
+        entries = [v for k,v in ratings.items() if max(k)<4*(h+1)]
+        assert event["choices"]==len(entries)==(h+1)**4
+        short = [v for v in entries if all(k in (greedy[i],tags[i]) for i,k in enumerate(v["tags"]))]
+        assert len(short)==16
+        first,second = min(entries,key=rank),min(short,key=rank)
+        current = step(event,current,first)
+        greedy = second["tags"]
+        assert list(greedy)==event["greedy"] and second["key"]==event["greedy_key"]
+        trace.append(dict(wave=h,all=report(entries),retained_one=report(short),
+                     new=len(event["new"]),repaired=len(event["repaired"])))
+    final = log["events"][-1]
+    ordered = sorted(ratings.values(),key=rank)
+    shifted = list(dict.fromkeys(v["tags"][p] for v in ordered
+                          for p in sorted(IDENTITY,key=priority.__getitem__)))[:15]
+    assert final["shifted"]==shifted and sorted(shifted)==[k for k,z in enumerate(items) if z["phases"]==2]
+    domain = [k for k in groups if set(k).issubset(shifted)]
+    candidates = sorted([row(k,True) for k in domain],key=rank)
+    assert final["available"]==len(candidates) and final["after_support"]==list(candidates[0]["tags"])
+    edges = set()
+    choices = []
+    for candidate in candidates:
+        tags = candidate["tags"]
+        extra = set(combinations(tags,2))-edges
+        if len(edges)+len(extra)<=13:
+            edges |= extra
+            choices.append(list(tags))
+    assert len(choices)>=2 and choices==final["tested"]
+    assert log["table"]["units"]==1050+18*len(edges)
+    results = [row(k,True,True) for k in choices]
+    win = min(results,key=rank)
+    current = step(final,current,win)
+    assert reply["result"]["final"]==list(current)
+    assert np.array_equal(reply["result"]["measured"],scores(current,True))
+    assert [items[k]["export"]["state"] for k in current]==reply["final"]
+    guards = read(folder/(folder.name+"-guards.json"))
+    for i,k in enumerate(current):
+        info = items[k]["local"]
+        assert info["key"]==guards["axes"][i]["key"]
+        absent = np.argwhere(~np.array(guards["kept"][i][0]))
+        assert absent.tolist()==[[j,c] for h,j,c in info["missing"] if not h]
+    nominal = np.stack([scores(k) for k in groups])
+    assert nominal.shape==(625,42)
+    origin = scores(IDENTITY)>.74
+    np.savez_compressed(folder/"crossings.npz",tags=np.asarray(groups),values=nominal,
+         defects=np.stack([v["local"] for v in ratings.values()]),
+         ranking=np.stack([v["key"] for v in ratings.values()]),
+         new=(nominal>.74)&~origin,repaired=(nominal<=.74)&origin,
+         finalists=np.asarray(choices),crossed=np.stack([scores(k,True) for k in choices]))
+    modes = {str(k):report([v for tags,v in ratings.items() if k not in [u//4 for u in tags]])
+             for k in range(5)}
+    metrics = dict(waves=trace,omit=modes,extended_before=report([ratings[k] for k in domain]),
+                   extended_after=report(candidates),finalists=[detail(v) for v in results],
+                   decision=report(results),extra_edges=len(edges))
+    return metrics,scores(current)
+
+
 def inspect_trace(arm,folder,request):
     search = folder/"search"
     receipt = read(search/"receipt.json")
@@ -152,54 +277,7 @@ def inspect_trace(arm,folder,request):
         assert np.all(estimate[baseline<=.74]<=.74+1e-8)
         trace = dict(rank=r["rank"],flat=r["flat"],nonadditive=np.max(abs(np.array(r["diagonal_mixed"]))))
     else:
-        assert len(log["events"])==6 and len(items)==26 and log["cost"]==35 and log["table"]["units"]==1087
-        current = IDENTITY
-        for h,event in enumerate(log["events"]):
-            sites,options = event["sites"],event["options"]
-            assert len(sites)==len(set(sites))==(4 if h<5 else 2)
-            assert current==event["start"]
-            previous = scores(current,h==5)
-            assert np.array_equal(previous,event["baseline"])
-            assert [v["bits"] for v in options]==list(map(list,product((0,1),repeat=len(sites))))
-            ranked,curves = [],[]
-            for v in options:
-                choice = list(current)
-                shifted = []
-                for j,(site,take) in enumerate(zip(sites,v["bits"],strict=True)):
-                    if take:
-                        choice[site] = 4+4*h+j
-                        shifted.append(tuple(theta[site]))
-                assert choice==v["tags"]
-                p = scores(choice,h==5)
-                widths = [1 if h<5 else items[k]["phases"] for k in choice]
-                spans = [1+6*widths[i]*widths[j] for i,j in PAIRS]
-                assert sum(spans)==len(p)
-                curves.append([x.max() for x in np.split(p,np.cumsum(spans)[:-1])])
-                assert p.max()==v["peak"] and (p>.74).sum()==v["flags"]
-                assert np.flatnonzero((p>.74)&(previous<=.74)).tolist()==v["new"]
-                assert np.flatnonzero((p<=.74)&(previous>.74)).tolist()==v["repaired"]
-                assert np.array_equal(scores(choice).reshape(6,7).max(1),v["peaks"])
-                evidence = [items[k]["local"] for k in choice]
-                assert v["local"]==[len(x["bad"])+sum(h==5 or m[0]==0 for m in x["missing"]) for x in evidence]
-                graphs = [items[k]["export"]["state"]["graph"] for k in choice]
-                copies = sum(graphs[i]==graphs[j] for i,j in PAIRS)
-                physical = max(items[k]["export"]["physical"]["radial"] for k in choice)
-                excess = np.maximum(p-.74,0)
-                key = [max(v["local"]),sum(v["local"]),copies,excess.max(),math.fsum(excess),
-                       len(v["new"]),p.max(),physical,math.fsum(p)]
-                assert v["key"]==key
-                ranked.append((key,len(shifted),sorted(shifted)))
-            assert min(range(len(ranked)),key=ranked.__getitem__)==event["chosen"]
-            best = options[event["chosen"]]
-            current = best["tags"]
-            trace.append(dict(choice=event["chosen"],changed=sum(best["bits"]),peak=best["peak"],
-                best_raw=min(z["peak"] for z in options),flags=best["flags"],local=best["local"],
-                clear=sum(z["peak"]<=.74 for z in options),bounds=coupling(options,curves),
-                clear_at_screen=sum(z["peak"]<=.74 and not max(z["local"]) for z in options)))
-        assert reply["result"]["final"]==current
-        assert np.array_equal(reply["result"]["measured"],scores(current,True))
-        assert [items[k]["export"]["state"] for k in current]==reply["final"]
-        estimate = scores(current)
+        trace,estimate = inspect_competition(reply,folder,scores)
     return reply,dict(renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
 
@@ -293,7 +371,7 @@ def mapped(reply):
         return [items[tags[order.index(i)]]["export"]["state"] for i in range(4)]
     result = [invert(IDENTITY)]
     for event in reply["journal"]["events"]:
-        result.append(invert(event["options"][event["chosen"]]["tags"]))
+        result.append(invert(event["selected"]))
     result.append([reply["final"][order.index(i)] for i in range(4)])
     return result
 

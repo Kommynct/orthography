@@ -66,7 +66,7 @@ def build():
     from PIL import Image
     import collective_activation as joint
     from development_journal import Journal
-    from joint_poll import optimize
+    from joint_competition import optimize
     from blind_worker import contain
     q = joint.q
     Image.init()
@@ -90,7 +90,10 @@ def build():
         # Two measurements of the same straight test stroke, no candidate.
         s,_ = blank[0].insert(q.c.line([6.,12.],[18.,12.]),[1.1,1.1])
         k,l = log.project([s,s],"filter")
-        log.local(k)
+        probe = log.local(k)
+        assert len(probe["margins"])==1 and probe["key"] is not None
+        assert not any(("opportunity_observations" in path or "feasibility_observations" in path
+                        or "branch_observations" in path) for path in accessed)
         assert np.allclose(log.table.rows(k,l),1.,rtol=0.,atol=1e-12)
         joint.jr.directions(np.ones(6)*.8,np.eye(6,16))
         chosen,meta,detail = [],{},{}

@@ -77,7 +77,7 @@ def invariant(path,dual=False):
 
 
 def certificate(graph,dual=False):
-    from opportunity_observations import embedding
+    from support_kernel import embedding
     curves,failures = embedding(graph)
     if failures:
         return None,failures

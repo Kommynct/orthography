@@ -3,6 +3,7 @@ import numpy as np
 
 import autonomous_free_geometry as q
 from development_table import Table
+import adaptive_support as support
 
 a = q.a
 PHASES = ((0.,0.),(24/112/3,-24/112/4),(-24/112/3,24/112/4))
@@ -50,31 +51,41 @@ class Journal:
         self.frames.append((label,tags,phase))
 
     def local(self,k):
+        """Trace path survival from each probe, without importing the challenge."""
         z = self.items[k]
-        if z.get("width")==len(z["phases"]):
-            return z["local"]
         g = z["s"].graph
-        degree = np.bincount(np.ravel(g.edges),minlength=len(g.nodes))
-        sites = g.nodes[degree>=3,:2]
-        target = (1,len(g.edges)-len(g.nodes)+1)
-        misses = []
-        for h,d in enumerate(z["phases"]):
-            for j,(size,views) in enumerate(zip(q.sr.SIZES,d["stages"],strict=True)):
-                frame = a.vc.inverse_frame(d["ink"],size)
-                for k0,mask in enumerate(views):
-                    points = set(map(tuple,np.argwhere(mask)))
-                    valence = {p:len(q.sr.sk._neighbors(p,points)) for p in points}
-                    hubs = [frame(p)-PHASES[h] for p,m in valence.items() if m>=3]
-                    linked = len(hubs)==len(sites) and all(
-                        any(np.linalg.norm(x-y)<=1. for y in sites) for x in hubs) and all(
-                        any(np.linalg.norm(x-y)<=1. for y in hubs) for x in sites)
-                    if (not linked or sum(n==1 for n in valence.values())!=(degree==1).sum()
-                            or 0 in valence.values() or q.sr.sk.topology(mask)!=target):
-                        misses.append([h,j,k0])
-        bad = list(z["physical"]["bad"])+list(z["physical"]["legacy"])
-        res = dict(bad=bad,missing=misses,axis=g.serial(),score=[len(bad),len(misses)])
-        z.update(local=res,width=len(z["phases"]))
-        return res
+        if "local" not in z:
+            bad = list(z["physical"]["bad"])+list(z["physical"]["legacy"])
+            if z["d"]["region"].geom_type!="Polygon":
+                raise ValueError("unsupported development domain")
+            tree,ax = support.facts(z,False)
+            z["support"] = tree,ax
+            z["local"] = dict(axis=g.serial(),bad=bad,unresolved=ax["uncertified"],
+                              key=ax["key"],missing=[],margins=[],losses=[])
+        result = z["local"]
+        tree,ax = z["support"]
+        for h in range(len(result["margins"]),len(z["phases"])):
+            desc = z["phases"][h]
+            delta = PHASES[h]
+            rows,kept = support.observe({"phases":[desc]},tree,ax,[delta])
+            result["missing"].extend([[h,int(j),int(c)] for j,c in np.argwhere(~kept[0])])
+            margin = 1.
+            for j,row in enumerate(rows):
+                if row["losses"]:
+                    result["losses"].append([h,j,row["losses"]])
+                frame = a.vc.inverse_frame(desc["ink"],q.sr.SIZES[j])
+                for mask,obs in zip(desc["stages"][j],row["extraction"],strict=True):
+                    xy = frame(np.argwhere(mask))-delta
+                    for p,want in ax["probes"].values():
+                        d = np.linalg.norm(xy-p,axis=1).min()
+                        margin = min(margin,1.-d if want else d-1.)
+                    for x in ax["sites"]:
+                        margin = min(margin,1.-min((np.linalg.norm(x-y)
+                                      for y in obs["junction_pixels"]),default=2.))
+                    margin = min([margin,*obs["link"].get("depths",[])])
+            result["margins"].append(float(margin))
+        result["score"] = [len(result[key]) for key in ("bad","unresolved","missing")]
+        return result
 
     def score(self,tags):
         return np.array([value for i,j in q.PAIRS for value in
