@@ -66,7 +66,7 @@ def build():
     from PIL import Image
     import collective_activation as joint
     from development_journal import Journal
-    from joint_competition import optimize
+    from active_pair import optimize
     from blind_worker import contain
     q = joint.q
     Image.init()

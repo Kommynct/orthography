@@ -83,6 +83,10 @@ def table(journal):
         widths = [journal["items"][k]["phases"] if full else 1 for k in tags]
         return np.array([values[(tags[i],c,h),(tags[j],c,g)] for i,j in PAIRS
             for c in range(7) for h,g in product(range(widths[i] if c else 1),range(widths[j] if c else 1))])
+    def edge(i,j,full):
+        return np.asarray([values[(i,c,h),(j,c,g)] for c in range(7)
+                           for h,g in product(range(2 if full and c else 1),repeat=2)])
+    scores.edge = edge
     return scores
 
 
@@ -107,13 +111,13 @@ def inspect_competition(reply,folder,scores):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
-    assert len(items)==20 and log["cost"]==35 and len(log["events"])==5
+    assert len(items)==24 and log["cost"]==35 and len(log["events"])==8
     assert all(not any(name in path for name in ("opportunity_observations",
                "feasibility_observations","branch_observations","collective_audit",
                "placement_transfer")) for path in reply["imports"])
     for k,z in enumerate(items):
         record,r = z["export"],z["local"]
-        assert record["number"]==k and record["identity"]==k%4
+        assert record["number"]==k and (k>=16 or record["identity"]==k%4)
         assert record["physical"]["bad"]+record["physical"]["legacy"]==r["bad"]
         assert record["state"]["graph"]==r["axis"]
         assert z["phases"] in (1,2) and z["phases"]==len(r["margins"])
@@ -128,22 +132,25 @@ def inspect_competition(reply,folder,scores):
                         losses.add((h,j,c))
         assert losses==set(map(tuple,r["missing"]))
 
-    def row(tags,support=False,full=False):
+    def row(tags,known=(),measured=()):
         data = [items[k]["local"] for k in tags]
         defects = [len(x["bad"])+len(x["unresolved"])+
-                   sum(bool(support or h==0) for h,j,c in x["missing"]) for x in data]
+                   sum(bool(k in known or h==0) for h,j,c in x["missing"])
+                   for k,x in zip(tags,data,strict=True)]
         same = sum(x["key"]==y["key"] for x,y in combinations(data,2))
-        margins = [min(x["margins"]) if support else x["margins"][0] for x in data]
+        margins = [min(x["margins"]) if k in known else x["margins"][0]
+                   for k,x in zip(tags,data,strict=True)]
         m = min(margins)
-        v = scores(tags,full)
+        parts = [scores.edge(a,b,tuple(sorted((a,b))) in measured) for a,b in combinations(tags,2)]
+        v = np.concatenate(parts)
         peak = v.max()
         over = np.maximum(0.,v-.74)
         radial = max(items[k]["export"]["physical"]["radial"] for k in tags)
         key = [max(defects),sum(defects),same,max(over),math.fsum(over),
                max((peak-.74)/.74,-m),peak,-m,radial,math.fsum(v)]
-        tie = sorted((priority[i],k//4) for i,k in enumerate(tags))
+        tie = sorted((priority[i],k//4 if k<16 else k//2-4) for i,k in enumerate(tags))
         return dict(tags=tags,key=key,peak=peak,flags=int((v>.74).sum()),margin=m,
-                    local=defects+[same],tie=tie,edges=v.reshape(6,-1).max(1))
+                    local=defects+[same],tie=tie,edges=[p.max() for p in parts])
 
     def rank(v):
         return v["key"],v["tie"]
@@ -165,11 +172,11 @@ def inspect_competition(reply,folder,scores):
         assert event["repaired"]==np.flatnonzero(before&~after).tolist()
         return best["tags"]
 
-    groups = list(product(*(range(i,20,4) for i in IDENTITY)))
+    groups = list(product(*(range(i,16,4) for i in IDENTITY)))
     ratings = {k:row(k) for k in groups}
     current = greedy = tuple(IDENTITY)
     trace = []
-    for h,event in enumerate(log["events"][:4],1):
+    for h,event in enumerate(log["events"][:3],1):
         tags = list(range(4*h,4*h+4))
         assert event["trial"]==tags and event["greedy_from"]==list(greedy)
         entries = [v for k,v in ratings.items() if max(k)<4*(h+1)]
@@ -182,26 +189,83 @@ def inspect_competition(reply,folder,scores):
         assert list(greedy)==event["greedy"] and second["key"]==event["greedy_key"]
         trace.append(dict(wave=h,all=report(entries),retained_one=report(short),
                      new=len(event["new"]),repaired=len(event["repaired"])))
+    def links(tags):
+        return {tuple(sorted(pair)) for pair in combinations(tags,2)}
+
+    def ordinal(k):
+        return priority[items[k]["export"]["identity"]]
+
+    anchor = current
+    anchor_edges = links(anchor)
+    base = row(anchor,anchor,anchor_edges)
+    panel = scores(anchor,True).reshape(6,25)
+    total = [math.fsum(v-.74 for p,values in zip(PAIRS,panel,strict=True) if i in p
+                      for v in values if v>.74) for i in IDENTITY]
+    sums = math.fsum(total)
+    loads = [v/sums if sums else 0. for v in total]
+    def importance(p):
+        return (sum(base["local"][i] for i in p),base["edges"][PAIRS.index(p)],
+                sum(total[i] for i in p),sorted(priority[i] for i in p))
+    sites = sorted(max(PAIRS,key=importance),key=priority.__getitem__)
+    domains = [[k] for k in anchor]
+    neighborhood = {anchor:row(anchor,anchor)}
+    scans = []
+    for wave,e in enumerate(log["events"][3:7]):
+        assert e["anchor"]==list(anchor) and e["sites"]==sites and e["loads"]==loads
+        assert e["trial"]==[16+2*wave,17+2*wave] and len(e["edits"])==2
+        for slot,k,edit in zip(sites,e["trial"],e["edits"],strict=True):
+            assert items[k]["export"]["identity"]==slot
+            assert edit["pressure"]==loads[slot] and edit["paths"]
+            loss = float(bool(items[anchor[slot]]["local"]["missing"]))
+            assert edit["observed_loss"]==loss
+            if wave<3:
+                expect = wave-1
+            else:
+                profile = [min((r for t,r in neighborhood.items() if t[slot]==label),key=rank)
+                           for label in domains[slot][1:]]
+                expect = -.5 if rank(profile[0])<rank(profile[2]) else .5
+            assert edit["step"]==expect
+            domains[slot].append(k)
+        neighborhood = {k:row(k,anchor) for k in product(*domains)}
+        assert e["choices"]==len(neighborhood)==(wave+2)**2
+        current = step(e,current,min(neighborhood.values(),key=rank))
+        scans.append(report(list(neighborhood.values())))
     final = log["events"][-1]
-    ordered = sorted(ratings.values(),key=rank)
-    shifted = list(dict.fromkeys(v["tags"][p] for v in ordered
-                          for p in sorted(IDENTITY,key=priority.__getitem__)))[:15]
-    assert final["shifted"]==shifted and sorted(shifted)==[k for k,z in enumerate(items) if z["phases"]==2]
-    domain = [k for k in groups if set(k).issubset(shifted)]
-    candidates = sorted([row(k,True) for k in domain],key=rank)
-    assert final["available"]==len(candidates) and final["after_support"]==list(candidates[0]["tags"])
-    edges = set()
-    choices = []
-    for candidate in candidates:
-        tags = candidate["tags"]
-        extra = set(combinations(tags,2))-edges
-        if len(edges)+len(extra)<=13:
-            edges |= extra
-            choices.append(list(tags))
-    assert len(choices)>=2 and choices==final["tested"]
-    assert log["table"]["units"]==1050+18*len(edges)
-    results = [row(k,True,True) for k in choices]
-    win = min(results,key=rank)
+    assert final["anchor"]==list(anchor)
+    ordered = sorted(neighborhood.values(),key=rank)
+    extra = list(dict.fromkeys(v["tags"][i] for v in ordered
+            for i in sorted(IDENTITY,key=priority.__getitem__) if v["tags"][i]>=16))[:7]
+    assert extra==final["shifted"] and len(extra)==7
+    shifted = set(extra)|set(anchor)
+    assert shifted=={k for k,z in enumerate(items) if z["phases"]==2}
+    available = [k for k in neighborhood if set(k)<=shifted]
+    assert len(available)==20
+    edges = set(anchor_edges)
+    target = None
+    first = None
+    assert len(final["requests"])==13
+    for item in final["requests"]:
+        if first is None or links(first)<=edges:
+            candidates = (row(k,shifted,edges) for k in available if links(k)-edges)
+            chosen = min(candidates,key=rank)
+            target = chosen["tags"]
+            if first is None:
+                first = target
+        assert list(target)==item["target"]
+        proof = row(target,shifted,edges)
+        assert proof["key"]==item["lower"]
+        def risk(edge):
+            return scores.edge(*edge,False).max(),sorted(ordinal(k) for k in edge)
+        choice = max(links(target)-edges,key=risk)
+        assert list(choice)==item["edge"]
+        edges.add(choice)
+    assert log["table"]["units"]==1294 and len(edges)==19
+    assert sorted(edges)==list(map(tuple,final["known"]))
+    candidates = {k:row(k,shifted,edges) for k in neighborhood}
+    results = sorted((candidates[k] for k in available if links(k)<=edges),key=rank)
+    choices = [list(v["tags"]) for v in results]
+    assert len(choices)>=2 and choices==final["tested"] and list(first) in choices
+    win = results[0]
     current = step(final,current,win)
     assert reply["result"]["final"]==list(current)
     assert np.array_equal(reply["result"]["measured"],scores(current,True))
@@ -212,19 +276,45 @@ def inspect_competition(reply,folder,scores):
         assert info["key"]==guards["axes"][i]["key"]
         absent = np.argwhere(~np.array(guards["kept"][i][0]))
         assert absent.tolist()==[[j,c] for h,j,c in info["missing"] if not h]
+    # Account even for incomplete choices. Added observations can only
+    # increase a lexicographic lower bound. No missing score counts as a pass.
+    expanded = list(neighborhood)
+    groups.extend(k for k in expanded if k!=anchor)
+    assert len(groups)==len(set(groups))==280
     nominal = np.stack([scores(k) for k in groups])
-    assert nominal.shape==(625,42)
     origin = scores(IDENTITY)>.74
+    lower = {k:row(k,shifted,edges) for k in groups}
+    unfinished = [k for k in groups if not links(k)<=edges]
+    def uncertainty(keys):
+        pending = [lower[k] for k in keys]
+        possible = [v for v in pending if not any(v["local"]) and v["peak"]<=.74]
+        better = [v for v in pending if rank(v)<rank(win)]
+        return dict(incomplete=len(pending),could_clear=len(possible),could_outrank=len(better),
+                    best_bound=detail(min(pending,key=rank)) if pending else None)
+    fresh = {k:row(k) for k in groups}
     np.savez_compressed(folder/"crossings.npz",tags=np.asarray(groups),values=nominal,
-         defects=np.stack([v["local"] for v in ratings.values()]),
-         ranking=np.stack([v["key"] for v in ratings.values()]),
+         defects=np.stack([v["local"] for v in fresh.values()]),
+         ranking=np.stack([v["key"] for v in fresh.values()]),
+         partial=np.stack([v["key"] for v in lower.values()]),
+         tested_edges=np.array([len(links(k)&edges) for k in groups]),
          new=(nominal>.74)&~origin,repaired=(nominal<=.74)&origin,
          finalists=np.asarray(choices),crossed=np.stack([scores(k,True) for k in choices]))
-    modes = {str(k):report([v for tags,v in ratings.items() if k not in [u//4 for u in tags]])
-             for k in range(5)}
-    metrics = dict(waves=trace,omit=modes,extended_before=report([ratings[k] for k in domain]),
-                   extended_after=report(candidates),finalists=[detail(v) for v in results],
-                   decision=report(results),extra_edges=len(edges))
+    def changed(k):
+        return [slot for slot in sites if k[slot]!=anchor[slot]]
+    counts = [[fresh[k] for k in expanded if changed(k)==sel] for sel in ([],sites[:1],sites[1:],sites)]
+    assert list(map(len,counts))==[1,4,4,16]
+    assert np.array_equal(scores(current,True),reply["result"]["measured"])
+    before = scores(anchor,True)>.74
+    after = scores(current,True)>.74
+    metrics = dict(waves=trace,sites=sites,loads=loads,anchor=detail(base),scans=scans,
+                   nominal=[report(v) for v in counts],support=report([row(k,shifted) for k in available]),
+                   finalists=[detail(v) for v in results],decision=report(results),
+                   uncertainty=uncertainty(unfinished),
+                   block=uncertainty([k for k in unfinished if k in neighborhood]),
+                   new=np.flatnonzero(after&~before),repaired=np.flatnonzero(before&~after),
+                   fixed=[i for i,p in enumerate(PAIRS) if all(current[j]==anchor[j] for j in p)])
+    for i in metrics["fixed"]:
+        assert np.array_equal(scores(anchor,True).reshape(6,25)[i],scores(current,True).reshape(6,25)[i])
     return metrics,scores(current)
 
 

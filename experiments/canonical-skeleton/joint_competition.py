@@ -16,11 +16,15 @@ def preference(tags,priority):
 
 def rank(log,tags,width=1):
     """Full local trace on available positions. Use only requested score crossings."""
+    values = np.concatenate([log.table.rows(tags[i],tags[j],width) for i,j in q.PAIRS])
+    return objective(log,tags,values)
+
+
+def objective(log,tags,values):
     local = [log.local(k) for k in tags]
     counts = [sum(x["score"]) for x in local]
     copies = sum(local[i]["key"]==local[j]["key"] for i,j in q.PAIRS)
     margin = min(min(x["margins"]) for x in local)
-    values = np.concatenate([log.table.rows(tags[i],tags[j],width) for i,j in q.PAIRS])
     peak = values.max()
     excess = np.maximum(values-.74,0.)
     return (max(counts),sum(counts),copies,float(excess.max()),fsum(excess),
@@ -55,7 +59,7 @@ def transition(log,before,after):
                 repaired=np.flatnonzero((left>.74)&(right<=.74)))
 
 
-def optimize(coeff,start,log):
+def initialize(coeff,start,log,waves):
     n = len(start)
     assert n==4 and start==tuple(range(n))
     priority = [tuple(row) for row in coeff]
@@ -65,7 +69,7 @@ def optimize(coeff,start,log):
     domains = [[k] for k in start]
     current = greedy = start
     table = {}
-    for wave in range(1,5):
+    for wave in range(1,waves+1):
         live = exposure(log,current)
         load = fsum(z["pressure"] for z in live)
         states,edits = [],[]
@@ -88,6 +92,12 @@ def optimize(coeff,start,log):
                          greedy_from=previous,greedy=greedy,greedy_key=table[greedy][0],
                          **transition(log,current,best)))
         current = best
+    return current,priority,table
+
+
+def optimize(coeff,start,log):
+    current,priority,table = initialize(coeff,start,log,4)
+    order = lambda tags:preference(tags,priority)
     assert log.table.units==1050 and len(table)==625
     ordered = sorted(table,key=table.get)
     extra = extend_order(ordered,priority,15)
