@@ -52,16 +52,17 @@ def order_pair(edge,log,priority):
     return log.table.rows(*edge).max(),sorted(map(code,edge))
 
 
-def screen(log,anchor,groups,priority):
-    known = links(anchor)
+def screen(log,anchor,groups,priority,purchases=None,completed=()):
+    known = links(anchor)|set(completed)
     trial = []
     domain = [tags for tags in groups if all(len(log.items[k]["phases"])==2 for k in tags)]
     def bound(tags):
         return partial(log,tags,known),preference(tags,priority)
     # Complete at least one challenger. Thereafter re-rank partial lower bounds
     # after every additional crossing, including edges shared by many proposals.
-    target = min((x for x in domain if x!=anchor),key=bound)
-    while log.table.units+18<=log.table.limit:
+    target = min((x for x in domain if links(x)-known),key=bound)
+    while (log.table.units+18<=log.table.limit and
+           (purchases is None or len(trial)<purchases)):
         assert target is not None and links(target)-known
         edge = max(links(target)-known,key=lambda p:order_pair(p,log,priority))
         trial.append(dict(target=target,edge=edge,lower=bound(target)[0]))

@@ -72,12 +72,17 @@ def show(folder,archive,pixels):
         outcomes = list(product(*(range(k,16,4) for k in range(4))))
         anchor = tuple(journal["events"][2]["selected"])
         domains = [[k] for k in anchor]
-        for h in range(16,24):
+        for h in range(16,20):
             domains[probes[h]["export"]["identity"]].append(h)
         outcomes.extend(v for v in product(*domains) if v!=anchor)
-        check(len(set(outcomes))==len(outcomes)==280,"choice coverage")
+        pivot = tuple(journal["events"][5]["selected"])
+        more = [[k] for k in pivot]
+        for h in range(20,24):
+            more[probes[h]["export"]["identity"]].append(h)
+        outcomes.extend(v for v in product(*more) if v!=pivot)
+        check(len(set(outcomes))==len(outcomes)==279,"choice coverage")
         selected = [tuple(event["selected"]) for event in journal["events"]]
-        shifted = set(map(tuple,journal["events"][-1]["tested"]))
+        shifted = {tuple(v) for e in journal["events"] for v in e.get("tested",[])}
         unit = 38
         width = 4*unit+37
         image = Image.new("L",(width*10,40*28),255)
@@ -97,12 +102,14 @@ def show(folder,archive,pixels):
         image.save(folder/"choices.png")
         text.extend(["","Choices 0–255 use four base-four digits in slot order. "
                      "Digit zero retains activation. Digits 1–3 apply the corresponding first "
-                     "three directions. Choices 256–279 vary the two active identities around "
+                     "three directions. Choices 256–263 vary the two active identities around "
                      f"choice {outcomes.index(anchor)} in slot order with tags {domains}. "
-                     "The unchanged pair is already shown in the first panel. A plus marks "
+                     "Choices 264–278 apply displacement throughout the group starting from "
+                     f"choice {outcomes.index(pivot)} with tags {more}. Both unchanged groups "
+                     "appear in the earlier panels. A plus marks "
                      "a complete two-position choice and a star indicates the submission. "
                      "These are reduced nominal views. See the complete probe plates below.","",
-                     "![All 280 choices](choices.png)","","## Joint decisions",""])
+                     "![All 279 choices](choices.png)","","## Joint decisions",""])
         for h,row in enumerate(journal["events"],1):
             tags = tuple(row["selected"])
             detail = "two-position decision" if "tested" in row else "active sites " + str(row.get("sites"))

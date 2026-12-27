@@ -17,6 +17,7 @@ class Table:
         self.forward = {}
         self.records = []
         self.transforms = 0
+        self.near = None
 
     def register(self,tag,views):
         for c,name in enumerate(a.CHANNELS):
@@ -59,6 +60,21 @@ class Table:
             for key,z in (((p,r),X@y),((r,p),Y@x)):
                 best = float(z.max())
                 self.forward[key] = best
+                if self.near is not None:
+                    # Retain competing witnesses from this same matrix product.
+                    seen = set()
+                    winners = []
+                    for idx in np.argsort(-z,kind="stable"):
+                        if winners and z[idx]<max(.58,best-.06):
+                            break
+                        a1,b1,mirror,angle = a.old.FINE[idx]
+                        identity = round(a1/b1,10),mirror,angle
+                        if identity not in seen:
+                            seen.add(identity)
+                            winners.append([int(idx),float(z[idx])])
+                            if len(winners)==6:
+                                break
+                    self.near[key] = winners
                 record["maxima"].append(best)
                 record["transforms"].append(int(z.argmax()))
                 record["ties"].append([int((z==best).sum()),int((best-z<=1e-12).sum())])

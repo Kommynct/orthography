@@ -147,7 +147,7 @@ def contrast_groups(expanded):
     return dict(reach=reach,growth=growth,mixed=mixed)
 
 
-def inspect_competition(reply,folder,scores,compare=False):
+def inspect_competition(reply,folder,scores,compare=False,reopen=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
@@ -247,6 +247,10 @@ def inspect_competition(reply,folder,scores,compare=False):
         return (sum(base["local"][i] for i in p),base["edges"][PAIRS.index(p)],
                 sum(total[i] for i in p),sorted(priority[i] for i in p))
     sites = sorted(max(PAIRS,key=importance),key=priority.__getitem__)
+    if reopen:
+        from verify_reopened import review
+        return review(reply,folder,scores,trace,anchor,base,sites,loads,groups,
+                      row,step,rank,detail,report)
     domains = [[k] for k in anchor]
     neighborhood = {anchor:row(anchor,anchor)}
     scans = []
@@ -438,7 +442,7 @@ def inspect_trace(arm,folder,request):
         assert np.all(estimate[baseline<=.74]<=.74+1e-8)
         trace = dict(rank=r["rank"],flat=r["flat"],nonadditive=np.max(abs(np.array(r["diagonal_mixed"]))))
     else:
-        trace,estimate = inspect_competition(reply,folder,scores,compare=True)
+        trace,estimate = inspect_competition(reply,folder,scores,reopen=True)
     return reply,dict(renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
 

@@ -66,8 +66,7 @@ def build():
     from PIL import Image
     import collective_activation as joint
     from development_journal import Journal
-    from active_pair import optimize
-    import network_growth  # preload before locking the process
+    from reopen_sites import optimize
     from blind_worker import contain
     q = joint.q
     Image.init()
@@ -97,6 +96,13 @@ def build():
                         or "branch_observations" in path) for path in accessed)
         assert np.allclose(log.table.rows(k,l),1.,rtol=0.,atol=1e-12)
         joint.jr.directions(np.ones(6)*.8,np.eye(6,16))
+        from physical_response import minimize,gradient
+        ref = log.table.field((k,0,0))[0]
+        slope = gradient(log.table.points[k,0,0],np.eye(2),ref,ref,1.)
+        assert np.max(abs(slope))==0.
+        move,proof = minimize([s.graph,s.graph],np.array([0,4,8]),
+                              [(0,1,None,None,0,.8,np.ones(8)*.01)])
+        assert proof["peak"]<.8 and move.shape==(8,)
         chosen,meta,detail = [],{},{}
     else:
         if method not in ("poll","linear") or set(request)!={"method","basis","initial","order"}:
@@ -105,7 +111,7 @@ def build():
         states,meta = joint.activation(blank,delta,request["order"])
         start = log.project(states,"collective")
         if method=="poll":
-            chosen,detail = optimize(meta["coefficients"],start,log,compare=True)
+            chosen,detail = optimize(meta["coefficients"],start,log)
         else:
             chosen,detail = joint.historical(delta,start,log)
     output = dict(input=request,denied=denied,imports=sorted(accessed),empty=[q.serial(s) for s in blank],
