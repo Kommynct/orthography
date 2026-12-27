@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D10](results/joint-response/response-audit-20261227-06/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D11](results/joint-response/response-audit-20261227-07/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Numerical redraw explains D10, 27 December 2026
+
+[D11](results/joint-response/response-audit-20261227-07/REPORT.md) traces both unsupported straight paths to three samples per view. A constant 31.5 moves one binary64 step below the tie before rounding. Exact evaluation independently restores both paths. All 198 affected scores move but no flags change. Eight earlier curved cases are unaffected. Preserve the correction for controlled use. Keep the observer and original veto binding.
+
+A disjoint [one-span extension](PROJECTING_STEM.md) can test physical repair while preserving a closed contour through the entire change. Use central symmetry to exclude affine copies of the two initial cycles. An added terminal must survive at every placement without new conflicts.
 
 ## Feasible endpoint, two ambiguous starting lines, 27 December 2026
 
