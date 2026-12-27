@@ -1,0 +1,7 @@
+# D7. Regression stopped the run before measurement
+
+[Source](https://github.com/Kommynct/orthography/commit/1f6ff708990506988365701fbea379c7226ae3f4) · [Request](https://github.com/Kommynct/orthography/commit/0915d2660ca9d1c2cefc715a60a3c583b9ef398a) · [Attempt 1](https://github.com/Kommynct/orthography/actions/runs/52037241078) · [Archive](https://github.com/Kommynct/orthography/commit/21371deea097dcc918fc9621bacf48b8f74a53ac) · [Manifest](SHA256SUMS) · [Failure](failure.json) · [Tests](tests.log) · [Runtime](provenance.txt)
+
+The public Ubuntu 24.04 X64 runner used image 20261129.29.1, CPython 3.13.5 and the locked CPU runtime. Preflight and installation passed. Of 221 tests, 220 passed in a 29.524 s suite. The restored graph check failed in the independent verifier. It asserted that an empty signed overlay implies precision zero. [The initializer](../../../autonomous_free_geometry.py) sets precision from the [1e−9 overlay grid](../../../geometry_access_audit.py) even for empty overlays. The zero value is the dataclass default. Substituting it would change how the exported path is computed.
+
+No D7 observation was scored. The job archived only tests, provenance and exit 1 with their manifest. There are no measured groups or gallery. Neither feasibility nor a negative result follows. Preserve this failure. [Amendment](../../../FORK_REPAIR_PRECISION.md) corrects the verified constant and adds negative precision controls while keeping the supplied edge unchanged.

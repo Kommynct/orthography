@@ -32,6 +32,19 @@ class ForkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.reverse(cases["start"])
 
+    def test_overlay_precision_is_part_of_each_restored_program(self):
+        from dataclasses import replace
+        self.assertEqual(run.q.GRID,1e-9)
+        for h,states in enumerate(run.cases().values()):
+            group = [{"s":s} for s in run.restore(run.payload(states))]
+            audit.prescribed(group,h)
+            for i,z in enumerate(group):
+                for wrong in (0.,1e-10,np.nextafter(1e-9,1.)):
+                    changed = group.copy()
+                    changed[i] = {"s":replace(z["s"],precision=wrong)}
+                    with self.assertRaisesRegex(AssertionError,"overlay precision"):
+                        audit.prescribed(changed,h)
+
     def test_combined_affine_and_permutation(self):
         pts = np.array([[0,0],[-2,-3],[-2,3],[4,0]])
         alt = pts[[0,3,1,2]]@np.array([[-2,1],[1,3]])+[7,9]

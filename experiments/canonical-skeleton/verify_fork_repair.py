@@ -95,7 +95,11 @@ def prescribed(group,h):
     assert fork.edges==((0,1),(0,2),(0,3),(3,4),(3,5))[:3+2*h]
     assert fan.edges==((0,1),(0,2),(0,3)) and span.edges==((0,1),)
     assert loop.edges==((0,1),(1,2),(2,3),(3,0))
-    assert all(z["s"].added.is_empty and z["s"].cut.is_empty and z["s"].precision==0 for z in group)
+    # The joint initializer fixes the overlay grid independently of signed ink.
+    for i,z in enumerate(group):
+        state = z["s"]
+        assert state.added.is_empty and state.cut.is_empty, ("unexpected signed patch",i)
+        assert state.precision==1e-9, ("overlay precision",i,state.precision)
     for g,nodes,r in ((fork,expected,1.0625),(fan,[[12,12],[12,5.8125],[16.875,15.5625],
                        [7.125,15.5625]],1.),(span,[[6.5625,12],[17.4375,12]],1.125),
                        (loop,[[12,7.875],[16.5,12],[12,16.125],[7.5,12]],1.0625)):
