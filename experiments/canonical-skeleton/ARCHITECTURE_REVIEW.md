@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [R1a](results/joint-response/response-audit-20261227-17/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R2](results/joint-response/response-audit-20261227-18/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Move coordinated path edits into a joint search, 27 December 2026
+
+[R2](results/joint-response/response-audit-20261227-18/REPORT.md) establishes one isolated recovery on a verified hidden opportunity. The [displacement solve](https://github.com/Kommynct/orthography/blob/bf7afda8de63883e1aef0bdda9ea5a0377de6dfc/experiments/canonical-skeleton/path_response.py) reached a feasible endpoint and all eight numerical directions contributed independent first differences on this draw. Keep the path operator available without fixing the number of straight spans, the resulting symmetry or the intervention. It has yet to choose a second identity or act from empty. Its terminal poles, policy of removing signed layers and initial topology restriction belong to this test.
+
+The matched fixed-turn submission protected passes but left 40 failures. Its screen displaced the proxy leader and underestimated the final peak. The full comparison changed both coordinates and directions. No unseen candidate can be credited and no general disadvantage of fixed turns follows. A passing screen or even a correct forecast of threshold flags cannot replace an independent audit. Keep the public block isolated in all reductions, with exact initial choices and tie checks.
+
+Next compare the components of a solver-selected joint change at identical work. Include pressure from proposed conflicts with currently clear members. Seal the intended action before measuring any factorial corner, keep the alternative actions as controls and score every affected row. Preserve the original [coupling test](JOINT_FEASIBILITY.md) and [recovery requirements](PATH_RECOVERY.md). Distinguish replication of a fixed method from transfer of one of its parts.
 
 ## Separate access, ranking and physical verification, 27 December 2026
 

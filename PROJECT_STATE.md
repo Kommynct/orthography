@@ -1,11 +1,9 @@
-# Stage 3 · Coordinated changes to whole paths
+# Stage 3 · One verified blind recovery
 
 [Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Architecture](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md) · [Protocol](experiments/canonical-skeleton/PATH_RECOVERY.md) · [Execution](docs/COMPUTE.md)
 
-[R1a](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-17/REPORT.md) · [Run 52055179342](https://github.com/Kommynct/orthography/actions/runs/52055179342) · [Archive](https://github.com/Kommynct/orthography/commit/a817d9c32d62fbc9d20f2aa8438b8de05e671447)
+[R2](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-18/REPORT.md) · [Source](https://github.com/Kommynct/orthography/commit/bf7afda8de63883e1aef0bdda9ea5a0377de6dfc) · [Request](https://github.com/Kommynct/orthography/commit/984cbabc1ecd6f153924ed616aff9703cd14c645) · [Run 52058550718](https://github.com/Kommynct/orthography/actions/runs/52058550718) · [Archive](https://github.com/Kommynct/orthography/commit/b43bbf64340b4ca75ecb5ec9e44ef13699d58654)
 
-A verified opportunity. Two coincident submissions repaired 13,046 failures, introduced none, left 32 and restored the exact starting bytes. No recovery. All prior draws and responses retired.
+Request response-audit-20261227-18 complete, verified and retired. No replay. The coordinated path method repaired 13,070 failures, kept 6,535 incident passes and all fixed rows, peak .711518. Fixed turns left 40 failures and restored the start. Both knew the intervention class. This is a single signed opening on one fresh draw. The finite rank changed from four to eight. Selection and parameterization remain confounded.
 
-R2 · response-audit-20261227-18, blind-recovery. Source parent f8290ff5fed81e914c35a779331513eaea0b5ac7. Check live source, request, run and archive before acting. Never replay. Verify tests, source-only reduction, hidden opportunity and commitment first. Only then interpret both isolated policies, shortlist screens, rankings, replays, predictions and sealed submissions. Check every row, all guards, restart, placement panels, exposures, witnesses and rollback or replacement. No audit feedback.
-
-Compare the fixed-turn baseline and distributed length and turn changes with identical all-rival screening. This is one bounded operator. Require disjoint recovery, transfer, autonomous coupled changes including a clear member, flat and signed cases, topology, nuisance rejection and new transforms before four from empty. No protected access, synthesis, reading claim or [gate changes](ci/research_state.json).
+Next transfer the operator to an independently drawn joint intervention requiring a clear member. Keep the solver isolated. Seal the selected action before all four corners and five transactions. Test repeated blind recovery, adverse rejection, signed and flat responses, topology and new transforms under matched work. Keep all guards and full independent remeasurement. No construction from empty yet. No protected access, synthesis, reading claim or [gate change](ci/research_state.json).

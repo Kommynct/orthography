@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v24 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v25 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 3 remains open.** [R1a](results/joint-response/response-audit-20261227-17/REPORT.md) verified the opportunity and protected improvement. Both proposals rolled back with 32 failures.
+Work on the first unmet exit condition. **Stage 3 remains open.** [R2](results/joint-response/response-audit-20261227-18/REPORT.md) recovered one withheld repair. Transfer the coordinated path operator to a fresh joint problem. Require replication, autonomous intervention choice and the rest of the stage before construction from empty.
 
 ## 1. Success and claim boundaries
 
@@ -69,7 +69,7 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
 
-**Recovery still open.** [R1a](results/joint-response/response-audit-20261227-17/REPORT.md) verifies a withheld repair but both isolated methods chose the same incomplete change. Preserve the [frozen test](BLIND_RECOVERY.md). Separate source-only measurement from hidden batches. Compare broader coordinated edits at equal work, distinguish proposal access from ranking and keep all members available for joint decisions. Require disjoint replication and the remaining Stage 3 challenges before empty construction.
+**One blind recovery.** [R1a](results/joint-response/response-audit-20261227-17/REPORT.md) protected every pass but left 32 failures. [R2](results/joint-response/response-audit-20261227-18/REPORT.md) separated the starting reduction from hidden batches. On a fresh signed problem the coordinated path method repaired all 13,070 failures, while the fixed-turn comparator left 40. Both used the same screen. Preserve the [matched comparison](PATH_RECOVERY.md). The intervention class was prescribed and only one member changed. Move to a disjoint interaction affecting an initially clear member. Freeze any changed constructor before the draw, distinguish transfer from exact replication, and demonstrate repeated recovery with the method being advanced. Keep the flat, signed, topology, new-transform and adverse rejection requirements.
 
 **Coupling established for two declared edits.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) confirms all four corners eligible and supported, both interventions, only 11 feasible, direct repair qualified, neither order viable and specific shared rows broken by each single edit and restored jointly. Each second step would work. Future tests still require actual pass conflicts, both orders and [all five transactions](JOINT_FEASIBILITY.md). Allow set-relative changes to currently clear members.
 
