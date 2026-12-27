@@ -35,8 +35,20 @@ def point_fields(x,y,grid):
     px,py = 15.75+(u*c-v*s)*scale,15.75+(u*s+v*c)*scale
     ix,iy = px.astype(int),py.astype(int)
     fx,fy = px-ix,py-iy
-    flat = 1024*np.arange(len(grid))[:,None]+32*iy+ix
-    z = np.zeros(1024*len(grid))
+    if len(grid)<=48:
+        return _bins(ix,iy,fx,fy)
+    # Preserve the replay's own transform and summation order. Only the
+    # local plane number within each histogram changes.
+    output = np.empty((len(grid),1024))
+    for start in range(0,len(grid),48):
+        rows = slice(start,start+48)
+        output[rows] = _bins(ix[rows],iy[rows],fx[rows],fy[rows])
+    return output
+
+
+def _bins(ix,iy,fx,fy):
+    flat = 1024*np.arange(len(ix))[:,None]+32*iy+ix
+    z = np.zeros(1024*len(ix))
     for offset,weight in ((0,(1-fx)*(1-fy)),(1,fx*(1-fy)),(32,(1-fx)*fy),(33,fx*fy)):
         z += np.bincount((flat+offset).ravel(),weight.ravel(),minlength=len(z))
     z = gaussian_filter1d(z.reshape(-1,32,32),1.15,axis=1)

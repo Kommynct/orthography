@@ -99,8 +99,10 @@ def verify(journal,signal,known,scores,edits):
         assert r["allocation"]==allocation and r["opponent"]==moves.get(i)
         if i in moves:
             assert r["mode"]=="terminal expansion"
-            check(items[8+i]["local"]["axis"],items[12+i]["local"]["axis"],
-                  r["change"],r["amount"])
+            graph = items[12+i]["local"]["axis"]
+            if "area_fit" in r:
+                graph = r["area_fit"]["before"]
+            check(items[8+i]["local"]["axis"],graph,r["change"],r["amount"])
         else:
             assert r["mode"]=="relaxed arc"
     return moves

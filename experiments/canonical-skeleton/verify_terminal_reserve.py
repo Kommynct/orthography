@@ -173,7 +173,10 @@ def verify(folder,items,pivot,edits,loads):
         tag = min(options,key=lambda k:(-items[k]["phases"],sum(items[k]["local"]["score"]),k))
         assert r["source"]==tag
         weights = [0. if i==j else loads[pairs.index(tuple(sorted((i,j))))] for j in range(4)]
-        verify_change(items[tag]["local"],items[16+i]["local"],r,info[tag],
+        target = items[16+i]["local"]
+        if "area_fit" in r:
+            target = dict(target,axis=r["area_fit"]["before"])
+        verify_change(items[tag]["local"],target,r,info[tag],
                       readings[str(tag)],shares,weights)
         assert info[16+i]["mixed"]
         tags.add(16+i)

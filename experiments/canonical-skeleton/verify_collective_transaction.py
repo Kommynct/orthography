@@ -512,12 +512,16 @@ def inspect_trace(arm,folder,request):
         assert log["events"][-1]["policy"]=="contact motion"
         assert "experiments/canonical-skeleton/contact_motion.py" in pinned
         assert "experiments/canonical-skeleton/accessible_branches.py" in pinned
+        assert "experiments/canonical-skeleton/filled_area.py" in pinned
+        assert not any("verify_filled_area" in p for p in reply["imports"])
         assert all("allocation" in e for e in log["events"][2]["edits"])
         assert not any(any(name in p for name in ("verify_contact_motion",
                        "verify_accessible_branches","placement_coverage","placement_panels",
                        "dependence_cuts")) for p in reply["imports"])
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
                                             bending=True,relaxing=True,economic=True,reserve=True)
+        from verify_filled_area import verify as check_area
+        trace["area"] = check_area(log,trace)
         trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)

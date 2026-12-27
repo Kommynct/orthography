@@ -48,23 +48,43 @@ def transform_matrices(grid):
         rows.append(np.array([[cs,-sn],[sn,cs]])@np.diag([-x if flip else x,y]))
     return np.stack(rows)
 
+# This immutable table contains the public ordinary transforms only.
+_FINE_BYTES = np.asarray(FINE,dtype=np.float64).tobytes()
+_FINE_MATRICES = transform_matrices(FINE)
+_FINE_MATRICES.setflags(write=False)
+
+
 def point_vectors(points,grid,*,dtype=np.float32):
     # Translation and uniform scale normalized after each transform.
     points=np.asarray(points,dtype=float)
     if len(points)<2:raise engine.InvalidGeometry("degenerate visible skeleton")
     points=points-points.mean(0)
-    xy=np.einsum("tij,nj->tni",transform_matrices(grid),points)
+    if dtype!=np.float64 or len(grid)<=64:
+        return _planes(points,transform_matrices(grid),dtype)
+    public = grid is FINE and np.asarray(grid,dtype=np.float64).tobytes()==_FINE_BYTES
+    matrices = _FINE_MATRICES if public else transform_matrices(grid)
+    output = np.empty((len(grid),S*S),dtype=np.float64)
+    # No filtering or normalization across planes. Reassemble the full
+    # ordered field before any dot product, comparison or tie resolution.
+    for start in range(0,len(grid),64):
+        rows = slice(start,start+64)
+        output[rows] = _planes(points,matrices[rows],dtype)
+    return output
+
+
+def _planes(points,matrices,dtype):
+    xy=np.einsum("tij,nj->tni",matrices,points)
     radius=np.linalg.norm(xy,axis=2).max(1)
     if (radius<=1e-8).any():raise engine.InvalidGeometry("zero visible radius")
     xy=xy/radius[:,None,None]*11.75+15.75
     floor=np.floor(xy).astype(np.intp);f=xy-floor
-    base=np.zeros((len(grid),S,S),dtype=dtype)
-    ids=np.arange(len(grid))[:,None]
+    base=np.zeros((len(matrices),S,S),dtype=dtype)
+    ids=np.arange(len(matrices))[:,None]
     for dx in (0,1):
         for dy in (0,1):
             weight=(f[:,:,0] if dx else 1-f[:,:,0])*(f[:,:,1] if dy else 1-f[:,:,1])
             np.add.at(base,(ids,floor[:,:,1]+dy,floor[:,:,0]+dx),weight)
-    base=ndi.gaussian_filter(base,(0,1.15,1.15)).reshape(len(grid),-1)
+    base=ndi.gaussian_filter(base,(0,1.15,1.15)).reshape(len(matrices),-1)
     base/=np.maximum(np.linalg.norm(base,axis=1,keepdims=True),1e-9)
     return base
 
