@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/runner/work/orthography/orthography/ci/audit_guard.py", line 158, in <module>
+    regress(target)
+    ~~~~~~~^^^^^^^^
+  File "/home/runner/work/orthography/orthography/ci/audit_guard.py", line 122, in regress
+    timed(root,"regressions",["-m","unittest",*modules,"-v"],
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          stdout=f,stderr=subprocess.STDOUT)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orthography/orthography/ci/audit_guard.py", line 114, in timed
+    result.check_returncode()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.5/x64/lib/python3.13/subprocess.py", line 508, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/home/runner/work/_temp/physical-env/bin/python', '-m', 'unittest', 'test_free_geometry_state', 'test_structural_restoration', 'test_joint_axis_restoration', 'test_phase_robust_geometry', 'test_feedback_restoration', 'test_phase_performance_deep', 'test_persistent_structure_diagnosis', 'test_structural_identity_orbits', 'test_structural_identity_math', 'test_structural_segment_support', 'test_structural_identity_attribution', 'test_structural_region_frames', 'test_structural_metric_graph', 'test_structural_path_correspondence', 'test_joint_inverse_core', 'test_affine_joint_selection', 'test_whole_path_restoration', 'test_joint_response', 'test_response_audit', 'test_mixed_control', 'test_witness_attribution', 'test_terminal_placement', 'test_geometry_access_audit', 'test_terminal_coverage', 'test_joint_bound', 'test_subdivision_audit', 'test_refinement_controls', 'test_partition_attribution', 'test_intervention_trace', 'test_adaptive_curve_inventory', 'test_alphabet_offsets', 'test_projection_access', 'test_projection_attribution', 'test_controlled_opportunities', 'test_structural_survival', 'test_rival_support', 'test_junction_response', 'test_placement_transfer', 'test_score_disagreement', 'test_joint_repair', 'test_joint_feasibility', 'test_branch_feasibility', 'test_collision_attribution', 'test_fork_repair', 'test_enclosure_repair', 'test_counter_repair', 'test_hinge_repair', 'test_redraw_audit', 'test_stem_repair', 'test_divide_repair', 'test_chord_repair', 'test_opportunity', 'test_mixed_access', 'test_blind_recovery', 'test_path_response', 'test_block_recovery', 'test_transform_transfer', 'test_hidden_batch', 'test_physical_cross', 'test_adaptive_axes', 'test_adaptive_support', 'test_collective', 'test_joint_competition', 'test_active_pair', 'test_network_growth', 'test_reopen_sites', 'test_path_allocation', 'test_shared_wall', 'test_aperture_flow', 'test_open_sweep', 'test_conflict_bending', 'test_shoulder_relaxation', 'test_completion_order', 'test_terminal_reserve', 'test_development_stability', 'test_audit_guard', 'test_contact_motion', 'test_placement_panels', 'test_accessible_branches', 'test_filled_area', 'test_plane_batches', 'test_shared_purchases', 'test_live_purchases', 'test_turn_distribution', 'test_submission_preflight', 'test_sealed_recovery', 'test_repair_targets', '-v']' returned non-zero exit status 1.
