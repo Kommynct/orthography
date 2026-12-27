@@ -154,7 +154,7 @@ def contrast_groups(expanded):
     return dict(reach=reach,growth=growth,mixed=mixed)
 
 
-def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False):
+def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False,*,bending=False,relaxing=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
@@ -262,7 +262,10 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=F
         first,second = min(entries,key=rank),min(short,key=rank)
         current = step(event,current,first)
         if bending and h==2:
-            from verify_conflict_bending import verify
+            if relaxing:
+                from verify_shoulder_relaxation import verify
+            else:
+                from verify_conflict_bending import verify
             assert routing and log["events"][2]["start"]==list(current)
             verify(reply,required,scores)
         greedy = second["tags"]
@@ -496,7 +499,10 @@ def inspect_trace(arm,folder,request):
         from verify_connectivity import recount
         assert not any("verify_conflict_bending" in p for p in reply["imports"])
         assert "experiments/canonical-skeleton/conflict_bending.py" in pinned
-        trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,bending=True)
+        assert not any("verify_shoulder_relaxation" in p for p in reply["imports"])
+        assert "experiments/canonical-skeleton/shoulder_relaxation.py" in pinned
+        trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
+                                            bending=True,relaxing=True)
         trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
@@ -660,6 +666,12 @@ def summarize(root):
                            false_alarm=np.flatnonzero((guess>.74)&(nominal<=.74)))
         if transaction(folder,decisions[arm]):
             accepted.append(arm)
+        if arm!="H":
+            from verify_shoulder_relaxation import reliance
+            drops = read(folder/(arm+"-guards.json"))["misses"]
+            density = read(folder/"restart.json")["density"]["maxima"]
+            log["trace"]["reliance"] = reliance(log["trace"],reply["journal"]["items"],
+                                                 drops,metrics,density)
         measurements[arm] = dict(**metrics,search=log)
     assert history["H"][0]==history["A"][0]
     assert history["A"][0]!=history["B"][0]!=history["C"][0] and history["C"][0]!=history["A"][0]

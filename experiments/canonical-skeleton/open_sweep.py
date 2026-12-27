@@ -86,7 +86,7 @@ def interpolate(knots,frame,radii):
     return a.Graph(np.column_stack([xy,radii]),tuple(edges),np.asarray(handles))
 
 
-def redistribute(state,signal,load,missing):
+def redistribute(state,signal,load,missing,*,adjust=None):
     g = state.graph
     cycles = [p for p in atlas(g).paths if p.vertices[0]==p.vertices[-1]]
     if not cycles:
@@ -116,12 +116,15 @@ def redistribute(state,signal,load,missing):
     skew = .067*np.tanh(signal[1]+.5*force-.25*signal[0])
     part = arcs(points,site["i"],site["j"])[0]
     xy,fractions,blend,length = remesh(part,site,span,rise,reserve,skew,width)
+    change = {}
+    if adjust is not None:
+        xy,change["relaxation"] = adjust(xy)
     radius = width+.028*signal[0]*(fractions-.5)+.024*np.sin(np.pi*fractions)*force
     frame = np.stack([site["along"],site["side"]])
     graph = interpolate(xy,frame,radius)
     graph,factor,mass,rim = fit_network(graph)
     trial = q.center(state.replace_graph(graph))
-    return trial,dict(action="open sweep",load=load,missing=missing,options=choices,
+    return trial,dict(action="open sweep",load=load,missing=missing,options=choices,**change,
         vertices=path.vertices[:-1],donor=donor,total=total,retained=retained,
         released=released,blur=blur,width=width,span=span,rise=rise,reserve=reserve,
         skew=skew,blend=blend,knots=xy,progress=fractions,remeshed_length=length,

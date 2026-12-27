@@ -10,7 +10,7 @@ def same(actual,expected,tol=1.e-10):
     assert np.max(np.abs(a-b))<=tol
 
 
-def check_change(before,after,r,signal):
+def check_change(before,after,r,signal,*,adjust=None):
     from verify_collective_transaction import graph_counts
     tips,hubs,cycles = graph_counts(before)
     if not cycles:
@@ -97,6 +97,10 @@ def check_change(before,after,r,signal):
     at = np.linspace(0.,walk[-1],count+1)
     knots = np.stack([np.interp(at,walk,v) for v in xy.T],axis=1)
     progress = np.interp(at,walk,t)
+    if adjust is not None:
+        knots = adjust(knots,r["relaxation"])
+    else:
+        assert "relaxation" not in r
     same(r["knots"],knots)
     same(r["progress"],progress)
     assert new.edges==tuple((k,k+1) for k in range(count))
