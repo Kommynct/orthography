@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E21a](results/joint-response/response-audit-20261227-49/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E22a](results/joint-response/response-audit-20261227-51/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Change relative geometry and retain coordinated alternatives, 27 December 2026
+
+[E22a](results/joint-response/response-audit-20261227-51/REPORT.md) verified bounded endpoint search against every subset of each four-member group before and after the last edit in nine experiments. Keep separate bounds for covering known failures and leaving a fully observed remainder. Keep the missing observations and their cost. A minimum cover identifies where an intervention might help. It gives no bound on how far a member must move or whether its replacement can coexist with the rest.
+
+Each of ten failed immediate blocks with a locally clean, fully measured conflicting pivot had a direct minimum edit that retained local support and a veto on the same slot pair. Change the deformation. Act on relative geometry using the spatial distribution of aligned contacts. Keep the ability to edit apparently clear members and use other parents. Limiting movement to a smallest set loses measured passes on four other starts, including both in E18 C. E17 C passed through the wider retained table even though its immediate block failed. Use the two-stage accounting to check future changes. No exclusions based on cover size.
 
 ## Verify the untouched members before choosing what to change, 27 December 2026
 
