@@ -63,6 +63,31 @@ class OpportunityTests(unittest.TestCase):
         self.assertEqual(program.switches(plan,"01")[0][-1],[[12.,12.],False])
         self.assertEqual(program.switches(plan,"01")[1][-1],[[12.,12.],False])
 
+    def test_lower_pole_rejection_and_curvature_equation(self):
+        out = ROOT/"response-audit-20261227-11"
+        guard = read(out/"end-guards.json")
+        self.assertEqual(verify.inspect(guard),(True,False))
+        self.assertEqual(len(guard["misses"]),22)
+        for i,p,k,m in guard["misses"]:
+            self.assertEqual([i,k],[0,0])
+            row = guard["traces"][i][3*p+k]
+            self.assertTrue(row["extraction"][m]["link"]["linked"])
+            self.assertTrue(all(probe["values"][:4]==[True]*4 for name,probe in
+                                row["probes"].items() if name in ("node_3","node_7")))
+            self.assertIn(row["extraction"][m]["loss"][1],("node_3","node_7"))
+        self.assertEqual((out/"state.json").read_bytes(),verify.prior.saved(read(out/"start.json")))
+        for word in ("0","f"):
+            spec = dict(operations=["divide"],revision=2)
+            plan = program.design(word*40,spec)
+            obj = program.endpoint(plan)[0]
+            verify.prescribed(obj,plan["slots"][0]["after"],curvature=True)
+            self.assertFalse(obs.facts(obj)["uncertified"])
+            old = program.design(word*40,dict(spec,revision=1))
+            original = program.endpoint(old)[0]
+            self.assertEqual(original.graph.nodes.tolist(),obj.graph.nodes.tolist())
+            with self.assertRaises(AssertionError):
+                verify.prescribed(original,old["slots"][0]["after"],curvature=True)
+
     def test_contacts_fail_closed(self):
         def line(x,y):
             return [tuple(map(Fraction,p)) for p in obs.q.c.line(x,y)]

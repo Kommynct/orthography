@@ -3,7 +3,7 @@
 Only the calibrator has an incidence design. Neither geometry access nor
 construction is restricted to this domain. There is no objective query here.
 """
-from math import pi, sqrt, tan
+from math import ceil, pi, sqrt, tan
 from pathlib import Path
 import os
 import struct
@@ -19,7 +19,8 @@ ROOT = Path(__file__).parent
 def specification():
     spec = read(ROOT/"opportunity_spec.json")
     request = read(ROOT/"response-audit-request.json")
-    check(spec["mode"]==request["mode"] and spec["revision"]==1, "experiment binding")
+    check(spec["mode"]==request["mode"] and spec["id"]==request["id"] and
+          spec["revision"]==2, "experiment binding")
     return design(os.environ["GITHUB_SHA"],spec)
 
 
@@ -56,6 +57,14 @@ def design(seed,spec):
             h = (j+1)%4
             x = poles[h]
             size = [length(abs(m-n)*k) for m,n in zip(p,x,strict=True)]
+            if spec.get("revision",1)==2:
+                # At a horizontal tangent rho = 3 h_x^2 / (2 (b - h_y)).
+                # Keep the vertical span and both poles. Broaden the shoulder
+                # just enough to put the center of curvature across the chord.
+                step = 3/2**19
+                if 3*size[0]**2 < 2*b*(b-size[1]):
+                    size[0] = ceil(sqrt(2*b*(b-size[1])/3)/step)*step
+                check(size[0]<abs(x[0]-p[0]),"incompatible shoulder")
             handles = [[a+d*s for a,d,s in zip(p,dirs[j],size,strict=True)],
                        [a-d*s for a,d,s in zip(x,dirs[h],size,strict=True)]]
             # Use the same radial taper at both anchors, before and after opening.

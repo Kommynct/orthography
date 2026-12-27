@@ -1,6 +1,16 @@
 {
-  "revision": 1,
-  "experiment": "D15",
-  "operations": ["divide"],
-  "mode": "generated-repair"
+  "revision": 2,
+  "experiment": "D16",
+  "operations": [
+    "divide"
+  ],
+  "mode": "pole-curvature",
+  "id": "response-audit-20261227-12",
+  "source_parent": "9bd6d0fe0f28088030b25b5483157f24dbfd540d",
+  "inherit": "GENERATED_OPPORTUNITIES.md common design, decisions and budgets. Protocol changes here are prospective. One fresh draw only. No proposer or retry.",
+  "question": "Can preserving radius of curvature at the horizontal tangents retain the divided paths under the full repair test?",
+  "hypothesis": "D15 first missed the lower poles at thinning, after the thresholded ink supported them. Spread curvature over each shoulder. The two new cavities should retain both poles. Extra curvature elsewhere, radial cost, fixed rivals or a higher similarity can still block repair.",
+  "delta": "On every monotone quarter leave the sampled endpoints and vertical handle length unchanged. For vertical depth b, vertical handle y and horizontal handle x impose 3 x² ≥ 2 b (b − y). Increase x only if necessary to the least qualifying grid multiple of 3/2^19. This sets the endpoint osculating radius to at least b without moving that endpoint. Verify the inequality from the decoded path. No change to the observer, node probes, tolerances, or geometry access.",
+  "criteria": "Two states and one inverse pair as in D15. 78,420 rows, 156,840 directional maxima and selected witnesses. Verify 528 placements and 1,584 masks per type over two calculations. Every D15 veto and both ends fully supported. D15 is historical counterevidence, so do not infer causation across draws.",
+  "after": "A complete verified repair leads to disjoint four-state coupling. Otherwise identify the first exclusion. Retire both groups. No redraw."
 }

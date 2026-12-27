@@ -46,8 +46,8 @@ def measure(out,plan):
     save(out/"draw.json",plan)
     one = len(spec["operations"])==1
     order = ", ".join(str(i)+" "+s["description"] for i,s in enumerate(plan["slots"]))
-    intro = ["# "+spec["experiment"]+". Generated physical opportunity","",
-             "[Protocol](../../../GENERATED_OPPORTUNITIES.md) · [Draw before scoring](draw.json) · "
+    intro = ["# "+spec["experiment"]+". Generated physical opportunity","",spec["question"],"",
+             "[Common protocol](../../../GENERATED_OPPORTUNITIES.md) · [Frozen design and draw](draw.json) · "
              "[Index](index.json) · [Witnesses](measurement.json) · [Decision](summary.json)","",
              "Column order is "+order+". "+
              ("Start above end." if one else "00, 10, 01, 11. Bits control the first two columns.")+

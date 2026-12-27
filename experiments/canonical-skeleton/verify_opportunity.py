@@ -15,7 +15,7 @@ from verify_joint_feasibility import ARMS, MOVES
 prior = audit.prior
 
 
-def prescribed(state,commands):
+def prescribed(state,commands,curvature=False):
     """Decode the tape directly. Never invoke the edit or scoring implementation."""
     assert state.precision==1e-9 and state.added.is_empty and state.cut.is_empty
     g = state.graph
@@ -29,6 +29,14 @@ def prescribed(state,commands):
             assert np.array_equal(3*p[1:3],[2*x+y,x+2*y])
         else:
             assert np.array_equal(p[1:3],np.array(cmd["handles"])+12.)
+            if curvature:
+                # Decode the actual horizontal extremum tangent in either order.
+                u,v,w,z = p if p[1,1]==p[0,1] else p[::-1]
+                assert u[1]==v[1] and w[0]==z[0]
+                hx = abs(v[0]-u[0])
+                depth = abs(z[1]-u[1])
+                # All operands are short dyadics. Cross multiplication is exact.
+                assert 0<hx<abs(z[0]-u[0]) and 3*hx*hx>=2*depth*abs(w[1]-u[1])
     assert len(points)==len(g.nodes) and sorted(points.values())==list(range(len(g.nodes)))
 
 
@@ -39,7 +47,7 @@ def intended(group,plan):
         assert item["record"]["identity"]==i and item["record"]["operation"]==name
         active = slot["action"] is not None
         second = active and (name=="end" or name in ARMS and name[i]=="1")
-        prescribed(item["s"],slot["after" if second else "before"])
+        prescribed(item["s"],slot["after" if second else "before"],plan["spec"]["revision"]>=2)
         answer.append([[list(12.+np.array(p)),bool(flag==second)] for p,flag in slot["switches"]])
     return answer
 

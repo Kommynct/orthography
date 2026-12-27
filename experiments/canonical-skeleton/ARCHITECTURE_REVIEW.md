@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D14](results/joint-response/response-audit-20261227-10/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D15](results/joint-response/response-audit-20261227-11/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Retain the extrema after thinning, 27 December 2026
+
+[D15](results/joint-response/response-audit-20261227-11/REPORT.md) verifies the entire change through thresholding and every intended topological relationship. All score conflicts disappear. The first raw extraction loses one or both lower extrema in 11 small placements. The same losses persist in minimization. Keep the additional node checks. This negative distinguishes retained attachment from retained curvature support.
+
+Test a [curvature constraint](opportunity_spec.json) on the generated shoulders without changing sampled endpoint positions or remaining probes. The same evaluator and decision suffice. No new hand-drawn control or observer change.
 
 ## Separate the experiment generator from the constructor, 27 December 2026
 
