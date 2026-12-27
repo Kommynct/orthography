@@ -1,21 +1,32 @@
-# Research interface — on demand
+# Experiment guide
 
-Scientific admission: `ci/protocols/acceptance-v1.json` immutable; `ci/science.py`, `ci/research_state.json`, `ci/hypotheses.json`. New hypothesis stage/falsifier/required evidence; passing gate explicit independent review path. Job success ≠ admission, no relabeling stage/bypass. [PROJECT_STATE.md](../PROJECT_STATE.md) current, [CONTRACT.md](CONTRACT.md) standing. Phase197 permits existing authorized development while independent admission is blocked. Specialized canonical-skeleton workflows use their own exact fresh request protocols; the generic interface below is retained for applicable workflows.
+[Contract](CONTRACT.md) · [Run and recovery](COMPUTE.md) · [Roadmap gates](../experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md#4-dependencies-and-exit-conditions) · [Code map](../experiments/canonical-skeleton/README.md)
 
-## Request schema
-`ci/experiment.json`, idle placeholder nonrunnable. Example (replace script with existing reviewed entry point):
-```json
-{"request_id":"phase110-graph-witness-v1","suite":"development","runtime":"stdlib","max_runner_minutes":20,"stage":"observer","hypothesis":"H110-graph","experiments":[{"id":"graph-witness","steps":[{"script":"phase110/test_graph.py","args":[],"timeout_seconds":120}]}]}
-```
-Unique ID, 1–180 runner minutes; 0–8 independent shards, 1–12 ordered steps, existing repository Python script phaseNNN/ or ci/, string args, bounded time; optional resume_capable:true per shard. Regression-only omit stage/hypothesis. Validate `python ci/run.py --validate-only`, exact source/request commit, separate explicit dispatch (COMPUTE.md). Outputs .ci-output/ or explicit output, no frozen edits. Never shard joint 36-way design.
-Profiles: development+stdlib toy/nonqualifying; quick locked core smoke/collision/solver/path/attribution; observer adds structural/native; solver adds uncertainty/resume; synthesis/full all independent profiles, required once reviewed gates pass. Historical profiles not human evidence.
+## Before seeing outcomes
 
-## Evidence / restart
-ci/checkpoint.py save(payload_bytes,step,format_id), resume(format_id) → (header,payload) or None, yield_run saves/exit75. Full optimizer/geometry/duals/RNG/active set/schedule, audited JSON/NPZ no arbitrary pickle. First task of declared resumable shard only; exact original source/request/shard/task/format; independently verify restart and actual cross-runtime compatibility. Preserve lineage, no rejected seeds.
-Metrics .ci-output/.../metrics.json list {candidate,metric,value finite,unit,direction higher|lower|diagnostic,versioned protocol,relative evidence}. Unique candidate/metric/protocol/unit; optional uncertainty {method,n,lower,upper,confidence,unit_of_analysis,scope}. Like protocol only, missing ≠ zero; no scalar overall fitness/human confidence from seeds. ci/ablation.py matched deltas, ci/witnesses.py and ci/report_pairs.py diagnostic pairs. Retain raw evidence, exact params, native chart/specimen/dimensions, worst identity/context.
-Freeze protocol before scoring, phase report hypothesis/falsifier/tests/commands/seeds/source/run/residuals/timing/decision. `python ci/freeze.py PATH ...`; guard --base BASE. Replace current card, update index and exposure only as needed; no new handoffs. Issue #3 science, new issues only concrete defects.
+Use one small protocol in the experiment directory. Cite exact, pinned shared definitions and write out any changes. Answer these questions.
 
-## Retrieval
-`python ci/history.py search 'QUERY' --limit 4`; index --path phaseNNN headings; dependencies phase109/attribution.py static import candidates (inspect dynamic). Connector `history/INDEX.md` routes exact files/line ranges. `python ci/status.py` compact, --full only required. Toy ci/fixture_contract.py not human evidence; independent families retained before fit.
+| Item | Freeze |
+|---|---|
+| Decision | Which missing fact changes the next action? What explains the current failure? What would falsify each explanation? Why can't existing evidence decide? |
+| Domain | Population, unit of analysis, geometry and edit lineage, starts, seeds, reference solutions, controls, comparators, exposures, splits and unavailable cases |
+| Outcomes | Attainable claims, all arms, passes at risk, measurements, coverage, precision, tolerances, independent checks, visual review, success, failure, ambiguity and stop conditions |
+| Cost | Source base and dependency pins, request binding, exact reuse keys and parity, wall time, memory, work, storage and interruption policy |
+| Record | Output schema, witnesses, expected counts, rollback, next decision for each outcome and limits on interpretation |
 
-[Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/docs/RESEARCH.md).
+Freeze reference answers independently. Before testing a proposer, restrict its inputs to declared construction evidence. Exclude solutions and prevent leaks through evaluation code, repository history, files, network access or audit feedback. Test isolation. Public or previously seen answers cannot establish blind generalization. If separation cannot be demonstrated, label the evaluation exposed.
+
+## After the run
+
+- Preserve original states, parameters, exact exports, row identities, primary and independent values, witnesses, negative cases, missing observations and costs. Distinguish verified results, complete bounded negatives, unsupported claims, invalid measurements and execution failures. A capped search cannot prove impossibility.
+- Reconstruct the decision independently from saved evidence. Verify fresh restart including state, random stream where used, precision, layout and exports. Record shared dependencies and blind spots. Preserve rollback bytes. Explain the earliest obstruction and a concrete counterexample.
+- Report denominators, uncertainty, strongest counterevidence, wall time, peak memory, rendering and extraction counts, transform work, cache hits and independent verification cost. Link protocol, source, request, run, archive, checksums, tests and gallery from the report. Keep the archival payload immutable. Add interpretation separately.
+- Replace [PROJECT_STATE.md](../PROJECT_STATE.md) with stage, latest verified result, any pending work, first obstruction and next decision. Revise the roadmap or architecture when evidence changes a decision. Update [exposure](../history/DATA.md) only when disposition changes. Preserve failed protocols and prospective amendments. No retrospective edits to make an outcome pass.
+
+## Visual evidence
+
+Use project exports for **every** generated group, including rejections. Reuse [charts](../experiments/canonical-skeleton/joint_response_controls.py), [offset panels](../experiments/canonical-skeleton/phase_robust_geometry.py) and [witnesses](../experiments/canonical-skeleton/subdivision_audit.py). Show before and after, stable group and slot order, all relevant offsets, direction, source, target, transformed overlay and score. Label filled geometry, generating axes, raw and minimized skeletons separately. Show 14, 18 and 24 px observations in that order. Disclose unavailable axes or lost features. Never invent missing imagery.
+
+For every full inventory include the labeled 36-base chart and [native specimen](CONTRACT.md#specimen). Inspect actual artifacts, link the complete gallery and retain visual rejection even if numerical proxies pass. No alphabet solely for illustration.
+
+[Historical generic schema, metrics and recovery tools](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/docs/RESEARCH.md) remain available for exact prior work.

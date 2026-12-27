@@ -1,35 +1,35 @@
-# Compute — open only for execution/recovery
+# Execution and recovery
 
-## Active execution policy
+ChatGPT and GitHub integration only. Project code, tests and scoring run only on verified free public GitHub-hosted CPUs. No owner hardware, local execution, paid capacity, self-hosting, schedules or automatic retries. If unavailable, preserve pending work and defer. Keep restricted data out of public logs and archives.
 
-ChatGPT and GitHub integration only. Repository already public; use verified free public CPU Actions for execution and connector operations for bounded development and exact commits. No owner machine, paid runner, self-hosted runner, schedule or automatic retry. If free execution is unavailable, preserve/defer; do not switch backend or visibility. Verify actual runner, dependency versions, source/request pins and results. Keep restricted raw inputs out of public archives.
+## Before a run
 
-Canonical-skeleton experiments use their reviewed push-triggered workflow and fresh exact request JSON; inspect workflow before committing a unique request. Historical requests and completed runs are not dispatch authorization. Test/preflight failure is archived, not automatically retried.
+1. Resolve `Kommynct/orthography` branch `experiment/canonical-skeleton-local-v1` explicitly. Check visibility, live SHA, intervening commits, existing evidence, request ID, run and archive. The default branch, generic CI planner and old request files cannot establish current status.
+2. Read the [experiment guide](RESEARCH.md) and actual workflow. [Response audit](../.github/workflows/response-audit.yml) is the reviewed pattern for joint controls. Its mode, parent, hashes, request and output path are specific to one experiment. Never dispatch it unchanged for a new question.
+3. Make one source commit on the verified base. Include frozen protocol, code, tests, checkpoint and reviewed workflow. Check exact parent, trigger, attempt 1, public hosted runner, minimal permissions, SHA-pinned actions, architecture, runtime, locked dependencies, fonts, input manifests, fresh output, time and storage bounds, regression and independent verification steps, failure archive and push guard. Update **every affected pin**, including the checkpoint, roadmap and architecture review. Verify the checked bytes. Retain old pins at their original commits.
+4. Check the source diff and read back the committed files. Use expected-head fast-forward writes only. If HEAD moved, inspect the changes and rebuild dependent pins. Never force or overwrite. Then commit only the exact fresh request as its direct child. For response audit use [this path](../experiments/canonical-skeleton/response-audit-request.json), the approved schema, mode, unique ID, source SHA, `protected: never_read` and the workflow's commit marker. **That push triggers execution.** Verify the commit, tree and single-file diff before publishing it.
 
-## Historical generic CI interface (on demand)
+## Follow one request
 
-The following retained generic tooling applies only when compatible with active cloud-only policy and fresh reviewed request. Old private-runner budget, alternate compute and owner-worker routes are not current authorization. [Previous full compute guide](https://github.com/Kommynct/orthography/blob/da6a4b862ef2a5b02358b891aacc40033b7ec596/docs/COMPUTE.md).
+Find the push run by request SHA, branch and workflow. Link its exact URL immediately. Keep the branch unchanged until the job's archive push finishes. A missing run listing is no reason to issue a second request.
 
-## Prepare / execute
-- Check prior exact evidence/claim. Fresh reviewed `ci/experiment.json` schema in RESEARCH.md. Idle not runnable; old hosted marker last dispatch, not pending. `python ci/run.py --validate-only`; commit exact source/request. `python ci/run.py --plan` checks tracked archive. Editing the generic experiment plan does not itself dispatch the generic hosted request.
-- Historical direct Git (authorized ChatGPT environment only): `python ci/local.py --backend chatgpt --publish --reuse`. Offline omit publish/reuse, coordinate claim, keep .ci-work/RUN/publication. Same source/request hash for recovery/reuse. Omit reuse only intentional replication.
-- Hosted explicit: `python ci/dispatch.py write hosted`, commit generated ci/hosted-request.json (push trigger); or manual Orthography research on main. Slim plan/publish; short compact batch ≤40 min if cheaper; ≤2 independent parallel shards; regressions first, all 36 coupled. Per shard ≤24 MiB/1000 files, transient scratch, one-day transport artifacts, Git durable. Verify actual result, no repeated identical work.
+- **Standard session** — end the turn once linked if the next decision depends on completion. Resume when the user asks.
+- **User-invoked persistent Astra session only** — wait efficiently for that run, verify and continue. Prefer a completion signal, otherwise use sparse checks with backoff within the job budget. No busy polling, new scheduler or automatic follow-up dispatch.
 
-## Source and runtime
-`python ci/guard.py` / `--base BASE` archive/history; infra changes only ci/test_runner.py and ci/integration_probe.py --synthetic-environment --out NEW_DIR. Hosted x64 Python 3.13.5, 28-entry ci/hosted.lock, ci/font_runtime.py pins fonts, environment.json reference, actual fingerprints in manifests. Historical parity not future parity. Stdlib nonqualifying. No repeated setup without blocker.
-- Restore bundle: `python ci/source_bundle.py restore BUNDLE_DIR NEW_CHECKOUT --commit TRUSTED_SHA --tree TRUSTED_TREE`.
-- Connector linear delta: `python ci/connector_bridge.py PACKET.json --commit TRUSTED_SHA --tree TRUSTED_TREE`; schema1 {commit,changes}, each {path,mode,sha,base64} or {path,delete:true}. Independently verify original commit/tree/blob/mode; no synthetic provenance. Unsupported commit requires exact bundle. Prefer retained bundle/delta. Optional hosted explicit `python ci/dispatch.py write hosted --source-only` or manual source_only:true; --export-source for real request. Source-only no claim/research; retrieve before expiry. No credentials or persistent sandbox assumption.
+## Verify or recover
 
-## Claim / publish
-`python ci/lease.py status`; claims/REQUEST_SHA256 append-only. acquire RUN BACKEND only absent/verified released; release ACTIVE_COMMIT only exact inactive. Legacy schema1 active; schema2 {schema:2,state:"active",source_commit,request_sha256,run_key,backend}; release same identity state:"released", released_claim:ACTIVE_COMMIT, parent active. CAS fast-forward; never steal/force. Failure retains claim until confirmed inactive/evidence inspected. Offline uncoordinated only verified no other active execution.
-`python ci/publish.py --source RESULTS --run-key KEY` exact original checkout. Offline publication/results and connector-packet.json contain paths, SHA256, Git blob hashes/modes/result tree. Create matching blobs, results-only tree verified, commit then immutable evidence/SOURCE/RUN branch (direct Git also research/SOURCE/RUN tag). Re-read ref/index, release matching claim; never overwrite. Transfer wrapped base64 with size/SHA256/Git blob hash, aggregate Files line windows in connector invocation, verify returned blob; avoid chat payloads. Preserve failed/pending bundle; no omission.
+Match source → request → run → archive, including attempt, actual image, installed packages, checksums and result-only diff. Check archived tests, output identity, completeness, verification and visuals against the frozen protocol. The job can archive a failure. A green job alone establishes no scientific result. Pin the previous manifest and recheck its contents in Actions before reuse.
 
-## Recover unfinished only
-`python ci/registry.py list --source SOURCE_SHA`, show RUN --source SOURCE_SHA, export RUN NEW_DIR --source SOURCE_SHA; find fully verifies reusable shards; compare SOURCE/RUN SOURCE/RUN. ci/dashboard.py EXPORT/results --out evidence.html. No full remote history unless needed.
-Exact checkout/source/request; release verified inactive claim. `python ci/local.py --backend chatgpt --recover-from OLD_RESULTS --publish` inherits completed manifests byte-identical, --resume-from only compatible unfinished first-task checkpoint. Offline omit publish. Hosted manual resume_run_key only same main/batch; matrix recover local. Never revert main. ci/checkpoint.py save/resume/yield exit75 (checkpointed, not pass); hard cancel before upload loses unfinished, bounded chunks. Optional ORTHOGRAPHY_CHECKPOINT_MIRROR_ROOT + ci/checkpoint_recovery.py. No owner hardware needed.
+On interruption, inspect the branch and existing runs first.
 
-## Optional
-ci/resource_report.py exact measured resources, ci/parity.py independent output, ci/cache.py deterministic intermediates not acceptance, ci/audit_repo.py storage, ci/deps_review.py advisory IDs. Nix owner worker/backup routes retained for history, not authorized by current cloud-only policy. No paid rulesets, local guards not server enforcement. Profile real research, exact differential tests/incremental evaluation with all final gates.
+| Latest verified evidence | Resume action |
+|---|---|
+| Source only | Recheck protocol, pins and absence of a matching request before publishing the intended request |
+| Request without a known run | Resolve by SHA, event and workflow. Inspect trigger and eligibility before diagnosing a missing dispatch |
+| Pending run | Follow that run under the session rule above |
+| Finished run | Check its conclusion and archive, including setup or test failure. Record the decision before new research |
+| Archive already interpreted | Confirm the checkpoint, then address its first open decision |
 
-[Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/docs/COMPUTE.md).
+Recover the exact evidence where possible. For missing archives preserve available logs, IDs, failed step, partial coverage and cause in Git without restricted payloads. Never manufacture a completed artifact. Stop interpretation on drift. A correction needs documented cause, a prospective amendment, regression and new reviewed request. No rerun button or duplicate request.
 
+[Prior generic CI and recovery reference](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/docs/COMPUTE.md) · [Historical infrastructure](INFRASTRUCTURE.md). Historical backend instructions carry no execution authority.

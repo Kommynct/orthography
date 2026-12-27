@@ -1,25 +1,35 @@
-# Standing contract — on demand
+# Standing contract
 
-`AGENTS.md` mandatory; `PROJECT_STATE.md` current experiment; [roadmap](../experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) active; `phase119/DECISION.md` historical formal architecture. Historical reports, prompts and ADRs are evidence, never active plans.
+[Checkpoint](../PROJECT_STATE.md) · [Roadmap](../experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Experiment guide](RESEARCH.md) · [Execution](COMPUTE.md)
 
 ## Design
-Lexicographic: fully learned speed, accuracy, comprehension and comfort incl sustained comfortable prose, then actual common horizontal advance (area/line height report tradeoffs, not replacement objective). Learning time, handwriting, familiarity and aesthetics have no reward. Preserve English spelling, a–z/0–9 = 36 bases, 62 alphanumeric codepoints with uppercase overline, blank same advance, four styles, punctuation deferred. Case/style/size identity family; optional contextual/optical variants only verified benefit and robust unshaped terminal fallback, common cell/cursor/baseline. No independent per-glyph optimization: start jointly empty, set-relative constraints from initialization, co-optimize geometry/mapping/spacing. Arbitrary adaptive filled lines/cubics/free curves, varying thickness, holes, useful disconnected marks/touching neighbors. No prior seeds, manual/evolutionary/Latin-derived design, finite bank, fixed families/quotas/anchors/grid/stroke grammar, fragile details, height/position-only or transform duplicates. Clean geometry for perceptual robustness, not prescribed simplicity. Mutual actual rival/sequence recognition under native rendering/uncertainty, worst cases, natural frequency and separate digits. No global-optimum or proxy superiority claim.
+
+First demonstrate superior **fully learned English reading speed, accuracy, comprehension and sustained comfort** against Latin, including sustained prose at comfortable sizes. Report each endpoint and vulnerable subgroups. Only then minimize actual common monospace advance. Report area, angular size and line height separately. No reward for learning speed, handwriting, familiarity, decoration or novelty.
+
+Preserve spelling, 26 letters and 10 digits, uppercase overlines, 62 alphanumeric codepoints and same-advance space. Require one identity family across case, size, regular, bold, italic and bold italic. Preserve native rendering, common baseline, cell, cursor and unshaped terminal fallback. Contextual or optical variants need verified benefit and robust fallback. Punctuation deferred.
+
+Construct one joint set from empty, with set-relative constraints throughout. Allow unrestricted continuous geometry, adaptive signed regions, free boundaries, holes, variable thickness, meaningful detached marks and touching neighbors subject to all guards. Preserve one canonical skeleton identity per base, broad persistent distinctions, center-weighted ink and axes and cohesive extent. Reject fragile details, distinctions by position or height alone and all transform-only copies. No manual, historical, rejected or Latin-derived seeds, independent glyph births, evolution, finite banks, fixed families, templates, quotas, anchors, grids or stroke grammars defining the design space.
 
 ## Development and qualification
-User Dec 14 Phase198 approval supersedes the Dec 7 blanket diagnostic stop: after a frozen bounded diagnostic protocol, unqualified exploratory geometry and alphabets may be tested before full observer qualification. No formal synthesis, release, acceptance or superiority claim. Retain empty jointly generated geometry as initial construction and formal acceptance-v1 requirement; other construction methods, old/manual/seeded designs and uppercase alternatives may be studied only as diagnostic controls/hypotheses, never acceptance-v1 seeds or retroactive constraint waivers. Design evidence may use complementary models and relative effects without claiming calibrated probabilities. Formal synthesis/production still requires immutable `ci/protocols/acceptance-v1.json` and machine gates `ci/research_state.json` / `ci/hypotheses.json`; freeze eligible independent predictions, actual wrong identities, absolute risk and worst-pair confusions; independent reviewed qualification including fully learned human reading. No held tuning, task conflation or reserve leakage. See [reading plan](../experiments/canonical-skeleton/DESIGN_EVIDENCE_PLAN.md).
 
-## Evidence acquisition
-Default reuse and decisive implementation; no routine acquisition/auxiliary fits. Before search/request document critical blocked implementation decision, competing hypotheses, outcomes that would change it, why existing evidence/controls cannot resolve. Search public papers/methods/supplements/author code and archives first (incl dyslexia/foreign-script learning); verify actual geometry, conditions, response/choice semantics, license, splits and access. Record search/gap. Ask for one specific essential verified inaccessible archive only; prospective human test last, no generic learning/reading before plausible candidate. No repeat downloads. `history/DATA.md` live exposure authority.
+Bounded, explicitly unqualified diagnostics are authorized after a frozen protocol at the applicable roadmap stage. Supplied or conventional geometry can test a mechanism only. No formal candidate, admission or production status follows. Preserve [restored constraints](../experiments/canonical-skeleton/STRUCTURAL_RESTORATION_PROTOCOL.md) and every legacy veto. Jointly refine geometry, mapping, spacing and real rival sequences only at the reading stage. Keep natural frequency, digits, uncertainty and worst directed confusions visible. No proxy superiority or global optimum claims.
 
-## Execution / retention
-Commit exact source, parameters/seeds, protocol, independent tests, failures, results, next decision. Preserve 951 historical manifest entries, frozen fixtures/protocols. Replace current card (≤3 KiB), add only needed index routes or changed data status; never accumulate handoffs or snapshot duplicates. Git history preserves superseded prose, phase files preserve exact evidence. Keep machine reasons brief, evidence paths intact, no automatic admission. ChatGPT/GitHub only; public free CPU Actions authorized, zero paid use; no owner hardware, stale dispatch, automatic retry or broad infra work. Public repository status is not permission to publish restricted source payloads. Verify actual dependencies/runtime/source/hash and restart. `docs/COMPUTE.md`, `docs/RESEARCH.md` as needed.
+[Acceptance v1](../ci/protocols/acceptance-v1.json) is immutable. [Gate status](../ci/research_state.json) and [hypotheses](../ci/hypotheses.json) control formal admission. Formal synthesis needs independent observer and solver qualification and separate authorization. Candidate audit precedes eligible human testing. Production requires all four independent approvals and explicit release permission. Historical phase numbers in machine records describe qualification history. [Reading evidence](../experiments/canonical-skeleton/DESIGN_EVIDENCE_PLAN.md) remains subject to the active roadmap.
+
+## Evidence and retention
+
+Reuse eligible evidence first. Before a split or acquisition search [both ledgers](../history/DATA.md) by source, reader overlap, task, stimulus and derivation. Freeze predictions before outcome access. Keep retired material archive-only and protected reserves closed. Never tune on held outcomes, merge incompatible tasks or publish restricted inputs.
+
+No recruitment, outreach, private acquisition, repeat downloads or broad searches. Before any authorized targeted search document the blocked decision, alternatives, decisive outcomes and why current evidence cannot resolve it. Check public methods, papers, supplements, author code and archives first, including relevant dyslexia and foreign-script learning work. Verify exact stimuli, conditions, response semantics, access, licensing and splits. Record gaps. Request one specific essential verified inaccessible archive only if necessary. Human testing comes last.
+
+Preserve the [951 historical entries](../SHA256SUMS_PHASE109), [additional frozen files](../ci/frozen.json), original protocols, fixtures, results and execution failures. Keep one current checkpoint ≤3,072 UTF-8 bytes and one roadmap. Use Git history for replaced guidance.
 
 ## Specimen
-Every presented alphabet: labeled 36-base chart + exact:
+
+Show every control including rejected groups as specified in the [experiment guide](RESEARCH.md#visual-evidence). Every generated alphabet requires the exact labeled 36-base chart and these three lines at 12, 18, 24 and 48 px in all four styles.
+
 ```text
 quick nymph bugs vex fjord waltz
 QUICK NYMPH BUGS VEX FJORD WALTZ
 0123456789
 ```
-
-[Previous full version](https://github.com/Kommynct/orthography/blob/f9668423934fcf162ad419739c45b952964c5405/docs/CONTRACT.md).

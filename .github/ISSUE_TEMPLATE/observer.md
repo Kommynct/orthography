@@ -10,4 +10,4 @@ labels: observer
 
 ## Causal hypothesis and independent falsification fixture
 
-## Success criteria; conventional-control specificity; known limitations
+## Success criteria, conventional controls and limits

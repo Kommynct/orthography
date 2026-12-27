@@ -4,12 +4,18 @@ about: A bounded, falsifiable experiment
 labels: experiment
 ---
 
-## Hypothesis and alternatives
+## Decision, alternatives and falsifiers
 
-## Exact protocol, controls, seeds and proposed requests
+Which missing fact changes the next action? Why can't prior evidence decide?
 
-## Execution choice / compute and storage reservation / stop conditions
+## Protocol and coverage
 
-Prefer temporary ChatGPT for small development; hosted marker only for intentional free execution. Record why this run cannot reuse prior evidence.
+Identify the stage, populations, controls, exposure, seeds, measurements, tolerances and independent checks.
 
-## Expected evidence and decision rule (not a release claim)
+## Compute and retention
+
+Specify free public GitHub-hosted CPU limits, storage, reuse, recovery and visual evidence. No automatic dispatch or retry.
+
+## Outcomes
+
+State the next action for success, bounded failure and inconclusive evidence.

@@ -10,4 +10,4 @@ labels: solver
 
 ## Cause, minimal fixture and measured fix
 
-## Full-envelope and historical non-regression plan
+## All-pair checks, protected passes, restart and byte-exact rollback

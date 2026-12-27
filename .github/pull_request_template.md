@@ -1,16 +1,13 @@
-## Research question and change
+## Decision and evidence
 
-## Regression fixture / independent evidence
+What changes, which failure motivates it, and what would disprove it?
 
-## Request ID, result refs, compute budget, reproducibility
+## Verification
 
-## Actual rendered review (when applicable)
+Link the frozen protocol, independent checks, exact source and request, run, archive and gallery where applicable. Separate reused evidence from new measurements.
 
-## Limitations / decisions and next step
-
-- [ ] Historical bytes unchanged; no seed reuse or manually designed glyphs.
-- [ ] New claims trace to verified evidence; no false reading-superiority claim.
-- [ ] Fresh and stored-evidence checks distinguished.
-- [ ] PROJECT_STATE updated when research status changes.
-- [ ] Request-only changes do not dispatch Actions; hosted marker added only for intentional bounded included-allowance compute.
-- [ ] Cheap ChatGPT execution considered; no owner hardware, paid usage or unnecessary recomputation.
+- [ ] Historical and protected material preserved. No seed reuse or gate changes.
+- [ ] Reviewed affected workflows and pins. A push changing a matching request path can start Actions.
+- [ ] Free public GitHub-hosted CPU only. No automatic retry.
+- [ ] All outcomes and costs retained, including failures and rejected groups.
+- [ ] Claims limited to measured evidence. Current checkpoint updated if the decision changed.

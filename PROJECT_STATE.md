@@ -1,18 +1,19 @@
-# Next milestone — one verifiably feasible four-identity repair
+# Stages 1–2 open · D7 is next
 
-[Active roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Decision](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md#return-to-physical-feasibility-26-december-2026) · [Contract](docs/CONTRACT.md) · [Compute](docs/COMPUTE.md) · [Restored constraints](experiments/canonical-skeleton/STRUCTURAL_RESTORATION_PROTOCOL.md)
+**Decision needed** — Can one fresh four-identity group satisfy every structural check and admit a verified repair from a failing start? No new optimizer, scale increase, alphabet, reading refinement or width work yet.
 
-Stages 1–2 open. Keep one editable joint geometric state, full curve and topology access, one canonical skeleton per identity and every original veto. Persistent relationships and general curved affine certification remain open. No optimizer, alphabet, recognition, width work or scaling yet.
+[Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Design decision](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md#smallest-positive-test) · [Code map](experiments/canonical-skeleton/README.md) · [Experiment rules](docs/RESEARCH.md)
 
-## Evidence
+## Last verified result
 
-[D5 report](experiments/canonical-skeleton/results/joint-response/response-audit-20261220-06/REPORT.md) · [All rejected groups](experiments/canonical-skeleton/results/joint-response/response-audit-20261220-06/GALLERY.md). 207 tests, 156,840 verified comparisons, five exact rollbacks. The joint edit cleared 13,145 rows and broke none. All 6,460 residual failures persist across every group against the segment. All axes passed at 11. Five distinct support losses arose during minimization. No feasible endpoint or protected step.
+[D6 report](experiments/canonical-skeleton/results/joint-response/response-audit-20261226-01/REPORT.md) · [Actual groups and witnesses](experiments/canonical-skeleton/results/joint-response/response-audit-20261226-01/GALLERY.md) · [Run 52031685169](https://github.com/Kommynct/orthography/actions/runs/52031685169) · [Archive](https://github.com/Kommynct/orthography/commit/42581487b9c3093fdec410b9d91592198802d401)
 
-[D4](experiments/canonical-skeleton/results/joint-response/response-audit-20261220-05/REPORT.md) showed pass conflicts without feasibility. [D3b](experiments/canonical-skeleton/results/joint-response/response-audit-20261220-04/REPORT.md) repaired one slot only. Retire every exposed control as a design input.
+Completed request `response-audit-20261226-01`. 214 tests passed. All 279,198 directional maxima and selected witnesses verified. Removing extreme ratios still leaves 2,997 failures. Four simple fitted paths gain junction pixels. Raw conflicts independently rule out the D5 groups. Close D6. Retain the observer, .74 and all transforms. Retire every exposed control from construction and hidden challenges.
 
-## Resume here
+## Next action
 
-1. Verify live HEAD and [D6](experiments/canonical-skeleton/COLLISION_ATTRIBUTION.md), request response-audit-20261226-01. Inspect provenance, tests, verification, diagnosis and actual gallery before deciding. Distinguish execution failure from a scientific negative. No automatic retry.
-2. Close the D5 diagnosis. Explain which observations and transformations cause crossings. Keep .74 and every transform. Pursue further measurement only for a demonstrated defect that could change the next decision.
-3. Freeze one fresh candidate endpoint and one reversible physical change creating a proposed failing start. Test the forward repair with every rival, at-risk pass, support check, independent restart and byte-exact rollback. Neither state is presumed to qualify. Record endpoint feasibility and protected repair separately.
-4. Still require independently established single-edit, joint-only, finite-negative, locally flat and mixed controls before blind proposer tests. Supplied geometry never demonstrates autonomous construction. Stop at the first unresolved scale.
+1. No D7 protocol or request exists at this checkpoint. Verify subsequent commits. Freeze one jointly specified, disjoint candidate endpoint, one reversible change to one slot deriving a proposed failing start, and one forward repair. Justify the mechanism before measurement. No screening or substitutions.
+2. Audit both states even on rejection, 39,210 rows each. Check real physical change, support at both ends, all guards, fixed rivals, incident passes at risk and coverage of actual failing pairs. Verify restart, independent scores and byte-exact rollback. Report feasibility, protected progress and complete replacement separately.
+3. If blocked, preserve the earliest decisive obstruction and its finite scope. Reopen measurement only for a demonstrated defect that could change a decision. A verified complete repair permits a disjoint coupling test. Still require independently established opportunities and blinded recovery before autonomous construction.
+
+Persistent relationship validation and general curved affine certification remain open. [Formal status](ci/research_state.json) unchanged.
