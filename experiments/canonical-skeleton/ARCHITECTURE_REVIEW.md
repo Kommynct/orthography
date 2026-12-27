@@ -1,6 +1,10 @@
 # Architecture review
 
-Decisions through [E18](results/joint-response/response-audit-20261227-45/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E19](results/joint-response/response-audit-20261227-46/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Each crossing serves groups beyond the immediate choice, 27 December 2026
+
+[E19](results/joint-response/response-audit-20261227-46/REPORT.md) showed that protecting only the current simultaneous edits loses access to two of three verified C choices on the fixed original later records. Maintain a reverse index from exact endpoints to all groups using the measurement. Require both an established veto and an optimistic rank no better than a complete incumbent in **every** use before dropping a crossing. [Full protection](SHARED_PURCHASES.md) retained all passes and submissions in seven archives. Only some tables have enough slack to resolve another group. Verify this prospectively at the old allowance, then measure any extra purchases separately. At larger scales certify exclusions across unresolved domains before pruning them. Enumeration at four supplies the control.
 
 ## Broader structural access still leaves common failures, 27 December 2026
 
