@@ -13,6 +13,7 @@ from sampling_check import assess
 from response_audit import read,save
 from verify_joint_feasibility import rebuild
 from verify_transform_transfer import panel
+from placement_evidence import separate
 
 
 def equal(first,second):
@@ -49,7 +50,7 @@ def restart(folder):
     for stem,grid in (("full",None),("supplement",held)):
         source = folder/(stem+".npz")
         independent = d.verify([group],folder,expected_groups=1,within=True,phase_count=33,
-                                 filename=source.name,extra_grid=grid)
+                                 filename=source.name,extra_grid=grid,fixed_views=True)
         assert independent["transforms"]==summary["panels"][stem]["scores"]
         assert independent["requests"]==summary["work"]["point_requests"]==796
         assert independent["hits"]==summary["work"]["cache_hits"]
@@ -66,7 +67,8 @@ def restart(folder):
             assert ties.shape==(6,6535,2,2) and 1<=ties.min()<=ties.max()<=(192 if grid is not None else 1200)
             assert np.all(ties[...,1]>=ties[...,0])
             different = (np.abs(np.diff(a["directed"],axis=-1)).ravel()<=1e-12).sum()
-            measured[stem] = dict(**independent,rows=v.size,peak=v.max(),flags=int((v>.74).sum()),
+            layers = separate(a,b,archive)
+            measured[stem] = dict(**independent,placement=layers,rows=v.size,peak=v.max(),flags=int((v>.74).sum()),
                      directional_ties=(ties>1).sum(axis=(0,1,2)),direction_near_ties=different,
                      failed=np.flatnonzero(b["dense"]>.74),pair_maxima=b["dense"].max(1))
     save(folder/"restart.json",dict(guards=local,support=kept,missing=len(archive["misses"]),

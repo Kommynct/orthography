@@ -66,7 +66,8 @@ def build():
     from PIL import Image
     import collective_activation as joint
     from development_journal import Journal
-    from reopen_sites import optimize
+    from joint_routing import optimize
+    import physical_response  # binding LP smoke test, loaded before containment
     from blind_worker import contain
     q = joint.q
     Image.init()

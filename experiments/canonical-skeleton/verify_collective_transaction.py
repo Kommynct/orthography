@@ -153,17 +153,21 @@ def contrast_groups(expanded):
     return dict(reach=reach,growth=growth,mixed=mixed)
 
 
-def inspect_competition(reply,folder,scores,compare=False,reopen=False):
+def inspect_competition(reply,folder,scores,compare=False,reopen=False,routing=False):
     log = reply["journal"]
     items = log["items"]
     priority = reply["activation"]["coefficients"]
-    assert len(items)==24 and log["cost"]==35 and len(log["events"])==8
+    assert log["cost"]==35
+    if routing:
+        assert reopen and len(items)==20 and len(log["events"])==5
+    else:
+        assert len(items)==24 and len(log["events"])==8
     assert all(not any(name in path for name in ("opportunity_observations",
                "feasibility_observations","branch_observations","collective_audit",
                "placement_transfer")) for path in reply["imports"])
     for k,z in enumerate(items):
         record,r = z["export"],z["local"]
-        assert record["number"]==k and (k>=16 or record["identity"]==k%4)
+        assert record["number"]==k and ((k>=16 and not routing) or record["identity"]==k%4)
         assert record["physical"]["bad"]+record["physical"]["legacy"]==r["bad"]
         assert record["state"]["graph"]==r["axis"]
         assert z["phases"] in (1,2) and z["phases"]==len(r["margins"])
@@ -178,7 +182,7 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
                         losses.add((h,j,c))
         assert losses==set(map(tuple,r["missing"]))
 
-    def row(tags,known=(),measured=()):
+    def row(tags,known=(),measured=(),present=None):
         data = [items[k]["local"] for k in tags]
         defects = [len(x["bad"])+len(x["unresolved"])+
                    sum(bool(k in known or h==0) for h,j,c in x["missing"])
@@ -188,12 +192,12 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
                    for k,x in zip(tags,data,strict=True)]
         m = min(margins)
         # Zero is a lower bound on these nonnegative scores. It is never
-        # stored as a measurement. Only the initial dominated rows may omit edges.
+        # stored as a measurement. Check declared coverage in each protocol.
         parts = []
         for a,b in combinations(tags,2):
             e = tuple(sorted((a,b)))
-            if e not in scores.edges:
-                assert reopen and max(tags)<16 and e not in measured
+            if e not in (scores.edges if present is None else present):
+                assert reopen and (routing or max(tags)<16) and e not in measured
                 parts.append(np.zeros(7))
             else:
                 parts.append(scores.edge(a,b,e in measured))
@@ -203,7 +207,7 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
         radial = max(items[k]["export"]["physical"]["radial"] for k in tags)
         key = [max(defects),sum(defects),same,max(over),math.fsum(over),
                max((peak-.74)/.74,-m),peak,-m,radial,math.fsum(v)]
-        tie = sorted((priority[i],k//4 if k<16 else k//2-4) for i,k in enumerate(tags))
+        tie = sorted((priority[i],k//4 if routing or k<16 else k//2-4) for i,k in enumerate(tags))
         return dict(tags=tags,key=key,peak=peak,flags=int((v>.74).sum()),margin=m,
                     local=defects+[same],tie=tie,edges=[p.max() for p in parts])
 
@@ -267,6 +271,9 @@ def inspect_competition(reply,folder,scores,compare=False,reopen=False):
     def ordinal(k):
         return priority[items[k]["export"]["identity"]]
 
+    if routing:
+        from verify_routing import review
+        return review(reply,folder,scores,trace,current,required,row,step,rank,detail,report)
     anchor = current
     anchor_edges = links(anchor)
     base = row(anchor,anchor,anchor_edges)
@@ -475,7 +482,7 @@ def inspect_trace(arm,folder,request):
         assert np.all(estimate[baseline<=.74]<=.74+1e-8)
         trace = dict(rank=r["rank"],flat=r["flat"],nonadditive=np.max(abs(np.array(r["diagonal_mixed"]))))
     else:
-        trace,estimate = inspect_competition(reply,folder,scores,reopen=True)
+        trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True)
     return reply,dict(renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],
              replay=receipt["second"]["seconds"],initial=baseline,trace=trace,nominal_estimate=estimate)
 
@@ -574,6 +581,39 @@ def mapped(reply):
     return result
 
 
+def search_parity(root):
+    """Compare all probe states, developments and purchases after undoing labels."""
+    def history(name):
+        folder = root/name/"search"
+        reply = read(folder/"response.json")
+        journal = reply["journal"]
+        order = reply["input"]["order"]
+        def tag(k):
+            return 4*(k//4)+order[k%4]
+        def group(tags):
+            return tuple(tag(tags[order.index(i)]) for i in IDENTITY)
+        items = {tag(k):(z["export"]["state"],z["paths"],z["local"])
+                 for k,z in enumerate(journal["items"])}
+        keys = [(tag(k),h) for k,z in enumerate(journal["items"]) for h in range(z["phases"])]
+        with np.load(folder/"pixels.npz",allow_pickle=False) as f:
+            pixels = {k:f[k][sorted(range(len(keys)),key=keys.__getitem__)] for k in f.files}
+        steps = [(group(e["selected"]),e["key"],
+                  [group(v) for v in e.get("tested",[])],
+                  [(group(p["target"]),sorted(map(tag,p["edge"]))) for p in e.get("requests",[])],
+                  [list(map(tag,p["shifted"])) for p in e.get("batches",[])])
+                 for e in journal["events"]]
+        values = {}
+        for r in journal["table"]["records"]:
+            a,b = [(tag(k),c,h) for k,c,h in (r["left"],r["right"])]
+            for n,p in enumerate(((a,b),(b,a))):
+                values[p] = tuple(r[k][n] for k in ("maxima","transforms","ties"))
+        return items,pixels,steps,values
+    a,p,s,v = history("A")
+    b,q0,t0,w = history("P")
+    return dict(programs=a==b,steps=s==t0,directions=v==w,
+           pixels=set(p)==set(q0) and all(np.array_equal(p[k],q0[k]) for k in p))
+
+
 def summarize(root):
     requests,rows = initial(root)
     decisions = read(root/"transactions.json")
@@ -602,7 +642,8 @@ def summarize(root):
         measurements[arm] = dict(**metrics,search=log)
     assert history["H"][0]==history["A"][0]
     assert history["A"][0]!=history["B"][0]!=history["C"][0] and history["C"][0]!=history["A"][0]
-    equivariant = history["A"]==history["P"]
+    checks = search_parity(root)
+    equivariant = history["A"]==history["P"] and all(checks.values())
     for i,j in (("A","P"),("A","H"),("A","C"),("C","B"),("A","B")):
         fixed = [k for k in range(4) if history[i][-1][k]==history[j][-1][k]]
         for stem in ("full","supplement"):
@@ -629,7 +670,7 @@ def summarize(root):
         arrays[arm+"-raised"] = np.flatnonzero(rise>0)
     np.savez_compressed(root/"changes.npz",**arrays)
     save(root/"summary.json",measurements)
-    save(root/"verification.json",dict(verified=True,accepted=accepted,equivariant=equivariant,
+    save(root/"verification.json",dict(verified=True,accepted=accepted,equivariant=equivariant,search_parity=checks,
          replicated=equivariant and set(ARMS[:4])<=set(accepted),rows=39210*10,
          directional_maxima=784200,confirmed_winners=784200,changes=changes,
          status="structural diagnostic, subject to visual review"))

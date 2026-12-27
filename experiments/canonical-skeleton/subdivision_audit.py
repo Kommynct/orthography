@@ -224,7 +224,7 @@ def fields(p,grid):
     return point_fields(p[:,0],p[:,1],grid)
 
 
-def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nine.npz",within=False,extra_grid=None):
+def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nine.npz",within=False,extra_grid=None,fixed_views=False):
     check(len(groups)==expected_groups,"group coverage")
     grid = GRID if extra_grid is None else np.asarray(extra_grid,float)
     check(len(GRID)==1200 and grid.ndim==2 and grid.shape[1]==4 and np.isfinite(grid).all(),"grid")
@@ -246,6 +246,9 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
     if within:
         check(not matched,"unexpected extra comparison")
         expected = [key for key in expected if key[2]==key[3]]
+    if fixed_views:
+        check(audit_both,"two directions required for nominal transfer")
+        frozen = np.full_like(directed,np.nan)
     width = 1+6*phase_count**2
     check(np.array_equal(keys,expected) and w.shape==y.shape==r.shape==(len(expected),width) and
           r.dtype==bool and w.min()>=0 and w.max()<len(grid), "winner coverage")
@@ -289,6 +292,11 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
                 for direction,(src,dst) in enumerate(((back,fwd),(fwd,back))):
                     active = src==k
                     selected[:,sl,direction][active] = matrix[dst[active],choices[:,sl,direction][active]]
+                    if fixed_views:
+                        # Read the two channel-specific nominal winners at
+                        # each placement from the existing dense products.
+                        idx = np.broadcast_to(choices[:,sl.start,direction,None],shape)
+                        frozen[:,sl,direction][active] = matrix[dst[active],idx[active]]
         dense[:,sl] = np.maximum(peak[fwd,back],peak[back,fwd])
         if audit_both:
             maxima[:,sl,0],maxima[:,sl,1] = peak[fwd,back],peak[back,fwd]
@@ -298,6 +306,9 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
         costs["selected_error"] = j.jr.parity(directed.ravel(),selected.ravel())
         check(max(costs["direction_error"],costs["selected_error"])<=1e-12,"directional drift")
         extra = dict(maxima=maxima,selected=selected)
+        if fixed_views:
+            check(np.isfinite(frozen).all() and np.all(frozen<=maxima),"frozen alignment")
+            extra["at_nominal_transforms"] = frozen
     np.savez_compressed(out/"verified.npz",keys=keys,dense=dense,winner=recorded,**extra)
     costs.update(dense_error=j.jr.parity(y.ravel(),dense.ravel()),
                  winner_error=j.jr.parity(y.ravel(),recorded.ravel()),

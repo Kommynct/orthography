@@ -67,28 +67,16 @@ def show(folder,archive,pixels):
         "Triplets are 14, 18 and 24 px. See the [final submission](../GALLERY.md).","",
         "| Row | Offset | Slot / tag, left to right |","|---|---:|---|",*labels,""]
     if journal["events"]:
-        # The first three waves are nested. The second panel varies the two
-        # selected sites around the winning quartet from that initial table.
-        outcomes = list(product(*(range(k,16,4) for k in range(4))))
-        anchor = tuple(journal["events"][2]["selected"])
-        domains = [[k] for k in anchor]
-        for h in range(16,20):
-            domains[probes[h]["export"]["identity"]].append(h)
-        outcomes.extend(v for v in product(*domains) if v!=anchor)
-        pivot = tuple(journal["events"][5]["selected"])
-        more = [[k] for k in pivot]
-        for h in range(20,24):
-            more[probes[h]["export"]["identity"]].append(h)
-        outcomes.extend(v for v in product(*more) if v!=pivot)
-        check(len(set(outcomes))==len(outcomes)==279,"choice coverage")
+        outcomes = list(product(*(range(i,20,4) for i in range(4))))
+        check(len(set(outcomes))==len(outcomes)==625,"choice coverage")
         selected = [tuple(event["selected"]) for event in journal["events"]]
         shifted = {tuple(v) for e in journal["events"] for v in e.get("tested",[])}
         unit = 38
         width = 4*unit+37
-        image = Image.new("L",(width*10,40*28),255)
+        image = Image.new("L",(width*10,40*63),255)
         draw = ImageDraw.Draw(image)
         thumbnails = {}
-        for key in range(24):
+        for key in range(20):
             ink = pixels["ink"][keys.index((key,0))]
             tile = Image.fromarray(np.uint8(np.rint(255*(1.-ink))))
             thumbnails[key] = tile.resize((unit,unit),Image.Resampling.LANCZOS)
@@ -100,16 +88,14 @@ def show(folder,archive,pixels):
             for i,key in enumerate(tags):
                 image.paste(thumbnails[key],(x+33+unit*i,y))
         image.save(folder/"choices.png")
-        text.extend(["","Choices 0–255 use four base-four digits in slot order. "
-                     "Digit zero retains activation. Digits 1–3 apply the corresponding first "
-                     "three directions. Choices 256–263 vary the two active identities around "
-                     f"choice {outcomes.index(anchor)} in slot order with tags {domains}. "
-                     "Choices 264–278 apply displacement throughout the group starting from "
-                     f"choice {outcomes.index(pivot)} with tags {more}. Both unchanged groups "
-                     "appear in the earlier panels. A plus marks "
-                     "a complete two-position choice and a star indicates the submission. "
-                     "These are reduced nominal views. See the complete probe plates below.","",
-                     "![All 279 choices](choices.png)","","## Joint decisions",""])
+        text.extend(["","Choices 0–624 follow four base-five digits in slot order. "
+                     "Digit zero retains activation. Digits 1–3 use earlier changes. "
+                     "Digit 4 reallocates an existing path on the two-position pivot "
+                     f"(choice {outcomes.index(selected[3])}). "
+                     "A plus marks a complete two-position choice. A star marks the submission. "
+                     "Unmarked groups include incomplete comparisons, never implied passes. "
+                     "The larger plates give every nominal and displaced component.","",
+                     "![All 625 choices](choices.png)","","## Joint decisions",""])
         for h,row in enumerate(journal["events"],1):
             tags = tuple(row["selected"])
             detail = "two-position decision" if "tested" in row else "active sites " + str(row.get("sites"))

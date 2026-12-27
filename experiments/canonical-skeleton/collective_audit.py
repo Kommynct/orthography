@@ -7,6 +7,7 @@ from time import perf_counter
 import numpy as np
 
 from adaptive_support import guards
+from placement_evidence import first_losses
 from sampling_check import assess
 from feasibility_observations import extend,j,d,q,t
 from response_audit import PAIRS,check,read,save
@@ -30,7 +31,9 @@ def measure(folder):
         "Slots 0–3. Sizes 14, 18 and 24 px in each triplet. Measurements include rejected sets. "
         "Every pair is shown at its worst visible row on each grid. Blue transformed onto orange.",""]
     try:
-        save(folder/(name+"-guards.json"),guards(group))
+        record = guards(group)
+        save(folder/(name+"-guards.json"),record)
+        intro.extend(first_losses(group,record,folder))
         sample = assess(group)
         np.savez_compressed(folder/"density.npz",scores=np.stack([z.pop("scores") for z in sample]))
         tested = perf_counter()
