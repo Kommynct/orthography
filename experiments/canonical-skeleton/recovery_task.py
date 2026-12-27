@@ -69,7 +69,7 @@ def read_block(out):
     assert request["id"]==spec["id"]==out.name and spec["revision"]==3
     assert spec["operations"]==["open","divide"] and spec["arms"]==["00","10","01","11"]
     assert request["mode"]==spec["mode"]=="blind-block" and request["protected"]=="never_read"
-    assert spec["experiment"]=="R5" and spec["cross"]==[2,2] and spec["radius_step"]==2.**-28
+    assert spec["experiment"]=="R6" and spec["cross"]==[2,2] and spec["radius_step"]==2.**-28
     return spec
 
 
@@ -84,7 +84,11 @@ def hidden_batch(spec,entropy):
                 part[60:92] = entropy[100:132]
             if b:
                 part[22:26] = entropy[132:136]
-            result[a,b] = design(spec,bytes(part))
+            trial = design(spec,bytes(part))
+            if spec.get("experiment")=="R6":
+                from physical_cross import displace
+                trial = displace(trial,a,b)
+            result[a,b] = trial
     base = result[0,0]
     for (a,b),plan in result.items():
         check(plan["order"]==base["order"] and plan["slots"][2:]==base["slots"][2:] and
@@ -97,7 +101,10 @@ def hidden_batch(spec,entropy):
 
 def block_plan(out):
     plan = read(out/"draw.json")
-    check(plan==design(read_block(out),bytes.fromhex(plan["entropy"])),"draw changed")
+    spec = read_block(out)
+    seed = bytes.fromhex(read(out/"batch/entropy.json")["bytes"])
+    selected = tuple(read(out/"batch/measurement.json")["selected"])
+    check(plan==hidden_batch(spec,seed)[selected],"draw changed")
     return plan
 
 

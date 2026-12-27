@@ -18,12 +18,27 @@ from recovery_task import ROOT, hidden_batch, read_block
 from response_audit import PAIRS, check, read, save
 
 
-def choose(table):
+def eligible_sites(g):
+    """Local and support checks only. Whole-batch copies can be nuisance comparisons."""
+    result = []
+    for i,(ax,v,e) in enumerate(zip(g["axes"],g["nine"]["local"],g["export"],strict=True)):
+        holes = int(ax["incidence"]["cycles"])
+        result.append(bool(v["passed"] and not ax["uncertified"] and
+                           tuple(e["topology"])==tuple(e["fine_topology"])==(1,holes) and
+                           not g["topology"][i]["mismatches"] and np.all(g["kept"][i])))
+    return result
+
+
+def choose(table,available=None):
     check(table.dtype==np.float64 and table.shape==(6,6535) and np.isfinite(table).all(),"pair grid")
     pairs = [p for p in PAIRS if p[0]<2<=p[1]]
     scores = table[[PAIRS.index(p) for p in pairs]]
-    idx = int(scores.max(axis=1).argmin())
-    return dict(selected=[pairs[idx][0],pairs[idx][1]-2],options=[
+    if available is None:
+        available = [True]*4
+    check(len(available)==4 and all(type(z)==bool for z in available),"support coverage")
+    use = [available[i] and available[j] for i,j in pairs]
+    idx = min(range(4),key=lambda h:(not use[h],scores[h].max()))
+    return dict(eligible_sites=available,selected=[pairs[idx][0],pairs[idx][1]-2],options=[
         dict(pair=list(pair),peak=float(x.max()),flags=int((x>.74).sum()),worst=int(x.argmax()),
              nine=float(x[t.CUTS["nine"][:6535]].max()),
              seventeen=float(x[t.CUTS["seventeen"][:6535]].max()))
@@ -58,10 +73,11 @@ def screen(out,cache):
         "Blue maps to orange. [Index](index.json) · [Selection](measurement.json) · "
         "[Replay](verification.json) · [Guards](batch-guards.json)",""]
     try:
-        save(root/"batch-guards.json",obs.guards(group,switches))
+        guards = obs.guards(group,switches)
+        save(root/"batch-guards.json",guards)
         j.measure([group],t.PHASES,root/"full.npz",within=True,directions=True,separate_start=True)
         with np.load(root/"full.npz",allow_pickle=False) as f:
-            decision = choose(f["values"])
+            decision = choose(f["values"],eligible_sites(guards))
         panels = {}
         for i,k in PAIRS:
             name = f"pair-{i}-{k}"

@@ -17,9 +17,12 @@ def variants(out):
     seed = bytes.fromhex(read(out/"batch/entropy.json")["bytes"])
     assert len(seed)==136
     plans = []
-    for handles in (seed[60:92],seed[100:132]):
-        for divide in (seed[22:26],seed[132:136]):
+    for i,handles in enumerate((seed[60:92],seed[100:132])):
+        for j,divide in enumerate((seed[22:26],seed[132:136])):
             plan = design(spec,seed[:22]+divide+seed[26:60]+handles+seed[92:100])
+            if spec.get("experiment")=="R6":
+                from physical_cross import displace
+                plan = displace(plan,i,j)
             plans.append(plan)
     for i,p in enumerate(plans):
         assert p["slots"][0]==plans[i//2*2]["slots"][0]
@@ -30,7 +33,7 @@ def variants(out):
     return plans
 
 
-def selection(table,choice):
+def selection(table,choice,guard=None):
     pairs = [(0,2),(0,3),(1,2),(1,3)]
     assert [z["pair"] for z in choice["options"]]==list(map(list,pairs))
     maxima = []
@@ -41,7 +44,20 @@ def selection(table,choice):
         for label,n in (("nine",9),("seventeen",17)):
             assert item[label]==max(x[0],x[1:].reshape(6,33,33)[:,:n,:n].max())
         maxima.append(float(x.max()))
-    index = maxima.index(min(maxima))
+    qualified = [True]*4
+    if guard is not None:
+        qualified = []
+        for i in range(4):
+            info = guard["axes"][i]
+            exp = guard["export"][i]
+            target = [1,info["key"][1]]
+            qualified.append(not info["uncertified"] and guard["nine"]["local"][i]["passed"]
+                       and guard["topology"][i]["mismatches"]==0 and
+                       exp["fine_topology"]==exp["topology"]==target and
+                       not any(t[0]==i for t in guard["misses"]))
+    assert choice["eligible_sites"]==qualified
+    keep = [h for h,(i,k) in enumerate(pairs) if qualified[i] and qualified[k]]
+    index = min(keep or range(len(pairs)),key=maxima.__getitem__)
     assert choice["selected"]==list(divmod(index,2))
     return index
 
@@ -80,7 +96,7 @@ def confirm(out,plan):
         ties = x["tie_counts"]
         assert ties.shape==(6,6535,2,2) and 1<=ties.min()<=ties.max()<=1200
         assert np.all(ties[...,0]<=ties[...,1])
-        chosen = selection(x["values"],measurement)
+        chosen = selection(x["values"],measurement,guards)
         assert plan==plans[chosen]
         i,k = divmod(chosen,2)
         row = PAIRS.index((i,k+2))
@@ -111,11 +127,17 @@ def confirm(out,plan):
     with (np.load(base/"11-audit-pixels.npz",allow_pickle=False) as a,
           np.load(folder/"batch-audit-pixels.npz",allow_pickle=False) as b):
         assert set(a)==set(b)
+        response = {}
         for key in a:
-            assert a[key][:2].tobytes()==b[key][[i,k+2]].tobytes()
+            pixels = b[key]
+            assert a[key][:2].tobytes()==pixels[[i,k+2]].tobytes()
+            delta = np.count_nonzero(pixels[::2]!=pixels[1::2],axis=(-2,-1))
+            assert delta.shape==((2,33) if key=="ink" else (2,33,2))
+            response[key] = dict(positions=np.count_nonzero(delta,axis=1),
+                                 changed_pixels=delta.sum(axis=1))
     save(folder/"verification.json",dict(verified=True,rows=39210,selected=chosen,
          directional_maxima=78420,confirmed_winners=78420,independent=proof,
-         endpoint_discrepancy=error,retained=kept,whole_batch_eligible=valid,
+         endpoint_discrepancy=error,response=response,retained=kept,whole_batch_eligible=valid,
          changes=flips,directional_ties=tie_counts,direction_gap_ties=close,
          render_seconds=render,seconds=perf_counter()-begin,
          peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
