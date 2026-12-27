@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [R1](results/joint-response/response-audit-20261227-16/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R1a](results/joint-response/response-audit-20261227-17/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Separate access, ranking and physical verification, 27 December 2026
+
+[R1a](results/joint-response/response-audit-20261227-17/REPORT.md) verifies a solution in the state space. The fixed-turn search chart excludes its exact straight spans. The observed rank deficit at the symmetric start does not exclude a different feasible solution in that chart. Both policies selected the same physical change. The old worst comparison cleared, while a different placement and direction still failed. All 32 surviving failures escaped the first 17 placements. A forecast with no misses here still generated 760 false alarms.
+
+Keep the current method as a bounded comparator. Test coordinated physical displacements with variable turn and length, retaining exact shared knots and regularity. Record construction-only evidence about proposals before final choice. Compute initial evidence apart from the answer because batching changed tie decisions. Retain the joint transaction and all vetoes. A worker prescribed to open one covering interval cannot yet choose a general intervention or move a clear member. Avoid turning this diagnostic restriction into a construction rule.
 
 ## Preserve a single knot at closure, 27 December 2026
 

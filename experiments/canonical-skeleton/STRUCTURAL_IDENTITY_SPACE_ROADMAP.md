@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v23 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v24 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 3 remains open.** [R1](results/joint-response/response-audit-20261227-16/REPORT.md) stopped in coordinate and input tests before any challenge. Preserve exact cyclic closure.
+Work on the first unmet exit condition. **Stage 3 remains open.** [R1a](results/joint-response/response-audit-20261227-17/REPORT.md) verified the opportunity and protected improvement. Both proposals rolled back with 32 failures.
 
 ## 1. Success and claim boundaries
 
@@ -69,7 +69,7 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
 
-[R1a](BLIND_RECOVERY.md) implements the [prospective correction](opportunity_spec.json) with no change to the scientific question. Independently verify the reference before testing both policies.
+**Recovery still open.** [R1a](results/joint-response/response-audit-20261227-17/REPORT.md) verifies a withheld repair but both isolated methods chose the same incomplete change. Preserve the [frozen test](BLIND_RECOVERY.md). Separate source-only measurement from hidden batches. Compare broader coordinated edits at equal work, distinguish proposal access from ranking and keep all members available for joint decisions. Require disjoint replication and the remaining Stage 3 challenges before empty construction.
 
 **Coupling established for two declared edits.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) confirms all four corners eligible and supported, both interventions, only 11 feasible, direct repair qualified, neither order viable and specific shared rows broken by each single edit and restored jointly. Each second step would work. Future tests still require actual pass conflicts, both orders and [all five transactions](JOINT_FEASIBILITY.md). Allow set-relative changes to currently clear members.
 
