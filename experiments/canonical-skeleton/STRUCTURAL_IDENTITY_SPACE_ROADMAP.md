@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v34 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v35 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. All submissions from empty still fail. In [E5a](results/joint-response/response-audit-20261227-28/REPORT.md), moving members outside the initial pair never improved the best supported two-position peak. Change where the constructor can attach and distribute material and check support before commitment. Preserve the full matched replication and independent audit before scaling.
+Work on the first unmet exit condition. **Stage 4 is open.** [R6](results/joint-response/response-audit-20261227-22/REPORT.md) closed bounded recovery. All submissions from empty still fail. [E6](results/joint-response/response-audit-20261227-29/REPORT.md) separated physical support from joint failure. B and C retained all endpoint relationships but the newly joined paths overlapped their simpler rivals. All five new double returns lost cavity clearance at filtering. Test a shared boundary with a common allocation of physical space. Preserve the matched starts and full audit before scaling.
 
 ## 1. Success and claim boundaries
 
@@ -66,6 +66,8 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 | 10. Release | Independent review of exact artifacts, reproducibility, evidence and explicit user authorization | No release |
 
 ### From demonstrated access to discovery
+
+**Share physical space.** [E6](results/joint-response/response-audit-20261227-29/REPORT.md) cleared all 150 development comparisons on one start after a single path change. Full placement exposed overlap in minimized views. The two other starts lost their best nominal choices on displacement. Each pair could then clear separately in the wider search, with no supported pass together among completed choices. Test whether a path across an existing opening can provide two durable clearances while avoiding that conflict. Compare with the intervention withheld, bound unfinished purchases and keep earlier choices eligible.
 
 **Test new geometric access.** All sixteen movement subsets received identical development coverage in [E5a](results/joint-response/response-audit-20261227-28/REPORT.md). The full step missed failures on every start. Extra members helped a nominal minimum on A but lost the benefit on displacement. B passed the first nine positions on both grids, then failed a different placement from its local bend loss. All starts acquired junction pixels in a minimized bend. Compare joint edits with and without new attachment access under the same limits. Preserve the full audit.
 

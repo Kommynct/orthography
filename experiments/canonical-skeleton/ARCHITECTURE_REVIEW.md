@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E5a](results/joint-response/response-audit-20261227-28/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E6](results/joint-response/response-audit-20261227-29/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Avoid using a rival as part of the new path, 27 December 2026
+
+[E6](results/joint-response/response-audit-20261227-29/REPORT.md) produced a two-position pass on A by changing a single member. All ordinary failures then required minimization and displacement, and 25 of 27 required a different alignment from the two nominal winners. No collision needed the one lost incidence. B and C kept every required path at all placements. Their new member still shared enough of a fork and a projecting loop to fail against both. Widening access mattered on those starts only in combination with earlier options. No better fully measured choice was bypassed. Bounds leave one, three and seven potential better decisions open.
+
+Preserve joint alternatives and the all-member comparison. The first loss in each of five new double returns was filtered cavity clearance. A bridge requires two separate boundaries and takes room from both. Test sharing part of a boundary and distributing the remaining length with optical reserve. Challenge this explanation with geometry from the same fresh starts and an unchanged ranking on identical crossings. Report partial coverage separately. Add explicit source coverage for every recorded worker import.
 
 ## Test new attachment sites before refining a displacement, 27 December 2026
 
