@@ -237,7 +237,11 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         from verify_completion_order import reconstruct_purchases
         progress,finalists = reconstruct_purchases(last,remaining,shifted,seen,done,priority,
                                                  inspect,rank,cost,scores,journal["table"]["records"])
-        chosen = step(last,pivot,finalists[0])
+        winner = finalists[0]
+        if "stability" in last:
+            from verify_stability import decision
+            winner,evidence = decision(folder,journal,finalists)
+        chosen = step(last,pivot,winner)
     else:
         chosen,finalists = reconstruct(last,remaining,1295,pivot)
     assert all(blocked.isdisjoint(pair) for pair in seen)
@@ -261,14 +265,19 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     nominal = {k for k in groups if edges(k)<=seen}
     moved = {k for k in nominal if set(k)<=shifted}
     assert measured=={r["tags"] for r in finalists} and measured<=moved
-    assert min(measured,key=lambda k:rank(bound[k]))==chosen
-    assert not any(rank(bound[k])<rank(bound[chosen]) for k in measured)
+    # Keep the old optimum and its optimistic bounds intact. Only the final
+    # submission may change, after the entire purchase history is verified.
+    incumbent = finalists[0]["tags"]
+    assert min(measured,key=lambda k:rank(bound[k]))==incumbent
+    assert not any(rank(bound[k])<rank(bound[incumbent]) for k in measured)
+    if "stability" not in last:
+        assert chosen==incumbent
     def viable(r):
         return r["peak"]<=.74 and not any(r["local"])
     def pending(keys):
         missing = [bound[k] for k in keys if k not in measured]
         return dict(incomplete=len(missing),could_clear=sum(map(viable,missing)),
-                    could_outrank=sum(rank(v)<rank(bound[chosen]) for v in missing),
+                    could_outrank=sum(rank(v)<rank(bound[incumbent]) for v in missing),
                     best_bound=detail(min(missing,key=rank)) if missing else None)
     def describe(keys):
         full = [bound[k] for k in keys if k in measured]
@@ -416,6 +425,10 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         return dict(requests=purchases,stopped=unknown,units=expense(),complete=report(full))
     previous = replay()
     extra = dict(progress=progress,earlier_order=replay(True)) if economic else {}
+    if "stability" in last:
+        from response_audit import save
+        save(folder/"stability.json",evidence)
+        extra["stability"] = last["stability"]
     if reserve:
         baseline,edits = partition(matched,changed)
         absent,present = partition(groups,changed)

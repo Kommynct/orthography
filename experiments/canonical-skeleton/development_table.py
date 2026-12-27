@@ -18,6 +18,8 @@ class Table:
         self.records = []
         self.transforms = 0
         self.near = None
+        self.track = False
+        self.nominal = {}
 
     def register(self,tag,views):
         for c,name in enumerate(a.CHANNELS):
@@ -75,6 +77,14 @@ class Table:
                             if len(winners)==6:
                                 break
                     self.near[key] = winners
+                if self.track:
+                    # The nominal crossing is always purchased first. Read
+                    # its index from this product, without another dot product.
+                    (i,c,h),(j,_,g) = key
+                    if h==g==0:
+                        self.nominal[i,j,c] = int(z.argmax())
+                    idx = self.nominal[i,j,c]
+                    record.setdefault("at_nominal",[]).append(float(z[idx]))
                 record["maxima"].append(best)
                 record["transforms"].append(int(z.argmax()))
                 record["ties"].append([int((z==best).sum()),int((best-z<=1e-12).sum())])

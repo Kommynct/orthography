@@ -108,7 +108,7 @@ def relation(source,view,signs):
     return dict(linked=all(v>0 for v in ends+depths),**w,end_dots=ends,depths=depths)
 
 
-def observe(z,structure,ax,phases,*,spans=None):
+def observe(z,structure,ax,phases,*,spans=None,images=None):
     info = ax["incidence"]
     expect = (int(info["terminals"]),ax["sites"])
     kept = np.empty((len(phases),3,2),bool)
@@ -116,6 +116,8 @@ def observe(z,structure,ax,phases,*,spans=None):
     for p,(delta,desc) in enumerate(zip(phases,z["phases"],strict=True)):
         ink = desc["ink"]
         for k,(size,stages) in enumerate(zip(q.sr.SIZES,b.optical(desc),strict=True)):
+            if images is not None:
+                images.append((ink,stages[0],stages[1]))
             if spans is not None:
                 pixels = np.argwhere(stages[0]>q.c.CFG["threshold"])
                 spans.append(int(np.max(np.ptp(pixels,axis=0)+1)))

@@ -10,9 +10,11 @@ PHASES = ((0.,0.),(24/112/3,-24/112/4),(-24/112/3,24/112/4))
 
 
 class Journal:
-    def __init__(self):
+    def __init__(self,*,stability=False):
+        self.stability = stability
         self.items = []
         self.table = Table()
+        self.table.track = stability
         self.frames = []
         self.trace = []
         self.budget = 0
@@ -69,7 +71,8 @@ class Journal:
             desc = z["phases"][h]
             delta = PHASES[h]
             spans = []
-            rows,kept = support.observe({"phases":[desc]},tree,ax,[delta],spans=spans)
+            images = [] if self.stability else None
+            rows,kept = support.observe({"phases":[desc]},tree,ax,[delta],spans=spans,images=images)
             result["missing"].extend([[h,int(j),int(c)] for j,c in np.argwhere(~kept[0])])
             margin = 1.
             for j,row in enumerate(rows):
@@ -83,6 +86,10 @@ class Journal:
                 if row["losses"]:
                     result["losses"].append([h,j,row["losses"]])
                 frame = a.vc.inverse_frame(desc["ink"],q.sr.SIZES[j])
+                if self.stability:
+                    from development_stability import capture
+                    result.setdefault("stability",[]).append(
+                        capture(row,h,images[j],desc["stages"][j],frame,ax["sites"],spans[j]))
                 for mask,obs in zip(desc["stages"][j],row["extraction"],strict=True):
                     xy = frame(np.argwhere(mask))-delta
                     for p,want in ax["probes"].values():

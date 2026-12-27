@@ -68,7 +68,7 @@ def build():
     from development_journal import Journal
     from joint_routing import optimize
     from shoulder_relaxation import plan
-    from completion_order import purchase
+    from development_stability import select
     from terminal_reserve import reallocate
     import physical_response  # binding LP smoke test, loaded before containment
     from blind_worker import contain
@@ -88,7 +88,7 @@ def build():
     denied,_ = contain()
     request = json.loads(sys.stdin.buffer.read())
     method = request["method"]
-    log = Journal()
+    log = Journal(stability=method!="linear")
     blank = q.joint_empty()
     if method=="smoke":
         # Two measurements of the same straight test stroke, no candidate.
@@ -123,7 +123,7 @@ def build():
         states,meta = joint.activation(blank,delta,request["order"])
         start = log.project(states,"collective")
         if method=="poll":
-            chosen,detail = optimize(meta["coefficients"],start,log,planner=plan,completion=purchase,
+            chosen,detail = optimize(meta["coefficients"],start,log,planner=plan,completion=select,
                                      reallocate=reallocate)
         else:
             chosen,detail = joint.historical(delta,start,log)
