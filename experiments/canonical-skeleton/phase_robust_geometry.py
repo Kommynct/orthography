@@ -42,20 +42,33 @@ def materialize(s,i,j,op):
             z["record"].update(decision="phase_extraction_reject",phase_error=str(exc))
     return z
 
-def directional_scores(points, *, ties=None):
+def directional_scores(points, *, ties=None, public=None):
     """Retain float64 through filtering, reduction, winner selection and phase storage."""
-    unique=[];index={};lookup=[]
-    for p in points:
+    # When measuring hidden endpoints, construct the public block first.
+    # Neither its order nor its reduction shape can depend on the other points.
+    unique=[];index={};lookup=np.empty(len(points),dtype=int)
+    if public is None:
+        public = np.ones(len(points),bool)
+    public = np.asarray(public)
+    if public.shape!=(len(points),) or public.dtype!=bool or not public.any():
+        raise ValueError("invalid public partition")
+    order = np.concatenate((np.flatnonzero(public),np.flatnonzero(~public)))
+    for h in order:
+        p = points[h]
         key=np.ascontiguousarray(p,dtype=np.float64).tobytes()
         if key not in index:
             index[key]=len(unique);unique.append(p)
-        lookup.append(index[key])
-    refs=np.stack([a.old.point_vectors(p,[a.ID],dtype=np.float64)[0] for p in unique])
+        lookup[h]=index[key]
+    first = int(lookup[public].max())+1
+    refs = [np.stack([a.old.point_vectors(p,[a.ID],dtype=np.float64)[0] for p in block])
+            for block in (unique[:first],unique[first:]) if block]
     n=len(unique)
     scores=np.empty((n,n),np.float64);winner=np.empty((n,n),np.int32)
     for j,p in enumerate(unique):
         z=a.old.point_vectors(p,a.old.FINE,dtype=np.float64)
-        sim=refs@z.T
+        sim=refs[0]@z.T
+        if len(refs)>1:
+            sim=np.vstack((sim,refs[1]@z.T))
         scores[:,j]=sim.max(1)
         winner[:,j]=sim.argmax(1)
         if ties is not None:

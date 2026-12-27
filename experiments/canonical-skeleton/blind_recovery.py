@@ -8,7 +8,8 @@ import sys
 
 import numpy as np
 
-import blind_worker
+import recovery_screen as screen
+from recovery_screen import assemble
 from feasibility_observations import a, q, t
 import fork_repair as edge
 import mixed_access as mixed
@@ -62,7 +63,8 @@ def reference(out):
             "[Draw after unsealing](draw.json)\n")
     def observe(group):
         return obs.guards(group,p.switches(plan,group[0]["record"]["operation"]))
-    edge.measure(folder,produce=partial(problem,plan),inspect=observe,intro=intro)
+    edge.measure(folder,produce=partial(problem,plan),inspect=observe,intro=intro,
+                 reuse_fixed=True,separate_start=True)
 
 
 def decide_reference(out):
@@ -80,31 +82,24 @@ def isolate(out):
     save(out/"commitment.json",stamp)
     print("Verified reference commitment",sha256((out/"commitment.json").read_bytes()).hexdigest(),flush=True)
     data = read_start(out/"reference",plan["order"])
-    source = (ROOT/"recovery_method.py").read_text()
+    source = screen.method(ROOT)
     save(out/"inputs.json",data)
     for policy in NAMES[1:]:
-        answer,info = blind_worker.invoke(source,dict(data,policy=policy))
+        answer,info = screen.observe(source,dict(data,policy=policy),out/policy)
         save(out/(policy+"-answer.json"),dict(answer=answer,worker=info))
     for policy in NAMES[1:]:
-        answer,replay = blind_worker.invoke(source,dict(data,policy=policy))
+        answer,replay = screen.observe(source,dict(data,policy=policy),out/policy,replay=True)
         first = read(out/(policy+"-answer.json"))
-        for k in ("filter_checks","payload_sha256","method_sha256","payload_bytes"):
-            check(first["worker"][k]==replay[k],"isolation replay")
+        for label in ("generate","rank"):
+            if label=="rank" and answer["attempt"] is None:
+                continue
+            for k in ("filter_checks","payload_sha256","method_sha256","payload_bytes"):
+                check(first["worker"][label][k]==replay[label][k],"isolation replay")
         check(t.f.wire(answer)==t.f.wire(first["answer"]),"unstable answer")
         save(out/(policy+"-replay.json"),replay)
     check(seal(out)==stamp,"reference drift")
     print("Responses sealed",*(sha256((out/(n+"-answer.json")).read_bytes()).hexdigest()
                                for n in NAMES[1:]),flush=True)
-
-
-def assemble(proposal,original):
-    check(proposal["added"]==proposal["cut"]=="","signed remainder")
-    nodes = np.asarray(proposal["nodes"],float)
-    curves = np.asarray(proposal["controls"],float)
-    edges = tuple(map(tuple,proposal["edges"]))
-    graph = a.Graph(nodes,edges,np.stack([a.as_handle(p) for p in curves]))
-    check(np.array_equal([p for p,r in a.curves(graph)],curves),"changed handles")
-    return q.f.State(graph,precision=original.precision)
 
 
 def proposals(out):
@@ -153,17 +148,20 @@ def measure(out):
     with (out/"GALLERY.md").open("a") as f:
         f.write("\n[Both proposals, all offsets, overlays and rejections](trials/GALLERY.md) · "
                 "[Predicted and observed](prediction.json) · [Verified decision](verification.json)\n")
+        for policy in NAMES[1:]:
+            if (out/policy/"GALLERY.md").exists():
+                f.write(f"\n[{policy} construction screens]({policy}/GALLERY.md)\n")
     predict(out,groups)
     def inspect(group):
         return obs.guards(group,declarations[group[0]["record"]["operation"]])
     intro = ["# Solver trials","",
-             "[Input](../inputs.json) · [Worst pair](../worst-answer.json) · [All rivals](../all-answer.json) · "
+             "[Input](../inputs.json) · [Fixed turns](../fixed-answer.json) · [Coordinated](../coupled-answer.json) · "
              "[Rows](index.json) · [Witnesses](measurement.json) · [Transactions](control.json)","",
-             "Base, worst and all in that order. Same columns as the reference, after undoing the "
+             "Base, fixed turns and coordinated changes in that order. Same columns as the reference, after undoing the "
              "hidden permutation. Include failures. Axis excludes signed layers. Raw and minimized "
              "triplets use 14, 18 and 24 px. Offset panels use placements 0–32. Blue maps to orange. "
              "Turnover overlays fix one row across all arms.",""]
-    edge.measure(folder,produce=lambda:groups,inspect=inspect,intro=intro,names=NAMES,reuse_fixed=True)
+    edge.measure(folder,produce=lambda:groups,inspect=inspect,intro=intro,names=NAMES,reuse_fixed=True,separate_start=True)
 
 
 def decide(out):

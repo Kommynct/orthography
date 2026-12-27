@@ -111,7 +111,7 @@ def reuse_offsets(group,source):
     return 3*(33-5)
 
 
-def measure(out,*,produce=cases,inspect=guards,intro=INTRO,names=NAMES,reuse_fixed=False):
+def measure(out,*,produce=cases,inspect=guards,intro=INTRO,names=NAMES,reuse_fixed=False,separate_start=False):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(set(t.PHASES))==len(t.PHASES)==33 and
           t.PHASES[:9]==j.AUDIT and len(d.GRID)==1200 and q.c.CFG["analysis_px"]==112
@@ -140,7 +140,7 @@ def measure(out,*,produce=cases,inspect=guards,intro=INTRO,names=NAMES,reuse_fix
             save(out/(name+"-guards.json"),inspect(group))
         audited = perf_counter()
         full = list(groups.values())
-        j.measure(full,t.PHASES,out/"full.npz",within=True,directions=True)
+        j.measure(full,t.PHASES,out/"full.npz",within=True,directions=True,separate_start=separate_start)
         scored = perf_counter()
         save(out/"measurement.json",dict(work=d.work(full),witnesses=panels(groups,out),reused_placements=reused,
              render_extract_seconds=rendered-begin,guard_seconds=audited-rendered,
@@ -219,9 +219,11 @@ def decide(out,*,forward=bifurcate,inverse=reverse,goal=endpoint):
     save(out/"control.json",dict(arms=arms,move=move,witness=witness))
     decision = dict(start_feasible=arms["start"]["feasible"],end_feasible=arms["end"]["feasible"],
                     progress=move["progress"],replace=move["replace"])
+    reuse = read(out/"measurement.json").get("reused_placements",0)
     save(out/"summary.json",dict(status="DIAGNOSTIC_ONLY",request=os.environ["GITHUB_SHA"],
          source=read(Path(__file__).with_name("response-audit-request.json"))["source_commit"],
-         rows=x.size,observation_renders=528,raw_masks=1584,minimized_masks=1584,
+         rows=x.size,reused_placements=reuse,observation_renders=528-reuse,
+         raw_masks=3*(528-reuse),minimized_masks=3*(528-reuse),
          decision=decision,primary=read(out/"primary-cost.json"),restart=proof,
          decision_seconds=perf_counter()-begin,
          decision_peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))

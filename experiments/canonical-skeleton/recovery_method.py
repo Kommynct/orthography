@@ -117,6 +117,10 @@ def public_state(p,nodes):
 
 
 def propose(data):
+    return search(data,chart,(1.,.5,.25,.125))
+
+
+def search(data,coordinates,scales,*,screen=False):
     members,pairs = data["members"],data["pairs"]
     bad = [set(z["pair"]) for z in pairs if z["failures"]]
     choices = [(i,span(m["state"])) for i,m in enumerate(members)
@@ -125,7 +129,7 @@ def propose(data):
     if len(choices)!=1:
         return dict(reason="no unique covering interval",attempt=None)
     i,(a,b) = choices[0]
-    decode,dim,radius,minimum = chart(a,b)
+    decode,dim,radius,minimum = coordinates(a,b)
     maps = np.array(data["maps"])
     identity = np.eye(2)[None]
     worst = max(max(z["peaks"]) for z in pairs)
@@ -140,7 +144,7 @@ def propose(data):
     fixed = np.vstack([fields(z[2],identity) for z in rivals])
     transformed = np.vstack([fields(z[2],maps) for z in rivals])
     count = len(maps)
-    use = np.array([z[3] or data["policy"]=="all" for z in rivals])
+    use = np.array([z[3] or screen or data["policy"]=="all" for z in rivals])
     tape = []
     if not use.any():
         raise ValueError("no incident rival")
@@ -167,7 +171,7 @@ def propose(data):
     zero = np.zeros(dim)
     selected = evaluate(zero)
     history = [selected]
-    for scale in (1.,.5,.25,.125):
+    for scale in scales:
         u = np.array(tape[selected]["step"])
         candidates = [selected]
         for direction in np.eye(dim):
@@ -181,9 +185,13 @@ def propose(data):
     responses = np.array([q["predicted"] for q in tape[1:2*dim+1]])
     diff = (responses[1::2]-responses[::2])/2
     singular = np.linalg.svd(diff,compute_uv=False)
-    return dict(slot=i,attempt=public_state(controls,nodes),policy=data["policy"],
+    result = dict(slot=i,attempt=public_state(controls,nodes),policy=data["policy"],
                 radius=radius,minimum_radius=minimum,curvatures=(1./r).tolist(),rank=dim,
                 order=[[k,c] for k,c,_,_ in rivals],history=history,tape=tape,
                 included=use.tolist(),singular=singular.tolist(),
                 symmetric_rank=int((singular>1e-12).sum()),
                 transforms=count,screened=len(tape))
+    if screen:
+        result["pool"] = shortlist(tape,selected,decode)
+        del result["attempt"],result["curvatures"]
+    return result

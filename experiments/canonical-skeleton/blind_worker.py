@@ -24,6 +24,11 @@ def contain():
     # Force lazy imports in this trusted bootstrap before blocking file access.
     np.linalg.qr(np.arange(6.).reshape(3,2),mode="complete")
     np.linalg.svd(np.eye(2),compute_uv=False)
+    np.linalg.eigh(np.eye(2))
+    np.linalg.solve(np.eye(2),np.ones(2))
+    np.linalg.det(np.eye(2))
+    np.kron(np.eye(2),np.eye(2))
+    np.sinc(np.array([0.,1.]))
     nd.gaussian_filter1d(np.ones(4),1.15)
     np.interp(np.linspace(0.,1.,3),[0.,1.],[0.,1.])
     np.r_[0.,np.ones(1)]

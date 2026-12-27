@@ -8,7 +8,7 @@ import numpy as np
 import opportunity_program as p
 from response_audit import check, read
 
-NAMES = ("base","worst","all")
+NAMES = ("base","fixed","coupled")
 ROOT = Path(__file__).parent
 
 

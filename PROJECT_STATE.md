@@ -1,9 +1,11 @@
-# Stage 3 · Protected progress without recovery
+# Stage 3 · Coordinated changes to whole paths
 
-[Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Architecture](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md) · [Execution](docs/COMPUTE.md)
+[Roadmap](experiments/canonical-skeleton/STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Architecture](experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md) · [Protocol](experiments/canonical-skeleton/PATH_RECOVERY.md) · [Execution](docs/COMPUTE.md)
 
-[R1a report](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-17/REPORT.md) · [Galleries](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-17/GALLERY.md) · [Run 52055179342](https://github.com/Kommynct/orthography/actions/runs/52055179342) · [Archive](https://github.com/Kommynct/orthography/commit/a817d9c32d62fbc9d20f2aa8438b8de05e671447)
+[R1a](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-17/REPORT.md) · [Run 52055179342](https://github.com/Kommynct/orthography/actions/runs/52055179342) · [Archive](https://github.com/Kommynct/orthography/commit/a817d9c32d62fbc9d20f2aa8438b8de05e671447)
 
-No active request. Do not replay response-audit-20261227-17. R1a verifies the hidden opportunity. Both isolated submissions coincide, clear 13,046 of 13,078 failures with no new ones and roll back exactly. The 32 surviving 14 px failures lie outside the nine-offset subset. No discovery or policy advantage. Every exposed draw and response is retired.
+A verified opportunity. Two coincident submissions repaired 13,046 failures, introduced none, left 32 and restored the exact starting bytes. No recovery. All prior draws and responses retired.
 
-Next compare broader coordinated geometry changes with the existing all-rival operator at matched work on a fresh disjoint verified opportunity. Separate the starting measurement from hidden numerical batching. Distinguish reach and ranking. Preserve a single editable physical state, fixed passes, full independent audit, visual rejection and exact rollback. Move toward autonomous intervention choice including previously clear members. Repeated recovery, coupled, flat, signed, topology, nuisance rejection, new transforms and transfer remain required before four from empty. No protected inputs, reading claim, synthesis or [gate changes](ci/research_state.json).
+R2 · response-audit-20261227-18, blind-recovery. Source parent f8290ff5fed81e914c35a779331513eaea0b5ac7. Check live source, request, run and archive before acting. Never replay. Verify tests, source-only reduction, hidden opportunity and commitment first. Only then interpret both isolated policies, shortlist screens, rankings, replays, predictions and sealed submissions. Check every row, all guards, restart, placement panels, exposures, witnesses and rollback or replacement. No audit feedback.
+
+Compare the fixed-turn baseline and distributed length and turn changes with identical all-rival screening. This is one bounded operator. Require disjoint recovery, transfer, autonomous coupled changes including a clear member, flat and signed cases, topology, nuisance rejection and new transforms before four from empty. No protected access, synthesis, reading claim or [gate changes](ci/research_state.json).

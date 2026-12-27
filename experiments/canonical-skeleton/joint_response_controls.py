@@ -98,15 +98,20 @@ def restart(group, name, out):
     return copy
 
 
-def measure(groups, phases, file, *, matched=(), within=False, directions=False):
+def measure(groups, phases, file, *, matched=(), within=False, directions=False, separate_start=False):
     size, n = len(groups), len(phases)
     captured = {}
 
     def scores(name, points):
         ties = [] if directions else None
-        score, winner, lookup, count = (r.directional_scores(points, ties=ties) if directions
-                                        else r.directional_scores(points))
         width = 1 if name == "axis" else n
+        if separate_start:
+            require(within and directions and len(points)==4*size*width,"start layout")
+            public = (np.arange(len(points))//width)%size==0
+            score, winner, lookup, count = r.directional_scores(points,ties=ties,public=public)
+        else:
+            score, winner, lookup, count = (r.directional_scores(points, ties=ties) if directions
+                                            else r.directional_scores(points))
         ids = lookup.reshape(4, size, width)
         captured[name] = (score, winner, ids, np.stack(ties,axis=1) if directions else None)
         return score, winner, lookup, count
