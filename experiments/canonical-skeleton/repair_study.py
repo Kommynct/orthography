@@ -132,7 +132,10 @@ def arm(folder,name,trace):
     assert set(map(tuple,old["tested"]))=={g for g,v in early.items() if not v["missing"]}
     with np.load(folder.file(name+"/crossings.npz"),allow_pickle=False) as data:
         control = verify(data,journal,nom1,full1,early,final)
-    assert control["intact"]==trace["all"]["complete"]["supported"]
+    expected = trace["all"]["complete"]["supported"]
+    if control["intact"]!=expected:
+        passing = [g for g,r in final.items() if r["certified"]==[()]]
+        raise AssertionError(("supported groups",name,expected,control["intact"],passing))
     start = last["start"]
     pivot = tuple(start[order.index(i)]//4*4+i for i in range(4))
     sources,methods = [],[]
@@ -199,7 +202,11 @@ def main(root):
         summary = report.read("summary.json")
         arms,hashes = {},{}
         for name in "ABCP":
-            record,groups,reindexed = arm(folder,name,summary[name]["search"]["trace"])
+            try:
+                record,groups,reindexed = arm(folder,name,summary[name]["search"]["trace"])
+            except Exception as exc:
+                exc.add_note(f"Evidence {label}, arm {name}")
+                raise
             if name=="A":
                 baseline = reindexed
             if name=="P":

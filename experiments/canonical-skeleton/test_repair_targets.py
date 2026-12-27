@@ -88,20 +88,58 @@ class Targets(TestCase):
         self.assertEqual(canonical({g:a},list(range(4))),canonical({permuted:p},order))
         self.assertRaises(AssertionError,canonical,{permuted:p},[1,2,2,3])
 
+    def example(self,folder):
+        test = Table(folder)
+        old,last = test.reply["journal"]["events"][3:]
+        old["tested"] = [old["selected"]]
+        last["edits"] = [dict(action="contact motion") for _ in range(4)]
+        # Pin identities independently of both the summary and the cover search.
+        expected = {(4,5,6,7),(16,9,6,7)}
+        with np.load(test.path,allow_pickle=False) as data:
+            rows = data["tags"][data["intact"]].tolist()
+            self.assertEqual(set(map(tuple,rows)),expected)
+        test.report["all"] = dict(complete=dict(supported=len(expected)))
+        return test,expected
+
     def test_two_stage_receipts_dense_replay_and_drift(self):
         with TemporaryDirectory() as folder:
-            test = Table(folder)
-            old,last = test.reply["journal"]["events"][3:]
-            old["tested"] = [old["selected"]]
-            last["edits"] = [dict(action="contact motion") for _ in range(4)]
-            test.report["all"] = dict(complete=dict(supported=3))
+            test,expected = self.example(folder)
             record,raw,_ = arm(test,"A",test.report)
             self.assertEqual(record["passes"],1)
-            self.assertEqual(record["control"]["intact"],3)
+            self.assertEqual(record["control"]["intact"],len(expected))
             self.assertEqual(record["control"]["groups"],881)
             self.assertEqual(len(json.loads(json.dumps(raw))["early"]),256)
+            passes = {r["tags"] for r in raw["final"] if r["certified"]==[()]}
+            self.assertEqual(passes,expected)
+            last = test.reply["journal"]["events"][-1]
             last["requests"][-1]["cost"] = 7
             self.assertRaises(AssertionError,arm,test,"A",test.report)
+
+    def test_unpaid_four_nine_and_known_five_sixteen(self):
+        with TemporaryDirectory() as folder:
+            test,_ = self.example(folder)
+            _,raw,_ = arm(test,"A",test.report)
+            rows = {r["tags"]:r for r in raw["final"]}
+            pending = rows[4,9,6,7]
+            self.assertEqual(pending["views"],[])
+            self.assertEqual(pending["missing"],[(4,9)])
+            self.assertEqual(pending["units"],25)
+            self.assertEqual(pending["optimistic"],[()])
+            self.assertEqual(pending["certified"],[(4,),(9,)])
+            vetoed = rows[16,5,6,7]
+            self.assertEqual(vetoed["missing"],[])
+            self.assertEqual(vetoed["collisions"],[(5,16)])
+            self.assertEqual(vetoed["optimistic"],[(5,),(16,)])
+
+    def test_wrong_total_names_actual_groups(self):
+        with TemporaryDirectory() as folder:
+            test,expected = self.example(folder)
+            test.report["all"]["complete"]["supported"] = 3
+            with self.assertRaises(AssertionError) as error:
+                arm(test,"A",test.report)
+            reason,name,wanted,actual,groups = error.exception.args[0]
+            self.assertEqual((reason,name,wanted,actual),("supported groups","A",3,2))
+            self.assertEqual(set(groups),expected)
 
     def test_archive_plan_and_decision_boundaries(self):
         request = dict(id="one",schema=1,mode="repair-targets",protected="never_read",

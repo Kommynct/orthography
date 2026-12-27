@@ -20,9 +20,9 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       PYTHONNOUSERSITE: '1'
-      AUDIT_ID: response-audit-20261227-50
+      AUDIT_ID: response-audit-20261227-51
       AUDIT_MODE: repair-targets
-      SOURCE_PARENT: 0bcef8ed0b5d538ae8c487bbf5a8284c9b2560b9
+      SOURCE_PARENT: 39f3271371efc4ee0752cc4f17b18aa07d4ec8eb
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -51,7 +51,7 @@ jobs:
           assert parents('HEAD')==['parent '+r['source_commit']]
           assert parents('HEAD^')==['parent '+os.environ['SOURCE_PARENT']]
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "27fbf03d8760506dd2ed74a66c01180a0801b3bf"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "f1f92b6336978047d6accd4f7e6312c104915d2e"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then
@@ -75,7 +75,7 @@ jobs:
           "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,shapely,PIL; assert (numpy.__version__,scipy.__version__,shapely.__version__,PIL.__version__)==("2.3.5","1.17.0","2.1.2","12.3.0")'
           "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
           "$RUNNER_TEMP/physical-env/bin/python" -I ci/audit_guard.py inventory > "$RUNNER_TEMP/verified-inputs.sha256"
-      - name: Check endpoint covers against archived development tables
+      - name: Verify corrected fixture and compare endpoint covers
         id: diagnosis
         run: |
           set -euo pipefail
