@@ -20,9 +20,9 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       PYTHONNOUSERSITE: '1'
-      AUDIT_ID: response-audit-20261227-43
-      AUDIT_MODE: placement-coverage
-      SOURCE_PARENT: e767b9406036753ca203c10d5bb5b60dc7e61bd4
+      AUDIT_ID: response-audit-20261227-44
+      AUDIT_MODE: collective-four
+      SOURCE_PARENT: 2ee2ee9e464bd2110bcd24132f5ade8d6a0f7f08
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -51,7 +51,7 @@ jobs:
           assert parents('HEAD')==['parent '+r['source_commit']]
           assert parents('HEAD^')==['parent '+os.environ['SOURCE_PARENT']]
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "f1622cf6afe2ef3d63779d40cad162196f223ff4"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "7b644972e8547dd31b2cb9fcfa5c63c4864ed743"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then
@@ -75,7 +75,7 @@ jobs:
           "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,shapely,PIL; assert (numpy.__version__,scipy.__version__,shapely.__version__,PIL.__version__)==("2.3.5","1.17.0","2.1.2","12.3.0")'
           "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
           "$RUNNER_TEMP/physical-env/bin/python" -I ci/audit_guard.py inventory > "$RUNNER_TEMP/verified-inputs.sha256"
-      - name: Verify finite placement coverage on archived tables
+      - name: Verify bounded collective edits on repeated conflicts
         id: diagnosis
         run: |
           set -euo pipefail
@@ -97,7 +97,7 @@ jobs:
           if test "$rc" != 0; then printf 'Regression tests failed, see archived tests.log\n' >&2; fi
           if test "$rc" = 0; then
             started=$SECONDS
-            timeout --kill-after=10s 120s bash -euo pipefail -c '
+            timeout --kill-after=10s 600s bash -euo pipefail -c '
               sha256sum /lib/x86_64-linux-gnu/libseccomp.so.2 > "$2/filter-library.txt"
               "$1" -I ci/audit_guard.py experiment "$2"
             ' experiment "$py" "$out" 2> "$out/error.log" || rc=$?

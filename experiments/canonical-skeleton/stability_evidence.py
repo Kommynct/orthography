@@ -196,6 +196,9 @@ def examine(folder,trace,accepted,live):
         domain["motion"] = changes_by_tag
     facts = {tuple(g["tags"]):g for g in trace["reliance"]["groups"]}
     assert set(facts)==passes
+    if "expansion" in trace:
+        from dependence_cuts import report as cut_report
+        domain["cuts"] = cut_report(journal["items"],domain,facts,trace,pairs)
     def status(g):
         if tuple(g) not in passes:
             return "development veto"

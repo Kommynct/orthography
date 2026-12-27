@@ -447,6 +447,18 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         extra["motion"] = withhold(motion)
     if reserve:
         extra["reserve"] = dict(withhold(changed),readings=readings)
+    if any("allocation" in e for e in journal["events"][2]["edits"]):
+        # Removing an earlier proposal from a fixed ledger does not unwind
+        # the later purchasing decisions. Also report its material descendants.
+        direct = {12+i for i,r in enumerate(journal["events"][2]["edits"])
+                  if r["mode"]=="terminal expansion"}
+        family = direct | {16+i for i,r in enumerate(last["edits"])
+                           if (r["source"] if r["action"]=="terminal reserve" else pivot[i]) in direct}
+        def availability(tags):
+            absent,present = partition(groups,tags)
+            return dict(tags=sorted(tags),without=describe(absent),included=describe(present),
+                        pairs=pair_access(absent))
+        extra["expansion"] = dict(direct=availability(direct),family=availability(family))
     return dict(**extra,bend=bend,previous=previous,flow=flow,survival=survival,blocked=sorted(blocked),waves=trace,
            work=dict(initial=initial,before=before,matched=paid,saved=450-paid,
            extra=cost()-before-paid,units=cost(),edges=len(seen),crossed=len(done)),

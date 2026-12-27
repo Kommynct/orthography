@@ -58,7 +58,13 @@ def verify(reply,known,scores):
     chosen = event["start"]
     check_stress(signal,chosen,known,scores,edits)
     denom = math.fsum(x for r in edits for x in r["weights"])
+    alternatives = {}
+    if any("allocation" in edit for edit in edits):
+        from verify_accessible_branches import verify as openings
+        alternatives = openings(journal,signal,known,scores,edits)
     for i,r in enumerate(edits):
+        if i in alternatives:
+            continue
         source = journal["items"][4+i]["local"]
         target = journal["items"][12+i]["local"]
         assert graph_counts(source["axis"])[2]==1 and r["mode"]=="relaxed arc"

@@ -511,7 +511,11 @@ def inspect_trace(arm,folder,request):
         assert "stability" in log["events"][-1]
         assert log["events"][-1]["policy"]=="contact motion"
         assert "experiments/canonical-skeleton/contact_motion.py" in pinned
-        assert not any("verify_contact_motion" in p for p in reply["imports"])
+        assert "experiments/canonical-skeleton/accessible_branches.py" in pinned
+        assert all("allocation" in e for e in log["events"][2]["edits"])
+        assert not any(any(name in p for name in ("verify_contact_motion",
+                       "verify_accessible_branches","placement_coverage","placement_panels",
+                       "dependence_cuts")) for p in reply["imports"])
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
                                             bending=True,relaxing=True,economic=True,reserve=True)
         trace["recount"] = recount(search,log)

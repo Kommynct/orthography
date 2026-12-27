@@ -67,7 +67,7 @@ def build():
     import collective_activation as joint
     from development_journal import Journal
     from joint_routing import optimize
-    from shoulder_relaxation import plan
+    from accessible_branches import plan
     from contact_motion import decide,reallocate
     import physical_response  # binding LP smoke test, loaded before containment
     from blind_worker import contain

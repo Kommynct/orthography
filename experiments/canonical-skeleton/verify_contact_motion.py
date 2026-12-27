@@ -82,7 +82,13 @@ def check_graph(before,after,proof):
         ratio = complex_xy(y[k]-y[i])/complex_xy(x[k]-x[i])
         moved = complex_xy(before["handles"][e])*ratio
         same(after["handles"][e],np.column_stack([moved.real,moved.imag]))
-    graph = Graph(y,tuple(map(tuple,after["edges"])),np.array(after["handles"]))
+    check_fit(after,proof)
+
+
+def check_fit(after,proof):
+    scale = proof["factor"]
+    assert 0.<scale<=1.045
+    graph = Graph(np.asarray(after["nodes"],float),tuple(map(tuple,after["edges"])),np.array(after["handles"]))
     p,w = arc_data(graph)
     p = p-np.average(p,axis=0,weights=w)
     radius = np.hypot(p[:,0]/9.,p[:,1]/9.2)

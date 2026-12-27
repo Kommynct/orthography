@@ -39,17 +39,23 @@ def relax(points,amount):
     return result,dict(source=points,scale=scale,rate=rate,initial=initial,final=final)
 
 
-def plan(signal,start,current,log):
+def plan(signal,start,current,log,*,alternatives=None):
     n = len(start)
     w,samples = stress(current,log.table)
     total = fsum(w.ravel())
     history = spread_load(signal,w)
     results = []
-    # Every return, including one displaced by the next edit, remains a donor.
+    # Prior choices remain eligible even where the trial takes a different path.
     for i,k in enumerate(start):
         amount = .5*(1.+history[-1,i])
         peak = max(max(log.table.rows(current[i],j)) for j in current if j!=current[i])
         load = dict(peak=peak,pressure=fsum(w[i])/total if total else 1./n)
+        if alternatives and i in alternatives:
+            donor,operation = alternatives[i]
+            candidate,change = operation(donor,amount)
+            results.append((candidate,dict(mode=change["action"],change=change,amount=amount,
+                           weights=w[i],samples=samples[i],history=history[:,i])))
+            continue
         missing = len(log.local(k+n)["missing"])
         candidate,change = redistribute(log.items[k+n]["s"],signal[i],load,missing,
                                       adjust=lambda xy:relax(xy,amount))

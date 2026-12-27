@@ -8,6 +8,8 @@ No pending run. E16 archive-only comparison verified after 376 tests. All indepe
 
 [Latest construction, E15](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-42/REPORT.md) restored exact empty on every arm. Specific motion released compulsory geometry and helped through interactions. All 26 complete passes shared one unordered incidence inventory. Sixteen share known failures and ten remain unresolved. Keep E11 C and E12 C as distinct evidence only. No pooling or seeding.
 
-## Next decision
+## [E17 frozen source](experiments/canonical-skeleton/ACCESSIBLE_BRANCHES.md)
 
-Resolve live branch, check changes and jobs. Challenge the repeated early proposals. Investigate where a coordinated operation can change available relationships, including attachments on retained paths. Keep alternatives, explicit unknowns, full verification and matched withholding. Use collective-four and its original limits for any new construction. Review source and direct request separately. Require A, B, C and P with matching histories and fresh H before eight. No protected access, scale, formal or human claim.
+Decision [2ee2ee9](https://github.com/Kommynct/orthography/commit/2ee2ee9e464bd2110bcd24132f5ade8d6a0f7f08). Use response-audit-20261227-44, collective-four. On repeated measured conflicts, expand a terminal of an existing branch in place of a repeated opening. Verify transfer, matched access, minimum program removals, exact eligibility before displacement and full numerical and visual decisions. Preserve the eleven early displacements and all gates.
+
+Resolve live branch and inspect intervening changes, jobs and marker. At source the E16 marker is stale. Verify visibility, pinned diff, limits and duplicates. Publish only a reviewed fresh request-only direct child. Link immediately and leave the branch free. No replay. Require 381 regressions, commitments, denials, complete scores, witnesses, history, restart, rollback and all galleries. Archive failures separately. Require A, B, C and P with matching histories and fresh H before eight. No protected access, formal or human claim.
