@@ -530,15 +530,16 @@ def inspect_trace(arm,folder,request):
         assert "experiments/canonical-skeleton/contact_motion.py" in pinned
         assert "experiments/canonical-skeleton/accessible_branches.py" in pinned
         assert "experiments/canonical-skeleton/filled_area.py" in pinned
-        for name in ("live_purchases","shared_purchases","turn_distribution"):
+        for name in ("live_purchases","shared_purchases","path_torque"):
             assert "experiments/canonical-skeleton/"+name+".py" in pinned
         assert not any("verify_live_purchases" in p or "verify_shared_purchases" in p or
                        "purchase_study" in p for p in reply["imports"])
         assert {"certificate","allowance"}<=log["events"][-1].keys()
         assert not any("verify_filled_area" in p or "verify_turn_distribution" in p
                        or "turn_evidence" in p for p in reply["imports"])
-        for edit in log["events"][-1]["edits"]:
-            assert ("distribution" in edit)==(edit["action"]=="contact motion")
+        assert not any(any(name in p for name in ("verify_path_torque","turn_distribution",
+                       "live_targets","repair_study","repair_targets")) for p in reply["imports"])
+        assert all("distribution" not in e for e in log["events"][-1]["edits"])
         assert all("allocation" in e for e in log["events"][2]["edits"])
         assert not any(any(name in p for name in ("verify_contact_motion",
                        "verify_accessible_branches","placement_coverage","placement_panels",
@@ -546,6 +547,8 @@ def inspect_trace(arm,folder,request):
         trace,estimate = inspect_competition(reply,folder,scores,reopen=True,routing=True,
                                             bending=True,relaxing=True,economic=True,reserve=True)
         from verify_filled_area import verify as check_area
+        from verify_path_torque import verify as check_torque
+        check_torque(log,trace)
         trace["area"] = check_area(log,trace)
         trace["recount"] = recount(search,log)
     return reply,dict(pinned=pinned,renders=log["cost"],units=log["table"]["units"],seconds=receipt["first"]["seconds"],

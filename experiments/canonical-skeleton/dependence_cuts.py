@@ -69,8 +69,9 @@ def report(items,domain,facts,trace,pairs):
                                    resolved=sorted(resolved),passes=sorted(new),
                                    novel=sorted(set(map(inventory,new))-set(map(inventory,control))))
     families = dict(trace["expansion"])
-    if "distribution" in trace:
-        families["distribution"] = trace["distribution"]
+    for kind in ("distribution","torque"):
+        if kind in trace:
+            families[kind] = trace[kind]
     for key,data in families.items():
         changed = set(data["tags"])
         base = [g for g in groups if changed.isdisjoint(g)]

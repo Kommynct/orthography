@@ -68,7 +68,7 @@ def build():
     from development_journal import Journal
     from joint_routing import optimize
     from filled_area import plan
-    from turn_distribution import reallocate
+    from path_torque import reallocate
     from contact_motion import decide
     from live_purchases import allocate
     import physical_response  # binding LP smoke test, loaded before containment

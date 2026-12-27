@@ -176,6 +176,8 @@ def verify(folder,items,pivot,edits,loads):
         target = items[16+i]["local"]
         if "area_fit" in r:
             target = dict(target,axis=r["area_fit"]["before"])
+        if "torque" in r:
+            target = dict(target,axis=r["torque"]["input"])
         verify_change(items[tag]["local"],target,r,info[tag],
                       readings[str(tag)],shares,weights)
         assert info[16+i]["mixed"]

@@ -90,6 +90,8 @@ def reconstruct(proof,after):
 def verify(log,trace):
     family = set(trace["expansion"]["family"]["tags"])
     front = set(trace["expansion"]["direct"]["tags"])
+    rotated = set(trace.get("torque",{}).get("tags",[]))
+    assert rotated<=set(range(16,20))
     assert len(front)<=2
     empty = q.serial(q.joint_empty()[0])
     records = []
@@ -98,8 +100,9 @@ def verify(log,trace):
             k = first+i
             required = (k in front if first==12 else
                         edit["action"]=="terminal reserve" and edit["source"] in front)
-            assert ("area_fit" in edit)==required and required==(k in family)
-            if not required:
+            assert required==(k in family)
+            assert ("area_fit" in edit)==(required or k in rotated)
+            if not required and k not in rotated:
                 continue
             item = log["items"][k]
             state = item["export"]["state"]
@@ -117,5 +120,5 @@ def verify(log,trace):
             assert radial==("radial_center" in local["bad"])
             records.append(dict(tag=k,initial=proof["trials"][0],chosen=chosen,observed=observed,
                          radial_veto=radial,local=local["score"],trials=len(proof["trials"])))
-    assert len(records)==len(family)<=4
+    assert len(family)<=4 and len(records)==len(family|rotated)<=6
     return records

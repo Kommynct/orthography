@@ -124,10 +124,14 @@ def verify(folder,journal,pivot,priority,reserved):
     for i,r in enumerate(journal["events"][-1]["edits"]):
         tag = pivot[i]
         local = items[tag]["local"]
-        if i+16 in reserved or any(local["score"]):
+        mixed = i+16 in reserved
+        if mixed or any(local["score"]):
             assert r["action"]!="contact motion"
-            continue
-        assert r["action"]=="contact motion" and not r["missing"]
+            if "torque" not in r:
+                continue
+            assert mixed and r["source"]==tag and not any(local["score"])
+        else:
+            assert r["action"]=="contact motion" and not r["missing"]
         nodes = np.asarray(local["axis"]["nodes"])
         drift = np.zeros_like(nodes[:,:2])
         for h in (0,1):
@@ -149,7 +153,11 @@ def verify(folder,journal,pivot,priority,reserved):
             contributions.append(np.asarray(v["away"])*score**12)
         force = [fsum(row) for row in np.asarray(contributions).reshape(3,-1).T]
         same(r["force"],np.reshape(force,drift.shape),1.e-12)
+        if mixed:
+            continue
         target = items[i+16]["local"]["axis"]
+        if "torque" in r:
+            target = r["torque"]["input"]
         if "distribution" in r:
             from verify_turn_distribution import verify as check_turn
             proof = r["distribution"]

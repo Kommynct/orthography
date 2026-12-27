@@ -475,6 +475,11 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
                     matched_pairs=pair_access(baseline),pairs=pair_access(absent))
     if last.get("policy")=="contact motion":
         extra["motion"] = withhold(motion)
+        if "certificate" in last:
+            rotated = {16+i for i,r in enumerate(last["edits"])
+                       if r.get("torque",{}).get("applied")}
+            assert rotated<=motion|changed
+            extra["torque"] = withhold(rotated)
         if "certificate" in last or any("distribution" in r for r in last["edits"]):
             turns = {16+i for i,r in enumerate(last["edits"])
                      if r.get("distribution",{}).get("applied")}

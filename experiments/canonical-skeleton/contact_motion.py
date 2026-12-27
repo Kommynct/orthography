@@ -85,7 +85,7 @@ def transport(g,force,drift):
                       predicted_mass=mass,predicted_peripheral=rim)
 
 
-def deform(log,pivot,signal,i,load):
+def fields(log,pivot,signal,i):
     k = pivot[i]
     item = log.items[k]
     state = item["s"]
@@ -112,6 +112,12 @@ def deform(log,pivot,signal,i,load):
                                 log.table.points[rival,c,b],move,idx)
         contacts.append(dict(witness=witness,density=density,away=away))
         force += score**12*away
+    return drift,contacts,force
+
+
+def deform(log,pivot,signal,i,load):
+    state = log.items[pivot[i]]["s"]
+    drift,contacts,force = fields(log,pivot,signal,i)
     graph,proof = transport(state.graph,force,drift)
     return q.center(state.replace_graph(graph)),dict(action="contact motion",missing=0,
                  load=load,contacts=contacts,drift=drift,force=force,**proof)
