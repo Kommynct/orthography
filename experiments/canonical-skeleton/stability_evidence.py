@@ -130,7 +130,11 @@ def switches(trace,pairs):
             assert v["peak"]==max(values) and v["flags"]==sum(x>.74 for x in values)
             readings[n] = values
         else:
-            assert r["blocked"] and r["observation"] is None
+            assert r["observation"] is None
+            if not r["blocked"]:
+                missing = {e for e in links(r["tags"]) if e not in pairs or pairs[e]["stress"] is None}
+                assert missing and missing==set(map(tuple,r["omitted"]))
+                assert any(r["lower"]["local"]) or r["lower"]["peak"]>.74
     def changed(r):
         return {b for a,b in zip(pivot,r["tags"],strict=True) if a!=b}
     comparisons = []

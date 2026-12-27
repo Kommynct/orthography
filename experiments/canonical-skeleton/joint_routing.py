@@ -118,7 +118,7 @@ class Ledger:
                               key=self.lower(tested[0])[0],units=log.table.units)
 
 
-def optimize(coeff,start,log,*,planner=None,completion=None,reallocate=None):
+def optimize(coeff,start,log,*,planner=None,completion=None,reallocate=None,block=None):
     anchor,priority,_ = initialize(coeff,start,log,3,prune=True,planner=planner)
     n = log.table.units
     assert n<=672 and log.budget==16
@@ -158,16 +158,20 @@ def optimize(coeff,start,log,*,planner=None,completion=None,reallocate=None):
     retained = [k for k in matched if blocked.isdisjoint(k)]
     required = set.union(*(links(k) for k in retained))
     assert len(retained)==2**(4-len(blocked)) and required&book.full==links(pivot)
-    for edge in sorted(required-book.full):
-        book.complete(edge)
-    paid = log.table.units-control["units"]
-    assert paid==25*(len(required)-6)<=450
-    paired = min(retained,key=book.lower)
-    remaining = [k for k in domain(5) if blocked.isdisjoint(k)]
-    if completion is None:
-        chosen,final = book.choose(remaining,log.table.limit,finish=True)
+    scope = domain(5)
+    remaining = [k for k in scope if blocked.isdisjoint(k)]
+    if block is not None:
+        paired,paid,chosen,final = block(book,retained,scope,required,remaining,completion)
     else:
-        chosen,final = completion(book,remaining,log.table.limit)
+        for edge in sorted(required-book.full):
+            book.complete(edge)
+        paid = log.table.units-control["units"]
+        assert paid==25*(len(required)-6)<=450
+        paired = min(retained,key=book.lower)
+        if completion is None:
+            chosen,final = book.choose(remaining,log.table.limit,finish=True)
+        else:
+            chosen,final = completion(book,remaining,log.table.limit)
     assert log.budget==35 and log.table.units<=1295
     log.trace.append(dict(start=pivot,trial=added,edits=details,loads=loads,
                      matched=paired,blocked=sorted(blocked),paid=paid,selected=chosen,**final,**transition(log,pivot,chosen)))

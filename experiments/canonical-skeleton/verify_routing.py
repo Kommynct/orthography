@@ -227,21 +227,32 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         if blocked.intersection(v):
             assert inspect(v)["key"][0]>inspect(pivot)["key"][0]
     retained = [v for v in matched if blocked.isdisjoint(v)]
-    for v in retained:
-        done.update(edges(v))
-    seen.update(done)
+    savings = None
+    if "certificate" in last:
+        assert economic
+        from verify_live_purchases import purchases,finish
+        savings = purchases(last,groups,retained,seen,done,priority,inspect,rank,cost,
+                            scores,journal["table"]["records"])
+    else:
+        for v in retained:
+            done.update(edges(v))
+        seen.update(done)
     paid = cost()-before
     active = 4-len(blocked)
     assert len(matched)==16 and len(retained)==2**active and pivot in retained
-    assert last["paid"]==paid==25*(3*active+active*(active-1)//2)
-    assert list(ordered(retained)[0]["tags"])==last["matched"]
+    assert last["paid"]==paid
+    assert paid+(savings or {}).get("saved",0)==25*(3*active+active*(active-1)//2)
+    assert list(ordered(v for v in retained if edges(v)<=done)[0]["tags"])==last["matched"]
     remaining = [v for v in groups if blocked.isdisjoint(v)]
     paid_nominal,paid_full = seen.copy(),done.copy()
     progress = None
     if economic:
         from verify_completion_order import reconstruct_purchases
-        progress,finalists = reconstruct_purchases(last,remaining,shifted,seen,done,priority,
-                                                 inspect,rank,cost,scores,journal["table"]["records"])
+        args = last,remaining,shifted,seen,done,priority,inspect,rank,cost,scores,journal["table"]["records"]
+        if savings is None:
+            progress,finalists = reconstruct_purchases(*args)
+        else:
+            progress,finalists = finish(*args,savings)
         winner = finalists[0]
         if "stability" in last:
             from verify_stability import decision
@@ -318,7 +329,16 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     # control occurs once in the plate even when reused in many contrasts.
     matched_rows = [dict(tags=k,complete=k in measured,blocked=sorted(blocked.intersection(k)),
                          observation=detail(bound[k]) if k in measured else None) for k in matched]
-    assert all(d["complete"]==bool(not d["blocked"]) for d in matched_rows)
+    for entry in matched_rows:
+        k = entry["tags"]
+        if not entry["complete"] and not entry["blocked"]:
+            assert savings is not None and not viable(bound[k])
+            assert rank(bound[k])>=rank(bound[tuple(last["matched"])])
+            entry["omitted"] = sorted(edges(k)-done)
+            assert entry["omitted"] and set(entry["omitted"])<=set(map(tuple,last["certificate"]["skipped"]))
+            entry["lower"] = detail(bound[k])
+        else:
+            assert entry["complete"]==bool(not entry["blocked"])
     def stage(k):
         if k not in moved:
             return "missing displacement"
@@ -396,6 +416,14 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     def replay(finish=False):
         nominal,complete = set(paid_nominal),set(paid_full)
         ready = [k for k in remaining if set(k)<=shifted]
+        if savings and savings["saved"]:
+            # Earlier orders require every originally retained crossing
+            # before their own queue. Halt in that block on its first gap.
+            pool = sorted(set.union(*(edges(k) for k in retained))-edges(pivot))
+            missed = next(i for i,p in enumerate(pool) if p not in paid_full)
+            assert pool[missed] not in done
+            return dict(requests=[],stopped=dict(stage="simultaneous",edge=pool[missed],cost=25),
+                        units=before+25*missed,complete=None)
         purchases = []
         unknown = None
         def view(k):
@@ -430,6 +458,8 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         return dict(requests=purchases,stopped=unknown,units=expense(),complete=report(full))
     previous = replay()
     extra = dict(progress=progress,earlier_order=replay(True)) if economic else {}
+    if savings is not None:
+        extra["purchases"] = savings
     if "stability" in last:
         from response_audit import save
         save(folder/"stability.json",evidence)

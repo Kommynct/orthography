@@ -2,7 +2,7 @@
 from itertools import combinations,product
 
 
-def reconstruct_purchases(event,remaining,shifted,seen,done,priority,inspect,rank,cost,scores,records):
+def reconstruct_purchases(event,remaining,shifted,seen,done,priority,inspect,rank,cost,scores,records,limit=1295):
     eligible = [k for k in remaining if all(i in shifted for i in k)]
     pairs = {k:tuple(tuple(sorted(p)) for p in combinations(k,2)) for k in eligible}
     history = []
@@ -26,7 +26,7 @@ def reconstruct_purchases(event,remaining,shifted,seen,done,priority,inspect,ran
             bills[k] = sum(18 if p in seen else 25 for p in pending)
             for p in pending:
                 overlap[p] = overlap.get(p,0)+1
-        left = 1295-cost()
+        left = limit-cost()
         history.append(dict(leader=leader["tags"],units=cost(),complete=len(completed),
                        passes=sum(not any(v["local"]) and v["peak"]<=.74 for v in completed),
                        better=len(better),other=len(feasible),minimum=min(bills.values(),default=None)))
@@ -66,7 +66,7 @@ def reconstruct_purchases(event,remaining,shifted,seen,done,priority,inspect,ran
         assert [(r["left"],r["right"]) for r in segment]==[
             ([edge[0],c,i],[edge[1],c,j]) for c,i,j in expected]
         (seen if unseen else done).add(edge)
-        assert cost()==start+amount<=1295
+        assert cost()==start+amount<=limit
         result = max(max(r["maxima"]) for r in segment)
         after = inspect(target)
         assert rank(after)>=rank(next(v for v in rows if v["tags"]==target))
@@ -76,5 +76,5 @@ def reconstruct_purchases(event,remaining,shifted,seen,done,priority,inspect,ran
     assert cost()==event["units"]==len(records)
     assert sorted(done)==list(map(tuple,event["known"]))
     assert [v["tags"] for v in completed]==list(map(tuple,event["tested"]))
-    assert not any(bill<=1295-cost() for bill in bills.values())
+    assert not any(bill<=limit-cost() for bill in bills.values())
     return history,completed

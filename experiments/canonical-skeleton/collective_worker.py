@@ -69,6 +69,7 @@ def build():
     from joint_routing import optimize
     from filled_area import plan,reallocate
     from contact_motion import decide
+    from live_purchases import allocate
     import physical_response  # binding LP smoke test, loaded before containment
     from blind_worker import contain
     q = joint.q
@@ -123,7 +124,7 @@ def build():
         start = log.project(states,"collective")
         if method=="poll":
             chosen,detail = optimize(meta["coefficients"],start,log,planner=plan,completion=decide,
-                                     reallocate=reallocate)
+                                     reallocate=reallocate,block=allocate)
         else:
             chosen,detail = joint.historical(delta,start,log)
     output = dict(input=request,denied=denied,imports=sorted(accessed),empty=[q.serial(s) for s in blank],

@@ -8,6 +8,8 @@ No pending run. Marker -46 spent. Verified 394 regressions, independent reconstr
 
 [Last construction E18](experiments/canonical-skeleton/results/joint-response/response-audit-20261227-45/REPORT.md) added compatible structures but all submissions failed. Keep filled-area control, independent checks and eleven early shifts. Every supported choice on each of B and C can be killed by losing one shared program. Address common physical failures on turns and the attainable separation of related structures.
 
-Next test full-scope omissions prospectively on the same construction rules and budget. Preserve the decision at the original allowance before spending any savings. Verify every step independently. Preserve unresolved scores explicitly. Freeze before drawing. No retries, protected access or self-approval. Reconcile live branch, actual chain and activity first.
+## [E20 live purchases](experiments/canonical-skeleton/LIVE_PURCHASES.md)
+
+Freeze response-audit-20261227-47 on [8796885](https://github.com/Kommynct/orthography/commit/87968856a7b84ad7848f0d9eca69614ad135f1cf), collective-four. Keep E18 geometry and all 625 possible uses. Verify original spending decisions at the old allowance, then any extra groups resolved with actual savings. No imputation. Require 399 tests, independent dense reconstruction and all galleries. Reconcile live branch, actual chain and activity first. At source marker -46 is stale. Review direct request separately, link immediately and leave branch free. No retries, protected access or self-approval.
 
 E11, E12 and E17 each have one verified C from empty. Archive only. No pooling, substitution or seeds. Require A, B, C and P with exact permutation history and matched H before eight. No reading, formal or width claim.

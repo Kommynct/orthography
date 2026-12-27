@@ -513,6 +513,11 @@ def inspect_trace(arm,folder,request):
         assert "experiments/canonical-skeleton/contact_motion.py" in pinned
         assert "experiments/canonical-skeleton/accessible_branches.py" in pinned
         assert "experiments/canonical-skeleton/filled_area.py" in pinned
+        for name in ("live_purchases","shared_purchases"):
+            assert "experiments/canonical-skeleton/"+name+".py" in pinned
+        assert not any("verify_live_purchases" in p or "verify_shared_purchases" in p or
+                       "purchase_study" in p for p in reply["imports"])
+        assert {"certificate","allowance"}<=log["events"][-1].keys()
         assert not any("verify_filled_area" in p for p in reply["imports"])
         assert all("allocation" in e for e in log["events"][2]["edits"])
         assert not any(any(name in p for name in ("verify_contact_motion",
@@ -621,6 +626,18 @@ def mapped(reply):
     return result
 
 
+def purchase_history(event,tag,group):
+    def edge(p):
+        return tuple(sorted(map(tag,p)))
+    proof = event["certificate"]
+    base = event["allowance"]
+    return (event["paid"],sorted(map(tag,event["blocked"])),proof["saved"],proof["charged"],
+            group(proof["leader"]),sorted(map(edge,proof["skipped"])),
+            [(edge(r["edge"]),group(r["leader"]),r["peak"],r["reuse"]) for r in proof["steps"]],
+            base["count"],base["limit"],base["units"],base["key"],group(base["selected"]),
+            list(map(group,base["tested"])),sorted(map(edge,base["known"])))
+
+
 def search_parity(root):
     """Compare all probe states, developments and purchases after undoing labels."""
     def history(name):
@@ -650,7 +667,10 @@ def search_parity(root):
         steps.append([dict(edits[order.index(i)],**{
             k:[edits[order.index(i)][k][order.index(j)] for j in IDENTITY]
             for k in ("weights","samples")}) for i in IDENTITY])
-        last = journal["events"][-1]["edits"]
+        event = journal["events"][-1]
+        if "certificate" in event:
+            steps.append(purchase_history(event,tag,group))
+        last = event["edits"]
         changes = []
         for i in IDENTITY:
             e = last[order.index(i)]

@@ -57,6 +57,17 @@ def report(items,domain,facts,trace,pairs):
                     programs=smallest([tuple(representative[i] for i in g) for g in pool]))
     result = dict(representative=representative,all=summarize(groups),
                   remaining=summarize([g for g in groups if not facts[g]["excluded"]]))
+    if "purchases" in trace:
+        receipt = trace["purchases"]
+        control = set(map(tuple,receipt["before"]))
+        assert control<=set(groups)==set(map(tuple,receipt["after"]))
+        new = set(groups)-control
+        targets = {tuple(r["tags"]) for r in receipt["affordable"]}
+        resolved = targets.intersection(map(tuple,receipt["new"]))
+        assert new<=resolved
+        result["purchases"] = dict(baseline=summarize(sorted(control)),added=summarize(sorted(new)),
+                                   resolved=sorted(resolved),passes=sorted(new),
+                                   novel=sorted(set(map(inventory,new))-set(map(inventory,control))))
     for key,data in trace["expansion"].items():
         changed = set(data["tags"])
         base = [g for g in groups if changed.isdisjoint(g)]
