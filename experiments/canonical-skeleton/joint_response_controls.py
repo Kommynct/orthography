@@ -98,15 +98,17 @@ def restart(group, name, out):
     return copy
 
 
-def measure(groups, phases, file, *, matched=(), within=False):
+def measure(groups, phases, file, *, matched=(), within=False, directions=False):
     size, n = len(groups), len(phases)
     captured = {}
 
     def scores(name, points):
-        score, winner, lookup, count = r.directional_scores(points)
+        ties = [] if directions else None
+        score, winner, lookup, count = (r.directional_scores(points, ties=ties) if directions
+                                        else r.directional_scores(points))
         width = 1 if name == "axis" else n
         ids = lookup.reshape(4, size, width)
-        captured[name] = (score, winner, ids)
+        captured[name] = (score, winner, ids, np.stack(ties,axis=1) if directions else None)
         return score, winner, lookup, count
 
     options = [list(block) for block in zip(*groups, strict=True)]
@@ -122,16 +124,24 @@ def measure(groups, phases, file, *, matched=(), within=False):
     jr.finite(values, (len(keys), 1 + 6*n*n))
     transforms = []
     reverse = []
+    products = {"directed":[], "choices":[], "tie_counts":[]} if directions else {}
     for name in a.CHANNELS:
-        score, winner, idx = captured[name]
+        score, winner, idx, ties = captured[name]
         i, j, u, v = np.array(keys).T
         left, right = idx[i, u, :, None], idx[j, v, None, :]
         rev = score[left, right] < score[right, left]
         transforms.append(np.where(rev, winner[right, left], winner[left, right])
                           .reshape(len(keys), -1))
         reverse.append(rev.reshape(len(keys), -1))
+        if directions:
+            for label,table in zip(products,(score,winner,ties),strict=True):
+                # Direction 0 transforms right onto left. The tie axis counts
+                # exact maxima and transforms no more than 1e-12 below them.
+                part = np.stack([table[left,right],table[right,left]],axis=3)
+                products[label].append(part.reshape(len(keys),-1,2,*table.shape[2:]))
     np.savez_compressed(file, keys=keys, values=values,
-                        transform=np.hstack(transforms), reverse=np.hstack(reverse))
+                        transform=np.hstack(transforms), reverse=np.hstack(reverse),
+                        **{k:np.concatenate(v,axis=1) for k,v in products.items()})
     return dict(zip(keys, values, strict=True))
 
 

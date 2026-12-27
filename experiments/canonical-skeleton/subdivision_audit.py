@@ -229,6 +229,16 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
     start = perf_counter()
     with np.load(out/filename,allow_pickle=False) as archive:
         keys,y,w,r = (archive[k] for k in ("keys","values","transform","reverse"))
+        audit_both = "directed" in archive
+        if audit_both:
+            directed,choices = archive["directed"],archive["choices"]
+            check(directed.shape==choices.shape==y.shape+(2,) and
+                  choices.dtype.kind in "iu" and choices.min()>=0 and choices.max()<len(GRID),
+                  "directional choices")
+            check(np.array_equal(directed.max(-1),y) and np.array_equal(directed.argmax(-1),r)
+                  and np.array_equal(np.take_along_axis(choices,r.astype(int)[...,None],-1)[...,0],w),
+                  "directional reduction")
+            maxima,selected = (np.full_like(directed,np.nan) for _ in range(2))
     expected = [(i,k,u,b) for i,k in PAIRS for u in range(len(groups)) for b in range(len(groups))] + list(matched)
     if within:
         check(not matched,"unexpected extra comparison")
@@ -272,8 +282,20 @@ def verify(groups,out,*,expected_groups=8,matched=(),phase_count=9,filename="nin
             peak[:,k] = matrix.max(axis=1)
             ix = source==k
             saved[ix] = matrix[target[ix],w[:,sl][ix]]
+            if audit_both:
+                for direction,(src,dst) in enumerate(((back,fwd),(fwd,back))):
+                    active = src==k
+                    selected[:,sl,direction][active] = matrix[dst[active],choices[:,sl,direction][active]]
         dense[:,sl] = np.maximum(peak[fwd,back],peak[back,fwd])
-    np.savez_compressed(out/"verified.npz",keys=keys,dense=dense,winner=recorded)
+        if audit_both:
+            maxima[:,sl,0],maxima[:,sl,1] = peak[fwd,back],peak[back,fwd]
+    extra = {}
+    if audit_both:
+        costs["direction_error"] = j.jr.parity(directed.ravel(),maxima.ravel())
+        costs["selected_error"] = j.jr.parity(directed.ravel(),selected.ravel())
+        check(max(costs["direction_error"],costs["selected_error"])<=1e-12,"directional drift")
+        extra = dict(maxima=maxima,selected=selected)
+    np.savez_compressed(out/"verified.npz",keys=keys,dense=dense,winner=recorded,**extra)
     costs.update(dense_error=j.jr.parity(y.ravel(),dense.ravel()),
                  winner_error=j.jr.parity(y.ravel(),recorded.ravel()),
                  seconds=perf_counter()-start)

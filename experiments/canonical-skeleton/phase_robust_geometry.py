@@ -42,7 +42,7 @@ def materialize(s,i,j,op):
             z["record"].update(decision="phase_extraction_reject",phase_error=str(exc))
     return z
 
-def directional_scores(points):
+def directional_scores(points, *, ties=None):
     """Retain float64 through filtering, reduction, winner selection and phase storage."""
     unique=[];index={};lookup=[]
     for p in points:
@@ -58,6 +58,10 @@ def directional_scores(points):
         sim=refs@z.T
         scores[:,j]=sim.max(1)
         winner[:,j]=sim.argmax(1)
+        if ties is not None:
+            # Target by source. Keep the first argmax even on numerical ties.
+            gap = scores[:,j,None]-sim
+            ties.append(np.stack(((gap==0).sum(1),(gap<=1e-12).sum(1)),axis=-1))
     return scores,winner,np.asarray(lookup),n
 
 def keys_for(options):
