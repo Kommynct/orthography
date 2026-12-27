@@ -9,7 +9,7 @@ from math import fsum
 import numpy as np
 
 from joint_competition import initialize, objective, preference, transition
-from aperture_flow import redistribute as allocate
+from open_sweep import redistribute as allocate
 
 
 def domain(n):

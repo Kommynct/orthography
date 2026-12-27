@@ -28,7 +28,10 @@ def restart(folder):
     begin = perf_counter()
     name = folder.name
     summary = read(folder/"measurement.json")
-    records,group,archive,rendering = rebuild(folder,name,lambda g:support.guards(g,dual=True))
+    from verify_turn_pixels import capture,record
+    with capture() as observed:
+        records,group,archive,rendering = rebuild(folder,name,lambda g:support.guards(g,dual=True))
+    record(group,archive,observed,folder)
     assert [r["state"] for r in records]==read(folder/"search/response.json")["final"]
     local,kept = check_support.inspect(archive)
     samples = assess(group,True)

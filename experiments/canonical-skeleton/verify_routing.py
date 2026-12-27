@@ -187,8 +187,9 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
         assert last["loads"][i]==r["load"]==load
         src,dst = items[pivot[i]],items[i+16]
         assert r["missing"]==len(src["local"]["missing"])
-        from verify_apertures import check_change
-        check_change(src["local"]["axis"],dst["local"]["axis"],r)
+        from verify_open_sweep import check_change
+        signal = np.asarray(priority[i])/np.max(np.abs(priority),axis=0)
+        check_change(src["local"]["axis"],dst["local"]["axis"],r,signal)
     shifted.update(range(16,20))
     assert shifted=={k for k,z in enumerate(items) if z["phases"]==2}
     matched = [v for v in groups if all(v[i] in (pivot[i],16+i) for i in SLOTS)]
@@ -331,7 +332,7 @@ def review(reply,folder,scores,trace,anchor,required,row,step,rank,detail,report
     fixed = [k for k,p in enumerate(PAIRS) if all(chosen[i]==pivot[i] for i in p)]
     for k in fixed:
         assert np.array_equal(prior.reshape(6,25)[k],after.reshape(6,25)[k])
-    shared = {16+i for i,e in enumerate(last["edits"]) if e["action"]=="aperture flow"}
+    shared = {16+i for i,e in enumerate(last["edits"]) if e["action"]=="open sweep"}
     off,on = partition(matched,shared)
     excluded,included = partition(groups,shared)
     assert len(off)==2**(4-len(shared)) and pivot in off
