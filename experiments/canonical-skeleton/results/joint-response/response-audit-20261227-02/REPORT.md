@@ -1,0 +1,9 @@
+# D7b. GitHub rejected the workflow before job allocation
+
+[Source](https://github.com/Kommynct/orthography/commit/e96c3ad3714fbda6b03f4af10deddefb9af78524) · [Request](https://github.com/Kommynct/orthography/commit/c758cca7a1ba39bda2f8cf09aa2ada27a5eb05e8) · [Source run](https://github.com/Kommynct/orthography/actions/runs/52037627116) · [Request run](https://github.com/Kommynct/orthography/actions/runs/52037669033) · [Precision amendment](../../../FORK_REPAIR_PRECISION.md)
+
+Both push records show attempt 1, conclusion failure and zero jobs. Creation and completion were simultaneous at 01:23:46 and 01:24:10 UTC on 27 December 2026. The check suites were 140683339610 and 140683458314. No step executed. No runner log, measurements, artifact, checksum set or automatic archive exists. The branch stayed at the request SHA. This is a manual execution-failure record. Neither geometry nor the precision fix was tested by these pushes.
+
+The GitHub integration returned no check annotation. The [first shell block](https://github.com/Kommynct/orthography/blob/e96c3ad3714fbda6b03f4af10deddefb9af78524/.github/workflows/response-audit.yml#L30) contains 21,337 characters after removing YAML indentation, including its final newline. The previous executed block contained 20,754. The new block exceeds the [documented 21,000 limit](https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/workflow-syntax.md#jobsjob_idstepsrun). This independently sufficient defect is consistent with the failure before path filtering. The request followed while the source validation failure was appearing in the branch listing. Check source validation separately before future requests.
+
+[Prospective correction](../../../FORK_REPAIR_PREFLIGHT.md) retains every pin and freezes the unchanged D7 measurement. Do not rerun either failed entry.

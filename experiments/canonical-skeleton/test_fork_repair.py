@@ -12,6 +12,28 @@ from response_audit import ROOT, read
 
 
 class ForkTests(unittest.TestCase):
+    def test_response_workflow_limits_and_manifest(self):
+        import re
+        root = Path(__file__).resolve().parents[2]
+        text = (root/".github/workflows/response-audit.yml").read_text()
+        commands = re.findall(r"^        run: \|\n((?:          [^\n]*\n)+)",text,re.M)
+        self.assertEqual(len(commands),text.count("        run:"))
+        self.assertGreaterEqual(len(commands),4)
+        for command in commands:
+            self.assertLessEqual(sum(len(line)-10 for line in command.splitlines(True)),21000)
+        files = (root/"ci/response-audit-inputs.txt").read_text().splitlines()
+        pinned = set()
+        for entry in files:
+            digest,path = entry.split()
+            self.assertRegex(digest,r"^[0-9a-f]{40}$")
+            self.assertNotIn(path,pinned)
+            self.assertTrue((root/path).is_file())
+            pinned.add(path)
+        self.assertGreaterEqual(len(pinned),137)
+        self.assertGreaterEqual(sum(path.endswith("/SHA256SUMS") for path in pinned),20)
+        self.assertTrue({"ci/hosted.lock","PROJECT_STATE.md",
+                         "experiments/canonical-skeleton/verify_fork_repair.py"}<=pinned)
+
     def test_prior_evidence(self):
         d6 = ROOT/"response-audit-20261226-01"
         summary = read(d6/"summary.json")
