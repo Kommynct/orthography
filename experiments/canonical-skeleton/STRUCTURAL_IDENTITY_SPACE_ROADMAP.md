@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v16 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v17 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D13](results/joint-response/response-audit-20261227-09/REPORT.md) keeps both holes but fails optical vacancy and four unchanged comparisons. Test a single opening on a through interval. No optimizer or scale increase.
+Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D14](results/joint-response/response-audit-20261227-10/REPORT.md) verifies protected progress with 16 fully supported fixed failures. Establish the missing repair with a generated problem. No proposer or scale increase.
 
 ## 1. Success and claim boundaries
 
@@ -69,11 +69,13 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 
 **Single edit first.** Freeze one fresh four-member endpoint jointly, then derive a starting group by one reversible physical change to one identity. Predeclare the forward repair. Require distinct shapes, eligible and supported states, three mutually clear fixed rivals, actual incident failures and incident passes at risk. Measure both states fully even on rejection. Verify the forward result equals the declared endpoint. A clear start offers no repair. A feasible endpoint without a qualifying edge establishes bounded existence only. Preserve the first obstruction. Never screen or replace a case after seeing its outcomes. [Why this test](ARCHITECTURE_REVIEW.md#smallest-positive-test).
 
-[D14](OPEN_CHORD.md) opens one chord while preserving the extension. Both fork and paired openings become rivals of the edited member. Keep every support and placement requirement.
+[D15](GENERATED_OPPORTUNITIES.md) generates one reversible curvature change. Reuse D14 as the supported finite negative. Derive obligations from geometry, verify the intended intervention independently and retain the full transaction test.
 
 **Then isolate coupling.** On a disjoint four-state control measure 00, 10, 01 and 11. Check both single edits, direct simultaneous repair and both orders from saved intermediates. A successful route needs protected progress first and complete repair second. For a coupled pass conflict require all four states eligible and supported, both changes confirmed, only 11 feasible, direct repair qualified and neither order viable. Each single edit must break an initially passing row on the edited pair that passes jointly. Report overlap. Tied peaks or nonzero mixed differences alone cannot establish coupling. Necessity is limited to these edits. [Counterexample](ARCHITECTURE_REVIEW.md#how-to-test-coupling-20-december-2026).
 
 **Before comparing proposers**, independently establish single-edit, joint-only, finite-negative, locally flat and mixed opportunities. Include real passes at risk, nuisance traps, broad curvature and signed topology. Define the finite domain and local perturbations before inspection. Use fresh controls with verified answer isolation for blind tests. Exposed diagnostics cannot be seeds, targets or hidden challenges. No larger pool or repeat of unchanged attempts.
+
+**Work toward construction.** Use one explicit physical question per development request. Generate the problem from the frozen intervention and verify the resulting geometry independently. Stop writing position-specific expected answers into acceptance. Reuse already bounded negatives and discrepancies. Retire exposed geometries, generator conventions and answer files from construction. Once opportunities exist, challenge recovery on disjoint problems with tested isolation, then construct from the joint empty state. No control marks completion of those later steps.
 
 ### Scaling ledger
 

@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [D13](results/joint-response/response-audit-20261227-09/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D14](results/joint-response/response-audit-20261227-10/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Separate the experiment generator from the constructor, 27 December 2026
+
+[D14](results/joint-response/response-audit-20261227-10/REPORT.md) clears 6,535 failures without a new failure or a single unsupported view. Sixteen failures on an unchanged pair remain. The exhaustive binary negative is useful even with verified progress. No more negative fixture is needed for that question.
+
+The recent tests repeatedly hard-coded both coordinates and a matching verifier by slot. This couples the physical question to an expected answer and gives little evidence about transfer. Replace that arrangement with [a frozen intervention design](GENERATED_OPPORTUNITIES.md), one joint draw before scoring and geometry-derived support checks. Test a curved division with movable inner contours and unchanged outer poles. Reuse the transaction, scoring and archive code across one or two changes. Keep both endpoints fully supported on every qualifying edge.
+
+The diagnostic design deliberately specifies relationships. Its output, parameters and topology choices are excluded from proposal inputs and from the eventual unrestricted joint activation. A generated opportunity remains exposed. Generating examples cannot advance the blind recovery or construction gates.
 
 ## A surviving cavity cannot establish an empty neighborhood, 27 December 2026
 

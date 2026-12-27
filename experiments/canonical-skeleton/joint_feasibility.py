@@ -112,7 +112,7 @@ def pair_charts(groups,out,*,include_direct=False):
     return rows
 
 
-def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=False):
+def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=False,directions=False):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(t.PHASES)==33 and len(set(t.PHASES))==33 and
           t.PHASES[:9]==j.AUDIT and j.jr.LIMIT==.74 and j.jr.EPS==1e-6 and
@@ -132,7 +132,7 @@ def measure(out,*,produce=factorial,inspect=guards,intro=None,include_direct=Fal
             save(out/(name+"-guards.json"),inspect(group))
         audited = perf_counter()
         full = list(groups.values())
-        j.measure(full,t.PHASES,out/"full.npz",within=True)
+        j.measure(full,t.PHASES,out/"full.npz",within=True,directions=directions)
         scored = perf_counter()
         peaks = d.witness_chart(full,out,NAMES,phase_count=33,filename="full.npz")
         save(out/"measurement.json",dict(work=d.work(full),winners=peaks,
@@ -195,7 +195,7 @@ def classify(moves,arms,interaction,cover,directions):
                 joint_only_under_rule=exclusive,all_guards_and_support=clean,outcome=outcome)
 
 
-def decide(out,*,change=edit,require_direction=False):
+def decide(out,*,change=edit,require_direction=False,protect_source=False):
     begin = perf_counter()
     proof = read(out/"restart.json")
     direct = t.wire(read(out/"11.json"))
@@ -239,13 +239,20 @@ def decide(out,*,change=edit,require_direction=False):
         fixed = np.array([not changed.intersection((l,r)) for l,r,*_ in t.IDS])
         verified = not require_direction or all(proof["edits"][NAMES[s+1]]["direction_confirmed"]
                                                 for s in changed)
-        row = j.jr.restoration(x[i],x[h],y[i],y[h],PARTS,base_ok=arms[u]["valid"] and verified,
+        at_risk = int(np.count_nonzero((x[i]<=.74)&~fixed))
+        incident = int((~fixed).sum())-at_risk
+        source = arms[u]["valid"] and verified
+        if protect_source:
+            source = source and arms[u]["retained"] and min(at_risk,incident)>0
+        row = j.jr.restoration(x[i],x[h],y[i],y[h],PARTS,base_ok=source,
                                trial_ok=arms[v]["valid"],retained=arms[v]["retained"])
         if require_direction:
             row["edits_verified"] = verified
         row["fixed_error"] = max(j.jr.parity(z[i,fixed],z[h,fixed]) for z in (x,y))
         check(row["fixed_error"]<=1e-12,"unchanged score drift")
-        row["at_risk"] = int(np.count_nonzero((x[i]<=.74)&~fixed))
+        row["at_risk"] = at_risk
+        if protect_source:
+            row["incident_failures"] = incident
         # Every edge is a separate file. The two order comparisons never mutate 00.
         key = u+"-"+v
         row["checkpoint"] = t.transaction(out/(key+"-state.json"),payload[u],payload[v],row["replace"])

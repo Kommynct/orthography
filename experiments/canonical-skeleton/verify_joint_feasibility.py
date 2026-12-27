@@ -58,6 +58,7 @@ def inspect_guard(g,*,view_check=None,holes=(0,0,0,1)):
         yes &= min(r)>2e-6
     unresolved = [[i,k] for i,k in PAIRS if g["axes"][i]["key"]==g["axes"][k]["key"]
                   or g["regions"][i]==g["regions"][k]]
+    unresolved.extend([i,"axis"] for i,ax in enumerate(g["axes"]) if ax.get("uncertified"))
     assert g["unresolved"]==unresolved
     yes = yes and not (unresolved or g["copies"] or g["nine"]["exact_PL_copies"])
     assert yes==g["passed"]
@@ -171,7 +172,7 @@ def tables(out):
     return x,y
 
 
-def verify(out,*,inspect=inspect_guard,require_direction=False):
+def verify(out,*,inspect=inspect_guard,require_direction=False,protect_source=False):
     start = perf_counter()
     rows = index(out)
     x,y = tables(out)
@@ -223,6 +224,9 @@ def verify(out,*,inspect=inspect_guard,require_direction=False):
                            for slot,key in enumerate(("10","01")) if a[slot]!=b[slot])
             assert m["edits_verified"]==verified
             improves &= verified
+        if protect_source:
+            improves &= retained[a] and 0<m["at_risk"]<int((~fixed).sum())
+            assert m["incident_failures"]==int((~fixed).sum())-m["at_risk"]
         progress[a,b] = bool(allowed[a] and allowed[b] and retained[b] and stable and improves)
         replace[a,b] = progress[a,b] and feasible[b]
         assert m["preserved"]==stable and m["progress"]==progress[a,b]
