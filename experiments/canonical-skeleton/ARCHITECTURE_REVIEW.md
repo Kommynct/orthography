@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E20](results/joint-response/response-audit-20261227-47/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E21a](results/joint-response/response-audit-20261227-49/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Verify the untouched members before choosing what to change, 27 December 2026
+
+[E21a](results/joint-response/response-audit-20261227-49/REPORT.md) matched the sealed submission after correcting the tag representation. Preserve the [failure](results/joint-response/response-audit-20261227-48/REPORT.md), typed preflight, original measurements and independent reconstruction. A recovery must bind every original input and reproduce all completed tables. No replacement draw.
+
+One applied turn lost required depth after fitting even with no fitted reversal on the development views. Retire that rule. Keep the measurements. A and C illustrate a different limit. Uniform changes in terminal and core extent left a failed crossing between related junction structures. C had intact paths and still failed on a second pair. Every slot pair can pass separately on each start. Known failures exhaust A and C. B needs another placement before any of its three open groups could be decided.
+
+Counting the programs needed to eliminate all passes is useful when passes exist. When none exist, identify which members must change to cover the known failures, and whether the unaffected remainder has actually cleared all its checks. Compare that requirement with the edit sources in the journal. A different choice of target and a more expressive deformation make different predictions. Reuse exposed tables first. No cover certifies a successful deformation.
 
 ## Separate the physical turn from the comparison it participates in, 27 December 2026
 
