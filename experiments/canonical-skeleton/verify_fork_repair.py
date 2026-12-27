@@ -21,12 +21,13 @@ PAIRS = list(combinations(range(4),2))
 SIZES = (14,18,24)
 
 
-def index(out):
+def index(out,names=NAMES):
     spec = read(out/"index.json")
     views = ["axis"]+[f"{s}/{v}" for s in SIZES for v in ("raw","minimized")]
     rows = [[i,k,ch,p,q] for i,k in PAIRS for ch in views
             for p,q in product(range(1 if ch=="axis" else 33),repeat=2)]
-    assert spec["arms"]==NAMES and spec["moves"]==[NAMES]
+    assert len(names)>=2 and len(set(names))==len(names)
+    assert spec["arms"]==list(names) and spec["moves"]==[[names[0],n] for n in names[1:]]
     assert spec["directions"]==["right_to_left","left_to_right"]
     assert spec["ties"]==["exact","gap_at_most_1e-12"]
     assert len(rows)==39210 and spec["rows"]==rows
@@ -174,12 +175,12 @@ def inspect(g):
     return prior.inspect_guard(g,view_check=view)
 
 
-def restart(out,*,program=prescribed,observe=guards,validate=inspect,edit_check=confirm):
+def restart(out,*,program=prescribed,observe=guards,validate=inspect,edit_check=confirm,names=NAMES):
     begin = perf_counter()
-    rows = index(out)
+    rows = index(out,names)
     groups,checks = [],[]
     rendering = 0.
-    for h,name in enumerate(NAMES):
+    for h,name in enumerate(names):
         records = read(out/(name+".json"))
         assert [r["identity"] for r in records]==list(range(4)) and all(r["operation"]==name for r in records)
         t.reload_bytes(prior.saved(records))
@@ -207,62 +208,37 @@ def restart(out,*,program=prescribed,observe=guards,validate=inspect,edit_check=
         checks.append(check)
     edit = edit_check(groups,checks)
     audited = perf_counter()
-    proof = d.verify(groups,out,expected_groups=2,within=True,phase_count=33,filename="full.npz")
+    proof = d.verify(groups,out,expected_groups=len(names),within=True,phase_count=33,filename="full.npz")
     cost = read(out/"measurement.json")["work"]
-    assert proof["requests"]==cost["point_requests"]==1592
+    assert proof["requests"]==cost["point_requests"]==len(names)*796
     assert proof["transforms"]==cost["directed_transform_scores"]>0
     assert proof["hits"]==cost["cache_hits"]
     assert max(proof[k] for k in ("dense_error","winner_error","direction_error","selected_error"))<=1e-12
-    save(out/"restart.json",dict(verified=True,rows=2*len(rows),edit=edit,independent=proof,
+    save(out/"restart.json",dict(verified=True,rows=len(names)*len(rows),edit=edit,independent=proof,
          render_extract_seconds=rendering,guard_and_integrity_seconds=audited-begin-rendering,
          seconds=perf_counter()-begin,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 
-def tables(out):
-    keys = [[i,k,h,h] for i,k in PAIRS for h in range(2)]
+def tables(out,width=2):
+    keys = [[i,k,h,h] for i,k in PAIRS for h in range(width)]
     with np.load(out/"full.npz",allow_pickle=False) as f,np.load(out/"verified.npz",allow_pickle=False) as v:
         assert f["keys"].tolist()==v["keys"].tolist()==keys
         x,y = f["values"],v["dense"]
-        assert x.shape==(12,6535) and f["directed"].shape==(12,6535,2)
+        assert x.shape==(6*width,6535) and f["directed"].shape==(6*width,6535,2)
         compare(x,y)
         compare(x,v["winner"])
         for other in ("maxima","selected"):
             compare(f["directed"],v[other])
         ties = f["tie_counts"]
-        assert ties.shape==(12,6535,2,2) and 1<=ties.min()<=ties.max()<=1200
+        assert ties.shape==(6*width,6535,2,2) and 1<=ties.min()<=ties.max()<=1200
         assert (ties[:,:,:,0]<=ties[:,:,:,1]).all()
         for z in (f["directed"],v["maxima"]):
-            compare(z[6::2],z[7::2])
-        return tuple(np.stack([z[h::2].ravel() for h in range(2)]) for z in (x,y))
+            for h in range(1,width):
+                compare(z[3*width::width],z[3*width+h::width])
+        return tuple(np.stack([z[h::width].ravel() for h in range(width)]) for z in (x,y))
 
 
-def verify(out,*,validate=inspect):
-    start = perf_counter()
-    rows = index(out)
-    x,y = tables(out)
-    result,control = read(out/"summary.json"),read(out/"control.json")
-    proof = read(out/"restart.json")
-    assert result["request"]==os.environ["GITHUB_SHA"] and result["restart"]==proof and proof["verified"]
-    assert (out/"provenance.txt").read_text().splitlines()[:2]==[result["request"],result["source"]]
-    assert result["rows"]==x.size==78420 and result["status"]=="DIAGNOSTIC_ONLY"
-    assert result["observation_renders"]==528 and result["raw_masks"]==result["minimized_masks"]==1584
-    eligible,feasible,data = [],[],[]
-    for h,name in enumerate(NAMES):
-        g = read(out/(name+"-guards.json"))
-        ok,kept = validate(g)
-        arm = control["arms"][name]
-        assert arm["valid"]==ok and arm["retained"]==kept and arm["misses"]==g["misses"]
-        eligible.append(ok and kept)
-        feasible.append(bool(ok and kept and y[h].max()<=.74))
-        data.append(prior.saved(read(out/(name+".json"))))
-        counts = (y[h].reshape(6,-1)>.74).sum(1)
-        failed = [list(pair) for pair,n in zip(PAIRS,counts,strict=True) if n]
-        assert arm["failed"]==failed and arm["uncovered"]==[p for p in failed if 0 not in p]
-        assert arm["feasible"]==feasible[-1] and arm["worst"][0]==x[h].argmax()
-        assert [p["flags"] for p in arm["by_pair"]]==counts.tolist()
-        for key in ("filled","raw","minimized"):
-            assert (out/f"{name}-audit-{key}.png").stat().st_size
-    m = control["move"]
+def transition(out,rows,x,y,eligible,feasible,data,m,confirmed,tag):
     risk = sum(0 in row[:2] and score<=.74 for row,score in zip(rows,y[0],strict=True))
     assert m["at_risk"]==risk and m["incident_failures"]==19605-risk
     assert m["covered"]==(y[0,19605:].max()<=.74)
@@ -277,22 +253,65 @@ def verify(out,*,validate=inspect):
             return max(0.,u.max()-.74)
         stable &= all(excess(z[0,family==k])>=excess(z[1,family==k]) for k in range(3))
         gain &= excess(z[0])-excess(z[1])>1e-6
-    assert m["edit_confirmed"]==proof["edit"]["confirmed"] and m["preserved"]==stable
+    assert m["edit_confirmed"]==confirmed and m["preserved"]==stable
     progress = bool(all(eligible) and 0<risk<19605 and m["edit_confirmed"] and stable and gain)
     replace = progress and feasible[1]
     assert m["progress"]==progress and m["replace"]==replace and m["feasible"]==feasible[1]
-    assert result["decision"]==dict(start_feasible=feasible[0],end_feasible=feasible[1],
-                                     progress=progress,replace=replace)
     assert not replace or m["covered"]
-    installed = (out/"state.json").read_bytes()
+    installed = (out/("state"+tag+".json")).read_bytes()
+    assert m["checkpoint"]["file"]=="state"+tag+".json"
     assert installed==data[int(replace)] and not list(out.glob("*.stage"))
     for k,v in zip(("original","trial","result"),[*data,installed],strict=True):
         assert m["checkpoint"][k]==sha256(v).hexdigest()
+    assert (out/("lost"+tag+".png")).exists()==bool(m["new"])
+    assert (out/("repaired"+tag+".png")).exists()==bool(m["repaired"])
+    return dict(start_feasible=feasible[0],end_feasible=feasible[1],progress=progress,replace=replace)
+
+
+def verify(out,*,validate=inspect,names=NAMES,conclude=None,reuse=0):
+    start = perf_counter()
+    n = len(names)
+    rows = index(out,names)
+    x,y = tables(out,n)
+    result,control = read(out/"summary.json"),read(out/"control.json")
+    proof = read(out/"restart.json")
+    assert result["request"]==os.environ["GITHUB_SHA"] and result["restart"]==proof and proof["verified"]
+    assert (out/"provenance.txt").read_text().splitlines()[:2]==[result["request"],result["source"]]
+    assert result["rows"]==x.size==39210*n and result["status"]=="DIAGNOSTIC_ONLY"
+    assert result.get("reused_placements",0)==read(out/"measurement.json").get("reused_placements",0)==reuse
+    assert result["observation_renders"]==264*n-reuse
+    assert result["raw_masks"]==result["minimized_masks"]==3*(264*n-reuse)
+    eligible,feasible,data = [],[],[]
+    for h,name in enumerate(names):
+        g = read(out/(name+"-guards.json"))
+        ok,kept = validate(g)
+        arm = control["arms"][name]
+        assert arm["valid"]==ok and arm["retained"]==kept and arm["misses"]==g["misses"]
+        eligible.append(ok and kept)
+        feasible.append(bool(ok and kept and y[h].max()<=.74))
+        data.append(prior.saved(read(out/(name+".json"))))
+        counts = (y[h].reshape(6,-1)>.74).sum(1)
+        failed = [list(pair) for pair,n in zip(PAIRS,counts,strict=True) if n]
+        assert arm["failed"]==failed and arm["uncovered"]==[p for p in failed if 0 not in p]
+        assert arm["feasible"]==feasible[-1] and arm["worst"][0]==x[h].argmax()
+        assert [p["flags"] for p in arm["by_pair"]]==counts.tolist()
+        for key in ("filled","raw","minimized"):
+            assert (out/f"{name}-audit-{key}.png").stat().st_size
     for label in ("controls","generated-axes","raw-controls","minimized-controls","witnesses",
                   *(f"pair-{i}-{k}" for i,k in PAIRS)):
         assert (out/(label+".png")).stat().st_size
-    assert (out/"lost.png").exists()==bool(m["new"])
-    assert (out/"repaired.png").exists()==bool(m["repaired"])
+    answers = {}
+    single = n==2
+    if not single:
+        assert set(control["moves"])==set(names[1:])
+    for h,name in enumerate(names[1:],1):
+        tag = "" if single else "-"+name
+        move = control["move"] if single else control["moves"][name]
+        edit = proof["edit"] if single else proof["edit"][name]
+        selected = [[z[0],z[h]] for z in (eligible,feasible,data)]
+        answers[name] = transition(out,rows,x[[0,h]],y[[0,h]],*selected,move,edit["confirmed"],tag)
+    expected = (answers[names[1]] if single else conclude(out,answers,proof,control,x,y))
+    assert result["decision"]==expected
     save(out/"verification.json",dict(verified=True,rows=x.size,directional_maxima=x.size*2,
          confirmed_winners=x.size*2,decision=result["decision"],seconds=perf_counter()-start,
          peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))

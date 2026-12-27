@@ -1,8 +1,8 @@
 # Joint geometric feasibility and learned reading
 
-Active roadmap v20 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
+Active roadmap v21 · 27 December 2026 · [Live checkpoint](../../PROJECT_STATE.md) · [Architecture and evidence](ARCHITECTURE_REVIEW.md) · [Contract](../../docs/CONTRACT.md) · [Restored constraints](STRUCTURAL_RESTORATION_PROTOCOL.md) · [Acceptance v1](../../ci/protocols/acceptance-v1.json)
 
-Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) establishes a complete supplied single repair. Measure protected coupling on a disjoint four-state problem.
+Work on the first unmet exit condition. **Stages 1 and 2 remain open.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) establishes coupling with both first steps blocked by lost passes. Test mixed and locally flat opportunities in one matched comparison.
 
 ## 1. Success and claim boundaries
 
@@ -69,9 +69,9 @@ After the opportunity tests, compare [methods](ARCHITECTURE_REVIEW.md#methods-re
 
 **Single edit established.** [D17](results/joint-response/response-audit-20261227-13/REPORT.md) opens one chord in an eligible, fully supported group of four with real failures and passes at risk. The declared endpoint and the reloaded result agree. The isolated transaction replaces the start. Retire this draw. Keep the [original requirements](ARCHITECTURE_REVIEW.md#smallest-positive-test) binding on all subsequent claims.
 
-[D18](GENERATED_OPPORTUNITIES.md) uses the same [generator](opportunity_program.py) for the [two-edit test](opportunity_spec.json), including both orders and the direct change.
+[D19](GENERATED_OPPORTUNITIES.md) tests [signed and axis access](opportunity_spec.json) against both scales of a thickness change and exact refinement. Keep the two opportunity decisions separate.
 
-**Then isolate coupling.** On a disjoint four-state control measure 00, 10, 01 and 11. Check both single edits, direct simultaneous repair and both orders from saved intermediates. A successful route needs protected progress first and complete repair second. For a coupled pass conflict require all four states eligible and supported, both changes confirmed, only 11 feasible, direct repair qualified and neither order viable. Each single edit must break an initially passing row on the edited pair that passes jointly. Report overlap. Tied peaks or nonzero mixed differences alone cannot establish coupling. Necessity is limited to these edits. [Counterexample](ARCHITECTURE_REVIEW.md#how-to-test-coupling-20-december-2026).
+**Coupling established for two declared edits.** [D18](results/joint-response/response-audit-20261227-14/REPORT.md) confirms all four corners eligible and supported, both interventions, only 11 feasible, direct repair qualified, neither order viable and specific shared rows broken by each single edit and restored jointly. Each second step would work. Future tests still require actual pass conflicts, both orders and [all five transactions](JOINT_FEASIBILITY.md). Allow set-relative changes to currently clear members.
 
 **Before comparing proposers**, independently establish single-edit, joint-only, finite-negative, locally flat and mixed opportunities. Include real passes at risk, nuisance traps, broad curvature and signed topology. Define the finite domain and local perturbations before inspection. Use fresh controls with verified answer isolation for blind tests. Exposed diagnostics cannot be seeds, targets or hidden challenges. No larger pool or repeat of unchanged attempts.
 

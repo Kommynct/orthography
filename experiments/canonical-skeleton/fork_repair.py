@@ -80,39 +80,61 @@ def cases():
 
 
 def panels(groups,out):
+    names = list(groups)
     records = {}
     def add(label,**kwargs):
-        records[label] = d.witness_chart(list(groups.values()),out,NAMES,
+        records[label] = d.witness_chart(list(groups.values()),out,names,
                     phase_count=33,filename="full.npz",chart=label+".png",**kwargs)
     add("witnesses")
     for i,k in PAIRS:
         add(f"pair-{i}-{k}",pair=(i,k))
     with np.load(out/"full.npz",allow_pickle=False) as table:
-        x,y = table["values"][::2].ravel(),table["values"][1::2].ravel()
-    for label,bad,clear in (("repaired",x,y),("lost",y,x)):
-        field = np.flatnonzero((bad>.74)&(clear<=.74))
-        if field.size:
-            add(label,fixed_row=int(field[bad[field].argmax()]))
+        scores = table["values"].reshape(6,len(names),6535).transpose(1,0,2).reshape(len(names),-1)
+    x = scores[0]
+    for name,y in zip(names[1:],scores[1:],strict=True):
+        suffix = "-"+name if len(names)>2 else ""
+        for label,bad,clear in (("repaired",x,y),("lost",y,x)):
+            field = np.flatnonzero((bad>.74)&(clear<=.74))
+            if field.size:
+                add(label+suffix,fixed_row=int(field[bad[field].argmax()]))
     return records
 
 
-def measure(out,*,produce=cases,inspect=guards,intro=INTRO):
+def reuse_offsets(group,source):
+    """Same public pipeline and phases within one call. Never used by the restart."""
+    check(t.snapshot(group[1:])==t.snapshot(source[1:]),"changed fixed path or program")
+    extend(group[:1])
+    for new,old in zip(group[1:],source[1:],strict=True):
+        check(len(new["phases"])==5 and len(old["phases"])==33,"reuse dimensions")
+        check(new["record"]["identity"]==old["record"]["identity"],"fixed identity")
+        new["phases"].extend(old["phases"][5:])
+    return 3*(33-5)
+
+
+def measure(out,*,produce=cases,inspect=guards,intro=INTRO,names=NAMES,reuse_fixed=False):
     begin = perf_counter()
     check(len(t.IDS)==39210 and len(set(t.PHASES))==len(t.PHASES)==33 and
           t.PHASES[:9]==j.AUDIT and len(d.GRID)==1200 and q.c.CFG["analysis_px"]==112
           and a.ADV==22 and j.jr.LIMIT==.74 and j.jr.EPS==1e-6, "observer")
-    save(out/"index.json",dict(arms=NAMES,moves=[NAMES],rows=t.IDS,phases=t.PHASES,
+    check(len(names)>=2 and len(set(names))==len(names),"group names")
+    moves = [(names[0],v) for v in names[1:]]
+    save(out/"index.json",dict(arms=names,moves=moves,rows=t.IDS,phases=t.PHASES,
          transforms=d.GRID,layer=t.LAYER,directions=["right_to_left","left_to_right"],
          ties=["exact","gap_at_most_1e-12"]))
     groups = {}
+    reused = 0
     try:
         for name,states in produce().items():
             group = j.export(states,name,out)
             groups[name] = group
             check(t.snapshot(group)==payload(states),"export changed")
-            extend(group)
+            if reuse_fixed and name!=names[0]:
+                reused += reuse_offsets(group,groups[names[0]])
+            else:
+                extend(group)
             np.savez_compressed(out/(name+"-audit-pixels.npz"),**j.raster_arrays(group))
             j.r.phase_charts(group,out,name+"-audit",range(33))
+        check(tuple(groups)==tuple(names),"arm coverage or order")
         rendered = perf_counter()
         for name,group in groups.items():
             save(out/(name+"-guards.json"),inspect(group))
@@ -120,14 +142,17 @@ def measure(out,*,produce=cases,inspect=guards,intro=INTRO):
         full = list(groups.values())
         j.measure(full,t.PHASES,out/"full.npz",within=True,directions=True)
         scored = perf_counter()
-        save(out/"measurement.json",dict(work=d.work(full),witnesses=panels(groups,out),
+        save(out/"measurement.json",dict(work=d.work(full),witnesses=panels(groups,out),reused_placements=reused,
              render_extract_seconds=rendered-begin,guard_seconds=audited-rendered,
              primary_seconds=scored-audited))
     finally:
         if groups:
             d.gallery(groups,out,list(intro))
             with (out/"GALLERY.md").open("a") as stream:
-                for label in (*(f"pair-{i}-{k}" for i,k in PAIRS),"repaired","lost"):
+                labels = [f"pair-{i}-{k}" for i,k in PAIRS]
+                labels.extend(p.stem for p in sorted(out.glob("*.png"))
+                              if p.stem.split("-")[0] in ("repaired","lost"))
+                for label in labels:
                     if (out/(label+".png")).exists():
                         stream.write(f"\n## {label}\n\n![{label}]({label}.png)\n")
     save(out/"primary-cost.json",dict(seconds=perf_counter()-begin,

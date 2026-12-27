@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D17](results/joint-response/response-audit-20261227-13/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D18](results/joint-response/response-audit-20261227-14/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Permit edits outside the original conflict, 27 December 2026
+
+[D18](results/joint-response/response-audit-20261227-14/REPORT.md) establishes a direct coupled repair. Both single edits break all 6,535 rows between the edited identities. Either second step repairs the intermediate in isolation. Neither order preserves the initial passes. The second identity was absent from the original conflict. Restricting the editable set to the failed pairs would exclude the verified repair. Keep the whole state editable under protection.
+
+Use one [matched problem](mixed_access.py) for both remaining questions. Change radius locally and at a physical scale. Compare subdivision with explicit routing. Open the graph with and without the signed layer. A real signed divider can survive an axis edit. Flat local scores alone cannot diagnose lost physical access.
 
 ## Keep the evidence of repair separate from discovery, 27 December 2026
 

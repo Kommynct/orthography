@@ -127,11 +127,11 @@ def restart(out,plan):
         prior.restart(out,measure_guards=observe,inspect=inspect,confirm=confirm)
 
 
-def directional(out,one):
-    names = audit.NAMES if one else ARMS
-    moves = [tuple(names)] if one else MOVES
+def directional(out,one,*,variants=None):
+    names = variants if variants is not None else audit.NAMES if one else ARMS
+    moves = [(names[0],n) for n in names[1:]] if one else MOVES
     width = len(names)
-    if one:
+    if one and width==2:
         record = read(out/"control.json")["witness"]
     else:
         record = read(out/"turnover.json")
@@ -153,7 +153,7 @@ def directional(out,one):
             for arr in (z,v["maxima"]):
                 audit.compare(arr[i::width][fixed],arr[j::width][fixed])
             flip,win = [f[key][i::width]!=f[key][j::width] for key in ("reverse","transform")]
-            item = record if one else record["changes"][u+"-"+w]
+            item = record if one and width==2 else record["changes"][u+"-"+w]
             assert item["winner_changes"]==np.flatnonzero(flip|win).tolist()
             assert item["direction_changes"]==flip.sum()
 

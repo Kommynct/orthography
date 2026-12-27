@@ -63,14 +63,14 @@ def measure(out,plan):
         cube.measure(out,**options,include_direct=True,directions=True)
 
 
-def turnover(out):
+def turnover(out,names=cube.NAMES,moves=cube.EDGES):
     with np.load(out/"full.npz",allow_pickle=False) as f:
         def align(z):
-            return z.reshape(6,4,6535).transpose(1,0,2).reshape(4,-1)
+            return z.reshape(6,len(names),6535).transpose(1,0,2).reshape(len(names),-1)
         rev,wins = align(f["reverse"]),align(f["transform"])
         changes = {}
-        for a,b in cube.EDGES:
-            u,v = cube.NAMES.index(a),cube.NAMES.index(b)
+        for a,b in moves:
+            u,v = names.index(a),names.index(b)
             flip = rev[u]!=rev[v]
             changes[a+"-"+b] = dict(winner_changes=np.flatnonzero(flip|(wins[u]!=wins[v])),
                                     direction_changes=flip.sum())
