@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [E16](results/joint-response/response-audit-20261227-43/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E17](results/joint-response/response-audit-20261227-44/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Separate filled area from generating paths, 27 December 2026
+
+[E17](results/joint-response/response-audit-20261227-44/REPORT.md) verified another isolated four on C. A and C had the same choice indices and passed both grids. A gained false junctions twice within one fitted curve. B lost its short projection during pruning, and also failed on supported pairs. Keep both optical and geometric guards. No combination of these results advances the scale.
+
+The repeated-conflict treatment never reached its comparison. The new two-junction paths had intact nominal incidence and satisfied the generating-axis peripheral bound. Their ink exceeded the separate limit even after area centering. Both descendants and parents failed. A fit that only controls arclength leaves this blind spot. Predict area spread from the actual signed region, verify the estimate separately, and keep full export decisive. Preserve the untreated path when this allocation is unavailable. Do not infer anything about pair clearance from ineligible geometry.
+
+New minimum-removal checks distinguish many passing groups from redundancy. B needed two program removals to eliminate all six development passes. After propagating known losses all three remaining groups depend on one program. A and C already had compulsory programs. Retain this analysis alongside exact exclusions and missing work. Hitting sets measure dependence on exact program bytes only.
 
 ## Keep construction opportunities ahead of an extra screen, 27 December 2026
 
