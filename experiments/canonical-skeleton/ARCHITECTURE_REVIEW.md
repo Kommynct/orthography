@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [D11](results/joint-response/response-audit-20261227-07/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [D12](results/joint-response/response-audit-20261227-08/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## A fixed rival loses an opening during filtering, 27 December 2026
+
+[D12](results/joint-response/response-audit-20261227-08/REPORT.md) confirms all 198 new terminals and returning paths and clears 6,535 conflicts. Yet at 14 px one of the two fixed openings disappears at filtering for every placement. The other survives. The edit breaks 2,178 passes and leaves 2,175 fixed failures. Neither redraw nor the new stem explains the earlier loss. No protected progress despite lower excess in each family.
+
+[Divide a single opening](DIVIDE_OPENING.md) by reconnecting its ends. This makes both cavities, their attachment and the empty sites left by both old rails verifiable parts of one physical change. The original observer remains binding.
 
 ## Numerical redraw explains D10, 27 December 2026
 
