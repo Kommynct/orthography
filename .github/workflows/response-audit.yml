@@ -20,9 +20,9 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       PYTHONNOUSERSITE: '1'
-      AUDIT_ID: response-audit-20261227-49
-      AUDIT_MODE: sealed-recovery
-      SOURCE_PARENT: 4401c56eeb43e68e6e3f0178f3eacbbd1023f356
+      AUDIT_ID: response-audit-20261227-50
+      AUDIT_MODE: repair-targets
+      SOURCE_PARENT: 0bcef8ed0b5d538ae8c487bbf5a8284c9b2560b9
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -51,7 +51,7 @@ jobs:
           assert parents('HEAD')==['parent '+r['source_commit']]
           assert parents('HEAD^')==['parent '+os.environ['SOURCE_PARENT']]
           PY
-          test "$(git hash-object ci/response-audit-inputs.txt)" = "e7a0a9c26e355f501af648d5b4a2e16f77215dd0"
+          test "$(git hash-object ci/response-audit-inputs.txt)" = "795e97da68b8753f65be7cfcdddd4e8d1ae9e0b8"
           while read -r expected path; do
             test "$(git hash-object -- "$path")" = "$expected" || { echo "Input mismatch $path" >&2; exit 1; }
             if [[ "$path" == */SHA256SUMS ]]; then
@@ -75,7 +75,7 @@ jobs:
           "$RUNNER_TEMP/physical-env/bin/python" -c 'import numpy,scipy,shapely,PIL; assert (numpy.__version__,scipy.__version__,shapely.__version__,PIL.__version__)==("2.3.5","1.17.0","2.1.2","12.3.0")'
           "$RUNNER_TEMP/physical-env/bin/python" ci/font_runtime.py "$RUNNER_TEMP/physical-fonts"
           "$RUNNER_TEMP/physical-env/bin/python" -I ci/audit_guard.py inventory > "$RUNNER_TEMP/verified-inputs.sha256"
-      - name: Reconstruct the bound E21 reports from archived measurements
+      - name: Check endpoint covers against archived development tables
         id: diagnosis
         run: |
           set -euo pipefail

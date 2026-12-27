@@ -1,0 +1,42 @@
+# E22 · Which members need to move?
+
+Freeze on [0bcef8e](https://github.com/Kommynct/orthography/commit/0bcef8ed0b5d538ae8c487bbf5a8284c9b2560b9) for response-audit-20261227-50, repair-targets. [Roadmap](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [E21a](results/joint-response/response-audit-20261227-49/REPORT.md) · [Contract](../../docs/CONTRACT.md) · [Compute](../../docs/COMPUTE.md)
+
+## Decision
+
+In E21, known failures excluded all 625 groups on A and C even though every slot pair had some passing choice. Counting dependencies of passing groups gives no guidance on either start. The late operation can work on an entirely different program from the one in the chosen group, especially with a mixed structure in reserve. Test whether the search usually misses a necessary target or reaches one and leaves the same relationship in conflict. This is an exposed, finite diagnostic. Do not fit a predictor on the audited outcomes.
+
+[Inputs](repair-sources.json) · [Reader](repair_study.py) · [Covers](repair_targets.py) · [Independent control](verify_repair_targets.py) · [Synthetic tests](test_repair_targets.py)
+
+Use every verified experiment with the common four-slot 625-group design from E11 through E21, including the original E21 receipts and the recovered report as one instance. E11, E12, E13a, E14, E15, E17, E18, E20, E21. Analyze A, B, C separately within each and P as an exact implementation control. H has no such edit group and stays in each original full audit. No observations from an execution failure without completed verification. No new split or acquisition. Both ledgers checked. No geometric examples, audit answers or target data supplied to proposers.
+
+## Fixed group, bounded number of edits
+
+For each group in the ledger prefix before the final simultaneous change, then for every group after purchasing ends, identify every smallest set of up to two program tags needing attention. Hold all other members fixed. A member veto forces inclusion. A duplicate or a known similarity above .74 forces at least one of its two endpoints. Use every paid value, including the axis, all shifts and both directions. Two versions answer different questions.
+
+* Optimistic covers remove all known vetoes. Conditions left unpaid remain unknown.
+* Certified covers additionally touch every missing view and every incomplete pair. Only the **unchanged remainder** has certified development evidence. Each edit invalidates every incident observation until measured anew.
+
+A complete passing group gives one empty set. No cover within two gives an empty list and a lower bound of three. Missing view count and missing score units stay separate. Keep nominal failures even if displacement or another edge is missing. A nominal-only pair owes eighteen units, an absent pair twenty-five. No estimation or rounding near the ceiling. Every recovered field, integer, flag, identity and unmeasured position must match exactly. No changed decisions.
+
+Force singletons and branch on the first uncovered edge. For one group the node bound at depth k is 2^(k+1)−1. At two, at most seven nodes per version. This subroutine has no dependence on a specific number of slots, inventory or graph shape. The **outer** 256 and 625 group enumeration is a small-domain control. No claim to have solved large-domain simultaneous selection. Compare the two bounds in a four by four count matrix, rows optimistic, columns certified, 3 denotes beyond two. Keep the actual sets, defects, missing charges and visit counts in each arm file.
+
+## Observed edits and predictions
+
+For the last pivot compare all sixteen combinations of keeping the original program or taking the actual late alternative per slot. A direct edit uses the exact unedited program as source in every changed slot. The terminal operation names its source, the other operations use the pivot program. An alternative from another source is a replacement. Record both. For every earlier fully measured, locally intact, copy-free group with a failed pair, also test its smallest sets against the same purchased data. Do not infer what an unobserved edit from a different source would have done.
+
+Classify substitutions by local failure or copy first, then demonstrated failed slot pairs that persist, move to a previously clear slot pair, or both. Keep their exact identities and all missing evidence. Otherwise classify as unknown or complete pass. A known veto is sufficient even if other measurements are incomplete. Compare the slot relations, since program identities change. An exact incident pair that disappears may still transfer the problem. No observation from a different permutation, proposal or audit can fill a missing entry.
+
+1. Among fully measured, locally intact, copy-free pivots with a similarity failure and no complete pass in the sixteen combinations, predict at least half have a direct minimum edit that clears local support and copies but leaves at least one previously failing slot pair in conflict. Use A/B/C only. If so, change the deformation itself. If more than half instead have no direct minimum edit, address source selection. Otherwise separate the most frequent remaining failures before choosing a change. Empty denominator is inconclusive. An unpaid substitution stays unresolved even when the block has no observed pass. Report all denominators and individual starts. A block can fail while combinations outside it pass.
+2. Predict at least one measured passing substitution of a locally intact, copy-free failing pivot uses a set other than a minimum cover. Any such loss rules out restricting movement to minimum sets. Report whether there are other surviving substitutions. Even no observed loss cannot authorize omission of an unknown. Preserve the ability to change clear members and retain the entire choice set.
+3. Test the difference between a necessary change under known failures and a fully supported untouched remainder. If no observed difference occurs, a second estimate is redundant on this domain only. If they differ, carry both forward for decisions involving unpaid placements. Verify their order for every group.
+
+## Controls and costs
+
+From the journal take the exact prefix ending at the prior purchase decision and the final table. From the independent 625-row arrays undo later requests in reverse order, including staged seven then eighteen purchases. Remove the block involving the four newly introduced tags. Require exact prefix cost and endpoint identity, all flags and NaNs, both slot orientations, shifted defects, copy counts, coverage, fully measured choices and final pass totals. Check all sixteen subsets independently for every group in both versions. Require identical A and P targets, sources, methods, outcomes and entire reindexed evidence apart from traversal work. No threshold tolerance or tie relaxation. Compare 36 tables, 31,716 group instances and 1,014,912 subset checks. Preserve all per-arm outputs, comparison of interventions and checksums. Regression covers all 1,024 binary and singleton failure patterns at four, ties, the next float above .74, absent measurements, corrupt payments, relabeling, changed rivals, a full fabricated table and a sparse synthetic 36-vertex graph. The latter tests control logic only.
+
+[Workflow](../../.github/workflows/response-audit.yml) · [Pins](../../ci/response-audit-inputs.txt) · [Guard](../../ci/audit_guard.py) · [Roster](../../ci/response-audit-tests.txt)
+
+One attempt, free public GitHub-hosted Linux X64 Ubuntu 24.04, pinned actions, contents write only, CPython 3.13.5, locked wheels, verified fonts and all prior manifests. Require all 422 tests. Single-thread analysis, at most two single-thread lanes for tests, 6 GiB per process, tests and study each 180 s, job 20 minutes, ≤64 MiB and 1,000 files. No draws, geometry, observer calls, fitting, rendering, projection or scoring in the analysis. Use the original galleries for each arm. Stop interpretation on any drift, failed control, coverage discrepancy or limit. Preserve as a separate execution failure. No retry, schedule, chain, protected input or self-approval.
+
+No change to construction budgets, physical vetoes, independent verification, restart or rollback. The original design still requires full numerical and visual A, B, C and P under one frozen joint constructor from empty with exact permutation history and fresh matched H before eight. No claims about larger capacity, reading, human outcomes, formal qualification or width.

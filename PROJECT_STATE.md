@@ -8,6 +8,8 @@
 
 A and C have a separate passing option for every slot pair yet known vetoes remove all 625 groups on each. The two-junction member still aligns with a fork despite uniform redistribution. B has three incomplete groups, all requiring a missing projection of 15. The one changed bend lost signed depth in the minimized 14 px displacement. Retire the shrink rule. Keep physical readings, preflight and independent post-audit checks.
 
-Next use sealed development tables to locate the smallest sets of members whose change could resolve simultaneous vetoes. Require proof for the untouched group and mark unpaid observations explicitly. Compare targeted programs with those actually edited. Verify conflict search against the exact small domains before relying on it. Distinguish failure to target a viable edit from insufficient geometric reach. No change to observer, budgets or acceptance.
+## [E22 endpoint study](experiments/canonical-skeleton/REPAIR_TARGETS.md)
 
-E11, E12 and E17 each verified one isolated C. Archive only. Require one constructor from empty clearing A, B, C and P with exact history and fresh H before eight. Resolve branch per AGENTS, freeze and review source and direct request separately. No retry, protected access, self-approval, human, reading or width claim.
+Freeze response-audit-20261227-50 on [0bcef8e](https://github.com/Kommynct/orthography/commit/0bcef8ed0b5d538ae8c487bbf5a8284c9b2560b9), repair-targets only. Require all 422 tests. Nine exposed experiments, 36 development tables, including the one recovered instance. Check required edit sites against every subset and the independent arrays before interpreting targeting versus geometric reach. No new construction, audit, scores, rendering or draws. Resolve live branch per AGENTS, review direct request separately. Link immediately, leave branch free and verify archive. No retries or protected access.
+
+E11, E12 and E17 each verified one isolated C. Archive only. Require a joint start from empty, full A, B, C and P with exact history and fresh H before eight. No self-approval, reading, human or width claim.
