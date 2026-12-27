@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [R4](results/joint-response/response-audit-20261227-20/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R5](results/joint-response/response-audit-20261227-21/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Distinguish useful variation from a repeated observation, 27 December 2026
+
+[R5](results/joint-response/response-audit-20261227-21/REPORT.md) crossed two hidden edits per member on one fresh signed source. All four combinations passed nine offsets and failed at full coverage. The two junction locations differed by less than a hundredth of a render pixel. Both failed at the same two offsets after thinning. The full score comparison responded to the changes, while the support decision stayed fixed. The separate transform panel alone would have passed the chosen endpoint. Preserve both tests and the independent veto.
+
+Stop varying only the nuisance values. Within the existing crossing and cost, test physically distinct displacements and include per-site eligibility and complete support in selection. Preserve a matched original crossing to identify a change in the available evidence. Only one verified reference can release the same blinded worker. No construction feedback, extra submission or claim about search from a rejected reference.
 
 ## Separate a failed reference from a failed search, 27 December 2026
 
