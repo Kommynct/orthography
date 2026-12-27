@@ -1,6 +1,14 @@
 # Architecture review
 
-Decisions through [R2](results/joint-response/response-audit-20261227-18/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [R3](results/joint-response/response-audit-20261227-19/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Preserve coupled proposals and test their transfer, 27 December 2026
+
+[R3](results/joint-response/response-audit-20261227-19/REPORT.md) establishes a decision that simple failed-pair coverage would miss. The solver committed to moving two members when the second passed every starting comparison. Either component alone broke every row on the shared pair. The joint result introduced zero failures. Preserve the ability to release members under pressure from a proposed edit, to compare single and joint options and to commit them together. Keep the complete matched corners as evidence for that interaction. This result does not require a particular block size or sequence of edits in a general solver.
+
+The strongest limitation is access. Only the failing path and one clear partner accepted these edits. The operator increased cycle rank at each, and one site's neutral geometry won. We have not measured free choice among many interventions. The screen did displace a numerical leader and reject an extraction failure. The axis forecast made no threshold errors yet disagreed on winning choices for 28,493 of 32,675 affected joint rows. Preserve physical screening, full independent remeasurement and separate predictive diagnostics.
+
+Test the same [method](BLOCK_RECOVERY.md) on one disjoint signed interaction with a local plateau and unseen transforms. If the stage holds, carry all-rival choice and atomic execution into collective activation from empty. Do not carry the supplied members, endpoint rules or privileged slot arrangements into that problem.
 
 ## Move coordinated path edits into a joint search, 27 December 2026
 
