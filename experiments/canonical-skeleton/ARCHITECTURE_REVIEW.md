@@ -1,6 +1,12 @@
 # Architecture review
 
-Decisions through [E15](results/joint-response/response-audit-20261227-42/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+Decisions through [E16](results/joint-response/response-audit-20261227-43/REPORT.md). [Execution order](STRUCTURAL_IDENTITY_SPACE_ROADMAP.md) · [Implementation map](README.md) · [Decision table](#architecture-decisions-in-dependency-order) · [Full historical analysis and method references](https://github.com/Kommynct/orthography/blob/42581487b9c3093fdec410b9d91592198802d401/experiments/canonical-skeleton/ARCHITECTURE_REVIEW.md)
+
+## Keep construction opportunities ahead of an extra screen, 27 December 2026
+
+[E16](results/joint-response/response-audit-20261227-43/REPORT.md) measured the actual reach of extending two positions to three on exposed grids. Even complete independent third positions revealed vetoes in fewer than half the extensions on ten of eleven failed submissions with clear bases. E13a A was the exception. E14 C had no ordinary collision to expose at all. The 14 px restriction recovered all E15 detections and lost opportunities on six other submissions. Keep the eleven early displacements and full later audit. The actual second development position was outside these tables. No offset recommendation follows.
+
+Two counters agreed for every tested assignment total. Dense Boolean arrays took less time than shortest-domain branching at this product size. Retain a small complete reference for testing changes. Never treat missing measurements as observed in either path. Future exposed diagnostics can run separately from construction under pinned plans with the same regression roster and archival checks.
 
 ## Change how the search obtains alternatives, 27 December 2026
 
